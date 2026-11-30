@@ -1,0 +1,4 @@
+{% macro badge(s) %}<span class="badge b-{{ s }}">{{ _(s|replace('_',' ')|capitalize) }}</span>{% endmacro %}
+{% macro csrf_in() %}<input type="hidden" name="_csrf" value="{{ csrf() }}">{% endmacro %}
+{% macro modal(id, title) %}<dialog id="{{ id }}" class="modal"><div class="modal-h"><h3>{{ title }}</h3><button type="button" class="x" data-close aria-label="{{ _('Close') }}">×</button></div>{{ caller() }}</dialog>{% endmacro %}
+{% macro daychecks(sel='') %}<div class="days">{% for i in range(7) %}<label class="chk"><input type="checkbox" name="days" value="{{ i }}" {% if sel and i|string in sel.split(',') %}checked{% endif %}> {{ day(i) }}</label>{% endfor %}</div>{% endmacro %}

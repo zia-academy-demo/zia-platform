@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block guest %}<div class="card narrow c"><div class="brand c"><span class="logo big">Zia</span></div>
+<h1>{{ _('Thank you') }}, {{ name }}</h1><p>{{ _('Your score') }}: <b>{{ correct }} / {{ total }}</b></p>
+<p class="big-level">{{ _('Suggested starting level') }}: <b>{{ lvl(level) }}</b></p>
+<p class="muted">{{ _('The academy will contact you on WhatsApp to confirm your level and group.') }}</p>
+<a class="btn" href="{{ url_for('login') }}">{{ _('Sign in') }}</a></div>{% endblock %}

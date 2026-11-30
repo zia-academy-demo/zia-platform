@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><h1>{{ _('My Course') }}</h1>
+{% if not tg %}<form method="post" action="{{ url_for('student_telegram') }}">{{ m.csrf_in() }}<button class="btn">{{ _('Connect Telegram') }}</button></form>{% else %}<span class="badge b-approved">Telegram ✓</span>{% endif %}</div>
+{% if e %}<div class="card"><div class="muted">{{ _('Current level') }}</div><h2>{{ lvl(e.lnum) }} <small class="muted">/ 12</small></h2>
+<div class="bar levelbar"><i style="width: {{ (100*e.lnum/12)|round|int }}%"></i></div>
+{% if e.status=='active' %}<p>{{ e.gname }} · {{ e.tname or '' }}<br><span class="muted">{{ days_text(e.days) }} · {{ e.start_time }}–{{ e.end_time }} · {{ _('Online') if e.mode=='online' else (e.location or _('Offline')) }}</span></p>
+<div class="row small"><span>{{ _('Lectures attended') }}</span><b>{{ att.present if att else 0 }}/{{ e.lectures }}</b></div><div class="bar"><i style="width: {{ (100*(att.present if att else 0)/e.lectures)|round|int }}%"></i></div>
+<h3>{{ _('Next session') }}</h3>{% if nxt %}<div class="card inner"><b>{{ nxt.date }}</b><div>{{ nxt.start_time }}–{{ nxt.end_time }}</div><div class="muted">{{ _('Session') }} #{{ nxt.number }}</div>{% if e.mode=='online' and e.online_link %}<a class="btn primary" href="{{ e.online_link }}" target="_blank" rel="noopener">{{ _('Join class') }}</a>{% endif %}</div>{% else %}<p class="muted">{{ _('No upcoming sessions.') }}</p>{% endif %}
+{% elif e.status=='waitlist' %}<div class="flash warn">{{ _('You are on the waiting list. We will seat you as soon as a group opens.') }}</div>
+{% else %}<div class="flash warn">{{ _('Your payment is not confirmed yet.') }} <a href="{{ url_for('student_payments') }}">{{ _('Pay now') }}</a></div>{% endif %}</div>
+{% else %}<div class="card"><p class="muted">{{ _('No active level. Contact the academy.') }}</p></div>{% endif %}{% endblock %}

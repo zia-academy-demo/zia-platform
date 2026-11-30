@@ -1,0 +1,9 @@
+services:
+  zia:
+    build: .
+    ports: ["8000:8000"]
+    volumes: ["zia-data:/data"]
+    environment:
+      ZIA_SECRET: change-me-to-a-long-random-text
+volumes:
+  zia-data:

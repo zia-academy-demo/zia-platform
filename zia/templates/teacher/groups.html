@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block body %}<h1>{{ _('My Groups') }}</h1>
+<div class="cards">{% for r in rows %}<a class="card gcard" href="{{ url_for('teacher_group', gid=r.id) }}"><div class="row">{{ m.badge(r.status) }}<span class="muted">{{ _('Online') if r.mode=='online' else _('Offline') }}</span></div>
+<h3>{{ r.name }}</h3><div class="muted">{{ lvl(r.lnum) }}</div><div class="small">{{ days_text(r.days) }} · {{ r.start_time }}–{{ r.end_time }}</div><div class="small">{{ r.used }}/{{ r.capacity }} {{ _('seats') }}</div>
+<div class="small">{{ _('Next session') }}: {{ r.next.date ~ ' · ' ~ r.next.start_time if r.next else _('None scheduled') }}</div></a>{% else %}<p class="muted">{{ _('You have no groups yet.') }}</p>{% endfor %}</div>{% endblock %}

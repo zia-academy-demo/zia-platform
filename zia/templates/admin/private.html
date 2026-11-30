@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><h1>{{ _('Private Sessions') }}</h1><button class="btn primary" data-open="newpr">{{ _('Book private session') }}</button></div>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Student') }}</th><th>{{ _('Teacher') }}</th><th>{{ _('Mode') }}</th><th>{{ _('Date') }} / {{ _('Time') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Payment') }}</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.sname }}</td><td>{{ r.tname }}</td><td>{{ _('Online') if r.mode=='online' else _('Offline') }}</td><td>{{ r.date }}<br><small>{{ r.start_time }}–{{ r.end_time }}</small></td><td>{{ money(r.price) }} EGP</td><td>{{ m.badge('paid' if r.paid else 'unpaid') }}{% if r.status=='cancelled' %} {{ m.badge('cancelled') }}{% endif %}</td>
+<td class="row gap">{% if not r.paid and r.status!='cancelled' %}<form method="post" action="{{ url_for('admin_private_act', pid=r.id, act='paid') }}">{{ m.csrf_in() }}<button class="btn small">{{ _('Mark as paid') }}</button></form>{% endif %}{% if r.status=='scheduled' %}<form method="post" action="{{ url_for('admin_private_act', pid=r.id, act='cancel') }}" data-confirm="{{ _('Cancel this session?') }}">{{ m.csrf_in() }}<button class="btn small danger">{{ _('Cancel') }}</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">{{ _('No private sessions.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% call m.modal('newpr', _('Book private session')) %}
+<form method="post" action="{{ url_for('admin_private_new') }}" class="stack">{{ m.csrf_in() }}
+<div class="grid2"><label>{{ _('Student') }}<select name="student_id">{% for s in students %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
+<label>{{ _('Teacher') }}<select name="teacher_id">{% for t in teachers %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select></label></div>
+<div class="grid3"><label>{{ _('Date') }}<input type="date" name="date" value="{{ today }}" required></label><label>{{ _('Start') }}<input type="time" name="start_time" value="16:00" required></label><label>{{ _('End') }}<input type="time" name="end_time" value="17:00" required></label></div>
+<div class="grid2"><label>{{ _('Mode') }}<select name="mode"><option value="offline">{{ _('Offline') }}</option><option value="online">{{ _('Online') }}</option></select></label><label>{{ _('Amount') }} (EGP)<input type="number" name="price" min="0" value="650"></label></div>
+<label class="chk"><input type="checkbox" name="paid" value="1"> {{ _('Already paid') }}</label><button class="btn primary">{{ _('Book') }}</button></form>{% endcall %}
+{% endblock %}

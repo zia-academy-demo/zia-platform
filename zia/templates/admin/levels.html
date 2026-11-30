@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block body %}
+<h1>{{ _('Levels & prices') }}</h1>
+<div class="card"><p class="muted small">{{ _('Every level is 5 weeks, 10 lectures, 2 lectures per week.') }}</p>
+<form method="post">{{ m.csrf_in() }}<div class="tablewrap"><table><thead><tr><th>#</th><th>{{ _('Name') }} (EN)</th><th>{{ _('Name') }} (AR)</th><th>{{ _('Price') }} (EGP)</th><th>{{ _('Weeks') }}</th><th>{{ _('Lectures') }}</th></tr></thead><tbody>
+{% for l in levels %}<tr><td>{{ l.number }}</td><td><input name="en{{ l.id }}" value="{{ l.name_en }}"></td><td><input name="ar{{ l.id }}" value="{{ l.name_ar }}"></td><td><input type="number" min="0" name="price{{ l.id }}" value="{{ l.price }}"></td><td>{{ l.weeks }}</td><td>{{ l.lectures }}</td></tr>{% endfor %}</tbody></table></div>
+<button class="btn primary">{{ _('Save') }}</button></form></div>{% endblock %}

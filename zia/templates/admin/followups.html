@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><h1>{{ _('Follow-ups') }}</h1><button class="btn" data-open="newf">＋ {{ _('Add follow-up') }}</button></div>
+<form class="filters" method="get"><select name="status" data-autosubmit>{% for s,l in [('open','Open'),('contacted','Contacted'),('resolved','Resolved'),('all','All')] %}<option value="{{ s }}" {{ 'selected' if f.status==s }}>{{ _(l) }}</option>{% endfor %}</select>
+<select name="kind" data-autosubmit><option value="">{{ _('All reasons') }}</option>{% for k in ['absence','unpaid','renewal','placement','manual'] %}<option value="{{ k }}" {{ 'selected' if f.kind==k }}>{{ _(k|capitalize) }}</option>{% endfor %}</select></form>
+<p class="muted small">{{ _('The system opens follow-ups automatically: 2+ absences, unpaid level, finished level (renewal). Contact the student, log what happened, then resolve.') }}</p>
+{% for r in rows %}<div class="card"><div class="row"><div><b><a href="{{ url_for('admin_student', sid=r.student_id) }}">{{ r.name }}</a></b> <span class="badge b-{{ r.kind }}">{{ _(r.kind|capitalize) }}</span> {{ m.badge(r.status) }}<div class="muted small">{{ r.note }}{% if r.last_contact_at %} · {{ _('Last contact') }}: {{ r.last_contact_at }}{% endif %}{% if r.next_action_at %} · {{ _('Next') }}: {{ r.next_action_at }}{% endif %}</div></div>
+{% if r.wa %}<a class="btn small" href="{{ r.wa }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}</div>
+{% for l in r.log %}<div class="small muted li">{{ l.at }} · {{ l.channel }} · {{ l.note }}{% if l.uname %} ({{ l.uname }}){% endif %}</div>{% endfor %}
+{% if r.status!='resolved' %}<form method="post" action="{{ url_for('admin_followup_log', fid=r.id, status=f.status) }}" class="row gap wrap">{{ m.csrf_in() }}
+<select name="channel"><option value="whatsapp">WhatsApp</option><option value="call">{{ _('Call') }}</option><option value="telegram">Telegram</option><option value="in_person">{{ _('In person') }}</option></select>
+<input name="note" placeholder="{{ _('What happened?') }}" class="grow"><input type="date" name="next_action_at" title="{{ _('Next action') }}">
+<button class="btn small">{{ _('Log contact') }}</button><button class="btn small primary" name="resolve" value="1">{{ _('Log and resolve') }}</button></form>{% endif %}</div>
+{% else %}<div class="card muted">{{ _('Nothing to follow up. Nice.') }}</div>{% endfor %}
+{% call m.modal('newf', _('Add follow-up')) %}<form method="post" action="{{ url_for('admin_followup_new') }}" class="stack">{{ m.csrf_in() }}
+<label>{{ _('Student') }}<select name="student_id">{% for s in students %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label><label>{{ _('Note') }}<input name="note" maxlength="300"></label><button class="btn primary">{{ _('Save') }}</button></form>{% endcall %}
+{% endblock %}

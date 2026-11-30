@@ -1,0 +1,44 @@
+{% import '_m.html' as m with context %}<!doctype html>
+<html lang="{{ lang }}" dir="{{ dir }}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ _('Zia Academy') }}{% endblock %}</title>
+<link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="role-{{ me.role if me else 'guest' }}">
+{% if me %}
+<div class="shell">
+<aside class="side" id="side">
+  <div class="brand"><span class="logo">Zia</span><small>{{ _('Academy') }}</small></div>
+  <nav>
+  {% set nav = {
+   'admin': [('admin_groups','Groups'),('admin_students','Students'),('admin_payments','Payments'),('admin_private','Private Sessions'),('admin_followups','Follow-ups'),('admin_automation','Automation'),('admin_placement','Placement test'),('admin_levels','Levels & prices'),('admin_users','Staff'),('management_dashboard','Dashboard')],
+   'teacher': [('teacher_groups','My Groups'),('teacher_schedule','Schedule'),('teacher_materials','Materials')],
+   'student': [('student_course','My Course'),('student_schedule','Schedule'),('student_materials','Materials'),('student_payments','Payments')],
+   'management': [('management_dashboard','Dashboard'),('management_payments','Payments')] }[me.role] %}
+  {% for ep, label in nav %}{% set p = ep[:-1] if ep.endswith('s') else ep %}<a href="{{ url_for(ep) }}" class="{{ 'on' if (request.endpoint or '').startswith(p) else '' }}">{{ _(label) }}</a>{% endfor %}
+  </nav>
+  <div class="side-foot">Mansoura, Egypt</div>
+</aside>
+<div class="main">
+  <header class="top">
+    <button class="burger" data-toggle="side" aria-label="Menu">☰</button>
+    <span class="crumb">{{ _('Zia Academy') }} / {{ _(me.role|capitalize) }}</span>
+    <span class="grow"></span>
+    <a class="lang" href="{{ url_for('set_lang', code='en' if lang=='ar' else 'ar') }}">{{ 'English' if lang=='ar' else 'العربية' }}</a>
+    <details class="acct"><summary>{{ me.name.split()[0] }}</summary><div class="menu">
+      <a href="{{ url_for('password') }}">{{ _('Change password') }}</a>
+      <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf" value="{{ csrf() }}"><button>{{ _('Sign out') }}</button></form></div></details>
+  </header>
+  <main class="content">
+  {% with msgs = get_flashed_messages(with_categories=true) %}{% for c, t in msgs %}<div class="flash {{ c }}" role="status">{{ t }}</div>{% endfor %}{% endwith %}
+  {% block body %}{% endblock %}
+  </main>
+  <footer class="foot">© Zia Academy · Mansoura, Egypt</footer>
+</div></div>
+{% else %}
+<div class="center-wrap"><div class="langbar"><a class="lang" href="{{ url_for('set_lang', code='en' if lang=='ar' else 'ar') }}">{{ 'English' if lang=='ar' else 'العربية' }}</a></div>
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, t in msgs %}<div class="flash {{ c }}" role="status">{{ t }}</div>{% endfor %}{% endwith %}
+{% block guest %}{% endblock %}</div>
+{% endif %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

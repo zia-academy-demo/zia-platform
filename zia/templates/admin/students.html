@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><h1>{{ _('Students') }}</h1><button class="btn primary" data-open="news">＋ {{ _('Add student') }}</button></div>
+<form class="filters" method="get"><input name="q" value="{{ f.q }}" placeholder="{{ _('Search name, phone, email') }}">
+<select name="level" data-autosubmit><option value="">{{ _('All levels') }}</option>{% for l in levels %}<option value="{{ l.number }}" {{ 'selected' if f.level==l.number|string }}>{{ lvl(l) }}</option>{% endfor %}</select>
+<select name="status" data-autosubmit><option value="">{{ _('All statuses') }}</option>{% for s in ['active','paused','left'] %}<option value="{{ s }}" {{ 'selected' if f.status==s }}>{{ _(s|capitalize) }}</option>{% endfor %}</select><button class="btn">{{ _('Search') }}</button>
+<a class="btn" href="{{ url_for('export_csv', what='students') }}">CSV</a></form>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Phone') }} · {{ _('Admin only') }}</th><th>{{ _('Level') }}</th><th>{{ _('Group') }}</th><th>{{ _('Enrollment') }}</th><th>{{ _('Status') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{ url_for('admin_student', sid=r.id) }}">{{ r.name }}</a>{% if not r.telegram_chat_id %}<div class="muted small">Telegram: {{ _('Not connected') }}</div>{% endif %}</td><td class="en">{{ r.phone }}</td><td>{{ lvl(r.lnum) if r.lnum else '—' }}</td><td>{{ r.gname or '—' }}</td><td>{{ m.badge(r.estatus) if r.estatus else '—' }}</td><td>{{ m.badge(r.sstatus) }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">{{ _('No students found.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% call m.modal('news', _('Add student')) %}
+<form method="post" action="{{ url_for('admin_student_new') }}" class="stack">{{ m.csrf_in() }}
+<label>{{ _('Full name') }}<input name="name" required maxlength="80"></label>
+<div class="grid2"><label>{{ _('Email') }}<input name="email" type="email" required></label><label>{{ _('Phone') }}<input name="phone" inputmode="tel" maxlength="20"></label></div>
+<label>{{ _('Starting level') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}">{{ lvl(l) }}</option>{% endfor %}</select></label>
+<p class="muted small">{{ _('A temporary password is created and shown once. The student must change it at first sign-in.') }}</p>
+<button class="btn primary">{{ _('Create student') }}</button></form>{% endcall %}
+{% endblock %}

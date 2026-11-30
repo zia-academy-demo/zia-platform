@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Dashboard') }}</h1><div class="muted">{{ _('Academy overview') }} · {{ today }}</div></div><a class="btn" href="{{ url_for('export_csv', what='payments') }}">{{ _('Export payments') }} CSV</a></div>
+<div class="stats">
+<div class="stat"><span>{{ _('Active students') }}</span><b>{{ k.active_students }}</b></div>
+<div class="stat"><span>{{ _('Active groups') }}</span><b>{{ k.active_groups }}</b><small>{{ k.forming_groups }} {{ _('forming') }}</small></div>
+<div class="stat"><span>{{ _('Revenue this month') }}</span><b>{{ money(k.revenue_month) }} EGP</b><small>{{ _('Approved payments') }}</small></div>
+<div class="stat"><span>{{ _('Pending payments') }}</span><b>{{ k.pending_count }}</b><small>{{ money(k.pending_amount) }} EGP</small></div>
+<div class="stat"><span>{{ _('Average attendance') }}</span><b>{{ (k.attendance_pct|string+'%') if k.attendance_pct is not none else '—' }}</b></div>
+<div class="stat"><span>{{ _('Waiting list') }}</span><b>{{ k.waitlist }}</b></div>
+<div class="stat"><span>{{ _('Messages this week') }}</span><b>{{ k.messages_week }}</b></div></div>
+<div class="two-col"><div class="card"><h3>{{ _('Revenue by month') }} (EGP)</h3>
+{% set mx = (k.revenue_by_month|map(attribute=1)|max) or 1 %}<div class="chart">{% for mo, v in k.revenue_by_month %}<div class="col"><div class="colbar" style="height: {{ (100*v/mx)|round|int }}%" title="{{ money(v) }}"></div><small>{{ mo[5:] }}</small><small class="muted">{{ money(v) }}</small></div>{% endfor %}</div></div>
+<div class="card"><h3>{{ _('Students by level') }}</h3>{% set mx2 = (k.by_level|map(attribute='c')|max) or 1 %}{% for r in k.by_level %}<div class="hrow"><span>{{ lvl(r.number) }}</span><div class="bar"><i style="width: {{ (100*r.c/mx2)|round|int }}%"></i></div><b>{{ r.c }}</b></div>{% else %}<p class="muted">—</p>{% endfor %}</div></div>
+<div class="two-col"><div class="card"><h3>{{ _('Group fill rate') }}</h3>{% for r in k.fill %}<div class="hrow"><span>{{ r.name }}</span><div class="bar"><i style="width: {{ (100*r.used/r.cap)|round|int }}%"></i></div><b>{{ r.used }}/{{ r.cap }}</b></div>{% if r.status=='forming' and r.used < r.min %}<div class="small warn-t">{{ _('Needs') }} {{ r.min - r.used }} {{ _('more to start') }}</div>{% endif %}{% else %}<p class="muted">—</p>{% endfor %}</div>
+<div class="card"><h3>{{ _('Students at risk') }}</h3><p class="muted small">{{ _('2+ absences, unpaid level, or finished level without renewal') }}</p>{% for r in k.at_risk %}<div class="li row"><b>{{ r.name }}</b><span class="badge b-{{ r.kind }}">{{ _(r.kind|capitalize) }}</span></div>{% else %}<p class="muted">{{ _('Nobody at risk.') }}</p>{% endfor %}</div></div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}{{ _('Placement test') }}{% endblock %}
+{% block guest %}<div class="card wide"><div class="brand c"><span class="logo big">Zia</span></div>
+<h1>{{ _('Placement test') }}</h1><p class="muted">{{ _('Answer all questions. It takes about 15 minutes. Do not use a dictionary.') }}</p>
+<form method="post" class="stack">{{ m.csrf_in() }}
+<div class="grid2"><label>{{ _('Full name') }}<input name="name" required maxlength="80"></label>
+<label>{{ _('Phone (WhatsApp)') }}<input name="phone" required inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx"></label></div>
+{% for x in qs %}<fieldset class="qbox"><legend>{{ loop.index }}. <span class="en">{{ x.text }}</span></legend>
+{% for o in x.options %}<label class="chk en"><input type="radio" name="q{{ x.id }}" value="{{ loop.index0 }}" required> {{ o }}</label>{% endfor %}</fieldset>{% endfor %}
+<button class="btn primary">{{ _('Submit test') }}</button></form></div>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}{{ _('Sign in') }} · {{ _('Zia Academy') }}{% endblock %}
+{% block guest %}
+<div class="card narrow"><div class="brand c"><span class="logo big">Zia</span></div>
+<h1 class="c">{{ _('Welcome back') }}</h1><p class="muted c">{{ _('Sign in to your Zia Academy account') }}</p>
+<form method="post" class="stack">{{ m.csrf_in() }}
+<label>{{ _('Email') }}<input name="email" type="email" required autocomplete="username" autofocus></label>
+<label>{{ _('Password') }}<input name="password" type="password" required autocomplete="current-password"></label>
+<button class="btn primary">{{ _('Sign in') }}</button></form>
+<p class="c small"><a href="{{ url_for('placement') }}">{{ _('Take the free placement test') }}</a></p>
+<p class="muted small c">{{ _('Forgot your password? Ask the academy admin to reset it.') }}</p></div>
+{% endblock %}

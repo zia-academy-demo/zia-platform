@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block body %}
+<p class="small"><a href="{{ url_for('teacher_groups') }}">← {{ _('My Groups') }}</a></p>
+<div class="page-h"><div><h1>{{ g_.name }}</h1><div class="muted">{{ lvl(g_.lnum) }} · {{ days_text(g_.days) }} · {{ g_.start_time }}–{{ g_.end_time }}</div></div>{{ m.badge(g_.status) }}</div>
+<div class="card"><div class="page-h"><h3>{{ _('Attendance') }}</h3>
+<form method="get" class="row gap"><select name="session" data-autosubmit>{% for s in sessions %}<option value="{{ s.id }}" {{ 'selected' if cur and s.id==cur.id }}>#{{ s.number }} · {{ s.date }}</option>{% endfor %}</select></form></div>
+{% if cur %}<form method="post" action="{{ url_for('save_att', sid=cur.id) }}">{{ m.csrf_in() }}
+{% for s in members %}<div class="att-row"><div><b>{{ s.name }}</b><div class="muted small">{{ (s.pct|string+'%') if s.pct is not none else '—' }} {{ _('attendance') }} · {{ s.absent }} {{ _('absent') }}</div></div>
+<div class="seg">{% for v,l in [('present','Present'),('late','Late'),('absent','Absent'),('excused','Excused')] %}<label class="seg-i s-{{ v }}"><input type="radio" name="m_{{ s.id }}" value="{{ v }}" {{ 'checked' if s.mark==v }} required><span>{{ _(l) }}</span></label>{% endfor %}</div></div>
+{% else %}<p class="muted">{{ _('No students in this group yet.') }}</p>{% endfor %}
+{% if members %}<button class="btn primary">{{ _('Save attendance') }}</button>{% endif %}</form>{% endif %}</div>
+<div class="card"><h3>{{ _('Materials') }}</h3>{% for x in materials %}<div class="li row"><span>{{ x.title }} <small class="muted">· {{ x.kind }}</small></span><a href="{{ url_for('file_material', mid=x.id) }}">{{ _('Open') }}</a></div>{% else %}<p class="muted">{{ _('No materials yet.') }}</p>{% endfor %}
+<details><summary class="btn small">{{ _('Upload material') }}</summary><form method="post" action="{{ url_for('group_material', gid=g_.id) }}" enctype="multipart/form-data" class="stack">{{ m.csrf_in() }}
+<label>{{ _('Title') }}<input name="title" required maxlength="120"></label><div class="grid2"><label>{{ _('Type') }}<select name="kind"><option value="pdf">PDF</option><option value="audio">{{ _('Audio') }}</option><option value="video">{{ _('Recording') }}</option><option value="link">{{ _('Link') }}</option></select></label><label>{{ _('Session number') }}<input type="number" name="session_number" min="1" max="10"></label></div>
+<label>{{ _('File') }}<input type="file" name="file"></label><label>{{ _('or link') }}<input name="url" placeholder="https://"></label><label class="chk"><input type="checkbox" name="notify" value="1"> {{ _('Notify students') }}</label><button class="btn primary">{{ _('Save') }}</button></form></details></div>
+{% endblock %}
