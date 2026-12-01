@@ -3,13 +3,15 @@
 <div class="card"><div class="page-h"><h3>{{ _('Session') }}</h3>
 <form method="get" class="row gap"><select name="session" data-autosubmit>{% for s in sessions %}<option value="{{ s.id }}" {{ 'selected' if cur and s.id==cur.id }}>#{{ s.number }} · {{ s.date }}{{ ' · ' ~ _('Level exam') if s.kind=='exam' }}</option>{% endfor %}</select></form></div>
 {% if cur %}
-<div class="livebox" style="background:linear-gradient(135deg,#f8eaf0,#fff);color:var(--tx);border:1px solid var(--line)"><div><b>{{ _('Online class') }}</b><div class="small muted">{% if cur.join_url %}{{ _('Link sent to the students') }}{% else %}{{ _('Start the meeting and the link goes to every student in the group.') }}{% endif %}</div></div>
+{% if g_.mode == 'online' %}<div class="livebox" style="background:linear-gradient(135deg,#f8eaf0,#fff);color:var(--tx);border:1px solid var(--line)"><div><b>{{ _('Online class') }}</b><div class="small muted">{% if cur.join_url %}{{ _('Link sent to the students') }}{% else %}{{ _('Start the meeting and the link goes to every student in the group.') }}{% endif %}</div></div>
 <form method="post" action="{{ url_for('session_meeting', sid=cur.id) }}" class="row gap">{{ m.csrf_in() }}
 {% if not zoom_ok %}<input name="link" placeholder="{{ _('Paste Zoom link') }}" dir="ltr" value="{{ cur.join_url }}" style="min-width:200px">{% endif %}
-<input type="hidden" name="open" value="{{ 1 if zoom_ok else '' }}"><button class="btn primary">{{ _('Start meeting') if not cur.join_url else _('Send link again') }}</button></form></div>
+<input type="hidden" name="open" value="{{ 1 if zoom_ok else '' }}"><button class="btn primary">{{ _('Start meeting') if not cur.join_url else _('Send link again') }}</button></form></div>{% else %}<div class="flash ok">{{ _('Offline group: the class is at the academy, no meeting link.') }}</div>{% endif %}
+<h4>{{ _('Message the students') }}</h4>
+<form method="post" action="{{ url_for('teacher_message', gid=g_.id) }}" class="stack">{{ m.csrf_in() }}<select name="student"><option value="">{{ _('All students in the group') }}</option>{% for s in members %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select><textarea name="body" rows="2" maxlength="600" required></textarea><button class="btn">{{ _('Send') }}</button></form>
 <h4>{{ _('Attendance') }}</h4>
 <form method="post" action="{{ url_for('save_att', sid=cur.id) }}">{{ m.csrf_in() }}
-{% for s in members %}<div class="att-row"><div><b>{{ s.name }}</b><div class="muted small">{{ (s.pct|string+'%') if s.pct is not none else '—' }} {{ _('attendance') }} · {{ s.absent }} {{ _('absent') }}</div></div>
+{% for s in members %}<div class="att-row"><div><b>{{ s.name }}</b>{% if s.lnum %} <span class="badge">{{ lvl(s.lnum) }}</span>{% endif %}<div class="muted small">{{ (s.pct|string+'%') if s.pct is not none else '—' }} {{ _('attendance') }} · {{ s.absent }} {{ _('absent') }}</div></div>
 <div class="seg">{% for v,l in [('present','Present'),('late','Late'),('absent','Absent'),('excused','Excused')] %}<label class="seg-i s-{{ v }}"><input type="radio" name="m_{{ s.id }}" value="{{ v }}" {{ 'checked' if s.mark==v }} required><span>{{ _(l) }}</span></label>{% endfor %}</div></div>
 {% else %}<p class="muted">{{ _('No students in this group yet.') }}</p>{% endfor %}
 {% if members %}<button class="btn primary">{{ _('Save attendance') }}</button><p class="muted small">{{ _('If a student is marked absent, the admin and the student are notified right away.') }}</p>{% endif %}</form>

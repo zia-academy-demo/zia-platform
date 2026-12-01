@@ -11,7 +11,7 @@
 <h4>{{ _('Essay') }}</h4><div class="passage" style="direction:ltr;text-align:left">{{ att.essay or '—' }}</div>
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="essay_note"><input type="hidden" name="aid" value="{{ att.id }}"><label>{{ _('Essay review note') }}<textarea name="essay_note" rows="2">{{ att.essay_note }}</textarea></label><button class="btn small">{{ _('Save') }}</button></form>
 {% else %}<p class="muted">{{ _('The student has not taken the test yet.') }}</p>{% endif %}</div>
-<div class="card"><h3>{{ _('Instructor chat (Zoom, 10 to 15 minutes)') }}</h3>
+<div class="card"><h3>{{ _('Instructor chat (10 to 15 minutes)') }}</h3>
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="interview">
 <label>{{ _('When') }}<input name="interview_when" value="{{ u.interview_when or '' }}"></label>
 <label>{{ _('Level reported by the instructor') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if (u.interview_level_id or u.level_id)==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label>

@@ -19,7 +19,7 @@ COURSE_TYPES = [
     ("teens", "Teens", "مراهقين"),
     ("interview", "Interview", "مقابلات العمل"),
     ("ielts", "IELTS", "آيلتس"),
-    ("intensive", "Intensive (crash course)", "مكثف (للمضغوطين)"),
+    ("intensive", "Crash course", "للمضغوطين"),
 ]
 CT_KEYS = [c[0] for c in COURSE_TYPES]
 MODES = ("online", "offline")
@@ -101,3 +101,6 @@ LISTENING = [
      [("What does the speaker find most striking?", ["the headline finding", "the study's methodology", "the number of participants", "the cost"], 1), ("What reservation does the speaker express?", ["The study was too short", "Results may not apply to rural communities", "The survey was inaccurate", "The researchers were biased"], 1)]),
 ]
 ESSAY_PROMPT = "Write 5 to 8 sentences in English: tell us about yourself and why you want to learn English. If you can, also describe a place you like."
+
+# Stages: levels are shown grouped under these (same 14 levels).
+STAGES = [("Starter", [1]), ("A1", [2, 3, 4]), ("A2", [5, 6, 7]), ("B1", [8, 9, 10]), ("B2", [11, 12, 13]), ("C1", [14])]

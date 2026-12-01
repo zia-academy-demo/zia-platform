@@ -443,9 +443,13 @@ def send_message(db, user_id, kind, body, dedupe=None, args=(), link=""):
               (user_id, "inapp", kind, body, link, dedupe, "unread", wa), db=db)
 
 
-def notify_staff(db, kind, body, args=(), link="", dedupe=None):
+def notify_staff(db, kind, body, args=(), link="", dedupe=None, admins_first=False):
+    """admins_first: goes to the admin users; if the academy has no admin account yet, to the owners."""
     n = 0
-    for r in q("SELECT id FROM users WHERE role IN ('owner','admin') AND active=1", db=db):
+    roles = "('owner','admin')"
+    if admins_first and q("SELECT 1 FROM users WHERE role='admin' AND active=1", one=True, db=db):
+        roles = "('admin')"
+    for r in q("SELECT id FROM users WHERE role IN %s AND active=1" % roles, db=db):
         if send_message(db, r["id"], kind, body, dedupe=dedupe, args=args, link=link):
             n += 1
     return n
@@ -596,7 +600,7 @@ def save_placement(db, student_id, answers, essay):
     u = q("SELECT name FROM users WHERE id=?", (student_id,), one=True, db=db)
     notify_staff(db, "placement", "%s finished the placement test: level %s (%s/%s).", args=(u["name"], level, correct, total),
                  link="/admin/students/%d" % student_id, dedupe="placement-a%d" % aid)
-    open_followup(db, student_id, "placement", "Placement test done. Book the instructor chat on Zoom.")
+    open_followup(db, student_id, "placement", "Placement test done. Book the instructor chat.")
     return aid, correct, total, level
 
 

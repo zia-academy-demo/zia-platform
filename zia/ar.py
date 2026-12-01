@@ -568,6 +568,59 @@ Hi %s, ||| أهلًا %s،
 online ||| أونلاين
 at the academy ||| في الأكاديمية
 Level %s ||| المستوى %s
+Online and offline ||| أونلاين وأوفلاين
+Small groups, excellent instructors, 14 levels. Free placement test, and start in the right group for you. ||| مجموعات صغيرة، مدرسين ممتازين، 14 مستوى. اختبار تحديد مستوى مجاني، وابدأ في المجموعة المناسبة لك.
+Just you with the instructor ||| لوحدك مع المدرس
+From registration to your first lecture ||| من التسجيل لحد أول محاضرة
+We add you to your group. ||| بنضيفك لمجموعتك
+Grammar, vocabulary, reading, listening and a short essay. ||| جرامر، كلمات، قراءة، استماع ومقال قصير.
+Following-up system ||| نظام المتابعة (Following-up system)
+Online course ||| الكورس الأونلاين
+Offline course ||| الكورس الأوفلاين
+What our students say ||| الطلبة بيقولوا إيه عننا
+Real reviews from our Google page. ||| تقييمات حقيقية من صفحتنا على جوجل.
+Student review ||| تقييم طالب
+Grammar questions ||| أسئلة الجرامر
+Vocabulary questions ||| أسئلة الكلمات
+Reading questions ||| أسئلة القراءة
+Listening questions ||| أسئلة الاستماع
+Writing ||| الكتابة
+Your schedule is being arranged now. ||| جاري تظبيط المواعيد دلوقتي
+The academy will contact you for a short chat with an instructor, then add you to a group. ||| الأكاديمية هتكلمك لمحادثة قصيرة مع مدرس، وبعدها هنضيفك لمجموعة.
+The academy will contact you for a short chat with an instructor, then add you to a group. You will get a notification here. ||| الأكاديمية هتكلمك لمحادثة قصيرة مع مدرس، وبعدها هنضيفك لمجموعة. وهيجيلك إشعار هنا.
+Instructor chat (10 to 15 minutes) ||| المحادثة مع المدرس (من 10 لـ 15 دقيقة)
+Offline group: the class is at the academy, no meeting link. ||| جروب أوفلاين: الحصة في الأكاديمية، من غير لينك اجتماع.
+Message the students ||| ابعت رسالة للطلبة
+All students in the group ||| كل الطلبة في الجروب
+Send ||| ابعت
+Message sent. ||| الرسالة اتبعتت.
+Message from your instructor %s: ||| رسالة من المدرس %s:
+Instructors ||| المدرسين
+Choose an instructor ||| اختار مدرس
+Number of groups ||| عدد الجروبات
+Session number ||| رقم الحصة
+Start date ||| تاريخ البداية
+End date ||| تاريخ النهاية
+Instructor ||| المدرس
+Bookings ||| الحجوزات
+Approved payments this month (EGP) ||| المدفوعات المقبولة الشهر ده (جنيه)
+Today ||| النهاردة
+Created an account today ||| عملوا حساب النهاردة
+Viewed the details today ||| شافوا التفاصيل النهاردة
+Started the placement test today ||| بدأوا اختبار تحديد المستوى النهاردة
+Finished the placement test today ||| خلصوا اختبار تحديد المستوى النهاردة
+Booked a group today ||| حجزوا جروب النهاردة
+Every student, step by step ||| كل طالب وصل لفين
+Where they are ||| وصل لفين
+Last activity ||| آخر نشاط
+Groups per instructor ||| الجروبات لكل مدرس
+No instructors yet. ||| لسه مفيش مدرسين.
+Account only ||| عمل حساب بس
+Viewed the details ||| شاف التفاصيل
+Started the test ||| بدأ الاختبار
+Finished the test ||| خلّص الاختبار
+Instructor chat done ||| خلّص المحادثة مع المدرس
+In a group ||| في جروب
 """
 AR = {}
 for _line in _RAW.split("\n"):

@@ -18,6 +18,14 @@ document.addEventListener('change', function (e) {
 (function () {
   var form = document.getElementById('ptest');
   if (!form) return;
+  if (form.dataset.server) {
+    form.addEventListener('click', function (e) {
+      var p = e.target.closest('[data-speak]');
+      if (p && window.speechSynthesis) { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(p.dataset.speak); u.lang = 'en-US'; u.rate = 0.9; window.speechSynthesis.speak(u); }
+    });
+    if (!window.speechSynthesis) form.querySelectorAll('details.tx').forEach(function (d) { d.open = true; });
+    return;
+  }
   var secs = Array.prototype.slice.call(form.querySelectorAll('.tsec'));
   var bar = document.getElementById('pbar'), idx = 0;
   function show(i) {

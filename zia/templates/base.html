@@ -11,7 +11,7 @@
 <aside class="side" id="side">
   <div class="brand"><img class="logo-img" src="{{ url_for('static', filename='logo.png') }}" alt="Zia Academy"></div>
   <nav>
-  {% set staff = [('admin_home','Overview'),('admin_groups','Groups'),('admin_students','Students'),('admin_payments','Payments'),('admin_private','Private Sessions'),('admin_followups','Follow-ups'),('admin_placement','Placement test'),('admin_levels','Levels & exams'),('admin_offers','Offers & prices'),('admin_integrations','Zoom & WhatsApp'),('admin_automation','Automation')] %}
+  {% set staff = [('admin_home','Overview'),('admin_groups','Groups'),('admin_instructors','Instructors'),('admin_students','Students'),('admin_payments','Payments'),('admin_private','Private Sessions'),('admin_followups','Follow-ups'),('admin_placement','Placement test'),('admin_levels','Levels & exams'),('admin_offers','Offers & prices'),('admin_integrations','Zoom & WhatsApp'),('admin_automation','Automation')] %}
   {% if me.role == 'owner' %}{% set staff = staff + [('admin_users','Staff')] %}{% endif %}
   {% set nav = {
    'owner': staff, 'admin': staff,

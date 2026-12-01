@@ -65,7 +65,7 @@ def test_every_page_renders(env, lang):
     o = client(app, "mousa@test.local", lang)
     for u in ["/admin", "/admin/groups", "/admin/groups?ct=kids", "/admin/groups/%d" % g, "/admin/students?ct=business&mode=online",
               "/admin/students/%d" % info["students"][0], "/admin/placement", "/admin/levels", "/admin/offers", "/admin/integrations",
-              "/admin/users", "/admin/automation", "/admin/levels/7/exam", "/notifications", "/placement"]:
+              "/admin/instructors", "/admin/users", "/admin/automation", "/admin/levels/7/exam", "/notifications", "/placement"]:
         assert o.get(u).status_code == 200, u
     t = client(app, "sara@test.local", lang)
     assert t.get("/teacher/groups/%d" % g).status_code == 200
@@ -98,3 +98,21 @@ def test_no_telegram_anywhere():
 def test_arabic_covers_ui_keys(env):
     keys = open("/tmp/allkeys.txt").read().split("\n") if os.path.exists("/tmp/allkeys.txt") else []
     assert all(k in AR for k in keys)
+
+
+def test_teacher_sees_no_contact_or_pay(env):
+    app, info = env
+    t = client(app, "sara@test.local")
+    html = t.get("/teacher/groups/%d" % info["group"]).get_data(as_text=True)
+    assert "01011111111" not in html and "ahmed@test.local" not in html
+
+
+def test_admin_dashboard_and_stepwise_placement(env):
+    app, info = env
+    o = client(app, "mousa@test.local", "en")
+    h = o.get("/admin").get_data(as_text=True)
+    assert "Instructor" in h
+    p = client(app, "ahmed@test.local", "en")
+    r = p.get("/placement")
+    assert r.status_code == 200
+    assert p.get("/placement?s=2").status_code in (200, 302)

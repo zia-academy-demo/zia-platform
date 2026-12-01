@@ -5,7 +5,7 @@
 {% if live and live.join_url %}<div class="livebox"><div><b>{{ _('Your class is live') }}</b><div class="small">{{ live.start_time }}</div></div><a class="btn" href="{{ live.join_url }}" target="_blank" rel="noopener">{{ _('Join class') }}</a></div>{% endif %}
 {% if exam and not exam.done %}<div class="livebox"><div><b>{{ _('Your level exam is open') }}</b></div><a class="btn" href="{{ url_for('student_exam', sid=exam.id) }}">{{ _('Start exam') }}</a></div>{% endif %}
 {% if new_mat %}<div class="flash ok">{{ _('New materials') }}: {% for m_ in new_mat %}{{ m_.title }}{{ ', ' if not loop.last }}{% endfor %} · <a href="{{ url_for('student_materials') }}">{{ _('Open') }}</a></div>{% endif %}
-{% if attempt and stage != 'placed' %}<div class="card"><h3>{{ _('Placement test') }}</h3><p>{{ _('Your score') }}: <b>{{ attempt.correct }}/{{ attempt.total }}</b>. {{ _('The academy will contact you for a short Zoom chat, then add you to a group.') }}</p></div>
+{% if attempt and stage != 'placed' %}<div class="card"><h3>{{ _('Placement test') }}</h3><p>{{ _('Your score') }}: <b>{{ attempt.correct }}/{{ attempt.total }}</b>. {{ _('The academy will contact you for a short chat with an instructor, then add you to a group.') }}</p></div>
 {% elif not attempt and not e %}<div class="card"><p>{{ _('Take the placement test so we can find your level.') }}</p><a class="btn primary" href="{{ url_for('placement') }}">{{ _('Start the placement test') }}</a></div>{% endif %}
 {% if e %}<div class="card"><div class="muted">{{ _('Current level') }}</div><h2>{{ lvl(e.lnum) }}</h2>
 <div class="bar levelbar"><i style="width: {{ (100*e.lnum/14)|round|int }}%"></i></div>

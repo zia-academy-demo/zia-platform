@@ -1,20 +1,24 @@
 {% extends 'base.html' %}{% block title %}{{ _('Placement test') }}{% endblock %}
 {% block body %}<h1>{{ _('Placement test') }}</h1>
-<p class="muted">{{ _('Five parts: grammar, vocabulary, reading, listening and a short essay. About 30 minutes. No dictionary.') }}</p>
 {% if preview %}<div class="flash warn">{{ _('Preview only. Students see this after they register.') }}</div>{% endif %}
-<div class="progress"><i id="pbar"></i></div>
-<form method="post" class="no-js" id="ptest">{{ m.csrf_in() }}
-{% set names = {'grammar':_('Grammar'),'vocab':_('Vocabulary'),'reading':_('Reading'),'listening':_('Listening')} %}
-{% for sec, flat, pas in sections %}
-<section class="tsec"><h2>{{ loop.index }}. {{ names[sec] }}</h2>
-{% if flat is not none %}{% for x in flat %}<fieldset class="q"><legend>{{ loop.index }}. {{ x.text }}</legend>{% for o in x.options %}<label><input type="radio" name="q{{ x.id }}" value="{{ loop.index0 }}"> {{ o }}</label>{% endfor %}</fieldset>{% endfor %}
+<div class="progress"><i id="pbar" style="width:{{ ((step+1)*100/5)|round|int }}%"></i></div>
+<form method="post" id="ptest" data-server="1">{{ m.csrf_in() }}<input type="hidden" name="s" value="{{ step }}">
+{% set titles = {'grammar':_('Grammar questions'),'vocab':_('Vocabulary questions'),'reading':_('Reading questions'),'listening':_('Listening questions')} %}
+{% if step < 4 %}{% set sec, flat, pas = sections[step] %}
+<section class="tsec on"><h2>{{ step+1 }}. {{ titles[sec] }}</h2>
+{% if flat is not none %}{% for x in flat %}<fieldset class="q"><legend>{{ loop.index }}. {{ x.text }}</legend>{% for o in x.options %}<label><input type="radio" name="q{{ x.id }}" value="{{ loop.index0 }}" {{ 'checked' if saved and saved.get(x.id|string) == loop.index0 }}> {{ o }}</label>{% endfor %}</fieldset>{% endfor %}
 {% else %}{% for p in pas %}<div class="card"><h3>{{ p.title }}</h3>
 {% if sec == 'reading' %}<div class="passage">{{ p.body }}</div>
 {% else %}<button type="button" class="btn play" data-speak="{{ p.body }}">▶ {{ _('Play the audio') }}</button>
 <details class="tx"><summary class="muted small">{{ _('Audio not working? Show the text') }}</summary><div class="passage">{{ p.body }}</div></details>{% endif %}
-{% for x in p.qs %}<fieldset class="q"><legend>{{ loop.index }}. {{ x.text }}</legend>{% for o in x.options %}<label><input type="radio" name="q{{ x.id }}" value="{{ loop.index0 }}"> {{ o }}</label>{% endfor %}</fieldset>{% endfor %}</div>{% endfor %}{% endif %}
-</section>{% endfor %}
-<section class="tsec"><h2>5. {{ _('Writing') }}</h2><div class="passage">{{ prompt }}</div>
-<textarea name="essay" rows="9" maxlength="4000" style="width:100%" {{ 'disabled' if preview }}></textarea><p class="muted small">{{ _('Your essay is reviewed by an instructor. It is not scored by the computer.') }}</p></section>
-<div class="row" style="margin-top:12px"><button type="button" class="btn" data-prev>{{ _('Back') }}</button><span class="grow"></span><button type="button" class="btn primary" data-next>{{ _('Next') }}</button>{% if not preview %}<button class="btn gold" data-submit data-confirm="{{ _('Submit the test? You cannot change your answers.') }}">{{ _('Submit test') }}</button>{% endif %}</div>
+{% for x in p.qs %}<fieldset class="q"><legend>{{ loop.index }}. {{ x.text }}</legend>{% for o in x.options %}<label><input type="radio" name="q{{ x.id }}" value="{{ loop.index0 }}" {{ 'checked' if saved and saved.get(x.id|string) == loop.index0 }}> {{ o }}</label>{% endfor %}</fieldset>{% endfor %}</div>{% endfor %}{% endif %}
+</section>
+{% else %}
+<section class="tsec on"><h2>5. {{ _('Writing') }}</h2><div class="passage">{{ prompt }}</div>
+<textarea name="essay" rows="9" maxlength="4000" style="width:100%" {{ 'disabled' if preview }}></textarea></section>
+{% endif %}
+<div class="row" style="margin-top:12px">{% if step > 0 %}<button class="btn" name="go" value="back" formnovalidate>{{ _('Back') }}</button>{% endif %}<span class="grow"></span>
+{% if preview %}{% if step < 4 %}<a class="btn primary" href="{{ url_for('placement', s=step+1) }}">{{ _('Next') }}</a>{% endif %}
+{% elif step < 4 %}<button class="btn primary" name="go" value="next">{{ _('Next') }}</button>
+{% else %}<button class="btn gold" name="go" value="submit" data-confirm="{{ _('Submit the test? You cannot change your answers.') }}">{{ _('Submit test') }}</button>{% endif %}</div>
 </form>{% endblock %}

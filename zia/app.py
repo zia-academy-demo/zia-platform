@@ -228,7 +228,9 @@ def register(app):
     def index():
         if g.user:
             return redirect(url_for(HOME[g.user["role"]]))
-        return render_template("public/home.html", levels=q("SELECT * FROM levels ORDER BY number"))
+        rdir = os.path.join(app.static_folder, "reviews")
+        reviews = sorted(f for f in os.listdir(rdir) if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))) if os.path.isdir(rdir) else []
+        return render_template("public/home.html", levels=q("SELECT * FROM levels ORDER BY number"), stages=C.STAGES, reviews=reviews)
 
     @app.route("/lang/<code>")
     def set_lang(code):
@@ -318,7 +320,7 @@ def register(app):
             ex("INSERT INTO students(user_id,course_type,mode,format) VALUES(?,?,?,?)",
                (uid, ct, mode, "private" if f.get("format") == "private" else "group"))
             S.notify_staff(get_db(), "registered", "New client registered: %s (%s).", args=(name, phone or email),
-                           link="/admin/students/%d" % uid, dedupe="reg-u%d" % uid)
+                           link="/admin/students/%d" % uid, dedupe="reg-u%d" % uid, admins_first=True)
             audit(uid, "registered")
             commit()
             start_session(q("SELECT * FROM users WHERE id=?", (uid,), one=True))
@@ -400,28 +402,52 @@ def register(app):
                 sections.append((sec, qs, None))
         return sections
 
+    PT_STEPS = ("grammar", "vocab", "reading", "listening", "writing")
+
     @app.route("/placement", methods=["GET", "POST"])
     def placement():
         if not g.user:
             return redirect(url_for("register_student"))
+        items = placement_items()
         if g.user["role"] != "student":
-            return render_template("placement.html", sections=placement_items(), prompt=C.ESSAY_PROMPT, preview=True)
+            step = max(0, min(4, to_int(request.args.get("s"))))
+            return render_template("placement.html", sections=items, step=step, steps=PT_STEPS, prompt=C.ESSAY_PROMPT, preview=True)
         if g.user["must_change_password"]:
             return redirect(url_for("password"))
         prev = S.placement_attempt_for(get_db(), g.user["id"])
         if prev:
             lv = q("SELECT * FROM levels WHERE number=?", (prev["suggested_level"],), one=True)
             return render_template("placement_result.html", a=prev, lv=lv)
+        saved = session.get("pt", {})
         if request.method == "POST":
-            answers = {}
-            for sec, flat, pas in placement_items():
+            step = max(0, min(4, to_int(request.form.get("s"))))
+            if step < 4:
+                sec, flat, pas = items[step]
                 for x in (flat if flat is not None else [x for p in pas for x in p["qs"]]):
-                    answers[str(x["id"])] = to_int(request.form.get("q%d" % x["id"]), -1)
+                    v = to_int(request.form.get("q%d" % x["id"]), -1)
+                    if v >= 0:
+                        saved[str(x["id"])] = v
+                session["pt"] = saved
+            go = request.form.get("go", "next")
+            if go == "back":
+                return redirect(url_for("placement", s=max(0, step - 1)))
+            if go == "next" and step < 4:
+                return redirect(url_for("placement", s=step + 1))
+            answers = {}
+            for sec, flat, pas in items:
+                for x in (flat if flat is not None else [x for p in pas for x in p["qs"]]):
+                    answers[str(x["id"])] = saved.get(str(x["id"]), -1)
             essay = clean(request.form.get("essay"), 4000)
             S.save_placement(get_db(), g.user["id"], answers, essay)
+            audit(g.user["id"], "placement_done")
             commit()
+            session.pop("pt", None)
             return redirect(url_for("placement"))
-        return render_template("placement.html", sections=placement_items(), prompt=C.ESSAY_PROMPT, preview=False)
+        step = max(0, min(4, to_int(request.args.get("s"))))
+        if step == 0 and not q("SELECT 1 FROM audit WHERE user_id=? AND action='placement_started'", (g.user["id"],), one=True):
+            audit(g.user["id"], "placement_started")
+            commit()
+        return render_template("placement.html", sections=items, step=step, steps=PT_STEPS, prompt=C.ESSAY_PROMPT, preview=False, saved=saved)
 
     # ---------- files ----------
     @app.route("/files/material/<int:mid>")
@@ -483,22 +509,66 @@ def register(app):
             args.append("%" + course + "%")
         return q(sql + " ORDER BY u.created_at DESC, u.name", args)
 
+    JOURNEY = ["Account only", "Viewed the details", "Started the test", "Finished the test", "Instructor chat done", "In a group"]
+
+    def journey_rows(limit=60):
+        rows = []
+        for r in q("""SELECT u.id, u.name, u.created_at, s.stage, s.course_type, s.mode,
+                      (SELECT MAX(at) FROM audit a WHERE a.user_id=u.id) last_at,
+                      EXISTS(SELECT 1 FROM audit a WHERE a.user_id=u.id AND a.action='viewed_course') viewed,
+                      EXISTS(SELECT 1 FROM audit a WHERE a.user_id=u.id AND a.action='placement_started') started
+                      FROM users u JOIN students s ON s.user_id=u.id WHERE u.role='student'
+                      ORDER BY COALESCE((SELECT MAX(at) FROM audit a WHERE a.user_id=u.id), u.created_at) DESC LIMIT ?""", (limit,)):
+            d = dict(r)
+            d["step"] = {"placed": 5, "interviewed": 4, "tested": 3}.get(r["stage"], 2 if r["started"] else (1 if r["viewed"] else 0))
+            d["label"] = JOURNEY[d["step"]]
+            rows.append(d)
+        return rows
+
+    def instructor_rows():
+        rows = []
+        for t in q("SELECT id, name FROM users WHERE role='teacher' AND active=1 ORDER BY name"):
+            c = q("SELECT COUNT(*) c FROM groups WHERE teacher_id=? AND status IN ('forming','active')", (t["id"],), one=True)["c"]
+            rows.append(dict(id=t["id"], name=t["name"], groups=c))
+        return rows
+
     @app.route("/admin")
     @need("admin")
     def admin_home():
-        db = get_db()
+        one = lambda sql, a=(): q(sql, a, one=True)["c"]
         k = dict(
-            new_week=q("SELECT COUNT(*) c FROM students s JOIN users u ON u.id=s.user_id WHERE u.created_at>=datetime('now','-7 days')", one=True)["c"],
-            to_test=q("SELECT COUNT(*) c FROM students WHERE stage='registered' AND status='active'", one=True)["c"],
-            to_chat=q("SELECT COUNT(*) c FROM students WHERE stage='tested' AND status='active'", one=True)["c"],
-            to_group=q("SELECT COUNT(*) c FROM students WHERE stage='interviewed' AND status='active'", one=True)["c"],
-            in_groups=q("SELECT COUNT(DISTINCT student_id) c FROM enrollments WHERE status='active'", one=True)["c"],
-            groups=q("SELECT COUNT(*) c FROM groups WHERE status IN ('forming','active')", one=True)["c"],
-            absences=q("SELECT COUNT(*) c FROM attendance WHERE status='absent' AND marked_at>=datetime('now','-1 day')", one=True)["c"],
-            pending_pay=q("SELECT COUNT(*) c FROM payments WHERE status='pending'", one=True)["c"])
-        recent = student_rows()[:8]
+            students=one("SELECT COUNT(*) c FROM students"),
+            groups=one("SELECT COUNT(*) c FROM groups WHERE status IN ('forming','active')"),
+            instructors=one("SELECT COUNT(*) c FROM users WHERE role='teacher' AND active=1"),
+            in_groups=one("SELECT COUNT(DISTINCT student_id) c FROM enrollments WHERE status='active'"),
+            to_test=one("SELECT COUNT(*) c FROM students WHERE stage='registered' AND status='active'"),
+            to_chat=one("SELECT COUNT(*) c FROM students WHERE stage='tested' AND status='active'"),
+            to_group=one("SELECT COUNT(*) c FROM students WHERE stage='interviewed' AND status='active'"),
+            absences=one("SELECT COUNT(*) c FROM attendance WHERE status='absent' AND marked_at>=datetime('now','-1 day')"),
+            pending_pay=one("SELECT COUNT(*) c FROM payments WHERE status='pending'"),
+            paid_month=q("SELECT COALESCE(SUM(amount),0) c FROM payments WHERE status='approved' AND substr(paid_at,1,7)=?", (S.today().strftime("%Y-%m"),), one=True)["c"],
+            t_registered=one("SELECT COUNT(*) c FROM users WHERE role='student' AND date(created_at)=date('now')"),
+            t_viewed=one("SELECT COUNT(DISTINCT user_id) c FROM audit WHERE action='viewed_course' AND date(at)=date('now')"),
+            t_started=one("SELECT COUNT(DISTINCT user_id) c FROM audit WHERE action='placement_started' AND date(at)=date('now')"),
+            t_finished=one("SELECT COUNT(DISTINCT user_id) c FROM audit WHERE action='placement_done' AND date(at)=date('now')"),
+            t_booked=one("SELECT COUNT(*) c FROM enrollments WHERE date(created_at)=date('now')"),
+            bookings=one("SELECT COUNT(*) c FROM enrollments WHERE status IN ('active','pending_payment','waitlist')"))
         alerts = q("SELECT * FROM messages WHERE student_id=? ORDER BY id DESC LIMIT 6", (g.user["id"],))
-        return render_template("admin/home.html", k=k, recent=recent, alerts=alerts)
+        return render_template("admin/home.html", k=k, journey=journey_rows(), instructors=instructor_rows(), alerts=alerts)
+
+    @app.route("/admin/instructors")
+    @app.route("/admin/instructors/<int:tid>")
+    @need("admin")
+    def admin_instructors(tid=None):
+        ins = instructor_rows()
+        sel = next((i for i in ins if i["id"] == tid), None)
+        gl = []
+        if sel:
+            for r in q("""SELECT g.*, l.number lnum FROM groups g JOIN levels l ON l.id=g.level_id WHERE g.teacher_id=? AND g.status!='cancelled' ORDER BY g.status='completed', g.start_date""", (tid,)):
+                held = S.held_count(get_db(), r["id"])
+                last = q("SELECT MAX(date) d FROM sessions WHERE group_id=?", (r["id"],), one=True)["d"]
+                gl.append(dict(r, held=held, cur=min(held + 1, 10) if r["status"] != "completed" else 10, end=last))
+        return render_template("admin/instructors.html", ins=ins, sel=sel, groups=gl)
 
     @app.route("/admin/groups")
     @need("admin")
@@ -1027,13 +1097,13 @@ def register(app):
             for r in q("SELECT id FROM levels"):
                 p = request.form.get("price%d" % r["id"])
                 if p is not None and to_int(p, -1) >= 0:
-                    ex("UPDATE levels SET price=?, name_en=?, name_ar=? WHERE id=?",
-                       (to_int(p), clean(request.form.get("en%d" % r["id"]), 60) or "Level", clean(request.form.get("ar%d" % r["id"]), 60) or "مستوى", r["id"]))
+                    ex("UPDATE levels SET price=?, name_en=? WHERE id=?",
+                       (to_int(p), clean(request.form.get("en%d" % r["id"]), 60) or "Level", r["id"]))
             commit()
             flash_(tr(g.lang, "Saved."))
             return redirect(url_for("admin_levels"))
         counts = {r["level_id"]: r["c"] for r in q("SELECT e.level_id, COUNT(*) c FROM exam_questions x JOIN exams e ON e.id=x.exam_id GROUP BY e.level_id")}
-        return render_template("admin/levels.html", levels=q("SELECT * FROM levels ORDER BY number"), counts=counts)
+        return render_template("admin/levels.html", levels=q("SELECT * FROM levels ORDER BY number"), counts=counts, stages=C.STAGES)
 
     @app.route("/admin/offers", methods=["GET", "POST"])
     @need("admin")
@@ -1165,7 +1235,11 @@ def register(app):
     @app.route("/management")
     @need("management", "admin")
     def management_dashboard():
-        return render_template("management/dashboard.html", k=S.kpis(get_db()))
+        one = lambda sql: q(sql, one=True)["c"]
+        tot = dict(students=one("SELECT COUNT(*) c FROM students"),
+                   instructors=one("SELECT COUNT(*) c FROM users WHERE role='teacher' AND active=1"),
+                   groups=one("SELECT COUNT(*) c FROM groups WHERE status IN ('forming','active')"))
+        return render_template("management/dashboard.html", k=S.kpis(get_db()), tot=tot, instructors=instructor_rows())
 
     @app.route("/management/payments")
     @need("management", "admin")
@@ -1220,6 +1294,11 @@ def register(app):
             d = dict(m)
             d.update(S.attendance_stats(db, m["id"], gr["id"]))
             d["pay"] = S.payment_state(db, m["eid"])
+            st_ = q("SELECT s.level_id, l.number lnum FROM students s LEFT JOIN levels l ON l.id=s.level_id WHERE s.user_id=?", (m["id"],), one=True)
+            d["lnum"] = st_["lnum"] if st_ else None
+            if g.user["role"] == "teacher":
+                for k_ in ("phone", "email", "pay", "password_hash"):
+                    d.pop(k_, None)
             a = q("SELECT status FROM attendance WHERE session_id=? AND student_id=?", (cur["id"], m["id"]), one=True) if cur else None
             d["mark"] = a["status"] if a else ""
             if cur and cur["kind"] == "exam":
@@ -1230,6 +1309,23 @@ def register(app):
         return render_template(template, g_=gr, sessions=sessions, cur=cur, members=mem, zoom_ok=zoom.configured(db),
                                exam_ready=bool(exam and q("SELECT 1 FROM exam_questions WHERE exam_id=?", (exam["id"],), one=True)),
                                materials=q("SELECT * FROM materials WHERE group_id=? ORDER BY created_at DESC", (gr["id"],)), **extra)
+
+    @app.route("/teacher/groups/<int:gid>/message", methods=["POST"])
+    @need("teacher", "admin")
+    def teacher_message(gid):
+        gr = q("SELECT * FROM groups WHERE id=?", (gid,), one=True)
+        if not gr or (g.user["role"] == "teacher" and gr["teacher_id"] != g.user["id"]):
+            abort(403)
+        body = clean(request.form.get("body"), 600)
+        if body:
+            sid_ = to_int(request.form.get("student"))
+            for m_ in S.members(get_db(), gid):
+                if not sid_ or sid_ == m_["id"]:
+                    S.send_message(get_db(), m_["id"], "note", tr(m_["lang"], "Message from your instructor %s:") % g.user["name"] + " " + body)
+            audit(g.user["id"], "teacher_message", str(gid))
+            commit()
+            flash_(tr(g.lang, "Message sent."))
+        return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gid))
 
     @app.route("/teacher/attendance/<int:sid>", methods=["POST"])
     @need("teacher", "admin")
@@ -1319,6 +1415,8 @@ def register(app):
     @app.route("/student")
     @need("student")
     def student_course():
+        audit(g.user["id"], "viewed_course")
+        commit()
         e = my_enrollment()
         st = q("SELECT s.*, l.number lnum FROM students s LEFT JOIN levels l ON l.id=s.level_id WHERE user_id=?", (g.user["id"],), one=True)
         att = nxt = live = exam = None

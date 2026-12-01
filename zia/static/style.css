@@ -133,3 +133,13 @@ h1{font-weight:800;color:var(--p2)}
 .livebox{background:linear-gradient(135deg,var(--p),#a3204a);color:#fff;border-radius:18px;padding:16px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.livebox .btn{background:var(--gold);color:#3b2a00;border-color:var(--gold);font-weight:700}
 @media (max-width:900px){.hero .in{grid-template-columns:1fr;padding:38px 16px 44px}.hero .art{min-height:300px}.pub-top nav{display:none}.sec{padding:36px 16px}.pub-top .in{gap:8px}}
 @media (max-width:520px){.logo-img{height:36px}.hero .art{min-height:260px}.float.a{width:92%}.float.b{width:80%}.pub-top .btn{padding:7px 12px;font-size:14px}}
+
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;border-top:5px solid var(--p)}
+.stg b{font-family:Cairo;font-size:22px;color:var(--p2)}.stg .subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.stg .subs span{background:var(--pl);border-radius:99px;padding:3px 10px;font-size:13px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.reviews img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.fc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.fc h3{margin:.1em 0 .4em;color:var(--p2)}.fc p{margin:0;font-size:15px;line-height:1.8}
+.fc.on{border-top:5px solid var(--p)}.fc.off{border-top:5px solid var(--gold)}.follow .fa,.follow p.fa{line-height:1.9}
+tr.stagehead td{background:var(--pl);padding:8px 12px}tr.sub td:first-child{padding-inline-start:26px}
+.stats.mini{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.badge.j0{background:#eee}.badge.j1{background:#f1d7e1}.badge.j2{background:#f2cb05;color:#3b2a00}.badge.j3{background:#f2bdd0}.badge.j4{background:#d9b400;color:#fff}.badge.j5{background:#7e1337;color:#fff}
