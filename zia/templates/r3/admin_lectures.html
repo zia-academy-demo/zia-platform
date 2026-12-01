@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block body %}<h1>{{ _('Free lectures & material links') }}</h1>
+<div class="card"><h3>{{ _('Free recorded lectures') }}</h3>
+<p class="muted small">{{ _('The student sees these before booking the one-to-one meeting.') }}</p>
+{% for x in rows %}<div class="li row"><span>{{ x.title }} <small class="muted" dir="ltr">{{ x.url }}</small></span><span class="grow"></span>
+<form method="post">{{ m.csrf_in() }}<input type="hidden" name="act" value="del"><input type="hidden" name="id" value="{{ x.id }}"><button class="btn small">{{ _('Delete') }}</button></form></div>{% else %}<p class="muted">{{ _('Nothing yet.') }}</p>{% endfor %}
+<form method="post" class="row gap" style="margin-top:10px">{{ m.csrf_in() }}<input type="hidden" name="act" value="add">
+<input name="title" placeholder="{{ _('Title') }}" required maxlength="120"><input name="url" placeholder="https://" dir="ltr" required style="min-width:240px"><button class="btn primary">{{ _('Add') }}</button></form></div>
+<div class="card"><h3>{{ _('Fixed material links') }}</h3>
+<p class="muted small">{{ _('These links appear in the feedback form the instructor sends after the one-to-one meeting.') }}</p>
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="act" value="links">
+<textarea name="links" rows="5" dir="ltr" placeholder="https://...">{% if links %}{{ links }}{% endif %}</textarea><button class="btn primary">{{ _('Save') }}</button></form></div>{% endblock %}

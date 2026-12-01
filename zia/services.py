@@ -416,6 +416,8 @@ def run_checks(db, at=None):
                 out["exams"] += 1
             except ValueError:
                 pass
+    from . import r3
+    out["intro_reminders"] = r3.reminders(db, at)
     return out
 
 

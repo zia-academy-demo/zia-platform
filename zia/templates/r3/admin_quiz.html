@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block body %}<h1>{{ _('Session quiz questions') }}</h1>
+<p class="muted">{{ _('Upload the questions of each level and each session. Multiple choice and listening are corrected automatically. Writing is corrected by the instructor. Speaking: the student records their voice.') }}</p>
+<div class="card"><form method="get" class="row gap"><label>{{ _('Level') }}<select name="level" data-autosubmit>{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if l.id==lv }}>{{ l.name_en }}</option>{% endfor %}</select></label>
+<label>{{ _('Session') }}<select name="no" data-autosubmit>{% for n in range(1,11) %}<option value="{{ n }}" {{ 'selected' if n==no }}>#{{ n }}{% if counts.get(n) %} · {{ counts[n] }}{% endif %}</option>{% endfor %}</select></label></form></div>
+<div class="card"><h3>{{ _('Questions in this session') }}</h3>
+{% for x in qs %}<div class="li" style="border-bottom:1px solid var(--line);padding:10px 0"><div class="row gap"><span class="badge">{{ x.kind }}</span><b>{{ loop.index }}. {{ x.text }}</b><span class="grow"></span><span class="muted small">{{ x.points }} {{ _('points') }}</span>
+<form method="post">{{ m.csrf_in() }}<input type="hidden" name="act" value="del"><input type="hidden" name="id" value="{{ x.id }}"><input type="hidden" name="level" value="{{ lv }}"><input type="hidden" name="no" value="{{ no }}"><button class="btn small">{{ _('Delete') }}</button></form></div>
+{% if x.opts %}<div class="small">{% for o in x.opts %}<span class="badge {{ 'b-present' if loop.index0==x.answer }}">{{ loop.index }}. {{ o }}</span> {% endfor %}</div>{% endif %}
+{% if x.audio %}<audio controls src="{{ url_for('file_quiz_audio', qid=x.id) }}" style="width:100%;max-width:360px"></audio>{% endif %}</div>
+{% else %}<p class="muted">{{ _('No questions yet for this session.') }}</p>{% endfor %}</div>
+<div class="card"><h3>{{ _('Add a question') }}</h3>
+<form method="post" enctype="multipart/form-data" class="stack">{{ m.csrf_in() }}<input type="hidden" name="level" value="{{ lv }}"><input type="hidden" name="no" value="{{ no }}">
+<div class="grid2"><label>{{ _('Type') }}<select name="kind"><option value="mcq">{{ _('Multiple choice') }}</option><option value="listening">{{ _('Listening') }}</option><option value="writing">{{ _('Writing') }}</option><option value="speaking">{{ _('Speaking') }}</option></select></label>
+<label>{{ _('Points') }}<input type="number" name="points" value="1" min="1" max="37"></label></div>
+<label>{{ _('Question') }}<textarea name="text" rows="2" required maxlength="1500"></textarea></label>
+<label>{{ _('Options, one per line (multiple choice and listening)') }}<textarea name="options" rows="4" placeholder="go&#10;goes&#10;going"></textarea></label>
+<label>{{ _('Correct option number') }}<input type="number" name="answer" value="1" min="1" max="6"></label>
+<label>{{ _('Audio file (listening)') }}<input type="file" name="audio" accept="audio/*"></label>
+<button class="btn primary">{{ _('Add') }}</button></form></div>{% endblock %}

@@ -3,7 +3,7 @@ import os
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -105,6 +105,29 @@ CREATE TABLE IF NOT EXISTS messages(
   status TEXT NOT NULL DEFAULT 'unread', error TEXT DEFAULT '', created_at TEXT NOT NULL DEFAULT (datetime('now')),
   read_at TEXT, wa_status TEXT DEFAULT '');
 CREATE UNIQUE INDEX IF NOT EXISTS msg_dedupe ON messages(student_id, dedupe) WHERE dedupe IS NOT NULL;
+CREATE TABLE IF NOT EXISTS free_lectures(
+  id INTEGER PRIMARY KEY, title TEXT NOT NULL, url TEXT NOT NULL, position INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS intro_requests(
+  id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, slots TEXT NOT NULL DEFAULT '[]',
+  status TEXT NOT NULL DEFAULT 'requested' CHECK(status IN ('requested','assigned','scheduled','done')),
+  chosen TEXT DEFAULT '', instructor_id INTEGER REFERENCES users(id), join_url TEXT DEFAULT '', feedback TEXT DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')), done_at TEXT);
+CREATE TABLE IF NOT EXISTS session_material(
+  session_id INTEGER PRIMARY KEY REFERENCES sessions(id) ON DELETE CASCADE, recording_url TEXT DEFAULT '', material_url TEXT DEFAULT '',
+  task_released INTEGER NOT NULL DEFAULT 0, released_at TEXT);
+CREATE TABLE IF NOT EXISTS quiz_questions(
+  id INTEGER PRIMARY KEY, level_id INTEGER NOT NULL REFERENCES levels(id) ON DELETE CASCADE, session_number INTEGER NOT NULL,
+  position INTEGER NOT NULL DEFAULT 0, kind TEXT NOT NULL CHECK(kind IN ('mcq','listening','writing','speaking')),
+  text TEXT NOT NULL, options TEXT NOT NULL DEFAULT '[]', answer INTEGER NOT NULL DEFAULT 0, points INTEGER NOT NULL DEFAULT 1,
+  audio TEXT DEFAULT '');
+CREATE TABLE IF NOT EXISTS quiz_answers(
+  id INTEGER PRIMARY KEY, question_id INTEGER NOT NULL REFERENCES quiz_questions(id) ON DELETE CASCADE,
+  student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, session_id INTEGER NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+  choice INTEGER, text TEXT DEFAULT '', audio TEXT DEFAULT '', points REAL, graded INTEGER NOT NULL DEFAULT 0,
+  submitted_at TEXT NOT NULL DEFAULT (datetime('now')), UNIQUE(question_id, student_id, session_id));
+CREATE TABLE IF NOT EXISTS score_sheets(
+  student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+  commitment REAL, interaction REAL, home_tracker REAL, presentation REAL, certified_at TEXT, PRIMARY KEY(student_id, group_id));
 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS login_attempts(id INTEGER PRIMARY KEY, email TEXT, ip TEXT, at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY, user_id INTEGER, action TEXT NOT NULL, detail TEXT DEFAULT '',

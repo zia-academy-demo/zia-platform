@@ -621,6 +621,137 @@ Started the test ||| بدأ الاختبار
 Finished the test ||| خلّص الاختبار
 Instructor chat done ||| خلّص المحادثة مع المدرس
 In a group ||| في جروب
+Answer ||| الإجابة
+Answer the questions of this session. The result appears right after you submit. ||| جاوب على أسئلة الحصة دي. النتيجة بتظهر على طول بعد ما تبعت.
+Assigned ||| متعين
+Assign ||| تعيين
+Audio file (listening) ||| ملف صوتي (استماع)
+Before your group ||| قبل ما تدخل مجموعة
+Book my meeting ||| احجز ميعادي
+Book my one-to-one meeting ||| احجز اجتماعك الفردي
+Certificate ||| الشهادة
+Choose a day ||| اختار يوم
+Choose a slot and an instructor. ||| اختار ميعاد ومدرس.
+Commitment ||| الالتزام
+Confirmed time ||| الميعاد المؤكد
+Correct answers ||| تصحيح الإجابات
+Correct option number ||| رقم الإجابة الصح
+Correct the written and speaking answers ||| صحّح إجابات الكتابة والتحدث
+Corrected ||| مصححة
+Day ||| اليوم
+Done ||| تم
+Download the certificate ||| نزّل الشهادة
+Every student is scored out of 100. Attendance and the written test fill in automatically; type the rest. The certificate is issued automatically when the total is a pass and every part is filled. ||| كل طالب بيتقيّم من 100. الحضور والامتحان التحريري بيتحسبوا لوحدهم، والباقي تكتبه بنفسك. الشهادة بتطلع لوحدها لما المجموع يبقى ناجح وكل الأجزاء مكتملة.
+Feedback form ||| فورم التقييم
+Feedback from your instructor ||| تقييم المدرس
+Feedback sent to the student. ||| التقييم اتبعت للطالب.
+Fill the title and a link starting with http. ||| اكتب العنوان ولينك يبدأ بـ http.
+Fixed material links ||| لينكات المواد الثابتة
+Free lectures & material links ||| المحاضرات المجانية ولينكات المواد
+Free recorded lectures ||| محاضرات مسجلة مجانية
+Grade ||| التقدير
+Home tracker ||| متابعة البيت
+Interaction ||| التفاعل
+Intro meetings ||| اجتماعات التعريف
+Join the meeting ||| ادخل الاجتماع
+Microphone permission was refused. Upload an audio file instead. ||| المتصفح رفض إذن المايك. ارفع ملف صوتي بدل التسجيل.
+No material for this session. ||| مفيش مادة للحصة دي.
+No meetings assigned to you yet. ||| مفيش اجتماعات متعينة لك لسه.
+No questions yet for this session. ||| مفيش أسئلة للحصة دي لسه.
+No recording ||| مفيش تسجيل
+No recording for this session. ||| مفيش تسجيل للحصة دي.
+No requests yet. ||| مفيش طلبات لسه.
+No task for this session. ||| مفيش واجب للحصة دي.
+Not complete ||| لسه مكتملش
+Nothing to correct in this session. ||| مفيش حاجة محتاجة تصحيح في الحصة دي.
+Nothing yet. ||| مفيش حاجة لسه.
+One-to-one meeting ||| اجتماع فردي
+Open the material ||| افتح المادة
+Options, one per line (multiple choice and listening) ||| الاختيارات، كل واحد في سطر (اختيار من متعدد واستماع)
+Or upload an audio file ||| أو ارفع ملف صوتي
+Our material ||| موادنا
+Our material links are added automatically ||| لينكات المواد بتتضاف لوحدها
+Paste links that start with http. ||| الصق لينكات تبدأ بـ http.
+Paste the meeting link ||| الصق لينك الاجتماع
+Pick 3 time slots on 3 different days ||| اختار 3 مواعيد في 3 أيام مختلفة
+Pick 3 time slots on 3 different days. ||| اختار 3 مواعيد في 3 أيام مختلفة.
+Presentation ||| العرض التقديمي
+Questions in this session ||| أسئلة الحصة دي
+Quiz results ||| نتايج الكويزات
+Record again ||| سجّل تاني
+Record my answer ||| سجّل إجابتي
+Recording… ||| جاري التسجيل…
+Requested ||| مطلوب
+Save and send to the students ||| احفظ وابعت للطلاب
+Save the corrections ||| احفظ التصحيح
+Save the scores ||| احفظ الدرجات
+Saved and sent to the students. ||| اتحفظ واتبعث للطلاب.
+Saved. The students do not see it until you tick the box. ||| اتحفظ. الطلاب مش هيشوفوه غير لما تعلّم على المربع.
+Score sheet ||| كشف الدرجات
+Score sheet & certificates ||| كشف الدرجات والشهادات
+See my answers ||| شوف إجاباتي
+Send my request ||| ابعت طلبي
+Send the feedback ||| ابعت التقييم
+Send the link ||| ابعت اللينك
+Send the meeting link to the student, then fill the feedback after the meeting. The academy sends you a reminder the day before and half an hour before. ||| ابعت لينك الاجتماع للطالب، وبعد الاجتماع اكتب التقييم. الأكاديمية هتفكرك قبلها بيوم وقبلها بنص ساعة.
+Sent feedback ||| التقييم اللي اتبعت
+Sent. The academy will contact you to confirm the time. ||| اتبعت. الأكاديمية هتتواصل معاك لتأكيد الميعاد.
+Session content ||| محتوى الحصص
+Session material and task ||| مادة الحصة والواجب
+Session material link ||| لينك مادة الحصة
+Session quiz questions ||| أسئلة كويز الحصة
+Session recording link ||| لينك تسجيل الحصة
+Session task ||| واجب الحصة
+Speaking ||| التحدث
+Start the task ||| ابدأ الواجب
+Stop ||| وقف
+Strengths and weaknesses ||| نقاط القوة والضعف
+Students ask for a one-to-one meeting and pick 3 slots. Choose a slot and the instructor, and the instructor gets a notification to send the Zoom link. ||| الطالب بيطلب اجتماع فردي وبيختار 3 مواعيد. اختار ميعاد ومدرس، والمدرس هيوصله إشعار يبعت فيه لينك الزوم.
+Submit the task ||| ابعت الواجب
+Submit the task? You cannot change your answers. ||| تبعث الواجب؟ مش هتقدر تغيّر إجاباتك.
+Submitted. Your result is below. ||| اتبعت. نتيجتك تحت.
+The academy will contact you to confirm one of them, then an instructor sends you the meeting link. ||| الأكاديمية هتتواصل معاك تأكد واحد منهم، وبعدها المدرس هيبعتلك لينك الاجتماع.
+The instructor has not shared the content of this session yet. ||| المدرس لسه مابعتش محتوى الحصة دي.
+The lectures will be uploaded soon. ||| المحاضرات هتترفع قريب.
+The link was sent to the student. ||| اللينك اتبعت للطالب.
+The material ||| المادة
+The plan to follow ||| الخطة اللي تمشي عليها
+The recording ||| التسجيل
+The student sees these before booking the one-to-one meeting. ||| الطالب بيشوفهم قبل ما يحجز الاجتماع الفردي.
+The students see the recording, the material and the task inside the session as soon as you tick the box. ||| الطلاب بيشوفوا التسجيل والمادة والواجب جوه الحصة على طول لما تعلّم على المربع.
+The task ||| الواجب
+The task and quiz of this session are open to the students ||| واجب وكويز الحصة دي مفتوحين للطلاب
+The times you chose ||| المواعيد اللي اخترتها
+These links appear in the feedback form the instructor sends after the one-to-one meeting. ||| اللينكات دي بتظهر في فورم التقييم اللي المدرس بيبعته بعد الاجتماع الفردي.
+Total ||| المجموع
+Two free recorded lectures before your one-to-one meeting. Watch them, then pick your meeting times. ||| محاضرتين مسجلين مجانًا قبل الاجتماع الفردي. اتفرج عليهم وبعدين اختار مواعيد الاجتماع.
+Upload the questions of each level and each session. Multiple choice and listening are corrected automatically. Writing is corrected by the instructor. Speaking: the student records their voice. ||| ارفع أسئلة كل مستوى وكل حصة. الاختيار من متعدد والاستماع بيتصححوا لوحدهم. الكتابة بيصححها المدرس. التحدث: الطالب بيسجل صوته.
+Watch ||| اتفرج
+Watch the session recording ||| اتفرج على تسجيل الحصة
+Watch the two free recorded lectures, then book your one-to-one meeting with an instructor. ||| اتفرج على المحاضرتين المجانيين، وبعدين احجز اجتماعك الفردي مع مدرس.
+What to work on ||| تشتغل على إيه
+WhatsApp ||| واتساب
+Write the feedback first. ||| اكتب التقييم الأول.
+Write the question; multiple-choice needs at least 2 options. ||| اكتب السؤال؛ الاختيار من متعدد محتاج اختيارين على الأقل.
+Written test ||| الامتحان التحريري
+You submitted the task ||| انت بعت الواجب
+Your answer ||| إجابتك
+Your browser cannot record. Upload an audio file instead. ||| المتصفح بتاعك مش بيسجل. ارفع ملف صوتي بدل كده.
+Your browser could not attach the recording. Upload the file instead. ||| المتصفح ماقدرش يرفق التسجيل. ارفع الملف بدل كده.
+Your certificate is ready ||| شهادتك جاهزة
+Your recording is ready. You can listen to it or record again. ||| تسجيلك جاهز. تقدر تسمعه أو تسجل تاني.
+Your request ||| طلبك
+Your result ||| نتيجتك
+Zoom will create the meeting automatically. ||| الزوم هيعمل الاجتماع لوحده.
+answer is waiting for the instructor to correct it. ||| إجابة مستنية تصحيح المدرس.
+meeting_request ||| طلب اجتماع
+or type a time ||| أو اكتب ميعاد
+points ||| نقطة
+to correct ||| للتصحيح
+Free lectures ||| المحاضرات المجانية
+Quiz questions ||| أسئلة الكويزات
+Waiting for the instructor to correct ||| مستنية تصحيح المدرس
+Intro meetings to arrange ||| اجتماعات تعريف محتاجة ترتيب
 """
 AR = {}
 for _line in _RAW.split("\n"):

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block body %}
+<p class="small"><a href="{{ url_for('student_session', sid=s.id) }}">← {{ _('Session') }} #{{ s.number }}</a></p>
+<h1>{{ _('Session task') }} #{{ s.number }}</h1>
+{% if done and summary %}<div class="card"><h3>{{ _('Your result') }}</h3><p style="font-size:1.4rem"><b>{{ fmt(summary.score) }}/{{ fmt(summary.max) }}</b></p>
+{% if summary.pending %}<p class="muted small">{{ _('Waiting for the instructor to correct') }}: {{ summary.pending }}</p>{% endif %}</div>{% endif %}
+{% if not done %}<form method="post" enctype="multipart/form-data" class="stack">{{ m.csrf_in() }}
+{% for x in items %}<fieldset class="q"><legend>{{ loop.index }}. {{ x.text }} <span class="muted small">({{ fmt(x.points) }} {{ _('points') }})</span></legend>
+{% if x.kind in ('mcq','listening') %}{% if x.audio %}<audio controls src="{{ url_for('file_quiz_audio', qid=x.id) }}" style="width:100%;max-width:360px;margin-bottom:8px"></audio>{% endif %}
+{% for o in x.opts %}<label class="chk"><input type="radio" name="q{{ x.id }}" value="{{ loop.index0 }}" required> {{ o }}</label>{% endfor %}
+{% elif x.kind=='writing' %}<textarea name="q{{ x.id }}" rows="5" style="width:100%" required maxlength="4000"></textarea>
+{% else %}<div class="recbox" data-recording="{{ _('Recording…') }}" data-stop="{{ _('Stop') }}" data-again="{{ _('Record again') }}" data-ready="{{ _('Your recording is ready. You can listen to it or record again.') }}" data-nosupport="{{ _('Your browser cannot record. Upload an audio file instead.') }}" data-nofile="{{ _('Your browser could not attach the recording. Upload the file instead.') }}" data-denied="{{ _('Microphone permission was refused. Upload an audio file instead.') }}">
+<button type="button" class="btn gold" data-rec="rec" data-stop="{{ _('Stop') }}" data-again="{{ _('Record again') }}">{{ _('Record my answer') }}</button>
+<div class="recnote muted small"></div><audio controls hidden></audio>
+<label style="margin-top:8px">{{ _('Or upload an audio file') }}<input type="file" name="a{{ x.id }}" accept="audio/*"></label></div>{% endif %}
+</fieldset>{% endfor %}
+<button class="btn primary lg" data-confirm="{{ _('Submit the task? You cannot change your answers.') }}">{{ _('Submit the task') }}</button></form>
+{% else %}<div class="card">{% for x in items %}<div class="li" style="border-bottom:1px solid var(--line);padding:8px 0"><div><b>{{ loop.index }}. {{ x.text }}</b> <span class="muted small">{{ x.kind }}</span></div>
+{% if x.kind in ('mcq','listening') %}<div class="small">{{ _('Your answer') }}: {% if x.mine and x.mine.choice is not none and x.opts and x.mine.choice < x.opts|length %}{{ x.opts[x.mine.choice] }}{% else %}—{% endif %}{% if x.mine and x.mine.graded %} · {% if x.mine.points %}<span class="badge b-active">{{ fmt(x.mine.points) }}/{{ fmt(x.points) }}</span>{% else %}<span class="badge b-absent">0/{{ fmt(x.points) }}</span>{% endif %}{% endif %}</div>
+{% elif x.kind=='writing' %}<div class="small" style="white-space:pre-line">{{ x.mine.text if x.mine else '—' }}</div>{% if x.mine and x.mine.graded %}<div class="small"><span class="badge b-active">{{ fmt(x.mine.points) }}/{{ fmt(x.points) }}</span></div>{% endif %}
+{% else %}{% if not (x.mine and x.mine.audio) %}<div class="muted small">{{ _('No recording') }}</div>{% endif %}{% if x.mine and x.mine.audio %}<audio controls src="{{ url_for('file_answer', aid=x.mine.id) }}" style="width:100%;max-width:320px"></audio>{% endif %}{% if x.mine and x.mine.graded %}<div class="small"><span class="badge b-active">{{ fmt(x.mine.points) }}/{{ fmt(x.points) }}</span></div>{% endif %}{% endif %}</div>{% endfor %}</div>{% endif %}{% endblock %}

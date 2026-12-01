@@ -67,10 +67,18 @@ def test_every_page_renders(env, lang):
               "/admin/students/%d" % info["students"][0], "/admin/placement", "/admin/levels", "/admin/offers", "/admin/integrations",
               "/admin/instructors", "/admin/users", "/admin/automation", "/admin/levels/7/exam", "/notifications", "/placement"]:
         assert o.get(u).status_code == 200, u
+    db = connect(app.config["DATABASE"])
+    sid = q("SELECT id FROM sessions WHERE group_id=? ORDER BY number LIMIT 1", (g,), one=True, db=db)["id"]
+    lv = q("SELECT level_id FROM groups WHERE id=?", (g,), one=True, db=db)["level_id"]
+    db.close()
+    for u in ["/admin/meetings", "/admin/lectures", "/admin/quiz?level=%d&no=1" % lv, "/admin/quiz"]:
+        assert o.get(u).status_code == 200, u
     t = client(app, "sara@test.local", lang)
-    assert t.get("/teacher/groups/%d" % g).status_code == 200
+    for u in ["/teacher/groups/%d" % g, "/teacher/meetings", "/teacher/groups/%d/scores" % g, "/teacher/session/%d/grade" % sid]:
+        assert t.get(u).status_code == 200, u
     s = client(app, "ahmed@test.local", lang)
-    for u in ["/student", "/student/schedule", "/student/materials", "/notifications"]:
+    for u in ["/student", "/student/schedule", "/student/materials", "/notifications", "/student/lectures", "/student/meeting",
+              "/student/session/%d" % sid, "/student/quiz/%d" % sid]:
         assert s.get(u).status_code == 200, u
 
 

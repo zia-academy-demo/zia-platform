@@ -8,6 +8,7 @@ import threading
 import time
 from datetime import timedelta
 from functools import wraps
+from types import SimpleNamespace
 
 from flask import (Flask, abort, flash, g, make_response, redirect, render_template, request, send_from_directory,
                    session, url_for, Response)
@@ -104,7 +105,7 @@ def register(app):
         resp.headers["X-Content-Type-Options"] = "nosniff"
         resp.headers["X-Frame-Options"] = "DENY"
         resp.headers["Referrer-Policy"] = "same-origin"
-        resp.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-ancestors 'none'"
+        resp.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-ancestors 'none'"
         if request.endpoint not in ("static",):
             resp.headers["Cache-Control"] = "no-store"
         return resp
@@ -545,6 +546,7 @@ def register(app):
             to_chat=one("SELECT COUNT(*) c FROM students WHERE stage='tested' AND status='active'"),
             to_group=one("SELECT COUNT(*) c FROM students WHERE stage='interviewed' AND status='active'"),
             absences=one("SELECT COUNT(*) c FROM attendance WHERE status='absent' AND marked_at>=datetime('now','-1 day')"),
+            meetings=one("SELECT COUNT(*) c FROM intro_requests WHERE status IN ('requested','assigned')"),
             pending_pay=one("SELECT COUNT(*) c FROM payments WHERE status='pending'"),
             paid_month=q("SELECT COALESCE(SUM(amount),0) c FROM payments WHERE status='approved' AND substr(paid_at,1,7)=?", (S.today().strftime("%Y-%m"),), one=True)["c"],
             t_registered=one("SELECT COUNT(*) c FROM users WHERE role='student' AND date(created_at)=date('now')"),
@@ -1306,7 +1308,10 @@ def register(app):
                 d["oral"] = q("SELECT * FROM oral_exams WHERE session_id=? AND student_id=?", (cur["id"], m["id"]), one=True)
             mem.append(d)
         exam = S.exam_for_level(db, gr["level_id"])
-        return render_template(template, g_=gr, sessions=sessions, cur=cur, members=mem, zoom_ok=zoom.configured(db),
+        smat = q("SELECT * FROM session_material WHERE session_id=?", (cur["id"],), one=True) if cur else None
+        qsess = q("SELECT * FROM sessions WHERE group_id=? ORDER BY number", (gr["id"],))
+        qcount = q("SELECT COUNT(*) c FROM quiz_questions WHERE level_id=? AND session_number=?", (gr["level_id"], cur["number"]), one=True)["c"] if cur else 0
+        return render_template(template, g_=gr, sessions=sessions, cur=cur, members=mem, zoom_ok=zoom.configured(db), smat=smat, qcount=qcount, qsess=qsess,
                                exam_ready=bool(exam and q("SELECT 1 FROM exam_questions WHERE exam_id=?", (exam["id"],), one=True)),
                                materials=q("SELECT * FROM materials WHERE group_id=? ORDER BY created_at DESC", (gr["id"],)), **extra)
 
@@ -1428,7 +1433,14 @@ def register(app):
                         WHERE s.group_id=? AND s.exam_released_at IS NOT NULL ORDER BY s.number DESC LIMIT 1""", (g.user["id"], e["group_id"]), one=True)
         new_mat = q("""SELECT m.title FROM materials m JOIN enrollments en ON en.group_id=m.group_id AND en.student_id=? AND en.status='active'
                        WHERE m.created_at>=datetime('now','-3 days') ORDER BY m.created_at DESC LIMIT 3""", (g.user["id"],))
-        return render_template("student/course.html", e=e, st=st, att=att, nxt=nxt, live=live, exam=exam, new_mat=new_mat,
+        from . import r3 as _r3
+        sess = q("SELECT * FROM sessions WHERE group_id=? ORDER BY number DESC LIMIT 12", (e["group_id"],)) if e and e["group_id"] else []
+        certs = []
+        if e and e["group_id"]:
+            _sh = _r3.sheet(get_db(), g.user["id"], e["group_id"])
+            if _sh["passed"]:
+                certs.append(dict(gid=e["group_id"], gname=e["gname"], letter=_sh["letter"], total=_sh["total"]))
+        return render_template("student/course.html", e=e, st=st, att=att, nxt=nxt, live=live, exam=exam, new_mat=new_mat, sess=sess, certs=certs,
                                pay=S.payment_state(get_db(), e["id"]) if e else None,
                                attempt=S.placement_attempt_for(get_db(), g.user["id"]),
                                held=S.held_count(get_db(), e["group_id"]) if e and e["group_id"] else 0)
@@ -1502,3 +1514,5 @@ def register(app):
             enr.append(d)
         return render_template("student/payments.html", enr=enr, pays=q("SELECT p.*, l.number lnum FROM payments p LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id WHERE p.student_id=? ORDER BY p.id DESC", (g.user["id"],)))
 
+    from . import r3
+    r3.register_r3(app, SimpleNamespace(need=need, clean=clean, to_int=to_int, flash_=flash_, commit=commit, save_upload=save_upload))

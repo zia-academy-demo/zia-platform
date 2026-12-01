@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block body %}
+<p class="small"><a href="{{ url_for('teacher_group', gid=g_.id) if me.role=='teacher' else url_for('admin_group', gid=g_.id) }}">← {{ g_.name }}</a></p>
+<h1>{{ _('Score sheet') }} · {{ lvl(g_.lnum) }}</h1>
+<p class="muted">{{ _('Every student is scored out of 100. Attendance and the written test fill in automatically; type the rest. The certificate is issued automatically when the total is a pass and every part is filled.') }}</p>
+<form method="post">{{ m.csrf_in() }}
+<div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Attendance') }} /{{ W.absence }}</th><th>{{ _('Commitment') }} /{{ W.commitment }}</th><th>{{ _('Interaction') }} /{{ W.interaction }}</th><th>{{ _('Home tracker') }} /{{ W.home }}</th><th>{{ _('Written test') }} /{{ W.written }}</th><th>{{ _('Presentation') }} /{{ W.presentation }}</th><th>{{ _('Total') }}</th><th>{{ _('Grade') }}</th><th>{{ _('Quiz results') }}</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td><b>{{ r.name }}</b><div class="muted small">{{ r.absent }} {{ _('absent') }}</div></td>
+<td>{{ fmt(r.att) if r.att is not none else '—' }}</td>
+<td><input name="commitment{{ r.id }}" value="{{ fmt(r.commitment) }}" inputmode="decimal" style="width:64px"></td>
+<td><input name="interaction{{ r.id }}" value="{{ fmt(r.interaction) }}" inputmode="decimal" style="width:64px"></td>
+<td><input name="home_tracker{{ r.id }}" value="{{ fmt(r.home) }}" inputmode="decimal" style="width:64px"></td>
+<td>{{ fmt(r.written) if r.written is not none else '—' }}</td>
+<td><input name="presentation{{ r.id }}" value="{{ fmt(r.presentation) }}" inputmode="decimal" style="width:64px"></td>
+<td><b>{{ fmt(r.total) }}</b></td>
+<td>{% if r.complete %}<span class="badge {{ 'b-active' if r.passed else 'b-absent' }}">{{ r.letter }}</span>{% else %}<span class="muted small">{{ _('Not complete') }}</span>{% endif %}</td>
+<td class="small">{% for n, z in r.quiz %}#{{ n }}: {{ fmt(z.score) }}/{{ fmt(z.max) }}{% if z.pending %} <span class="badge b-pending">{{ z.pending }} {{ _('to correct') }}</span>{% endif %}{% if not loop.last %}<br>{% endif %}{% else %}—{% endfor %}</td>
+<td>{% if r.passed %}<a class="btn small gold" href="{{ url_for('certificate', uid=r.id, gid=g_.id) }}" target="_blank" rel="noopener">{{ _('Certificate') }}</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="11" class="muted">{{ _('No students in this group yet.') }}</td></tr>{% endfor %}</tbody></table></div>
+{% if rows %}<button class="btn primary lg" style="margin-top:12px">{{ _('Save the scores') }}</button>{% endif %}</form>
+{% endblock %}

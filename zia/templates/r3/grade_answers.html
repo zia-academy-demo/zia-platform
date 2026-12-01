@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block body %}
+<p class="small"><a href="{{ url_for('teacher_group', gid=g_.id) if me.role=='teacher' else url_for('admin_group', gid=g_.id) }}?session={{ s.id }}">← {{ g_.name }}</a></p>
+<h1>{{ _('Correct the written and speaking answers') }} · {{ _('Session') }} #{{ s.number }}</h1>
+<form method="post">{{ m.csrf_in() }}
+<div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Question') }}</th><th>{{ _('Type') }}</th><th>{{ _('Answer') }}</th><th>{{ _('Score') }}</th></tr></thead><tbody>
+{% for a in rows %}<tr><td>{{ a.sname }}</td><td>{{ a.qtext }}</td><td><span class="badge">{{ a.kind }}</span></td>
+<td class="small">{% if a.kind=='speaking' %}{% if a.audio %}<audio controls src="{{ url_for('file_answer', aid=a.id) }}" style="width:100%;max-width:280px"></audio>{% else %}<span class="muted">{{ _('No recording') }}</span>{% endif %}{% else %}{{ a.text or '—' }}{% endif %}</td>
+<td style="white-space:nowrap"><span class="row gap" style="align-items:center;display:inline-flex"><input name="p{{ a.id }}" value="{{ a.points if a.points is not none else '' }}" inputmode="decimal" style="width:70px"><span>/ {{ a.qpoints }}</span></span>{% if a.graded %} <span class="badge b-active">{{ _('Corrected') }}</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">{{ _('Nothing to correct in this session.') }}</td></tr>{% endfor %}</tbody></table></div>
+{% if rows %}<button class="btn primary" style="margin-top:12px">{{ _('Save the corrections') }}</button>{% endif %}</form>{% endblock %}

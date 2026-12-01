@@ -7,6 +7,7 @@
 <a class="stat" href="{{ url_for('admin_payments') }}"><b>{{ k.pending_pay }}</b><span>{{ _('Payments to review') }}</span></a>
 <div class="stat"><b>{{ money(k.paid_month) }}</b><span>{{ _('Approved payments this month (EGP)') }}</span></div>
 <div class="stat"><b>{{ k.bookings }}</b><span>{{ _('Bookings') }}</span></div>
+<a class="stat" href="{{ url_for('admin_meetings') }}"><b>{{ k.meetings }}</b><span>{{ _('Intro meetings to arrange') }}</span></a>
 <div class="stat"><b>{{ k.absences }}</b><span>{{ _('Absences today') }}</span></div></div>
 
 <div class="card"><h3>{{ _('Today') }}</h3><div class="stats mini">

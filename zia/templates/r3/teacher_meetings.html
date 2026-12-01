@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block body %}<h1>{{ _('Intro meetings') }}</h1>
+<p class="muted">{{ _('Send the meeting link to the student, then fill the feedback after the meeting. The academy sends you a reminder the day before and half an hour before.') }}</p>
+{% for r in rows %}<div class="card"><div class="row gap"><b>{{ r.sname }}</b>{{ m.badge(r.status) }}<span class="grow"></span><span class="muted small">{{ r.chosen }}</span></div>
+{% if not r.join_url %}<form method="post" action="{{ url_for('teacher_meeting_send', rid=r.id) }}" class="row gap" style="margin-top:8px">{{ m.csrf_in() }}
+{% if not zoom_ok %}<input name="link" placeholder="{{ _('Paste the meeting link') }}" dir="ltr" required style="min-width:260px">{% else %}<span class="muted small">{{ _('Zoom will create the meeting automatically.') }}</span>{% endif %}
+<button class="btn primary">{{ _('Send the link') }}</button></form>
+{% else %}<p class="small"><a href="{{ r.join_url }}" target="_blank" rel="noopener" dir="ltr">{{ r.join_url }}</a></p>{% endif %}
+{% if r.status != 'done' %}<details style="margin-top:10px"><summary class="btn small">{{ _('Feedback form') }}</summary>
+<form method="post" action="{{ url_for('teacher_meeting_feedback', rid=r.id) }}" class="stack" style="margin-top:10px">{{ m.csrf_in() }}
+<label>{{ _('Strengths and weaknesses') }}<textarea name="strengths" rows="3" maxlength="1500"></textarea></label>
+<label>{{ _('What to work on') }}<textarea name="work_on" rows="3" maxlength="1500"></textarea></label>
+<label>{{ _('The plan to follow') }}<textarea name="plan" rows="3" maxlength="1500"></textarea></label>
+{% if links %}<div class="small muted">{{ _('Our material links are added automatically') }}</div>{% endif %}
+<button class="btn primary">{{ _('Send the feedback') }}</button></form></details>
+{% else %}<div class="small" style="margin-top:10px"><b>{{ _('Sent feedback') }}</b><div>{{ r.fb.strengths }}</div><div class="muted">{{ r.fb.work_on }}</div><div class="muted">{{ r.fb.plan }}</div></div>{% endif %}</div>
+{% else %}<div class="card"><p class="muted">{{ _('No meetings assigned to you yet.') }}</p></div>{% endfor %}{% endblock %}

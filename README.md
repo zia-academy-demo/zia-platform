@@ -1,6 +1,6 @@
 # Zia Academy platform
 
-Own-code system for Zia Academy (English courses, Mansoura): 4 roles (admin, teacher, student, management), 12 levels x 5 weeks x 10 lectures (2 per week), placement test, groups and schedule, attendance, payments (cash / InstaPay / wallet records with proof upload), waitlist, materials, follow-up tracker, reminders, private sessions, CSV export. Arabic (RTL) and English, works on phones. Python + Flask + SQLite. Everything is free and open source. No paid keys.
+Own-code system for Zia Academy (English courses, Mansoura): 4 roles (admin, teacher, student, management), 14 levels x 5 weeks x 10 lectures (2 per week), placement test, groups and schedule, attendance, payments (cash / InstaPay / wallet records with proof upload), waitlist, materials, follow-up tracker, reminders, private sessions, CSV export, a one-to-one intro meeting journey (free recorded lectures, 3 slots, instructor link, feedback form), a per-session material box with quizzes (auto-graded MCQ and listening, manual writing and speaking), a score sheet out of 100, letter grades and an automatic printable certificate (front and back). Arabic (RTL) and English, works on phones. Python + Flask + SQLite. Everything is free and open source. No paid keys.
 
 ## Run it (demo, one command)
 Linux / Mac: `./run.sh`    Windows: double-click `run.bat`
@@ -34,5 +34,9 @@ python manage.py run --host 0.0.0.0 --port 8000
 - Finish level: students move up, next level enrollment and a renewal follow-up are created.
 - Placement scoring is a simple documented heuristic (score ranges to levels). Review it.
 
+- Score sheet per student per level out of 100: attendance 20, commitment 10, interaction 10, home tracker 8, written test 37, presentation 15.
+- Letter grade: 95+ A+, 93+ A, 90+ A-, 85+ B+, 80+ B, 75+ B-, below 75 C (a fail, no certificate).
+- The certificate is a two-page PDF built from the two card images; it needs Pillow and the two fonts/images in zia/assets.
+
 ## Tests
-`pip install pytest && python -m pytest tests` (24 tests: roles, CSRF, payments, waitlist, attendance, i18n, XSS...)
+`pip install pytest && python -m pytest tests` (roles, CSRF, payments, waitlist, attendance, i18n, every round-3 page in both languages)

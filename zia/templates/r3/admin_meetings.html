@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block body %}<h1>{{ _('Intro meetings') }}</h1>
+<p class="muted">{{ _('Students ask for a one-to-one meeting and pick 3 slots. Choose a slot and the instructor, and the instructor gets a notification to send the Zoom link.') }}</p>
+<div class="card">{% for r in rows %}<div class="li" style="border-bottom:1px solid var(--line);padding:10px 0">
+<div class="row gap"><b>{{ r.sname }}</b>{{ m.badge(r.status) }}{% if r.phone %}<a class="small" href="{{ wa_link(r.phone) }}" target="_blank" rel="noopener">{{ _('WhatsApp') }}</a>{% endif %}<span class="grow"></span><span class="muted small">{{ r.created_at }}</span></div>
+<div class="small">{% for s in r.slot_list %}<span class="badge">{{ s }}</span> {% endfor %}</div>
+{% if r.status != 'done' %}<form method="post" action="{{ url_for('admin_meeting_assign', rid=r.id) }}" class="row gap" style="margin-top:8px">{{ m.csrf_in() }}
+<select name="slot">{% for s in r.slot_list %}<option value="{{ s }}" {{ 'selected' if r.chosen==s }}>{{ s }}</option>{% endfor %}</select>
+<input name="custom" placeholder="{{ _('or type a time') }}" style="width:150px">
+<select name="teacher" required><option value="">{{ _('Instructor') }}</option>{% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if r.instructor_id==t.id }}>{{ t.name }}</option>{% endfor %}</select>
+<button class="btn primary small">{{ _('Assign') }}</button></form>{% else %}<div class="small muted">{{ r.chosen }}{% if r.tname %} · {{ r.tname }}{% endif %}{% if r.join_url %} · <a href="{{ r.join_url }}" target="_blank" rel="noopener">{{ _('Link') }}</a>{% endif %}</div>{% endif %}
+</div>{% else %}<p class="muted">{{ _('No requests yet.') }}</p>{% endfor %}</div>{% endblock %}
