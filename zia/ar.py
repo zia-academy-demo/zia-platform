@@ -1,357 +1,576 @@
-"""Arabic (Egyptian-friendly Modern Standard) texts. Key = the English text used in templates."""
-AR = {
-"2 per week": "محاضرتان في الأسبوع",
-"2+ absences, unpaid level, or finished level without renewal": "غياب مرتين أو أكثر، أو مستوى غير مدفوع، أو مستوى انتهى بدون تجديد",
-"A group needs at least one student to start.": "المجموعة تحتاج طالبًا واحدًا على الأقل لتبدأ.",
-"A temporary password is created and shown once. The student must change it at first sign-in.": "سيتم إنشاء كلمة مرور مؤقتة وتظهر مرة واحدة فقط. على الطالب تغييرها عند أول دخول.",
-"Academy": "الأكاديمية",
-"Academy overview": "نظرة عامة على الأكاديمية",
-"Activate": "تفعيل",
-"Active": "نشط",
-"Active groups": "المجموعات النشطة",
-"Active students": "الطلاب النشطون",
-"Add follow-up": "إضافة متابعة",
-"Add material": "إضافة مادة",
-"Add question": "إضافة سؤال",
-"Add staff": "إضافة موظف",
-"Add student": "إضافة طالب",
-"Admin": "الأدمن",
-"Admin only": "للأدمن فقط",
-"All active students": "كل الطلاب النشطين",
-"All levels": "كل المستويات",
-"All methods": "كل الطرق",
-"All modes": "كل الأنواع",
-"All payments": "كل المدفوعات",
-"All reasons": "كل الأسباب",
-"All statuses": "كل الحالات",
-"All": "الكل",
-"Already paid": "مدفوع بالفعل",
-"Amount": "المبلغ",
-"Amount must be positive.": "المبلغ لازم يكون أكبر من صفر.",
-"Answer all questions. It takes about 15 minutes. Do not use a dictionary.": "جاوب على كل الأسئلة. بتاخد حوالي 15 دقيقة. من غير قاموس.",
-"Approve": "اعتماد",
-"Approved": "معتمد",
-"Approved payments": "المدفوعات المعتمدة",
-"Ask the student to send this to the academy bot:": "اطلب من الطالب يبعت ده لبوت الأكاديمية:",
-"Attach the transfer screenshot.": "ارفق صورة التحويل.",
-"Attendance": "الحضور",
-"Attendance saved.": "تم حفظ الحضور.",
-"Audio": "صوت",
-"Automation": "الأتمتة",
-"Average attendance": "متوسط الحضور",
-"Book": "احجز",
-"Book private session": "حجز حصة خاصة",
-"Bot token from @BotFather": "توكن البوت من @BotFather",
-"Broadcast": "رسالة جماعية",
-"Call": "مكالمة",
-"Cancel": "إلغاء",
-"Cancel group": "إلغاء المجموعة",
-"Cancel this group? Students go back to the waiting list.": "إلغاء المجموعة؟ الطلاب هيرجعوا لقائمة الانتظار.",
-"Cancel this session?": "إلغاء الحصة؟",
-"Cancelled": "ملغي",
-"Cannot reschedule: sessions were already held.": "لا يمكن تغيير الجدول: تم عقد حصص بالفعل.",
-"Capacity": "السعة",
-"Capacity must be at least 1.": "السعة لازم تكون 1 على الأقل.",
-"Cash": "كاش",
-"Change password": "تغيير كلمة المرور",
-"Change the schedule (sessions will be regenerated):": "تغيير الجدول (سيتم إعادة إنشاء الحصص):",
-"Checks done:": "تم الفحص:",
-"Choose a level.": "اختر مستوى.",
-"Choose a student enrollment.": "اختر تسجيل الطالب.",
-"Close": "إغلاق",
-"Completed": "مكتمل",
-"Connect Telegram": "ربط تيليجرام",
-"Connected": "متصل",
-"Contacted": "تم التواصل",
-"Converted": "تم التحويل",
-"Correct option": "الإجابة الصحيحة",
-"Create": "إنشاء",
-"Create group": "إنشاء مجموعة",
-"Create student": "إنشاء طالب",
-"Current level": "المستوى الحالي",
-"Current password": "كلمة المرور الحالية",
-"Current password is wrong.": "كلمة المرور الحالية غلط.",
-"Dashboard": "لوحة الإدارة",
-"Date": "التاريخ",
-"Days (choose exactly 2)": "الأيام (اختر يومين بالظبط)",
-"Deactivate": "إيقاف",
-"Delete?": "حذف؟",
-"Delivered on Telegram": "اتبعت على تيليجرام",
-"Disable": "تعطيل",
-"Done.": "تم.",
-"Edit": "تعديل",
-"Edit group": "تعديل المجموعة",
-"Email": "الإيميل",
-"Enable": "تفعيل",
-"End": "النهاية",
-"End time must be after start time.": "وقت النهاية لازم يكون بعد البداية.",
-"Enroll in level": "تسجيل في مستوى",
-"Enrolled": "المسجلين",
-"Enrollment": "التسجيل",
-"Enrollment created. It waits for payment.": "تم التسجيل. في انتظار الدفع.",
-"Enter a date and a valid time range.": "اكتب التاريخ ووقت صحيح.",
-"Enter your name and a valid phone number.": "اكتب اسمك ورقم تليفون صحيح.",
-"Every level is 5 weeks, 10 lectures, 2 lectures per week.": "كل مستوى 5 أسابيع، 10 محاضرات، محاضرتين في الأسبوع.",
-"Excused": "بعذر",
-"Export payments": "تصدير المدفوعات",
-"Failed": "فشل",
-"File": "ملف",
-"File type not allowed.": "نوع الملف غير مسموح.",
-"Fill the question and all 4 options.": "املأ السؤال والاختيارات الأربعة.",
-"Finish level": "إنهاء المستوى",
-"Finish this level? Students move to the next level.": "إنهاء المستوى؟ الطلاب هينتقلوا للمستوى التالي.",
-"First session date": "تاريخ أول حصة",
-"Follow-ups": "المتابعة",
-"Forgot your password? Ask the academy admin to reset it.": "نسيت كلمة المرور؟ اطلب من إدارة الأكاديمية تغييرها.",
-"Forming": "قيد التكوين",
-"Full name": "الاسم بالكامل",
-"Go home": "الصفحة الرئيسية",
-"Group": "مجموعة",
-"Group created. 10 sessions were scheduled.": "تم إنشاء المجموعة وجدولة 10 حصص.",
-"Group fill rate": "نسبة امتلاء المجموعات",
-"Group is closed.": "المجموعة مغلقة.",
-"Group is full.": "المجموعة مكتملة.",
-"Group level does not match the student's level.": "مستوى المجموعة لا يطابق مستوى الطالب.",
-"Group name": "اسم المجموعة",
-"Group name is required.": "اسم المجموعة مطلوب.",
-"Groups": "المجموعات",
-"In person": "حضوريًا",
-"Invalid method.": "طريقة دفع غير صحيحة.",
-"Join class": "ادخل الحصة",
-"Last contact": "آخر تواصل",
-"Late": "متأخر",
-"Leave empty to turn off": "اتركه فارغًا للإيقاف",
-"Lectures": "المحاضرات",
-"Lectures attended": "المحاضرات المحضورة",
-"Left": "ترك",
-"Level": "المستوى",
-"Level band": "مستوى السؤال",
-"Levels": "المستويات",
-"Levels & prices": "المستويات والأسعار",
-"Link": "رابط",
-"Location": "المكان",
-"Location or link": "المكان أو الرابط",
-"Log and resolve": "سجل وأغلق",
-"Log contact": "سجل التواصل",
-"Logged only": "مسجلة فقط",
-"Manual": "يدوي",
-"Management": "الإدارة العليا",
-"Mark as paid": "تسجيل كمدفوع",
-"Material added.": "تمت إضافة المادة.",
-"Materials": "المواد",
-"Members": "الأعضاء",
-"Message": "الرسالة",
-"Message log": "سجل الرسائل",
-"Message queued for": "تم تجهيز الرسالة إلى",
-"Messages this week": "رسائل هذا الأسبوع",
-"Method": "الطريقة",
-"Minimum to start": "الحد الأدنى للبدء",
-"Mode": "النوع",
-"My Course": "كورسي",
-"My Groups": "مجموعاتي",
-"Name": "الاسم",
-"Name and a valid email are required.": "الاسم وإيميل صحيح مطلوبين.",
-"Needs": "تحتاج",
-"New password": "كلمة المرور الجديدة",
-"New password must be at least 8 characters.": "كلمة المرور الجديدة 8 حروف على الأقل.",
-"New temporary password (shown once):": "كلمة مرور مؤقتة جديدة (تظهر مرة واحدة):",
-"Next": "التالي",
-"Next action": "الإجراء القادم",
-"Next session": "الحصة القادمة",
-"No active level. Contact the academy.": "لا يوجد مستوى حالي. تواصل مع الأكاديمية.",
-"No groups yet.": "لا توجد مجموعات.",
-"No materials uploaded yet. Upload them from a group page.": "لا توجد مواد. ارفعها من صفحة المجموعة.",
-"No materials yet.": "لا توجد مواد.",
-"No members yet.": "لا يوجد أعضاء.",
-"No payments.": "لا توجد مدفوعات.",
-"No private sessions.": "لا توجد حصص خاصة.",
-"No results yet.": "لا توجد نتائج.",
-"No sessions": "لا حصص",
-"No sessions yet.": "لا توجد حصص.",
-"No students found.": "لا يوجد طلاب.",
-"No students in this group yet.": "لا يوجد طلاب في المجموعة.",
-"No teacher": "بدون مدرس",
-"No upcoming sessions.": "لا توجد حصص قادمة.",
-"Nobody at risk.": "لا أحد في خطر.",
-"Nobody is waiting.": "لا أحد في الانتظار.",
-"None scheduled": "لا يوجد",
-"Not connected": "غير متصل",
-"Not set up. Messages are saved in the log only.": "غير مفعل. الرسائل بتتسجل في السجل فقط.",
-"Note": "ملاحظة",
-"Notes": "ملاحظات",
-"Nothing to follow up. Nice.": "مفيش حد محتاج متابعة. ممتاز.",
-"Notify students": "إشعار الطلاب",
-"Offline": "حضوري",
-"Online": "أونلاين",
-"Online link": "رابط الأونلاين",
-"Open": "فتح",
-"Option": "الاختيار",
-"Password": "كلمة المرور",
-"Password changed.": "تم تغيير كلمة المرور.",
-"Passwords do not match.": "كلمتا المرور غير متطابقتين.",
-"Paused": "متوقف مؤقتًا",
-"Pay now": "ادفع الآن",
-"Paid": "مدفوع",
-"Payment": "الدفع",
-"Payment history": "سجل المدفوعات",
-"Payment is not pending.": "الدفعة ليست قيد المراجعة.",
-"Payment pending": "في انتظار الدفع",
-"Payment recorded.": "تم تسجيل الدفعة.",
-"Payments": "المدفوعات",
-"Pending": "قيد المراجعة",
-"Pending payment": "في انتظار الدفع",
-"Pending payments": "مدفوعات معلقة",
-"Phone": "التليفون",
-"Phone (WhatsApp)": "التليفون (واتساب)",
-"Placement": "تحديد مستوى",
-"Placement test": "اختبار تحديد المستوى",
-"Please choose a new password before continuing.": "اختر كلمة مرور جديدة قبل المتابعة.",
-"Present": "حاضر",
-"Price": "السعر",
-"Private": "خاص",
-"Private Sessions": "الحصص الخاصة",
-"Private session": "حصة خاصة",
-"Private session booked.": "تم حجز الحصة الخاصة.",
-"Profile": "البيانات",
-"Proof": "الإثبات",
-"Public link to send to candidates": "رابط الاختبار لإرساله للمتقدمين",
-"Question": "السؤال",
-"Question added.": "تمت إضافة السؤال.",
-"Questions": "الأسئلة",
-"Read-only view. Only the admin can approve payments.": "عرض فقط. الأدمن وحده يعتمد المدفوعات.",
-"Recent messages": "آخر الرسائل",
-"Record payment": "تسجيل دفعة",
-"Recording": "تسجيل",
-"Recording a payment marks it approved and seats the student in a group of that level, or on the waiting list.": "تسجيل الدفعة يعتمدها ويضع الطالب في مجموعة من نفس المستوى أو في قائمة الانتظار.",
-"Reference": "المرجع",
-"Reject": "رفض",
-"Reject this payment?": "رفض هذه الدفعة؟",
-"Rejected": "مرفوض",
-"Remove": "إزالة",
-"Remove this student from the group?": "إزالة الطالب من المجموعة؟",
-"Renewal": "تجديد",
-"Repeat new password": "أعد كتابة كلمة المرور",
-"Reset password": "إعادة تعيين كلمة المرور",
-"Reset password?": "إعادة تعيين كلمة المرور؟",
-"Resolved": "تم الحل",
-"Results": "النتائج",
-"Revenue by month": "الإيراد بالشهر",
-"Revenue this month": "إيراد هذا الشهر",
-"Role": "الدور",
-"Run scheduled checks": "تشغيل الفحص الآن",
-"Save": "حفظ",
-"Save attendance": "حفظ الحضور",
-"Saved.": "تم الحفظ.",
-"Schedule": "الجدول",
-"Scheduled": "مجدولة",
-"Score": "الدرجة",
-"Scoring: a band (level) is passed with 50% correct. The suggested start level is the first band not passed.": "التصحيح: المستوى بيتجاز بـ 50% إجابات صحيحة. مستوى البداية المقترح هو أول مستوى لم يتجزه الطالب.",
-"Screenshot": "صورة",
-"Search": "بحث",
-"Search name, phone, email": "ابحث بالاسم أو التليفون أو الإيميل",
-"Seats": "المقاعد",
-"Send": "إرسال",
-"Send for review": "إرسال للمراجعة",
-"Send this to the academy Telegram bot:": "ابعت ده لبوت تيليجرام الأكاديمية:",
-"Sent. The academy will review your payment.": "تم الإرسال. الأكاديمية هتراجع الدفع.",
-"Session": "الحصة",
-"Session number": "رقم الحصة",
-"Sessions": "الحصص",
-"Sign in": "تسجيل الدخول",
-"Sign in to your Zia Academy account": "سجل الدخول إلى حسابك في Zia Academy",
-"Sign out": "تسجيل الخروج",
-"Staff": "الموظفون",
-"Start": "البداية",
-"Start now": "ابدأ الآن",
-"Starting level": "مستوى البداية",
-"Starts": "تبدأ",
-"Status": "الحالة",
-"Student": "الطالب",
-"Student and level": "الطالب والمستوى",
-"Student created. Temporary password (shown once):": "تم إنشاء الطالب. كلمة المرور المؤقتة (تظهر مرة واحدة):",
-"Student not found.": "الطالب غير موجود.",
-"Students": "الطلاب",
-"Students at risk": "طلاب في خطر",
-"Students by level": "الطلاب حسب المستوى",
-"Submit test": "إرسال الاختبار",
-"Suggested level": "المستوى المقترح",
-"Suggested starting level": "مستوى البداية المقترح",
-"Take the free placement test": "اعمل اختبار تحديد المستوى المجاني",
-"Teacher": "مدرس",
-"Telegram bot": "بوت تيليجرام",
-"Telegram code": "كود تيليجرام",
-"Telegram settings": "إعدادات تيليجرام",
-"Telegram settings saved.": "تم حفظ إعدادات تيليجرام.",
-"Thank you": "شكرًا",
-"The academy will contact you on WhatsApp to confirm your level and group.": "الأكاديمية هتتواصل معاك على واتساب لتأكيد مستواك ومجموعتك.",
-"The system opens follow-ups automatically: 2+ absences, unpaid level, finished level (renewal). Contact the student, log what happened, then resolve.": "السيستم بيفتح المتابعة تلقائيًا: غياب مرتين أو أكثر، مستوى غير مدفوع، أو مستوى انتهى (تجديد). تواصل مع الطالب، سجل اللي حصل، وبعدين أغلق المتابعة.",
-"The system runs these checks every 10 minutes: 24-hour and 1-hour class reminders, absence follow-ups, unpaid follow-ups, and starting groups that reached their minimum.": "السيستم بيعمل الفحص ده كل 10 دقايق: تذكير قبل الحصة بـ 24 ساعة وساعة، متابعة الغياب، متابعة الدفع، وتشغيل المجموعات اللي وصلت للحد الأدنى.",
-"The teacher already has a session at that time.": "المدرس عنده حصة في نفس الوقت.",
-"This email is already used.": "الإيميل ده مستخدم بالفعل.",
-"Time": "الوقت",
-"Title": "العنوان",
-"Title is required.": "العنوان مطلوب.",
-"To": "إلى",
-"Too many attempts. Try again in 15 minutes.": "محاولات كتير. جرب تاني بعد 15 دقيقة.",
-"Transfer reference": "رقم التحويل",
-"Type": "النوع",
-"Unknown level.": "مستوى غير معروف.",
-"Unpaid": "غير مدفوع",
-"Upload a file or paste a link starting with http.": "ارفع ملف أو الصق رابط يبدأ بـ http.",
-"Upload material": "رفع مادة",
-"Upload payment screenshot": "ارفع صورة التحويل",
-"User created. Temporary password (shown once):": "تم إنشاء المستخدم. كلمة المرور المؤقتة (تظهر مرة واحدة):",
-"Waiting for a seat": "في انتظار مقعد",
-"Waiting list": "قائمة الانتظار",
-"Wallet": "محفظة",
-"Weeks": "الأسابيع",
-"Welcome back": "أهلًا بعودتك",
-"What happened?": "إيه اللي حصل؟",
-"When": "الوقت",
-"Where": "المكان",
-"Write a message first.": "اكتب رسالة الأول.",
-"Wrong email or password.": "الإيميل أو كلمة المرور غلط.",
-"You are on the waiting list. We will seat you as soon as a group opens.": "أنت في قائمة الانتظار. هنحجزلك أول ما مجموعة تفتح.",
-"You cannot deactivate yourself.": "لا يمكنك إيقاف حسابك.",
-"You have no groups yet.": "ليس لديك مجموعات بعد.",
-"Your payment is not confirmed yet.": "الدفع لم يتأكد بعد.",
-"Your score": "درجتك",
-"Zia Academy": "Zia Academy",
-"absence follow-ups": "متابعات غياب",
-"absent": "غياب",
-"Absent": "غائب",
-"Absence": "غياب",
-"attendance": "حضور",
-"forming": "قيد التكوين",
-"more to start": "كمان عشان تبدأ",
-"optional, free": "اختياري ومجاني",
-"or link": "أو رابط",
-"reminders": "تذكيرات",
-"seats": "مقاعد",
-"sessions held": "حصص تمت",
-"unpaid follow-ups": "متابعات دفع",
-"Menu": "القائمة",
-"Held": "تمت",
-"Waitlist": "قائمة انتظار",
-"Open ": "مفتوح",
-"Student ": "طالب",
-# messages sent to students
-"Welcome to %s! Your first session is on %s.": "أهلًا بك في %s! أول حصة بتاعتك يوم %s.",
-"We missed you in your last sessions. Is everything okay? Reply here and we will help you catch up.": "وحشتنا في آخر حصص. كل حاجة تمام؟ ردّ علينا هنا وهنساعدك تعوّض.",
-"%s starts in 1 hour (%s).": "%s هتبدأ بعد ساعة (%s).",
-" Join: %s": " الرابط: %s",
-"Reminder: %s is tomorrow at %s (%s).": "تذكير: %s بكرة الساعة %s (%s).",
-"New material in %s: %s": "مادة جديدة في %s: %s",
-"Connected to Zia Academy. You will get reminders here.": "تم الربط مع Zia Academy. هتوصلك التذكيرات هنا.",
-# follow-up WhatsApp drafts
-"Hi %s, we missed you in your last sessions. Is everything okay?": "أهلًا %s، وحشتنا في آخر حصص. كل حاجة تمام؟",
-"Hi %s, your level payment is still pending. Can we help?": "أهلًا %s، دفع المستوى لسه معلق. نقدر نساعدك؟",
-"Hi %s, congratulations on finishing your level! Ready for the next one?": "أهلًا %s، مبروك على إنهاء المستوى! جاهز للمستوى الجاي؟",
-"Hi %s,": "أهلًا %s،",
-"You do not have access to this page.": "ليس لديك صلاحية لفتح هذه الصفحة.",
-"Page not found.": "الصفحة غير موجودة.",
-"File too large (max 15 MB).": "الملف كبير (الحد الأقصى 15 ميجا).",
-"Bad request": "طلب غير صحيح",
-"A group meets exactly 2 days a week.": "المجموعة تجتمع يومين بالظبط في الأسبوع.",
-"Phone": "التليفون",
-}
+"""Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
+Format below: English ||| Arabic, one per line."""
+_RAW = r"""
+1 level ||| مستوى واحد
+2 levels ||| مستويين
+3 levels ||| 3 مستويات
+10 sessions per level ||| 10 حصص في كل مستوى
+14 levels, one clear roadmap ||| 14 مستوى، وطريق واضح قدامك
+A 10 to 15 minute Zoom chat confirms your level. ||| مكالمة زوم من 10 لـ 15 دقيقة مع مدرس بتأكد مستواك.
+A group meets exactly %d days a week. ||| المجموعة بتتقابل %d أيام بالظبط في الأسبوع.
+A group meets exactly 2 days a week. ||| المجموعة بتتقابل يومين بالظبط في الأسبوع.
+A group needs at least one student to start. ||| المجموعة محتاجة طالب واحد على الأقل علشان تبدأ.
+A temporary password is created and shown once. The student must change it at first sign-in. ||| هنعمل كلمة سر مؤقتة وتظهر مرة واحدة بس. الطالب لازم يغيّرها أول ما يسجل دخول.
+Absences today ||| الغياب النهارده
+Academy ||| الأكاديمية
+Academy overview ||| نظرة عامة على الأكاديمية
+Activate ||| تفعيل
+Active ||| شغال
+Active groups ||| المجموعات الشغالة
+Active students ||| الطلاب الشغالين
+Add ||| إضافة
+Add a question ||| ضيف سؤال
+Add a student by phone number ||| ضيف طالب برقم التليفون
+Add even if the level or course type differs ||| ضيفه حتى لو المستوى أو نوع الكورس مختلف
+Add follow-up ||| إضافة متابعة
+Add material ||| إضافة مادة
+Add question ||| إضافة سؤال
+Add staff ||| إضافة موظف
+Add student ||| إضافة طالب
+Add to a group ||| ضيف لمجموعة
+Add to group ||| ضيف للمجموعة
+Admin ||| أدمن
+Admin only ||| للأدمن بس
+After you register you take a short placement test to find your level. ||| بعد التسجيل هتعمل اختبار تحديد مستوى قصير علشان نعرف مستواك.
+All ||| الكل
+All active students ||| كل الطلاب الشغالين
+All course types ||| كل أنواع الكورسات
+All levels ||| كل المستويات
+All methods ||| كل الطرق
+All modes ||| كل الأنواع
+All payments ||| كل المدفوعات
+All reasons ||| كل الأسباب
+All stages ||| كل المراحل
+All statuses ||| كل الحالات
+All students ||| كل الطلاب
+Already paid ||| مدفوع قبل كده
+Already registered? ||| مسجل قبل كده؟
+Also send via WhatsApp when it is connected ||| ابعت كمان على واتساب لما يتوصل
+Amount ||| المبلغ
+Amount must be positive. ||| المبلغ لازم يكون أكبر من صفر.
+Answer all questions. It takes about 15 minutes. Do not use a dictionary. ||| جاوب على كل الأسئلة. بتاخد حوالي 15 دقيقة. من غير قاموس.
+Approve ||| اعتماد
+Approved ||| معتمد
+Approved payments ||| المدفوعات المعتمدة
+Attach the transfer screenshot. ||| ارفق صورة التحويل.
+Attendance ||| الحضور
+Attendance saved. ||| اتحفظ الحضور.
+Audio ||| صوت
+Audio not working? Show the text ||| الصوت مش شغال؟ اعرض النص
+Automation ||| الأتمتة
+Average attendance ||| متوسط الحضور
+Back ||| رجوع
+Best value ||| الأوفر
+Book ||| احجز
+Book private session ||| احجز حصة برايفت
+Broadcast ||| رسالة جماعية
+CEFR step (0 Starter, 1 A1, 2 A2, 3 B1, 4 B2, 5 C1) ||| مرحلة CEFR (0 مبتدئ، 1 A1، 2 A2، 3 B1، 4 B2، 5 C1)
+Call ||| مكالمة
+Call or WhatsApp ||| كلمنا أو ابعتلنا واتساب
+Cancel ||| إلغاء
+Cancel group ||| إلغاء المجموعة
+Cancel this group? Students go back to the waiting list. ||| تلغي المجموعة دي؟ الطلاب هيرجعوا لقائمة الانتظار.
+Cancel this session? ||| تلغي الحصة دي؟
+Cancelled ||| ملغي
+Cannot reschedule: sessions were already held. ||| مينفعش نغيّر المواعيد: فيه حصص اتعملت خلاص.
+Capacity ||| العدد الأقصى
+Capacity must be at least 1. ||| العدد الأقصى لازم يكون 1 على الأقل.
+Cash ||| كاش
+Change password ||| تغيير كلمة السر
+Change the schedule (sessions will be regenerated): ||| غيّر المواعيد (الحصص هتتعمل من جديد):
+Chat with an instructor ||| اتكلم مع مدرس
+Checks done: ||| الفحص خلص:
+Choose a course type. ||| اختار نوع الكورس.
+Choose a different password. ||| اختار كلمة سر تانية.
+Choose a level. ||| اختار مستوى.
+Choose a student enrollment. ||| اختار تسجيل الطالب.
+Choose online or offline. ||| اختار أونلاين ولا أوفلاين.
+Choose the level the instructor reported. ||| اختار المستوى اللي قاله المدرس.
+Close ||| قفل
+Completed ||| خلص
+Confirm password ||| أكّد كلمة السر
+Connected ||| متوصل
+Contact phone shown on the site ||| رقم التليفون اللي بيظهر في الموقع
+Contacted ||| اتكلمنا معاه
+Converted ||| اتحوّل
+Correct option ||| الإجابة الصح
+Course name ||| اسم الكورس
+Course type ||| نوع الكورس
+Courses ||| الكورسات
+Courses for every goal ||| كورسات لكل هدف
+Create ||| إنشاء
+Create group ||| إنشاء مجموعة
+Create owners ||| إنشاء المالكين
+Create student ||| إنشاء طالب
+Create the two owner accounts. Each owner must change the password at first sign-in. ||| اعمل حسابين المالكين. كل مالك لازم يغيّر كلمة السر أول ما يسجل دخول.
+Create your account ||| اعمل حسابك
+Create your account with your phone or email. ||| اعمل حسابك برقم تليفونك أو إيميلك.
+Current level ||| المستوى الحالي
+Current password ||| كلمة السر الحالية
+Current password is wrong. ||| كلمة السر الحالية غلط.
+Dashboard ||| لوحة المتابعة
+Date ||| التاريخ
+Days (choose exactly 2) ||| الأيام (اختار يومين بالظبط)
+Deactivate ||| إيقاف
+Delete ||| مسح
+Delete this question? ||| تمسح السؤال ده؟
+Delete? ||| تمسح؟
+Disable ||| إيقاف
+Disconnect ||| فصل
+Disconnect Zoom? ||| تفصل زوم؟
+Done. ||| تمام.
+EGP ||| جنيه
+Edit ||| تعديل
+Edit group ||| تعديل المجموعة
+Email ||| الإيميل
+Email (optional if you gave a phone) ||| الإيميل (اختياري لو كتبت رقم تليفون)
+Email or phone ||| الإيميل أو رقم التليفون
+Enable ||| تفعيل
+End ||| النهاية
+End time must be after start time. ||| ميعاد النهاية لازم يكون بعد ميعاد البداية.
+Enroll in level ||| سجّله في مستوى
+Enrolled ||| المسجلين
+Enrollment ||| التسجيل
+Enrollment created. It waits for payment. ||| اتعمل التسجيل. مستني الدفع.
+Enter a date and a valid time range. ||| اكتب تاريخ ومواعيد صح.
+Enter a phone number or an email. ||| اكتب رقم تليفون أو إيميل.
+Enter a valid date. ||| اكتب تاريخ صح.
+Enter a valid email. ||| اكتب إيميل صح.
+Enter your name. ||| اكتب اسمك.
+Enter your name and a valid phone number. ||| اكتب اسمك ورقم تليفون صح.
+Essay ||| المقال
+Essay review note ||| ملاحظة على المقال
+Every course type is available as a group or as private sessions. ||| كل نوع كورس متاح جروب أو برايفت.
+Every level is 10 sessions. The 10th session is the level exam. ||| كل مستوى 10 حصص. الحصة العاشرة هي امتحان المستوى.
+Excused ||| بعذر
+Exam sent ||| الامتحان اتبعت
+Export payments ||| تصدير المدفوعات
+Failed ||| فشل
+File ||| ملف
+File too large (max 15 MB). ||| الملف كبير (الحد الأقصى 15 ميجا).
+File type not allowed. ||| نوع الملف مش مسموح.
+Fill the question and all 4 options. ||| اكتب السؤال والـ 4 اختيارات.
+Finish level ||| إنهاء المستوى
+Finish this level? Students move to the next level. ||| تنهي المستوى ده؟ الطلاب هيروحوا للمستوى اللي بعده.
+First session date ||| تاريخ أول حصة
+First-time setup ||| الإعداد لأول مرة
+Five parts: grammar, vocabulary, reading, listening and a short essay. About 30 minutes. No dictionary. ||| 5 أجزاء: جرامر، مفردات، قراءة، استماع ومقال قصير. حوالي 30 دقيقة. من غير قاموس.
+Follow-ups ||| المتابعات
+Forgot your password? Ask the academy to reset it. ||| نسيت كلمة السر؟ اطلب من الأكاديمية تغيّرها لك.
+Forgot your password? Ask the academy admin to reset it. ||| نسيت كلمة السر؟ اطلب من إدارة الأكاديمية تغيّرها لك.
+Format ||| النظام
+Forming ||| بتتكوّن
+forming ||| بتتكوّن
+Free placement test ||| اختبار تحديد مستوى مجاني
+From Starter to C1. Each level is 10 sessions, and the 10th is your level exam. ||| من Starter لحد C1. كل مستوى 10 حصص، والعاشرة هي امتحان المستوى.
+From registration to your first class ||| من التسجيل لحد أول حصة
+Full name ||| الاسم بالكامل
+Get ready for the world. ||| جهّز نفسك للعالم.
+Go home ||| الرئيسية
+Go to my course ||| روح للكورس بتاعي
+Grammar ||| جرامر
+Grammar and vocabulary questions ||| أسئلة الجرامر والمفردات
+Grammar, vocabulary, reading, listening and a short essay. ||| جرامر، مفردات، قراءة، استماع ومقال قصير.
+Group ||| جروب
+Group and private ||| جروب وبرايفت
+Group created. 10 sessions were scheduled. ||| اتعملت المجموعة. واتجدولت 10 حصص.
+Group fill rate ||| نسبة امتلاء المجموعات
+Group is closed. ||| المجموعة مقفولة.
+Group is full. ||| المجموعة مكتملة.
+Group level does not match the student's level. ||| مستوى المجموعة مش زي مستوى الطالب.
+Group name ||| اسم المجموعة
+Group name is required. ||| لازم تكتب اسم المجموعة.
+Group not found. ||| المجموعة مش موجودة.
+Group or private ||| جروب أو برايفت
+Group price from ||| سعر الجروب من
+Group, 1 level ||| جروب، مستوى واحد
+Group, 2 levels ||| جروب، مستويين
+Group, 3 levels ||| جروب، 3 مستويات
+Groups ||| المجموعات
+How do you want to study? ||| عايز تذاكر إزاي؟
+How it works ||| بنشتغل إزاي
+If a student is marked absent, the admin and the student are notified right away. ||| لو الطالب اتسجل غايب، الأدمن والطالب بيوصلهم إشعار فورًا.
+In a group ||| في مجموعة
+In person ||| وش لوش
+Instructions for students ||| تعليمات للطلاب
+Instructor chat ||| الكلام مع المدرس
+Instructor chat (Zoom, 10 to 15 minutes) ||| الكلام مع المدرس (زوم، من 10 لـ 15 دقيقة)
+Instructor chat done ||| خلّص الكلام مع المدرس
+Instructor notes ||| ملاحظات المدرس
+Invalid method. ||| طريقة غلط.
+Join class ||| ادخل الحصة
+Join your group ||| انضم لمجموعتك
+Last contact ||| آخر تواصل
+Late ||| متأخر
+Latest notifications ||| آخر الإشعارات
+Leave empty to keep the saved one ||| سيبه فاضي علشان تفضل على المحفوظ
+Leave empty to turn off ||| سيبه فاضي للإيقاف
+Lectures ||| المحاضرات
+Lectures attended ||| المحاضرات اللي حضرتها
+Left ||| سابوا
+Level ||| المستوى
+Level exam ||| امتحان المستوى
+Level exam with oral ||| امتحان مستوى فيه شفوي
+Level reported by the instructor ||| المستوى اللي قاله المدرس
+Levels ||| المستويات
+Levels & exams ||| المستويات والامتحانات
+Limited offer ||| عرض لفترة محدودة
+Link ||| لينك
+Link sent to the students ||| اللينك اتبعت للطلاب
+Listening ||| استماع
+Location ||| المكان
+Location or link ||| المكان أو اللينك
+Log and resolve ||| سجّل وخلّص
+Log contact ||| سجّل تواصل
+Management ||| الإدارة
+Manual ||| يدوي
+Mark as paid ||| علّم إنه مدفوع
+Material added. ||| اتضافت المادة.
+Materials ||| المواد
+Members ||| الأعضاء
+Message ||| الرسالة
+Message log ||| سجل الرسائل
+Message sent to ||| الرسالة اتبعتت لـ
+Messages appear in the in-site notifications. WhatsApp will be added later. ||| الرسائل بتظهر في إشعارات الموقع. وواتساب هيتضاف بعدين.
+Messages go to the in-site notifications now. WhatsApp sending will be connected later. ||| الرسائل بتروح لإشعارات الموقع دلوقتي. وإرسال واتساب هيتوصل بعدين.
+Messages this week ||| رسائل الأسبوع ده
+Method ||| الطريقة
+Minimum to start ||| أقل عدد علشان نبدأ
+Mode ||| النوع
+Multiple choice ||| اختيار من متعدد
+My Course ||| كورسي
+My Groups ||| مجموعاتي
+Name ||| الاسم
+Name and a valid email are required. ||| لازم الاسم وإيميل صح.
+Name, a phone or email, course type and mode are required. ||| لازم الاسم ورقم تليفون أو إيميل ونوع الكورس والنوع (أونلاين/أوفلاين).
+Needs ||| محتاج
+Needs review ||| محتاج مراجعة
+New here? ||| أول مرة تزورنا؟
+New materials ||| مواد جديدة
+New password ||| كلمة السر الجديدة
+New password must be at least 8 characters. ||| كلمة السر الجديدة لازم تكون 8 حروف على الأقل.
+New temporary password (shown once): ||| كلمة السر المؤقتة الجديدة (بتظهر مرة واحدة):
+New this week ||| جداد الأسبوع ده
+Newest clients ||| أحدث العملاء
+Next ||| التالي
+Next action ||| الخطوة الجاية
+Next session ||| الحصة الجاية
+No active level. Contact the academy. ||| مفيش مستوى شغال. كلّم الأكاديمية.
+No clients yet. ||| لسه مفيش عملاء.
+No exam questions for this level yet. The owner uploads them under Levels & exams. ||| لسه مفيش أسئلة امتحان للمستوى ده. المالك بيرفعها من المستويات والامتحانات.
+No groups yet. ||| لسه مفيش مجموعات.
+No materials uploaded yet. Upload them from a group page. ||| لسه مفيش مواد. ارفعها من صفحة المجموعة.
+No materials yet. ||| لسه مفيش مواد.
+No members yet. ||| لسه مفيش أعضاء.
+No notifications yet. ||| لسه مفيش إشعارات.
+No payments. ||| مفيش مدفوعات.
+No private sessions. ||| مفيش حصص برايفت.
+No results yet. ||| لسه مفيش نتايج.
+No sessions ||| مفيش حصص
+No sessions yet. ||| لسه مفيش حصص.
+No student with this phone number. ||| مفيش طالب بالرقم ده.
+No students found. ||| مفيش طلاب.
+No students in this group yet. ||| لسه مفيش طلاب في المجموعة دي.
+No teacher ||| مفيش مدرس
+No upcoming sessions. ||| مفيش حصص جاية.
+Nobody at risk. ||| مفيش حد في خطر.
+Nobody is waiting. ||| مفيش حد في الانتظار.
+None scheduled ||| مفيش مواعيد
+Not connected ||| مش متوصل
+Note ||| ملاحظة
+Notes ||| ملاحظات
+Nothing new. ||| مفيش جديد.
+Nothing to follow up. Nice. ||| مفيش حاجة للمتابعة. تمام.
+Notifications ||| الإشعارات
+Notify students ||| ابعت إشعار للطلاب
+Offer ends on (optional) ||| العرض بينتهي يوم (اختياري)
+Offers ||| العروض
+Offers & prices ||| العروض والأسعار
+Offline ||| أوفلاين
+Old price (crossed out) ||| السعر القديم (متشطّب)
+One to one with your instructor ||| واحد لواحد مع المدرس
+Online ||| أونلاين
+Online and in-person ||| أونلاين ووش لوش
+Online and offline ||| أونلاين وأوفلاين
+Online class ||| حصة أونلاين
+Online link ||| لينك الأونلاين
+Online or offline ||| أونلاين أو أوفلاين
+Online written exam plus a short oral on Zoom. ||| امتحان كتابي أونلاين وشفوي قصير على زوم.
+Open ||| افتح
+Open groups ||| المجموعات المفتوحة
+Option ||| اختيار
+Oral score ||| درجة الشفوي
+Oral time ||| ميعاد الشفوي
+Overview ||| نظرة عامة
+Owner ||| مالك
+Owner 1 email ||| إيميل المالك الأول
+Owner 1 name ||| اسم المالك الأول
+Owner 2 email ||| إيميل المالك التاني
+Owner 2 name ||| اسم المالك التاني
+Owner accounts created. Each owner must change the password at first sign-in. ||| اتعملت حسابات المالكين. كل مالك لازم يغيّر كلمة السر أول مرة يسجل دخول.
+Paid ||| مدفوع
+Password ||| كلمة السر
+Password changed. ||| اتغيّرت كلمة السر.
+Password must be at least 8 characters. ||| كلمة السر لازم تكون 8 حروف على الأقل.
+Passwords do not match. ||| كلمتين السر مش زي بعض.
+Passwords must match and have at least 10 characters. ||| كلمتين السر لازم يتطابقوا وتكون 10 حروف على الأقل.
+Paste Zoom link ||| الصق لينك زوم
+Paste a meeting link starting with http. ||| الصق لينك اجتماع يبدأ بـ http.
+Paused ||| موقّف مؤقتًا
+Pay now ||| ادفع دلوقتي
+Payment ||| الدفع
+Payment history ||| سجل الدفع
+Payment is not pending. ||| الدفع مش مستني مراجعة.
+Payment pending ||| الدفع مستني
+Payment recorded. ||| اتسجل الدفع.
+Payments ||| المدفوعات
+Payments to review ||| مدفوعات للمراجعة
+Pending ||| مستني المراجعة
+Pending payment ||| مستني الدفع
+Pending payments ||| مدفوعات مستنية
+Phone ||| التليفون
+Phone (WhatsApp) ||| التليفون (واتساب)
+Phone number ||| رقم التليفون
+Placement ||| تحديد مستوى
+Placement test ||| اختبار تحديد المستوى
+Play the audio ||| شغّل الصوت
+Please choose a new password before continuing. ||| اختار كلمة سر جديدة قبل ما تكمّل.
+Points ||| الدرجات
+Present ||| حاضر
+Preview only. Students see this after they register. ||| معاينة بس. الطلاب بيشوفوه بعد التسجيل.
+Preview the test ||| عاين الاختبار
+Price ||| السعر
+Prices must be numbers. ||| الأسعار لازم تكون أرقام.
+Private ||| برايفت
+Private Sessions ||| الحصص البرايفت
+Private session ||| حصة برايفت
+Private session booked. ||| اتحجزت الحصة البرايفت.
+Profile ||| البيانات
+Proof ||| الإثبات
+Question ||| السؤال
+Question added. ||| اتضاف السؤال.
+Questions ||| الأسئلة
+questions ||| سؤال
+Read ||| اتقرأ
+Read-only view. Only the admin can approve payments. ||| للعرض بس. الأدمن بس هو اللي بيعتمد المدفوعات.
+Reading ||| قراءة
+Ready for a group ||| جاهز لمجموعة
+Ready to find your level? ||| جاهز تعرف مستواك؟
+Recent messages ||| آخر الرسائل
+Record payment ||| سجّل دفعة
+Recording ||| تسجيل
+Recording a payment marks it approved and seats the student in a group of that level, or on the waiting list. ||| تسجيل الدفعة بيعتمدها ويحط الطالب في مجموعة من نفس المستوى، أو في قائمة الانتظار.
+Reference ||| المرجع
+Register ||| سجّل
+Register and start the placement test ||| سجّل وابدأ اختبار تحديد المستوى
+Register and take the free placement test ||| سجّل واعمل اختبار تحديد المستوى المجاني
+Register for more than one level and pay less. ||| سجّل في أكتر من مستوى وادفع أقل.
+Register now ||| سجّل دلوقتي
+Registered ||| سجّل
+Registered, not tested ||| سجّل ولسه ماعملش الاختبار
+Registering and the placement test are free. ||| التسجيل واختبار تحديد المستوى مجانيين.
+Reject ||| رفض
+Reject this payment? ||| ترفض الدفعة دي؟
+Rejected ||| مرفوض
+Remove ||| شيل
+Remove this student from the group? ||| تشيل الطالب ده من المجموعة؟
+Renewal ||| تجديد
+Repeat new password ||| اكتب كلمة السر الجديدة تاني
+Reset password ||| إعادة تعيين كلمة السر
+Reset password? ||| تعيد تعيين كلمة السر؟
+Resolved ||| اتحلّت
+Results ||| النتايج
+Revenue by month ||| الإيرادات بالشهر
+Revenue this month ||| إيرادات الشهر ده
+Role ||| الدور
+Run scheduled checks ||| شغّل الفحص دلوقتي
+Save ||| حفظ
+Save attendance ||| احفظ الحضور
+Save oral results ||| احفظ نتايج الشفوي
+Save the instructor level ||| احفظ مستوى المدرس
+Saved. ||| اتحفظ.
+Saved. The student's level is now the instructor's level. ||| اتحفظ. مستوى الطالب دلوقتي هو المستوى اللي قاله المدرس.
+Schedule ||| المواعيد
+Scheduled ||| مجدولة
+Score ||| الدرجة
+Screenshot ||| صورة
+Search ||| بحث
+Search name, phone, email ||| دوّر بالاسم أو التليفون أو الإيميل
+Seats ||| الأماكن
+Section ||| القسم
+See the offers ||| شوف العروض
+Send ||| ابعت
+Send exam link now ||| ابعت لينك الامتحان دلوقتي
+Send for review ||| ابعت للمراجعة
+Send link again ||| ابعت اللينك تاني
+Sent. The academy will review your payment. ||| اتبعت. الأكاديمية هتراجع الدفع بتاعك.
+Session ||| الحصة
+Session number ||| رقم الحصة
+Several students match. Type the full phone number. ||| فيه أكتر من طالب بنفس الرقم. اكتب الرقم كامل.
+Sessions ||| الحصص
+Sign in ||| دخول
+Sign in to your Zia Academy account ||| سجّل دخولك لحسابك في Zia Academy
+Sign in with your email or phone number ||| ادخل بالإيميل أو رقم التليفون
+Sign out ||| خروج
+Small groups, real instructors, 14 clear levels. Take a free placement test, meet your instructor on Zoom, and start in the right group. ||| مجموعات صغيرة، مدرسين حقيقيين، و14 مستوى واضح. اعمل اختبار تحديد مستوى مجاني، وقابل مدرسك على زوم، وابدأ في المجموعة المناسبة ليك.
+Speak English ||| اتكلم إنجليزي
+Staff ||| الموظفين
+Stage ||| المرحلة
+Start ||| البداية
+Start exam ||| ابدأ الامتحان
+Start meeting ||| ابدأ الاجتماع
+Start now ||| ابدأ دلوقتي
+Start the meeting and the link goes to every student in the group. ||| ابدأ الاجتماع واللينك بيوصل لكل طلاب المجموعة.
+Start the placement test ||| ابدأ اختبار تحديد المستوى
+Starting level ||| مستوى البداية
+Starts ||| بتبدأ
+Status ||| الحالة
+Student ||| الطالب
+Student added to the group. ||| الطالب اتضاف للمجموعة.
+Student and level ||| الطالب والمستوى
+Student created. Temporary password (shown once): ||| اتعمل الطالب. كلمة السر المؤقتة (بتظهر مرة واحدة):
+Student not found. ||| الطالب مش موجود.
+Students ||| الطلاب
+Students at risk ||| طلاب في خطر
+Students by level ||| الطلاب حسب المستوى
+Students in groups ||| طلاب في مجموعات
+Students take the test right after they register. Grammar, vocabulary, reading and listening are scored automatically by CEFR step (a step is passed with 60% correct). The essay is reviewed by an instructor. The score is a suggestion: the final level comes from the instructor chat. ||| الطلاب بيعملوا الاختبار بعد التسجيل على طول. الجرامر والمفردات والقراءة والاستماع بيتصححوا أوتوماتيك على حسب مرحلة CEFR (المرحلة بتتعدّى بـ 60% صح). المقال بيراجعه مدرس. النتيجة اقتراح بس: المستوى النهائي بييجي من كلام المدرس.
+Submit exam ||| سلّم الامتحان
+Submit test ||| سلّم الاختبار
+Submit the exam? You cannot change your answers. ||| تسلّم الامتحان؟ مش هتقدر تغيّر إجاباتك.
+Submit the test? You cannot change your answers. ||| تسلّم الاختبار؟ مش هتقدر تغيّر إجاباتك.
+Suggested level ||| المستوى المقترح
+Suggested starting level ||| مستوى البداية المقترح
+Take the free placement test ||| اعمل اختبار تحديد المستوى المجاني
+Take the placement test so we can find your level. ||| اعمل اختبار تحديد المستوى علشان نعرف مستواك.
+Teacher ||| مدرس
+Temporary password ||| كلمة السر المؤقتة
+Test done ||| خلّص الاختبار
+Tested ||| عمل الاختبار
+Tested, need instructor chat ||| عمل الاختبار ومحتاج كلام مع المدرس
+Thank you ||| شكرًا
+The academy will contact you for a 10 to 15 minute Zoom chat with an instructor, then add you to a group. You will get a notification here. ||| الأكاديمية هتكلمك لمكالمة زوم من 10 لـ 15 دقيقة مع مدرس، وبعدها هنضيفك لمجموعة. هيوصلك إشعار هنا.
+The academy will contact you for a short Zoom chat, then add you to a group. ||| الأكاديمية هتكلمك لمكالمة زوم قصيرة، وبعدها هنضيفك لمجموعة.
+The academy will contact you on WhatsApp to confirm your level and group. ||| الأكاديمية هتكلمك على واتساب علشان نأكد المستوى والمجموعة.
+The exam is not open yet. ||| الامتحان لسه ماتفتحش.
+The exam is not open yet. You will get a notification when it starts. ||| الامتحان لسه ماتفتحش. هيوصلك إشعار لما يبدأ.
+The exam link was sent to all students in the group. ||| لينك الامتحان اتبعت لكل طلاب المجموعة.
+The exam notice and link go out automatically at the session time. ||| إشعار الامتحان واللينك بيتبعتوا أوتوماتيك في ميعاد الحصة.
+The meeting link was sent to all students in the group. ||| لينك الاجتماع اتبعت لكل طلاب المجموعة.
+The student has not taken the test yet. ||| الطالب لسه ماعملش الاختبار.
+The system opens follow-ups automatically: 2+ absences, unpaid level, finished level (renewal). Contact the student, log what happened, then resolve. ||| السيستم بيفتح المتابعات لوحده: غياب مرتين أو أكتر، مستوى مش مدفوع، مستوى خلص (تجديد). كلّم الطالب، وسجّل اللي حصل، وبعدين خلّص المتابعة.
+The system runs these checks every 10 minutes: class reminders, sending the exam link at the exam session time, absence follow-ups, unpaid follow-ups, and starting groups that reached their minimum. ||| السيستم بيعمل الفحوصات دي كل 10 دقايق: تذكير بالحصص، وإرسال لينك الامتحان في ميعاد حصة الامتحان، ومتابعة الغياب، ومتابعة اللي مادفعش، وبدء المجموعات اللي وصلت للحد الأدنى.
+The teacher already has a session at that time. ||| المدرس عنده حصة في الميعاد ده.
+These prices show on the public home page. Leave a "was" price empty to hide it. ||| الأسعار دي بتظهر في الصفحة الرئيسية للموقع. سيب السعر القديم فاضي لو مش عايز يظهر.
+This email is already registered. Sign in instead. ||| الإيميل ده مسجل قبل كده. ادخل بيه.
+This email is already used. ||| الإيميل ده مستخدم قبل كده.
+This email or phone is already used. ||| الإيميل أو التليفون ده مستخدم قبل كده.
+This level has no exam questions yet. Add them under Levels > Exam. ||| المستوى ده لسه مفيهوش أسئلة امتحان. ضيفها من المستويات > الامتحان.
+This phone number is already registered. Sign in instead. ||| الرقم ده مسجل قبل كده. ادخل بيه.
+This session is not the level exam. ||| الحصة دي مش امتحان المستوى.
+This student is already in the group. ||| الطالب ده في المجموعة أصلًا.
+Time ||| الوقت
+Title ||| العنوان
+Title is required. ||| لازم تكتب العنوان.
+To ||| إلى
+Too many attempts. Try again in 15 minutes. ||| محاولات كتير. جرّب تاني بعد 15 دقيقة.
+Transfer reference ||| رقم التحويل
+Type ||| النوع
+Unknown level. ||| مستوى مش معروف.
+Unpaid ||| مش مدفوع
+Unread ||| ماتقراش
+Upload a file or paste a link starting with http. ||| ارفع ملف أو الصق لينك يبدأ بـ http.
+Upload material ||| ارفع مادة
+Upload payment screenshot ||| ارفع صورة الدفع
+User created. Temporary password (shown once): ||| اتعمل المستخدم. كلمة السر المؤقتة (بتظهر مرة واحدة):
+Vocabulary ||| مفردات
+Waiting for a seat ||| مستني مكان
+Waiting list ||| قائمة الانتظار
+Waitlist ||| قائمة الانتظار
+Wallet ||| محفظة
+We add you to a group and you get the class link automatically. ||| بنضيفك لمجموعة واللينك بيوصلك لوحده.
+Weeks ||| الأسابيع
+Welcome back ||| أهلًا بيك تاني
+What Zia gives you ||| إيه اللي Zia بتديهولك
+What happened? ||| إيه اللي حصل؟
+When ||| إمتى
+When connected, "Start meeting" in a group creates a Zoom meeting and sends the link to the students. Until then the instructor pastes a link. ||| لما يتوصل، زرار "ابدأ الاجتماع" في المجموعة بيعمل اجتماع زوم ويبعت اللينك للطلاب. لحد وقتها المدرس بيلصق اللينك.
+Where ||| فين
+Write a message first. ||| اكتب رسالة الأول.
+Write the question (and at least 2 options for a multiple-choice question). ||| اكتب السؤال (واختيارين على الأقل لو اختيار من متعدد).
+Writing ||| كتابة
+Written ||| الكتابي
+Written answer ||| إجابة كتابية
+Written answer, reviewed by the instructor ||| إجابة كتابية، المدرس هو اللي بيراجعها
+Wrong email, phone or password. ||| الإيميل أو التليفون أو كلمة السر غلط.
+You already submitted this exam. ||| إنت سلّمت الامتحان ده قبل كده.
+You are on the waiting list. We will seat you as soon as a group opens. ||| إنت في قائمة الانتظار. هنحطك في أول مجموعة تفتح.
+You cannot change your own role. ||| مينفعش تغيّر دورك إنت.
+You cannot deactivate yourself. ||| مينفعش توقّف نفسك.
+You do not have access to this page. ||| مفيش عندك صلاحية للصفحة دي.
+You have no groups yet. ||| لسه مفيش عندك مجموعات.
+You save ||| وفّرت
+Your class is live ||| حصتك شغالة دلوقتي
+Your essay is reviewed by an instructor. It is not scored by the computer. ||| المقال بيراجعه مدرس. الكمبيوتر مابيصححوش.
+Your exam was submitted. Your instructor will share the result. ||| الامتحان اتسلّم. المدرس هيعرّفك النتيجة.
+Your group ||| مجموعتك
+Your level exam is open ||| امتحان مستواك اتفتح
+Your path ||| طريقك
+Your payment is not confirmed yet. ||| الدفع بتاعك لسه ماتأكدش.
+Your score ||| درجتك
+Zia Academy ||| Zia Academy
+Zoom & WhatsApp ||| زوم وواتساب
+Zoom could not create the meeting: %s ||| زوم ماقدرش يعمل الاجتماع: %s
+Zoom is not connected yet. Paste your meeting link to start. ||| زوم لسه مش متوصل. الصق لينك الاجتماع علشان تبدأ.
+absence ||| غياب
+absence follow-ups ||| متابعات الغياب
+absent ||| غايب
+Absent ||| غايب
+attendance ||| حضور
+broadcast ||| رسالة جماعية
+course types ||| أنواع كورسات
+days left ||| يوم فاضلين
+description ||| الوصف
+levels ||| مستوى
+materials and notifications in your account ||| المواد والإشعارات في حسابك
+more to start ||| كمان علشان نبدأ
+or link ||| أو لينك
+placement ||| تحديد مستوى
+registered ||| سجّل
+reminders ||| تذكيرات
+seats ||| أماكن
+sessions held ||| حصص اتعملت
+sessions per level ||| حصص في كل مستوى
+unpaid follow-ups ||| متابعات الدفع
+welcome ||| ترحيب
+with confidence ||| بثقة
+Held ||| اتعملت
+Menu ||| القائمة
+Bad request ||| طلب غلط
+Page not found. ||| الصفحة مش موجودة.
+Welcome to %s! Your first session is on %s. ||| أهلًا بيك في %s! أول حصة ليك يوم %s.
+We missed you in %s (session %s). Is everything okay? Please tell your instructor why, and try to catch up on the material so you stay on track. ||| وحشتنا في %s (الحصة %s). كل حاجة تمام؟ قول لمدرسك إيه السبب، وحاول تعوّض المادة علشان ماتتأخرش.
+%s was absent. Level %s, group %s, session %s. ||| %s كان غايب. المستوى %s، المجموعة %s، الحصة %s.
+%s starts in 1 hour (%s). ||| %s هتبدأ كمان ساعة (%s).
+ Join: %s ||| ، اللينك: %s
+Reminder: %s is tomorrow at %s (%s). ||| تذكير: %s بكرة الساعة %s (%s).
+Your class %s is starting now. Join here: %s ||| حصتك %s بتبدأ دلوقتي. ادخل من هنا: %s
+Your level exam for %s is open. Solve it now. ||| امتحان مستواك في %s اتفتح. حلّه دلوقتي.
+%s submitted the level exam (%s). ||| %s سلّم امتحان المستوى (%s).
+%s finished the placement test: level %s (%s/%s). ||| %s خلّص اختبار تحديد المستوى: المستوى %s (%s/%s).
+New client registered: %s (%s). ||| عميل جديد سجّل: %s (%s).
+New material in %s: %s ||| مادة جديدة في %s: %s
+Hi %s, we missed you in your last sessions. Is everything okay? ||| أهلًا %s، وحشتنا في آخر حصص. كل حاجة تمام؟
+Hi %s, your level payment is still pending. Can we help? ||| أهلًا %s، دفع المستوى لسه مستني. نقدر نساعدك؟
+Hi %s, congratulations on finishing your level! Ready for the next one? ||| أهلًا %s، مبروك إنك خلّصت المستوى! جاهز للي بعده؟
+Hi %s, ||| أهلًا %s،
+2+ absences, unpaid level, or finished level without renewal ||| غياب مرتين أو أكتر، أو مستوى مش مدفوع، أو مستوى خلص من غير تجديد
+online ||| أونلاين
+at the academy ||| في الأكاديمية
+Level %s ||| المستوى %s
+"""
+AR = {}
+for _line in _RAW.split("\n"):
+    if " ||| " in _line:
+        _k, _v = _line.split(" ||| ", 1)
+        AR[_k] = _v

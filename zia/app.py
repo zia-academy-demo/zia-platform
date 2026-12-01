@@ -129,7 +129,7 @@ def register(app):
             r = LEVEL_CACHE.get(n) or q("SELECT * FROM levels WHERE number=?", (n,), one=True)
             if not r:
                 return str(n)
-            return r["name_ar"] if lang == "ar" else r["name_en"]
+            return r["name_en"]
 
         def ct_name(key):
             for k, en, ar in C.COURSE_TYPES:
