@@ -1,0 +1,46 @@
+{% extends 'base.html' %}{% block title %}{{ _('Zia Academy') }} · {{ _('Get ready for the world.') }}{% endblock %}
+{% block flashbar %}{% endblock %}
+{% block guest %}
+{% set p = prices() %}
+{% if p.offer_days is not none and p.offer_days >= 0 %}<div class="offer-bar">{{ _('Limited offer') }} · {{ p.offer_days }} {{ _('days left') }}</div>{% endif %}
+<section class="hero"><svg class="spark" style="top:34px;inset-inline-end:46%;width:26px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+<svg class="spark" style="bottom:40px;inset-inline-start:6%;width:18px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+<div class="in"><div>
+  <span class="chip">{{ _('Online and in-person') }}</span>
+  <h1>{{ _('Speak English') }} <em>{{ _('with confidence') }}</em></h1>
+  <p class="lead">{{ _('Small groups, real instructors, 14 clear levels. Take a free placement test, meet your instructor on Zoom, and start in the right group.') }}</p>
+  <div class="cta"><a class="btn gold lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a><a class="btn ghost lg" href="#offers">{{ _('See the offers') }}</a></div>
+  <div class="chips"><span class="chip">{{ _('10 sessions per level') }}</span><span class="chip">{{ _('Free placement test') }}</span><span class="chip">{{ _('Level exam with oral') }}</span></div>
+</div>
+<div class="art"><div class="float a"><h4>{{ _('Your path') }}</h4><div class="ladder">{% for i in range(7) %}<i class="{{ 'on' if i < 4 }}" style="width:{{ 40 + i*10 }}%"></i>{% endfor %}</div></div>
+<div class="float b"><h4>{{ _('Group price from') }}</h4><div style="font-family:Cairo;font-size:38px;font-weight:900;line-height:1">{{ p.price_group_1 }} <small style="font-size:16px">{{ _('EGP') }}</small></div></div></div></div></section>
+
+<section class="sec" id="offers"><h2>{{ _('Offers') }}</h2><p class="sub">{{ _('Register for more than one level and pay less.') }}</p>
+<div class="price-grid">
+{% for n,key,lab in [(1,'price_group_1',_('1 level')),(2,'price_group_2',_('2 levels')),(3,'price_group_3',_('3 levels'))] %}
+<div class="price {{ 'best' if n==3 }}">{% if n==3 %}<span class="tag">{{ _('Best value') }}</span>{% endif %}<h3>{{ _('Group') }} · {{ lab }}</h3>
+<div class="was">{% if p[key ~ '_was'] %}{{ p[key ~ '_was'] }} {{ _('EGP') }}{% endif %}</div><div class="now">{{ p[key] }} <small>{{ _('EGP') }}</small></div>
+<div class="save">{% if p[key ~ '_was'] %}{{ _('You save') }} {{ p[key ~ '_was']|int - p[key]|int }} {{ _('EGP') }}{% endif %}</div>
+<a class="btn {{ 'primary' if n==3 }}" href="{{ url_for('register_student') }}">{{ _('Register') }}</a></div>{% endfor %}
+<div class="price"><h3>{{ _('Private') }}</h3><div class="was">{% if p.price_private_was %}{{ p.price_private_was }} {{ _('EGP') }}{% endif %}</div><div class="now">{{ p.price_private }} <small>{{ _('EGP') }}</small></div>
+<div class="save">{{ _('One to one with your instructor') }}</div><a class="btn" href="{{ url_for('register_student') }}">{{ _('Register') }}</a></div></div></section>
+
+<section class="sec tint" id="courses"><div class="wrap"><h2>{{ _('Courses for every goal') }}</h2><p class="sub">{{ _('Every course type is available as a group or as private sessions.') }}</p>
+<div class="ct-grid">{% set icons = {'general':'M4 5h16v11H8l-4 4z','business':'M3 8h18v12H3zM9 8V4h6v4','kids':'M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z','teens':'M13 2L4 14h7l-1 8 9-12h-7z','interview':'M16 11a4 4 0 10-8 0M4 21a8 8 0 0116 0','ielts':'M4 4h12l4 4v12H4zM8 12h8M8 16h8','intensive':'M12 3v9l5 3M21 12a9 9 0 11-18 0 9 9 0 0118 0'} %}
+{% for k,en,ar in course_types %}<div class="ct"><div class="ico"><svg viewBox="0 0 24 24"><path d="{{ icons[k] }}"/></svg></div><h3>{{ ar if lang=='ar' else en }}</h3><p>{{ _('Group or private') }} · {{ _('Online or offline') }}</p></div>{% endfor %}</div></div></section>
+
+<section class="sec" id="levels"><h2>{{ _('14 levels, one clear roadmap') }}</h2><p class="sub">{{ _('From Starter to C1. Each level is 10 sessions, and the 10th is your level exam.') }}</p>
+<div class="path">{% for l in levels %}{% set c = ['#7e1337','#a3204a','#c0426f','#d9b400'][ (l.number-1)//4 if l.number<14 else 3 ] %}<div class="st" style="--c:{{ c }}"><b>{{ lvl(l) }}</b><small>{{ l.cefr if l.cefr is defined else '' }}</small><div class="row2">{% for i in range(10) %}<i class="{{ 'f' if i<9 }}"></i>{% endfor %}</div></div>{% endfor %}</div></section>
+
+<section class="sec tint" id="how"><div class="wrap"><h2>{{ _('How it works') }}</h2><p class="sub">{{ _('From registration to your first class') }}</p>
+<div class="steps"><div class="s"><h3>{{ _('Register') }}</h3><p>{{ _('Create your account with your phone or email.') }}</p></div>
+<div class="s"><h3>{{ _('Placement test') }}</h3><p>{{ _('Grammar, vocabulary, reading, listening and a short essay.') }}</p></div>
+<div class="s"><h3>{{ _('Chat with an instructor') }}</h3><p>{{ _('A 10 to 15 minute Zoom chat confirms your level.') }}</p></div>
+<div class="s"><h3>{{ _('Join your group') }}</h3><p>{{ _('We add you to a group and you get the class link automatically.') }}</p></div>
+<div class="s"><h3>{{ _('Level exam') }}</h3><p>{{ _('Online written exam plus a short oral on Zoom.') }}</p></div></div></div></section>
+
+<section class="sec"><h2>{{ _('What Zia gives you') }}</h2><p class="sub"></p>
+<div class="sys"><div class="k"><b>14</b><span>{{ _('levels') }}</span></div><div class="k"><b>10</b><span>{{ _('sessions per level') }}</span></div><div class="k"><b>7</b><span>{{ _('course types') }}</span></div><div class="k"><b>24/7</b><span>{{ _('materials and notifications in your account') }}</span></div></div></section>
+
+<section class="sec"><div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a></div></section>
+{% endblock %}

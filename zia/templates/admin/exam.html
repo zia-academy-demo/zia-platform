@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block body %}<div class="page-h"><h1>{{ _('Level exam') }} · {{ lvl(lv) }}</h1><a class="btn" href="{{ url_for('admin_levels') }}">{{ _('Back') }}</a></div>
+<form method="post" class="card stack" style="max-width:720px">{{ m.csrf_in() }}<input type="hidden" name="action" value="meta">
+<label>{{ _('Title') }}<input name="title" value="{{ exam.title if exam else '' }}" required></label><label>{{ _('Instructions for students') }}<textarea name="instructions" rows="2">{{ exam.instructions if exam else '' }}</textarea></label><button class="btn primary">{{ _('Save') }}</button></form>
+{% if exam %}{% for x in qs %}<div class="card"><div class="row"><b>{{ loop.index }}. {{ x.text }}</b><span class="grow"></span><form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="qid" value="{{ x.id }}"><button class="btn danger" data-confirm="{{ _('Delete this question?') }}">{{ _('Delete') }}</button></form></div>
+{% if x.kind=='mcq' %}<ol type="A">{% for o in x.options %}<li {{ 'style=font-weight:700' if loop.index0==x.answer }}>{{ o }}</li>{% endfor %}</ol>{% else %}<p class="muted small">{{ _('Written answer, reviewed by the instructor') }}</p>{% endif %}</div>{% endfor %}
+<form method="post" class="card stack" style="max-width:720px">{{ m.csrf_in() }}<input type="hidden" name="action" value="add"><h3>{{ _('Add a question') }}</h3>
+<label>{{ _('Question') }}<textarea name="text" rows="2" required></textarea></label>
+<div class="seg2"><label><input type="radio" name="kind" value="mcq" checked> {{ _('Multiple choice') }}</label><label><input type="radio" name="kind" value="text"> {{ _('Written answer') }}</label></div>
+{% for i in range(4) %}<label>{{ _('Option') }} {{ 'ABCD'[i] }}<input name="o{{ i }}"></label>{% endfor %}
+<div class="grid2"><label>{{ _('Correct option') }}<select name="answer">{% for i in range(4) %}<option value="{{ i }}">{{ 'ABCD'[i] }}</option>{% endfor %}</select></label><label>{{ _('Points') }}<input name="points" value="1" inputmode="numeric"></label></div>
+<button class="btn primary">{{ _('Add') }}</button></form>{% endif %}{% endblock %}

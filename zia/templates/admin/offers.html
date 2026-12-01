@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block body %}<h1>{{ _('Offers & prices') }}</h1><p class="muted">{{ _('These prices show on the public home page. Leave a "was" price empty to hide it.') }}</p>
+<form method="post" class="card stack" style="max-width:640px">{{ m.csrf_in() }}
+{% for key,lab in [('price_group_1',_('Group, 1 level')),('price_group_2',_('Group, 2 levels')),('price_group_3',_('Group, 3 levels')),('price_private',_('Private'))] %}
+<div class="grid2"><label>{{ lab }} ({{ _('EGP') }})<input name="{{ key }}" value="{{ v[key] }}" inputmode="numeric"></label><label>{{ _('Old price (crossed out)') }}<input name="{{ key }}_was" value="{{ v[key ~ '_was'] }}" inputmode="numeric"></label></div>{% endfor %}
+<label>{{ _('Offer ends on (optional)') }}<input type="date" name="offer_ends" value="{{ v.offer_ends }}"></label>
+<label>{{ _('Contact phone shown on the site') }}<input name="contact_phone" value="{{ v.contact_phone }}" dir="ltr"></label>
+<button class="btn primary">{{ _('Save') }}</button></form>{% endblock %}

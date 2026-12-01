@@ -1,9 +1,20 @@
 {% extends 'base.html' %}{% block title %}{{ _('Placement test') }}{% endblock %}
-{% block guest %}<div class="card wide"><div class="brand c"><span class="logo big">Zia</span></div>
-<h1>{{ _('Placement test') }}</h1><p class="muted">{{ _('Answer all questions. It takes about 15 minutes. Do not use a dictionary.') }}</p>
-<form method="post" class="stack">{{ m.csrf_in() }}
-<div class="grid2"><label>{{ _('Full name') }}<input name="name" required maxlength="80"></label>
-<label>{{ _('Phone (WhatsApp)') }}<input name="phone" required inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx"></label></div>
-{% for x in qs %}<fieldset class="qbox"><legend>{{ loop.index }}. <span class="en">{{ x.text }}</span></legend>
-{% for o in x.options %}<label class="chk en"><input type="radio" name="q{{ x.id }}" value="{{ loop.index0 }}" required> {{ o }}</label>{% endfor %}</fieldset>{% endfor %}
-<button class="btn primary">{{ _('Submit test') }}</button></form></div>{% endblock %}
+{% block body %}<h1>{{ _('Placement test') }}</h1>
+<p class="muted">{{ _('Five parts: grammar, vocabulary, reading, listening and a short essay. About 30 minutes. No dictionary.') }}</p>
+{% if preview %}<div class="flash warn">{{ _('Preview only. Students see this after they register.') }}</div>{% endif %}
+<div class="progress"><i id="pbar"></i></div>
+<form method="post" class="no-js" id="ptest">{{ m.csrf_in() }}
+{% set names = {'grammar':_('Grammar'),'vocab':_('Vocabulary'),'reading':_('Reading'),'listening':_('Listening')} %}
+{% for sec, flat, pas in sections %}
+<section class="tsec"><h2>{{ loop.index }}. {{ names[sec] }}</h2>
+{% if flat is not none %}{% for x in flat %}<fieldset class="q"><legend>{{ loop.index }}. {{ x.text }}</legend>{% for o in x.options %}<label><input type="radio" name="q{{ x.id }}" value="{{ loop.index0 }}"> {{ o }}</label>{% endfor %}</fieldset>{% endfor %}
+{% else %}{% for p in pas %}<div class="card"><h3>{{ p.title }}</h3>
+{% if sec == 'reading' %}<div class="passage">{{ p.body }}</div>
+{% else %}<button type="button" class="btn play" data-speak="{{ p.body }}">▶ {{ _('Play the audio') }}</button>
+<details class="tx"><summary class="muted small">{{ _('Audio not working? Show the text') }}</summary><div class="passage">{{ p.body }}</div></details>{% endif %}
+{% for x in p.qs %}<fieldset class="q"><legend>{{ loop.index }}. {{ x.text }}</legend>{% for o in x.options %}<label><input type="radio" name="q{{ x.id }}" value="{{ loop.index0 }}"> {{ o }}</label>{% endfor %}</fieldset>{% endfor %}</div>{% endfor %}{% endif %}
+</section>{% endfor %}
+<section class="tsec"><h2>5. {{ _('Writing') }}</h2><div class="passage">{{ prompt }}</div>
+<textarea name="essay" rows="9" maxlength="4000" style="width:100%" {{ 'disabled' if preview }}></textarea><p class="muted small">{{ _('Your essay is reviewed by an instructor. It is not scored by the computer.') }}</p></section>
+<div class="row" style="margin-top:12px"><button type="button" class="btn" data-prev>{{ _('Back') }}</button><span class="grow"></span><button type="button" class="btn primary" data-next>{{ _('Next') }}</button>{% if not preview %}<button class="btn gold" data-submit data-confirm="{{ _('Submit the test? You cannot change your answers.') }}">{{ _('Submit test') }}</button>{% endif %}</div>
+</form>{% endblock %}

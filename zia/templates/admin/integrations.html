@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block body %}<h1>{{ _('Zoom & WhatsApp') }}</h1>
+<div class="card" style="max-width:640px"><h3>Zoom {% if zoom_ok %}<span class="badge b-approved">{{ _('Connected') }}</span>{% else %}<span class="badge b-pending">{{ _('Not connected') }}</span>{% endif %}</h3>
+<p class="muted">{{ _('When connected, "Start meeting" in a group creates a Zoom meeting and sends the link to the students. Until then the instructor pastes a link.') }}</p>
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="zoom">
+<label>Account ID<input name="zoom_account_id" value="{{ zoom_id }}" dir="ltr"></label><label>Client ID<input name="zoom_client_id" value="{{ zoom_client }}" dir="ltr"></label>
+<label>Client secret<input name="zoom_client_secret" type="password" placeholder="{{ _('Leave empty to keep the saved one') }}" autocomplete="off"></label>
+<div class="row"><button class="btn primary">{{ _('Save') }}</button></div></form>
+{% if zoom_ok %}<form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="zoom_clear"><button class="btn" data-confirm="{{ _('Disconnect Zoom?') }}">{{ _('Disconnect') }}</button></form>{% endif %}</div>
+<div class="card" style="max-width:640px"><h3>WhatsApp</h3><p class="muted">{{ _('Messages go to the in-site notifications now. WhatsApp sending will be connected later.') }}</p>
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="whatsapp"><label class="chk"><input type="checkbox" name="whatsapp_enabled" {{ 'checked' if wa_on }}> {{ _('Also send via WhatsApp when it is connected') }}</label><button class="btn">{{ _('Save') }}</button></form></div>{% endblock %}

@@ -1,5 +1,6 @@
-{% extends 'base.html' %}{% block guest %}<div class="card narrow c"><div class="brand c"><span class="logo big">Zia</span></div>
-<h1>{{ _('Thank you') }}, {{ name }}</h1><p>{{ _('Your score') }}: <b>{{ correct }} / {{ total }}</b></p>
-<p class="big-level">{{ _('Suggested starting level') }}: <b>{{ lvl(level) }}</b></p>
-<p class="muted">{{ _('The academy will contact you on WhatsApp to confirm your level and group.') }}</p>
-<a class="btn" href="{{ url_for('login') }}">{{ _('Sign in') }}</a></div>{% endblock %}
+{% extends 'base.html' %}{% block body %}<div class="card" style="max-width:640px;margin:0 auto;text-align:center"><h1>{{ _('Thank you') }}, {{ me.name.split()[0] }}</h1>
+<p>{{ _('Your score') }}: <b>{{ a.correct }} / {{ a.total }}</b></p>
+{% if lv %}<p style="font-size:20px">{{ _('Suggested starting level') }}: <b>{{ lvl(lv) }}</b></p>{% endif %}
+<div class="tracker"><div class="t done">1 · {{ _('Registered') }}</div><div class="t done">2 · {{ _('Test done') }}</div><div class="t now">3 · {{ _('Instructor chat') }}</div><div class="t">4 · {{ _('Your group') }}</div></div>
+<p class="muted">{{ _('The academy will contact you for a 10 to 15 minute Zoom chat with an instructor, then add you to a group. You will get a notification here.') }}</p>
+<a class="btn primary" href="{{ url_for('student_course') }}">{{ _('Go to my course') }}</a></div>{% endblock %}

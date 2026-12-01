@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block body %}<h1>{{ _('Overview') }}</h1>
+<div class="stats">
+<a class="stat" href="{{ url_for('admin_students', stage='registered') }}"><b>{{ k.to_test }}</b><span>{{ _('Registered, not tested') }}</span></a>
+<a class="stat" href="{{ url_for('admin_students', stage='tested') }}"><b>{{ k.to_chat }}</b><span>{{ _('Tested, need instructor chat') }}</span></a>
+<a class="stat" href="{{ url_for('admin_students', stage='interviewed') }}"><b>{{ k.to_group }}</b><span>{{ _('Ready for a group') }}</span></a>
+<div class="stat"><b>{{ k.in_groups }}</b><span>{{ _('Students in groups') }}</span></div>
+<a class="stat" href="{{ url_for('admin_groups') }}"><b>{{ k.groups }}</b><span>{{ _('Open groups') }}</span></a>
+<div class="stat"><b>{{ k.absences }}</b><span>{{ _('Absences today') }}</span></div>
+<a class="stat" href="{{ url_for('admin_payments') }}"><b>{{ k.pending_pay }}</b><span>{{ _('Payments to review') }}</span></a>
+<div class="stat"><b>{{ k.new_week }}</b><span>{{ _('New this week') }}</span></div></div>
+<div class="grid2"><div class="card"><h3>{{ _('Newest clients') }}</h3>{% for r in recent %}<div class="row"><a href="{{ url_for('admin_student', sid=r.id) }}">{{ r.name }}</a><span class="grow"></span><span class="muted small">{{ r.phone }}</span></div>{% else %}<p class="muted">{{ _('No clients yet.') }}</p>{% endfor %}<a class="btn" href="{{ url_for('admin_students') }}">{{ _('All students') }}</a></div>
+<div class="card"><h3>{{ _('Latest notifications') }}</h3>{% for a in alerts %}<div class="notif {{ 'unread' if not a.read_at }}"><span class="dot"></span><div>{{ a.body }}{% if a.link %} · <a href="{{ a.link }}">{{ _('Open') }}</a>{% endif %}</div></div>{% else %}<p class="muted">{{ _('Nothing new.') }}</p>{% endfor %}</div></div>{% endblock %}

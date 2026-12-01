@@ -2,43 +2,56 @@
 <html lang="{{ lang }}" dir="{{ dir }}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{{ _('Zia Academy') }}{% endblock %}</title>
-<link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}">
+<link rel="icon" href="{{ url_for('static', filename='icon.png') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
 <body class="role-{{ me.role if me else 'guest' }}">
+{% macro flashes() %}{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, t in msgs %}<div class="flash {{ c }}" role="status">{{ t }}</div>{% endfor %}{% endwith %}{% endmacro %}
 {% if me %}
 <div class="shell">
 <aside class="side" id="side">
-  <div class="brand"><span class="logo">Zia</span><small>{{ _('Academy') }}</small></div>
+  <div class="brand"><img class="logo-img" src="{{ url_for('static', filename='logo.png') }}" alt="Zia Academy"></div>
   <nav>
+  {% set staff = [('admin_home','Overview'),('admin_groups','Groups'),('admin_students','Students'),('admin_payments','Payments'),('admin_private','Private Sessions'),('admin_followups','Follow-ups'),('admin_placement','Placement test'),('admin_levels','Levels & exams'),('admin_offers','Offers & prices'),('admin_integrations','Zoom & WhatsApp'),('admin_automation','Automation')] %}
+  {% if me.role == 'owner' %}{% set staff = staff + [('admin_users','Staff')] %}{% endif %}
   {% set nav = {
-   'admin': [('admin_groups','Groups'),('admin_students','Students'),('admin_payments','Payments'),('admin_private','Private Sessions'),('admin_followups','Follow-ups'),('admin_automation','Automation'),('admin_placement','Placement test'),('admin_levels','Levels & prices'),('admin_users','Staff'),('management_dashboard','Dashboard')],
+   'owner': staff, 'admin': staff,
    'teacher': [('teacher_groups','My Groups'),('teacher_schedule','Schedule'),('teacher_materials','Materials')],
    'student': [('student_course','My Course'),('student_schedule','Schedule'),('student_materials','Materials'),('student_payments','Payments')],
    'management': [('management_dashboard','Dashboard'),('management_payments','Payments')] }[me.role] %}
-  {% for ep, label in nav %}{% set p = ep[:-1] if ep.endswith('s') else ep %}<a href="{{ url_for(ep) }}" class="{{ 'on' if (request.endpoint or '').startswith(p) else '' }}">{{ _(label) }}</a>{% endfor %}
+  {% for ep, label in nav %}{% set p = ep[:-1] if ep.endswith('s') else ep %}<a href="{{ url_for(ep) }}" class="{{ 'on' if (request.endpoint or '') == ep or (ep != 'admin_home' and (request.endpoint or '').startswith(p)) else '' }}">{{ _(label) }}</a>{% endfor %}
   </nav>
-  <div class="side-foot">Mansoura, Egypt</div>
+  <div class="side-foot">{{ _('Get ready for the world.') }}</div>
 </aside>
 <div class="main">
   <header class="top">
     <button class="burger" data-toggle="side" aria-label="Menu">☰</button>
     <span class="crumb">{{ _('Zia Academy') }} / {{ _(me.role|capitalize) }}</span>
     <span class="grow"></span>
+    <a class="bell" href="{{ url_for('notifications') }}" aria-label="{{ _('Notifications') }}"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg>{% if unread() %}<b>{{ unread() }}</b>{% endif %}</a>
     <a class="lang" href="{{ url_for('set_lang', code='en' if lang=='ar' else 'ar') }}">{{ 'English' if lang=='ar' else 'العربية' }}</a>
     <details class="acct"><summary>{{ me.name.split()[0] }}</summary><div class="menu">
       <a href="{{ url_for('password') }}">{{ _('Change password') }}</a>
       <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf" value="{{ csrf() }}"><button>{{ _('Sign out') }}</button></form></div></details>
   </header>
   <main class="content">
-  {% with msgs = get_flashed_messages(with_categories=true) %}{% for c, t in msgs %}<div class="flash {{ c }}" role="status">{{ t }}</div>{% endfor %}{% endwith %}
+  {{ flashes() }}
   {% block body %}{% endblock %}
   </main>
-  <footer class="foot">© Zia Academy · Mansoura, Egypt</footer>
+  <footer class="foot">© Zia Academy · {{ _('Get ready for the world.') }}</footer>
 </div></div>
 {% else %}
-<div class="center-wrap"><div class="langbar"><a class="lang" href="{{ url_for('set_lang', code='en' if lang=='ar' else 'ar') }}">{{ 'English' if lang=='ar' else 'العربية' }}</a></div>
-{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, t in msgs %}<div class="flash {{ c }}" role="status">{{ t }}</div>{% endfor %}{% endwith %}
+<header class="pub-top"><div class="in">
+  <a href="{{ url_for('index') }}"><img class="logo-img" src="{{ url_for('static', filename='logo.png') }}" alt="Zia Academy"></a>
+  <nav><a href="{{ url_for('index') }}#offers">{{ _('Offers') }}</a><a href="{{ url_for('index') }}#courses">{{ _('Courses') }}</a><a href="{{ url_for('index') }}#levels">{{ _('Levels') }}</a><a href="{{ url_for('index') }}#how">{{ _('How it works') }}</a></nav>
+  <span class="grow"></span>
+  <a class="lang" href="{{ url_for('set_lang', code='en' if lang=='ar' else 'ar') }}">{{ 'English' if lang=='ar' else 'العربية' }}</a>
+  <a class="btn" href="{{ url_for('login') }}">{{ _('Sign in') }}</a>
+  <a class="btn primary" href="{{ url_for('register_student') }}">{{ _('Register') }}</a>
+</div></header>
+<div class="pub-wrap">{% block flashbar %}<div style="max-width:1180px;margin:10px auto 0;padding:0 18px">{{ flashes() }}</div>{% endblock %}
 {% block guest %}{% endblock %}</div>
+<footer class="pub-foot"><div class="in"><div><img class="logo-img" style="filter:brightness(0) invert(1)" src="{{ url_for('static', filename='logo.png') }}" alt="Zia Academy"><br>{{ _('Get ready for the world.') }}</div>
+<div>{{ _('Call or WhatsApp') }}: <a href="tel:{{ prices().contact_phone }}" dir="ltr">{{ prices().contact_phone }}</a></div><div>© Zia Academy</div></div></footer>
 {% endif %}
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body></html>

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block body %}<h1>{{ _('Level exam') }} · {{ lvl(g_.lnum) }}</h1>
+{% if not exam %}<div class="card"><p class="muted">{{ _('The exam is not open yet. You will get a notification when it starts.') }}</p></div>
+{% elif done %}<div class="card"><p>{{ _('Your exam was submitted. Your instructor will share the result.') }}</p><a class="btn" href="{{ url_for('student_course') }}">{{ _('Back') }}</a></div>
+{% else %}<p class="muted">{{ exam.instructions }}</p>
+<form method="post" class="stack">{{ m.csrf_in() }}{% for x in qs %}<fieldset class="q"><legend>{{ loop.index }}. {{ x.text }}</legend>
+{% if x.kind == 'mcq' %}{% for o in x.options %}<label><input type="radio" name="q{{ x.id }}" value="{{ loop.index0 }}"> {{ o }}</label>{% endfor %}{% else %}<textarea name="q{{ x.id }}" rows="4" style="width:100%"></textarea>{% endif %}</fieldset>{% endfor %}
+<button class="btn primary lg" data-confirm="{{ _('Submit the exam? You cannot change your answers.') }}">{{ _('Submit exam') }}</button></form>{% endif %}{% endblock %}

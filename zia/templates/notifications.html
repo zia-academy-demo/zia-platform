@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block body %}<h1>{{ _('Notifications') }}</h1>
+{% for r in rows %}<div class="notif {{ 'unread' if not r.read_at }}"><span class="dot"></span><div><div>{{ r.body }}</div><div class="muted small">{{ r.created_at }}{% if r.link %} · <a href="{{ r.link }}">{{ _('Open') }}</a>{% endif %}</div></div></div>
+{% else %}<p class="muted">{{ _('No notifications yet.') }}</p>{% endfor %}{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block title %}{{ _('Register') }} · {{ _('Zia Academy') }}{% endblock %}
+{% block guest %}
+<div class="card auth"><h1 class="c">{{ _('Create your account') }}</h1><p class="muted c">{{ _('After you register you take a short placement test to find your level.') }}</p>
+<form method="post" class="stack">{{ m.csrf_in() }}
+<label>{{ _('Full name') }}<input name="name" required value="{{ form.get('name','') }}" autocomplete="name"></label>
+<label>{{ _('Phone number') }}<input name="phone" type="tel" inputmode="tel" value="{{ form.get('phone','') }}" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx"></label>
+<label>{{ _('Email (optional if you gave a phone)') }}<input name="email" type="email" value="{{ form.get('email','') }}" autocomplete="email" dir="ltr"></label>
+<label>{{ _('Course type') }}<select name="course_type">{% for k,en,ar in course_types %}<option value="{{ k }}" {{ 'selected' if form.get('course_type')==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select></label>
+<div><div class="lbl">{{ _('How do you want to study?') }}</div><div class="seg2">
+<label><input type="radio" name="mode" value="online" {{ 'checked' if form.get('mode','online')=='online' }}> {{ _('Online') }}</label>
+<label><input type="radio" name="mode" value="offline" {{ 'checked' if form.get('mode')=='offline' }}> {{ _('Offline') }}</label></div></div>
+<div><div class="seg2">
+<label><input type="radio" name="format" value="group" {{ 'checked' if form.get('format','group')=='group' }}> {{ _('Group') }}</label>
+<label><input type="radio" name="format" value="private" {{ 'checked' if form.get('format')=='private' }}> {{ _('Private') }}</label></div></div>
+<label>{{ _('Password') }}<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+<label>{{ _('Confirm password') }}<input name="password2" type="password" minlength="8" required autocomplete="new-password"></label>
+<button class="btn primary lg">{{ _('Register and start the placement test') }}</button></form>
+<p class="c small">{{ _('Already registered?') }} <a href="{{ url_for('login') }}">{{ _('Sign in') }}</a></p></div>
+{% endblock %}
