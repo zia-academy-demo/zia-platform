@@ -3,6 +3,7 @@ import io
 import json
 import os
 import secrets
+import sys
 from datetime import datetime, timedelta
 from types import SimpleNamespace
 
@@ -89,6 +90,23 @@ def quiz_summary(db, student_id, session_id):
 
 def cert_name(db, uid):
     return get_setting("certname:%d" % uid, "", db=db) or q("SELECT name FROM users WHERE id=?", (uid,), one=True, db=db)["name"]
+
+
+def ensure_pil():
+    """Pillow comes from requirements.txt; if the host has no network to install it, a copy can sit in zia/_vendor."""
+    try:
+        import PIL  # noqa: F401
+        return True
+    except ImportError:
+        pass
+    v = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_vendor")
+    if os.path.isdir(v) and v not in sys.path:
+        sys.path.insert(0, v)
+    try:
+        import PIL  # noqa: F401
+        return True
+    except ImportError:
+        return False
 
 
 def build_certificate(db, uid, gid):

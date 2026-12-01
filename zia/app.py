@@ -225,6 +225,17 @@ def register(app):
         get_db().commit()
 
     # ---------- public site, sign in, register ----------
+    @app.route("/healthz")
+    def healthz():
+        from . import r3 as _r3
+        pil = ""
+        if _r3.ensure_pil():
+            try:
+                from PIL import __version__ as pil
+            except Exception:
+                pil = ""
+        return {"ok": True, "round": 3, "pillow": pil}
+
     @app.route("/")
     def index():
         if g.user:
