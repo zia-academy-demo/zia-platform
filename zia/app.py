@@ -14,13 +14,16 @@ from flask import (Flask, abort, flash, g, make_response, redirect, render_templ
 from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
 
+from . import content as C
+from . import seed
 from . import services as S
+from . import zoom
 from .db import audit, close_db, connect, ex, get_db, get_setting, init_schema, q, set_setting
 from .i18n import DAY_AR, tr
 
 ALLOWED_EXT = {"pdf", "png", "jpg", "jpeg", "mp3", "m4a", "wav", "mp4", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "txt", "zip"}
 PROOF_EXT = {"png", "jpg", "jpeg", "pdf"}
-HOME = {"admin": "admin_groups", "teacher": "teacher_groups", "student": "student_course", "management": "management_dashboard"}
+HOME = {"owner": "admin_home", "admin": "admin_home", "teacher": "teacher_groups", "student": "student_course", "management": "management_dashboard"}
 
 
 def create_app(config=None):
@@ -52,6 +55,7 @@ def create_app(config=None):
             app.config["SECRET_KEY"] = open(keyfile).read().strip()
     db = connect(app.config["DATABASE"])
     init_schema(db)
+    seed.init_base(db)
     db.close()
     app.teardown_appcontext(close_db)
     register(app)
@@ -61,21 +65,13 @@ def create_app(config=None):
 
 
 def start_background(app):
-    """Every 10 minutes: scheduled checks. If a Telegram token is set, also poll for /start codes."""
+    """Every 10 minutes: scheduled checks (class reminders, exam release, follow-ups)."""
     def loop():
-        offset = 0
         while True:
             try:
                 db = connect(app.config["DATABASE"])
                 S.run_checks(db)
                 db.commit()
-                token = get_setting("telegram_token", db=db)
-                if token:
-                    try:
-                        offset = S.poll_telegram_once(db, token, offset)
-                        db.commit()
-                    except Exception:
-                        pass
                 db.close()
             except Exception as exc:
                 app.logger.warning("scheduler error: %s", exc)
@@ -108,7 +104,7 @@ def register(app):
         resp.headers["X-Content-Type-Options"] = "nosniff"
         resp.headers["X-Frame-Options"] = "DENY"
         resp.headers["Referrer-Policy"] = "same-origin"
-        resp.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'"
+        resp.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-ancestors 'none'"
         if request.endpoint not in ("static",):
             resp.headers["Cache-Control"] = "no-store"
         return resp
@@ -130,13 +126,24 @@ def register(app):
 
         def lvl(row_or_num):
             n = row_or_num if isinstance(row_or_num, int) else row_or_num["number"]
-            r = q("SELECT * FROM levels WHERE number=?", (n,), one=True)
-            return ("المستوى %d" % n if lang == "ar" else "Level %d" % n) if r else str(n)
+            r = LEVEL_CACHE.get(n) or q("SELECT * FROM levels WHERE number=?", (n,), one=True)
+            if not r:
+                return str(n)
+            return r["name_ar"] if lang == "ar" else r["name_en"]
+
+        def ct_name(key):
+            for k, en, ar in C.COURSE_TYPES:
+                if k == key:
+                    return ar if lang == "ar" else en
+            return key
+
+        def unread():
+            return S.unread_count(get_db(), g.user["id"]) if g.get("user") else 0
 
         def days_text(s):
             return " + ".join(day(d) for d in S.parse_days(s))
 
-        return dict(_=_, csrf=csrf, lang=lang, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
+        return dict(_=_, csrf=csrf, lang=lang, ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
                     me=g.get("user"), wa_link=S.wa_link, money=lambda v: "{:,}".format(int(v or 0)), today=S.today().isoformat())
 
     @app.errorhandler(403)
@@ -156,6 +163,10 @@ def register(app):
         return render_template("error.html", code=413, msg="File too large (max 15 MB)."), 413
 
     def need(*roles):
+        roles = set(roles)
+        if "admin" in roles:
+            roles.add("owner")  # owners can do everything an admin can
+
         def deco(fn):
             @wraps(fn)
             def wrap(*a, **kw):
@@ -168,6 +179,18 @@ def register(app):
                 return fn(*a, **kw)
             return wrap
         return deco
+
+    LEVEL_CACHE = {}
+
+    def prices():
+        d = {k: get_setting(k) for k in C.DEFAULT_SETTINGS if k.startswith(("price", "offer", "contact"))}
+        d["offer_days"] = None
+        if d.get("offer_ends"):
+            try:
+                d["offer_days"] = (S.parse_date(d["offer_ends"]) - S.today()).days
+            except ValueError:
+                pass
+        return d
 
     def flash_(msg, cat="ok"):
         flash(msg, cat)
@@ -200,12 +223,12 @@ def register(app):
     def commit():
         get_db().commit()
 
-    # ---------- auth ----------
+    # ---------- public site, sign in, register ----------
     @app.route("/")
     def index():
         if g.user:
             return redirect(url_for(HOME[g.user["role"]]))
-        return redirect(url_for("login"))
+        return render_template("public/home.html", prices=prices(), levels=q("SELECT * FROM levels ORDER BY number"))
 
     @app.route("/lang/<code>")
     def set_lang(code):
@@ -214,41 +237,121 @@ def register(app):
             resp.set_cookie("lang", code, max_age=365 * 86400, samesite="Lax")
         return resp
 
+    def find_login(ident):
+        ident = clean(ident).lower()
+        if "@" in ident:
+            return q("SELECT * FROM users WHERE email=? AND active=1", (ident,), one=True)
+        ph = S.norm_phone(ident)
+        return q("SELECT * FROM users WHERE phone=? AND phone!='' AND active=1", (ph,), one=True) if ph else None
+
+    def start_session(u):
+        session.clear()
+        session.permanent = True
+        session["uid"] = u["id"]
+        session["csrf"] = secrets.token_hex(16)
+
+    def safe_next(default=None):
+        nxt = request.values.get("next", "")
+        return nxt if nxt.startswith("/") and not nxt.startswith("//") else default
+
     @app.route("/login", methods=["GET", "POST"])
     def login():
         if g.user:
             return redirect(url_for("index"))
         if request.method == "POST":
-            email = clean(request.form.get("email")).lower()
+            ident = clean(request.form.get("email")).lower()
             ip = request.remote_addr or ""
-            fails = q("SELECT COUNT(*) c FROM login_attempts WHERE (email=? OR ip=?) AND at>datetime('now','-15 minutes')",
-                      (email, ip), one=True)["c"]
+            fails = q("SELECT COUNT(*) c FROM login_attempts WHERE (email=? OR ip=?) AND at>datetime('now','-15 minutes') AND email!='register'",
+                      (ident, ip), one=True)["c"]
             if fails >= 8:
                 flash_(tr(g.lang, "Too many attempts. Try again in 15 minutes."), "err")
                 return render_template("login.html"), 429
-            u = q("SELECT * FROM users WHERE email=? AND active=1", (email,), one=True)
+            u = find_login(ident)
             if u and check_password_hash(u["password_hash"], request.form.get("password", "")):
-                session.clear()
-                session.permanent = True
-                session["uid"] = u["id"]
-                session["csrf"] = secrets.token_hex(16)
-                ex("DELETE FROM login_attempts WHERE email=?", (email,))
+                start_session(u)
+                ex("DELETE FROM login_attempts WHERE email=?", (ident,))
                 audit(u["id"], "login")
                 commit()
-                nxt = request.args.get("next", "")
-                if nxt.startswith("/") and not nxt.startswith("//"):
-                    return redirect(nxt)
-                return redirect(url_for("index"))
-            ex("INSERT INTO login_attempts(email,ip) VALUES(?,?)", (email, ip))
+                return redirect(safe_next(url_for("index")))
+            ex("INSERT INTO login_attempts(email,ip) VALUES(?,?)", (ident, ip))
             commit()
-            flash_(tr(g.lang, "Wrong email or password."), "err")
+            flash_(tr(g.lang, "Wrong email, phone or password."), "err")
             return render_template("login.html"), 401
         return render_template("login.html")
+
+    @app.route("/register", methods=["GET", "POST"])
+    def register_student():
+        if g.user:
+            return redirect(url_for("index"))
+        if not S.owners_exist(get_db()):
+            return redirect(url_for("setup"))
+        if request.method == "POST":
+            f = request.form
+            name, phone, email = clean(f.get("name"), 80), S.norm_phone(f.get("phone")), clean(f.get("email"), 120).lower()
+            pw = f.get("password", "")
+            ct, mode = f.get("course_type", "general"), f.get("mode", "online")
+            err = None
+            if not name:
+                err = "Enter your name."
+            elif len(phone) < 10 and "@" not in email:
+                err = "Enter a phone number or an email."
+            elif email and ("@" not in email or "." not in email.split("@")[-1]):
+                err = "Enter a valid email."
+            elif len(pw) < 8:
+                err = "Password must be at least 8 characters."
+            elif pw != f.get("password2", ""):
+                err = "Passwords do not match."
+            elif ct not in C.CT_KEYS or mode not in C.MODES:
+                err = "Choose a course type."
+            elif phone and q("SELECT 1 FROM users WHERE phone=?", (phone,), one=True):
+                err = "This phone number is already registered. Sign in instead."
+            elif email and q("SELECT 1 FROM users WHERE email=?", (email,), one=True):
+                err = "This email is already registered. Sign in instead."
+            elif q("SELECT COUNT(*) c FROM login_attempts WHERE email='register' AND ip=? AND at>datetime('now','-1 hour')", (request.remote_addr or "",), one=True)["c"] >= 10:
+                err = "Too many attempts. Try again in 15 minutes."
+            if err:
+                flash_(tr(g.lang, err), "err")
+                return render_template("register.html", form=f), 400
+            ex("INSERT INTO login_attempts(email,ip) VALUES('register',?)", (request.remote_addr or "",))
+            uid = ex("INSERT INTO users(name,email,phone,role,password_hash,lang) VALUES(?,?,?,?,?,?)",
+                     (name, email or None, phone, "student", generate_password_hash(pw), g.lang))
+            ex("INSERT INTO students(user_id,course_type,mode,format) VALUES(?,?,?,?)",
+               (uid, ct, mode, "private" if f.get("format") == "private" else "group"))
+            S.notify_staff(get_db(), "registered", "New client registered: %s (%s).", args=(name, phone or email),
+                           link="/admin/students/%d" % uid, dedupe="reg-u%d" % uid)
+            audit(uid, "registered")
+            commit()
+            start_session(q("SELECT * FROM users WHERE id=?", (uid,), one=True))
+            return redirect(url_for("placement"))
+        return render_template("register.html", form={})
+
+    @app.route("/setup", methods=["GET", "POST"])
+    def setup():
+        """First run only: creates the two owner accounts. Closed as soon as an owner exists."""
+        if S.owners_exist(get_db()):
+            abort(404)
+        if request.method == "POST":
+            f = request.form
+            pw = f.get("password", "")
+            names = [clean(f.get("name1"), 80), clean(f.get("name2"), 80)]
+            emails = [clean(f.get("email1"), 120).lower(), clean(f.get("email2"), 120).lower()]
+            if not all(names) or not all("@" in e for e in emails) or emails[0] == emails[1]:
+                flash_(tr(g.lang, "Name and a valid email are required."), "err")
+            elif len(pw) < 10 or pw != f.get("password2", ""):
+                flash_(tr(g.lang, "Passwords must match and have at least 10 characters."), "err")
+            else:
+                for n, e in zip(names, emails):
+                    seed.create_owner(get_db(), n, e, pw)
+                audit(None, "owners_created")
+                commit()
+                flash_(tr(g.lang, "Owner accounts created. Each owner must change the password at first sign-in."))
+                return redirect(url_for("login"))
+        return render_template("setup.html")
 
     @app.route("/logout", methods=["POST"])
     def logout():
         session.clear()
-        return redirect(url_for("login"))
+        return redirect(url_for("index"))
 
     @app.route("/password", methods=["GET", "POST"])
     @need()
@@ -260,6 +363,8 @@ def register(app):
                 flash_(tr(g.lang, "New password must be at least 8 characters."), "err")
             elif request.form.get("new") != request.form.get("new2"):
                 flash_(tr(g.lang, "Passwords do not match."), "err")
+            elif request.form.get("new") == request.form.get("old"):
+                flash_(tr(g.lang, "Choose a different password."), "err")
             else:
                 ex("UPDATE users SET password_hash=?, must_change_password=0 WHERE id=?",
                    (generate_password_hash(request.form["new"]), g.user["id"]))
@@ -269,23 +374,54 @@ def register(app):
                 return redirect(url_for("index"))
         return render_template("password.html")
 
-    # ---------- public placement test ----------
+    # ---------- notifications ----------
+    @app.route("/notifications")
+    @need()
+    def notifications():
+        rows = q("SELECT * FROM messages WHERE student_id=? ORDER BY id DESC LIMIT 100", (g.user["id"],))
+        ex("UPDATE messages SET read_at=datetime('now'), status='read' WHERE student_id=? AND read_at IS NULL", (g.user["id"],))
+        commit()
+        return render_template("notifications.html", rows=rows)
+
+    # ---------- placement test (for registered students) ----------
+    def placement_items():
+        sections = []
+        for sec in ("grammar", "vocab", "reading", "listening"):
+            qs = [dict(id=r["id"], step=r["step"], passage_id=r["passage_id"], text=r["text"], options=json.loads(r["options"]))
+                  for r in q("SELECT * FROM placement_questions WHERE active=1 AND section=? ORDER BY step, id", (sec,))]
+            if sec in ("reading", "listening"):
+                pas = []
+                for p in q("SELECT * FROM placement_passages WHERE section=? ORDER BY step, id", (sec,)):
+                    pq = [x for x in qs if x["passage_id"] == p["id"]]
+                    if pq:
+                        pas.append(dict(id=p["id"], title=p["title"], body=p["body"], step=p["step"], qs=pq))
+                sections.append((sec, None, pas))
+            else:
+                sections.append((sec, qs, None))
+        return sections
+
     @app.route("/placement", methods=["GET", "POST"])
     def placement():
-        qs = q("SELECT * FROM placement_questions WHERE active=1 ORDER BY band, id")
-        qs = [dict(id=r["id"], band=r["band"], text=r["text"], options=json.loads(r["options"])) for r in qs]
+        if not g.user:
+            return redirect(url_for("register_student"))
+        if g.user["role"] != "student":
+            return render_template("placement.html", sections=placement_items(), prompt=C.ESSAY_PROMPT, preview=True)
+        if g.user["must_change_password"]:
+            return redirect(url_for("password"))
+        prev = S.placement_attempt_for(get_db(), g.user["id"])
+        if prev:
+            lv = q("SELECT * FROM levels WHERE number=?", (prev["suggested_level"],), one=True)
+            return render_template("placement_result.html", a=prev, lv=lv)
         if request.method == "POST":
-            name, phone = clean(request.form.get("name"), 80), clean(request.form.get("phone"), 20)
-            if not name or len("".join(c for c in phone if c.isdigit())) < 10:
-                flash_(tr(g.lang, "Enter your name and a valid phone number."), "err")
-                return render_template("placement.html", qs=qs), 400
-            answers = {str(x["id"]): to_int(request.form.get("q%d" % x["id"]), -1) for x in qs}
-            correct, total, level = S.score_placement(get_db(), answers)
-            aid = ex("INSERT INTO placement_attempts(name,phone,answers,correct,total,suggested_level) VALUES(?,?,?,?,?,?)",
-                     (name, phone, json.dumps(answers), correct, total, level))
+            answers = {}
+            for sec, flat, pas in placement_items():
+                for x in (flat if flat is not None else [x for p in pas for x in p["qs"]]):
+                    answers[str(x["id"])] = to_int(request.form.get("q%d" % x["id"]), -1)
+            essay = clean(request.form.get("essay"), 4000)
+            S.save_placement(get_db(), g.user["id"], answers, essay)
             commit()
-            return render_template("placement_result.html", correct=correct, total=total, level=level, name=name)
-        return render_template("placement.html", qs=qs)
+            return redirect(url_for("placement"))
+        return render_template("placement.html", sections=placement_items(), prompt=C.ESSAY_PROMPT, preview=False)
 
     # ---------- files ----------
     @app.route("/files/material/<int:mid>")
@@ -315,9 +451,9 @@ def register(app):
             abort(403)
         return send_from_directory(app.config["UPLOAD_DIR"], p["proof_file"])
 
-    # ======================= ADMIN =======================
-    def student_rows(search="", level="", status=""):
-        sql = """SELECT u.*, s.level_id, s.status sstatus, s.placement_score, l.number lnum,
+    # ======================= ADMIN (owners and admins) =======================
+    def student_rows(search="", level="", status="", ct="", mode="", stage="", course=""):
+        sql = """SELECT u.*, s.level_id, s.status sstatus, s.placement_score, s.course_type, s.mode, s.stage, l.number lnum,
                  (SELECT e.status FROM enrollments e WHERE e.student_id=u.id ORDER BY e.id DESC LIMIT 1) estatus,
                  (SELECT e.id FROM enrollments e WHERE e.student_id=u.id ORDER BY e.id DESC LIMIT 1) eid,
                  (SELECT g.name FROM enrollments e JOIN groups g ON g.id=e.group_id WHERE e.student_id=u.id AND e.status='active' LIMIT 1) gname,
@@ -333,19 +469,52 @@ def register(app):
         if status:
             sql += " AND s.status=?"
             args.append(status)
-        return q(sql + " ORDER BY u.name", args)
+        if ct:
+            sql += " AND s.course_type=?"
+            args.append(ct)
+        if mode:
+            sql += " AND s.mode=?"
+            args.append(mode)
+        if stage:
+            sql += " AND s.stage=?"
+            args.append(stage)
+        if course:
+            sql += " AND EXISTS (SELECT 1 FROM enrollments e JOIN groups g ON g.id=e.group_id WHERE e.student_id=u.id AND e.status='active' AND g.name LIKE ?)"
+            args.append("%" + course + "%")
+        return q(sql + " ORDER BY u.created_at DESC, u.name", args)
+
+    @app.route("/admin")
+    @need("admin")
+    def admin_home():
+        db = get_db()
+        k = dict(
+            new_week=q("SELECT COUNT(*) c FROM students s JOIN users u ON u.id=s.user_id WHERE u.created_at>=datetime('now','-7 days')", one=True)["c"],
+            to_test=q("SELECT COUNT(*) c FROM students WHERE stage='registered' AND status='active'", one=True)["c"],
+            to_chat=q("SELECT COUNT(*) c FROM students WHERE stage='tested' AND status='active'", one=True)["c"],
+            to_group=q("SELECT COUNT(*) c FROM students WHERE stage='interviewed' AND status='active'", one=True)["c"],
+            in_groups=q("SELECT COUNT(DISTINCT student_id) c FROM enrollments WHERE status='active'", one=True)["c"],
+            groups=q("SELECT COUNT(*) c FROM groups WHERE status IN ('forming','active')", one=True)["c"],
+            absences=q("SELECT COUNT(*) c FROM attendance WHERE status='absent' AND marked_at>=datetime('now','-1 day')", one=True)["c"],
+            pending_pay=q("SELECT COUNT(*) c FROM payments WHERE status='pending'", one=True)["c"])
+        recent = student_rows()[:8]
+        alerts = q("SELECT * FROM messages WHERE student_id=? ORDER BY id DESC LIMIT 6", (g.user["id"],))
+        return render_template("admin/home.html", k=k, recent=recent, alerts=alerts)
 
     @app.route("/admin/groups")
     @need("admin")
     def admin_groups():
-        f_level, f_mode, f_status = request.args.get("level", ""), request.args.get("mode", ""), request.args.get("status", "")
+        a = request.args
+        f_level, f_mode, f_status, f_ct, f_course, f_fmt = (a.get(k, "") for k in ("level", "mode", "status", "ct", "course", "fmt"))
         sql = """SELECT g.*, l.number lnum, t.name tname FROM groups g JOIN levels l ON l.id=g.level_id
                  LEFT JOIN users t ON t.id=g.teacher_id WHERE 1=1"""
         args = []
-        for col, val in (("l.number", f_level), ("g.mode", f_mode), ("g.status", f_status)):
+        for col, val in (("l.number", f_level), ("g.mode", f_mode), ("g.status", f_status), ("g.course_type", f_ct), ("g.format", f_fmt)):
             if val:
                 sql += " AND %s=?" % col
                 args.append(to_int(val) if col == "l.number" else val)
+        if f_course:
+            sql += " AND g.name LIKE ?"
+            args.append("%" + f_course + "%")
         rows = []
         for r in q(sql + " ORDER BY g.status='completed', g.start_date DESC", args):
             d = dict(r)
@@ -356,7 +525,7 @@ def register(app):
                     JOIN levels l ON l.id=e.level_id WHERE e.status IN ('waitlist','pending_payment') ORDER BY e.created_at""")
         return render_template("admin/groups.html", groups=rows, wait=wait, levels=q("SELECT * FROM levels ORDER BY number"),
                                teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"),
-                               f=dict(level=f_level, mode=f_mode, status=f_status))
+                               f=dict(level=f_level, mode=f_mode, status=f_status, ct=f_ct, course=f_course, fmt=f_fmt))
 
     @app.route("/admin/groups/new", methods=["POST"])
     @need("admin")
@@ -368,7 +537,7 @@ def register(app):
             gid = S.create_group(get_db(), clean(f.get("name"), 80), to_int(f.get("level_id")), to_int(f.get("teacher_id")) or None,
                                  f.get("mode", "offline"), f.getlist("days"), f.get("start_time", ""), f.get("end_time", ""),
                                  to_int(f.get("capacity"), 8), f.get("start_date", ""), to_int(f.get("min_students"), 4),
-                                 clean(f.get("location")), clean(f.get("online_link")))
+                                 clean(f.get("location")), clean(f.get("online_link")), f.get("course_type", "general"), f.get("format", "group"))
             if not clean(f.get("name")):
                 raise ValueError("Group name is required.")
         except (ValueError, TypeError) as e:
@@ -387,18 +556,11 @@ def register(app):
         gr = q("SELECT g.*, l.number lnum, l.lectures, t.name tname FROM groups g JOIN levels l ON l.id=g.level_id LEFT JOIN users t ON t.id=g.teacher_id WHERE g.id=?", (gid,), one=True)
         if not gr:
             abort(404)
-        mem = []
-        for m in S.members(db, gid):
-            d = dict(m)
-            d.update(S.attendance_stats(db, m["id"], gid))
-            d["pay"] = S.payment_state(db, m["eid"])
-            mem.append(d)
         cands = q("""SELECT e.id eid, u.name FROM enrollments e JOIN users u ON u.id=e.student_id WHERE e.level_id=?
                      AND e.status IN ('waitlist','pending_payment') ORDER BY u.name""", (gr["level_id"],))
-        return render_template("admin/group.html", g_=gr, members=mem, sessions=q("SELECT * FROM sessions WHERE group_id=? ORDER BY number", (gid,)),
-                               materials=q("SELECT * FROM materials WHERE group_id=? ORDER BY created_at DESC", (gid,)),
-                               cands=cands, att=S.group_attendance_pct(db, gid), used=S.seats_used(db, gid),
+        return group_workspace(gr, "admin/group.html", cands=cands, att=S.group_attendance_pct(db, gid), used=S.seats_used(db, gid),
                                teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"),
+                               levels=q("SELECT * FROM levels ORDER BY number"),
                                msgs=q("""SELECT m.*, u.name FROM messages m JOIN users u ON u.id=m.student_id
                                          WHERE m.student_id IN (SELECT student_id FROM enrollments WHERE group_id=?) ORDER BY m.id DESC LIMIT 8""", (gid,)))
 
@@ -409,8 +571,9 @@ def register(app):
         try:
             if not clean(f.get("name")):
                 raise ValueError("Group name is required.")
-            ex("UPDATE groups SET name=?, teacher_id=?, mode=?, capacity=?, min_students=?, location=?, online_link=? WHERE id=?",
+            ex("UPDATE groups SET name=?, teacher_id=?, mode=?, course_type=?, capacity=?, min_students=?, location=?, online_link=? WHERE id=?",
                (clean(f.get("name"), 80), to_int(f.get("teacher_id")) or None, f.get("mode", "offline") if f.get("mode") in ("online", "offline") else "offline",
+                f.get("course_type") if f.get("course_type") in C.CT_KEYS else "general",
                 max(1, to_int(f.get("capacity"), 8)), max(1, to_int(f.get("min_students"), 4)), clean(f.get("location")), clean(f.get("online_link")), gid))
             if f.get("days") or f.get("start_date"):
                 S.reschedule_group(get_db(), gid, f.get("start_date") or None, f.get("start_time") or None, f.get("end_time") or None,
@@ -440,6 +603,13 @@ def register(app):
                     ex("UPDATE enrollments SET status='waitlist', group_id=NULL WHERE id=?", (e["id"],))
                 ex("UPDATE groups SET status='cancelled' WHERE id=?", (gid,))
                 S.promote_waitlist(db, gr["level_id"])
+            elif a == "add_phone":
+                found = S.find_student_by_phone(db, request.form.get("phone", ""))
+                if not found:
+                    raise ValueError("No student with this phone number.")
+                if len(found) > 1:
+                    raise ValueError("Several students match. Type the full phone number.")
+                S.add_student_to_group(db, found[0]["id"], gid, force=bool(request.form.get("force")))
             elif a == "add":
                 eid = to_int(request.form.get("eid"))
                 e = q("SELECT * FROM enrollments WHERE id=?", (eid,), one=True)
@@ -478,7 +648,7 @@ def register(app):
                       url if not fname else "", fname, g.user["id"]))
             if f.get("notify"):
                 for m in S.members(get_db(), gid):
-                    S.send_message(get_db(), m["id"], "material", "New material in %s: %s", dedupe="mat%d" % mid, args=(gr["name"], title))
+                    S.send_message(get_db(), m["id"], "material", "New material in %s: %s", dedupe="mat%d" % mid, args=(gr["name"], title), link="/student/materials")
             commit()
             flash_(tr(g.lang, "Material added."))
         except ValueError as e:
@@ -500,39 +670,42 @@ def register(app):
     @app.route("/admin/students")
     @need("admin")
     def admin_students():
-        s, lv, st = request.args.get("q", ""), request.args.get("level", ""), request.args.get("status", "")
-        return render_template("admin/students.html", rows=student_rows(s, lv, st), f=dict(q=s, level=lv, status=st),
-                               levels=q("SELECT * FROM levels ORDER BY number"))
+        a = request.args
+        f = dict(q=a.get("q", ""), level=a.get("level", ""), status=a.get("status", ""), ct=a.get("ct", ""), mode=a.get("mode", ""),
+                 stage=a.get("stage", ""), course=a.get("course", ""))
+        return render_template("admin/students.html", rows=student_rows(f["q"], f["level"], f["status"], f["ct"], f["mode"], f["stage"], f["course"]),
+                               f=f, levels=q("SELECT * FROM levels ORDER BY number"))
 
     @app.route("/admin/students/new", methods=["POST"])
     @need("admin")
     def admin_student_new():
         f = request.form
-        name, email, phone = clean(f.get("name"), 80), clean(f.get("email")).lower(), clean(f.get("phone"), 20)
+        name, email, phone = clean(f.get("name"), 80), clean(f.get("email")).lower(), S.norm_phone(f.get("phone"))
+        ct, mode = f.get("course_type", "general"), f.get("mode", "online")
         lvl_id = to_int(f.get("level_id")) or q("SELECT id FROM levels WHERE number=1", one=True)["id"]
-        if not name or "@" not in email:
-            flash_(tr(g.lang, "Name and a valid email are required."), "err")
+        if not name or (len(phone) < 10 and "@" not in email) or ct not in C.CT_KEYS or mode not in C.MODES:
+            flash_(tr(g.lang, "Name, a phone or email, course type and mode are required."), "err")
             return redirect(url_for("admin_students"))
-        if q("SELECT 1 FROM users WHERE email=?", (email,), one=True):
-            flash_(tr(g.lang, "This email is already used."), "err")
+        if (email and q("SELECT 1 FROM users WHERE email=?", (email,), one=True)) or (phone and q("SELECT 1 FROM users WHERE phone=?", (phone,), one=True)):
+            flash_(tr(g.lang, "This email or phone is already used."), "err")
             return redirect(url_for("admin_students"))
         pw = new_password()
         uid = ex("INSERT INTO users(name,email,phone,role,password_hash,must_change_password) VALUES(?,?,?,?,?,1)",
-                 (name, email, phone, "student", generate_password_hash(pw)))
-        ex("INSERT INTO students(user_id,level_id,placement_score) VALUES(?,?,?)", (uid, lvl_id, to_int(f.get("placement_attempt")) or None))
-        eid = S.enroll(get_db(), uid, lvl_id)
-        if f.get("attempt_id"):
-            ex("UPDATE placement_attempts SET status='converted', student_id=? WHERE id=?", (uid, to_int(f["attempt_id"])))
+                 (name, email or None, phone, "student", generate_password_hash(pw)))
+        ex("INSERT INTO students(user_id,level_id,course_type,mode,format,stage) VALUES(?,?,?,?,?,'interviewed')",
+           (uid, lvl_id, ct, mode, "private" if f.get("format") == "private" else "group"))
         audit(g.user["id"], "student_created", str(uid))
         commit()
-        flash("%s %s / %s" % (tr(g.lang, "Student created. Temporary password (shown once):"), email, pw), "ok")
+        flash("%s %s / %s" % (tr(g.lang, "Student created. Temporary password (shown once):"), email or phone, pw), "ok")
         return redirect(url_for("admin_student", sid=uid))
 
     @app.route("/admin/students/<int:sid>")
     @need("admin")
     def admin_student(sid):
         db = get_db()
-        u = q("SELECT u.*, s.level_id, s.notes, s.status sstatus, s.placement_score, l.number lnum FROM users u JOIN students s ON s.user_id=u.id LEFT JOIN levels l ON l.id=s.level_id WHERE u.id=?", (sid,), one=True)
+        u = q("""SELECT u.*, s.level_id, s.notes, s.status sstatus, s.placement_score, s.course_type, s.mode, s.format, s.stage,
+                 s.interview_when, s.interview_notes, s.interview_level_id, l.number lnum FROM users u JOIN students s ON s.user_id=u.id
+                 LEFT JOIN levels l ON l.id=s.level_id WHERE u.id=?""", (sid,), one=True)
         if not u:
             abort(404)
         enr = []
@@ -541,7 +714,12 @@ def register(app):
             d["pay"] = S.payment_state(db, e["id"])
             d["att"] = S.attendance_stats(db, sid, e["group_id"]) if e["group_id"] else None
             enr.append(d)
-        return render_template("admin/student.html", u=u, enr=enr, levels=q("SELECT * FROM levels ORDER BY number"),
+        att = S.placement_attempt_for(db, sid)
+        per = json.loads(att["per_step"]) if att else {}
+        open_groups = q("""SELECT g.*, l.number lnum, (SELECT COUNT(*) FROM enrollments e WHERE e.group_id=g.id AND e.status='active') used
+                           FROM groups g JOIN levels l ON l.id=g.level_id WHERE g.status IN ('forming','active')
+                           ORDER BY (g.level_id=?) DESC, (g.course_type=?) DESC, g.start_date""", (u["level_id"], u["course_type"]))
+        return render_template("admin/student.html", u=u, enr=enr, att=att, per=per, open_groups=open_groups, levels=q("SELECT * FROM levels ORDER BY number"),
                                pays=q("SELECT p.*, l.number lnum FROM payments p LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id WHERE p.student_id=? ORDER BY p.id DESC", (sid,)),
                                fups=q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,)),
                                msgs=q("SELECT * FROM messages WHERE student_id=? ORDER BY id DESC LIMIT 10", (sid,)))
@@ -559,11 +737,29 @@ def register(app):
             audit(g.user["id"], "password_reset", str(sid))
             commit()
             flash("%s %s" % (tr(g.lang, "New temporary password (shown once):"), pw), "ok")
-        elif a == "telegram_code":
-            code = secrets.token_hex(4)
-            ex("UPDATE users SET telegram_code=? WHERE id=?", (code, sid))
+        elif a == "interview":
+            lv = q("SELECT * FROM levels WHERE id=?", (to_int(f.get("level_id")),), one=True)
+            if not lv:
+                flash_(tr(g.lang, "Choose the level the instructor reported."), "err")
+            else:
+                ex("UPDATE students SET interview_when=?, interview_notes=?, interview_level_id=?, level_id=?, stage=CASE WHEN stage='placed' THEN 'placed' ELSE 'interviewed' END WHERE user_id=?",
+                   (clean(f.get("interview_when"), 60), clean(f.get("interview_notes"), 1000), lv["id"], lv["id"], sid))
+                S.resolve_followups(get_db(), sid, ("placement",))
+                audit(g.user["id"], "interview_level", "%d:%d" % (sid, lv["number"]))
+                commit()
+                flash_(tr(g.lang, "Saved. The student's level is now the instructor's level."))
+        elif a == "essay_note":
+            ex("UPDATE placement_attempts SET essay_note=? WHERE id=?", (clean(f.get("essay_note"), 1000), to_int(f.get("aid"))))
             commit()
-            flash("%s /start %s" % (tr(g.lang, "Ask the student to send this to the academy bot:"), code), "ok")
+            flash_(tr(g.lang, "Saved."))
+        elif a == "to_group":
+            try:
+                S.add_student_to_group(get_db(), sid, to_int(f.get("gid")), force=bool(f.get("force")))
+                commit()
+                flash_(tr(g.lang, "Student added to the group."))
+            except ValueError as e:
+                get_db().rollback()
+                flash_(tr(g.lang, str(e)), "err")
         elif a == "enroll":
             lv = to_int(f.get("level_id"))
             if q("SELECT 1 FROM levels WHERE id=?", (lv,), one=True):
@@ -572,16 +768,18 @@ def register(app):
                 commit()
                 flash_(tr(g.lang, "Enrollment created. It waits for payment."))
         else:
-            name, phone = clean(f.get("name"), 80), clean(f.get("phone"), 20)
+            name, phone = clean(f.get("name"), 80), S.norm_phone(f.get("phone"))
             email = clean(f.get("email")).lower()
-            if not name or "@" not in email:
-                flash_(tr(g.lang, "Name and a valid email are required."), "err")
-            elif q("SELECT 1 FROM users WHERE email=? AND id!=?", (email, sid), one=True):
-                flash_(tr(g.lang, "This email is already used."), "err")
+            ct, mode = f.get("course_type"), f.get("mode")
+            if not name or (not email and not phone) or (email and "@" not in email):
+                flash_(tr(g.lang, "Name, a phone or email, course type and mode are required."), "err")
+            elif (email and q("SELECT 1 FROM users WHERE email=? AND id!=?", (email, sid), one=True)) or (phone and q("SELECT 1 FROM users WHERE phone=? AND id!=?", (phone, sid), one=True)):
+                flash_(tr(g.lang, "This email or phone is already used."), "err")
             else:
-                ex("UPDATE users SET name=?, phone=?, email=?, active=? WHERE id=?", (name, phone, email, 0 if f.get("status") == "left" else 1, sid))
+                ex("UPDATE users SET name=?, phone=?, email=?, active=? WHERE id=?", (name, phone, email or None, 0 if f.get("status") == "left" else 1, sid))
                 st = f.get("status") if f.get("status") in ("active", "paused", "left") else "active"
-                ex("UPDATE students SET notes=?, status=? WHERE user_id=?", (clean(f.get("notes"), 1000), st, sid))
+                ex("UPDATE students SET notes=?, status=?, course_type=?, mode=? WHERE user_id=?",
+                   (clean(f.get("notes"), 1000), st, ct if ct in C.CT_KEYS else "general", mode if mode in C.MODES else "online", sid))
                 if st == "left":
                     for e in q("SELECT id FROM enrollments WHERE student_id=? AND status IN ('active','waitlist','pending_payment')", (sid,)):
                         S.drop_enrollment(get_db(), e["id"])
@@ -751,7 +949,7 @@ def register(app):
             abort(404)
         if note:
             ex("INSERT INTO followup_log(followup_id,channel,note,user_id) VALUES(?,?,?,?)",
-               (fid, f.get("channel") if f.get("channel") in ("whatsapp", "call", "telegram", "in_person") else "whatsapp", note, g.user["id"]))
+               (fid, f.get("channel") if f.get("channel") in ("whatsapp", "call", "in_person") else "whatsapp", note, g.user["id"]))
             ex("UPDATE followups SET status='contacted', last_contact_at=datetime('now'), next_action_at=? WHERE id=? AND status!='resolved'",
                (f.get("next_action_at") or None, fid))
         if f.get("resolve"):
@@ -759,8 +957,8 @@ def register(app):
         commit()
         return redirect(url_for("admin_followups", status=request.args.get("status", "open")))
 
-    # automation
-    @app.route("/admin/automation", methods=["GET", "POST"])
+    # messages (in-site notifications to students)
+    @app.route("/admin/messages", methods=["GET", "POST"])
     @need("admin")
     def admin_automation():
         db = get_db()
@@ -783,19 +981,14 @@ def register(app):
                     else:
                         ids = [r["student_id"] for r in q("SELECT DISTINCT student_id FROM enrollments WHERE status='active'")]
                     for sid in ids:
-                        S.send_message(db, sid, "broadcast", body)
+                        S.send_message(db, sid, "broadcast", body, link="/notifications")
                     audit(g.user["id"], "broadcast", "%d recipients" % len(ids))
                     commit()
-                    flash_(tr(g.lang, "Message queued for") + " %d" % len(ids))
-            elif a == "token":
-                tok = clean(request.form.get("token"), 120)
-                set_setting("telegram_token", tok)
-                commit()
-                flash_(tr(g.lang, "Telegram settings saved."))
+                    flash_(tr(g.lang, "Message sent to") + " %d" % len(ids))
             return redirect(url_for("admin_automation"))
         msgs = q("SELECT m.*, u.name FROM messages m JOIN users u ON u.id=m.student_id ORDER BY m.id DESC LIMIT 40")
-        stat = q("SELECT COUNT(*) c, SUM(status='sent') s, SUM(status='logged') l, SUM(status='failed') f FROM messages WHERE created_at>=datetime('now','-7 days')", one=True)
-        return render_template("admin/automation.html", msgs=msgs, stat=stat, has_token=bool(get_setting("telegram_token")),
+        stat = q("SELECT COUNT(*) c, SUM(read_at IS NOT NULL) r, SUM(read_at IS NULL) u FROM messages WHERE created_at>=datetime('now','-7 days')", one=True)
+        return render_template("admin/automation.html", msgs=msgs, stat=stat,
                                groups=q("SELECT id,name FROM groups WHERE status IN ('forming','active') ORDER BY name"),
                                levels=q("SELECT * FROM levels ORDER BY number"))
 
@@ -806,16 +999,18 @@ def register(app):
         if request.method == "POST":
             f = request.form
             opts = [clean(f.get("o%d" % i), 120) for i in range(4)]
+            sec = f.get("section") if f.get("section") in ("grammar", "vocab") else "grammar"
             if not clean(f.get("text"), 300) or any(not o for o in opts):
                 flash_(tr(g.lang, "Fill the question and all 4 options."), "err")
             else:
-                ex("INSERT INTO placement_questions(band,text,options,answer) VALUES(?,?,?,?)",
-                   (min(12, max(1, to_int(f.get("band"), 1))), clean(f.get("text"), 300), json.dumps(opts), min(3, max(0, to_int(f.get("answer"))))))
+                ex("INSERT INTO placement_questions(section,step,text,options,answer) VALUES(?,?,?,?,?)",
+                   (sec, min(5, max(0, to_int(f.get("step"), 1))), clean(f.get("text"), 300), json.dumps(opts), min(3, max(0, to_int(f.get("answer"))))))
                 commit()
                 flash_(tr(g.lang, "Question added."))
             return redirect(url_for("admin_placement"))
-        return render_template("admin/placement.html", attempts=q("SELECT * FROM placement_attempts ORDER BY id DESC LIMIT 100"),
-                               qs=q("SELECT * FROM placement_questions ORDER BY band, id"), levels=q("SELECT * FROM levels ORDER BY number"))
+        attempts = q("""SELECT a.*, u.name, u.phone, l.number lnum FROM placement_attempts a JOIN users u ON u.id=a.student_id
+                        JOIN levels l ON l.number=a.suggested_level ORDER BY a.id DESC LIMIT 100""")
+        return render_template("admin/placement.html", attempts=attempts, qs=q("SELECT * FROM placement_questions ORDER BY section, step, id"))
 
     @app.route("/admin/placement/q/<int:qid>/toggle", methods=["POST"])
     @need("admin")
@@ -824,7 +1019,7 @@ def register(app):
         commit()
         return redirect(url_for("admin_placement"))
 
-    # levels & users
+    # levels, prices, level exams
     @app.route("/admin/levels", methods=["GET", "POST"])
     @need("admin")
     def admin_levels():
@@ -837,28 +1032,112 @@ def register(app):
             commit()
             flash_(tr(g.lang, "Saved."))
             return redirect(url_for("admin_levels"))
-        return render_template("admin/levels.html", levels=q("SELECT * FROM levels ORDER BY number"))
+        counts = {r["level_id"]: r["c"] for r in q("SELECT e.level_id, COUNT(*) c FROM exam_questions x JOIN exams e ON e.id=x.exam_id GROUP BY e.level_id")}
+        return render_template("admin/levels.html", levels=q("SELECT * FROM levels ORDER BY number"), counts=counts)
+
+    @app.route("/admin/offers", methods=["GET", "POST"])
+    @need("admin")
+    def admin_offers():
+        keys = ["price_group_1", "price_group_1_was", "price_group_2", "price_group_2_was", "price_group_3", "price_group_3_was",
+                "price_private", "price_private_was", "offer_ends", "contact_phone"]
+        if request.method == "POST":
+            for k in keys:
+                v = clean(request.form.get(k), 40)
+                if k.startswith("price") and v and not v.isdigit():
+                    flash_(tr(g.lang, "Prices must be numbers."), "err")
+                    return redirect(url_for("admin_offers"))
+                if k == "offer_ends" and v:
+                    try:
+                        S.parse_date(v)
+                    except ValueError:
+                        flash_(tr(g.lang, "Enter a valid date."), "err")
+                        return redirect(url_for("admin_offers"))
+                set_setting(k, v)
+            audit(g.user["id"], "offers_saved")
+            commit()
+            flash_(tr(g.lang, "Saved."))
+            return redirect(url_for("admin_offers"))
+        return render_template("admin/offers.html", v={k: get_setting(k) for k in keys})
+
+    @app.route("/admin/levels/<int:lid>/exam", methods=["GET", "POST"])
+    @need("admin")
+    def admin_exam(lid):
+        lv = q("SELECT * FROM levels WHERE id=?", (lid,), one=True)
+        if not lv:
+            abort(404)
+        ex_ = S.exam_for_level(get_db(), lid)
+        if request.method == "POST":
+            f = request.form
+            a = f.get("action")
+            if not ex_:
+                eid = ex("INSERT INTO exams(level_id,title) VALUES(?,?)", (lid, clean(f.get("title"), 120)))
+            else:
+                eid = ex_["id"]
+            if a == "meta":
+                ex("UPDATE exams SET title=?, instructions=? WHERE id=?", (clean(f.get("title"), 120), clean(f.get("instructions"), 600), eid))
+            elif a == "add":
+                kind = "text" if f.get("kind") == "text" else "mcq"
+                opts = [clean(f.get("o%d" % i), 200) for i in range(4)]
+                if not clean(f.get("text"), 600) or (kind == "mcq" and sum(1 for o in opts if o) < 2):
+                    flash_(tr(g.lang, "Write the question (and at least 2 options for a multiple-choice question)."), "err")
+                    return redirect(url_for("admin_exam", lid=lid))
+                pos = q("SELECT COALESCE(MAX(position),0)+1 p FROM exam_questions WHERE exam_id=?", (eid,), one=True)["p"]
+                ex("INSERT INTO exam_questions(exam_id,position,kind,text,options,answer,points) VALUES(?,?,?,?,?,?,?)",
+                   (eid, pos, kind, clean(f.get("text"), 600), json.dumps([o for o in opts if o]), min(3, max(0, to_int(f.get("answer")))), max(1, to_int(f.get("points"), 1))))
+            elif a == "delete":
+                ex("DELETE FROM exam_questions WHERE id=? AND exam_id=?", (to_int(f.get("qid")), eid))
+            commit()
+            flash_(tr(g.lang, "Saved."))
+            return redirect(url_for("admin_exam", lid=lid))
+        qs = S.exam_questions(get_db(), ex_["id"]) if ex_ else []
+        return render_template("admin/exam.html", lv=lv, exam=ex_, qs=qs)
+
+    @app.route("/admin/integrations", methods=["GET", "POST"])
+    @need("admin")
+    def admin_integrations():
+        if request.method == "POST":
+            a = request.form.get("action")
+            if a == "zoom":
+                for k in ("zoom_account_id", "zoom_client_id"):
+                    set_setting(k, clean(request.form.get(k), 120))
+                if request.form.get("zoom_client_secret"):  # blank = keep the saved secret
+                    set_setting("zoom_client_secret", clean(request.form.get("zoom_client_secret"), 200))
+                audit(g.user["id"], "zoom_settings")
+            elif a == "zoom_clear":
+                for k in ("zoom_account_id", "zoom_client_id", "zoom_client_secret"):
+                    set_setting(k, "")
+            elif a == "whatsapp":
+                set_setting("whatsapp_enabled", "1" if request.form.get("whatsapp_enabled") else "0")
+            commit()
+            flash_(tr(g.lang, "Saved."))
+            return redirect(url_for("admin_integrations"))
+        return render_template("admin/integrations.html", zoom_ok=zoom.configured(get_db()), zoom_id=get_setting("zoom_account_id"),
+                               zoom_client=get_setting("zoom_client_id"), wa_on=get_setting("whatsapp_enabled") == "1")
+
+    ROLE_OPTIONS = ("admin", "teacher", "management", "owner")
 
     @app.route("/admin/users", methods=["GET", "POST"])
-    @need("admin")
+    @need("owner")
     def admin_users():
         if request.method == "POST":
             f = request.form
             a = f.get("action")
             if a == "new":
                 email = clean(f.get("email")).lower()
+                phone = S.norm_phone(f.get("phone"))
                 role = f.get("role")
-                if role not in ("admin", "teacher", "management") or not clean(f.get("name")) or "@" not in email:
+                if role not in ROLE_OPTIONS or not clean(f.get("name")) or "@" not in email:
                     flash_(tr(g.lang, "Name and a valid email are required."), "err")
-                elif q("SELECT 1 FROM users WHERE email=?", (email,), one=True):
-                    flash_(tr(g.lang, "This email is already used."), "err")
+                elif q("SELECT 1 FROM users WHERE email=?", (email,), one=True) or (phone and q("SELECT 1 FROM users WHERE phone=?", (phone,), one=True)):
+                    flash_(tr(g.lang, "This email or phone is already used."), "err")
                 else:
                     pw = new_password()
                     ex("INSERT INTO users(name,email,phone,role,password_hash,must_change_password) VALUES(?,?,?,?,?,1)",
-                       (clean(f.get("name"), 80), email, clean(f.get("phone"), 20), role, generate_password_hash(pw)))
+                       (clean(f.get("name"), 80), email, phone, role, generate_password_hash(pw)))
+                    audit(g.user["id"], "user_created", "%s:%s" % (role, email))
                     commit()
                     flash("%s %s / %s" % (tr(g.lang, "User created. Temporary password (shown once):"), email, pw), "ok")
-            elif a in ("reset", "toggle"):
+            elif a in ("reset", "toggle", "role"):
                 uid = to_int(f.get("uid"))
                 u = q("SELECT * FROM users WHERE id=? AND role!='student'", (uid,), one=True)
                 if u and a == "reset":
@@ -866,6 +1145,13 @@ def register(app):
                     ex("UPDATE users SET password_hash=?, must_change_password=1 WHERE id=?", (generate_password_hash(pw), uid))
                     commit()
                     flash("%s %s" % (tr(g.lang, "New temporary password (shown once):"), pw), "ok")
+                elif u and a == "role":
+                    if u["id"] == g.user["id"] or f.get("role") not in ROLE_OPTIONS:
+                        flash_(tr(g.lang, "You cannot change your own role."), "err")
+                    else:
+                        ex("UPDATE users SET role=? WHERE id=?", (f.get("role"), uid))
+                        commit()
+                        flash_(tr(g.lang, "Saved."))
                 elif u and a == "toggle":
                     if u["id"] == g.user["id"]:
                         flash_(tr(g.lang, "You cannot deactivate yourself."), "err")
@@ -873,7 +1159,7 @@ def register(app):
                         ex("UPDATE users SET active=1-active WHERE id=?", (uid,))
                         commit()
             return redirect(url_for("admin_users"))
-        return render_template("admin/users.html", rows=q("SELECT * FROM users WHERE role!='student' ORDER BY role, name"))
+        return render_template("admin/users.html", rows=q("SELECT * FROM users WHERE role!='student' ORDER BY (role='owner') DESC, role, name"))
 
     # ======================= MANAGEMENT =======================
     @app.route("/management")
@@ -888,12 +1174,21 @@ def register(app):
             """SELECT p.*, u.name, l.number lnum FROM payments p JOIN users u ON u.id=p.student_id
                LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id ORDER BY p.paid_at DESC, p.id DESC LIMIT 200"""))
 
-    # ======================= TEACHER =======================
+    # ======================= TEACHER (instructor) =======================
     def my_group(gid):
         gr = q("SELECT g.*, l.number lnum FROM groups g JOIN levels l ON l.id=g.level_id WHERE g.id=?", (gid,), one=True)
         if not gr or gr["teacher_id"] != g.user["id"]:
             abort(403)
         return gr
+
+    def my_session(sid):
+        s = q("SELECT * FROM sessions WHERE id=?", (sid,), one=True)
+        if not s:
+            abort(404)
+        gr = q("SELECT * FROM groups WHERE id=?", (s["group_id"],), one=True)
+        if g.user["role"] == "teacher" and gr["teacher_id"] != g.user["id"]:
+            abort(403)
+        return s, gr
 
     @app.route("/teacher/groups")
     @need("teacher")
@@ -910,37 +1205,87 @@ def register(app):
     @need("teacher")
     def teacher_group(gid):
         gr = my_group(gid)
-        sessions = q("SELECT * FROM sessions WHERE group_id=? ORDER BY number", (gid,))
+        return group_workspace(gr, "teacher/group.html")
+
+    def group_workspace(gr, template, **extra):
+        db = get_db()
+        sessions = q("SELECT * FROM sessions WHERE group_id=? ORDER BY number", (gr["id"],))
         sel = to_int(request.args.get("session"))
         cur = next((s for s in sessions if s["id"] == sel), None)
         if not cur:
             t = S.today().isoformat()
             cur = next((s for s in sessions if s["date"] >= t and s["status"] != "cancelled"), sessions[-1] if sessions else None)
         mem = []
-        for m in S.members(get_db(), gid):
+        for m in S.members(db, gr["id"]):
             d = dict(m)
-            d.update(S.attendance_stats(get_db(), m["id"], gid))
+            d.update(S.attendance_stats(db, m["id"], gr["id"]))
+            d["pay"] = S.payment_state(db, m["eid"])
             a = q("SELECT status FROM attendance WHERE session_id=? AND student_id=?", (cur["id"], m["id"]), one=True) if cur else None
             d["mark"] = a["status"] if a else ""
+            if cur and cur["kind"] == "exam":
+                d["exam"] = q("SELECT * FROM exam_attempts WHERE session_id=? AND student_id=?", (cur["id"], m["id"]), one=True)
+                d["oral"] = q("SELECT * FROM oral_exams WHERE session_id=? AND student_id=?", (cur["id"], m["id"]), one=True)
             mem.append(d)
-        return render_template("teacher/group.html", g_=gr, sessions=sessions, cur=cur, members=mem,
-                               materials=q("SELECT * FROM materials WHERE group_id=? ORDER BY created_at DESC", (gid,)))
+        exam = S.exam_for_level(db, gr["level_id"])
+        return render_template(template, g_=gr, sessions=sessions, cur=cur, members=mem, zoom_ok=zoom.configured(db),
+                               exam_ready=bool(exam and q("SELECT 1 FROM exam_questions WHERE exam_id=?", (exam["id"],), one=True)),
+                               materials=q("SELECT * FROM materials WHERE group_id=? ORDER BY created_at DESC", (gr["id"],)), **extra)
 
     @app.route("/teacher/attendance/<int:sid>", methods=["POST"])
     @need("teacher", "admin")
     def save_att(sid):
-        s = q("SELECT * FROM sessions WHERE id=?", (sid,), one=True)
-        if not s:
-            abort(404)
-        gr = q("SELECT * FROM groups WHERE id=?", (s["group_id"],), one=True)
-        if g.user["role"] == "teacher" and gr["teacher_id"] != g.user["id"]:
-            abort(403)
+        s, gr = my_session(sid)
         marks = {k[2:]: v for k, v in request.form.items() if k.startswith("m_")}
         S.save_attendance(get_db(), sid, marks, g.user["id"])
         audit(g.user["id"], "attendance_saved", str(sid))
         commit()
         flash_(tr(g.lang, "Attendance saved."))
         return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=s["group_id"], session=sid))
+
+    @app.route("/teacher/session/<int:sid>/meeting", methods=["POST"])
+    @need("teacher", "admin")
+    def session_meeting(sid):
+        s, gr = my_session(sid)
+        try:
+            join, start = S.start_session_meeting(get_db(), sid, g.user["id"], request.form.get("link", ""))
+            commit()
+            flash_(tr(g.lang, "The meeting link was sent to all students in the group."))
+            return redirect(start) if request.form.get("open") else redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
+        except ValueError as e:
+            get_db().rollback()
+            flash_(tr(g.lang, str(e)), "err")
+        return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
+
+    @app.route("/teacher/session/<int:sid>/exam", methods=["POST"])
+    @need("teacher", "admin")
+    def session_exam_release(sid):
+        s, gr = my_session(sid)
+        try:
+            if s["kind"] != "exam":
+                raise ValueError("This session is not the level exam.")
+            S.release_exam(get_db(), sid, g.user["id"])
+            commit()
+            flash_(tr(g.lang, "The exam link was sent to all students in the group."))
+        except ValueError as e:
+            get_db().rollback()
+            flash_(tr(g.lang, str(e)), "err")
+        return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
+
+    @app.route("/teacher/session/<int:sid>/oral", methods=["POST"])
+    @need("teacher", "admin")
+    def session_oral(sid):
+        s, gr = my_session(sid)
+        valid = {m["id"] for m in S.members(get_db(), gr["id"])}
+        for stu in valid:
+            sc = request.form.get("score%d" % stu, "")
+            if sc == "" and not request.form.get("note%d" % stu) and not request.form.get("when%d" % stu):
+                continue
+            ex("""INSERT INTO oral_exams(session_id,student_id,score,note,when_text) VALUES(?,?,?,?,?)
+                  ON CONFLICT(session_id,student_id) DO UPDATE SET score=excluded.score, note=excluded.note, when_text=excluded.when_text""",
+               (sid, stu, to_int(sc, 0) if sc != "" else None, clean(request.form.get("note%d" % stu), 300), clean(request.form.get("when%d" % stu), 60)))
+        commit()
+        flash_(tr(g.lang, "Saved."))
+        return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
 
     @app.route("/teacher/schedule")
     @need("teacher")
@@ -967,7 +1312,7 @@ def register(app):
     # ======================= STUDENT =======================
     def my_enrollment():
         return q("""SELECT e.*, l.number lnum, l.lectures, l.price, g.name gname, g.days, g.start_time, g.end_time, g.mode, g.location, g.online_link,
-                    g.status gstatus, t.name tname FROM enrollments e JOIN levels l ON l.id=e.level_id LEFT JOIN groups g ON g.id=e.group_id
+                    g.status gstatus, g.course_type, t.name tname FROM enrollments e JOIN levels l ON l.id=e.level_id LEFT JOIN groups g ON g.id=e.group_id
                     LEFT JOIN users t ON t.id=g.teacher_id WHERE e.student_id=? AND e.status IN ('active','waitlist','pending_payment')
                     ORDER BY e.status='active' DESC, e.id DESC LIMIT 1""", (g.user["id"],), one=True)
 
@@ -976,13 +1321,43 @@ def register(app):
     def student_course():
         e = my_enrollment()
         st = q("SELECT s.*, l.number lnum FROM students s LEFT JOIN levels l ON l.id=s.level_id WHERE user_id=?", (g.user["id"],), one=True)
-        att = nxt = None
+        att = nxt = live = exam = None
         if e and e["group_id"]:
             att = S.attendance_stats(get_db(), g.user["id"], e["group_id"])
-            nxt = q("SELECT * FROM sessions WHERE group_id=? AND status='scheduled' AND date>=? ORDER BY date LIMIT 1", (e["group_id"], S.today().isoformat()), one=True)
-        return render_template("student/course.html", e=e, st=st, att=att, nxt=nxt, pay=S.payment_state(get_db(), e["id"]) if e else None,
-                               held=S.held_count(get_db(), e["group_id"]) if e and e["group_id"] else 0,
-                               tg=bool(g.user["telegram_chat_id"]))
+            nxt = q("SELECT * FROM sessions WHERE group_id=? AND status='scheduled' AND date>=? ORDER BY date, number LIMIT 1", (e["group_id"], S.today().isoformat()), one=True)
+            live = q("SELECT * FROM sessions WHERE group_id=? AND join_url!='' AND date=? ORDER BY number DESC LIMIT 1", (e["group_id"], S.today().isoformat()), one=True)
+            exam = q("""SELECT s.*, (SELECT 1 FROM exam_attempts a WHERE a.session_id=s.id AND a.student_id=?) done FROM sessions s
+                        WHERE s.group_id=? AND s.exam_released_at IS NOT NULL ORDER BY s.number DESC LIMIT 1""", (g.user["id"], e["group_id"]), one=True)
+        new_mat = q("""SELECT m.title FROM materials m JOIN enrollments en ON en.group_id=m.group_id AND en.student_id=? AND en.status='active'
+                       WHERE m.created_at>=datetime('now','-3 days') ORDER BY m.created_at DESC LIMIT 3""", (g.user["id"],))
+        return render_template("student/course.html", e=e, st=st, att=att, nxt=nxt, live=live, exam=exam, new_mat=new_mat,
+                               pay=S.payment_state(get_db(), e["id"]) if e else None,
+                               attempt=S.placement_attempt_for(get_db(), g.user["id"]),
+                               held=S.held_count(get_db(), e["group_id"]) if e and e["group_id"] else 0)
+
+    @app.route("/student/exam/<int:sid>", methods=["GET", "POST"])
+    @need("student")
+    def student_exam(sid):
+        s = q("SELECT * FROM sessions WHERE id=?", (sid,), one=True)
+        if not s or not q("SELECT 1 FROM enrollments WHERE student_id=? AND group_id=? AND status IN ('active','completed')", (g.user["id"], s["group_id"] if s else 0), one=True):
+            abort(403)
+        gr = q("SELECT g.*, l.number lnum FROM groups g JOIN levels l ON l.id=g.level_id WHERE g.id=?", (s["group_id"],), one=True)
+        exam = S.exam_for_level(get_db(), gr["level_id"])
+        done = q("SELECT * FROM exam_attempts WHERE session_id=? AND student_id=?", (sid, g.user["id"]), one=True)
+        if not s["exam_released_at"] or not exam:
+            return render_template("student/exam.html", g_=gr, s=s, exam=None, qs=[], done=None)
+        qs = S.exam_questions(get_db(), exam["id"])
+        if request.method == "POST" and not done:
+            answers = {str(x["id"]): request.form.get("q%d" % x["id"], "")[:4000] for x in qs}
+            try:
+                S.submit_exam(get_db(), sid, g.user["id"], answers)
+                commit()
+                flash_(tr(g.lang, "Your exam was submitted. Your instructor will share the result."))
+            except ValueError as e:
+                get_db().rollback()
+                flash_(tr(g.lang, str(e)), "err")
+            return redirect(url_for("student_exam", sid=sid))
+        return render_template("student/exam.html", g_=gr, s=s, exam=exam, qs=qs, done=done)
 
     @app.route("/student/schedule")
     @need("student")
@@ -996,8 +1371,8 @@ def register(app):
     @app.route("/student/materials")
     @need("student")
     def student_materials():
-        rows = q("""SELECT m.* FROM materials m JOIN enrollments e ON e.group_id=m.group_id AND e.student_id=? AND e.status IN ('active','completed')
-                    ORDER BY COALESCE(m.session_number,0), m.created_at""", (g.user["id"],))
+        rows = q("""SELECT m.*, g.name gname FROM materials m JOIN groups g ON g.id=m.group_id JOIN enrollments e ON e.group_id=m.group_id AND e.student_id=? AND e.status IN ('active','completed')
+                    ORDER BY m.created_at DESC""", (g.user["id"],))
         return render_template("student/materials.html", rows=rows)
 
     @app.route("/student/payments", methods=["GET", "POST"])
@@ -1029,11 +1404,3 @@ def register(app):
             enr.append(d)
         return render_template("student/payments.html", enr=enr, pays=q("SELECT p.*, l.number lnum FROM payments p LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id WHERE p.student_id=? ORDER BY p.id DESC", (g.user["id"],)))
 
-    @app.route("/student/telegram", methods=["POST"])
-    @need("student")
-    def student_telegram():
-        code = secrets.token_hex(4)
-        ex("UPDATE users SET telegram_code=? WHERE id=?", (code, g.user["id"]))
-        commit()
-        flash("%s /start %s" % (tr(g.lang, "Send this to the academy Telegram bot:"), code), "ok")
-        return redirect(url_for("student_course"))

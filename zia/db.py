@@ -3,31 +3,38 @@ import os
 import sqlite3
 from flask import g, current_app
 
+SCHEMA_VERSION = 3
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
-  id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE, phone TEXT DEFAULT '',
-  role TEXT NOT NULL CHECK(role IN ('admin','teacher','student','management')),
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
+  role TEXT NOT NULL CHECK(role IN ('owner','admin','teacher','student','management')),
   password_hash TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, lang TEXT NOT NULL DEFAULT 'ar',
-  telegram_chat_id TEXT DEFAULT '', telegram_code TEXT DEFAULT '', must_change_password INTEGER DEFAULT 0,
-  created_at TEXT NOT NULL DEFAULT (datetime('now')));
+  must_change_password INTEGER DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE UNIQUE INDEX IF NOT EXISTS users_phone ON users(phone) WHERE phone!='';
 CREATE TABLE IF NOT EXISTS levels(
   id INTEGER PRIMARY KEY, number INTEGER NOT NULL UNIQUE, name_en TEXT NOT NULL, name_ar TEXT NOT NULL,
-  price INTEGER NOT NULL DEFAULT 0, weeks INTEGER NOT NULL DEFAULT 5, lectures INTEGER NOT NULL DEFAULT 10,
-  per_week INTEGER NOT NULL DEFAULT 2);
+  cefr TEXT NOT NULL DEFAULT '', price INTEGER NOT NULL DEFAULT 0, weeks INTEGER NOT NULL DEFAULT 5,
+  lectures INTEGER NOT NULL DEFAULT 10, per_week INTEGER NOT NULL DEFAULT 2);
 CREATE TABLE IF NOT EXISTS students(
   user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
   level_id INTEGER REFERENCES levels(id), placement_score INTEGER, notes TEXT DEFAULT '',
-  status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','paused','left')));
+  status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','paused','left')),
+  course_type TEXT NOT NULL DEFAULT 'general', mode TEXT NOT NULL DEFAULT 'online', format TEXT NOT NULL DEFAULT 'group',
+  stage TEXT NOT NULL DEFAULT 'registered' CHECK(stage IN ('registered','tested','interviewed','placed')),
+  interview_when TEXT DEFAULT '', interview_notes TEXT DEFAULT '', interview_level_id INTEGER REFERENCES levels(id));
 CREATE TABLE IF NOT EXISTS groups(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, level_id INTEGER NOT NULL REFERENCES levels(id),
   teacher_id INTEGER REFERENCES users(id), mode TEXT NOT NULL DEFAULT 'offline' CHECK(mode IN ('online','offline')),
+  course_type TEXT NOT NULL DEFAULT 'general', format TEXT NOT NULL DEFAULT 'group',
   days TEXT NOT NULL, start_time TEXT NOT NULL, end_time TEXT NOT NULL, capacity INTEGER NOT NULL DEFAULT 8,
   min_students INTEGER NOT NULL DEFAULT 4, status TEXT NOT NULL DEFAULT 'forming' CHECK(status IN ('forming','active','completed','cancelled')),
   start_date TEXT NOT NULL, location TEXT DEFAULT '', online_link TEXT DEFAULT '', created_at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS sessions(
   id INTEGER PRIMARY KEY, group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
   number INTEGER NOT NULL, date TEXT NOT NULL, start_time TEXT NOT NULL, end_time TEXT NOT NULL,
-  status TEXT NOT NULL DEFAULT 'scheduled' CHECK(status IN ('scheduled','held','cancelled')), UNIQUE(group_id, number));
+  kind TEXT NOT NULL DEFAULT 'lecture', status TEXT NOT NULL DEFAULT 'scheduled' CHECK(status IN ('scheduled','held','cancelled')),
+  join_url TEXT DEFAULT '', start_url TEXT DEFAULT '', started_at TEXT, exam_released_at TEXT,
+  UNIQUE(group_id, number));
 CREATE TABLE IF NOT EXISTS enrollments(
   id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   level_id INTEGER NOT NULL REFERENCES levels(id), group_id INTEGER REFERENCES groups(id) ON DELETE SET NULL,
@@ -55,13 +62,33 @@ CREATE TABLE IF NOT EXISTS private_sessions(
   teacher_id INTEGER NOT NULL REFERENCES users(id), mode TEXT NOT NULL DEFAULT 'offline',
   date TEXT NOT NULL, start_time TEXT NOT NULL, end_time TEXT NOT NULL, price INTEGER NOT NULL DEFAULT 0,
   paid INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'scheduled', note TEXT DEFAULT '');
+CREATE TABLE IF NOT EXISTS placement_passages(
+  id INTEGER PRIMARY KEY, section TEXT NOT NULL CHECK(section IN ('reading','listening')), step INTEGER NOT NULL,
+  title TEXT NOT NULL, body TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS placement_questions(
-  id INTEGER PRIMARY KEY, band INTEGER NOT NULL, text TEXT NOT NULL, options TEXT NOT NULL,
-  answer INTEGER NOT NULL, active INTEGER NOT NULL DEFAULT 1);
+  id INTEGER PRIMARY KEY, section TEXT NOT NULL CHECK(section IN ('grammar','vocab','reading','listening')),
+  step INTEGER NOT NULL, passage_id INTEGER REFERENCES placement_passages(id) ON DELETE CASCADE,
+  text TEXT NOT NULL, options TEXT NOT NULL, answer INTEGER NOT NULL, active INTEGER NOT NULL DEFAULT 1);
 CREATE TABLE IF NOT EXISTS placement_attempts(
-  id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL, answers TEXT NOT NULL, correct INTEGER NOT NULL,
-  total INTEGER NOT NULL, suggested_level INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'new',
-  student_id INTEGER REFERENCES users(id), created_at TEXT NOT NULL DEFAULT (datetime('now')));
+  id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, answers TEXT NOT NULL,
+  essay TEXT DEFAULT '', correct INTEGER NOT NULL, total INTEGER NOT NULL, per_step TEXT NOT NULL DEFAULT '{}',
+  suggested_level INTEGER NOT NULL, essay_note TEXT DEFAULT '', created_at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS exams(
+  id INTEGER PRIMARY KEY, level_id INTEGER NOT NULL UNIQUE REFERENCES levels(id) ON DELETE CASCADE,
+  title TEXT NOT NULL DEFAULT '', instructions TEXT DEFAULT '');
+CREATE TABLE IF NOT EXISTS exam_questions(
+  id INTEGER PRIMARY KEY, exam_id INTEGER NOT NULL REFERENCES exams(id) ON DELETE CASCADE, position INTEGER NOT NULL DEFAULT 0,
+  kind TEXT NOT NULL CHECK(kind IN ('mcq','text')), text TEXT NOT NULL, options TEXT NOT NULL DEFAULT '[]',
+  answer INTEGER NOT NULL DEFAULT 0, points INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS exam_attempts(
+  id INTEGER PRIMARY KEY, session_id INTEGER NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+  student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, answers TEXT NOT NULL DEFAULT '{}',
+  score INTEGER NOT NULL DEFAULT 0, max_score INTEGER NOT NULL DEFAULT 0, needs_review INTEGER NOT NULL DEFAULT 0,
+  manual_score INTEGER, submitted_at TEXT NOT NULL DEFAULT (datetime('now')), UNIQUE(session_id, student_id));
+CREATE TABLE IF NOT EXISTS oral_exams(
+  session_id INTEGER NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+  student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, score INTEGER, note TEXT DEFAULT '',
+  when_text TEXT DEFAULT '', PRIMARY KEY(session_id, student_id));
 CREATE TABLE IF NOT EXISTS followups(
   id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   kind TEXT NOT NULL CHECK(kind IN ('absence','unpaid','renewal','placement','manual')),
@@ -74,9 +101,9 @@ CREATE TABLE IF NOT EXISTS followup_log(
   at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS messages(
   id INTEGER PRIMARY KEY, student_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
-  channel TEXT NOT NULL DEFAULT 'telegram', kind TEXT NOT NULL, body TEXT NOT NULL, dedupe TEXT,
-  status TEXT NOT NULL DEFAULT 'queued', error TEXT DEFAULT '', created_at TEXT NOT NULL DEFAULT (datetime('now')),
-  sent_at TEXT);
+  channel TEXT NOT NULL DEFAULT 'inapp', kind TEXT NOT NULL, body TEXT NOT NULL, link TEXT DEFAULT '', dedupe TEXT,
+  status TEXT NOT NULL DEFAULT 'unread', error TEXT DEFAULT '', created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  read_at TEXT, wa_status TEXT DEFAULT '');
 CREATE UNIQUE INDEX IF NOT EXISTS msg_dedupe ON messages(student_id, dedupe) WHERE dedupe IS NOT NULL;
 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS login_attempts(id INTEGER PRIMARY KEY, email TEXT, ip TEXT, at TEXT NOT NULL DEFAULT (datetime('now')));
@@ -106,7 +133,16 @@ def close_db(_exc=None):
 
 
 def init_schema(db):
+    """Create the schema. The old unversioned demo database (fake data only) is dropped once. Future versions must migrate, never drop."""
+    ver = db.execute("PRAGMA user_version").fetchone()[0]
+    tables = [r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")]
+    if ver == 0 and tables:  # only the pre-release demo database has no version number
+        db.execute("PRAGMA foreign_keys=OFF")
+        for t in tables:
+            db.execute('DROP TABLE IF EXISTS "%s"' % t)
+        db.commit()
     db.executescript(SCHEMA)
+    db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
 
 

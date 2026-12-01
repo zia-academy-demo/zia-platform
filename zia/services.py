@@ -1,15 +1,16 @@
 """Business rules for Zia Academy: levels, groups, sessions, payments, waitlist, follow-ups, reminders."""
 import json
 import urllib.parse
-import urllib.request
 from datetime import date, datetime, timedelta
 
+from . import content as C
+from . import zoom
 from .db import q, ex, get_setting, audit
 from .i18n import tr
 
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 METHODS = ["cash", "instapay", "wallet"]
-LEVELS = 12
+LEVELS = len(C.LEVELS)
 LECTURES = 10
 PER_WEEK = 2
 WEEKS = 5
@@ -54,7 +55,15 @@ def next_dates(start, weekdays, count):
 
 
 def create_group(db, name, level_id, teacher_id, mode, days, start_time, end_time, capacity, start_date,
-                 min_students=4, location="", online_link=""):
+                 min_students=4, location="", online_link="", course_type="general", fmt="group"):
+    if course_type not in C.CT_KEYS:
+        raise ValueError("Choose a course type.")
+    if mode not in C.MODES:
+        raise ValueError("Choose online or offline.")
+    if fmt not in ("group", "private"):
+        fmt = "group"
+    if fmt == "private":
+        capacity, min_students = 1, 1
     days = sorted(set(int(d) for d in days))
     if len(days) != PER_WEEK:
         raise ValueError("A group meets exactly %d days a week." % PER_WEEK)
@@ -66,15 +75,20 @@ def create_group(db, name, level_id, teacher_id, mode, days, start_time, end_tim
     if int(capacity) < 1:
         raise ValueError("Capacity must be at least 1.")
     sd = parse_date(start_date)
-    gid = ex("""INSERT INTO groups(name,level_id,teacher_id,mode,days,start_time,end_time,capacity,min_students,status,start_date,location,online_link)
-                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+    gid = ex("""INSERT INTO groups(name,level_id,teacher_id,mode,days,start_time,end_time,capacity,min_students,status,start_date,location,online_link,course_type,format)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
              (name, level_id, teacher_id or None, mode, ",".join(map(str, days)), start_time, end_time, int(capacity),
-              int(min_students), "forming", start_date, location, online_link), db=db)
-    for i, d in enumerate(next_dates(sd, days, lvl["lectures"]), 1):
-        ex("INSERT INTO sessions(group_id,number,date,start_time,end_time) VALUES(?,?,?,?,?)",
-           (gid, i, d.isoformat(), start_time, end_time), db=db)
+              int(min_students), "forming", start_date, location, online_link, course_type, fmt), db=db)
+    make_sessions(db, gid, lvl["lectures"], sd, days, start_time, end_time)
     promote_waitlist(db, level_id)
     return gid
+
+
+def make_sessions(db, gid, count, sd, days, start_time, end_time):
+    """The last session of a level is the level exam."""
+    for i, d in enumerate(next_dates(sd, days, count), 1):
+        ex("INSERT INTO sessions(group_id,number,date,start_time,end_time,kind) VALUES(?,?,?,?,?,?)",
+           (gid, i, d.isoformat(), start_time, end_time, "exam" if i == count else "lecture"), db=db)
 
 
 def reschedule_group(db, gid, start_date=None, start_time=None, end_time=None, days=None):
@@ -93,9 +107,7 @@ def reschedule_group(db, gid, start_date=None, start_time=None, end_time=None, d
     sd = parse_date(start_date or g["start_date"])
     lvl = q("SELECT * FROM levels WHERE id=?", (g["level_id"],), one=True, db=db)
     ex("DELETE FROM sessions WHERE group_id=?", (gid,), db=db)
-    for i, d in enumerate(next_dates(sd, days, lvl["lectures"]), 1):
-        ex("INSERT INTO sessions(group_id,number,date,start_time,end_time) VALUES(?,?,?,?,?)",
-           (gid, i, d.isoformat(), start_time, end_time), db=db)
+    make_sessions(db, gid, lvl["lectures"], sd, days, start_time, end_time)
     ex("UPDATE groups SET start_date=?,start_time=?,end_time=?,days=? WHERE id=?",
        (sd.isoformat(), start_time, end_time, ",".join(map(str, days)), gid), db=db)
 
@@ -221,6 +233,52 @@ def move_to_group(db, eid, gid):
     ex("UPDATE enrollments SET group_id=?, status='active' WHERE id=?", (gid, eid), db=db)
 
 
+def add_student_to_group(db, student_id, gid, force=False):
+    """Admin puts a student in a group directly (found by phone). The student's level must match unless forced."""
+    g = q("SELECT * FROM groups WHERE id=?", (gid,), one=True, db=db)
+    if not g:
+        raise ValueError("Group not found.")
+    if g["status"] not in ("forming", "active"):
+        raise ValueError("Group is closed.")
+    if q("SELECT 1 FROM enrollments WHERE student_id=? AND group_id=? AND status='active'", (student_id, gid), one=True, db=db):
+        raise ValueError("This student is already in the group.")
+    if seats_used(db, gid) >= g["capacity"]:
+        raise ValueError("Group is full.")
+    st = q("SELECT * FROM students WHERE user_id=?", (student_id,), one=True, db=db)
+    if not st:
+        raise ValueError("Student not found.")
+    if not force and st["level_id"] and st["level_id"] != g["level_id"]:
+        raise ValueError("Group level does not match the student's level.")
+    eid = enroll(db, student_id, g["level_id"])
+    ex("UPDATE enrollments SET group_id=?, status='active' WHERE id=?", (gid, eid), db=db)
+    ex("UPDATE students SET level_id=?, stage='placed' WHERE user_id=?", (g["level_id"], student_id), db=db)
+    resolve_followups(db, student_id, ("placement",))
+    send_message(db, student_id, "welcome", "Welcome to %s! Your first session is on %s.", dedupe="enr%d-welcome" % eid,
+                 args=(g["name"], g["start_date"]), link="/student")
+    return eid
+
+
+def owners_exist(db):
+    return bool(q("SELECT 1 FROM users WHERE role='owner' LIMIT 1", one=True, db=db))
+
+
+def find_student_by_phone(db, phone):
+    d = norm_phone(phone)
+    if len(d) < 6:
+        return []
+    return q("""SELECT u.*, s.level_id FROM users u JOIN students s ON s.user_id=u.id
+                WHERE u.role='student' AND u.active=1 AND (u.phone=? OR u.phone LIKE ?) ORDER BY u.name LIMIT 8""", (d, "%" + d), db=db)
+
+
+def norm_phone(p):
+    d = "".join(ch for ch in (p or "") if ch.isdigit())
+    if d.startswith("0020"):
+        d = "0" + d[4:]
+    elif d.startswith("20") and len(d) == 12:
+        d = "0" + d[2:]
+    return d
+
+
 def activate_due_groups(db):
     n = 0
     for g in q("SELECT * FROM groups WHERE status='forming' AND start_date<=?", (today().isoformat(),), db=db):
@@ -248,7 +306,8 @@ def complete_group(db, gid):
 # ---------- attendance ----------
 def save_attendance(db, session_id, marks, user_id):
     s = q("SELECT * FROM sessions WHERE id=?", (session_id,), one=True, db=db)
-    valid = {m["id"] for m in members(db, s["group_id"])}
+    g = q("SELECT g.*, l.number lnum FROM groups g JOIN levels l ON l.id=g.level_id WHERE g.id=?", (s["group_id"],), one=True, db=db)
+    valid = {m["id"]: m for m in members(db, s["group_id"])}
     for sid, status in marks.items():
         if int(sid) not in valid:
             continue
@@ -257,9 +316,16 @@ def save_attendance(db, session_id, marks, user_id):
         ex("""INSERT INTO attendance(session_id,student_id,status,marked_by) VALUES(?,?,?,?)
               ON CONFLICT(session_id,student_id) DO UPDATE SET status=excluded.status, marked_by=excluded.marked_by, marked_at=datetime('now')""",
            (session_id, int(sid), status, user_id), db=db)
+        if status == "absent":
+            m = valid[int(sid)]
+            # instant notice to the owners/admins and a message to the student (once per student per session)
+            notify_staff(db, "absence", "%s was absent. Level %s, group %s, session %s.", args=(m["name"], g["lnum"], g["name"], s["number"]),
+                         link="/admin/students/%d" % m["id"], dedupe="abs-s%d-u%d" % (session_id, m["id"]))
+            send_message(db, m["id"], "absence_student",
+                         "We missed you in %s (session %s). Is everything okay? Please tell your instructor why, and try to catch up on the material so you stay on track.",
+                         args=(g["name"], s["number"]), link="/student/materials", dedupe="absst-s%d" % session_id)
     if s["status"] == "scheduled":
         ex("UPDATE sessions SET status='held' WHERE id=?", (session_id,), db=db)
-    g = q("SELECT * FROM groups WHERE id=?", (s["group_id"],), one=True, db=db)
     if g["status"] == "forming":
         ex("UPDATE groups SET status='active' WHERE id=?", (g["id"],), db=db)
     check_absences(db)
@@ -301,9 +367,6 @@ def check_absences(db, threshold=2):
             before = q("SELECT id FROM followups WHERE student_id=? AND kind='absence' AND status!='resolved'", (e["student_id"],), one=True, db=db)
             open_followup(db, e["student_id"], "absence", "%d absences in the current level." % st["absent"])
             if not before:
-                send_message(db, e["student_id"], "absence",
-                             "We missed you in your last sessions. Is everything okay? Reply here and we will help you catch up.",
-                             dedupe="abs-e%d-%d" % (e["id"], st["absent"]))
                 n += 1
     return n
 
@@ -342,84 +405,199 @@ def run_checks(db, at=None):
             for m in members(db, s["group_id"]):
                 if send_message(db, m["id"], kind, text, dedupe="%s-s%d" % (kind, s["id"]), args=targs):
                     out["reminders"] += 1
+    # the last session of a level is the exam: at its start time the exam link goes to the whole group
+    out["exams"] = 0
+    for s in q("""SELECT s.* FROM sessions s JOIN groups g ON g.id=s.group_id WHERE s.kind='exam' AND s.exam_released_at IS NULL
+                  AND s.status='scheduled' AND g.status IN ('forming','active') AND s.date<=?""", (at.strftime("%Y-%m-%d"),), db=db):
+        start = datetime.strptime(s["date"] + " " + s["start_time"], "%Y-%m-%d %H:%M")
+        if start <= at:
+            try:
+                release_exam(db, s["id"])
+                out["exams"] += 1
+            except ValueError:
+                pass
     return out
 
 
-# ---------- messaging (Telegram optional, free Bot API) ----------
-def _tg_http(token, chat_id, text):
-    data = urllib.parse.urlencode({"chat_id": chat_id, "text": text}).encode()
-    req = urllib.request.Request("https://api.telegram.org/bot%s/sendMessage" % token, data=data)
-    with urllib.request.urlopen(req, timeout=10) as r:
-        return json.loads(r.read().decode()).get("ok", False)
+# ---------- notifications (in the site now; WhatsApp plugs in through deliver_whatsapp later) ----------
+def deliver_whatsapp(db, user, body, link=""):
+    """Placeholder for the WhatsApp Business API. Returns 'queued' while WhatsApp is switched on but no sender is
+    connected yet, '' while it is off. Replace the body with the real API call when the account is ready."""
+    if get_setting("whatsapp_enabled", "0", db=db) != "1" or not user["phone"]:
+        return ""
+    return "queued"
 
 
-TG_SEND = _tg_http  # tests replace this
-
-
-def send_message(db, student_id, kind, body, dedupe=None, args=()):
-    """Always logs. Delivers through Telegram only when a bot token and the student's chat id exist."""
-    u = q("SELECT * FROM users WHERE id=?", (student_id,), one=True, db=db)
+def send_message(db, user_id, kind, body, dedupe=None, args=(), link=""):
+    """Saves an in-site notification for one user (it shows in the bell and the Notifications page)."""
+    u = q("SELECT * FROM users WHERE id=?", (user_id,), one=True, db=db)
     if not u:
         return None
-    if dedupe and q("SELECT 1 FROM messages WHERE student_id=? AND dedupe=?", (student_id, dedupe), one=True, db=db):
+    if dedupe and q("SELECT 1 FROM messages WHERE student_id=? AND dedupe=?", (user_id, dedupe), one=True, db=db):
         return None
     body = tr(u["lang"], body)
     if args:
         body = body % tuple(args)
-    token = get_setting("telegram_token", db=db)
-    channel, status, err = "log", "logged", ""
-    if token and u["telegram_chat_id"]:
-        channel = "telegram"
-        try:
-            status = "sent" if TG_SEND(token, u["telegram_chat_id"], body) else "failed"
-        except Exception as exc:  # network down, bad token...
-            status, err = "failed", str(exc)[:200]
-    elif token and not u["telegram_chat_id"]:
-        status, err = "logged", "Telegram not connected"
-    return ex("INSERT INTO messages(student_id,channel,kind,body,dedupe,status,error,sent_at) VALUES(?,?,?,?,?,?,?,datetime('now'))",
-              (student_id, channel, kind, body, dedupe, status, err), db=db)
+    wa = deliver_whatsapp(db, u, body, link)
+    return ex("INSERT INTO messages(student_id,channel,kind,body,link,dedupe,status,wa_status) VALUES(?,?,?,?,?,?,?,?)",
+              (user_id, "inapp", kind, body, link, dedupe, "unread", wa), db=db)
 
 
-def poll_telegram_once(db, token, offset=0, api=None):
-    """Handle '/start CODE' messages so students can link their Telegram. Returns the next offset."""
-    api = api or (lambda url: json.loads(urllib.request.urlopen(url, timeout=35).read().decode()))
-    data = api("https://api.telegram.org/bot%s/getUpdates?timeout=20&offset=%d" % (token, offset))
-    for upd in data.get("result", []):
-        offset = upd["update_id"] + 1
-        msg = upd.get("message") or {}
-        text = (msg.get("text") or "").strip()
-        chat = str((msg.get("chat") or {}).get("id", ""))
-        if text.startswith("/start ") and chat:
-            code = text.split(None, 1)[1].strip()
-            u = q("SELECT id FROM users WHERE telegram_code=? AND telegram_code!=''", (code,), one=True, db=db)
-            if u:
-                ex("UPDATE users SET telegram_chat_id=?, telegram_code='' WHERE id=?", (chat, u["id"]), db=db)
-                db.commit()
-                TG_SEND(token, chat, "Connected to Zia Academy. You will get reminders here.")
-    return offset
+def notify_staff(db, kind, body, args=(), link="", dedupe=None):
+    n = 0
+    for r in q("SELECT id FROM users WHERE role IN ('owner','admin') AND active=1", db=db):
+        if send_message(db, r["id"], kind, body, dedupe=dedupe, args=args, link=link):
+            n += 1
+    return n
+
+
+def unread_count(db, user_id):
+    return q("SELECT COUNT(*) c FROM messages WHERE student_id=? AND read_at IS NULL", (user_id,), one=True, db=db)["c"]
+
+
+# ---------- Zoom: instructor starts a meeting inside the group, students are notified ----------
+def start_session_meeting(db, session_id, user_id, manual_link=""):
+    """Creates (or reuses) a Zoom meeting for a session and notifies every student of the group. Returns (join_url, start_url)."""
+    s = q("SELECT * FROM sessions WHERE id=?", (session_id,), one=True, db=db)
+    g = q("SELECT g.*, l.number lnum FROM groups g JOIN levels l ON l.id=g.level_id WHERE g.id=?", (s["group_id"],), one=True, db=db)
+    join, start = s["join_url"], s["start_url"]
+    manual_link = (manual_link or "").strip()
+    if manual_link:
+        if not manual_link.startswith(("http://", "https://")):
+            raise ValueError("Paste a meeting link starting with http.")
+        join, start = manual_link, manual_link
+    elif not join:
+        if zoom.configured(db):
+            try:
+                join, start, _mid = zoom.create_meeting(db, "%s - session %s" % (g["name"], s["number"]), s["date"] + "T" + s["start_time"] + ":00")
+            except Exception as exc:
+                raise ValueError("Zoom could not create the meeting: %s" % str(exc)[:120])
+        elif g["online_link"]:
+            join, start = g["online_link"], g["online_link"]
+        else:
+            raise ValueError("Zoom is not connected yet. Paste your meeting link to start.")
+    ex("UPDATE sessions SET join_url=?, start_url=?, started_at=datetime('now') WHERE id=?", (join, start, session_id), db=db)
+    for m in members(db, s["group_id"]):
+        send_message(db, m["id"], "meeting", "Your class %s is starting now. Join here: %s", args=(g["name"], join),
+                     link=join, dedupe="meet-s%d" % session_id)
+    audit(user_id, "meeting_started", str(session_id), db=db)
+    return join, start
+
+
+# ---------- level exams ----------
+def exam_for_level(db, level_id):
+    return q("SELECT * FROM exams WHERE level_id=?", (level_id,), one=True, db=db)
+
+
+def exam_questions(db, exam_id):
+    out = []
+    for r in q("SELECT * FROM exam_questions WHERE exam_id=? ORDER BY position, id", (exam_id,), db=db):
+        d = dict(r)
+        d["options"] = json.loads(r["options"] or "[]")
+        out.append(d)
+    return out
+
+
+def release_exam(db, session_id, user_id=None):
+    """Sends the exam link to every student in the group (once)."""
+    s = q("SELECT * FROM sessions WHERE id=?", (session_id,), one=True, db=db)
+    g = q("SELECT * FROM groups WHERE id=?", (s["group_id"],), one=True, db=db)
+    ex_ = exam_for_level(db, g["level_id"])
+    if not ex_ or not q("SELECT 1 FROM exam_questions WHERE exam_id=?", (ex_["id"],), one=True, db=db):
+        raise ValueError("This level has no exam questions yet. Add them under Levels > Exam.")
+    if not s["exam_released_at"]:
+        ex("UPDATE sessions SET exam_released_at=datetime('now') WHERE id=?", (session_id,), db=db)
+    for m in members(db, s["group_id"]):
+        send_message(db, m["id"], "exam", "Your level exam for %s is open. Solve it now.", args=(g["name"],),
+                     link="/student/exam/%d" % session_id, dedupe="exam-s%d" % session_id)
+    return True
+
+
+def submit_exam(db, session_id, student_id, answers):
+    s = q("SELECT * FROM sessions WHERE id=?", (session_id,), one=True, db=db)
+    g = q("SELECT * FROM groups WHERE id=?", (s["group_id"],), one=True, db=db)
+    if not s["exam_released_at"]:
+        raise ValueError("The exam is not open yet.")
+    if q("SELECT 1 FROM exam_attempts WHERE session_id=? AND student_id=?", (session_id, student_id), one=True, db=db):
+        raise ValueError("You already submitted this exam.")
+    ex_ = exam_for_level(db, g["level_id"])
+    score = mx = 0
+    review = 0
+    clean = {}
+    for qu in exam_questions(db, ex_["id"]):
+        a = answers.get(str(qu["id"]), "")
+        clean[str(qu["id"])] = a
+        mx += qu["points"]
+        if qu["kind"] == "mcq":
+            if str(a) == str(qu["answer"]):
+                score += qu["points"]
+        else:
+            review = 1
+    ex("INSERT INTO exam_attempts(session_id,student_id,answers,score,max_score,needs_review) VALUES(?,?,?,?,?,?)",
+       (session_id, student_id, json.dumps(clean), score, mx, review), db=db)
+    if g["teacher_id"]:
+        u = q("SELECT name FROM users WHERE id=?", (student_id,), one=True, db=db)
+        send_message(db, g["teacher_id"], "exam_done", "%s submitted the level exam (%s).", args=(u["name"], g["name"]),
+                     link="/teacher/groups/%d" % g["id"], dedupe="examdone-s%d-u%d" % (session_id, student_id))
+    return score, mx
 
 
 # ---------- placement test ----------
+SUBLEVELS = {1: (2, 3, 4), 2: (5, 6, 7), 3: (8, 9, 10), 4: (11, 12, 13)}  # CEFR step -> level numbers (low, intermediate, high)
+
+
 def score_placement(db, answers):
-    """answers: {question_id: chosen_index}. A band (1..12) is passed with >=50% correct.
-    Start level = the first band the student did not pass, capped to 1..12 (passes band 1 and 2 -> level 3)."""
+    """answers: {question_id: chosen_index}. Items are graded by CEFR step (0 Starter ... 5 C1). A step is passed with
+    at least 60% correct. The student starts at the first step not passed; inside that step the share correct picks
+    Low / Intermediate / High (under 40% Low, under 70% Intermediate, else High). Returns (correct, total, level number, per-step dict)."""
     qs = q("SELECT * FROM placement_questions WHERE active=1", db=db)
-    per_band, correct = {}, 0
+    per, correct = {}, 0
     for r in qs:
         ok = str(r["id"]) in answers and answers[str(r["id"])] == r["answer"]
-        b = per_band.setdefault(r["band"], [0, 0])
+        b = per.setdefault(r["step"], [0, 0])
         b[1] += 1
         if ok:
             b[0] += 1
             correct += 1
-    level = 1
-    for band in range(1, LEVELS + 1):
-        c, n = per_band.get(band, [0, 0])
-        if n and c / n >= 0.5:
-            level = min(band + 1, LEVELS)
-        else:
+    steps = sorted(per)
+    start = steps[-1] if steps else 0
+    passed_all = True
+    for st in steps:
+        c, n = per[st]
+        if c / n < 0.6:
+            start, passed_all = st, False
             break
-    return correct, len(qs), level
+    if passed_all:
+        level = LEVELS
+    elif start == 0:
+        level = 1
+    elif start == 5:
+        level = LEVELS
+    else:
+        c, n = per[start]
+        r = c / n
+        low, mid, high = SUBLEVELS[start]
+        level = low if r < 0.4 else (mid if r < 0.7 else high)
+    return correct, len(qs), level, {str(k): v for k, v in per.items()}
+
+
+def placement_attempt_for(db, student_id):
+    return q("SELECT * FROM placement_attempts WHERE student_id=? ORDER BY id DESC LIMIT 1", (student_id,), one=True, db=db)
+
+
+def save_placement(db, student_id, answers, essay):
+    correct, total, level, per = score_placement(db, answers)
+    lv = q("SELECT id FROM levels WHERE number=?", (level,), one=True, db=db)
+    aid = ex("INSERT INTO placement_attempts(student_id,answers,essay,correct,total,per_step,suggested_level) VALUES(?,?,?,?,?,?,?)",
+             (student_id, json.dumps(answers), essay, correct, total, json.dumps(per), level), db=db)
+    st = q("SELECT stage FROM students WHERE user_id=?", (student_id,), one=True, db=db)
+    ex("UPDATE students SET level_id=?, placement_score=?, stage=CASE WHEN stage='registered' THEN 'tested' ELSE stage END WHERE user_id=?",
+       (lv["id"], correct, student_id), db=db)
+    u = q("SELECT name FROM users WHERE id=?", (student_id,), one=True, db=db)
+    notify_staff(db, "placement", "%s finished the placement test: level %s (%s/%s).", args=(u["name"], level, correct, total),
+                 link="/admin/students/%d" % student_id, dedupe="placement-a%d" % aid)
+    open_followup(db, student_id, "placement", "Placement test done. Book the instructor chat on Zoom.")
+    return aid, correct, total, level
 
 
 # ---------- management numbers ----------
