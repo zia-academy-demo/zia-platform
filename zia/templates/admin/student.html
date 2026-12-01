@@ -1,19 +1,35 @@
 {% extends 'base.html' %}{% block body %}
 <p class="small"><a href="{{ url_for('admin_students') }}">← {{ _('Students') }}</a></p>
-<div class="page-h"><div><h1>{{ u.name }}</h1><div class="muted">{{ lvl(u.lnum) if u.lnum else '' }} · <span class="en">{{ u.email }}</span></div></div>
+{% set order = ['registered','tested','interviewed','placed'] %}{% set cur = order.index(u.stage) %}
+<div class="page-h"><div><h1>{{ u.name }}</h1><div class="muted">{{ lvl(u.lnum) if u.lnum else '' }} · {{ ct_name(u.course_type) }} · {{ _('Online') if u.mode=='online' else _('Offline') }} · <span class="en">{{ u.phone }} {{ u.email or '' }}</span></div></div>
 <div class="row gap">{% if u.phone %}<a class="btn" target="_blank" rel="noopener" href="{{ wa_link(u.phone, '') }}">WhatsApp</a>{% endif %}
-<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="telegram_code"><button class="btn">{{ _('Telegram code') }}</button></form>
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" data-confirm="{{ _('Reset password?') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="reset"><button class="btn">{{ _('Reset password') }}</button></form></div></div>
-<div class="two-col"><div class="card"><h3>{{ _('Profile') }}</h3>
+<div class="tracker">{% for lab in [_('Registered'),_('Placement test'),_('Instructor chat'),_('In a group')] %}<div class="t {{ 'done' if loop.index0 < cur else ('now' if loop.index0 == cur else '') }}">{{ loop.index }} · {{ lab }}</div>{% endfor %}</div>
+<div class="two-col"><div class="card"><h3>{{ _('Placement test') }}</h3>
+{% if att %}<p>{{ _('Score') }}: <b>{{ att.correct }}/{{ att.total }}</b> · {{ _('Suggested level') }}: <b>{{ lvl(att.suggested_level) }}</b></p>
+<div class="small muted">{% for k,v in per.items()|sort %}<span class="chip" style="background:var(--soft);border-color:var(--line);color:var(--p2)">{{ C.CEFR[k|int] }} {{ v[0] }}/{{ v[1] }}</span> {% endfor %}</div>
+<h4>{{ _('Essay') }}</h4><div class="passage" style="direction:ltr;text-align:left">{{ att.essay or '—' }}</div>
+<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="essay_note"><input type="hidden" name="aid" value="{{ att.id }}"><label>{{ _('Essay review note') }}<textarea name="essay_note" rows="2">{{ att.essay_note }}</textarea></label><button class="btn small">{{ _('Save') }}</button></form>
+{% else %}<p class="muted">{{ _('The student has not taken the test yet.') }}</p>{% endif %}</div>
+<div class="card"><h3>{{ _('Instructor chat (Zoom, 10 to 15 minutes)') }}</h3>
+<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="interview">
+<label>{{ _('When') }}<input name="interview_when" value="{{ u.interview_when or '' }}"></label>
+<label>{{ _('Level reported by the instructor') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if (u.interview_level_id or u.level_id)==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label>
+<label>{{ _('Instructor notes') }}<textarea name="interview_notes" rows="2">{{ u.interview_notes or '' }}</textarea></label><button class="btn primary">{{ _('Save the instructor level') }}</button></form></div></div>
+<div class="two-col"><div class="card"><h3>{{ _('Add to a group') }}</h3>
+<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="to_group">
+<label>{{ _('Group') }}<select name="gid">{% for gr in open_groups %}<option value="{{ gr.id }}">{{ gr.name }} · {{ lvl(gr.lnum) }} · {{ ct_name(gr.course_type) }} · {{ gr.used }}/{{ gr.capacity }}</option>{% else %}<option value="">—</option>{% endfor %}</select></label>
+<label class="chk"><input type="checkbox" name="force" value="1"> {{ _('Add even if the level or course type differs') }}</label><button class="btn primary">{{ _('Add to group') }}</button></form>
+{% for e in enr %}<div class="li"><div class="row"><b>{{ lvl(e.lnum) }}</b>{{ m.badge(e.status) }}</div><div class="small muted">{{ e.gname or '—' }} · {{ _('Payment') }}: {{ m.badge(e.pay) }}{% if e.att and e.att.pct is not none %} · {{ _('Attendance') }} {{ e.att.pct }}%{% endif %}</div></div>{% endfor %}</div>
+<div class="card"><h3>{{ _('Profile') }}</h3>
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="save">
 <label>{{ _('Full name') }}<input name="name" value="{{ u.name }}" required></label>
-<div class="grid2"><label>{{ _('Email') }}<input name="email" type="email" value="{{ u.email }}" required></label><label>{{ _('Phone') }}<input name="phone" value="{{ u.phone }}"></label></div>
+<div class="grid2"><label>{{ _('Email') }}<input name="email" type="email" value="{{ u.email or '' }}"></label><label>{{ _('Phone') }}<input name="phone" value="{{ u.phone }}"></label></div>
+<div class="grid2"><label>{{ _('Course type') }}<select name="course_type">{% for k,en,ar in course_types %}<option value="{{ k }}" {{ 'selected' if u.course_type==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select></label>
+<label>{{ _('Mode') }}<select name="mode"><option value="online" {{ 'selected' if u.mode=='online' }}>{{ _('Online') }}</option><option value="offline" {{ 'selected' if u.mode=='offline' }}>{{ _('Offline') }}</option></select></label></div>
 <label>{{ _('Status') }}<select name="status">{% for s in ['active','paused','left'] %}<option value="{{ s }}" {{ 'selected' if u.sstatus==s }}>{{ _(s|capitalize) }}</option>{% endfor %}</select></label>
-<label>{{ _('Notes') }}<textarea name="notes" rows="3" maxlength="1000">{{ u.notes }}</textarea></label><button class="btn primary">{{ _('Save') }}</button></form></div>
-<div class="card"><h3>{{ _('Levels') }}</h3>
-{% for e in enr %}<div class="li"><div class="row"><b>{{ lvl(e.lnum) }}</b>{{ m.badge(e.status) }}</div><div class="small muted">{{ e.gname or '—' }} · {{ _('Payment') }}: {{ m.badge(e.pay) }} · {{ money(e.price) }} EGP{% if e.att and e.att.pct is not none %} · {{ _('Attendance') }} {{ e.att.pct }}%{% endif %}</div></div>{% else %}<p class="muted">—</p>{% endfor %}
-<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="action" value="enroll"><select name="level_id">{% for l in levels %}<option value="{{ l.id }}">{{ lvl(l) }}</option>{% endfor %}</select><button class="btn">{{ _('Enroll in level') }}</button></form></div></div>
-<div class="two-col"><div class="card"><h3>{{ _('Payments') }}</h3>{% for p in pays %}<div class="li row"><span>{{ money(p.amount) }} EGP · {{ _(p.method|capitalize) if p.method!='instapay' else 'InstaPay' }} · {{ p.paid_at }}{% if p.lnum %} · {{ lvl(p.lnum) }}{% endif %}</span>{{ m.badge(p.status) }}</div>{% else %}<p class="muted">—</p>{% endfor %}</div>
+<label>{{ _('Notes') }}<textarea name="notes" rows="2" maxlength="1000">{{ u.notes }}</textarea></label><button class="btn primary">{{ _('Save') }}</button></form></div></div>
+<div class="two-col"><div class="card"><h3>{{ _('Payments') }}</h3>{% for p in pays %}<div class="li row"><span>{{ money(p.amount) }} EGP · {{ p.paid_at }}</span>{{ m.badge(p.status) }}</div>{% else %}<p class="muted">—</p>{% endfor %}</div>
 <div class="card"><h3>{{ _('Follow-ups') }}</h3>{% for f in fups %}<div class="li row"><span>{{ _(f.kind|capitalize) }} · <small class="muted">{{ f.note }}</small></span>{{ m.badge(f.status) }}</div>{% else %}<p class="muted">—</p>{% endfor %}</div></div>
-{% if msgs %}<div class="card"><h3>{{ _('Recent messages') }}</h3>{% for x in msgs %}<div class="li small">{{ x.created_at }} · {{ x.kind }} · {{ x.status }}<div class="muted">{{ x.body }}</div></div>{% endfor %}</div>{% endif %}
+{% if msgs %}<div class="card"><h3>{{ _('Recent messages') }}</h3>{% for x in msgs %}<div class="li small">{{ x.created_at }} · {{ x.kind }}<div class="muted">{{ x.body }}</div></div>{% endfor %}</div>{% endif %}
 {% endblock %}

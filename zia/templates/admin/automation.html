@@ -1,14 +1,12 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><h1>{{ _('Automation') }}</h1>
 <form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="run"><button class="btn primary">{{ _('Run scheduled checks') }}</button></form></div>
-<div class="stats"><div class="stat"><span>{{ _('Messages this week') }}</span><b>{{ stat.c or 0 }}</b></div><div class="stat"><span>{{ _('Delivered on Telegram') }}</span><b>{{ stat.s or 0 }}</b></div><div class="stat"><span>{{ _('Logged only') }}</span><b>{{ stat.l or 0 }}</b></div><div class="stat"><span>{{ _('Failed') }}</span><b>{{ stat.f or 0 }}</b></div></div>
-<div class="card"><p class="small">{{ _('The system runs these checks every 10 minutes: 24-hour and 1-hour class reminders, absence follow-ups, unpaid follow-ups, and starting groups that reached their minimum.') }}</p>
-<p class="small">{{ _('Telegram bot') }}: <b>{{ _('Active') if has_token else _('Not set up. Messages are saved in the log only.') }}</b></p></div>
-<div class="two-col"><div class="card"><h3>{{ _('Broadcast') }}</h3><form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="broadcast">
+<div class="stats"><div class="stat"><span>{{ _('Messages this week') }}</span><b>{{ stat.c or 0 }}</b></div><div class="stat"><span>{{ _('Read') }}</span><b>{{ stat.r or 0 }}</b></div><div class="stat"><span>{{ _('Unread') }}</span><b>{{ stat.u or 0 }}</b></div></div>
+<div class="card"><p class="small">{{ _('The system runs these checks every 10 minutes: class reminders, sending the exam link at the exam session time, absence follow-ups, unpaid follow-ups, and starting groups that reached their minimum.') }}</p>
+<p class="small">{{ _('Messages appear in the in-site notifications. WhatsApp will be added later.') }}</p></div>
+<div class="card" style="max-width:640px"><h3>{{ _('Broadcast') }}</h3><form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="broadcast">
 <label>{{ _('To') }}<select name="target"><option value="all">{{ _('All active students') }}</option>{% for g in groups %}<option value="g{{ g.id }}">{{ g.name }}</option>{% endfor %}{% for l in levels %}<option value="l{{ l.id }}">{{ lvl(l) }}</option>{% endfor %}</select></label>
 <label>{{ _('Message') }}<textarea name="body" rows="3" maxlength="500" required></textarea></label><button class="btn primary">{{ _('Send') }}</button></form></div>
-<div class="card"><h3>{{ _('Telegram settings') }} <small class="muted">({{ _('optional, free') }})</small></h3><form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="token">
-<label>{{ _('Bot token from @BotFather') }}<input name="token" autocomplete="off" placeholder="{{ _('Leave empty to turn off') }}"></label><button class="btn">{{ _('Save') }}</button></form></div></div>
 <div class="card"><h3>{{ _('Message log') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('When') }}</th><th>{{ _('Student') }}</th><th>{{ _('Type') }}</th><th>{{ _('Message') }}</th><th>{{ _('Status') }}</th></tr></thead><tbody>
-{% for x in msgs %}<tr><td class="small">{{ x.created_at }}</td><td>{{ x.name }}</td><td>{{ x.kind }}</td><td>{{ x.body }}</td><td>{{ x.status }}{% if x.error %}<div class="muted small">{{ x.error }}</div>{% endif %}</td></tr>{% else %}<tr><td colspan="5" class="muted">—</td></tr>{% endfor %}</tbody></table></div></div>
+{% for x in msgs %}<tr><td class="small">{{ x.created_at }}</td><td>{{ x.name }}</td><td>{{ x.kind }}</td><td>{{ x.body }}</td><td>{{ _('Read') if x.read_at else _('Unread') }}</td></tr>{% else %}<tr><td colspan="5" class="muted">—</td></tr>{% endfor %}</tbody></table></div></div>
 {% endblock %}

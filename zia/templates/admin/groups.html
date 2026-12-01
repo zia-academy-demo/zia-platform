@@ -3,11 +3,14 @@
 <form class="filters" method="get">
 <select name="level" data-autosubmit><option value="">{{ _('All levels') }}</option>{% for l in levels %}<option value="{{ l.number }}" {{ 'selected' if f.level==l.number|string }}>{{ lvl(l) }}</option>{% endfor %}</select>
 <select name="mode" data-autosubmit><option value="">{{ _('All modes') }}</option><option value="offline" {{ 'selected' if f.mode=='offline' }}>{{ _('Offline') }}</option><option value="online" {{ 'selected' if f.mode=='online' }}>{{ _('Online') }}</option></select>
+<select name="ct" data-autosubmit><option value="">{{ _('All course types') }}</option>{% for k,en,ar in course_types %}<option value="{{ k }}" {{ 'selected' if f.ct==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select>
+<select name="fmt" data-autosubmit><option value="">{{ _('Group and private') }}</option><option value="group" {{ 'selected' if f.fmt=='group' }}>{{ _('Group') }}</option><option value="private" {{ 'selected' if f.fmt=='private' }}>{{ _('Private') }}</option></select>
+<input name="course" value="{{ f.course }}" placeholder="{{ _('Course name') }}"><button class="btn">{{ _('Search') }}</button>
 <select name="status" data-autosubmit><option value="">{{ _('All statuses') }}</option>{% for s in ['forming','active','completed','cancelled'] %}<option value="{{ s }}" {{ 'selected' if f.status==s }}>{{ _(s|capitalize) }}</option>{% endfor %}</select>
 </form>
 <div class="two-col"><div class="cards">
 {% for r in groups %}<a class="card gcard" href="{{ url_for('admin_group', gid=r.id) }}">
-<div class="row">{{ m.badge(r.status) }}<span class="muted">{{ _('Online') if r.mode=='online' else _('Offline') }}</span></div>
+<div class="row">{{ m.badge(r.status) }}<span class="badge pill-gold">{{ ct_name(r.course_type) }}</span><span class="muted">{{ _('Online') if r.mode=='online' else _('Offline') }}</span></div>
 <h3>{{ r.name }}</h3><div class="muted">{{ lvl(r.lnum) }}</div>
 <div class="small">{{ r.tname or _('No teacher') }}</div>
 <div class="small">{{ days_text(r.days) }} · {{ r.start_time }}–{{ r.end_time }}</div>
@@ -22,6 +25,7 @@
 <label>{{ _('Group name') }}<input name="name" required maxlength="80"></label>
 <div class="grid2"><label>{{ _('Level') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}">{{ lvl(l) }}</option>{% endfor %}</select></label>
 <label>{{ _('Teacher') }}<select name="teacher_id"><option value="">—</option>{% for t in teachers %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select></label></div>
+<div class="grid2"><label>{{ _('Course type') }}<select name="course_type">{% for k,en,ar in course_types %}<option value="{{ k }}">{{ ar if lang=='ar' else en }}</option>{% endfor %}</select></label><label>{{ _('Format') }}<select name="format"><option value="group">{{ _('Group') }}</option><option value="private">{{ _('Private') }}</option></select></label></div>
 <div class="grid2"><label>{{ _('Mode') }}<select name="mode"><option value="offline">{{ _('Offline') }}</option><option value="online">{{ _('Online') }}</option></select></label>
 <label>{{ _('First session date') }}<input type="date" name="start_date" value="{{ today }}" required></label></div>
 <label>{{ _('Days (choose exactly 2)') }}{{ m.daychecks('6,1') }}</label>

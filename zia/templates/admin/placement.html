@@ -1,18 +1,13 @@
 {% extends 'base.html' %}{% block body %}
-<div class="page-h"><h1>{{ _('Placement test') }}</h1><button class="btn" data-open="newq">＋ {{ _('Add question') }}</button></div>
-<div class="card"><p>{{ _('Public link to send to candidates') }}: <code class="en">{{ request.host_url }}placement</code></p>
-<p class="small muted">{{ _('Scoring: a band (level) is passed with 50% correct. The suggested start level is the first band not passed.') }}</p></div>
+<div class="page-h"><h1>{{ _('Placement test') }}</h1><div class="row gap"><a class="btn" href="{{ url_for('placement') }}">{{ _('Preview the test') }}</a><button class="btn" data-open="newq">＋ {{ _('Add question') }}</button></div></div>
+<div class="card"><p class="small muted">{{ _('Students take the test right after they register. Grammar, vocabulary, reading and listening are scored automatically by CEFR step (a step is passed with 60% correct). The essay is reviewed by an instructor. The score is a suggestion: the final level comes from the instructor chat.') }}</p></div>
 <div class="card"><h3>{{ _('Results') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Score') }}</th><th>{{ _('Suggested level') }}</th><th>{{ _('Date') }}</th><th></th></tr></thead><tbody>
-{% for a in attempts %}<tr><td>{{ a.name }}</td><td class="en">{{ a.phone }}</td><td>{{ a.correct }}/{{ a.total }}</td><td>{{ lvl(a.suggested_level) }}</td><td class="small">{{ a.created_at }}</td>
-<td class="row gap"><a class="btn small" target="_blank" rel="noopener" href="{{ wa_link(a.phone, '') }}">WhatsApp</a>
-{% if a.status=='new' %}<button class="btn small primary" data-open="conv{{ a.id }}">{{ _('Create student') }}</button>{% else %}{{ m.badge('converted') }}{% endif %}</td></tr>
+{% for a in attempts %}<tr><td>{{ a.name }}</td><td class="en">{{ a.phone }}</td><td>{{ a.correct }}/{{ a.total }}</td><td>{{ lvl(a.suggested_level) }}</td><td class="small">{{ a.created_at }}</td><td><a class="btn small" href="{{ url_for('admin_student', sid=a.student_id) }}">{{ _('Open') }}</a></td></tr>
 {% else %}<tr><td colspan="6" class="muted">{{ _('No results yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
-{% for a in attempts if a.status=='new' %}{% call m.modal('conv'+a.id|string, _('Create student')) %}<form method="post" action="{{ url_for('admin_student_new') }}" class="stack">{{ m.csrf_in() }}
-<input type="hidden" name="attempt_id" value="{{ a.id }}"><input type="hidden" name="placement_attempt" value="{{ a.correct }}"><input type="hidden" name="phone" value="{{ a.phone }}">
-<label>{{ _('Full name') }}<input name="name" value="{{ a.name }}" required></label><label>{{ _('Email') }}<input name="email" type="email" required></label>
-<label>{{ _('Starting level') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if l.number==a.suggested_level }}>{{ lvl(l) }}</option>{% endfor %}</select></label><button class="btn primary">{{ _('Create student') }}</button></form>{% endcall %}{% endfor %}
-<div class="card"><h3>{{ _('Questions') }} ({{ qs|length }})</h3>{% for x in qs %}<div class="li row"><span class="en">[{{ x.band }}] {{ x.text }}</span><form method="post" action="{{ url_for('admin_placement_toggle', qid=x.id) }}">{{ m.csrf_in() }}<button class="btn small">{{ _('Disable') if x.active else _('Enable') }}</button></form></div>{% endfor %}</div>
-{% call m.modal('newq', _('Add question')) %}<form method="post" class="stack">{{ m.csrf_in() }}<label>{{ _('Level band') }} (1-12)<input type="number" name="band" min="1" max="12" value="1"></label>
+<div class="card"><h3>{{ _('Grammar and vocabulary questions') }}</h3>{% for x in qs if x.section in ('grammar','vocab') %}<div class="li row"><span class="en">[{{ x.section }} · {{ x.step }}] {{ x.text }}</span><span class="grow"></span><form method="post" action="{{ url_for('admin_placement_toggle', qid=x.id) }}">{{ m.csrf_in() }}<button class="btn small">{{ _('Disable') if x.active else _('Enable') }}</button></form></div>{% endfor %}</div>
+{% call m.modal('newq', _('Add question')) %}<form method="post" class="stack">{{ m.csrf_in() }}
+<label>{{ _('Section') }}<select name="section"><option value="grammar">{{ _('Grammar') }}</option><option value="vocab">{{ _('Vocabulary') }}</option></select></label>
+<label>{{ _('CEFR step (0 Starter, 1 A1, 2 A2, 3 B1, 4 B2, 5 C1)') }}<input type="number" name="step" min="0" max="5" value="1"></label>
 <label>{{ _('Question') }}<input name="text" required maxlength="300"></label>{% for i in range(4) %}<label>{{ _('Option') }} {{ i+1 }}<input name="o{{ i }}" required maxlength="120"></label>{% endfor %}
 <label>{{ _('Correct option') }}<select name="answer">{% for i in range(4) %}<option value="{{ i }}">{{ i+1 }}</option>{% endfor %}</select></label><button class="btn primary">{{ _('Save') }}</button></form>{% endcall %}
 {% endblock %}

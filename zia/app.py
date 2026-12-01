@@ -228,7 +228,7 @@ def register(app):
     def index():
         if g.user:
             return redirect(url_for(HOME[g.user["role"]]))
-        return render_template("public/home.html", prices=prices(), levels=q("SELECT * FROM levels ORDER BY number"))
+        return render_template("public/home.html", levels=q("SELECT * FROM levels ORDER BY number"))
 
     @app.route("/lang/<code>")
     def set_lang(code):
@@ -958,7 +958,7 @@ def register(app):
         return redirect(url_for("admin_followups", status=request.args.get("status", "open")))
 
     # messages (in-site notifications to students)
-    @app.route("/admin/messages", methods=["GET", "POST"])
+    @app.route("/admin/automation", methods=["GET", "POST"])
     @need("admin")
     def admin_automation():
         db = get_db()

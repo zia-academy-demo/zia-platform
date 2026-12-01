@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% block body %}
 <p class="small"><a href="{{ url_for('admin_groups') }}">← {{ _('Groups') }}</a></p>
-<div class="page-h"><div><h1>{{ g_.name }}</h1><div class="muted">{{ lvl(g_.lnum) }} · {{ g_.tname or _('No teacher') }}</div></div>
+<div class="page-h"><div><h1>{{ g_.name }}</h1><div class="muted">{{ lvl(g_.lnum) }} · {{ ct_name(g_.course_type) }} · {{ _(g_.format|capitalize) }} · {{ g_.tname or _('No teacher') }}</div></div>
 <div class="row gap">{{ m.badge(g_.status) }}
 <button class="btn" data-open="editg">{{ _('Edit') }}</button>
 {% if g_.status=='forming' %}<form method="post" action="{{ url_for('admin_group_action', gid=g_.id) }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="start"><button class="btn">{{ _('Start now') }}</button></form>{% endif %}
@@ -12,28 +12,18 @@
 <div class="stat"><span>{{ _('Where') }}</span><b>{{ _('Online') if g_.mode=='online' else _('Offline') }}</b><small>{{ g_.location or g_.online_link }}</small></div></div>
 <div class="card"><div class="page-h"><h3>{{ _('Members') }} ({{ members|length }})</h3>
 {% if g_.status in ('forming','active') and cands %}<form method="post" action="{{ url_for('admin_group_action', gid=g_.id) }}" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="action" value="add"><select name="eid">{% for c in cands %}<option value="{{ c.eid }}">{{ c.name }}</option>{% endfor %}</select><button class="btn">{{ _('Add student') }}</button></form>{% endif %}</div>
-<div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Payment') }}</th><th>{{ _('Attendance') }}</th><th>Telegram</th><th></th></tr></thead><tbody>
-{% for s in members %}<tr><td><a href="{{ url_for('admin_student', sid=s.id) }}">{{ s.name }}</a></td><td class="en">{{ s.phone }}</td><td>{{ m.badge(s.pay) }}</td><td>{{ (s.pct|string+'%') if s.pct is not none else '—' }} <small class="muted">({{ s.absent }} {{ _('absent') }})</small></td><td>{{ _('Connected') if s.telegram_chat_id else _('Not connected') }}</td>
-<td><form method="post" action="{{ url_for('admin_group_action', gid=g_.id) }}" data-confirm="{{ _('Remove this student from the group?') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="remove"><input type="hidden" name="eid" value="{{ s.eid }}"><button class="btn small danger">{{ _('Remove') }}</button></form></td></tr>
+{% if g_.status in ('forming','active') %}<form method="post" action="{{ url_for('admin_group_action', gid=g_.id) }}" class="row gap" style="margin-bottom:10px">{{ m.csrf_in() }}<input type="hidden" name="action" value="add_phone"><input name="phone" placeholder="{{ _('Add a student by phone number') }}" inputmode="tel" dir="ltr" required><button class="btn primary">{{ _('Add to group') }}</button></form>{% endif %}
+<div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Payment') }}</th><th>{{ _('Attendance') }}</th><th></th></tr></thead><tbody>
+{% for s in members %}<tr><td><a href="{{ url_for('admin_student', sid=s.id) }}">{{ s.name }}</a></td><td class="en">{{ s.phone }}</td><td>{{ m.badge(s.pay) }}</td><td>{{ (s.pct|string+'%') if s.pct is not none else '—' }} <small class="muted">({{ s.absent }} {{ _('absent') }})</small></td><td><form method="post" action="{{ url_for('admin_group_action', gid=g_.id) }}" data-confirm="{{ _('Remove this student from the group?') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="remove"><input type="hidden" name="eid" value="{{ s.eid }}"><button class="btn small danger">{{ _('Remove') }}</button></form></td></tr>
 {% else %}<tr><td colspan="6" class="muted">{{ _('No members yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
-<div class="two-col"><div class="card"><h3>{{ _('Sessions') }} ({{ _('2 per week') }})</h3><div class="tablewrap"><table><tbody>
-{% for s in sessions %}<tr><td>#{{ s.number }}</td><td>{{ s.date }}</td><td>{{ s.start_time }}–{{ s.end_time }}</td><td>{{ m.badge(s.status) }}</td></tr>{% endfor %}</tbody></table></div></div>
-<div class="card"><h3>{{ _('Materials') }}</h3>
-{% for x in materials %}<div class="li row"><span>{{ x.title }} <small class="muted">· {{ x.kind }}{{ ' · #'+x.session_number|string if x.session_number }}</small></span><span class="row gap"><a href="{{ url_for('file_material', mid=x.id) }}">{{ _('Open') }}</a>
-<form method="post" action="{{ url_for('material_delete', mid=x.id) }}" data-confirm="{{ _('Delete?') }}">{{ m.csrf_in() }}<button class="btn small danger">×</button></form></span></div>{% else %}<p class="muted">{{ _('No materials yet.') }}</p>{% endfor %}
-<details><summary class="btn small">{{ _('Add material') }}</summary>
-<form method="post" action="{{ url_for('group_material', gid=g_.id) }}" enctype="multipart/form-data" class="stack">{{ m.csrf_in() }}
-<label>{{ _('Title') }}<input name="title" required maxlength="120"></label>
-<div class="grid2"><label>{{ _('Type') }}<select name="kind"><option value="pdf">PDF</option><option value="audio">{{ _('Audio') }}</option><option value="video">{{ _('Recording') }}</option><option value="link">{{ _('Link') }}</option></select></label>
-<label>{{ _('Session number') }}<input type="number" name="session_number" min="1" max="10"></label></div>
-<label>{{ _('File') }}<input type="file" name="file"></label><label>{{ _('or link') }}<input name="url" placeholder="https://"></label>
-<label class="chk"><input type="checkbox" name="notify" value="1"> {{ _('Notify students') }}</label><button class="btn primary">{{ _('Save') }}</button></form></details></div></div>
+{% include '_ws.html' %}
 {% if msgs %}<div class="card"><h3>{{ _('Recent messages') }}</h3>{% for x in msgs %}<div class="li small"><b>{{ x.name }}</b> · {{ x.kind }} · {{ x.status }} <div class="muted">{{ x.body }}</div></div>{% endfor %}</div>{% endif %}
 {% call m.modal('editg', _('Edit group')) %}
 <form method="post" action="{{ url_for('admin_group_edit', gid=g_.id) }}" class="stack">{{ m.csrf_in() }}
 <label>{{ _('Group name') }}<input name="name" value="{{ g_.name }}" required></label>
 <div class="grid2"><label>{{ _('Teacher') }}<select name="teacher_id"><option value="">—</option>{% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if t.id==g_.teacher_id }}>{{ t.name }}</option>{% endfor %}</select></label>
 <label>{{ _('Mode') }}<select name="mode"><option value="offline" {{ 'selected' if g_.mode=='offline' }}>{{ _('Offline') }}</option><option value="online" {{ 'selected' if g_.mode=='online' }}>{{ _('Online') }}</option></select></label></div>
+<label>{{ _('Course type') }}<select name="course_type">{% for k,en,ar in course_types %}<option value="{{ k }}" {{ 'selected' if g_.course_type==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select></label>
 <div class="grid2"><label>{{ _('Capacity') }}<input type="number" name="capacity" value="{{ g_.capacity }}" min="1"></label><label>{{ _('Minimum to start') }}<input type="number" name="min_students" value="{{ g_.min_students }}" min="1"></label></div>
 <label>{{ _('Location') }}<input name="location" value="{{ g_.location }}"></label><label>{{ _('Online link') }}<input name="online_link" value="{{ g_.online_link }}"></label>
 {% if not sessions|selectattr('status','equalto','held')|list %}<hr><p class="muted small">{{ _('Change the schedule (sessions will be regenerated):') }}</p>

@@ -5,6 +5,6 @@
 <form method="post" data-confirm="{{ _('Reset password?') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="reset"><input type="hidden" name="uid" value="{{ u.id }}"><button class="btn small">{{ _('Reset password') }}</button></form>
 <form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="toggle"><input type="hidden" name="uid" value="{{ u.id }}"><button class="btn small">{{ _('Deactivate') if u.active else _('Activate') }}</button></form></td></tr>{% endfor %}</tbody></table></div></div>
 {% call m.modal('newu', _('Add staff')) %}<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="new">
-<label>{{ _('Full name') }}<input name="name" required></label><div class="grid2"><label>{{ _('Email') }}<input type="email" name="email" required></label><label>{{ _('Phone') }}<input name="phone"></label></div>
-<label>{{ _('Role') }}<select name="role"><option value="teacher">{{ _('Teacher') }}</option><option value="management">{{ _('Management') }}</option><option value="admin">{{ _('Admin') }}</option></select></label><button class="btn primary">{{ _('Create') }}</button></form>{% endcall %}
+<label>{{ _('Full name') }}<input name="name" required></label><div class="grid2"><label>{{ _('Email') }}<input type="email" name="email" required dir="ltr"></label><label>{{ _('Phone') }}<input name="phone"></label></div>
+<label>{{ _('Role') }}<select name="role"><option value="teacher">{{ _('Teacher') }}</option><option value="management">{{ _('Management') }}</option><option value="admin">{{ _('Admin') }}</option><option value="owner">{{ _('Owner') }}</option></select></label><button class="btn primary">{{ _('Create') }}</button></form>{% endcall %}
 {% endblock %}

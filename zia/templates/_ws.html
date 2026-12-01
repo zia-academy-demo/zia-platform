@@ -1,0 +1,28 @@
+{# group workspace: meeting, attendance, exam, materials. Used by teacher and admin group pages #}
+{% set base_ep = 'teacher_group' if me.role == 'teacher' else 'admin_group' %}
+<div class="card"><div class="page-h"><h3>{{ _('Session') }}</h3>
+<form method="get" class="row gap"><select name="session" data-autosubmit>{% for s in sessions %}<option value="{{ s.id }}" {{ 'selected' if cur and s.id==cur.id }}>#{{ s.number }} · {{ s.date }}{{ ' · ' ~ _('Level exam') if s.kind=='exam' }}</option>{% endfor %}</select></form></div>
+{% if cur %}
+<div class="livebox" style="background:linear-gradient(135deg,#f8eaf0,#fff);color:var(--tx);border:1px solid var(--line)"><div><b>{{ _('Online class') }}</b><div class="small muted">{% if cur.join_url %}{{ _('Link sent to the students') }}{% else %}{{ _('Start the meeting and the link goes to every student in the group.') }}{% endif %}</div></div>
+<form method="post" action="{{ url_for('session_meeting', sid=cur.id) }}" class="row gap">{{ m.csrf_in() }}
+{% if not zoom_ok %}<input name="link" placeholder="{{ _('Paste Zoom link') }}" dir="ltr" value="{{ cur.join_url }}" style="min-width:200px">{% endif %}
+<input type="hidden" name="open" value="{{ 1 if zoom_ok else '' }}"><button class="btn primary">{{ _('Start meeting') if not cur.join_url else _('Send link again') }}</button></form></div>
+<h4>{{ _('Attendance') }}</h4>
+<form method="post" action="{{ url_for('save_att', sid=cur.id) }}">{{ m.csrf_in() }}
+{% for s in members %}<div class="att-row"><div><b>{{ s.name }}</b><div class="muted small">{{ (s.pct|string+'%') if s.pct is not none else '—' }} {{ _('attendance') }} · {{ s.absent }} {{ _('absent') }}</div></div>
+<div class="seg">{% for v,l in [('present','Present'),('late','Late'),('absent','Absent'),('excused','Excused')] %}<label class="seg-i s-{{ v }}"><input type="radio" name="m_{{ s.id }}" value="{{ v }}" {{ 'checked' if s.mark==v }} required><span>{{ _(l) }}</span></label>{% endfor %}</div></div>
+{% else %}<p class="muted">{{ _('No students in this group yet.') }}</p>{% endfor %}
+{% if members %}<button class="btn primary">{{ _('Save attendance') }}</button><p class="muted small">{{ _('If a student is marked absent, the admin and the student are notified right away.') }}</p>{% endif %}</form>
+{% if cur.kind == 'exam' %}<h4 style="margin-top:18px">{{ _('Level exam') }}</h4>
+{% if not exam_ready %}<div class="flash warn">{{ _('No exam questions for this level yet. The owner uploads them under Levels & exams.') }}</div>{% endif %}
+<div class="row gap"><span class="muted small">{{ _('The exam notice and link go out automatically at the session time.') }}</span><span class="grow"></span>
+<form method="post" action="{{ url_for('session_exam_release', sid=cur.id) }}">{{ m.csrf_in() }}<button class="btn gold" {{ 'disabled' if cur.exam_released_at }}>{{ _('Exam sent') if cur.exam_released_at else _('Send exam link now') }}</button></form></div>
+<form method="post" action="{{ url_for('session_oral', sid=cur.id) }}">{{ m.csrf_in() }}<div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Written') }}</th><th>{{ _('Oral time') }}</th><th>{{ _('Oral score') }}</th><th>{{ _('Note') }}</th></tr></thead><tbody>
+{% for s in members %}<tr><td>{{ s.name }}</td><td>{% if s.exam %}{{ s.exam.manual_score if s.exam.manual_score is not none else s.exam.score }}/{{ s.exam.max_score }}{% if s.exam.needs_review %} <span class="badge b-pending">{{ _('Needs review') }}</span>{% endif %}{% else %}—{% endif %}</td>
+<td><input name="when{{ s.id }}" value="{{ s.oral.when_text if s.oral else '' }}" style="width:120px"></td><td><input name="score{{ s.id }}" value="{{ s.oral.score if s.oral and s.oral.score is not none else '' }}" inputmode="numeric" style="width:70px"></td><td><input name="note{{ s.id }}" value="{{ s.oral.note if s.oral else '' }}"></td></tr>{% endfor %}</tbody></table></div>
+<button class="btn primary">{{ _('Save oral results') }}</button></form>{% endif %}
+{% endif %}</div>
+<div class="card"><h3>{{ _('Materials') }}</h3>{% for x in materials %}<div class="li row"><span>{{ x.title }} <small class="muted">· {{ x.kind }}</small></span><span class="grow"></span><a href="{{ url_for('file_material', mid=x.id) }}">{{ _('Open') }}</a></div>{% else %}<p class="muted">{{ _('No materials yet.') }}</p>{% endfor %}
+<details><summary class="btn small">{{ _('Upload material') }}</summary><form method="post" action="{{ url_for('group_material', gid=g_.id) }}" enctype="multipart/form-data" class="stack">{{ m.csrf_in() }}
+<label>{{ _('Title') }}<input name="title" required maxlength="120"></label><div class="grid2"><label>{{ _('Type') }}<select name="kind"><option value="pdf">PDF</option><option value="audio">{{ _('Audio') }}</option><option value="video">{{ _('Recording') }}</option><option value="link">{{ _('Link') }}</option></select></label><label>{{ _('Session number') }}<input type="number" name="session_number" min="1" max="10"></label></div>
+<label>{{ _('File') }}<input type="file" name="file"></label><label>{{ _('or link') }}<input name="url" placeholder="https://" dir="ltr"></label><label class="chk"><input type="checkbox" name="notify" value="1" checked> {{ _('Notify students') }}</label><button class="btn primary">{{ _('Save') }}</button></form></details></div>
