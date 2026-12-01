@@ -38,5 +38,8 @@ python manage.py run --host 0.0.0.0 --port 8000
 - Letter grade: 95+ A+, 93+ A, 90+ A-, 85+ B+, 80+ B, 75+ B-, below 75 C (a fail, no certificate).
 - The certificate is a two-page PDF built from the two card images; it needs Pillow and the two fonts/images in zia/assets.
 
+## Hosting note (PythonAnywhere)
+The WSGI file appends the host's system site-packages (`/usr/local/lib/python3.10/dist-packages`) so Pillow is available to the certificate builder without pip in the virtualenv.
+
 ## Tests
 `pip install pytest && python -m pytest tests` (roles, CSRF, payments, waitlist, attendance, i18n, every round-3 page in both languages)
