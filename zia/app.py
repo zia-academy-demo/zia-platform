@@ -228,13 +228,14 @@ def register(app):
     @app.route("/healthz")
     def healthz():
         from . import r3 as _r3
-        pil = ""
-        if _r3.ensure_pil():
-            try:
-                from PIL import __version__ as pil
-            except Exception:
-                pil = ""
-        return {"ok": True, "round": 3, "pillow": pil}
+        pil, cert = "", False
+        try:
+            _r3.ensure_pil()
+            from PIL import __version__ as pil
+            cert = _r3.certificate_ready()
+        except Exception:
+            pass
+        return {"ok": True, "round": 3, "pillow": pil, "cert": cert}
 
     @app.route("/")
     def index():

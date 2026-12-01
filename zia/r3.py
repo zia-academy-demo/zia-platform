@@ -109,6 +109,20 @@ def ensure_pil():
         return False
 
 
+def certificate_ready():
+    """True when the two card images and the font open and the PDF writer works."""
+    import io
+    from PIL import Image, ImageDraw, ImageFont
+    front = Image.open(os.path.join(ASSETS, "cert-front.jpg")).convert("RGB")
+    back = Image.open(os.path.join(ASSETS, "cert-back.jpg")).convert("RGB")
+    d = ImageDraw.Draw(front)
+    f = ImageFont.truetype(os.path.join(ASSETS, "Quicksand-Medium.ttf"), 40)
+    d.text((760, 470), "Zia", font=f, fill="white", anchor="ls")
+    buf = io.BytesIO()
+    front.save(buf, "PDF", resolution=150.0, save_all=True, append_images=[back], quality=95)
+    return buf.getvalue()[:5] == b"%PDF-"
+
+
 def build_certificate(db, uid, gid):
     """One PDF: front (filled in) + back card. Returns bytes."""
     from PIL import Image, ImageDraw, ImageFont
