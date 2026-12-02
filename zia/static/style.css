@@ -175,3 +175,15 @@ tr.stagehead td{background:var(--pl);padding:8px 12px}tr.sub td:first-child{padd
 .pubmenu .pm a{display:block;padding:9px 12px;border-radius:8px;color:#5a2438;text-decoration:none;font-weight:600;font-size:15px}
 .pubmenu .pm a:hover{background:#fdf0f5;color:#7e1337}
 @media (max-width:900px){.pubmenu{display:block}}
+
+/* testimonials: real Google reviews as cards */
+.rating{display:flex;align-items:center;gap:8px;margin:-6px 0 16px;font-size:15px;flex-wrap:wrap}
+.rating .stars{color:var(--gold);letter-spacing:2px;font-size:16px}
+.tgrid{columns:3;column-gap:14px}
+.tcard{break-inside:avoid;-webkit-column-break-inside:avoid;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.tcard .stars{color:var(--gold);font-size:15px;letter-spacing:2px}
+.tcard .stars .off{color:#e6dbe0}
+.ttext{margin:8px 0 10px;font-size:15px;line-height:1.85;color:#333;text-align:start}
+.tname{font-weight:700;color:var(--p2);font-size:14px}
+@media(max-width:900px){.tgrid{columns:2}}
+@media(max-width:620px){.tgrid{columns:1}.tcard{padding:14px}}

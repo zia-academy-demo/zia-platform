@@ -268,3 +268,9 @@ LANDING = {
         },
     },
 }
+
+
+# House wording: "session" reads as "lecture" / "محاضرة" everywhere on the site.
+from .wording import fix_tree as _fix_tree  # noqa: E402
+
+LANDING = {_lang: _fix_tree(_tree, _lang) for _lang, _tree in LANDING.items()}

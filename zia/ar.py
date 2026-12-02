@@ -582,6 +582,8 @@ Online course ||| الكورس الأونلاين
 Offline course ||| الكورس الأوفلاين
 What our students say ||| الطلبة بيقولوا إيه عننا
 Real reviews from our Google page. ||| تقييمات حقيقية من صفحتنا على جوجل.
+Feedback ||| التقييمات
+from our students' Google reviews ||| من تقييمات طلابنا على جوجل
 Student review ||| تقييم طالب
 Grammar questions ||| أسئلة الجرامر
 Vocabulary questions ||| أسئلة الكلمات

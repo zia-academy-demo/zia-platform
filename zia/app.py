@@ -22,6 +22,7 @@ from . import zoom
 from .db import audit, close_db, connect, ex, get_db, get_setting, init_schema, q, set_setting
 from .i18n import DAY_AR, tr
 from .landing import LANDING
+from .reviews import REVIEWS
 
 ALLOWED_EXT = {"pdf", "png", "jpg", "jpeg", "mp3", "m4a", "wav", "mp4", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "txt", "zip"}
 PROOF_EXT = {"png", "jpg", "jpeg", "pdf"}
@@ -251,9 +252,7 @@ def register(app):
     def index():
         if g.user:
             return redirect(url_for(HOME[g.user["role"]]))
-        rdir = os.path.join(app.static_folder, "reviews")
-        reviews = sorted(f for f in os.listdir(rdir) if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))) if os.path.isdir(rdir) else []
-        return render_template("public/home.html", levels=q("SELECT * FROM levels ORDER BY number"), stages=C.STAGES, reviews=reviews)
+        return render_template("public/home.html", levels=q("SELECT * FROM levels ORDER BY number"), stages=C.STAGES, reviews=REVIEWS)
 
     @app.route("/lang/<code>")
     def set_lang(code):
