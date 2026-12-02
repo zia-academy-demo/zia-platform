@@ -3,6 +3,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{{ _('Zia Academy') }}{% endblock %}</title>
 <link rel="icon" href="{{ url_for('static', filename='icon.png') }}">
+{% set og_url = 'https://ziaacademy.pythonanywhere.com/' %}{% set og_desc = _('Small groups, excellent instructors, 14 levels. Free placement test, and start in the right group for you.') %}{% set og_title = 'Zia Academy · ' ~ _('Get ready for the world.') %}
+<meta name="description" content="{{ og_desc }}">
+<meta property="og:site_name" content="Zia Academy">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ og_url }}">
+<meta property="og:title" content="{{ og_title }}">
+<meta property="og:description" content="{{ og_desc }}">
+<meta property="og:image" content="{{ og_url }}static/og-image.png">
+<meta property="og:image:secure_url" content="{{ og_url }}static/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Zia Academy">
+<meta property="og:locale" content="{{ 'ar_AR' if lang == 'ar' else 'en_US' }}">
+<meta property="og:locale:alternate" content="{{ 'en_US' if lang == 'ar' else 'ar_AR' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ og_title }}">
+<meta name="twitter:description" content="{{ og_desc }}">
+<meta name="twitter:image" content="{{ og_url }}static/og-image.png">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
 <body class="role-{{ me.role if me else 'guest' }}">
 {% macro flashes() %}{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, t in msgs %}<div class="flash {{ c }}" role="status">{{ t }}</div>{% endfor %}{% endwith %}{% endmacro %}
