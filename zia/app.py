@@ -21,6 +21,7 @@ from . import services as S
 from . import zoom
 from .db import audit, close_db, connect, ex, get_db, get_setting, init_schema, q, set_setting
 from .i18n import DAY_AR, tr
+from .landing import LANDING
 
 ALLOWED_EXT = {"pdf", "png", "jpg", "jpeg", "mp3", "m4a", "wav", "mp4", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "txt", "zip"}
 PROOF_EXT = {"png", "jpg", "jpeg", "pdf"}
@@ -144,7 +145,7 @@ def register(app):
         def days_text(s):
             return " + ".join(day(d) for d in S.parse_days(s))
 
-        return dict(_=_, csrf=csrf, lang=lang, ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
+        return dict(_=_, csrf=csrf, lang=lang, L=LANDING.get(lang, LANDING["en"]), ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
                     me=g.get("user"), wa_link=S.wa_link, money=lambda v: "{:,}".format(int(v or 0)), today=S.today().isoformat())
 
     @app.errorhandler(403)

@@ -1,55 +1,56 @@
 {% extends 'base.html' %}{% block title %}{{ _('Zia Academy') }} · {{ _('Get ready for the world.') }}{% endblock %}
 {% block flashbar %}{% endblock %}
 {% block guest %}
-{% set p = prices() %}
-{% if p.offer_days is not none and p.offer_days >= 0 %}<div class="offer-bar">{{ _('Limited offer') }} · {{ p.offer_days }} {{ _('days left') }}</div>{% endif %}
 <section class="hero"><svg class="spark" style="top:34px;inset-inline-end:46%;width:26px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
 <svg class="spark" style="bottom:40px;inset-inline-start:6%;width:18px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
 <div class="in"><div>
   <span class="chip">{{ _('Online and offline') }}</span>
   <h1>{{ _('Speak English') }} <em>{{ _('with confidence') }}</em></h1>
   <p class="lead">{{ _('Small groups, excellent instructors, 14 levels. Free placement test, and start in the right group for you.') }}</p>
-  <div class="cta"><a class="btn gold lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a><a class="btn ghost lg" href="#offers">{{ _('See the offers') }}</a></div>
+  <div class="cta"><a class="btn gold lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a><a class="btn ghost lg" href="#courses">{{ _('Our Courses') }}</a></div>
   <div class="chips"><span class="chip">{{ _('10 sessions per level') }}</span><span class="chip">{{ _('Free placement test') }}</span></div>
 </div>
 <div class="art"><div class="float a"><h4>{{ _('Your path') }}</h4><div class="ladder">{% for i in range(7) %}<i class="{{ 'on' if i < 4 }}" style="width:{{ 40 + i*10 }}%"></i>{% endfor %}</div></div>
 </div></div></section>
-{% if reviews %}<section class="sec" id="reviews"><h2>{{ _('What our students say') }}</h2><p class="sub">{{ _('Real reviews from our Google page.') }}</p>
-<div class="reviews">{% for r in reviews %}<img src="{{ url_for('static', filename='reviews/' ~ r) }}" alt="{{ _('Student review') }}" loading="lazy">{% endfor %}</div></section>{% endif %}
 
-<section class="sec" id="offers"><h2>{{ _('Offers') }}</h2><p class="sub">{{ _('Register for more than one level and pay less.') }}</p>
-<div class="price-grid">
-{% for n,key,lab in [(1,'price_group_1',_('1 level')),(2,'price_group_2',_('2 levels')),(3,'price_group_3',_('3 levels'))] %}
-<div class="price {{ 'best' if n==3 }}">{% if n==3 %}<span class="tag">{{ _('Best value') }}</span>{% endif %}<h3>{{ _('Group') }} · {{ lab }}</h3>
-<div class="was">{% if p[key ~ '_was'] %}{{ p[key ~ '_was'] }} {{ _('EGP') }}{% endif %}</div><div class="now">{{ p[key] }} <small>{{ _('EGP') }}</small></div>
-<div class="save">{% if p[key ~ '_was'] %}{{ _('You save') }} {{ p[key ~ '_was']|int - p[key]|int }} {{ _('EGP') }}{% endif %}</div>
-<a class="btn {{ 'primary' if n==3 }}" href="{{ url_for('register_student') }}">{{ _('Register') }}</a></div>{% endfor %}
-<div class="price"><h3>{{ _('Private') }}</h3><div class="was">{% if p.price_private_was %}{{ p.price_private_was }} {{ _('EGP') }}{% endif %}</div><div class="now">{{ p.price_private }} <small>{{ _('EGP') }}</small></div>
-<div class="save">{{ _('Just you with the instructor') }}</div><a class="btn" href="{{ url_for('register_student') }}">{{ _('Register') }}</a></div></div></section>
+<section class="sec band" id="about"><div class="wrap">
+<h2>{{ L.more.title }}</h2>
+{% for p in L.more.body %}<p class="big">{{ p }}</p>{% endfor %}
+<p class="tag">{{ L.more.tagline }}</p></div></section>
 
-<section class="sec tint" id="courses"><div class="wrap"><h2>{{ _('Courses for every goal') }}</h2><p class="sub">{{ _('Every course type is available as a group or as private sessions.') }}</p>
-<div class="ct-grid">{% set icons = {'general':'M4 5h16v11H8l-4 4z','business':'M3 8h18v12H3zM9 8V4h6v4','kids':'M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z','teens':'M13 2L4 14h7l-1 8 9-12h-7z','interview':'M16 11a4 4 0 10-8 0M4 21a8 8 0 0116 0','ielts':'M4 4h12l4 4v12H4zM8 12h8M8 16h8','intensive':'M12 3v9l5 3M21 12a9 9 0 11-18 0 9 9 0 0118 0'} %}
-{% for k,en,ar in course_types %}<div class="ct"><div class="ico"><svg viewBox="0 0 24 24"><path d="{{ icons[k] }}"/></svg></div><h3>{{ ar if lang=='ar' else en }}</h3><p>{{ _('Group or private') }} · {{ _('Online or offline') }}</p></div>{% endfor %}</div></div></section>
+<section class="sec tint" id="courses"><div class="wrap"><h2>{{ L.courses.title }}</h2><p class="sub">{{ L.courses.subtitle }}</p>
+<p class="lead2">{{ L.courses.body }}</p>
+<div class="course-grid">{% for c in L.courses['items'] %}<article class="course"><h3>{{ c.title }}</h3><p class="tg">{{ c.tagline }}</p>
+{% for p in c.body %}<p>{{ p }}</p>{% endfor %}</article>{% endfor %}</div></div></section>
+
+<section class="sec" id="why"><h2>{{ L.why.title }}</h2><p class="sub">{{ L.why.subtitle }}</p>
+<div class="fgrid">{% for w in L.why['items'] %}<div class="fc"><h3>{{ w.title }}</h3><p>{{ w.body }}</p></div>{% endfor %}</div></section>
+
+<section class="sec tint" id="vision"><div class="wrap vm">
+<div class="vm-card"><h2>{{ L.vision.title }}</h2><p>{{ L.vision.body }}</p></div>
+<div class="vm-card"><h2>{{ L.mission.title }}</h2><p>{{ L.mission.body }}</p></div></div></section>
 
 <section class="sec" id="levels"><h2>{{ _('14 levels, one clear roadmap') }}</h2><p class="sub">{{ _('From Starter to C1. Each level is 10 sessions, and the 10th is your level exam.') }}</p>
-<div class="stages">{% for name, nums in stages %}<div class="stg"><b>{{ name }}</b><div class="subs">{% for l in levels if l.number in nums %}<span>{{ l.name_en.replace(name ~ ' ', '') if nums|length > 1 else l.name_en }}</span>{% endfor %}</div></div>{% endfor %}</div></div></section>
+<div class="stages">{% for name, nums in stages %}<div class="stg"><b>{{ name }}</b><div class="subs">{% for l in levels if l.number in nums %}<span>{{ l.name_en.replace(name ~ ' ', '') if nums|length > 1 else l.name_en }}</span>{% endfor %}</div></div>{% endfor %}</div></section>
 
-<section class="sec tint" id="how"><div class="wrap"><h2>{{ _('How it works') }}</h2><p class="sub">{{ _('From registration to your first lecture') }}</p>
-<div class="steps"><div class="s"><h3>{{ _('Register') }}</h3><p>{{ _('Create your account with your phone or email.') }}</p></div>
-<div class="s"><h3>{{ _('Placement test') }}</h3><p>{{ _('Grammar, vocabulary, reading, listening and a short essay.') }}</p></div>
-<div class="s"><h3>{{ _('Join your group') }}</h3><p>{{ _('We add you to your group.') }}</p></div></div></div></section>
+<section class="sec tint" id="how"><div class="wrap"><h2>{{ L.how.title }}</h2><p class="sub">{{ L.how.subtitle }}</p>
+<p class="lead2">{{ L.how.body }}</p>
+<div class="steps">{% for s in L.how.steps %}<div class="s"><h3>{{ s.title }}</h3><p>{{ s.body }}</p></div>{% endfor %}</div></div></section>
 
-<section class="sec follow" id="follow"><h2>{{ _('Following-up system') }}</h2>
-<p class="sub fa">خلينا متفقين ان اي حاجه بتتعلمها لو ملقتش حد يقيمك فيها ويديلك فيدباك متواصل وازاي تحسن من اخطاءك دا هيحسسك انك تايه</p>
-<p class="fa"><b>علشان كدا احنا عندنا نظام كامل من المتابعه (Following-up system) بيبقى قبل وخلال وبعد السيشن ودا متقسم اللي 3 اجزاء: Cracker - Home tracker - Self-tracking علشان نفضل معاك دايما ومايبقاش فى فرصه تحس انك تايه</b></p>
-<div class="fgrid fa">
-<div class="fc"><h3>1- Cracker</h3><p>ودا عبارة عن شخص مؤهل بيقيمك بإستمرار... فالانستراكتور معانا مش بس هيفضل متابعك كل سيشن لكن كمان هيقعد معاك كل ليفيل مرتين one to one (انت لوحدك) يفهمك انت وصلت لفين وايه محتاج تعدله او تشتغل عليه وهل انت on track ولا لا</p></div>
-<div class="fc"><h3>2- Self-tracking</h3><p>علشان عارفين ان مينفعش الانستراكتور بس اللى يبقي شايف انك بتتقدم، انت كمان لازم تحس بدا من خلال ال Self-tracking اللي بيه هتقدر تقيم نفسك مرتين في كل ليفيل عن طريق مجموعه أسأله بتجاوب عليها وبيها بتحدد انت واقف فين وبتتقدم بسرعه مناسبه ليك ولا لا.</p></div>
-<div class="fc"><h3>3- Home tracker</h3><p>لاننا عارفين ان التطبيق في البيت ساعات بيكون فيه تحدي لأنك مش لاقي ال Exercises أو ال Assignments المناسبه اللي بتشتغل علي نقط ضعفك غير انك اكيد لازم تلاقي حد يصححهالك ويتابعك فيها بعد ما تخلصها. فعملنالك ال Home tracker المخصص لكل ليفيل ولكل جزء بتتعلمه ايا كان ايه هو وبنتابعك كمان أول بأول علشان مينفعش نسيبك تغلط بدون توجيه</p></div>
-<div class="fc"><h3>4- Self study</h3><p>و طبعا اغلبنا بعد ما بيخلص السيشن بيحتاج يشتغل على نفسه وبيبقى تايه يبدأ منين و المصادر كتير على شان كدا عملنا ليكم جزء self study بحيث يبقى متابعين معاكم على طول وما تبقوش محتاجين لاى حاجه ونبقى وفرنا ليكم كل حاجه جوه الكورس والجزء دا مهم جدا على شان تقدر تطور بشكل ا سرع</p></div></div>
+<section class="sec follow" id="follow"><h2>{{ L.follow.title }}</h2>
+<p class="sub fa">{{ L.follow.sub }}</p>
+<p class="fa"><b>{{ L.follow.body }}</b></p>
+<div class="fgrid fa">{% for it in L.follow['items'] %}<div class="fc"><h3>{{ it.n }}</h3><p>{{ it.body }}</p></div>{% endfor %}</div>
 <div class="fgrid fa" style="margin-top:14px">
-<div class="fc on"><h3>{{ _('Online course') }}</h3><p>المحاضرة بتكون لايف و الالتزام بالحضور مهم جدا و المشاركة و التفاعل فى المحاضرات بيفرق جدا سواء مع حضرتك او مع الinstructor لانه بيقيم كل حاجة بتحصل فالمحاضرة و ده بياثر على تقييم حضرتك. و بعد ال session بيتبعت record session لكل محاضرة و بتبقى متوفرة على الجروب بحيث لو حابب تراجع اى جزء من المحاضرة يبقى متاح و بيبتعت Material المحاضرة و بيتعت الtasks المطلوبة منك و الself study وطبعا الالتزام بارسال التاسكات على الجروب قبل معاد المحاضرة القادمة مهم جدا.<br><br>الادارة بتباشر كل حاجة من اول لما حضرتك بتكلمنا لحد لما تنتهى من الكورس و توصل للهدف اللي انت عاوزه بنبقى معاك خطوة بخطوة</p></div>
-<div class="fc off"><h3>{{ _('Offline course') }}</h3><p>المحاضرة بتكون فى مقر الشركة و الالتزام بالحضور مهم جدا و المشاركة و التفاعل فى المحاضرات بيفرق جدا سواء مع حضرتك او مع الinstructor لانه بيقيم كل حاجة بتحصل فالمحاضرة و ده بياثر على تقييم حضرتك. و بعد ال session بيتبعت ال Material المحاضرة و بيتعت الtasks المطلوبة منك و الself study وطبعا الالتزام بارسال التاسكات على الجروب قبل معاد المحاضرة القادمة مهم جدا</p></div></div></section>
+{% for m in L.follow.modes %}<div class="fc {{ 'on' if m.on else 'off' }}"><h3>{{ m.title }}</h3><p>{% for para in m.body %}{{ para }}{% if not loop.last %}<br><br>{% endif %}{% endfor %}</p></div>
+{% endfor %}</div></section>
+
+<section class="sec tint" id="faq"><div class="wrap"><h2>{{ L.faq.title }}</h2><p class="sub">{{ L.faq.subtitle }}</p>
+<p class="lead2">{{ L.faq.body }}</p>
+<div class="faq">{% for f in L.faq['items'] %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div></div></section>
+
+{% if reviews %}<section class="sec" id="reviews"><h2>{{ _('What our students say') }}</h2><p class="sub">{{ _('Real reviews from our Google page.') }}</p>
+<div class="reviews">{% for r in reviews %}<img src="{{ url_for('static', filename='reviews/' ~ r) }}" alt="{{ _('Student review') }}" loading="lazy">{% endfor %}</div></section>{% endif %}
 
 <section class="sec"><div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a></div></section>
 {% endblock %}
