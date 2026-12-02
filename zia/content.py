@@ -24,6 +24,10 @@ COURSE_TYPES = [
 CT_KEYS = [c[0] for c in COURSE_TYPES]
 MODES = ("online", "offline")
 
+# A group always meets two days a week, and only in one of these pairs
+# (Monday=0 ... Sunday=6). Friday is a full day off, so no pair includes it.
+DAY_PAIRS = [(5, 1), (6, 2), (0, 3)]  # Sat+Tue, Sun+Wed, Mon+Thu
+
 # Offer prices (EGP). Stored in settings so the owners can edit them.
 DEFAULT_SETTINGS = {
     "price_group_1": "1100", "price_group_1_was": "",

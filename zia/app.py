@@ -205,6 +205,15 @@ def register(app):
     def clean(s, n=200):
         return (s or "").strip()[:n]
 
+    def form_days(f):
+        """Day numbers from the form: one "5,1" value from the pair select, or several checkbox values."""
+        out = []
+        for chunk in f.getlist("days"):
+            for part in str(chunk).replace(" ", "").split(","):
+                if part:
+                    out.append(int(part))
+        return out
+
     def to_int(v, d=0):
         try:
             return int(v)
@@ -619,7 +628,7 @@ def register(app):
             if not clean(f.get("name")):
                 raise ValueError("Group name is required.")
             gid = S.create_group(get_db(), clean(f.get("name"), 80), to_int(f.get("level_id")), to_int(f.get("teacher_id")) or None,
-                                 f.get("mode", "offline"), f.getlist("days"), f.get("start_time", ""), f.get("end_time", ""),
+                                 f.get("mode", "offline"), form_days(f), f.get("start_time", ""), f.get("end_time", ""),
                                  to_int(f.get("capacity"), 8), f.get("start_date", ""), to_int(f.get("min_students"), 4),
                                  clean(f.get("location")), clean(f.get("online_link")), f.get("course_type", "general"), f.get("format", "group"))
             if not clean(f.get("name")):
@@ -661,7 +670,7 @@ def register(app):
                 max(1, to_int(f.get("capacity"), 8)), max(1, to_int(f.get("min_students"), 4)), clean(f.get("location")), clean(f.get("online_link")), gid))
             if f.get("days") or f.get("start_date"):
                 S.reschedule_group(get_db(), gid, f.get("start_date") or None, f.get("start_time") or None, f.get("end_time") or None,
-                                   f.getlist("days") or None)
+                                   form_days(f) or None)
             S.promote_waitlist(get_db(), q("SELECT level_id FROM groups WHERE id=?", (gid,), one=True)["level_id"])
             commit()
             flash_(tr(g.lang, "Saved."))

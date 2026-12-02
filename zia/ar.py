@@ -110,7 +110,10 @@ Current password ||| كلمة السر الحالية
 Current password is wrong. ||| كلمة السر الحالية غلط.
 Dashboard ||| لوحة المتابعة
 Date ||| التاريخ
+Days ||| الأيام
 Days (choose exactly 2) ||| الأيام (اختار يومين بالظبط)
+Friday is a day off. ||| الجمعة أجازة.
+Groups run Saturday+Tuesday, Sunday+Wednesday or Monday+Thursday. Friday is a day off. ||| المجموعات بتشتغل السبت+الثلاثاء، أو الأحد+الأربعاء، أو الاثنين+الخميس. والجمعة أجازة.
 Deactivate ||| إيقاف
 Delete ||| مسح
 Delete this question? ||| تمسح السؤال ده؟

@@ -67,6 +67,8 @@ def create_group(db, name, level_id, teacher_id, mode, days, start_time, end_tim
     days = sorted(set(int(d) for d in days))
     if len(days) != PER_WEEK:
         raise ValueError("A group meets exactly %d days a week." % PER_WEEK)
+    if tuple(days) not in [tuple(sorted(p)) for p in C.DAY_PAIRS]:
+        raise ValueError("Groups run Saturday+Tuesday, Sunday+Wednesday or Monday+Thursday. Friday is a day off.")
     lvl = q("SELECT * FROM levels WHERE id=?", (level_id,), one=True, db=db)
     if not lvl:
         raise ValueError("Unknown level.")
@@ -97,6 +99,8 @@ def reschedule_group(db, gid, start_date=None, start_time=None, end_time=None, d
     days = sorted(set(int(d) for d in (days or parse_days(g["days"]))))
     if len(days) != PER_WEEK:
         raise ValueError("A group meets exactly %d days a week." % PER_WEEK)
+    if tuple(days) not in [tuple(sorted(p)) for p in C.DAY_PAIRS]:
+        raise ValueError("Groups run Saturday+Tuesday, Sunday+Wednesday or Monday+Thursday. Friday is a day off.")
     held = q("SELECT COUNT(*) c FROM sessions WHERE group_id=? AND status='held'", (gid,), one=True, db=db)["c"]
     if held:
         raise ValueError("Cannot reschedule: sessions were already held.")
