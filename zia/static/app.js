@@ -52,3 +52,36 @@ document.addEventListener('change', function (e) {
   document.documentElement.classList.remove('no-js');
   show(0);
 })();
+
+/* Open at the top. Browsers restore the last scroll position on reload/back, and a
+   shared link can carry a stale #hash, so a fresh visit always starts on the hero.
+   Section links still work: same-page clicks jump without reloading, and a link
+   followed from inside the site still lands on its section. */
+(function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function jump(hash) {
+    var el = hash && document.getElementById(hash.slice(1));
+    if (el) el.scrollIntoView({ block: 'start' });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href*="#"]');
+    if (!a || a.target === '_blank') return;
+    var u;
+    try { u = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+    if (u.origin === location.origin && u.pathname === location.pathname && u.hash) {
+      e.preventDefault();
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+      jump(u.hash);
+    }
+  });
+  var internal = false;
+  try { internal = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (err) {}
+  window.addEventListener('load', function () {
+    if (!internal) {
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      window.scrollTo(0, 0);
+    }
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && !internal) window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', function () { jump(location.hash); });
+})();

@@ -187,3 +187,6 @@ tr.stagehead td{background:var(--pl);padding:8px 12px}tr.sub td:first-child{padd
 .tname{font-weight:700;color:var(--p2);font-size:14px}
 @media(max-width:900px){.tgrid{columns:2}}
 @media(max-width:620px){.tgrid{columns:1}.tcard{padding:14px}}
+
+/* anchored sections clear the sticky header instead of hiding under it */
+section[id]{scroll-margin-top:84px}
