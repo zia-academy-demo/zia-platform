@@ -1,10 +1,12 @@
 """TEST/SCREENSHOT ONLY. Never imported by the app. Fills a throwaway database with sample people."""
 import json
+import secrets
+
 from werkzeug.security import generate_password_hash
 from zia import seed, services as S
 from zia.db import ex, q
 
-PW = "Test-pass-123"
+PW = secrets.token_urlsafe(9)  # generated per run, never a real password
 
 
 def user(db, name, email, phone, role, **kw):
@@ -16,14 +18,14 @@ def user(db, name, email, phone, role, **kw):
 
 
 def fill(db):
-    seed.create_owner(db, "Mousa Hamed", "mousa@test.local", PW, must_change=False)
-    seed.create_owner(db, "Abeer Saeed", "abeer@test.local", PW, must_change=False)
+    seed.create_owner(db, "Academy Owner", "owner@test.local", PW, must_change=False)
+    seed.create_owner(db, "Second Owner", "owner2@test.local", PW, must_change=False)
     t = user(db, "Instructor Sara", "sara@test.local", "01000000001", "teacher")
     a = user(db, "Ahmed Ali", "ahmed@test.local", "01011111111", "student", ct="business")
     b = user(db, "Mona Hassan", "mona@test.local", "01022222222", "student", ct="kids", mode="offline")
     c = user(db, "Omar Khaled", None, "01033333333", "student")
     lv = {r["number"]: r["id"] for r in q("SELECT * FROM levels", db=db)}
-    gid = S.create_group(db, "General B1 Low - Sat/Tue", lv[7], t, "online", [6, 1], "18:00", "19:30", 8, "2026-12-05", 2, "", "")
+    gid = S.create_group(db, "General B1 Low - Sun/Wed", lv[7], t, "online", [6, 2], "18:00", "19:30", 8, "2026-12-06", 2, "", "")
     qs = q("SELECT * FROM placement_questions", db=db)
     ans = {str(x["id"]): (x["answer"] if x["id"] % 3 else 0) for x in qs}
     S.save_placement(db, a, ans, "Hello. My name is Ahmed. I like to travel and learn English for work.")

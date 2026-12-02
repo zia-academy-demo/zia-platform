@@ -3,7 +3,7 @@ services:
     build: .
     ports: ["8000:8000"]
     volumes: ["zia-data:/data"]
-    environment:
-      ZIA_SECRET: change-me-to-a-long-random-text
+    # The signing key is generated inside the data volume on first run.
+    # For production, set ZIA_SECRET to a long random value instead.
 volumes:
   zia-data:

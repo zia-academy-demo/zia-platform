@@ -2,10 +2,10 @@
 {% block guest %}
 <div class="card auth"><h1 class="c">{{ _('First-time setup') }}</h1><p class="muted c">{{ _('Create the two owner accounts. Each owner must change the password at first sign-in.') }}</p>
 <form method="post" class="stack">{{ m.csrf_in() }}
-<label>{{ _('Owner 1 name') }}<input name="name1" required value="Mousa Hamed"></label>
-<label>{{ _('Owner 1 email') }}<input name="email1" type="email" required value="Mousa.hamed@ziaacademy.com" dir="ltr"></label>
-<label>{{ _('Owner 2 name') }}<input name="name2" required value="Abeer Saeed"></label>
-<label>{{ _('Owner 2 email') }}<input name="email2" type="email" required value="Abeer.saeed@ziaacademy.com" dir="ltr"></label>
+<label>{{ _('Owner 1 name') }}<input name="name1" required></label>
+<label>{{ _('Owner 1 email') }}<input name="email1" type="email" required dir="ltr"></label>
+<label>{{ _('Owner 2 name') }}<input name="name2" required></label>
+<label>{{ _('Owner 2 email') }}<input name="email2" type="email" required dir="ltr"></label>
 <label>{{ _('Temporary password') }}<input name="password" type="password" minlength="10" required autocomplete="new-password" id="pw1"></label>
 <label>{{ _('Confirm password') }}<input name="password2" type="password" minlength="10" required autocomplete="new-password" id="pw2"></label>
 <button class="btn primary lg">{{ _('Create owners') }}</button></form></div>
