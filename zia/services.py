@@ -284,8 +284,19 @@ def ensure_one_to_ones(db, student_id, group_id):
     return made
 
 
+def ensure_all_one_to_ones(db):
+    """Every student in a running group gets their two meetings without anyone opening the page first, so the
+    reminders go out on their own."""
+    made = 0
+    for e in q("""SELECT e.student_id, e.group_id FROM enrollments e JOIN groups g ON g.id=e.group_id
+                  WHERE e.status='active' AND g.status IN ('forming','active')""", db=db):
+        made += len(ensure_one_to_ones(db, e["student_id"], e["group_id"]))
+    return made
+
+
 def one_to_one_reminders(db, at=None):
-    """A day before each one-to-one meeting: the instructor and the student's group hear about it."""
+    """Twice per one-to-one meeting: a day before it, and an hour before it. The instructor and the student both get
+    the reminder; the rest of the group is not bothered."""
     at = at or now()
     sent = 0
     horizon = (at + timedelta(hours=25)).strftime("%Y-%m-%d")
@@ -298,19 +309,35 @@ def one_to_one_reminders(db, at=None):
         except ValueError:
             continue
         delta = (start - at).total_seconds() / 3600
-        if not (0 < delta <= 24.5):
+        soon = 0 < delta <= 1.05
+        tomorrow = 1.05 < delta <= 24.5
+        if not (soon or tomorrow):
             continue
-        if m["teacher_id"] and send_message(db, m["teacher_id"], "one_to_one_teacher",
-                                            "One-to-one meeting with %s tomorrow at %s.",
-                                            dedupe="o2o-t%d" % m["id"], args=(m["sname"], m["start_time"]),
-                                            link="/teacher/students/%d" % m["student_id"]):
-            sent += 1
-        for mem in members(db, m["group_id"]):
-            if send_message(db, mem["id"], "one_to_one_group",
-                            "One-to-one meeting with the instructor tomorrow at %s (%s).",
-                            dedupe="o2o-g%d-u%d" % (m["id"], mem["id"]), args=(m["start_time"], m["gname"]),
-                            link="/student/evaluations"):
+        if m["teacher_id"]:
+            if soon:
+                ok = send_message(db, m["teacher_id"], "one_to_one_teacher",
+                                  "One-to-one meeting with %s in an hour at %s.",
+                                  dedupe="o2o-t%d-h1" % m["id"], args=(m["sname"], m["start_time"]),
+                                  link="/teacher/students/%d" % m["student_id"])
+            else:
+                ok = send_message(db, m["teacher_id"], "one_to_one_teacher",
+                                  "One-to-one meeting with %s tomorrow at %s.",
+                                  dedupe="o2o-t%d" % m["id"], args=(m["sname"], m["start_time"]),
+                                  link="/teacher/students/%d" % m["student_id"])
+            if ok:
                 sent += 1
+        if soon:
+            ok = send_message(db, m["student_id"], "one_to_one_student",
+                              "One-to-one meeting with the instructor in an hour at %s (%s).",
+                              dedupe="o2o-s%d-h1" % m["id"], args=(m["start_time"], m["gname"]),
+                              link="/student/evaluations")
+        else:
+            ok = send_message(db, m["student_id"], "one_to_one_student",
+                              "One-to-one meeting with the instructor tomorrow at %s (%s).",
+                              dedupe="o2o-g%d-u%d" % (m["id"], m["student_id"]), args=(m["start_time"], m["gname"]),
+                              link="/student/evaluations")
+        if ok:
+            sent += 1
     return sent
 
 
@@ -472,6 +499,7 @@ def run_checks(db, at=None):
                 out["exams"] += 1
             except ValueError:
                 pass
+    out["one_to_one_made"] = ensure_all_one_to_ones(db)
     out["one_to_one_reminders"] = one_to_one_reminders(db, at)
     from . import r3
     out["intro_reminders"] = r3.reminders(db, at)

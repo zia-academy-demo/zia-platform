@@ -780,6 +780,8 @@ File type not allowed. ||| نوع الملف مش مسموح.
 Your instructor added a new evaluation to your record. ||| المدرس ضاف تقييم جديد على سجلك.
 One-to-one meeting with %s tomorrow at %s. ||| عندك اجتماع فردي مع %s بكرة الساعة %s.
 One-to-one meeting with the instructor tomorrow at %s (%s). ||| اجتماع فردي مع المدرس بكرة الساعة %s (%s).
+One-to-one meeting with %s in an hour at %s. ||| فاضل ساعة على الاجتماع الفردي مع %s الساعة %s.
+One-to-one meeting with the instructor in an hour at %s (%s). ||| فاضل ساعة على الاجتماع الفردي مع المدرس الساعة %s (%s).
 No students yet. ||| لسه مفيش طلاب.
 meeting_request ||| طلب اجتماع
 or type a time ||| أو اكتب ميعاد
