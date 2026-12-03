@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block body %}
+<h1>{{ _('Students') }}</h1>
+<form method="get" class="row gap" style="max-width:460px"><input name="q" value="{{ search }}" placeholder="{{ _('Search by name or phone') }}"><button class="btn">{{ _('Search') }}</button></form>
+<div class="card">{% for r in rows %}<div class="li row"><span><b>{{ r.name }}</b>{% if r.lnum %} <span class="badge">{{ lvl(r.lnum) }}</span>{% endif %} <span class="muted small en">{{ r.phone }}</span></span><span class="grow"></span><a class="btn small" href="{{ url_for('management_student', sid=r.id) }}">{{ _('Open the record') }}</a></div>
+{% else %}<p class="muted">{{ _('No students yet.') }}</p>{% endfor %}</div>
+{% endblock %}

@@ -31,5 +31,6 @@
 <label>{{ _('Notes') }}<textarea name="notes" rows="2" maxlength="1000">{{ u.notes }}</textarea></label><button class="btn primary">{{ _('Save') }}</button></form></div></div>
 <div class="two-col"><div class="card"><h3>{{ _('Payments') }}</h3>{% for p in pays %}<div class="li row"><span>{{ money(p.amount) }} EGP · {{ p.paid_at }}</span>{{ m.badge(p.status) }}</div>{% else %}<p class="muted">—</p>{% endfor %}</div>
 <div class="card"><h3>{{ _('Follow-ups') }}</h3>{% for f in fups %}<div class="li row"><span>{{ _(f.kind|capitalize) }} · <small class="muted">{{ f.note }}</small></span>{{ m.badge(f.status) }}</div>{% else %}<p class="muted">—</p>{% endfor %}</div></div>
+{% include '_record.html' %}
 {% if msgs %}<div class="card"><h3>{{ _('Recent messages') }}</h3>{% for x in msgs %}<div class="li small">{{ x.created_at }} · {{ x.kind }}<div class="muted">{{ x.body }}</div></div>{% endfor %}</div>{% endif %}
 {% endblock %}

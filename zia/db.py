@@ -3,7 +3,7 @@ import os
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -107,6 +107,18 @@ CREATE TABLE IF NOT EXISTS messages(
 CREATE UNIQUE INDEX IF NOT EXISTS msg_dedupe ON messages(student_id, dedupe) WHERE dedupe IS NOT NULL;
 CREATE TABLE IF NOT EXISTS free_lectures(
   id INTEGER PRIMARY KEY, title TEXT NOT NULL, url TEXT NOT NULL, position INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS one_to_ones(
+  id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE, teacher_id INTEGER REFERENCES users(id),
+  slot INTEGER NOT NULL, lecture_number INTEGER NOT NULL, date TEXT NOT NULL, start_time TEXT DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'scheduled' CHECK(status IN ('scheduled','done','missed')),
+  note TEXT DEFAULT '', created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE(student_id, group_id, slot));
+CREATE TABLE IF NOT EXISTS student_notes(
+  id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  author_id INTEGER REFERENCES users(id), audience TEXT NOT NULL DEFAULT 'all' CHECK(audience IN ('all','admin')),
+  kind TEXT NOT NULL DEFAULT 'evaluation', body TEXT NOT NULL DEFAULT '', video TEXT DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS intro_requests(
   id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, slots TEXT NOT NULL DEFAULT '[]',
   status TEXT NOT NULL DEFAULT 'requested' CHECK(status IN ('requested','assigned','scheduled','done')),

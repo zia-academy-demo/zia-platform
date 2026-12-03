@@ -749,6 +749,38 @@ Your request ||| طلبك
 Your result ||| نتيجتك
 Zoom will create the meeting automatically. ||| الزوم هيعمل الاجتماع لوحده.
 answer is waiting for the instructor to correct it. ||| إجابة مستنية تصحيح المدرس.
+One-to-one meetings ||| الاجتماعات الفردية
+Two one-to-one meetings between the instructor and the student, after lecture 3 and after lecture 8. ||| اجتماعين فرديين بين المدرس والطالب، بعد المحاضرة 3 وبعد المحاضرة 8.
+Two one-to-one meetings with the instructor, after lecture 3 and after lecture 8. ||| اجتماعين فرديين مع المدرس، بعد المحاضرة 3 وبعد المحاضرة 8.
+Meeting ||| الاجتماع
+after lecture ||| بعد المحاضرة
+Held ||| اتعمل
+Missed ||| ماحصلش
+No one-to-one meetings yet. ||| لسه مفيش اجتماعات فردية.
+Student record ||| سجل الطالب
+Everything the instructors wrote about this student, from the placement test to today. Nothing is deleted. ||| كل حاجة المدرسين كتبوها عن الطالب ده، من اختبار تحديد المستوى لحد النهاردة. مفيش حاجة بتتمسح.
+Admins and management only ||| للإدارة والمنيجمنت بس
+Visible to the student ||| الطالب بيشوفها
+Open the video ||| افتح الفيديو
+No notes yet. ||| لسه مفيش ملاحظات.
+Write the evaluation here ||| اكتب التقييم هنا
+Video (optional) ||| فيديو (اختياري)
+Who can read it ||| مين يقدر يقراها
+Instructors and the student ||| المدرسين والطالب
+My evaluations ||| تقييماتي
+What your instructors wrote ||| اللي المدرسين كتبوه
+Nothing here yet. ||| لسه مفيش حاجة هنا.
+Students ||| الطلاب
+Search by name or phone ||| دوّر بالاسم أو التليفون
+Search ||| دوّر
+Open the record ||| افتح السجل
+No groups yet. ||| لسه مفيش مجموعات.
+Write the note or add a video first. ||| اكتب الملاحظة أو ضيف فيديو الأول.
+File type not allowed. ||| نوع الملف مش مسموح.
+Your instructor added a new evaluation to your record. ||| المدرس ضاف تقييم جديد على سجلك.
+One-to-one meeting with %s tomorrow at %s. ||| عندك اجتماع فردي مع %s بكرة الساعة %s.
+One-to-one meeting with the instructor tomorrow at %s (%s). ||| اجتماع فردي مع المدرس بكرة الساعة %s (%s).
+No students yet. ||| لسه مفيش طلاب.
 meeting_request ||| طلب اجتماع
 or type a time ||| أو اكتب ميعاد
 points ||| نقطة

@@ -262,6 +262,58 @@ def add_student_to_group(db, student_id, gid, force=False):
     return eid
 
 
+ONE_TO_ONE_LECTURES = (3, 8)
+
+
+def ensure_one_to_ones(db, student_id, group_id):
+    """Every student gets two one-to-one meetings per group: right after lecture 3 and after lecture 8."""
+    g = q("SELECT * FROM groups WHERE id=?", (group_id,), one=True, db=db)
+    if not g:
+        return []
+    by_num = {r["number"]: r for r in q("SELECT * FROM sessions WHERE group_id=? ORDER BY number", (group_id,), db=db)}
+    made = []
+    for slot, num in enumerate(ONE_TO_ONE_LECTURES, 1):
+        if q("SELECT 1 FROM one_to_ones WHERE student_id=? AND group_id=? AND slot=?", (student_id, group_id, slot), one=True, db=db):
+            continue
+        s = by_num.get(num)
+        date = (s["date"] if s else g["start_date"]) or today().isoformat()
+        start = (s["end_time"] if s else g["end_time"]) or ""
+        ex("INSERT INTO one_to_ones(student_id,group_id,teacher_id,slot,lecture_number,date,start_time) VALUES(?,?,?,?,?,?,?)",
+           (student_id, group_id, g["teacher_id"], slot, num, date, start), db=db)
+        made.append(slot)
+    return made
+
+
+def one_to_one_reminders(db, at=None):
+    """A day before each one-to-one meeting: the instructor and the student's group hear about it."""
+    at = at or now()
+    sent = 0
+    horizon = (at + timedelta(hours=25)).strftime("%Y-%m-%d")
+    for m in q("""SELECT o.*, g.name gname, u.name sname FROM one_to_ones o JOIN groups g ON g.id=o.group_id
+                  JOIN users u ON u.id=o.student_id
+                  WHERE o.status='scheduled' AND o.date>=? AND o.date<=?""",
+               (at.strftime("%Y-%m-%d"), horizon), db=db):
+        try:
+            start = datetime.strptime(m["date"] + " " + (m["start_time"] or "00:00"), "%Y-%m-%d %H:%M")
+        except ValueError:
+            continue
+        delta = (start - at).total_seconds() / 3600
+        if not (0 < delta <= 24.5):
+            continue
+        if m["teacher_id"] and send_message(db, m["teacher_id"], "one_to_one_teacher",
+                                            "One-to-one meeting with %s tomorrow at %s.",
+                                            dedupe="o2o-t%d" % m["id"], args=(m["sname"], m["start_time"]),
+                                            link="/teacher/students/%d" % m["student_id"]):
+            sent += 1
+        for mem in members(db, m["group_id"]):
+            if send_message(db, mem["id"], "one_to_one_group",
+                            "One-to-one meeting with the instructor tomorrow at %s (%s).",
+                            dedupe="o2o-g%d-u%d" % (m["id"], mem["id"]), args=(m["start_time"], m["gname"]),
+                            link="/student/evaluations"):
+                sent += 1
+    return sent
+
+
 def owners_exist(db):
     return bool(q("SELECT 1 FROM users WHERE role='owner' LIMIT 1", one=True, db=db))
 
@@ -420,6 +472,7 @@ def run_checks(db, at=None):
                 out["exams"] += 1
             except ValueError:
                 pass
+    out["one_to_one_reminders"] = one_to_one_reminders(db, at)
     from . import r3
     out["intro_reminders"] = r3.reminders(db, at)
     return out

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block body %}
+<p class="small"><a href="{{ url_for('teacher_groups') }}">← {{ _('My Groups') }}</a></p>
+<div class="page-h"><div><h1>{{ u.name }}</h1><div class="muted">{{ lvl(u.lnum) if u.lnum else '' }} · {{ ct_name(u.course_type) }} · {{ _('Online') if u.mode=='online' else _('Offline') }}</div></div></div>
+{% for gr in groups %}<div class="card"><div class="row"><b>{{ gr.name }}</b><span class="grow"></span>{{ m.badge(gr.status) }}</div>
+<div class="muted small">{{ days_text(gr.days) }} · {{ gr.start_time }}–{{ gr.end_time }} · {% if gr.att %}{{ gr.att.pct if gr.att.pct is not none else 0 }}% {{ _('attendance') }} · {{ gr.att.absent }} {{ _('absent') }}{% endif %}</div></div>{% else %}<p class="muted">{{ _('No groups yet.') }}</p>{% endfor %}
+{% include '_record.html' %}
+{% endblock %}

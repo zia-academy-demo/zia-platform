@@ -1,0 +1,16 @@
+<div class="card"><h3>{{ _('One-to-one meetings') }}</h3>
+<p class="muted small">{{ _('Two one-to-one meetings between the instructor and the student, after lecture 3 and after lecture 8.') }}</p>
+{% for o in o2o %}<div class="li row"><span><b>{{ _('Meeting') }} {{ o.slot }}</b> · {{ _('after lecture') }} {{ o.lecture_number }} · {{ o.date }} {{ o.start_time }}{% if o.tname %} · {{ o.tname }}{% endif %}{% if o.note %}<div class="muted small">{{ o.note }}</div>{% endif %}</span><span class="grow"></span>
+{% if o.status == 'scheduled' and can_note %}<form method="post" action="{{ url_for('one_to_one_update', sid=u.id, mid=o.id) }}" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="next" value="{{ next_url }}"><button class="btn small" name="action" value="done">{{ _('Held') }}</button><button class="btn small" name="action" value="missed">{{ _('Missed') }}</button></form>{% else %}{{ m.badge(o.status) }}{% endif %}</div>
+{% else %}<p class="muted">{{ _('No one-to-one meetings yet.') }}</p>{% endfor %}</div>
+
+<div class="card"><h3>{{ _('Student record') }}</h3>
+<p class="muted small">{{ _('Everything the instructors wrote about this student, from the placement test to today. Nothing is deleted.') }}</p>
+{% for n in notes %}<div class="li"><div class="row small"><b>{{ n.aname or _('Academy') }}</b><span class="muted">{{ _(n.arole|capitalize) if n.arole else '' }} · {{ n.created_at }}</span><span class="grow"></span>{% if n.audience == 'admin' %}<span class="badge b-pending">{{ _('Admins and management only') }}</span>{% else %}<span class="badge b-active">{{ _('Visible to the student') }}</span>{% endif %}</div>
+<div>{{ n.body }}</div>{% if n.video %}<a class="btn small" href="{{ url_for('student_note_video', sid=u.id, nid=n.id) }}" target="_blank" rel="noopener">{{ _('Open the video') }}</a>{% endif %}</div>
+{% else %}<p class="muted">{{ _('No notes yet.') }}</p>{% endfor %}
+{% if can_note %}<form method="post" action="{{ url_for('student_note_add', sid=u.id) }}" enctype="multipart/form-data" class="stack">{{ m.csrf_in() }}<input type="hidden" name="next" value="{{ next_url }}">
+<textarea name="body" rows="3" maxlength="4000" placeholder="{{ _('Write the evaluation here') }}"></textarea>
+<label>{{ _('Video (optional)') }}<input type="file" name="video" accept="video/mp4,video/webm,video/quicktime"></label>
+{% if is_admin %}<label>{{ _('Who can read it') }}<select name="audience"><option value="all">{{ _('Instructors and the student') }}</option><option value="admin">{{ _('Admins and management only') }}</option></select></label>{% endif %}
+<button class="btn primary">{{ _('Save') }}</button></form>{% endif %}</div>

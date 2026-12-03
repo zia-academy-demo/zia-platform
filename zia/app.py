@@ -807,6 +807,7 @@ def register(app):
             d["pay"] = S.payment_state(db, e["id"])
             d["att"] = S.attendance_stats(db, sid, e["group_id"]) if e["group_id"] else None
             enr.append(d)
+        prepare_record(sid)
         att = S.placement_attempt_for(db, sid)
         per = json.loads(att["per_step"]) if att else {}
         open_groups = q("""SELECT g.*, l.number lnum, (SELECT COUNT(*) FROM enrollments e WHERE e.group_id=g.id AND e.status='active') used
@@ -815,7 +816,9 @@ def register(app):
         return render_template("admin/student.html", u=u, enr=enr, att=att, per=per, open_groups=open_groups, levels=q("SELECT * FROM levels ORDER BY number"),
                                pays=q("SELECT p.*, l.number lnum FROM payments p LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id WHERE p.student_id=? ORDER BY p.id DESC", (sid,)),
                                fups=q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,)),
-                               msgs=q("SELECT * FROM messages WHERE student_id=? ORDER BY id DESC LIMIT 10", (sid,)))
+                               msgs=q("SELECT * FROM messages WHERE student_id=? ORDER BY id DESC LIMIT 10", (sid,)),
+                               notes=record_for(sid, g.user["role"])[0], o2o=record_for(sid, g.user["role"])[1],
+                               can_note=True, is_admin=True, next_url=request.path)
 
     @app.route("/admin/students/<int:sid>/edit", methods=["POST"])
     @need("admin")
@@ -1253,6 +1256,151 @@ def register(app):
                         commit()
             return redirect(url_for("admin_users"))
         return render_template("admin/users.html", rows=q("SELECT * FROM users WHERE role!='student' ORDER BY (role='owner') DESC, role, name"))
+
+    # ======================= STUDENT RECORD: evaluations, one-to-ones, notes =======================
+    NOTE_VIDEO_TYPES = ("mp4", "webm", "mov", "m4v")
+
+    def note_visible(role, audience):
+        """Admin-only notes never reach the instructor or the student."""
+        if audience == "admin":
+            return role in ("admin", "owner", "management")
+        return role in ("admin", "owner", "teacher", "management", "student")
+
+    def record_for(sid, viewer_role):
+        db = get_db()
+        rows = []
+        for n in q("""SELECT n.*, a.name aname, a.role arole FROM student_notes n LEFT JOIN users a ON a.id=n.author_id
+                      WHERE n.student_id=? ORDER BY n.id""", (sid,), db=db):
+            if note_visible(viewer_role, n["audience"]):
+                rows.append(dict(n))
+        o2o = q("""SELECT o.*, t.name tname FROM one_to_ones o LEFT JOIN users t ON t.id=o.teacher_id
+                   WHERE o.student_id=? ORDER BY o.date, o.slot""", (sid,), db=db)
+        return rows, o2o
+
+    def student_profile(sid):
+        return q("""SELECT u.*, s.level_id, s.status sstatus, s.placement_score, s.course_type, s.mode, s.format, s.stage,
+                    l.number lnum FROM users u JOIN students s ON s.user_id=u.id LEFT JOIN levels l ON l.id=s.level_id
+                    WHERE u.id=?""", (sid,), one=True)
+
+    def student_groups(sid):
+        return q("""SELECT g.*, l.number lnum, e.id eid FROM enrollments e JOIN groups g ON g.id=e.group_id
+                    JOIN levels l ON l.id=g.level_id WHERE e.student_id=? ORDER BY e.id DESC""", (sid,))
+
+    def teacher_may_see(sid):
+        return bool(q("""SELECT 1 FROM enrollments e JOIN groups g ON g.id=e.group_id
+                         WHERE e.student_id=? AND g.teacher_id=? AND e.status='active' LIMIT 1""",
+                      (sid, g.user["id"]), one=True))
+
+    def prepare_record(sid):
+        """Make sure both one-to-one meetings exist for every group the student is in."""
+        for gr in student_groups(sid):
+            S.ensure_one_to_ones(get_db(), sid, gr["id"])
+        commit()
+
+    def groups_with_attendance(sid):
+        db = get_db()
+        return [dict(gr, att=S.attendance_stats(db, sid, gr["id"])) for gr in student_groups(sid)]
+
+    @app.route("/teacher/students/<int:sid>")
+    @need("teacher")
+    def teacher_student(sid):
+        u = student_profile(sid)
+        if not u or not teacher_may_see(sid):
+            abort(404)
+        prepare_record(sid)
+        notes, o2o = record_for(sid, "teacher")
+        return render_template("teacher/student.html", u=u, notes=notes, o2o=o2o, groups=groups_with_attendance(sid),
+                               can_note=True, is_admin=False, next_url=request.path)
+
+    @app.route("/management/students")
+    @need("management")
+    def management_students():
+        search = clean(request.args.get("q"), 60)
+        rows = q("""SELECT u.id, u.name, u.phone, l.number lnum, s.stage FROM users u JOIN students s ON s.user_id=u.id
+                    LEFT JOIN levels l ON l.id=s.level_id
+                    WHERE (?='' OR u.name LIKE ? OR u.phone LIKE ?) ORDER BY u.name LIMIT 200""",
+                 (search, "%" + search + "%", "%" + search + "%"))
+        return render_template("management/students.html", rows=rows, search=search)
+
+    @app.route("/management/students/<int:sid>")
+    @need("management")
+    def management_student(sid):
+        u = student_profile(sid)
+        if not u:
+            abort(404)
+        prepare_record(sid)
+        notes, o2o = record_for(sid, "management")
+        return render_template("management/student.html", u=u, notes=notes, o2o=o2o, groups=groups_with_attendance(sid),
+                               can_note=True, is_admin=True, next_url=request.path)
+
+    @app.route("/students/<int:sid>/note", methods=["POST"])
+    @need("teacher", "admin", "management")
+    def student_note_add(sid):
+        role = g.user["role"]
+        if not student_profile(sid):
+            abort(404)
+        if role == "teacher" and not teacher_may_see(sid):
+            abort(403)
+        f = request.form
+        body = clean(f.get("body"), 4000)
+        back = f.get("next") or url_for("index")
+        try:
+            video = save_upload(request.files.get("video"), NOTE_VIDEO_TYPES, "note")
+        except ValueError as e:
+            flash_(tr(g.lang, str(e)), "err")
+            return redirect(back)
+        if not body and not video:
+            flash_(tr(g.lang, "Write the note or add a video first."), "err")
+            return redirect(back)
+        audience = "all"
+        if role in ("admin", "owner"):
+            audience = "admin" if f.get("audience") == "admin" else "all"
+        elif role == "management":
+            audience = "admin"
+        meeting = to_int(f.get("meeting_id"))
+        nid = ex("INSERT INTO student_notes(student_id,author_id,audience,kind,body,video) VALUES(?,?,?,?,?,?)",
+                 (sid, g.user["id"], audience, "meeting" if meeting else "evaluation", body, video))
+        if meeting:
+            ex("UPDATE one_to_ones SET status='done', note=? WHERE id=? AND student_id=?", (body, meeting, sid))
+        if audience == "all":
+            S.send_message(get_db(), sid, "evaluation", "Your instructor added a new evaluation to your record.",
+                           dedupe="note%d" % nid, link="/student/evaluations")
+        audit(g.user["id"], "student_note", "%d:%s" % (sid, audience))
+        commit()
+        flash_(tr(g.lang, "Saved."))
+        return redirect(back)
+
+    @app.route("/students/<int:sid>/meeting/<int:mid>", methods=["POST"])
+    @need("teacher", "admin", "management")
+    def one_to_one_update(sid, mid):
+        if g.user["role"] == "teacher" and not teacher_may_see(sid):
+            abort(403)
+        action = request.form.get("action", "")
+        if action in ("done", "missed", "scheduled"):
+            ex("UPDATE one_to_ones SET status=? WHERE id=? AND student_id=?", (action, mid, sid))
+            commit()
+            flash_(tr(g.lang, "Saved."))
+        return redirect(request.form.get("next") or url_for("index"))
+
+    @app.route("/students/<int:sid>/note/<int:nid>/video")
+    @need("teacher", "admin", "management", "student")
+    def student_note_video(sid, nid):
+        n = q("SELECT * FROM student_notes WHERE id=? AND student_id=?", (nid, sid), one=True)
+        if not n or not n["video"]:
+            abort(404)
+        role = g.user["role"]
+        if role == "student" and (g.user["id"] != sid or n["audience"] != "all"):
+            abort(403)
+        if role == "teacher" and (not teacher_may_see(sid) or n["audience"] != "all"):
+            abort(403)
+        return send_from_directory(app.config["UPLOAD_DIR"], n["video"])
+
+    @app.route("/student/evaluations")
+    @need("student")
+    def student_evaluations():
+        prepare_record(g.user["id"])
+        notes, o2o = record_for(g.user["id"], "student")
+        return render_template("student/evaluations.html", notes=notes, o2o=o2o)
 
     # ======================= MANAGEMENT =======================
     @app.route("/management")
