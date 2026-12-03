@@ -41,6 +41,7 @@ def create_app(config=None):
         SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
         PERMANENT_SESSION_LIFETIME=timedelta(hours=12),
         SCHEDULER=os.environ.get("ZIA_SCHEDULER", "1") == "1",
+        CHECKS_ON_REQUEST=os.environ.get("ZIA_CHECKS_ON_REQUEST", "1") == "1",
         TESTING=False,
     )
     if config:
@@ -83,6 +84,25 @@ def start_background(app):
 
 
 def register(app):
+    def run_checks_once():
+        """PythonAnywhere stops idle workers, so the background thread above can die and never come back. The
+        scheduled checks (class reminders, exams, one-to-one meetings and their reminders) therefore also run from
+        ordinary requests, at most once every nine minutes."""
+        try:
+            db = get_db()
+            try:
+                last = float(get_setting("checks_at", "0", db=db) or 0)
+            except (TypeError, ValueError):
+                last = 0
+            if time.time() - last < 540:
+                return
+            set_setting("checks_at", str(time.time()), db=db)   # claim the slot before doing the work
+            db.commit()
+            S.run_checks(db)
+            db.commit()
+        except Exception as exc:  # never break a page because a background check failed
+            app.logger.warning("checks on request failed: %s", exc)
+
     # ---------- request plumbing ----------
     @app.before_request
     def load():
@@ -101,6 +121,8 @@ def register(app):
             tok = request.form.get("_csrf") or request.headers.get("X-CSRF")
             if not tok or tok != session.get("csrf"):
                 abort(400, "Invalid CSRF token")
+        if app.config.get("CHECKS_ON_REQUEST") and not app.config.get("TESTING") and request.endpoint != "static":
+            run_checks_once()
 
     @app.after_request
     def headers(resp):

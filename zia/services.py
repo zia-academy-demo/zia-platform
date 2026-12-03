@@ -1,5 +1,6 @@
 """Business rules for Zia Academy: levels, groups, sessions, payments, waitlist, follow-ups, reminders."""
 import json
+import os
 import urllib.parse
 from datetime import date, datetime, timedelta
 
@@ -17,12 +18,25 @@ WEEKS = 5
 
 
 # ---------- helpers ----------
+def _academy_tz():
+    """The academy runs on Cairo wall-clock time; the server may not (PythonAnywhere runs on UTC)."""
+    try:
+        from zoneinfo import ZoneInfo
+        return ZoneInfo(os.environ.get("ZIA_TZ", "Africa/Cairo"))
+    except Exception:
+        return None
+
+
+TZ = _academy_tz()
+
+
 def today():
-    return date.today()
+    return datetime.now(TZ).date() if TZ else date.today()
 
 
 def now():
-    return datetime.now()
+    """Naive local time of the academy, so it compares directly with the times typed into the platform."""
+    return datetime.now(TZ).replace(tzinfo=None) if TZ else datetime.now()
 
 
 def parse_date(s):
