@@ -217,7 +217,13 @@ def register_r3(app, H):
             flash_(tr(g.lang, "Sent. The academy will contact you to confirm the time."))
             return redirect(url_for("student_meeting"))
         days, times = slot_options()
-        fb = json.loads(req["feedback"]) if req and req["feedback"] else None
+        raw = (req["feedback"] or "") if req else ""
+        try:
+            fb = json.loads(raw) if raw.strip() else None
+        except ValueError:      # older rows hold plain text instead of JSON: show it as it is
+            fb = {"strengths": raw}
+        if fb is not None and not isinstance(fb, dict):
+            fb = {"strengths": raw}
         return render_template("r3/meeting_student.html", req=req, slots=json.loads(req["slots"]) if req else [], days=days, times=times, fb=fb,
                                watched=bool(q("SELECT 1 FROM free_lectures", one=True)))
 
