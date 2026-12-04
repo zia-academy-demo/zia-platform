@@ -429,7 +429,12 @@ def register_r3(app, H):
         rows = []
         for r in q("""SELECT r.*, u.name sname FROM intro_requests r JOIN users u ON u.id=r.student_id WHERE r.instructor_id=? ORDER BY r.status='done', r.chosen""", (g.user["id"],)):
             dd = dict(r)
-            dd["fb"] = json.loads(r["feedback"]) if r["feedback"] else {}
+            raw = r["feedback"] or ""
+            try:
+                fb = json.loads(raw) if raw.strip() else {}
+            except ValueError:      # older rows hold plain text instead of JSON: show it as it is
+                fb = {"strengths": raw}
+            dd["fb"] = fb if isinstance(fb, dict) else {"strengths": raw}
             rows.append(dd)
         return render_template("r3/teacher_meetings.html", rows=rows, links=get_setting("feedback_links", ""), zoom_ok=zoom.configured(db()))
 
