@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta
 
 from . import content as C
 from . import zoom
+from .demo import DEMO_DOMAIN
 from .db import q, ex, get_setting, audit
 from .i18n import tr
 
@@ -308,19 +309,29 @@ def ensure_all_one_to_ones(db):
     return made
 
 
+def is_demo_email(email):
+    return (email or "").lower().endswith("@" + DEMO_DOMAIN)
+
+
 def one_to_one_reminders(db, at=None):
     """Twice per one-to-one meeting: a day before it, and an hour before it. The instructor and the student both get
-    the reminder; the rest of the group is not bothered."""
+    the reminder; the rest of the group is not bothered. Demo students never ping a real person: while the demo data
+    is on the platform those meetings are skipped unless the academy switches demo notifications on."""
     at = at or now()
     sent = 0
+    demo_on = get_setting("notify_demo", "0", db=db) == "1"
     horizon = (at + timedelta(hours=25)).strftime("%Y-%m-%d")
-    for m in q("""SELECT o.*, g.name gname, u.name sname FROM one_to_ones o JOIN groups g ON g.id=o.group_id
+    for m in q("""SELECT o.*, g.name gname, u.name sname, u.email semail, t.email temail
+                  FROM one_to_ones o JOIN groups g ON g.id=o.group_id
                   JOIN users u ON u.id=o.student_id
+                  LEFT JOIN users t ON t.id=o.teacher_id
                   WHERE o.status='scheduled' AND o.date>=? AND o.date<=?""",
                (at.strftime("%Y-%m-%d"), horizon), db=db):
         try:
             start = datetime.strptime(m["date"] + " " + (m["start_time"] or "00:00"), "%Y-%m-%d %H:%M")
         except ValueError:
+            continue
+        if not demo_on and (is_demo_email(m["semail"]) or is_demo_email(m["temail"])):
             continue
         delta = (start - at).total_seconds() / 3600
         soon = 0 < delta <= 1.05
