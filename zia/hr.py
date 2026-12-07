@@ -15,7 +15,8 @@ GROUP_HOURS = 2.0
 PRIVATE_HOURS = 1.5
 PAY_TYPES = ("hourly", "monthly")
 JOBS = ("instructor", "admin")
-STAFF_ROLES = ("admin", "management", "owner", "supervisor")
+STAFF_ROLES = ("admin", "management", "owner", "supervisor", "ops")
+OPS_ROLES = ("ops", "owner", "admin", "management")
 MONTHLY_CATEGORY = "مرتبات"
 
 
@@ -94,6 +95,33 @@ def pay(u, st):
         return {"kind": "monthly", "hours": 0.0, "sessions": 0, "amount": rate}
     return {"kind": "hourly", "hours": st["hours"], "sessions": st["sessions"] + st["private"],
             "amount": int(round(st["hours"] * rate))}
+
+
+def today_activity(db, uid, day):
+    """What the platform actually knows about someone's day: payments they recorded, follow-ups they touched and
+    everything else they did. Registrations have no "created by" column yet, so they are not counted here."""
+    pays = q("SELECT COUNT(*) c, COALESCE(SUM(amount),0) s FROM payments WHERE recorded_by=? AND substr(paid_at,1,10)=?",
+             (uid, day), one=True, db=db)
+    fups = q("SELECT COUNT(*) c FROM followup_log WHERE user_id=? AND substr(at,1,10)=?", (uid, day), one=True, db=db)["c"]
+    acts = q("SELECT COUNT(*) c FROM audit WHERE user_id=? AND substr(at,1,10)=?", (uid, day), one=True, db=db)["c"]
+    last = q("SELECT action, at FROM audit WHERE user_id=? ORDER BY id DESC LIMIT 1", (uid,), one=True, db=db)
+    return {"payments": pays["c"], "collected": pays["s"], "followups": fups, "actions": acts,
+            "last_action": (last["action"] if last else ""), "last_at": (last["at"] if last else "")}
+
+
+def ops_team(db, month):
+    """The people who report to the operation manager: the admins, sales and the call center."""
+    rows = []
+    for u in q("""SELECT * FROM users WHERE active=1 AND role IN ('admin','management','ops') OR (active=1 AND job IN ('admin','sales','callcenter'))
+                  ORDER BY name""", db=db):
+        st = stats(db, u["id"], month)
+        rows.append(dict(u, st=st, act=today_activity(db, u["id"], S.today().isoformat())))
+    seen, out = set(), []
+    for r in rows:
+        if r["id"] not in seen:
+            seen.add(r["id"])
+            out.append(r)
+    return out
 
 
 def staff_rows(db, month=None):
@@ -186,6 +214,26 @@ def register_hr(app, ns):
         return render_template("hr/person.html", u=u, st=st, pay=pay(u, st), month=month, groups=groups,
                                posted=posted, pay_types=PAY_TYPES, jobs=JOBS,
                                evals=q("SELECT * FROM hr_evaluations WHERE user_id=? ORDER BY month DESC LIMIT 12", (uid,), db=db))
+
+    @app.route("/ops", methods=["GET", "POST"])
+    @need()
+    def ops_home():
+        if not g.user or g.user["role"] not in OPS_ROLES:
+            abort(403)
+        db = get_db()
+        month = month_arg()
+        if request.method == "POST":
+            uid = to_int(request.form.get("uid"))
+            score = max(0, min(20, to_int(request.form.get("score"), 0)))
+            ex("""INSERT INTO hr_evaluations(user_id,month,score,note,by_user) VALUES(?,?,?,?,?)
+                  ON CONFLICT(user_id,month) DO UPDATE SET score=excluded.score, note=excluded.note, by_user=excluded.by_user""",
+               (uid, month, score, clean(request.form.get("note"), 400), g.user["id"]), db=db)
+            audit(g.user["id"], "ops_evaluation", "%s %s %s" % (uid, month, score), db=db)
+            commit()
+            flash_(tr(g.lang, "The evaluation is saved."))
+            return redirect(url_for("ops_home", month=month))
+        rows = ops_team(db, month)
+        return render_template("hr/ops.html", rows=rows, month=month, today=S.today().isoformat())
 
     @app.route("/hr/payroll", methods=["GET", "POST"])
     @need()

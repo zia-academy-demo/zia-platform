@@ -3,11 +3,11 @@ import os
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 11
+SCHEMA_VERSION = 12
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
-  role TEXT NOT NULL CHECK(role IN ('owner','admin','teacher','student','management','supervisor','accountant')),
+  role TEXT NOT NULL CHECK(role IN ('owner','admin','teacher','student','management','supervisor','accountant','ops')),
   password_hash TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, lang TEXT NOT NULL DEFAULT 'ar',
   must_change_password INTEGER DEFAULT 0, supervisor INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL DEFAULT (datetime('now')));
@@ -227,7 +227,45 @@ def init_schema(db):
         _migrate_10(db)
     if ver < 11:
         _migrate_11(db)
+    if ver < 12:
+        _migrate_12(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
+
+
+def _migrate_12(db):
+    """Schema 12: the Operation Manager role - the admins, sales and the call center report to him - and who each
+    account reports to. The users table is rebuilt only to widen the role check; every row is copied, nothing dropped."""
+    row = db.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='users'").fetchone()
+    if row and "'ops'" not in (row[0] or ""):
+        db.commit()
+        db.execute("PRAGMA foreign_keys=OFF")
+        try:
+            db.executescript("""
+BEGIN;
+CREATE TABLE users_new(
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
+  role TEXT NOT NULL CHECK(role IN ('owner','admin','teacher','student','management','supervisor','accountant','ops')),
+  password_hash TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, lang TEXT NOT NULL DEFAULT 'ar',
+  must_change_password INTEGER DEFAULT 0, supervisor INTEGER NOT NULL DEFAULT 0,
+  pay_type TEXT DEFAULT '', rate INTEGER NOT NULL DEFAULT 0, job TEXT DEFAULT '',
+  start_date TEXT DEFAULT '', voda_cash TEXT DEFAULT '', instapay TEXT DEFAULT '',
+  upto TEXT DEFAULT '', dob TEXT DEFAULT '', created_at TEXT NOT NULL DEFAULT (datetime('now')));
+INSERT INTO users_new(id,name,email,phone,role,password_hash,active,lang,must_change_password,supervisor,pay_type,rate,job,start_date,voda_cash,instapay,upto,dob,created_at)
+  SELECT id,name,email,phone,role,password_hash,active,lang,must_change_password,supervisor,
+         COALESCE(pay_type,''),COALESCE(rate,0),COALESCE(job,''),COALESCE(start_date,''),COALESCE(voda_cash,''),
+         COALESCE(instapay,''),COALESCE(upto,''),COALESCE(dob,''),created_at FROM users;
+DROP TABLE users;
+ALTER TABLE users_new RENAME TO users;
+CREATE UNIQUE INDEX IF NOT EXISTS users_phone ON users(phone) WHERE phone!='';
+COMMIT;
+""")
+        finally:
+            db.execute("PRAGMA foreign_keys=ON")
+        db.commit()
+    cols = [r[1] for r in db.execute("PRAGMA table_info(users)")]
+    if "manager_id" not in cols:
+        db.execute("ALTER TABLE users ADD COLUMN manager_id INTEGER")
+    db.commit()
 
 
 def _migrate_11(db):

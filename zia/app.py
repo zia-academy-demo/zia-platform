@@ -1007,7 +1007,7 @@ def register(app):
         keeps every screen, the menu just changes to the department he is standing in."""
         session["dept"] = "" if dept in ("all", "") else dept
         return redirect(url_for({"supervisor": "supervisor_home", "accountant": "finance_home",
-                                 "admin": "admin_home", "hr": "hr_home"}.get(dept, "admin_home")))
+                                 "admin": "admin_home", "hr": "hr_home", "ops": "ops_home"}.get(dept, "admin_home")))
 
     @app.route("/admin/enrollments/<int:eid>/plan", methods=["POST"])
     @need("admin")
@@ -1337,7 +1337,7 @@ def register(app):
         return render_template("admin/integrations.html", zoom_ok=zoom.configured(get_db()), zoom_id=get_setting("zoom_account_id"),
                                zoom_client=get_setting("zoom_client_id"), wa_on=get_setting("whatsapp_enabled") == "1")
 
-    ROLE_OPTIONS = ("admin", "teacher", "management", "owner", "supervisor", "accountant")
+    ROLE_OPTIONS = ("admin", "teacher", "management", "owner", "supervisor", "accountant", "ops")
 
     @app.route("/admin/users", methods=["GET", "POST"])
     @need("admin", "management")
