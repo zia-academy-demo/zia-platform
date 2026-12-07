@@ -206,3 +206,11 @@ section[id]{scroll-margin-top:84px}
 .wa-fab:hover,.wa-fab:focus-visible{background:#1ebe5a;color:#fff;text-decoration:none}
 .wa-fab svg{display:block;flex:0 0 auto}
 @media (max-width:600px){.wa-fab{padding:0 14px;font-size:14px;min-height:52px;inset-inline-end:12px}}
+
+/* Hero cards on phones: below 600px the two floating cards stop floating and stack under the
+   headline, so the "your path" card can never sit on top of its own title. */
+@media (max-width:600px){
+  .hero .art{width:100%!important;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:24px}
+  .float{position:static;top:auto;bottom:auto;inset-inline-start:auto;inset-inline-end:auto;width:auto!important;box-shadow:0 10px 24px #00000026}
+  .ladder i{height:10px}
+}
