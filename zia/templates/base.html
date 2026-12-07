@@ -79,7 +79,7 @@
 <div class="pub-wrap">{% block flashbar %}<div style="max-width:1180px;margin:10px auto 0;padding:0 18px">{{ flashes() }}</div>{% endblock %}
 {% block guest %}{% endblock %}</div>
 <footer class="pub-foot"><div class="in"><div><img class="logo-img" style="filter:brightness(0) invert(1)" src="{{ url_for('static', filename='logo.png') }}" alt="Zia Academy"><br>{{ _('Get ready for the world.') }}</div>
-<div>{{ _('Call or WhatsApp') }}: <a href="tel:{{ prices().contact_phone }}" dir="ltr">{{ prices().contact_phone }}</a></div><div>© Zia Academy</div></div></footer>
+<div>{{ _('Call or WhatsApp') }}: <a href="tel:{{ prices().contact_phone }}" dir="ltr">{{ prices().contact_phone }}</a><br>{{ _('Opening hours: every day 10 am to 10 pm, closed Friday.') }}</div><div>© Zia Academy</div></div></footer>
 {% endif %}
 <script src="{{ url_for('static', filename='app.js') }}?v=20261207a"></script>
 <script src="{{ url_for('static', filename='r3.js') }}"></script>

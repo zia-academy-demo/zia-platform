@@ -33,8 +33,25 @@ ADDRESS = {
     "streetAddress": "1 شارع المستشارين، خلف مطعم ماكدونالدز",
     "addressLocality": "المنصورة",
     "addressRegion": "الدقهلية",
+    "postalCode": "35516",
     "addressCountry": "EG",
 }
+
+# The map pin, read off the academy's own Google listing on 2026-12-07 (place id
+# 0x14f79d990ab18c15:0xe568c47e3a038124). The listing carries its own generated code 7650013;
+# 35516 is the Egypt Post code for the university district the pin sits in.
+GEO = {"@type": "GeoCoordinates", "latitude": 31.0346793, "longitude": 31.357644}
+MAP_URL = ("https://www.google.com/maps/place/Zia+Academy/data="
+           "!4m2!3m1!1s0x14f79d990ab18c15:0xe568c47e3a038124")
+
+# The owner's hours, given on 2026-12-07: every day 10:00-22:00, closed Friday. Friday is left out
+# on purpose: a day with no spec is a closed day. (The Google listing still shows Tuesday to 22:30;
+# the owner's word is used here until that is settled.)
+OPENING_HOURS = [
+    {"@type": "OpeningHoursSpecification",
+     "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Saturday"],
+     "opens": "10:00", "closes": "22:00"},
+]
 LANGS = ("ar", "en")
 
 # Endpoints a search engine may index. Everything else (the signed-in platform, uploads, the health
@@ -240,9 +257,9 @@ def _clean(text, limit=320):
 def home_jsonld(lang, landing, phone=None, asset_base=None):
     """Structured data for the home page, built only from facts the page itself states.
 
-    No reviews, ratings, prices or street address: the site publishes none of those, and inventing
-    them is exactly what gets a site penalised. The courses and the FAQ come from the copy already
-    on the page.
+    No reviews, ratings or prices: the site publishes none of those, and inventing them is exactly
+    what gets a site penalised. The courses and the FAQ come from the copy already on the page; the
+    address, pin and hours are the owner's own, as published on his Google listing.
     """
     lang = _lang(lang)
     ar = lang == "ar"
@@ -259,6 +276,9 @@ def home_jsonld(lang, landing, phone=None, asset_base=None):
         "telephone": to_e164(phone),
         "description": meta("index", lang)["description"],
         "address": ADDRESS,
+        "geo": GEO,
+        "hasMap": MAP_URL,
+        "openingHoursSpecification": OPENING_HOURS,
         "areaServed": [
             {"@type": "City", "name": "المنصورة" if ar else "Mansoura"},
             {"@type": "Country", "name": "مصر" if ar else "Egypt"},

@@ -311,6 +311,7 @@ Owner 1 name ||| اسم المالك الأول
 Owner 2 email ||| إيميل المالك التاني
 Owner 2 name ||| اسم المالك التاني
 Owner accounts created. Each owner must change the password at first sign-in. ||| اتعملت حسابات المالكين. كل مالك لازم يغيّر كلمة السر أول مرة يسجل دخول.
+Opening hours: every day 10 am to 10 pm, closed Friday. ||| مواعيد العمل: كل يوم من 10 صباحًا لـ 10 مساءً، والجمعة مغلق
 Paid ||| مدفوع
 Password ||| كلمة السر
 Password changed. ||| اتغيّرت كلمة السر.
