@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><h1>{{ _('Financial statements') }}</h1><a class="btn" href="{{ url_for('finance_home') }}">{{ _('Back') }}</a></div>
+<div class="card"><h3>{{ _('Income statement') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Month') }}</th><th>{{ _('Group payments') }}</th><th>{{ _('Private sessions') }}</th><th>{{ _('Total revenue') }}</th><th>{{ _('Expenses') }}</th><th>{{ _('Net') }}</th></tr></thead><tbody>
+{% for r in series %}<tr><td>{{ r.month }}</td><td>{{ money(r.payments) }}</td><td>{{ money(r.private) }}</td><td>{{ money(r.total_in) }}</td><td>{{ money(r.out) }}</td><td><b>{{ money(r.net) }}</b></td></tr>{% endfor %}</tbody>
+<tfoot><tr><th>{{ _('Total') }}</th><th>{{ money(series|sum(attribute='payments')) }}</th><th>{{ money(series|sum(attribute='private')) }}</th><th>{{ money(series|sum(attribute='total_in')) }}</th><th>{{ money(series|sum(attribute='out')) }}</th><th>{{ money(series|sum(attribute='net')) }}</th></tr></tfoot></table></div></div>
+<div class="card"><h3>{{ _('Cash flow') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Month') }}</th><th>{{ _('In') }}</th><th>{{ _('Out') }}</th><th>{{ _('Net movement') }}</th><th>{{ _('Balance') }}</th></tr></thead><tbody>
+{% for r in series %}<tr><td>{{ r.month }}</td><td>{{ money(r.total_in) }}</td><td>{{ money(r.out) }}</td><td>{{ money(r.net) }}</td><td>{{ money(r.balance) }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="small muted">{{ _('The balance starts from the opening balance') }}: {{ money(opening) }}</p></div>
+<div class="card"><h3>{{ _('Expense analysis') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Type') }}</th>{% for m in months %}<th>{{ m[5:] }}</th>{% endfor %}<th>{{ _('Total') }}</th></tr></thead><tbody>
+{% for name, total, per in cat_rows %}<tr><td>{{ name or _('Uncategorised') }}</td>{% for m in months %}<td>{{ money(per.get(m, 0)) if per.get(m) else '—' }}</td>{% endfor %}<td><b>{{ money(total) }}</b></td></tr>{% else %}<tr><td colspan="14" class="muted">{{ _('No expenses yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

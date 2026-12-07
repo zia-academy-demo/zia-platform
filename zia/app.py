@@ -33,7 +33,7 @@ from .reviews import REVIEWS
 ALLOWED_EXT = {"pdf", "png", "jpg", "jpeg", "mp3", "m4a", "wav", "mp4", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "txt", "zip"}
 PROOF_EXT = {"png", "jpg", "jpeg", "pdf"}
 _LATIN_RUN = re.compile(r"([A-Za-z][A-Za-z0-9'’\-]*(?:[ ,.;:!?][A-Za-z0-9'’\-]+)*)")
-HOME = {"owner": "admin_home", "admin": "admin_home", "teacher": "teacher_groups", "student": "student_course", "management": "management_dashboard", "supervisor": "supervisor_home"}
+HOME = {"owner": "admin_home", "admin": "admin_home", "teacher": "teacher_groups", "student": "student_course", "management": "management_dashboard", "supervisor": "supervisor_home", "accountant": "finance_home"}
 
 
 def create_app(config=None):
@@ -1007,7 +1007,8 @@ def register(app):
             if not e:
                 raise ValueError("Choose a student enrollment.")
             S.add_payment(get_db(), e["student_id"], e["id"], to_int(f.get("amount")), f.get("method", ""), "approved",
-                          clean(f.get("reference"), 80), "", g.user["id"], f.get("paid_at") or None, clean(f.get("note"), 200))
+                          clean(f.get("reference"), 80), "", g.user["id"], f.get("paid_at") or None, clean(f.get("note"), 200),
+                          receipt_no=clean(f.get("receipt_no"), 40), channel="desk")
             audit(g.user["id"], "payment_recorded", str(e["id"]))
             commit()
             flash_(tr(g.lang, "Payment recorded."))
@@ -1307,7 +1308,7 @@ def register(app):
         return render_template("admin/integrations.html", zoom_ok=zoom.configured(get_db()), zoom_id=get_setting("zoom_account_id"),
                                zoom_client=get_setting("zoom_client_id"), wa_on=get_setting("whatsapp_enabled") == "1")
 
-    ROLE_OPTIONS = ("admin", "teacher", "management", "owner", "supervisor")
+    ROLE_OPTIONS = ("admin", "teacher", "management", "owner", "supervisor", "accountant")
 
     @app.route("/admin/users", methods=["GET", "POST"])
     @need("admin", "management")
@@ -1786,7 +1787,7 @@ def register(app):
                     raise ValueError("Attach the transfer screenshot.")
                 lvl = q("SELECT price FROM levels WHERE id=?", (e["level_id"],), one=True)
                 S.add_payment(db, g.user["id"], e["id"], to_int(f.get("amount"), lvl["price"]), f.get("method", ""), "pending",
-                              clean(f.get("reference"), 80), proof)
+                              clean(f.get("reference"), 80), proof, channel="online")
                 commit()
                 flash_(tr(g.lang, "Sent. The academy will review your payment."))
             except ValueError as ex_:
@@ -1804,3 +1805,7 @@ def register(app):
     r3.register_r3(app, SimpleNamespace(need=need, clean=clean, to_int=to_int, flash_=flash_, commit=commit, save_upload=save_upload))
     from . import supervisor
     supervisor.register_supervisor(app, SimpleNamespace(need=need, clean=clean, to_int=to_int, flash_=flash_, commit=commit))
+    from . import export
+    export.register_export(app, SimpleNamespace(need=need))
+    from . import finance
+    finance.register_finance(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean))

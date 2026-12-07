@@ -3,11 +3,11 @@ import os
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 7
+SCHEMA_VERSION = 8
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
-  role TEXT NOT NULL CHECK(role IN ('owner','admin','teacher','student','management','supervisor')),
+  role TEXT NOT NULL CHECK(role IN ('owner','admin','teacher','student','management','supervisor','accountant')),
   password_hash TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, lang TEXT NOT NULL DEFAULT 'ar',
   must_change_password INTEGER DEFAULT 0, supervisor INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL DEFAULT (datetime('now')));
@@ -150,6 +150,10 @@ CREATE TABLE IF NOT EXISTS material_alerts(
   teacher_id INTEGER REFERENCES users(id), group_id INTEGER REFERENCES groups(id) ON DELETE CASCADE,
   step INTEGER NOT NULL, hours REAL DEFAULT 0, kind TEXT NOT NULL DEFAULT 'material',
   created_at TEXT NOT NULL DEFAULT (datetime('now')), UNIQUE(session_id, step, kind));
+CREATE TABLE IF NOT EXISTS expenses(
+  id INTEGER PRIMARY KEY, date TEXT NOT NULL, category TEXT NOT NULL DEFAULT '', description TEXT NOT NULL DEFAULT '',
+  amount INTEGER NOT NULL, method TEXT NOT NULL DEFAULT 'cash', receipt_no TEXT DEFAULT '', vendor TEXT DEFAULT '',
+  note TEXT DEFAULT '', recorded_by INTEGER REFERENCES users(id), created_at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS instructor_ratings(
   id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   teacher_id INTEGER NOT NULL REFERENCES users(id), group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
@@ -193,7 +197,43 @@ def init_schema(db):
         _migrate_6(db)
     if ver < 7:
         _migrate_7(db)
+    if ver < 8:
+        _migrate_8(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
+
+
+def _migrate_8(db):
+    """Schema 8: the accountant role, the receipt number and source on every payment, and the expenses ledger."""
+    row = db.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='users'").fetchone()
+    if row and "accountant" not in (row[0] or ""):
+        db.commit()
+        db.execute("PRAGMA foreign_keys=OFF")
+        try:
+            db.executescript("""
+BEGIN;
+CREATE TABLE users_new(
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
+  role TEXT NOT NULL CHECK(role IN ('owner','admin','teacher','student','management','supervisor','accountant')),
+  password_hash TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, lang TEXT NOT NULL DEFAULT 'ar',
+  must_change_password INTEGER DEFAULT 0, supervisor INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')));
+INSERT INTO users_new(id,name,email,phone,role,password_hash,active,lang,must_change_password,supervisor,created_at)
+  SELECT id,name,email,phone,role,password_hash,active,lang,must_change_password,supervisor,created_at FROM users;
+DROP TABLE users;
+ALTER TABLE users_new RENAME TO users;
+CREATE UNIQUE INDEX IF NOT EXISTS users_phone ON users(phone) WHERE phone!='';
+COMMIT;
+""")
+        finally:
+            db.execute("PRAGMA foreign_keys=ON")
+    for table, col, ddl in (("payments", "receipt_no", "TEXT DEFAULT ''"),
+                            ("payments", "channel", "TEXT NOT NULL DEFAULT 'desk'"),
+                            ("payments", "recorded_by", "INTEGER"),
+                            ("private_sessions", "receipt_no", "TEXT DEFAULT ''")):
+        cols = [r[1] for r in db.execute("PRAGMA table_info(%s)" % table)]
+        if col not in cols:
+            db.execute("ALTER TABLE %s ADD COLUMN %s %s" % (table, col, ddl))
+    db.commit()
 
 
 def _migrate_7(db):

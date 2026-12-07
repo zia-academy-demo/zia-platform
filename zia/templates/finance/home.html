@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><h1>{{ _('Accounts') }}</h1>
+<div class="row gap"><a class="btn" href="{{ url_for('finance_payments') }}">{{ _('Payments and receipts') }}</a><a class="btn" href="{{ url_for('finance_expenses') }}">{{ _('Expenses') }}</a><a class="btn" href="{{ url_for('finance_reports') }}">{{ _('Financial statements') }}</a></div></div>
+<p class="muted">{{ _('Month') }}: {{ month }}</p>
+<div class="stats mini">
+<div class="stat"><span>{{ _('Money in this month') }}</span><b>{{ money(total_in) }}</b><small>{{ payments_n }} {{ _('payments') }} · {{ private_n }} {{ _('private sessions') }}</small></div>
+<div class="stat"><span>{{ _('Money out this month') }}</span><b>{{ money(total_out) }}</b></div>
+<div class="stat"><span>{{ _('Net this month') }}</span><b>{{ money(net) }}</b></div>
+<div class="stat"><span>{{ _('Cash available') }}</span><b>{{ money(cash) }}</b><small>{{ _('opening balance') }}: {{ money(opening) }}</small></div>
+<div class="stat"><span>{{ _('Waiting for review') }}</span><b>{{ money(pending) }}</b><small>{{ pending_n }} {{ _('payments') }}</small></div>
+<div class="stat"><span>{{ _('Payments without a receipt number') }}</span><b>{{ no_receipt }}</b><small><a href="{{ url_for('finance_payments', missing=1) }}">{{ _('Fill them in') }}</a></small></div>
+</div>
+<div class="card"><h3>{{ _('Last six months') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Month') }}</th><th>{{ _('In') }}</th><th>{{ _('Out') }}</th><th>{{ _('Net') }}</th><th>{{ _('Balance') }}</th></tr></thead><tbody>
+{% for r in series %}<tr><td>{{ r.month }}</td><td>{{ money(r.total_in) }}</td><td>{{ money(r.out) }}</td><td>{{ money(r.net) }}</td><td>{{ money(r.balance) }}</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="card"><h3>{{ _('Expenses this month by type') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Type') }}</th><th>{{ _('Items') }}</th><th>{{ _('Total') }}</th></tr></thead><tbody>
+{% for c in cats %}<tr><td>{{ c.category or _('Uncategorised') }}</td><td>{{ c.n }}</td><td>{{ money(c.total) }}</td></tr>{% else %}<tr><td colspan="3" class="muted">{{ _('No expenses this month.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="card"><h3>{{ _('Latest movements') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Date') }}</th><th>{{ _('Direction') }}</th><th>{{ _('What') }}</th><th>{{ _('Method') }}</th><th>{{ _('Receipt') }}</th><th>{{ _('Amount') }}</th></tr></thead><tbody>
+{% for m in movements %}<tr><td>{{ m.d }}</td><td>{% if m.dir=='in' %}{{ _('In') }}{% else %}{{ _('Out') }}{% endif %}</td>
+<td>{% if m.dir=='in' %}{{ m.who }}{{ ' · ' ~ lvl(m.lnum) if m.lnum }}{% else %}{{ m.who }}{% endif %}</td><td>{{ method_ar(m.method) }}</td><td class="en">{{ m.receipt_no or '—' }}</td><td>{{ money(m.a) }}</td></tr>{% else %}<tr><td colspan="6" class="muted">{{ _('Nothing recorded yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+<form method="post" action="{{ url_for('finance_opening') }}" class="card row gap">{{ m.csrf_in() }}<label class="grow">{{ _('Opening balance') }}<input type="number" name="opening_balance" value="{{ opening }}"></label><button class="btn">{{ _('Save') }}</button></form>
+{% endblock %}

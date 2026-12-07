@@ -209,16 +209,18 @@ def promote_waitlist(db, level_id=None):
 
 
 def add_payment(db, student_id, enrollment_id, amount, method, status="approved", reference="", proof="", user_id=None,
-                paid_at=None, note=""):
+                paid_at=None, note="", receipt_no="", channel="desk"):
     if method not in METHODS:
         raise ValueError("Invalid method.")
     amount = int(amount)
     if amount <= 0:
         raise ValueError("Amount must be positive.")
-    pid = ex("""INSERT INTO payments(enrollment_id,student_id,amount,method,status,reference,proof_file,note,paid_at,reviewed_by)
-                VALUES(?,?,?,?,?,?,?,?,?,?)""",
+    pid = ex("""INSERT INTO payments(enrollment_id,student_id,amount,method,status,reference,proof_file,note,paid_at,reviewed_by,
+                                    receipt_no,channel,recorded_by)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
              (enrollment_id, student_id, amount, method, status, reference, proof, note,
-              paid_at or today().isoformat(), user_id if status != "pending" else None), db=db)
+              paid_at or today().isoformat(), user_id if status != "pending" else None,
+              receipt_no, channel, user_id), db=db)
     if status == "approved" and enrollment_id:
         process_enrollment(db, enrollment_id)
     return pid

@@ -798,6 +798,77 @@ Practical notes on learning English, for adults and for parents. ||| ملاحظ�
 Read the article ||| اقرأ المقال
 All articles ||| كل المقالات
 Compare ||| مقارنة
+Finance ||| المالية
+Accountant ||| محاسب
+Statements ||| القوائم المالية
+Expenses ||| المصروفات
+Money in this month ||| الداخل الشهر ده
+Money out this month ||| الخارج الشهر ده
+Net this month ||| الصافي الشهر ده
+Cash available ||| الكاش المتاح
+opening balance ||| الرصيد الافتتاحي
+Opening balance ||| الرصيد الافتتاحي
+Waiting for review ||| مستني المراجعة
+Payments without a receipt number ||| مدفوعات من غير رقم إيصال
+Fill them in ||| كمّلها
+Last six months ||| آخر 6 شهور
+In ||| داخل
+Out ||| خارج
+Net ||| الصافي
+Balance ||| الرصيد
+Expenses this month by type ||| مصروفات الشهر بالنوع
+Type ||| النوع
+Items ||| عدد
+Total ||| الإجمالي
+Uncategorised ||| من غير نوع
+No expenses this month. ||| مفيش مصروفات الشهر ده.
+Latest movements ||| آخر الحركات
+Direction ||| الاتجاه
+What ||| إيه
+Receipt ||| الإيصال
+Nothing recorded yet. ||| لسه مفيش حاجة متسجلة.
+Record an expense ||| سجّل مصروف
+Description ||| البيان
+Vendor ||| الجهة
+Recorded by ||| سجله
+Delete ||| امسح
+Delete this expense? ||| تمسح المصروف ده؟
+Financial statements ||| القوائم المالية
+Income statement ||| قائمة الدخل
+Group payments ||| مدفوعات المجموعات
+Private sessions ||| الجلسات الفردية
+Total revenue ||| إجمالي الإيراد
+Revenue ||| الإيراد
+Cash flow ||| التدفق النقدي
+Net movement ||| صافي الحركة
+Expense analysis ||| تحليل المصروفات
+No expenses yet. ||| لسه مفيش مصروفات.
+Payments and receipts ||| المدفوعات والإيصالات
+Record a payment at the desk ||| سجّل دفعة في الاستقبال
+Without a receipt number ||| من غير رقم إيصال
+Source ||| المصدر
+Online ||| أونلاين
+Online registration ||| تسجيل أونلاين
+At the desk ||| في الاستقبال
+Receipt number ||| رقم الإيصال
+The number on the paper receipt ||| الرقم اللي على إيصال الورق
+Number ||| الرقم
+Approved total ||| إجمالي المقبول
+Every payment lands here whatever its source: recorded at the desk by the admin, paid online by the student, or a registration done online. The receipt number is the one written on the paper receipt. ||| كل دفعة بتوصل هنا مهما كان مصدرها: مسجلة في الاستقبال أو دافعها الطالب أونلاين أو تسجيل أونلاين. رقم الإيصال هو اللي مكتوب على إيصال الورق.
+The balance starts from the opening balance ||| الرصيد بيبدأ من الرصيد الافتتاحي
+payments ||| دفعة
+private sessions ||| جلسة فردية
+Month ||| الشهر
+Nothing recorded yet ||| لسه مفيش حاجة متسجلة
+Backup ||| نسخة من البيانات
+Download the Excel file ||| نزّل ملف الإكسل
+Every table on the platform in one Excel file, one sheet per area, with readable names and dates. Take a copy whenever you like - nothing is changed by downloading. ||| كل بيانات المنصة في ملف إكسل واحد، كل جزء في ورقة لوحده، بأسماء وتواريخ واضحة. نزّل نسخة وقت ما تحب، التنزيل مش بيغير حاجة.
+Sheets ||| الأوراق
+Rows ||| الصفوف
+Generated ||| اتولد في
+What is inside ||| اللي جوه الملف
+Sheet ||| الورقة
+The file is built from the live data at the moment you press download. ||| الملف بيتبني من البيانات الحقيقية لحظة ما تدوس تنزيل.
 Also a supervisor ||| مشرف كمان
 Attendance marked ||| الحضور متسجل
 Supervision ||| الإشراف

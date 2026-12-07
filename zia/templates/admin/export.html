@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><h1>{{ _('Backup') }}</h1><a class="btn primary" href="{{ url_for('admin_export_xlsx') }}">⬇ {{ _('Download the Excel file') }}</a></div>
+<p class="muted">{{ _('Every table on the platform in one Excel file, one sheet per area, with readable names and dates. Take a copy whenever you like - nothing is changed by downloading.') }}</p>
+<div class="stats mini">
+<div class="stat"><span>{{ _('Sheets') }}</span><b>{{ sheets|length }}</b></div>
+<div class="stat"><span>{{ _('Rows') }}</span><b>{{ total }}</b></div>
+<div class="stat"><span>{{ _('Generated') }}</span><b style="font-size:16px">{{ now.strftime('%Y-%m-%d %H:%M') }}</b></div>
+</div>
+<div class="card"><h3>{{ _('What is inside') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Sheet') }}</th><th>{{ _('Rows') }}</th></tr></thead><tbody>
+{% for name, n in sheets %}<tr><td>{{ name }}</td><td>{{ n }}</td></tr>{% endfor %}
+</tbody></table></div></div>
+<p class="small muted">{{ _('The file is built from the live data at the moment you press download.') }}</p>
+{% endblock %}
