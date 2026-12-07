@@ -10,7 +10,7 @@ from .i18n import tr
 
 DAYS = 90
 ALERT_DAYS = 7                                  # the alerts panel looks this far back
-ALERT_ROLES = "admin,management,supervisor"   # who is on the material escalation chain, in this order
+ALERT_ROLES = "owner,admin,management,supervisor"   # who is on the material escalation chain; a person can be swapped by changing their role
 ROLE_CHOICES = ("owner", "admin", "management", "supervisor")
 STEP_HOURS = "2,6,12"                          # first alerts after a lecture ends
 STEP_REPEAT = "12"                             # then every 12 hours until the material is up
