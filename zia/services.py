@@ -392,6 +392,36 @@ def installments_for(db, eid):
     return out
 
 
+def installments_map(db, eids, money=None):
+    """installments_for for a whole page at once: one query for the installments and the batched money, instead of
+    two queries per row."""
+    eids = sorted({int(e) for e in eids if e})
+    if not eids:
+        return {}
+    marks = ",".join("?" * len(eids))
+    rows = q("SELECT * FROM installments WHERE enrollment_id IN (%s) ORDER BY enrollment_id, position" % marks,
+             tuple(eids), db=db)
+    money = money if money is not None else enrollment_money_map(db, eids)
+    t = today().isoformat()
+    out = {e: [] for e in eids}
+    cum = {e: 0 for e in eids}
+    for r in rows:
+        eid = r["enrollment_id"]
+        paid = money.get(eid, {}).get("paid", 0)
+        before = cum.get(eid, 0)
+        cum[eid] = before + r["amount"]
+        covered = max(0, min(r["amount"], paid - before))
+        if covered >= r["amount"]:
+            state = "paid"
+        elif r["due_date"] < t:
+            state = "late"
+        else:
+            state = "due"
+        out.setdefault(eid, []).append(dict(r, paid_part=covered, left=r["amount"] - covered, state=state,
+                                            days_late=(parse_date(t) - parse_date(r["due_date"])).days if state == "late" else 0))
+    return out
+
+
 def plan_installments(db, eid, parts=1, first_due=None):
     """Split what is still owed into equal installments, one every 30 days from the first due date."""
     m = enrollment_money(db, eid)
@@ -464,12 +494,14 @@ def receivables(db, only="all"):
                 LEFT JOIN groups g ON g.id=e.group_id
                 WHERE e.status IN ('active','pending_payment','waitlist')""", db=db)
     out = []
+    mm = enrollment_money_map(db, [r["eid"] for r in rows])
+    im = installments_map(db, [r["eid"] for r in rows], mm)
     for r in rows:
         net = max(0, (r["price"] or 0) - (r["discount"] or 0))
         bal = max(0, net - (r["paid"] or 0))
         if bal <= 0:
             continue
-        inst = installments_for(db, r["eid"])
+        inst = im.get(r["eid"], [])
         open_inst = [i for i in inst if i["state"] in ("late", "due")]
         late = [i for i in open_inst if i["state"] == "late"]
         days = max([i["days_late"] for i in late], default=0)
