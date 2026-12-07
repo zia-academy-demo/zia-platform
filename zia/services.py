@@ -348,9 +348,7 @@ def credit_balance(db, student_id):
 
 def refund(db, student_id, enrollment_id, amount, kind, method, reason, user_id=None, day=None):
     """Money back to the student, or kept as credit with the academy. Either way it comes off what he has paid."""
-    amount = int(amount)
-    if amount <= 0:
-        raise ValueError("Enter the amount.")
+    amount = check_money(amount)
     if kind not in ("cash", "credit"):
         raise ValueError("Choose cash or credit.")
     if method not in METHODS:
@@ -450,8 +448,8 @@ def set_enrollment_plan(db, eid, levels_n=1, price=None, discount=0, parts=1, fi
         raise ValueError("This enrollment does not exist.")
     levels_n = max(1, min(3, int(levels_n or 1)))
     auto = level_price(db, e["level_id"], levels_n)
-    total = int(price or 0) or auto
-    disc = max(0, int(discount or 0))
+    total = check_money(price, allow_zero=True) or auto
+    disc = check_money(discount, allow_zero=True)
     if disc and not (reason or "").strip():
         raise ValueError("Write the reason for the discount.")
     approver, approved_at = None, ""
@@ -631,13 +629,29 @@ def promote_waitlist(db, level_id=None):
     return n
 
 
+MAX_MONEY = 1000000   # one payment, refund, expense or price above a million EGP is a typo, not money
+
+
+def check_money(value, allow_zero=False):
+    """Every money field goes through here: a whole number, not negative, not absurd. Returns the number."""
+    try:
+        n = int(str(value).strip())
+    except (TypeError, ValueError):
+        raise ValueError("Enter a number.")
+    if n < 0:
+        raise ValueError("The amount cannot be negative.")
+    if n == 0 and not allow_zero:
+        raise ValueError("Enter an amount.")
+    if n > MAX_MONEY:
+        raise ValueError("That amount is too large. The most this field accepts is 1,000,000.")
+    return n
+
+
 def add_payment(db, student_id, enrollment_id, amount, method, status="approved", reference="", proof="", user_id=None,
                 paid_at=None, note="", receipt_no="", channel="desk"):
     if method not in METHODS:
         raise ValueError("Invalid method.")
-    amount = int(amount)
-    if amount <= 0:
-        raise ValueError("Amount must be positive.")
+    amount = check_money(amount)
     pid = ex("""INSERT INTO payments(enrollment_id,student_id,amount,method,status,reference,proof_file,note,paid_at,reviewed_by,
                                     receipt_no,channel,recorded_by)
                 VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",

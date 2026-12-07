@@ -48,7 +48,7 @@ def create_app(config=None):
         DATABASE=os.path.join(data_dir, "zia.db"),
         UPLOAD_DIR=os.path.join(data_dir, "uploads"),
         MAX_CONTENT_LENGTH=15 * 1024 * 1024,
-        SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
+        SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_SECURE=True,
         PERMANENT_SESSION_LIFETIME=timedelta(hours=12),
         SCHEDULER=os.environ.get("ZIA_SCHEDULER", "1") == "1",
         CHECKS_ON_REQUEST=os.environ.get("ZIA_CHECKS_ON_REQUEST", "1") == "1",
@@ -56,6 +56,8 @@ def create_app(config=None):
     )
     if config:
         app.config.update(config)
+    if app.config.get("TESTING"):   # the test client speaks plain http, so the Secure flag would drop its cookie
+        app.config["SESSION_COOKIE_SECURE"] = False
     os.makedirs(app.config["UPLOAD_DIR"], exist_ok=True)
     keyfile = os.path.join(os.path.dirname(app.config["DATABASE"]), "secret.key")
     if not app.config.get("SECRET_KEY"):
@@ -191,6 +193,12 @@ def register(app):
                 session["csrf"] = secrets.token_hex(16)
             return session["csrf"]
 
+        def once():
+            """A one-time token for a money form, so a double click cannot record the same payment twice."""
+            tok = secrets.token_urlsafe(9)
+            session["_once"] = (session.get("_once") or [])[-25:] + [tok]
+            return tok
+
         def day(i):
             return DAY_AR[int(i)] if lang == "ar" else S.DAYS[int(i)]
 
@@ -234,7 +242,7 @@ def register(app):
                     meta_title=info["title"], meta_description=info["description"],
                     robots_meta=seo.robots_meta(), asset_base=request.url_root.rstrip("/"),
                     canonical=canon, alternates=seo.alternates(request.path) if canon else [], ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
-                    me=g.get("user"), who=who, wa_link=S.wa_link, money=lambda v: "{:,}".format(int(v or 0)), today=S.today().isoformat())
+                    me=g.get("user"), who=who, once=once, wa_link=S.wa_link, money=lambda v: "{:,}".format(int(v or 0)), today=S.today().isoformat())
 
     @app.template_global()
     def para(text):
@@ -267,10 +275,14 @@ def register(app):
     def e413(e):
         return render_template("error.html", code=413, msg="File too large (max 15 MB)."), 413
 
+    # The owner runs the academy, so he holds every staff role. Teacher and student pages are personas, not
+    # permissions, so he does not inherit those.
+    OWNER_INHERITS = {"admin", "management", "ops", "supervisor", "accountant", "hr"}
+
     def need(*roles):
         roles = set(roles)
-        if "admin" in roles:
-            roles.add("owner")  # owners can do everything an admin can
+        if roles & OWNER_INHERITS:
+            roles.add("owner")
 
         def deco(fn):
             @wraps(fn)
@@ -333,6 +345,15 @@ def register(app):
         name = "%s-%s-%s" % (prefix, secrets.token_hex(6), secure_filename(f.filename) or "file." + ext)
         f.save(os.path.join(app.config["UPLOAD_DIR"], name))
         return name
+
+    def claim_once(tok):
+        """True the first time a money form's token is used, False on a repeat submit."""
+        lst = session.get("_once") or []
+        if not tok or tok not in lst:
+            return False
+        lst.remove(tok)
+        session["_once"] = lst
+        return True
 
     def commit():
         get_db().commit()
@@ -1166,6 +1187,9 @@ def register(app):
     @need("admin")
     def admin_payment_new():
         f = request.form
+        if not claim_once(f.get("_once")):
+            flash_(tr(g.lang, "This payment was already recorded."), "err")
+            return redirect(url_for("admin_payments"))
         e = q("SELECT * FROM enrollments WHERE id=?", (to_int(f.get("eid")),), one=True)
         try:
             if not e:
@@ -1185,6 +1209,9 @@ def register(app):
     @need("admin", "management", "ops")
     def admin_refund_new():
         f = request.form
+        if not claim_once(f.get("_once")):
+            flash_(tr(g.lang, "This refund was already recorded."), "err")
+            return redirect(url_for("admin_payments"))
         sid = to_int(f.get("sid"))
         eid = to_int(f.get("eid")) or None
         try:

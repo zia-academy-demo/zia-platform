@@ -217,8 +217,8 @@ def register_finance(app, ns):
             act = f.get("action")
             if act == "new":
                 try:
-                    amount = to_int(f.get("amount"))
-                    if amount <= 0 or not f.get("date") or not clean(f.get("description")):
+                    amount = S.check_money(f.get("amount"))
+                    if not f.get("date") or not clean(f.get("description")):
                         raise ValueError("Date, description and an amount are required.")
                     ex("""INSERT INTO expenses(date,category,description,amount,method,receipt_no,vendor,note,recorded_by)
                           VALUES(?,?,?,?,?,?,?,?,?)""",

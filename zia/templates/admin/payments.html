@@ -9,7 +9,7 @@
 {% if p.status=='pending' %}<form method="post" action="{{ url_for('admin_payment_review', pid=p.id, act='approve') }}">{{ m.csrf_in() }}<button class="btn small primary">{{ _('Approve') }}</button></form><form method="post" action="{{ url_for('admin_payment_review', pid=p.id, act='reject') }}" data-confirm="{{ _('Reject this payment?') }}">{{ m.csrf_in() }}<button class="btn small danger">{{ _('Reject') }}</button></form>{% endif %}</td></tr>
 {% else %}<tr><td colspan="9" class="muted">{{ _('No payments.') }}</td></tr>{% endfor %}</tbody></table></div></div>
 {% call m.modal('newp', _('Record payment')) %}
-<form method="post" action="{{ url_for('admin_payment_new') }}" class="stack">{{ m.csrf_in() }}
+<form method="post" action="{{ url_for('admin_payment_new') }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="_once" value="{{ once() }}">
 <label>{{ _('Student and level') }}<select name="eid" required>{% for o in opts %}<option value="{{ o.eid }}">{{ o.name }} · {{ lvl(o.lnum) }} · {{ money(o.price) }} EGP</option>{% endfor %}</select></label>
 <div class="grid2"><label>{{ _('Amount') }} (EGP)<input type="number" name="amount" min="1" required></label>
 <label>{{ _('Method') }}<select name="method"><option value="cash">{{ _('Cash') }}</option><option value="instapay">InstaPay</option><option value="wallet">{{ _('Wallet') }}</option></select></label></div>
