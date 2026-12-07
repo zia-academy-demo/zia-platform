@@ -200,7 +200,11 @@ def register(app):
             return Markup('<span class="who" style="color:%s">%s</span>' % (c, escape(n)))
 
         def unread():
-            return S.unread_count(get_db(), g.user["id"]) if g.get("user") else 0
+            if not g.get("user"):
+                return 0
+            if getattr(g, "_unread", None) is None:
+                g._unread = S.unread_count(get_db(), g.user["id"])
+            return g._unread
 
         def days_text(s):
             return " + ".join(day(d) for d in S.parse_days(s))
@@ -670,11 +674,10 @@ def register(app):
         return rows
 
     def instructor_rows():
-        rows = []
-        for t in q("SELECT id, name FROM users WHERE role='teacher' AND active=1 ORDER BY name"):
-            c = q("SELECT COUNT(*) c FROM groups WHERE teacher_id=? AND status IN ('forming','active')", (t["id"],), one=True)["c"]
-            rows.append(dict(id=t["id"], name=t["name"], groups=c))
-        return rows
+        counts = {r["teacher_id"]: r["c"] for r in q("""SELECT teacher_id, COUNT(*) c FROM groups
+                                                       WHERE status IN ('forming','active') GROUP BY teacher_id""")}
+        return [dict(id=t["id"], name=t["name"], groups=counts.get(t["id"], 0))
+                for t in q("SELECT id, name FROM users WHERE role='teacher' AND active=1 ORDER BY name")]
 
     @app.route("/admin")
     @need("admin")
@@ -683,6 +686,9 @@ def register(app):
         today = S.today().isoformat()
         tomorrow = (S.today() + timedelta(days=1)).isoformat()
         # the three journey counts in one indexed pass over audit instead of three scans with date() on the column
+        # the three pipeline counts in one pass instead of three
+        pipe = {r["stage"]: r["c"] for r in q("""SELECT stage, COUNT(*) c FROM students
+                     WHERE status='active' AND stage IN ('registered','tested','interviewed') GROUP BY stage""")}
         jour = {r["action"]: r["c"] for r in q("""SELECT action, COUNT(DISTINCT user_id) c FROM audit
                      WHERE action IN ('viewed_course','placement_started','placement_done') AND at>=? AND at<?
                      GROUP BY action""", (today, tomorrow))}
@@ -691,9 +697,9 @@ def register(app):
             groups=one("SELECT COUNT(*) c FROM groups WHERE status IN ('forming','active')"),
             instructors=one("SELECT COUNT(*) c FROM users WHERE role='teacher' AND active=1"),
             in_groups=one("SELECT COUNT(DISTINCT student_id) c FROM enrollments WHERE status='active'"),
-            to_test=one("SELECT COUNT(*) c FROM students WHERE stage='registered' AND status='active'"),
-            to_chat=one("SELECT COUNT(*) c FROM students WHERE stage='tested' AND status='active'"),
-            to_group=one("SELECT COUNT(*) c FROM students WHERE stage='interviewed' AND status='active'"),
+            to_test=pipe.get("registered", 0),
+            to_chat=pipe.get("tested", 0),
+            to_group=pipe.get("interviewed", 0),
             absences=one("SELECT COUNT(*) c FROM attendance WHERE status='absent' AND marked_at>=datetime('now','-1 day')"),
             meetings=one("SELECT COUNT(*) c FROM intro_requests WHERE status IN ('requested','assigned')"),
             pending_pay=one("SELECT COUNT(*) c FROM payments WHERE status='pending'"),
@@ -955,9 +961,11 @@ def register(app):
         if not u:
             abort(404)
         enr = []
-        for e in q("SELECT e.*, l.number lnum, l.price, g.name gname FROM enrollments e JOIN levels l ON l.id=e.level_id LEFT JOIN groups g ON g.id=e.group_id WHERE e.student_id=? ORDER BY e.id DESC", (sid,)):
+        enr_rows = q("SELECT e.*, l.number lnum, l.price, g.name gname FROM enrollments e JOIN levels l ON l.id=e.level_id LEFT JOIN groups g ON g.id=e.group_id WHERE e.student_id=? ORDER BY e.id DESC", (sid,))
+        pay_states = S.payment_states(db, [r["id"] for r in enr_rows])
+        for e in enr_rows:
             d = dict(e)
-            d["pay"] = S.payment_state(db, e["id"])
+            d["pay"] = pay_states.get(e["id"], "unpaid")
             d["money"] = S.enrollment_money(db, e["id"])
             d["inst"] = S.installments_for(db, e["id"])
             d["att"] = S.attendance_stats(db, sid, e["group_id"]) if e["group_id"] else None

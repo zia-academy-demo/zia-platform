@@ -539,6 +539,29 @@ def payment_state(db, eid):
     return "pending" if p else "unpaid"
 
 
+def payment_states(db, eids):
+    """payment_state for a whole page in three queries: a student page used to ask three questions per enrollment."""
+    eids = sorted({int(e) for e in eids if e})
+    if not eids:
+        return {}
+    marks = ",".join("?" * len(eids))
+    args = tuple(eids)
+    prices = {r["id"]: (r["price"] or 0) for r in q("""SELECT e.id, l.price FROM enrollments e
+                                                      LEFT JOIN levels l ON l.id=e.level_id WHERE e.id IN (%s)""" % marks, args, db=db)}
+    paid = {r["enrollment_id"]: r["s"] for r in q("""SELECT enrollment_id, COALESCE(SUM(amount),0) s FROM payments
+                                                     WHERE status='approved' AND enrollment_id IN (%s) GROUP BY enrollment_id""" % marks, args, db=db)}
+    pending = {r["enrollment_id"] for r in q("SELECT DISTINCT enrollment_id FROM payments WHERE status='pending' AND enrollment_id IN (%s)" % marks, args, db=db)}
+    out = {}
+    for eid in eids:
+        price = prices.get(eid, 0)
+        s = paid.get(eid, 0)
+        if s >= price and price >= 0 and (s > 0 or price == 0):
+            out[eid] = "paid"
+        else:
+            out[eid] = "pending" if eid in pending else "unpaid"
+    return out
+
+
 def enroll(db, student_id, level_id, created_by=None):
     """Registrations record who entered them, so "what each person did today" is complete."""
     ex_ = q("SELECT id FROM enrollments WHERE student_id=? AND level_id=? AND status IN ('pending_payment','waitlist','active')",
