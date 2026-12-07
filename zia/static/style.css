@@ -201,6 +201,11 @@ section[id]{scroll-margin-top:84px}
 .course-grid .course h2 a{color:inherit}
 .course-grid .course .ex{color:#4a3340;margin:0 0 12px;font-size:15.5px;line-height:1.75}
 .course-grid .course .more{font-weight:700;font-size:14.5px;margin:10px 0 0}
+.course-grid .course-wide{grid-column:1/-1}
+.levels-in{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+.levels-in h4{margin:0 0 12px;color:var(--p2);font-family:Cairo;font-size:17px;letter-spacing:.2px}
+.levels-in .stages{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+@media (max-width:600px){.levels-in .stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* WhatsApp button: fixed to the phone screen, on the reader's end side so it flips with the language. */
 .wa-fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:#25d366;color:#fff;font-family:Cairo,system-ui,sans-serif;font-weight:700;font-size:15px;line-height:1;text-decoration:none;box-shadow:0 6px 18px rgba(37,20,28,.28)}

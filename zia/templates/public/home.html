@@ -19,8 +19,10 @@
 
 <section class="sec tint" id="courses"><div class="wrap"><h2>{{ L.courses.title }}</h2><p class="sub">{{ L.courses.subtitle }}</p>
 <p class="lead2">{{ L.courses.body }}</p>
-<div class="course-grid">{% for c in L.courses['items'] %}<article class="course"><h3>{{ c.title }}</h3><p class="tg">{{ c.tagline }}</p>
-{% for p in c.body %}<p>{{ p }}</p>{% endfor %}</article>{% endfor %}</div></div></section>
+<div class="course-grid">{% for c in L.courses['items'] %}<article class="course{% if loop.first %} course-wide{% endif %}"><h3>{{ c.title }}</h3><p class="tg">{{ c.tagline }}</p>
+{% for p in c.body %}<p>{{ p }}</p>{% endfor %}{% if loop.first %}
+<div class="levels-in" id="levels"><h4>{{ _('One clear roadmap') }}</h4>
+<div class="stages">{% for name, nums in stages %}<div class="stg"><b>{{ name }}</b><div class="subs">{% for l in levels if l.number in nums %}<span>{{ l.name_en.replace(name ~ ' ', '') if nums|length > 1 else l.name_en }}</span>{% endfor %}</div></div>{% endfor %}</div></div>{% endif %}</article>{% endfor %}</div></div></section>
 
 <section class="sec" id="why"><h2>{{ L.why.title }}</h2><p class="sub">{{ L.why.subtitle }}</p>
 <div class="fgrid">{% for w in L.why['items'] %}<div class="fc"><h3>{{ w.title }}</h3><p>{{ w.body }}</p></div>{% endfor %}</div></section>
@@ -29,8 +31,6 @@
 <div class="vm-card"><h2>{{ L.vision.title }}</h2><p>{{ L.vision.body }}</p></div>
 <div class="vm-card"><h2>{{ L.mission.title }}</h2><p>{{ L.mission.body }}</p></div></div></section>
 
-<section class="sec" id="levels"><h2>{{ _('One clear roadmap') }}</h2>
-<div class="stages">{% for name, nums in stages %}<div class="stg"><b>{{ name }}</b><div class="subs">{% for l in levels if l.number in nums %}<span>{{ l.name_en.replace(name ~ ' ', '') if nums|length > 1 else l.name_en }}</span>{% endfor %}</div></div>{% endfor %}</div></section>
 
 <section class="sec tint" id="how"><div class="wrap"><h2>{{ L.how.title }}</h2><p class="sub">{{ L.how.subtitle }}</p>
 <p class="lead2">{{ L.how.body }}</p>
