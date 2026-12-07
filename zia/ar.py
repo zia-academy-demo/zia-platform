@@ -1,6 +1,15 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
+The reason for the discount ||| سبب الخصم
+Scholarship, a brother, a special case ||| منحة، أخوه، حالة خاصة
+Write the reason for the discount. ||| اكتب سبب الخصم.
+Waiting for approval ||| مستني موافقة
+Approve it ||| وافق عليه
+Approved ||| متوافق عليه
+The discount is approved. ||| الخصم اتوافق عليه.
+There is no discount on this enrollment. ||| مفيش خصم على التسجيل ده.
+Credit ||| رصيد
 Refunds and credit ||| المرتجعات والرصيد
 Credit with the academy ||| رصيد عند الأكاديمية
 Cash back or credit ||| كاش أو رصيد

@@ -1030,11 +1030,27 @@ def register(app):
         f = request.form
         try:
             S.set_enrollment_plan(get_db(), eid, to_int(f.get("levels"), 1), to_int(f.get("price")), to_int(f.get("discount"), 0),
-                                  to_int(f.get("parts"), 1), f.get("first_due") or None)
+                                  to_int(f.get("parts"), 1), f.get("first_due") or None,
+                                  reason=clean(f.get("discount_reason"), 200), user=dict(g.user))
             audit(g.user["id"], "enrollment_plan", "%s levels=%s price=%s parts=%s" % (eid, f.get("levels"), f.get("price"), f.get("parts")))
             commit()
             flash_(tr(g.lang, "The plan is saved."))
         except (ValueError, TypeError) as ex_:
+            get_db().rollback()
+            flash_(tr(g.lang, str(ex_)), "err")
+        return redirect(url_for("admin_student", sid=e["student_id"]))
+
+    @app.route("/admin/enrollments/<int:eid>/approve-discount", methods=["POST"])
+    @need("owner", "management")
+    def admin_approve_discount(eid):
+        e = q("SELECT * FROM enrollments WHERE id=?", (eid,), one=True)
+        if not e:
+            abort(404)
+        try:
+            S.approve_discount(get_db(), eid, g.user["id"])
+            commit()
+            flash_(tr(g.lang, "The discount is approved."))
+        except ValueError as ex_:
             get_db().rollback()
             flash_(tr(g.lang, str(ex_)), "err")
         return redirect(url_for("admin_student", sid=e["student_id"]))

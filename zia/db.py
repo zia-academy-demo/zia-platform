@@ -3,7 +3,7 @@ import os
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 18
+SCHEMA_VERSION = 19
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -243,7 +243,20 @@ def init_schema(db):
         _migrate_17(db)
     if ver < 18:
         _migrate_18(db)
+    if ver < 19:
+        _migrate_19(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
+    db.commit()
+
+
+def _migrate_19(db):
+    """Schema 19: a discount carries its reason and the person who approved it, so a scholarship is never a number
+    nobody can explain."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(enrollments)")]
+    for col, ddl in (("discount_reason", "TEXT DEFAULT ''"), ("discount_approved_by", "INTEGER"),
+                     ("discount_approved_at", "TEXT DEFAULT ''")):
+        if col not in cols:
+            db.execute("ALTER TABLE enrollments ADD COLUMN %s %s" % (col, ddl))
     db.commit()
 
 

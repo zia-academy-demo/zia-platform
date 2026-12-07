@@ -366,16 +366,44 @@ def plan_installments(db, eid, parts=1, first_due=None):
     return installments_for(db, eid)
 
 
-def set_enrollment_plan(db, eid, levels_n=1, price=None, discount=0, parts=1, first_due=None):
+APPROVERS = ("owner", "management")
+
+
+def set_enrollment_plan(db, eid, levels_n=1, price=None, discount=0, parts=1, first_due=None,
+                        reason="", user=None):
+    """A discount needs a reason, and only the owner or management approves it. Anyone else's discount waits."""
     e = q("SELECT * FROM enrollments WHERE id=?", (eid,), one=True, db=db)
     if not e:
         raise ValueError("This enrollment does not exist.")
     levels_n = max(1, min(3, int(levels_n or 1)))
     auto = level_price(db, e["level_id"], levels_n)
     total = int(price or 0) or auto
-    ex("UPDATE enrollments SET package_levels=?, price=?, discount=? WHERE id=?",
-       (levels_n, total, max(0, int(discount or 0)), eid), db=db)
+    disc = max(0, int(discount or 0))
+    if disc and not (reason or "").strip():
+        raise ValueError("Write the reason for the discount.")
+    approver, approved_at = None, ""
+    role = (user or {}).get("role") if isinstance(user, dict) else None
+    if disc and role in APPROVERS:
+        approver, approved_at = (user or {}).get("id"), now()
+    ex("""UPDATE enrollments SET package_levels=?, price=?, discount=?, discount_reason=?,
+          discount_approved_by=?, discount_approved_at=? WHERE id=?""",
+       (levels_n, total, disc, (reason or "").strip(), approver, approved_at, eid), db=db)
+    from .db import audit
+    if disc:
+        audit((user or {}).get("id") if isinstance(user, dict) else None, "discount_set",
+              "%s %s %s %s" % (eid, disc, "approved" if approver else "waiting", (reason or "").strip()), db=db)
     return plan_installments(db, eid, parts, first_due)
+
+
+def approve_discount(db, eid, user_id):
+    e = q("SELECT * FROM enrollments WHERE id=?", (eid,), one=True, db=db)
+    if not e:
+        raise ValueError("This enrollment does not exist.")
+    if not (e["discount"] or 0):
+        raise ValueError("There is no discount on this enrollment.")
+    ex("UPDATE enrollments SET discount_approved_by=?, discount_approved_at=? WHERE id=?", (user_id, now(), eid), db=db)
+    from .db import audit
+    audit(user_id, "discount_approved", "%s %s" % (eid, e["discount"]), db=db)
 
 
 def balance_of_student(db, student_id):
