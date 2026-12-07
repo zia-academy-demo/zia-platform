@@ -48,9 +48,9 @@ def minutes_late(session):
         return 0
 
 
-def stats(db, uid, month):
-    sess = q("""SELECT s.* FROM sessions s JOIN groups g ON g.id=s.group_id
-                WHERE g.teacher_id=? AND substr(s.date,1,7)=? ORDER BY s.date""", (uid, month), db=db)
+def _stats_of(sess, priv, materials, tasks, postponements, cancellations, entered, ev):
+    """The figures for one person, from data already fetched. One place computes them, whether it is one person or
+    the whole team."""
     held = [s for s in sess if s["status"] == "held"]
     group_hours = sum((hours_between(s["start_time"], s["end_time"]) or GROUP_HOURS) for s in held)
     late = 0
@@ -60,9 +60,25 @@ def stats(db, uid, month):
         if m > 10:
             late += 1
             late_minutes += m
-    priv = [p for p in q("SELECT * FROM private_sessions WHERE teacher_id=? AND substr(date,1,7)=?", (uid, month), db=db)
-            if (p["status"] or "scheduled") != "cancelled"]
+    priv = [p for p in priv if (p["status"] or "scheduled") != "cancelled"]
     private_hours = sum((hours_between(p["start_time"], p["end_time"]) or PRIVATE_HOURS) for p in priv)
+    manual = int(ev["score"]) if ev else 0
+    penalty = 5 * postponements + 8 * cancellations + min(15, late)
+    if held and (tasks / max(1, len(held))) < 0.7:
+        penalty += 10
+    commitment = max(0, 100 - penalty)
+    return dict(sessions=len(held), private=len(priv), group_hours=round(group_hours, 2),
+                private_hours=round(private_hours, 2), hours=round(group_hours + private_hours, 2),
+                late=late, late_minutes=late_minutes, materials=materials, tasks=tasks,
+                postponements=postponements, cancellations=cancellations, attendance_entered=entered,
+                manual=manual, commitment=commitment, total=commitment + manual,
+                eval_note=(ev["note"] if ev else ""))
+
+
+def stats(db, uid, month):
+    sess = q("""SELECT s.* FROM sessions s JOIN groups g ON g.id=s.group_id
+                WHERE g.teacher_id=? AND substr(s.date,1,7)=? ORDER BY s.date""", (uid, month), db=db)
+    priv = q("SELECT * FROM private_sessions WHERE teacher_id=? AND substr(date,1,7)=?", (uid, month), db=db)
     materials = q("SELECT COUNT(*) c FROM materials WHERE uploaded_by=? AND substr(created_at,1,7)=?", (uid, month), one=True, db=db)["c"]
     tasks = q("""SELECT COUNT(*) c FROM session_material sm JOIN sessions s ON s.id=sm.session_id
                  JOIN groups g ON g.id=s.group_id WHERE g.teacher_id=? AND sm.task_released=1 AND substr(s.date,1,7)=?""",
@@ -75,17 +91,40 @@ def stats(db, uid, month):
     entered = q("""SELECT COUNT(*) c FROM attendance a JOIN sessions s ON s.id=a.session_id
                    WHERE a.marked_by=? AND substr(s.date,1,7)=?""", (uid, month), one=True, db=db)["c"]
     ev = q("SELECT * FROM hr_evaluations WHERE user_id=? AND month=?", (uid, month), one=True, db=db)
-    manual = int(ev["score"]) if ev else 0
-    penalty = 5 * postponements + 8 * cancellations + min(15, late)
-    if held and (tasks / max(1, len(held))) < 0.7:
-        penalty += 10
-    commitment = max(0, 100 - penalty)
-    return dict(sessions=len(held), private=len(priv), group_hours=round(group_hours, 2),
-                private_hours=round(private_hours, 2), hours=round(group_hours + private_hours, 2),
-                late=late, late_minutes=late_minutes, materials=materials, tasks=tasks,
-                postponements=postponements, cancellations=cancellations, attendance_entered=entered,
-                manual=manual, commitment=commitment, total=commitment + manual,
-                eval_note=(ev["note"] if ev else ""))
+    return _stats_of(sess, priv, materials, tasks, postponements, cancellations, entered, ev)
+
+
+def stats_map(db, uids, month):
+    """stats() for a whole team in eight queries instead of seven per person: the payroll screen was 87 queries."""
+    uids = sorted({int(u) for u in uids if u})
+    if not uids:
+        return {}
+    marks = ",".join("?" * len(uids))
+    a = tuple(uids) + (month,)
+    sess_by, priv_by = {}, {}
+    for r in q("""SELECT s.*, g.teacher_id tid FROM sessions s JOIN groups g ON g.id=s.group_id
+                  WHERE g.teacher_id IN (%s) AND substr(s.date,1,7)=? ORDER BY s.date""" % marks, a, db=db):
+        sess_by.setdefault(r["tid"], []).append(r)
+    for r in q("SELECT * FROM private_sessions WHERE teacher_id IN (%s) AND substr(date,1,7)=?" % marks, a, db=db):
+        priv_by.setdefault(r["teacher_id"], []).append(r)
+    def counts(sql):
+        return {r["u"]: r["c"] for r in q(sql % marks, a, db=db)}
+    materials = counts("SELECT uploaded_by u, COUNT(*) c FROM materials WHERE uploaded_by IN (%s) AND substr(created_at,1,7)=? GROUP BY uploaded_by")
+    tasks = counts("""SELECT g.teacher_id u, COUNT(*) c FROM session_material sm JOIN sessions s ON s.id=sm.session_id
+                      JOIN groups g ON g.id=s.group_id WHERE g.teacher_id IN (%s) AND sm.task_released=1
+                      AND substr(s.date,1,7)=? GROUP BY g.teacher_id""")
+    postponements = counts("""SELECT g.teacher_id u, COUNT(*) c FROM session_cancellations c JOIN groups g ON g.id=c.group_id
+                              WHERE g.teacher_id IN (%s) AND c.scope='group' AND c.undone=0
+                              AND substr(c.from_date,1,7)=? GROUP BY g.teacher_id""")
+    cancellations = counts("""SELECT g.teacher_id u, COUNT(*) c FROM sessions s JOIN groups g ON g.id=s.group_id
+                              WHERE g.teacher_id IN (%s) AND s.status='cancelled' AND substr(s.date,1,7)=?
+                              GROUP BY g.teacher_id""")
+    entered = counts("""SELECT a.marked_by u, COUNT(*) c FROM attendance a JOIN sessions s ON s.id=a.session_id
+                        WHERE a.marked_by IN (%s) AND substr(s.date,1,7)=? GROUP BY a.marked_by""")
+    evs = {r["user_id"]: r for r in q("SELECT * FROM hr_evaluations WHERE user_id IN (%s) AND month=?" % marks, a, db=db)}
+    return {uid: _stats_of(sess_by.get(uid, []), priv_by.get(uid, []), materials.get(uid, 0), tasks.get(uid, 0),
+                           postponements.get(uid, 0), cancellations.get(uid, 0), entered.get(uid, 0), evs.get(uid))
+            for uid in uids}
 
 
 def pay(u, st):
@@ -127,10 +166,12 @@ def ops_team(db, month):
 
 def staff_rows(db, month=None):
     month = month or this_month()
+    users = q("""SELECT * FROM users WHERE active=1 AND role IN ('teacher','admin','management','owner','supervisor')
+                 ORDER BY role, name""", db=db)
+    sm = stats_map(db, [u["id"] for u in users], month)
     out = []
-    for u in q("""SELECT * FROM users WHERE active=1 AND role IN ('teacher','admin','management','owner','supervisor')
-                  ORDER BY role, name""", db=db):
-        st = stats(db, u["id"], month)
+    for u in users:
+        st = sm.get(u["id"]) or _stats_of([], [], 0, 0, 0, 0, 0, None)
         out.append(dict(u, st=st, pay=pay(u, st)))
     return out
 
