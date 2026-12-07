@@ -1100,6 +1100,8 @@ Follow-ups today ||| متابعات النهارده
 Last action ||| آخر حركة
 actions ||| حركة
 Registrations do not record who entered them yet, so they are not counted here. Everything else comes from the platform itself. ||| التسجيلات لسه ما بتسجلش مين اللي دخلها، فمش محسوبة هنا. الباقي كله من المنصة نفسها.
+Sales ||| مبيعات
+Callcenter ||| كول سنتر
 """
 
 AR = {}
