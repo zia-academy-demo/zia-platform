@@ -608,6 +608,7 @@ Your exam was submitted. Your instructor will share the result. ||| الامتح
 Your group ||| مجموعتك
 Your level exam is open ||| امتحان مستواك اتفتح
 Your path ||| طريقك
+14 levels, from the first step to mastery ||| ١٤ مستوى من أول خطوة للاحتراف
 Your payment is not confirmed yet. ||| الدفع بتاعك لسه ماتأكدش.
 Your score ||| درجتك
 Zia Academy ||| Zia Academy

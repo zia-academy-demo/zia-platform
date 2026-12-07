@@ -90,8 +90,9 @@ h1{font-weight:800;color:var(--p2)}
 .hero .art{position:relative;min-height:340px;min-width:0;width:100%}
 .float{position:absolute;background:#fff;color:var(--tx);border-radius:18px;box-shadow:0 18px 40px #0004;padding:16px 18px}
 .float.a{top:50%;transform:translateY(-50%);inset-inline-start:0;width:88%;padding:20px 22px}.float.b{bottom:2%;inset-inline-end:0;width:66%;background:var(--gold);color:#3b2a00}
-.float h4{margin:0 0 8px;font-family:Cairo;font-size:15px;color:var(--p)}.float.b h4{color:#3b2a00}
-.ladder{display:flex;flex-direction:column;gap:6px}.ladder i{display:block;height:9px;border-radius:99px;background:linear-gradient(90deg,var(--p),#c0426f)}
+.float h4{margin:0 0 8px;font-family:Cairo;font-size:15px;color:var(--p)}
+.float .cap{margin:0 0 12px;font-size:12.5px;line-height:1.5;color:#6d5561;font-weight:500}.float.b h4{color:#3b2a00}
+.ladder-svg{display:block;width:100%;max-width:372px;height:auto;margin:6px auto 12px}
 .sec{max-width:1180px;margin:0 auto;padding:54px 18px}
 .sec h2{font-family:Cairo;font-weight:800;font-size:clamp(26px,3.4vw,38px);color:var(--p2);margin:0 0 6px}
 .sec .sub{color:var(--mu);margin:0 0 26px;font-size:16.5px;max-width:680px}
@@ -213,8 +214,9 @@ section[id]{scroll-margin-top:84px}
   .hero .art{width:100%!important;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:24px}
   .float{position:static;top:auto;bottom:auto;inset-inline-start:auto;inset-inline-end:auto;width:auto!important;box-shadow:0 10px 24px #00000026}
   .float.a{transform:none;top:auto;inset-inline-start:auto;width:auto!important}
-  .ladder{gap:4px}
-  .ladder i{height:8px}
+  .float .cap{margin:0 0 10px;font-size:12px}
+  .float.a{padding:16px 18px}
+  .ladder-svg{max-width:250px;margin:8px auto 10px}
 }
 
 /* Phones: the header has to fit logo, menu, language and two buttons in 360px without crowding. */
