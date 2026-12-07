@@ -963,6 +963,7 @@ def register(app):
             d["att"] = S.attendance_stats(db, sid, e["group_id"]) if e["group_id"] else None
             enr.append(d)
         prepare_record(sid)
+        rec = record_for(sid, g.user["role"])
         att = S.placement_attempt_for(db, sid)
         per = json.loads(att["per_step"]) if att else {}
         open_groups = q("""SELECT g.*, l.number lnum, (SELECT COUNT(*) FROM enrollments e WHERE e.group_id=g.id AND e.status='active') used
@@ -972,7 +973,7 @@ def register(app):
                                pays=q("SELECT p.*, l.number lnum FROM payments p LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id WHERE p.student_id=? ORDER BY p.id DESC", (sid,)),
                                fups=q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,)),
                                msgs=q("SELECT * FROM messages WHERE student_id=? ORDER BY id DESC LIMIT 10", (sid,)),
-                               notes=record_for(sid, g.user["role"])[0], o2o=record_for(sid, g.user["role"])[1],
+                               notes=rec[0], o2o=rec[1],
                                refunds=q("""SELECT r.*, u.name uname FROM refunds r LEFT JOIN users u ON u.id=r.by_user
                                             WHERE r.student_id=? ORDER BY r.id DESC""", (sid,)),
                                credit=S.credit_balance(get_db(), sid),
