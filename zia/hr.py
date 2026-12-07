@@ -234,7 +234,9 @@ def register_hr(app, ns):
             flash_(tr(g.lang, "The evaluation is saved."))
             return redirect(url_for("ops_home", month=month))
         rows = ops_team(db, month)
-        return render_template("hr/ops.html", rows=rows, month=month, today=S.today().isoformat())
+        from . import audit as A
+        return render_template("hr/ops.html", rows=rows, month=month, today=S.today().isoformat(),
+                               did=A.today_actions(db))
 
     @app.route("/hr/payroll", methods=["GET", "POST"])
     @need()

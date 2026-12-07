@@ -1,6 +1,22 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
+Students too ||| الطلاب كمان
+The movement log ||| سجل الحركات
+Every action on the platform with the name of the account that did it, in that person's own colour. ||| كل حركة على الموقع واسم الحساب اللي عملها، بلونه.
+The person ||| الشخص
+From ||| من
+To ||| لـ
+Show ||| اعرض
+Who ||| مين
+What ||| عمل إيه
+Detail ||| التفاصيل
+Nothing recorded for this filter. ||| مفيش حركات في الفلتر ده.
+Everyone ||| الكل
+What he did today ||| عمل إيه النهارده
+The whole log ||| السجل كله
+By ||| بواسطة
+Every record now carries the account that made it, so the log below is the record itself, not a summary. ||| كل سطر بقى مسجل عليه الحساب اللي عمله، فالسجل ده هو نفسه مش ملخص.
 1 level ||| مستوى واحد
 2 levels ||| مستويين
 3 levels ||| 3 مستويات

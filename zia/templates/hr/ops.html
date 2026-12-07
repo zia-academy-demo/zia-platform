@@ -2,15 +2,16 @@
 <div class="page-h"><div><h1>{{ _('Operations') }}</h1><div class="muted">{{ _('The admins, sales and the call center: what each one did today and how they are doing.') }}</div></div>
 <a class="btn" href="{{ url_for('hr_leaderboard', month=month) }}">{{ _('Leaderboard') }}</a></div>
 <form method="get" class="row gap"><label>{{ _('Month') }}<input type="month" name="month" value="{{ month }}" onchange="this.form.submit()"></label></form>
-<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Job') }}</th><th>{{ _('Today') }}</th><th>{{ _('Collected today') }}</th><th>{{ _('Follow-ups today') }}</th><th>{{ _('Last action') }}</th><th>{{ _('Score') }}</th><th>{{ _('Evaluation') }}</th></tr></thead><tbody>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Job') }}</th><th>{{ _('Today') }}</th><th>{{ _('Collected today') }}</th><th>{{ _('Follow-ups today') }}</th><th>{{ _('Last action') }}</th><th>{{ _('What he did today') }}</th><th>{{ _('Score') }}</th><th>{{ _('Evaluation') }}</th></tr></thead><tbody>
 {% for r in rows %}<tr><td><a href="{{ url_for('hr_person', uid=r.id, month=month) }}">{{ r.name }}</a></td>
 <td>{{ _(r.job|capitalize) if r.job else _(r.role|capitalize) }}</td>
 <td>{{ r.act.actions }} {{ _('actions') }}</td><td>{{ money(r.act.collected) }}</td><td>{{ r.act.followups }}</td>
 <td class="small muted">{{ r.act.last_action }}{% if r.act.last_at %} · {{ r.act.last_at[11:16] }}{% endif %}</td>
+<td class="small">{% set acts = did.get(r.id) %}{% if acts %}{% for label, n in acts[:4] %}<div>{{ label }}{% if n>1 %} · {{ n }}{% endif %}</div>{% endfor %}<a class="small" href="{{ url_for('audit_log', uid=r.id, start=today) }}">{{ _('The whole log') }}</a>{% else %}<span class="muted">—</span>{% endif %}</td>
 <td><b>{{ r.st.total }}</b> <small class="muted">{{ r.st.manual }}/20</small></td>
 <td><form method="post" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="uid" value="{{ r.id }}">
 <input name="score" type="number" min="0" max="20" value="{{ r.st.manual }}" style="max-width:64px">
 <input name="note" value="{{ r.st.eval_note }}" placeholder="{{ _('Note') }}" maxlength="200">
 <button class="btn small">{{ _('Save') }}</button></form></td></tr>{% endfor %}</tbody></table></div>
-<p class="muted small">{{ _('Registrations do not record who entered them yet, so they are not counted here. Everything else comes from the platform itself.') }}</p></div>
+<p class="muted small">{{ _('Every record now carries the account that made it, so the log below is the record itself, not a summary.') }} <a href="{{ url_for('audit_log') }}">{{ _('The movement log') }}</a></p></div>
 {% endblock %}

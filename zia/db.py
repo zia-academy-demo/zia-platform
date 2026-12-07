@@ -3,13 +3,14 @@ import os
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 13
+SCHEMA_VERSION = 14
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
   role TEXT NOT NULL CHECK(role IN ('owner','admin','teacher','student','management','supervisor','accountant','ops')),
   password_hash TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, lang TEXT NOT NULL DEFAULT 'ar',
   must_change_password INTEGER DEFAULT 0, supervisor INTEGER NOT NULL DEFAULT 0,
+  color TEXT NOT NULL DEFAULT '',
   created_at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE UNIQUE INDEX IF NOT EXISTS users_phone ON users(phone) WHERE phone!='';
 CREATE TABLE IF NOT EXISTS levels(
@@ -232,7 +233,20 @@ def init_schema(db):
         _migrate_12(db)
     if ver < 13:
         _migrate_13(db)
+    if ver < 14:
+        _migrate_14(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
+
+
+def _migrate_14(db):
+    """Schema 14: a stable colour per account, so every record can show who made it in their own colour."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(users)")]
+    if "color" not in cols:
+        db.execute("ALTER TABLE users ADD COLUMN color TEXT NOT NULL DEFAULT ''")
+    import zia.audit as A
+    for r in db.execute("SELECT id FROM users WHERE color IS NULL OR color=''").fetchall():
+        db.execute("UPDATE users SET color=? WHERE id=?", (A.pick(r[0]), r[0]))
+    db.commit()
 
 
 def _migrate_13(db):

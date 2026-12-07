@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('The movement log') }}</h1><div class="muted">{{ _('Every action on the platform with the name of the account that did it, in that person\'s own colour.') }}</div></div></div>
+<form method="get" class="row gap">
+<label>{{ _('The person') }}<select name="uid" onchange="this.form.submit()"><option value="">{{ _('Everyone') }}</option>{% for p in people %}<option value="{{ p.id }}" {{ 'selected' if uid==p.id }}>{{ p.name }}</option>{% endfor %}</select></label>
+<label>{{ _('From') }}<input type="date" name="start" value="{{ start }}"></label>
+<label>{{ _('To') }}<input type="date" name="end" value="{{ end }}"></label>
+<label class="row gap"><input type="checkbox" name="students" value="1" {{ 'checked' if students }} onchange="this.form.submit()"> {{ _('Students too') }}</label>
+<button class="btn">{{ _('Show') }}</button>
+</form>
+{% if today_rows %}<div class="stats">{% for r in today_rows %}<a class="stat" href="{{ url_for('audit_log', uid=r.user_id) }}"><span style="color:{{ r.color or '#7e1337' }}">{{ r.name }}</span><b>{{ r.n }}</b></a>{% endfor %}</div>{% endif %}
+<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('When') }}</th><th>{{ _('Who') }}</th><th>{{ _('What') }}</th><th>{{ _('Detail') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td class="en small">{{ r.at }}</td><td><span style="color:{{ r.ucolor }}">{{ r.uname or '—' }}</span></td><td>{{ r.label }}</td><td class="small muted en">{{ r.detail or '' }}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">{{ _('Nothing recorded for this filter.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

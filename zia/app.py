@@ -186,6 +186,11 @@ def register(app):
                     return ar if lang == "ar" else en
             return key
 
+        def who(uid):
+            from zia import audit as A
+            n, c = A.who(uid)
+            return Markup('<span class="who" style="color:%s">%s</span>' % (c, escape(n)))
+
         def unread():
             return S.unread_count(get_db(), g.user["id"]) if g.get("user") else 0
 
@@ -199,7 +204,7 @@ def register(app):
                     meta_title=info["title"], meta_description=info["description"],
                     robots_meta=seo.robots_meta(), asset_base=request.url_root.rstrip("/"),
                     canonical=canon, alternates=seo.alternates(request.path) if canon else [], ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
-                    me=g.get("user"), wa_link=S.wa_link, money=lambda v: "{:,}".format(int(v or 0)), today=S.today().isoformat())
+                    me=g.get("user"), who=who, wa_link=S.wa_link, money=lambda v: "{:,}".format(int(v or 0)), today=S.today().isoformat())
 
     @app.template_global()
     def para(text):
@@ -1913,6 +1918,8 @@ def register(app):
     from . import finance
     finance.register_finance(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean))
     from . import sales as _sales
+    from . import audit as _audit
     _sales.register_sales(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))
     from . import hr as _hr
+    _audit.register_audit(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))
     _hr.register_hr(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))

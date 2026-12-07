@@ -6,7 +6,7 @@
 
 <div class="card"><h3>{{ _('Student record') }}</h3>
 <p class="muted small">{{ _('Everything the instructors wrote about this student, from the placement test to today. Nothing is deleted.') }}</p>
-{% for n in notes %}<div class="li"><div class="row small"><b>{{ n.aname or _('Academy') }}</b><span class="muted">{{ _(n.arole|capitalize) if n.arole else '' }} · {{ n.created_at }}</span><span class="grow"></span>{% if n.audience == 'admin' %}<span class="badge b-pending">{{ _('Admins and management only') }}</span>{% else %}<span class="badge b-active">{{ _('Visible to the student') }}</span>{% endif %}</div>
+{% for n in notes %}<div class="li"><div class="row small"><b>{{ who(n.author_id) }}</b><span class="muted">{{ _(n.arole|capitalize) if n.arole else '' }} · {{ n.created_at }}</span><span class="grow"></span>{% if n.audience == 'admin' %}<span class="badge b-pending">{{ _('Admins and management only') }}</span>{% else %}<span class="badge b-active">{{ _('Visible to the student') }}</span>{% endif %}</div>
 <div>{{ n.body }}</div>{% if n.video %}<a class="btn small" href="{{ url_for('student_note_video', sid=u.id, nid=n.id) }}" target="_blank" rel="noopener">{{ _('Open the video') }}</a>{% endif %}</div>
 {% else %}<p class="muted">{{ _('No notes yet.') }}</p>{% endfor %}
 {% if can_note %}<form method="post" action="{{ url_for('student_note_add', sid=u.id) }}" enctype="multipart/form-data" class="stack">{{ m.csrf_in() }}<input type="hidden" name="next" value="{{ next_url }}">
