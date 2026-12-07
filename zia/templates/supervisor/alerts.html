@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><h1>{{ _('Alerts') }}</h1><a class="btn" href="{{ url_for('supervisor_home') }}">{{ _('Back') }}</a></div>
+<div class="card"><h3>{{ _('Instructors who did not enter the session') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Instructor') }}</th><th>{{ _('Group') }}</th><th>{{ _('Mode') }}</th><th>{{ _('Session') }}</th><th>{{ _('Date') }}</th></tr></thead><tbody>
+{% for r in no_enter %}<tr><td>{{ r.tname or '—' }}</td><td><a href="{{ url_for('supervisor_group', gid=r.gid) }}">{{ r.gname }}</a></td><td>{{ _('Online') if r.mode=='online' else _('Offline') }}</td><td>#{{ r.number }}</td><td>{{ r.date }} <small class="muted">{{ r.start_time }}</small></td></tr>{% else %}<tr><td colspan="5" class="muted">{{ _('Nothing here.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="card"><h3>{{ _('Material not uploaded') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Instructor') }}</th><th>{{ _('Group') }}</th><th>{{ _('Session') }}</th><th>{{ _('Ended') }}</th><th>{{ _('Waiting') }}</th></tr></thead><tbody>
+{% for r in no_material %}<tr><td>{{ r.tname or '—' }}</td><td><a href="{{ url_for('supervisor_group', gid=r.gid) }}">{{ r.gname }}</a></td><td>#{{ r.number }}</td><td>{{ r.date }} <small class="muted">{{ r.end_time }}</small></td><td><span class="pill-gold">{{ r.overdue_h|round|int }}h</span></td></tr>{% else %}<tr><td colspan="5" class="muted">{{ _('Nothing here.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="card"><h3>{{ _('Who gets the material alerts') }}</h3>
+<p class="muted">{{ _('The alert goes to every active account with one of these roles. Alerts are in-platform notifications only.') }}<br>{{ _('Timing') }}: {{ steps|join(', ') }} {{ _('hours after the lecture ends') }}, {{ _('then every') }} {{ repeat|round|int }} {{ _('hours until the material is uploaded') }}.</p>
+<form method="post" class="stack">{{ m.csrf_in() }}
+{% for r in choices %}<label class="row gap"><input type="checkbox" name="roles" value="{{ r }}" {{ 'checked' if r in chosen }}> {{ _(r|capitalize) }}</label>{% endfor %}
+<button class="btn primary">{{ _('Save') }}</button></form>
+<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>{{ _('Account') }}</th><th>{{ _('Role') }}</th></tr></thead><tbody>
+{% for p in people %}<tr><td>{{ p.name }}</td><td>{{ _(p.role|capitalize) }}{% if p.role in chosen %} ✓{% endif %}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

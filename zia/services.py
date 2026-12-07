@@ -528,6 +528,8 @@ def run_checks(db, at=None):
     out["one_to_one_reminders"] = one_to_one_reminders(db, at)
     from . import r3
     out["intro_reminders"] = r3.reminders(db, at)
+    from . import supervisor
+    out["material_alerts"] = supervisor.material_escalations(db, at)
     return out
 
 
@@ -540,8 +542,9 @@ def deliver_whatsapp(db, user, body, link=""):
     return "queued"
 
 
-def send_message(db, user_id, kind, body, dedupe=None, args=(), link=""):
-    """Saves an in-site notification for one user (it shows in the bell and the Notifications page)."""
+def send_message(db, user_id, kind, body, dedupe=None, args=(), link="", wa=True):
+    """Saves an in-site notification for one user (it shows in the bell and the Notifications page).
+    wa=False keeps a message in the platform only (never handed to WhatsApp)."""
     u = q("SELECT * FROM users WHERE id=?", (user_id,), one=True, db=db)
     if not u:
         return None
@@ -550,9 +553,9 @@ def send_message(db, user_id, kind, body, dedupe=None, args=(), link=""):
     body = tr(u["lang"], body)
     if args:
         body = body % tuple(args)
-    wa = deliver_whatsapp(db, u, body, link)
+    wa_status = deliver_whatsapp(db, u, body, link) if wa else ""
     return ex("INSERT INTO messages(student_id,channel,kind,body,link,dedupe,status,wa_status) VALUES(?,?,?,?,?,?,?,?)",
-              (user_id, "inapp", kind, body, link, dedupe, "unread", wa), db=db)
+              (user_id, "inapp", kind, body, link, dedupe, "unread", wa_status), db=db)
 
 
 def notify_staff(db, kind, body, args=(), link="", dedupe=None, admins_first=False):
@@ -592,7 +595,9 @@ def start_session_meeting(db, session_id, user_id, manual_link=""):
             join, start = g["online_link"], g["online_link"]
         else:
             raise ValueError("Zoom is not connected yet. Paste your meeting link to start.")
-    ex("UPDATE sessions SET join_url=?, start_url=?, started_at=datetime('now') WHERE id=?", (join, start, session_id), db=db)
+    # stored in academy wall-clock time (not UTC) so the supervisor screen shows the real minute the instructor joined
+    ex("UPDATE sessions SET join_url=?, start_url=?, started_at=? WHERE id=?",
+       (join, start, now().strftime("%Y-%m-%d %H:%M:%S"), session_id), db=db)
     for m in members(db, s["group_id"]):
         send_message(db, m["id"], "meeting", "Your class %s is starting now. Join here: %s", args=(g["name"], join),
                      link=join, dedupe="meet-s%d" % session_id)

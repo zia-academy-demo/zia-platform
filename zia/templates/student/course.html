@@ -17,4 +17,10 @@
 <h3>{{ _('Next session') }}</h3>{% if nxt %}<div class="card inner"><b>{{ nxt.date }}</b><div>{{ nxt.start_time }}–{{ nxt.end_time }}</div><div class="muted">{{ _('Session') }} #{{ nxt.number }}{% if nxt.kind=='exam' %} · {{ _('Level exam') }}{% endif %}</div></div>{% else %}<p class="muted">{{ _('No upcoming sessions.') }}</p>{% endif %}
 {% elif e.status=='waitlist' %}<div class="flash warn">{{ _('You are on the waiting list. We will seat you as soon as a group opens.') }}</div>
 {% else %}<div class="flash warn">{{ _('Your payment is not confirmed yet.') }} <a href="{{ url_for('student_payments') }}">{{ _('Pay now') }}</a></div>{% endif %}</div>{% endif %}
+{% if e and e.status in ('active','completed') and e.group_id %}<div class="card"><h3>{{ _('Rate your instructor') }}</h3>
+<form method="post" action="{{ url_for('student_rating', gid=e.group_id) }}" class="stack">{{ m.csrf_in() }}
+<select name="stars" style="max-width:160px">{% for i in [5,4,3,2,1] %}<option value="{{ i }}" {{ 'selected' if my_rating and my_rating.stars==i }}>{{ i }} / 5</option>{% endfor %}</select>
+<input name="comment" value="{{ my_rating.comment if my_rating else '' }}" placeholder="{{ _('Anything you want to add? (optional)') }}">
+<button class="btn primary">{{ _('Save') }}</button></form>
+{% if my_rating %}<p class="small muted">{{ _('You rated this group') }}: {{ my_rating.stars }}/5</p>{% endif %}</div>{% endif %}
 {% endblock %}

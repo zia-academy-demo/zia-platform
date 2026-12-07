@@ -797,6 +797,107 @@ Articles ||| مقالات
 Practical notes on learning English, for adults and for parents. ||| ملاحظات عملية عن تعلم الإنجليزية، للكبار وللآباء والأمهات.
 Read the article ||| اقرأ المقال
 All articles ||| كل المقالات
+Compare ||| مقارنة
+Attendance marked ||| الحضور متسجل
+Supervision ||| الإشراف
+Alerts ||| التنبيهات
+Compare instructors ||| مقارنة الإنستراكتورز
+Activity of every instructor over the last %d days. ||| نشاط كل إنستراكتور في آخر %d يوم.
+Instructor ||| الإنستراكتور
+All instructors ||| كل الإنستراكتورز
+Show ||| اعرض
+Lectures ||| المحاضرات
+Entered ||| دخل
+Late ||| متأخر
+Attendance ||| الحضور
+marks ||| تسجيل
+Quiz average ||| متوسط الكويزات
+Exam ||| الامتحان
+Material uploaded ||| المادة اتنزلت
+Student rating ||| تقييم الطلاب
+ratings ||| تقييم
+Missed sessions ||| محاضرات من غير دخول
+Details ||| التفاصيل
+No instructors yet. ||| مفيش إنستراكتورز لسه.
+Did not enter ||| مدخلش
+Session ||| المحاضرة
+Level ||| المستوى
+Mode ||| النظام
+Students ||| الطلاب
+Start date ||| تاريخ البداية
+Status ||| الحالة
+No groups yet. ||| مفيش مجموعات لسه.
+Sessions ||| المحاضرات
+Date ||| التاريخ
+Group ||| المجموعة
+Entered at ||| دخل الساعة
+Material ||| المادة
+late ||| متأخر
+not marked ||| مش متسجل
+Uploaded ||| اتنزلت
+Missing ||| ناقصة
+Student ratings ||| تقييمات الطلاب
+Student ||| الطالب
+Rating ||| التقييم
+Comment ||| تعليق
+No ratings yet. ||| مفيش تقييمات لسه.
+Notes ||| الملاحظات
+Kind ||| النوع
+Note ||| الملاحظة
+No notes yet. ||| مفيش ملاحظات لسه.
+Back ||| رجوع
+Their activity ||| نشاطه
+Capacity ||| السعة
+Level exam ||| امتحان المستوى
+Attendance and grades ||| الحضور والدرجات
+Marks ||| التسجيلات
+Quiz points ||| درجات الكويز
+No students yet. ||| مفيش طلاب لسه.
+Attendance sheet ||| كشف الحضور
+present ||| حاضر
+absent ||| غايب
+excused ||| بعذر
+Quizzes and tasks ||| الكويزات والتاسكات
+Submitted ||| سلّم
+Not submitted ||| ما سلّمش
+Average ||| المتوسط
+graded ||| مصحح
+No quizzes yet. ||| مفيش كويزات لسه.
+Student notes and instructor notes ||| ملاحظات الطلاب والإنستراكتورز
+Written by ||| كاتبها
+Admins only ||| للإدارة بس
+Instructors who did not enter the session ||| إنستراكتورز مدخلوش المحاضرة
+Nothing here. ||| مفيش حاجة هنا.
+Material not uploaded ||| مواد ما نزلتش
+Ended ||| خلصت
+Waiting ||| مستنية
+Who gets the material alerts ||| مين بيوصله تنبيه المادة
+The alert goes to every active account with one of these roles. Alerts are in-platform notifications only. ||| التنبيه بيروح لكل حساب شغال ليه واحد من الأدوار دي. التنبيهات جوه المنصة بس.
+Timing ||| التوقيت
+hours after the lecture ends ||| ساعات بعد ما المحاضرة تخلص
+then every ||| وبعدها كل
+hours until the material is uploaded ||| ساعة لحد ما المادة تتنزل
+Account ||| الحساب
+Role ||| الدور
+Accounts ||| الحسابات
+Add account ||| ضيف حساب
+Create the accounts for the supervisor, the admin and the instructors here. The role decides what the account sees and who gets the material alerts. ||| اعمل هنا حسابات المشرف والأدمن والإنستراكتورز. الدور هو اللي بيحدد الحساب بيشوف إيه ومين بيوصله تنبيه المادة.
+Phone ||| الموبايل
+Edit ||| تعديل
+Edit account ||| تعديل الحساب
+Save ||| حفظ
+Supervisor ||| المشرف
+Teacher ||| إنستراكتور
+Management ||| الإدارة
+Admin ||| أدمن
+Owner ||| المالك
+Rate your instructor ||| قيّم الإنستراكتور
+Anything you want to add? (optional) ||| حابب تضيف حاجة؟ (اختياري)
+You rated this group ||| تقييمك للمجموعة دي
+Choose a rating from 1 to 5. ||| اختار تقييم من 1 لـ 5.
+Thanks. Your rating of the instructor is saved. ||| شكرًا. تقييمك للإنستراكتور اتحفظ.
+Account not found. ||| الحساب مش موجود.
+%s (%s): the lecture on %s ended %s hours ago and the material is still not uploaded. ||| %s (%s): محاضرة %s خلصت من %s ساعة والمادة لسه ما نزلتش.
 """
 
 AR = {}

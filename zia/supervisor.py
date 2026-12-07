@@ -1,0 +1,375 @@
+"""Supervision: instructor activity, group drill-in, alerts, instructor comparison, student ratings,
+and the lecture-material escalation chain (in-platform notifications only)."""
+from datetime import datetime, timedelta
+
+from flask import abort, g, redirect, render_template, request, url_for
+
+from . import services as S
+from .db import audit, ex, get_db, get_setting, q, set_setting
+from .i18n import tr
+
+DAYS = 90
+ALERT_DAYS = 7                                  # the alerts panel looks this far back
+ALERT_ROLES = "admin,management,supervisor"   # who is on the material escalation chain, in this order
+ROLE_CHOICES = ("owner", "admin", "management", "supervisor")
+STEP_HOURS = "2,6,12"                          # first alerts after a lecture ends
+STEP_REPEAT = "12"                             # then every 12 hours until the material is up
+LATE_MIN = 20                                  # starting the session this late counts as late
+
+
+# ---------- small helpers ----------
+def pct(part, whole):
+    if not whole:
+        return None
+    return int(round(100.0 * (part or 0) / whole))
+
+
+def _dt(date_s, time_s):
+    try:
+        return datetime.strptime((date_s or "") + " " + (time_s or "00:00")[:5], "%Y-%m-%d %H:%M")
+    except ValueError:
+        return None
+
+
+def local_ts(ts):
+    """Session times are stored in academy wall-clock time, so they compare directly with the session start."""
+    if not ts:
+        return None
+    naive = None
+    for fmt, cut in (("%Y-%m-%d %H:%M:%S", 19), ("%Y-%m-%d %H:%M", 16), ("%Y-%m-%dT%H:%M:%S", 19)):
+        try:
+            naive = datetime.strptime(ts[:cut], fmt)
+            break
+        except ValueError:
+            continue
+    if naive is None:
+        return None
+    return naive
+
+
+def _to_local(naive):
+    try:
+        from datetime import timezone
+        return naive.replace(tzinfo=timezone.utc).astimezone(S.TZ).replace(tzinfo=None)
+    except Exception:
+        return naive
+
+
+def hhmm(ts):
+    d = local_ts(ts)
+    return d.strftime("%H:%M") if d else ""
+
+
+# ---------- session rows ----------
+SESSION_SQL = """
+SELECT s.id, s.number, s.date, s.start_time, s.end_time, s.kind, s.status, s.started_at,
+       g.id gid, g.name gname, g.mode, g.teacher_id, t.name tname, l.number lnum,
+       (SELECT COUNT(*) FROM attendance a WHERE a.session_id=s.id) att_n,
+       (SELECT COUNT(*) FROM attendance a WHERE a.session_id=s.id AND a.status IN ('present','late')) att_p,
+       (SELECT 1 FROM session_material sm WHERE sm.session_id=s.id
+          AND (COALESCE(sm.material_url,'')<>'' OR COALESCE(sm.recording_url,'')<>'')) has_sm,
+       (SELECT 1 FROM materials m WHERE m.group_id=s.group_id AND m.session_number=s.number
+          AND (COALESCE(m.filename,'')<>'' OR COALESCE(m.url,'')<>'')) has_m
+FROM sessions s JOIN groups g ON g.id=s.group_id JOIN levels l ON l.id=g.level_id
+LEFT JOIN users t ON t.id=g.teacher_id
+WHERE {where}
+ORDER BY s.date DESC, s.start_time DESC, s.number DESC LIMIT {limit}
+"""
+
+
+def session_rows(db, where, args=(), limit=300, now=None):
+    now = now or S.now()
+    out = []
+    sql = SESSION_SQL.replace("{where}", where).replace("{limit}", str(int(limit)))
+    for r in q(sql, tuple(args), db=db):
+        d = dict(r)
+        entered = local_ts(d["started_at"])
+        start = _dt(d["date"], d["start_time"])
+        same_day = bool(entered and start and entered.date() == start.date())
+        # a session entered on another day is shown with its date and is not called late
+        d["entered_at"] = entered.strftime("%H:%M") if same_day else (entered.strftime("%d/%m %H:%M") if entered else "")
+        d["attendance_done"] = (d["att_n"] or 0) > 0
+        d["material"] = bool(d["has_sm"] or d["has_m"])
+        end = _dt(d["date"], d["end_time"])
+        d["ended"] = bool(end and end <= now)
+        d["overdue_h"] = round((now - end).total_seconds() / 3600.0, 1) if d["ended"] else None
+        d["late"] = bool(same_day and (entered - start).total_seconds() > LATE_MIN * 60)
+        d["missed"] = bool(d["ended"] and d["status"] != "cancelled" and not d["started_at"] and not d["attendance_done"])
+        d["material_due"] = bool(d["ended"] and d["status"] != "cancelled" and d["kind"] == "lecture" and not d["material"])
+        d["att_pct"] = pct(d["att_p"], d["att_n"])
+        out.append(d)
+    return out
+
+
+def instructor_options(db):
+    return q("SELECT id, name FROM users WHERE role='teacher' AND active=1 ORDER BY name", db=db)
+
+
+def instructor_stats(db, tid, name, now=None, days=DAYS):
+    now = now or S.now()
+    since = (now - timedelta(days=days)).strftime("%Y-%m-%d")
+    rows = session_rows(db, "g.teacher_id=? AND s.date>=? AND s.kind='lecture' AND s.status!='cancelled'", (tid, since), 500, now)
+    groups = q("SELECT COUNT(*) c FROM groups WHERE teacher_id=? AND status IN ('forming','active')", (tid,), one=True, db=db)["c"]
+    att = q("""SELECT COUNT(*) c, SUM(CASE WHEN a.status IN ('present','late') THEN 1 ELSE 0 END) p FROM attendance a
+               JOIN sessions s ON s.id=a.session_id JOIN groups g ON g.id=s.group_id
+               WHERE g.teacher_id=? AND s.date>=?""", (tid, since), one=True, db=db)
+    quiz = q("""SELECT SUM(qa.points) p, SUM(qq.points) m FROM quiz_answers qa JOIN quiz_questions qq ON qq.id=qa.question_id
+                JOIN sessions s ON s.id=qa.session_id JOIN groups g ON g.id=s.group_id
+                WHERE g.teacher_id=? AND s.date>=? AND qa.graded=1""", (tid, since), one=True, db=db)
+    exam = q("""SELECT SUM(a.score) p, SUM(a.max_score) m FROM exam_attempts a JOIN sessions s ON s.id=a.session_id
+                JOIN groups g ON g.id=s.group_id WHERE g.teacher_id=? AND s.date>=? AND a.needs_review=0""", (tid, since), one=True, db=db)
+    rate = q("SELECT AVG(stars) a, COUNT(*) c FROM instructor_ratings WHERE teacher_id=?", (tid,), one=True, db=db)
+    done = [r for r in rows if r["ended"]]
+    mat_up = len([r for r in done if r["material"]])
+    missed = [r for r in rows if r["missed"]]
+    return dict(id=tid, name=name, groups=groups, sessions=len(rows),
+                entered=len([r for r in rows if r["started_at"] or r["attendance_done"]]),
+                late=len([r for r in rows if r["late"]]),
+                att_pct=pct(att["p"], att["c"]), att_n=att["c"] or 0,
+                quiz_pct=pct(quiz["p"], quiz["m"]), quiz_n=quiz["m"] or 0,
+                exam_pct=pct(exam["p"], exam["m"]), exam_n=exam["m"] or 0,
+                mat_due=len(done), mat_up=mat_up, mat_pct=pct(mat_up, len(done)),
+                rating=(round(rate["a"], 1) if rate["a"] else None), rating_n=rate["c"] or 0,
+                missed=len(missed), missed_rows=missed[:5])
+
+
+def instructor_overview(db, tid=None, now=None):
+    now = now or S.now()
+    return [instructor_stats(db, t["id"], t["name"], now) for t in instructor_options(db) if not tid or t["id"] == tid]
+
+
+def alerts(db, now=None):
+    """Two live alert lists, worked out from the data itself: nobody entered the session, material never uploaded."""
+    now = now or S.now()
+    since = (now - timedelta(days=ALERT_DAYS)).strftime("%Y-%m-%d")
+    rows = session_rows(db, "s.date>=? AND g.status IN ('forming','active')", (since,), 500, now)
+    steps, _repeat = _steps(db)
+    no_enter = [r for r in rows if r["missed"] and r["kind"] == "lecture"]
+    no_material = [r for r in rows if r["material_due"] and (r["overdue_h"] or 0) >= steps[0]]
+    return no_enter, no_material
+
+
+# ---------- the escalation chain ----------
+def _steps(db=None):
+    hours = [float(x) for x in (get_setting("material_alert_hours", STEP_HOURS, db=db) or STEP_HOURS).split(",") if x.strip()]
+    repeat = float(get_setting("material_alert_repeat_hours", STEP_REPEAT, db=db) or STEP_REPEAT)
+    if not hours:
+        hours = [float(x) for x in STEP_HOURS.split(",")]
+    return sorted(hours), repeat
+
+
+def step_for(hours, steps, repeat):
+    """Which alert in the chain the session has reached. 0 means nothing is due yet."""
+    if hours < steps[0]:
+        return 0
+    n = 0
+    for i, h in enumerate(steps, start=1):
+        if hours >= h:
+            n = i
+    if hours >= steps[-1] + repeat:
+        n = len(steps) + int((hours - steps[-1]) // repeat)
+    return n
+
+
+def material_done(db, sid, gid, number):
+    """The instructor uploaded the material: a link or a file on the session, or a file in the group's materials."""
+    r = q("SELECT recording_url, material_url FROM session_material WHERE session_id=?", (sid,), one=True, db=db)
+    if r and ((r["material_url"] or "").strip() or (r["recording_url"] or "").strip()):
+        return True
+    for m in q("SELECT url, filename FROM materials WHERE group_id=? AND session_number=?", (gid, number), db=db):
+        if (m["filename"] or "").strip() or (m["url"] or "").strip():
+            return True
+    return False
+
+
+def alert_roles(db):
+    raw = get_setting("material_alert_roles", ALERT_ROLES, db=db) or ALERT_ROLES
+    return [r.strip() for r in raw.split(",") if r.strip()]
+
+
+def alert_recipients(db):
+    roles = alert_roles(db)
+    if not roles:
+        return []
+    marks = ",".join("?" * len(roles))
+    return [r["id"] for r in q("SELECT id FROM users WHERE active=1 AND role IN (%s)" % marks, tuple(roles), db=db)]
+
+
+def material_escalations(db, at=None):
+    """Runs from the scheduler: every lecture that ended without material gets one alert per step, never twice."""
+    at = at or S.now()
+    started = get_setting("material_alerts_started_at", "", db=db)
+    if not started:
+        # the chain starts from the day it was switched on: old lectures show in the alerts panel, they are not messaged
+        set_setting("material_alerts_started_at", at.strftime("%Y-%m-%d %H:%M"), db=db)
+        return 0
+    start_at = (_dt(started[:10], started[11:16]) or at) - timedelta(hours=24)
+    steps, repeat = _steps(db)
+    people = alert_recipients(db)
+    sent = 0
+    since = (at - timedelta(days=30)).strftime("%Y-%m-%d")
+    rows = q("""SELECT s.id, s.number, s.date, s.end_time, s.group_id, g.name gname, g.teacher_id, t.name tname
+                FROM sessions s JOIN groups g ON g.id=s.group_id LEFT JOIN users t ON t.id=g.teacher_id
+                WHERE s.kind='lecture' AND s.status!='cancelled' AND g.status IN ('forming','active') AND s.date>=?""",
+             (since,), db=db)
+    for s in rows:
+        end = _dt(s["date"], s["end_time"])
+        if not end or end > at or end < start_at:
+            continue
+        hours = (at - end).total_seconds() / 3600.0
+        step = step_for(hours, steps, repeat)
+        if step < 1:
+            continue
+        if material_done(db, s["id"], s["group_id"], s["number"]):
+            continue
+        last = q("SELECT MAX(step) m FROM material_alerts WHERE session_id=? AND kind='material'", (s["id"],), one=True, db=db)["m"] or 0
+        if step <= last:
+            continue
+        ex("INSERT OR IGNORE INTO material_alerts(session_id,teacher_id,group_id,step,hours,kind) VALUES(?,?,?,?,?,'material')",
+           (s["id"], s["teacher_id"], s["group_id"], step, round(hours, 1)), db=db)
+        for uid in people:
+            if S.send_message(db, uid, "material_alert",
+                              "%s (%s): the lecture on %s ended %s hours ago and the material is still not uploaded.",
+                              dedupe="mat-%d-s%d" % (s["id"], step),
+                              args=(s["gname"], s["tname"] or "", s["date"], int(hours)),
+                              link="/supervisor/group/%d" % s["group_id"], wa=False):
+                sent += 1
+    return sent
+
+
+# ---------- routes ----------
+def register_supervisor(app, ns):
+    need = ns.need
+    commit = ns.commit
+    flash_ = ns.flash_
+    to_int = ns.to_int
+    GUARD = ("admin", "management", "supervisor")
+
+    @app.route("/supervisor")
+    @need(*GUARD)
+    def supervisor_home():
+        db = get_db()
+        tid = to_int(request.args.get("teacher"))
+        now = S.now()
+        rows = instructor_overview(db, tid or None, now)
+        no_enter, no_material = alerts(db, now)
+        return render_template("supervisor/home.html", rows=rows, teachers=instructor_options(db), tid=tid,
+                               alerts_count=len(no_enter) + len(no_material), days=DAYS)
+
+    @app.route("/supervisor/instructor/<int:tid>")
+    @need(*GUARD)
+    def supervisor_instructor(tid):
+        db = get_db()
+        t = q("SELECT * FROM users WHERE id=? AND role='teacher'", (tid,), one=True)
+        if not t:
+            abort(404)
+        now = S.now()
+        st = instructor_stats(db, tid, t["name"], now)
+        rows = session_rows(db, "g.teacher_id=? AND s.kind='lecture'", (tid,), 40, now)
+        groups = q("""SELECT g.*, l.number lnum, (SELECT COUNT(*) FROM enrollments e WHERE e.group_id=g.id AND e.status='active') seats
+                      FROM groups g JOIN levels l ON l.id=g.level_id WHERE g.teacher_id=? ORDER BY g.status='completed', g.start_date DESC""", (tid,), db=db)
+        ratings = q("""SELECT r.*, u.name sname FROM instructor_ratings r JOIN users u ON u.id=r.student_id
+                       WHERE r.teacher_id=? ORDER BY r.created_at DESC LIMIT 30""", (tid,), db=db)
+        notes = q("""SELECT n.*, u.name sname FROM student_notes n JOIN users u ON u.id=n.student_id
+                     JOIN enrollments e ON e.student_id=n.student_id JOIN groups g ON g.id=e.group_id
+                     WHERE g.teacher_id=? ORDER BY n.created_at DESC LIMIT 30""", (tid,), db=db)
+        return render_template("supervisor/instructor.html", t=t, st=st, sessions=rows, groups=groups, ratings=ratings, notes=notes)
+
+    @app.route("/supervisor/group/<int:gid>")
+    @need(*GUARD)
+    def supervisor_group(gid):
+        db = get_db()
+        gr = q("""SELECT g.*, l.number lnum, t.name tname FROM groups g JOIN levels l ON l.id=g.level_id
+                  LEFT JOIN users t ON t.id=g.teacher_id WHERE g.id=?""", (gid,), one=True)
+        if not gr:
+            abort(404)
+        now = S.now()
+        sessions = session_rows(db, "g.id=?", (gid,), 30, now)
+        sessions.reverse()
+        students = q("""SELECT u.id, u.name FROM enrollments e JOIN users u ON u.id=e.student_id
+                        WHERE e.group_id=? AND e.status IN ('active','completed') ORDER BY u.name""", (gid,), db=db)
+        att = {(a["session_id"], a["student_id"]): a["status"] for a in q(
+            "SELECT a.session_id, a.student_id, a.status FROM attendance a JOIN sessions s ON s.id=a.session_id WHERE s.group_id=?", (gid,), db=db)}
+        quiz = {(z["session_id"], z["student_id"]): z for z in q(
+            """SELECT qa.session_id, qa.student_id, SUM(qa.points) p, COUNT(*) n, MIN(qa.graded) g
+               FROM quiz_answers qa JOIN sessions s ON s.id=qa.session_id WHERE s.group_id=?
+               GROUP BY qa.session_id, qa.student_id""", (gid,), db=db)}
+        exam = {(z["session_id"], z["student_id"]): z for z in q(
+            """SELECT a.session_id, a.student_id, a.score, a.max_score, a.needs_review FROM exam_attempts a
+               JOIN sessions s ON s.id=a.session_id WHERE s.group_id=?""", (gid,), db=db)}
+        notes = q("""SELECT n.*, u.name sname, au.name aname FROM student_notes n JOIN users u ON u.id=n.student_id
+                     LEFT JOIN users au ON au.id=n.author_id
+                     JOIN enrollments e ON e.student_id=n.student_id AND e.group_id=?
+                     WHERE e.status IN ('active','completed') ORDER BY n.created_at DESC LIMIT 60""", (gid,), db=db)
+        names = {st["id"]: st["name"] for st in students}
+        # quizzes and tasks, one row per session: who sent it, who did not, what the grades look like
+        quiz_rows = []
+        for s in sessions:
+            subs = {stid: z for (sid_, stid), z in quiz.items() if sid_ == s["id"]}
+            if not subs:
+                continue
+            graded = [z["p"] for z in subs.values() if z["g"] and z["p"] is not None]
+            quiz_rows.append(dict(session=s, sent=len(subs),
+                                  sent_names=[names.get(i, "?") for i in subs],
+                                  missing=[st["name"] for st in students if st["id"] not in subs],
+                                  graded=len(graded), avg=(round(sum(graded) / len(graded), 1) if graded else None)))
+        # per student: attendance, quiz points and exam score across the group
+        per_student = []
+        for st in students:
+            marks = [v for (sid_, stid), v in att.items() if stid == st["id"]]
+            present = len([m for m in marks if m in ("present", "late")])
+            pts = sum(z["p"] or 0 for (sid_, stid), z in quiz.items() if stid == st["id"])
+            ex_ = [z for (sid_, stid), z in exam.items() if stid == st["id"]]
+            per_student.append(dict(name=st["name"], id=st["id"], att_pct=pct(present, len(marks)), marks=len(marks),
+                                    points=round(pts, 1), exam=(("%s/%s" % (ex_[-1]["score"], ex_[-1]["max_score"])) if ex_ else "—")))
+        return render_template("supervisor/group.html", gr=gr, sessions=sessions, students=students, att=att,
+                               quiz=quiz, exam=exam, notes=notes, quiz_rows=quiz_rows, per_student=per_student)
+
+    @app.route("/supervisor/alerts", methods=["GET", "POST"])
+    @need(*GUARD)
+    def supervisor_alerts():
+        db = get_db()
+        if request.method == "POST":
+            roles = [r for r in request.form.getlist("roles") if r in ROLE_CHOICES]
+            set_setting("material_alert_roles", ",".join(roles), db=db)
+            audit(g.user["id"], "material_alert_roles", ",".join(roles), db=db)
+            commit()
+            flash_(tr(g.lang, "Saved."))
+            return redirect(url_for("supervisor_alerts"))
+        now = S.now()
+        no_enter, no_material = alerts(db, now)
+        chosen = alert_roles(db)
+        people = q("SELECT id, name, role FROM users WHERE active=1 AND role IN ('owner','admin','management','supervisor') ORDER BY role, name", db=db)
+        steps, repeat = _steps(db)
+        return render_template("supervisor/alerts.html", no_enter=no_enter, no_material=no_material, chosen=chosen,
+                               people=people, choices=ROLE_CHOICES, steps=steps, repeat=repeat)
+
+    @app.route("/supervisor/compare")
+    @need(*GUARD)
+    def supervisor_compare():
+        db = get_db()
+        rows = instructor_overview(db)
+        rows.sort(key=lambda r: (-(r["att_pct"] or 0), -(r["quiz_pct"] or 0), r["name"]))
+        return render_template("supervisor/compare.html", rows=rows)
+
+    @app.route("/student/rating/<int:gid>", methods=["POST"])
+    @need("student")
+    def student_rating(gid):
+        db = get_db()
+        enrolled = q("SELECT 1 FROM enrollments WHERE student_id=? AND group_id=? AND status IN ('active','completed')",
+                     (g.user["id"], gid), one=True, db=db)
+        stars = to_int(request.form.get("stars"))
+        gr = q("SELECT id, teacher_id FROM groups WHERE id=?", (gid,), one=True, db=db)
+        if not enrolled or not gr or not gr["teacher_id"]:
+            abort(403)
+        if stars not in (1, 2, 3, 4, 5):
+            flash_(tr(g.lang, "Choose a rating from 1 to 5."), "err")
+            return redirect(url_for("student_course"))
+        ex("""INSERT INTO instructor_ratings(student_id,teacher_id,group_id,stars,comment) VALUES(?,?,?,?,?)
+              ON CONFLICT(student_id,group_id) DO UPDATE SET stars=excluded.stars, comment=excluded.comment,
+              teacher_id=excluded.teacher_id, updated_at=datetime('now')""",
+           (g.user["id"], gr["teacher_id"], gid, stars, (request.form.get("comment") or "").strip()[:400]), db=db)
+        audit(g.user["id"], "rated_instructor", str(gid), db=db)
+        commit()
+        flash_(tr(g.lang, "Thanks. Your rating of the instructor is saved."))
+        return redirect(url_for("student_course"))

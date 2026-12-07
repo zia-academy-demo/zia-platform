@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><h1>{{ t.name }}</h1><a class="btn" href="{{ url_for('supervisor_home') }}">{{ _('All instructors') }}</a></div>
+<div class="stats mini">
+<div class="stat"><span>{{ _('Groups') }}</span><b>{{ st.groups }}</b></div>
+<div class="stat"><span>{{ _('Lectures') }}</span><b>{{ st.sessions }}</b><small>{{ _('Entered') }}: {{ st.entered }} · {{ _('Late') }}: {{ st.late }}</small></div>
+<div class="stat"><span>{{ _('Attendance') }}</span><b>{{ (st.att_pct|string ~ '%') if st.att_pct is not none else '—' }}</b></div>
+<div class="stat"><span>{{ _('Quiz average') }}</span><b>{{ (st.quiz_pct|string ~ '%') if st.quiz_pct is not none else '—' }}</b><small>{{ _('Exam') }}: {{ (st.exam_pct|string ~ '%') if st.exam_pct is not none else '—' }}</small></div>
+<div class="stat"><span>{{ _('Material uploaded') }}</span><b>{{ st.mat_up }}/{{ st.mat_due }}</b></div>
+<div class="stat"><span>{{ _('Student rating') }}</span><b>{{ st.rating if st.rating is not none else '—' }}</b><small>{{ st.rating_n }} {{ _('ratings') }}</small></div>
+</div>
+{% if st.missed_rows %}<div class="flash warn">{% for r in st.missed_rows %}{{ _('Did not enter') }}: {{ r.gname }} · {{ r.date }} · {{ _('Session') }} #{{ r.number }}{{ ' | ' if not loop.last }}{% endfor %}</div>{% endif %}
+<div class="card"><h3>{{ _('Groups') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Group') }}</th><th>{{ _('Level') }}</th><th>{{ _('Mode') }}</th><th>{{ _('Students') }}</th><th>{{ _('Start date') }}</th><th>{{ _('Status') }}</th></tr></thead><tbody>
+{% for r in groups %}<tr><td><a href="{{ url_for('supervisor_group', gid=r.id) }}">{{ r.name }}</a></td><td>{{ lvl(r.lnum) }}</td><td>{{ _('Online') if r.mode=='online' else _('Offline') }}</td><td>{{ r.seats }}</td><td>{{ r.start_date }}</td><td>{{ m.badge(r.status) }}</td></tr>{% else %}<tr><td colspan="6" class="muted">{{ _('No groups yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="card"><h3>{{ _('Sessions') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Date') }}</th><th>{{ _('Group') }}</th><th>{{ _('Level') }}</th><th>{{ _('Entered at') }}</th><th>{{ _('Attendance') }}</th><th>{{ _('Material') }}</th></tr></thead><tbody>
+{% for r in sessions %}<tr><td>{{ r.date }} <small class="muted">{{ r.start_time }}</small></td><td><a href="{{ url_for('supervisor_group', gid=r.gid) }}">{{ r.gname }}</a></td><td>{{ lvl(r.lnum) }}</td><td>{{ m.entered(r) }}</td><td>{{ m.att(r) }}</td><td>{% if r.material %}{{ _('Uploaded') }}{% elif r.material_due %}<span class="pill-gold">{{ _('Missing') }} · {{ r.overdue_h|round|int }}h</span>{% else %}—{% endif %}</td></tr>{% else %}<tr><td colspan="6" class="muted">{{ _('No sessions yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="card"><h3>{{ _('Student ratings') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Student') }}</th><th>{{ _('Rating') }}</th><th>{{ _('Comment') }}</th><th>{{ _('Date') }}</th></tr></thead><tbody>
+{% for r in ratings %}<tr><td>{{ r.sname }}</td><td>{{ r.stars }}/5</td><td>{{ r.comment }}</td><td>{{ r.created_at[:10] }}</td></tr>{% else %}<tr><td colspan="4" class="muted">{{ _('No ratings yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="card"><h3>{{ _('Notes') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Student') }}</th><th>{{ _('Kind') }}</th><th>{{ _('Note') }}</th><th>{{ _('Date') }}</th></tr></thead><tbody>
+{% for n in notes %}<tr><td>{{ n.sname }}</td><td>{{ _(n.kind|capitalize) }}</td><td>{{ n.body }}</td><td>{{ n.created_at[:10] }}</td></tr>{% else %}<tr><td colspan="4" class="muted">{{ _('No notes yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

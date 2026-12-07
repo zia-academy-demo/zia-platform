@@ -33,7 +33,7 @@ from .reviews import REVIEWS
 ALLOWED_EXT = {"pdf", "png", "jpg", "jpeg", "mp3", "m4a", "wav", "mp4", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "txt", "zip"}
 PROOF_EXT = {"png", "jpg", "jpeg", "pdf"}
 _LATIN_RUN = re.compile(r"([A-Za-z][A-Za-z0-9'’\-]*(?:[ ,.;:!?][A-Za-z0-9'’\-]+)*)")
-HOME = {"owner": "admin_home", "admin": "admin_home", "teacher": "teacher_groups", "student": "student_course", "management": "management_dashboard"}
+HOME = {"owner": "admin_home", "admin": "admin_home", "teacher": "teacher_groups", "student": "student_course", "management": "management_dashboard", "supervisor": "supervisor_home"}
 
 
 def create_app(config=None):
@@ -1307,10 +1307,10 @@ def register(app):
         return render_template("admin/integrations.html", zoom_ok=zoom.configured(get_db()), zoom_id=get_setting("zoom_account_id"),
                                zoom_client=get_setting("zoom_client_id"), wa_on=get_setting("whatsapp_enabled") == "1")
 
-    ROLE_OPTIONS = ("admin", "teacher", "management", "owner")
+    ROLE_OPTIONS = ("admin", "teacher", "management", "owner", "supervisor")
 
     @app.route("/admin/users", methods=["GET", "POST"])
-    @need("owner")
+    @need("admin", "management")
     def admin_users():
         if request.method == "POST":
             f = request.form
@@ -1330,6 +1330,24 @@ def register(app):
                     audit(g.user["id"], "user_created", "%s:%s" % (role, email))
                     commit()
                     flash("%s %s / %s" % (tr(g.lang, "User created. Temporary password (shown once):"), email, pw), "ok")
+            elif a == "edit":
+                uid = to_int(f.get("uid"))
+                u = q("SELECT * FROM users WHERE id=? AND role!='student'", (uid,), one=True)
+                name, email, phone = clean(f.get("name"), 80), clean(f.get("email")).lower(), S.norm_phone(f.get("phone"))
+                role = f.get("role")
+                if not u:
+                    flash_(tr(g.lang, "Account not found."), "err")
+                elif not name or "@" not in email or role not in ROLE_OPTIONS:
+                    flash_(tr(g.lang, "Name and a valid email are required."), "err")
+                elif q("SELECT 1 FROM users WHERE email=? AND id!=?", (email, uid), one=True) or (phone and q("SELECT 1 FROM users WHERE phone=? AND id!=?", (phone, uid), one=True)):
+                    flash_(tr(g.lang, "This email or phone is already used."), "err")
+                elif uid == g.user["id"] and role != u["role"]:
+                    flash_(tr(g.lang, "You cannot change your own role."), "err")
+                else:
+                    ex("UPDATE users SET name=?, email=?, phone=?, role=? WHERE id=?", (name, email, phone, role, uid))
+                    audit(g.user["id"], "user_edited", "%s:%s" % (role, email))
+                    commit()
+                    flash_(tr(g.lang, "Saved."))
             elif a in ("reset", "toggle", "role"):
                 uid = to_int(f.get("uid"))
                 u = q("SELECT * FROM users WHERE id=? AND role!='student'", (uid,), one=True)
@@ -1706,7 +1724,8 @@ def register(app):
             _sh = _r3.sheet(get_db(), g.user["id"], e["group_id"])
             if _sh["passed"]:
                 certs.append(dict(gid=e["group_id"], gname=e["gname"], letter=_sh["letter"], total=_sh["total"]))
-        return render_template("student/course.html", e=e, st=st, att=att, nxt=nxt, live=live, exam=exam, new_mat=new_mat, sess=sess, certs=certs,
+        my_rating = q("SELECT * FROM instructor_ratings WHERE student_id=? AND group_id=?", (g.user["id"], e["group_id"]), one=True) if e and e["group_id"] else None
+        return render_template("student/course.html", e=e, st=st, att=att, nxt=nxt, live=live, exam=exam, new_mat=new_mat, sess=sess, certs=certs, my_rating=my_rating,
                                pay=S.payment_state(get_db(), e["id"]) if e else None,
                                attempt=S.placement_attempt_for(get_db(), g.user["id"]),
                                held=S.held_count(get_db(), e["group_id"]) if e and e["group_id"] else 0)
@@ -1782,3 +1801,5 @@ def register(app):
 
     from . import r3
     r3.register_r3(app, SimpleNamespace(need=need, clean=clean, to_int=to_int, flash_=flash_, commit=commit, save_upload=save_upload))
+    from . import supervisor
+    supervisor.register_supervisor(app, SimpleNamespace(need=need, clean=clean, to_int=to_int, flash_=flash_, commit=commit))
