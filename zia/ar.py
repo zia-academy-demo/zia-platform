@@ -798,6 +798,7 @@ Practical notes on learning English, for adults and for parents. ||| ملاحظ�
 Read the article ||| اقرأ المقال
 All articles ||| كل المقالات
 Compare ||| مقارنة
+Also a supervisor ||| مشرف كمان
 Attendance marked ||| الحضور متسجل
 Supervision ||| الإشراف
 Alerts ||| التنبيهات

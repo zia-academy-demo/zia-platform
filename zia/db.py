@@ -3,13 +3,14 @@ import os
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 6
+SCHEMA_VERSION = 7
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
   role TEXT NOT NULL CHECK(role IN ('owner','admin','teacher','student','management','supervisor')),
   password_hash TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, lang TEXT NOT NULL DEFAULT 'ar',
-  must_change_password INTEGER DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now')));
+  must_change_password INTEGER DEFAULT 0, supervisor INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE UNIQUE INDEX IF NOT EXISTS users_phone ON users(phone) WHERE phone!='';
 CREATE TABLE IF NOT EXISTS levels(
   id INTEGER PRIMARY KEY, number INTEGER NOT NULL UNIQUE, name_en TEXT NOT NULL, name_ar TEXT NOT NULL,
@@ -190,7 +191,17 @@ def init_schema(db):
     db.executescript(SCHEMA)
     if ver < 6:
         _migrate_6(db)
+    if ver < 7:
+        _migrate_7(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
+
+
+def _migrate_7(db):
+    """Schema 7: a staff member can be a supervisor as well as keep the role they already have."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(users)")]
+    if "supervisor" not in cols:
+        db.execute("ALTER TABLE users ADD COLUMN supervisor INTEGER NOT NULL DEFAULT 0")
+        db.commit()
 
 
 def _migrate_6(db):

@@ -1325,8 +1325,8 @@ def register(app):
                     flash_(tr(g.lang, "This email or phone is already used."), "err")
                 else:
                     pw = new_password()
-                    ex("INSERT INTO users(name,email,phone,role,password_hash,must_change_password) VALUES(?,?,?,?,?,1)",
-                       (clean(f.get("name"), 80), email, phone, role, generate_password_hash(pw)))
+                    ex("INSERT INTO users(name,email,phone,role,password_hash,must_change_password,supervisor) VALUES(?,?,?,?,?,1,?)",
+                       (clean(f.get("name"), 80), email, phone, role, generate_password_hash(pw), 1 if f.get("sv") else 0))
                     audit(g.user["id"], "user_created", "%s:%s" % (role, email))
                     commit()
                     flash("%s %s / %s" % (tr(g.lang, "User created. Temporary password (shown once):"), email, pw), "ok")
@@ -1344,7 +1344,8 @@ def register(app):
                 elif uid == g.user["id"] and role != u["role"]:
                     flash_(tr(g.lang, "You cannot change your own role."), "err")
                 else:
-                    ex("UPDATE users SET name=?, email=?, phone=?, role=? WHERE id=?", (name, email, phone, role, uid))
+                    ex("UPDATE users SET name=?, email=?, phone=?, role=?, supervisor=? WHERE id=?",
+                       (name, email, phone, role, 1 if f.get("sv") else 0, uid))
                     audit(g.user["id"], "user_edited", "%s:%s" % (role, email))
                     commit()
                     flash_(tr(g.lang, "Saved."))

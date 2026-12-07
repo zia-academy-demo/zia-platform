@@ -46,6 +46,7 @@
    'teacher': [('teacher_groups','My Groups'),('teacher_schedule','Schedule'),('teacher_materials','Materials'),('teacher_meetings','Intro meetings')],
    'student': [('student_course','My Course'),('student_evaluations','My evaluations'),('student_lectures','Free lectures'),('student_meeting','One-to-one meeting'),('student_schedule','Schedule'),('student_materials','Materials'),('student_payments','Payments')],
    'management': [('management_dashboard','Dashboard'),('management_students','Students'),('management_payments','Payments')] + supervision + [('admin_users','Accounts')] }[me.role] %}
+  {% if me.supervisor and me.role not in ('owner','admin','management','supervisor') %}{% set nav = nav + supervision %}{% endif %}
   {% for ep, label in nav %}{% set p = ep[:-1] if ep.endswith('s') else ep %}<a href="{{ url_for(ep) }}" class="{{ 'on' if (request.endpoint or '') == ep or (ep != 'admin_home' and (request.endpoint or '').startswith(p)) else '' }}">{{ _(label) }}</a>{% endfor %}
   </nav>
   <div class="side-foot">{{ _('Get ready for the world.') }}</div>

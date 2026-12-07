@@ -1,6 +1,7 @@
 """Supervision: instructor activity, group drill-in, alerts, instructor comparison, student ratings,
 and the lecture-material escalation chain (in-platform notifications only)."""
 from datetime import datetime, timedelta
+from functools import wraps
 
 from flask import abort, g, redirect, render_template, request, url_for
 
@@ -18,6 +19,18 @@ LATE_MIN = 20                                  # starting the session this late 
 
 
 # ---------- small helpers ----------
+def is_supervisor(user):
+    """The supervisor seat: the supervisor role, or any staff account carrying the supervisor flag on top of its role."""
+    if not user:
+        return False
+    if user["role"] in ("owner", "admin", "management", "supervisor"):
+        return True
+    try:
+        return bool(user["supervisor"])
+    except (IndexError, KeyError):
+        return False
+
+
 def pct(part, whole):
     if not whole:
         return None
@@ -192,7 +205,7 @@ def alert_recipients(db):
     if not roles:
         return []
     marks = ",".join("?" * len(roles))
-    return [r["id"] for r in q("SELECT id FROM users WHERE active=1 AND role IN (%s)" % marks, tuple(roles), db=db)]
+    return [r["id"] for r in q("SELECT id FROM users WHERE active=1 AND (role IN (%s) OR supervisor=1)" % marks, tuple(roles), db=db)]
 
 
 def material_escalations(db, at=None):
@@ -245,8 +258,18 @@ def register_supervisor(app, ns):
     to_int = ns.to_int
     GUARD = ("admin", "management", "supervisor")
 
+    def guarded(fn):
+        """Login is checked by need(); this adds the supervision seat on top of it."""
+        @wraps(fn)
+        def wrap(*a, **kw):
+            if not is_supervisor(g.user):
+                abort(403)
+            return fn(*a, **kw)
+        return wrap
+
     @app.route("/supervisor")
-    @need(*GUARD)
+    @need()
+    @guarded
     def supervisor_home():
         db = get_db()
         tid = to_int(request.args.get("teacher"))
@@ -257,7 +280,8 @@ def register_supervisor(app, ns):
                                alerts_count=len(no_enter) + len(no_material), days=DAYS)
 
     @app.route("/supervisor/instructor/<int:tid>")
-    @need(*GUARD)
+    @need()
+    @guarded
     def supervisor_instructor(tid):
         db = get_db()
         t = q("SELECT * FROM users WHERE id=? AND role='teacher'", (tid,), one=True)
@@ -276,7 +300,8 @@ def register_supervisor(app, ns):
         return render_template("supervisor/instructor.html", t=t, st=st, sessions=rows, groups=groups, ratings=ratings, notes=notes)
 
     @app.route("/supervisor/group/<int:gid>")
-    @need(*GUARD)
+    @need()
+    @guarded
     def supervisor_group(gid):
         db = get_db()
         gr = q("""SELECT g.*, l.number lnum, t.name tname FROM groups g JOIN levels l ON l.id=g.level_id
@@ -326,7 +351,8 @@ def register_supervisor(app, ns):
                                quiz=quiz, exam=exam, notes=notes, quiz_rows=quiz_rows, per_student=per_student)
 
     @app.route("/supervisor/alerts", methods=["GET", "POST"])
-    @need(*GUARD)
+    @need()
+    @guarded
     def supervisor_alerts():
         db = get_db()
         if request.method == "POST":
@@ -345,7 +371,8 @@ def register_supervisor(app, ns):
                                people=people, choices=ROLE_CHOICES, steps=steps, repeat=repeat)
 
     @app.route("/supervisor/compare")
-    @need(*GUARD)
+    @need()
+    @guarded
     def supervisor_compare():
         db = get_db()
         rows = instructor_overview(db)
