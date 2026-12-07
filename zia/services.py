@@ -287,6 +287,14 @@ def level_price(db, level_id, n=1):
 
 
 def enrollment_money(db, eid):
+    # cached for the request: one page asks for the same enrollment many times, and every write clears it
+    try:
+        from flask import g as _g
+        cache = getattr(_g, "_enr_money", None)
+        if cache is not None and eid in cache:
+            return cache[eid]
+    except Exception:
+        cache = None
     e = q("SELECT * FROM enrollments WHERE id=?", (eid,), one=True, db=db)
     if not e:
         return {"price": 0, "discount": 0, "net": 0, "paid": 0, "balance": 0}
@@ -294,8 +302,43 @@ def enrollment_money(db, eid):
     paid -= q("SELECT COALESCE(SUM(amount),0) s FROM refunds WHERE enrollment_id=?", (eid,), one=True, db=db)["s"]
     credit = e["credit"] if "credit" in e.keys() else 0
     net = max(0, (e["price"] or 0) - (e["discount"] or 0) - (credit or 0))
-    return {"price": e["price"] or 0, "discount": e["discount"] or 0, "credit": credit or 0, "net": net,
-            "paid": paid, "balance": max(0, net - paid)}
+    out = {"price": e["price"] or 0, "discount": e["discount"] or 0, "credit": credit or 0, "net": net,
+           "paid": paid, "balance": max(0, net - paid)}
+    try:
+        from flask import g as _g
+        if getattr(_g, "_enr_money", None) is None:
+            _g._enr_money = {}
+        _g._enr_money[eid] = out
+    except Exception:
+        pass
+    return out
+
+
+def enrollment_money_map(db, eids):
+    """The same numbers enrollment_money gives, for many enrollments at once: three queries for the whole page
+    instead of three per row. A payment list of 114 rows used to be 342 queries on its own."""
+    eids = sorted({int(e) for e in eids if e})
+    if not eids:
+        return {}
+    marks = ",".join("?" * len(eids))
+    args = tuple(eids)
+    rows = {r["id"]: r for r in q("SELECT * FROM enrollments WHERE id IN (%s)" % marks, args, db=db)}
+    paid = {r["eid"]: r["s"] for r in q("""SELECT enrollment_id eid, COALESCE(SUM(amount),0) s FROM payments
+                                           WHERE status='approved' AND enrollment_id IN (%s) GROUP BY enrollment_id""" % marks, args, db=db)}
+    back = {r["eid"]: r["s"] for r in q("""SELECT enrollment_id eid, COALESCE(SUM(amount),0) s FROM refunds
+                                           WHERE enrollment_id IN (%s) GROUP BY enrollment_id""" % marks, args, db=db)}
+    out = {}
+    for eid in eids:
+        e = rows.get(eid)
+        if not e:
+            out[eid] = {"price": 0, "discount": 0, "credit": 0, "net": 0, "paid": 0, "balance": 0}
+            continue
+        credit = e["credit"] if "credit" in e.keys() else 0
+        net = max(0, (e["price"] or 0) - (e["discount"] or 0) - (credit or 0))
+        p_ = paid.get(eid, 0) - back.get(eid, 0)
+        out[eid] = {"price": e["price"] or 0, "discount": e["discount"] or 0, "credit": credit or 0,
+                    "net": net, "paid": p_, "balance": max(0, net - p_)}
+    return out
 
 
 def credit_balance(db, student_id):

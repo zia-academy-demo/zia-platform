@@ -247,8 +247,31 @@ def init_schema(db):
         _migrate_19(db)
     if ver < 20:
         _migrate_20(db)
+    _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
+
+
+INDEXES = """
+CREATE INDEX IF NOT EXISTS ix_pay_enr ON payments(enrollment_id, status);
+CREATE INDEX IF NOT EXISTS ix_pay_student ON payments(student_id);
+CREATE INDEX IF NOT EXISTS ix_enr_group ON enrollments(group_id, status);
+CREATE INDEX IF NOT EXISTS ix_enr_student ON enrollments(student_id);
+CREATE INDEX IF NOT EXISTS ix_sess_group_status ON sessions(group_id, status);
+CREATE INDEX IF NOT EXISTS ix_sess_date ON sessions(date);
+CREATE INDEX IF NOT EXISTS ix_att_session ON attendance(session_id);
+CREATE INDEX IF NOT EXISTS ix_att_marked ON attendance(marked_by);
+CREATE INDEX IF NOT EXISTS ix_refund_enr ON refunds(enrollment_id);
+CREATE INDEX IF NOT EXISTS ix_msg_student ON messages(student_id, read_at);
+CREATE INDEX IF NOT EXISTS ix_audit_user_at ON audit(user_id, at);
+CREATE INDEX IF NOT EXISTS ix_audit_at ON audit(at);
+"""
+
+
+def _create_indexes(db):
+    """Indexes for the columns the screens filter and join on. Created after the migrations, because some of the
+    tables they cover are added by a migration rather than by the base schema."""
+    db.executescript(INDEXES)
 
 
 def _migrate_20(db):
@@ -564,6 +587,12 @@ def q(sql, args=(), one=False, db=None):
 
 def ex(sql, args=(), db=None):
     db = db or get_db()
+    try:  # a write invalidates the per-request money cache, so a page never shows a figure from before its own save
+        from flask import g as _g
+        if getattr(_g, "_enr_money", None):
+            _g._enr_money = {}
+    except Exception:
+        pass
     cur = db.execute(sql, args)
     return cur.lastrowid
 

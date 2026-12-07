@@ -1223,6 +1223,7 @@ Save the stage ||| احفظ المرحلة
 The student stage is saved. ||| مرحلة الطالب اتحفظت.
 Recorded on ||| متسجلة في
 All ||| الكل
+This account has no home page yet. ||| الحساب ده لسه ملهوش صفحة رئيسية.
 """
 
 AR = {}

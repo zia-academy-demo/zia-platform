@@ -275,10 +275,7 @@ def register_finance(app, ns):
             sql += " AND p.status='approved' AND COALESCE(p.receipt_no,'')=''"
         rows = q(sql + " ORDER BY p.paid_at DESC, p.id DESC", tuple(args), db=db)
         total = sum(r["amount"] for r in rows if r["status"] == "approved")
-        balances = {}
-        for r in rows:
-            if r["enrollment_id"] and r["enrollment_id"] not in balances:
-                balances[r["enrollment_id"]] = S.enrollment_money(db, r["enrollment_id"])
+        balances = S.enrollment_money_map(db, [r["enrollment_id"] for r in rows])
         return render_template("finance/payments.html", rows=rows, month=month, status=status, missing=missing,
                                total=total, months=months_back(12), today=S.today().isoformat(), balances=balances)
 

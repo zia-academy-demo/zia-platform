@@ -33,7 +33,10 @@ from .reviews import REVIEWS
 ALLOWED_EXT = {"pdf", "png", "jpg", "jpeg", "mp3", "m4a", "wav", "mp4", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "txt", "zip"}
 PROOF_EXT = {"png", "jpg", "jpeg", "pdf"}
 _LATIN_RUN = re.compile(r"([A-Za-z][A-Za-z0-9'’\-]*(?:[ ,.;:!?][A-Za-z0-9'’\-]+)*)")
-HOME = {"owner": "admin_home", "admin": "admin_home", "teacher": "teacher_groups", "student": "student_course", "management": "management_dashboard", "supervisor": "supervisor_home", "accountant": "finance_home"}
+# Every role in the users table needs a home page here. tests/test_roles.py fails the build if one is missing.
+HOME = {"owner": "admin_home", "admin": "admin_home", "teacher": "teacher_groups", "student": "student_course",
+        "management": "management_dashboard", "supervisor": "supervisor_home", "accountant": "finance_home",
+        "ops": "ops_home"}
 
 
 def create_app(config=None):
@@ -175,7 +178,12 @@ def register(app):
 
         def lvl(row_or_num):
             n = row_or_num if isinstance(row_or_num, int) else row_or_num["number"]
-            r = LEVEL_CACHE.get(n) or q("SELECT * FROM levels WHERE number=?", (n,), one=True)
+            # one query for the whole request: the levels table is read on almost every row of almost every page
+            cache = getattr(g, "_lvl_cache", None)
+            if cache is None:
+                cache = {x["number"]: x for x in q("SELECT * FROM levels ORDER BY number")}
+                g._lvl_cache = cache
+            r = cache.get(n) or LEVEL_CACHE.get(n)
             if not r:
                 return str(n)
             return r["name_en"]
@@ -306,6 +314,11 @@ def register(app):
 
     def commit():
         get_db().commit()
+        try:  # the money cache is per request and must not survive a save
+            if getattr(g, "_enr_money", None):
+                g._enr_money = {}
+        except Exception:
+            pass
 
     # ---------- public site, sign in, register ----------
     @app.route("/healthz")
@@ -323,7 +336,10 @@ def register(app):
     @app.route("/")
     def index():
         if g.user:
-            return redirect(url_for(HOME[g.user["role"]]))
+            dest = HOME.get(g.user["role"])
+            if not dest:  # a role added to the users table but not to HOME must not 500 the sign-in
+                return render_template("error.html", code=403, msg="This account has no home page yet."), 403
+            return redirect(url_for(dest))
         return render_template("public/home.html", levels=q("SELECT * FROM levels ORDER BY number"), stages=C.STAGES, reviews=REVIEWS)
 
     @app.route("/articles")
@@ -664,6 +680,12 @@ def register(app):
     @need("admin")
     def admin_home():
         one = lambda sql, a=(): q(sql, a, one=True)["c"]
+        today = S.today().isoformat()
+        tomorrow = (S.today() + timedelta(days=1)).isoformat()
+        # the three journey counts in one indexed pass over audit instead of three scans with date() on the column
+        jour = {r["action"]: r["c"] for r in q("""SELECT action, COUNT(DISTINCT user_id) c FROM audit
+                     WHERE action IN ('viewed_course','placement_started','placement_done') AND at>=? AND at<?
+                     GROUP BY action""", (today, tomorrow))}
         k = dict(
             students=one("SELECT COUNT(*) c FROM students"),
             groups=one("SELECT COUNT(*) c FROM groups WHERE status IN ('forming','active')"),
@@ -676,11 +698,11 @@ def register(app):
             meetings=one("SELECT COUNT(*) c FROM intro_requests WHERE status IN ('requested','assigned')"),
             pending_pay=one("SELECT COUNT(*) c FROM payments WHERE status='pending'"),
             paid_month=q("SELECT COALESCE(SUM(amount),0) c FROM payments WHERE status='approved' AND substr(paid_at,1,7)=?", (S.today().strftime("%Y-%m"),), one=True)["c"],
-            t_registered=one("SELECT COUNT(*) c FROM users WHERE role='student' AND date(created_at)=date('now')"),
-            t_viewed=one("SELECT COUNT(DISTINCT user_id) c FROM audit WHERE action='viewed_course' AND date(at)=date('now')"),
-            t_started=one("SELECT COUNT(DISTINCT user_id) c FROM audit WHERE action='placement_started' AND date(at)=date('now')"),
-            t_finished=one("SELECT COUNT(DISTINCT user_id) c FROM audit WHERE action='placement_done' AND date(at)=date('now')"),
-            t_booked=one("SELECT COUNT(*) c FROM enrollments WHERE date(created_at)=date('now')"),
+            t_registered=one("SELECT COUNT(*) c FROM users WHERE role='student' AND created_at>=?", (S.today().isoformat(),)),
+            t_viewed=jour.get("viewed_course", 0),
+            t_started=jour.get("placement_started", 0),
+            t_finished=jour.get("placement_done", 0),
+            t_booked=one("SELECT COUNT(*) c FROM enrollments WHERE created_at>=?", (today,)),
             bookings=one("SELECT COUNT(*) c FROM enrollments WHERE status IN ('active','pending_payment','waitlist')"))
         alerts = q("SELECT * FROM messages WHERE student_id=? ORDER BY id DESC LIMIT 6", (g.user["id"],))
         return render_template("admin/home.html", k=k, journey=journey_rows(), instructors=instructor_rows(), alerts=alerts)
@@ -714,11 +736,13 @@ def register(app):
         if f_course:
             sql += " AND g.name LIKE ?"
             args.append("%" + f_course + "%")
+        used = {r["group_id"]: r["c"] for r in q("SELECT group_id, COUNT(*) c FROM enrollments WHERE status='active' GROUP BY group_id")}
+        held = {r["group_id"]: r["c"] for r in q("SELECT group_id, COUNT(*) c FROM sessions WHERE status='held' GROUP BY group_id")}
         rows = []
         for r in q(sql + " ORDER BY g.status='completed', g.start_date DESC", args):
             d = dict(r)
-            d["used"] = S.seats_used(get_db(), r["id"])
-            d["held"] = S.held_count(get_db(), r["id"])
+            d["used"] = used.get(r["id"], 0)
+            d["held"] = held.get(r["id"], 0)
             rows.append(d)
         wait = q("""SELECT e.id, u.name, l.number lnum, e.status FROM enrollments e JOIN users u ON u.id=e.student_id
                     JOIN levels l ON l.id=e.level_id WHERE e.status IN ('waitlist','pending_payment') ORDER BY e.created_at""")
