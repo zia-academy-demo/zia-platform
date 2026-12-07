@@ -10,7 +10,7 @@
   <div class="cta"><a class="btn gold lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a><a class="btn ghost lg" href="#courses">{{ _('Our Courses') }}</a></div>
   <div class="chips"><span class="chip">{{ _('10 sessions per level') }}</span><span class="chip">{{ _('Free placement test') }}</span></div>
 </div>
-<div class="art"><div class="float a"><h4>{{ _('Your path') }}</h4><div class="ladder">{% for i in range(7) %}<i class="{{ 'on' if i < 4 }}" style="width:{{ 40 + i*10 }}%"></i>{% endfor %}</div></div>
+<div class="art"><div class="float a"><h4>{{ _('Your path') }}</h4><div class="ladder">{% for i in range(14) %}<i style="width:{{ 30 + i*5 }}%;opacity:{{ '%.2f'|format(0.3 + i*0.05) }}"></i>{% endfor %}</div></div>
 </div></div></section>
 
 <section class="sec band" id="about"><div class="wrap">

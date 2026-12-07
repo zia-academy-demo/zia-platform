@@ -87,11 +87,11 @@ h1{font-weight:800;color:var(--p2)}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.chip{background:#ffffff1c;border:1px solid #ffffff33;padding:5px 14px;border-radius:99px;font-size:14px}
 .spark{position:absolute;fill:var(--gold);opacity:.9}
-.hero .art{position:relative;min-height:340px}
+.hero .art{position:relative;min-height:340px;min-width:0;width:100%}
 .float{position:absolute;background:#fff;color:var(--tx);border-radius:18px;box-shadow:0 18px 40px #0004;padding:16px 18px}
-.float.a{top:6%;inset-inline-start:2%;width:78%}.float.b{bottom:2%;inset-inline-end:0;width:66%;background:var(--gold);color:#3b2a00}
+.float.a{top:50%;transform:translateY(-50%);inset-inline-start:0;width:88%;padding:20px 22px}.float.b{bottom:2%;inset-inline-end:0;width:66%;background:var(--gold);color:#3b2a00}
 .float h4{margin:0 0 8px;font-family:Cairo;font-size:15px;color:var(--p)}.float.b h4{color:#3b2a00}
-.ladder{display:flex;flex-direction:column;gap:6px}.ladder i{display:block;height:9px;border-radius:99px;background:var(--pl)}.ladder i.on{background:linear-gradient(90deg,var(--p),#c0426f)}
+.ladder{display:flex;flex-direction:column;gap:6px}.ladder i{display:block;height:9px;border-radius:99px;background:linear-gradient(90deg,var(--p),#c0426f)}
 .sec{max-width:1180px;margin:0 auto;padding:54px 18px}
 .sec h2{font-family:Cairo;font-weight:800;font-size:clamp(26px,3.4vw,38px);color:var(--p2);margin:0 0 6px}
 .sec .sub{color:var(--mu);margin:0 0 26px;font-size:16.5px;max-width:680px}
@@ -192,7 +192,7 @@ tr.stagehead td{background:var(--pl);padding:8px 12px}tr.sub td:first-child{padd
 section[id]{scroll-margin-top:84px}
 
 /* Articles */
-.art{max-width:820px;margin:0 auto}
+.art:not(.hero .art){max-width:820px;margin:0 auto}
 .art h1{font-family:Cairo;font-weight:800;font-size:clamp(26px,3.6vw,38px);color:var(--p2);margin:0 0 10px;line-height:1.35}
 .art .back{display:inline-block;margin:0 0 16px;font-size:14px}
 .art p.big{margin:0 0 18px}
@@ -212,5 +212,24 @@ section[id]{scroll-margin-top:84px}
 @media (max-width:600px){
   .hero .art{width:100%!important;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:24px}
   .float{position:static;top:auto;bottom:auto;inset-inline-start:auto;inset-inline-end:auto;width:auto!important;box-shadow:0 10px 24px #00000026}
-  .ladder i{height:10px}
+  .float.a{transform:none;top:auto;inset-inline-start:auto;width:auto!important}
+  .ladder{gap:4px}
+  .ladder i{height:8px}
+}
+
+/* Phones: the header has to fit logo, menu, language and two buttons in 360px without crowding. */
+@media (max-width:600px){
+  .pub-top .in{gap:6px;padding:6px 10px}
+  .pub-top .logo-img{height:32px;margin-inline-end:2px}
+  .pub-top .btn{padding:6px 11px;font-size:13.5px}
+  .pub-top .lang{font-size:13px;padding:4px 6px}
+  .pubmenu summary{width:36px;height:36px;line-height:36px}
+}
+
+/* Phones: the floating WhatsApp button drops its label so it covers as little text as possible,
+   and the footer gets room to scroll clear of it. */
+@media (max-width:600px){
+  .wa-fab{width:52px;padding:0;justify-content:center;inset-inline-end:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .wa-fab span{display:none}
+  .pub-foot .in{padding-bottom:92px}
 }
