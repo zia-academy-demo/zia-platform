@@ -92,7 +92,7 @@ Every record now carries the account that made it, so the log below is the recor
 2 levels ||| مستويين
 3 levels ||| 3 مستويات
 10 sessions per level ||| 10 حصص في كل مستوى
-14 levels, one clear roadmap ||| 14 مستوى، وطريق واضح قدامك
+One clear roadmap ||| طريق واضح قدامك
 A 10 to 15 minute Zoom chat confirms your level. ||| مكالمة زوم من 10 لـ 15 دقيقة مع مدرس بتأكد مستواك.
 A group meets exactly %d days a week. ||| المجموعة بتتقابل %d أيام بالظبط في الأسبوع.
 A group meets exactly 2 days a week. ||| المجموعة بتتقابل يومين بالظبط في الأسبوع.
