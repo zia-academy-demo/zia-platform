@@ -728,8 +728,11 @@ def ensure_all_one_to_ones(db):
     """Every student in a running group gets their two meetings without anyone opening the page first, so the
     reminders go out on their own."""
     made = 0
+    # only the enrollments that are short of their two meetings: once everyone has theirs, a run touches nothing
     for e in q("""SELECT e.student_id, e.group_id FROM enrollments e JOIN groups g ON g.id=e.group_id
-                  WHERE e.status='active' AND g.status IN ('forming','active')""", db=db):
+                  WHERE e.status='active' AND g.status IN ('forming','active')
+                    AND (SELECT COUNT(*) FROM one_to_ones o
+                         WHERE o.student_id=e.student_id AND o.group_id=e.group_id) < 2""", db=db):
         made += len(ensure_one_to_ones(db, e["student_id"], e["group_id"]))
     return made
 
@@ -893,23 +896,32 @@ def resolve_followups(db, student_id, kinds):
 
 
 def check_absences(db, threshold=2):
+    """One query finds the students over the threshold; only they cost anything after that. It used to ask two
+    questions for every active enrollment on every run."""
     n = 0
-    for e in q("SELECT * FROM enrollments WHERE status='active'", db=db):
-        st = attendance_stats(db, e["student_id"], e["group_id"])
-        if st["absent"] >= threshold:
-            before = q("SELECT id FROM followups WHERE student_id=? AND kind='absence' AND status!='resolved'", (e["student_id"],), one=True, db=db)
-            open_followup(db, e["student_id"], "absence", "%d absences in the current level." % st["absent"])
-            if not before:
-                n += 1
+    rows = q("""SELECT e.student_id, SUM(a.status='absent') ab
+                FROM enrollments e JOIN sessions s ON s.group_id=e.group_id
+                JOIN attendance a ON a.session_id=s.id AND a.student_id=e.student_id
+                WHERE e.status='active'
+                GROUP BY e.student_id HAVING ab >= ?""", (threshold,), db=db)
+    for r in rows:
+        before = q("SELECT id FROM followups WHERE student_id=? AND kind='absence' AND status!='resolved'", (r["student_id"],), one=True, db=db)
+        open_followup(db, r["student_id"], "absence", "%d absences in the current level." % r["ab"])
+        if not before:
+            n += 1
     return n
 
 
 def check_unpaid(db):
+    """Who is still short of the level price, in one query instead of three per enrollment."""
     n = 0
-    for e in q("SELECT * FROM enrollments WHERE status IN ('pending_payment','waitlist')", db=db):
-        if not enrollment_paid(db, e["id"]):
-            open_followup(db, e["student_id"], "unpaid", "Level payment is not complete.")
-            n += 1
+    rows = q("""SELECT e.student_id FROM enrollments e JOIN levels l ON l.id=e.level_id
+                WHERE e.status IN ('pending_payment','waitlist')
+                  AND (SELECT COALESCE(SUM(p.amount),0) FROM payments p
+                       WHERE p.enrollment_id=e.id AND p.status='approved') < l.price""", db=db)
+    for r in rows:
+        open_followup(db, r["student_id"], "unpaid", "Level payment is not complete.")
+        n += 1
     return n
 
 

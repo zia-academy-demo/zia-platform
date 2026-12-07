@@ -113,6 +113,23 @@ def register(app):
         except Exception as exc:  # never break a page because a background check failed
             app.logger.warning("checks on request failed: %s", exc)
 
+    def backup_once():
+        """A daily backup without a scheduler: the first request after a day has passed takes one. The database goes
+        through the SQLite backup API and the uploaded files ride along in the same archive."""
+        try:
+            from . import backup as B
+            db = get_db()
+            last = float(get_setting("backup_at", "0", db=db) or 0)
+            if time.time() - last < 86400:
+                return
+            set_setting("backup_at", str(time.time()), db=db)   # claim the day first, so two requests do not race
+            db.commit()
+            path, man = B.make_backup(app.config["DATABASE"], app.config["UPLOAD_DIR"],
+                                      os.path.join(os.path.dirname(app.config["DATABASE"]), "backups"))
+            app.logger.info("backup taken: %s rows=%s", path, man.get("counts"))
+        except Exception as exc:  # a failed backup must never break a page, but it must be visible
+            app.logger.warning("backup failed: %s", exc)
+
     # ---------- request plumbing ----------
     @app.before_request
     def load():
@@ -139,6 +156,7 @@ def register(app):
                 abort(400, "Invalid CSRF token")
         if app.config.get("CHECKS_ON_REQUEST") and not app.config.get("TESTING") and request.endpoint != "static":
             run_checks_once()
+            backup_once()
 
     @app.after_request
     def headers(resp):

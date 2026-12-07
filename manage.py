@@ -10,11 +10,40 @@ from zia.app import create_app  # noqa: E402
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("cmd", choices=["init", "run", "demo", "wipe-demo"])
+    p.add_argument("cmd", choices=["init", "run", "demo", "wipe-demo", "backup", "restore-check"])
+    p.add_argument("--archive", default="")
+    p.add_argument("--into", default="")
     p.add_argument("--host", default=os.environ.get("ZIA_HOST", "127.0.0.1"))
     p.add_argument("--port", type=int, default=int(os.environ.get("ZIA_PORT", "8000")))
     a = p.parse_args()
     app = create_app({"SCHEDULER": a.cmd == "run"})
+    if a.cmd == "backup":
+        from zia import backup
+        path, man = backup.make_backup(app.config["DATABASE"], app.config["UPLOAD_DIR"],
+                                       os.path.join(os.path.dirname(app.config["DATABASE"]), "backups"))
+        print("Backup:", path)
+        print("Rows:", man["counts"], "uploaded files:", man["uploaded_files"])
+        return
+    if a.cmd == "restore-check":
+        # prove a backup comes back: unpack it somewhere throwaway and check it against its own manifest
+        from zia import backup
+        from zia.db import connect
+        import sqlite3
+        if not a.archive or not a.into:
+            raise SystemExit("give --archive and --into")
+        man = backup.restore(a.archive, a.into)
+        db = sqlite3.connect(os.path.join(a.into, "zia.db"))
+        ok = db.execute("PRAGMA integrity_check").fetchone()[0]
+        got = backup.counts_of(db)
+        db.close()
+        same = all(got.get(k) == v for k, v in (man.get("counts") or {}).items())
+        files = 0
+        for _r, _d, names in os.walk(os.path.join(a.into, "uploads")):
+            files += len(names)
+        print("integrity:", ok, "| rows match the manifest:", same, "| uploaded files:", files,
+              "of", man.get("uploaded_files"))
+        print("counts now:", got)
+        return
     if a.cmd == "wipe-demo":
         from zia.db import connect
         from zia.demo import wipe
