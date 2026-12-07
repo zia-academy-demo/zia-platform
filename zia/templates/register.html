@@ -1,4 +1,4 @@
-{% extends 'base.html' %}{% block title %}{{ _('Register') }} · {{ _('Zia Academy') }}{% endblock %}
+{% extends 'base.html' %}
 {% block guest %}
 <div class="card auth"><h1 class="c">{{ _('Create your account') }}</h1><p class="muted c">{{ _('After you register you take a short placement test to find your level.') }}</p>
 <form method="post" class="stack">{{ m.csrf_in() }}

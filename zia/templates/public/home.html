@@ -1,4 +1,4 @@
-{% extends 'base.html' %}{% block title %}{{ _('Zia Academy') }} · {{ _('Get ready for the world.') }}{% endblock %}
+{% extends 'base.html' %}{% block jsonld %}<script type="application/ld+json">{{ jsonld_home()|safe }}</script>{% endblock %}
 {% block flashbar %}{% endblock %}
 {% block guest %}
 <section class="hero"><svg class="spark" style="top:34px;inset-inline-end:46%;width:26px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
