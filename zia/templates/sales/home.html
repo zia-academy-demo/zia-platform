@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Sales') }}</h1><div class="muted">{{ _('Every lead, where it got to, and what is due next.') }}</div></div>
+<button class="btn primary" data-open="newlead">＋ {{ _('Add a lead') }}</button></div>
+<div class="stats">
+<a class="stat" href="{{ url_for('sales_home') }}"><span>{{ _('All leads') }}</span><b>{{ counts.all or 0 }}</b></a>
+<a class="stat" href="{{ url_for('sales_home', due=1) }}"><span>{{ _('Due today') }}</span><b>{{ counts.due or 0 }}</b></a>
+{% for s in all_stages if s[0] not in ('lost',) %}<a class="stat" href="{{ url_for('sales_home', stage=s[0]) }}"><span>{{ s[1] }}</span><b>{{ counts.get(s[0]) or 0 }}</b></a>{% endfor %}
+<a class="stat" href="{{ url_for('sales_home', stage='lost') }}"><span>{{ stage_ar['lost'] }}</span><b>{{ counts.get('lost') or 0 }}</b></a></div>
+<form method="get" class="row gap">
+<label>{{ _('Stage') }}<select name="stage" onchange="this.form.submit()"><option value="">{{ _('All') }}</option>{% for s in stages %}<option value="{{ s }}" {{ 'selected' if s==stage }}>{{ stage_ar[s] }}</option>{% endfor %}</select></label>
+{% if sees_all %}<label class="row gap"><input type="checkbox" name="mine" value="1" {{ 'checked' if mine=='1' }} onchange="this.form.submit()"> {{ _('Only mine') }}</label>{% endif %}
+<label class="row gap"><input type="checkbox" name="due" value="1" {{ 'checked' if due }} onchange="this.form.submit()"> {{ _('Due now') }}</label></form>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Source') }}</th><th>{{ _('Taken by') }}</th><th>{{ _('Stage') }}</th><th>{{ _('Next action') }}</th><th>{{ _('Days in stage') }}</th><th>{{ _('Lost reason') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{ url_for('sales_lead', lid=r.id) }}">{{ r.name }}</a></td><td class="en">{{ r.phone }}</td><td>{{ r.source or '—' }}</td><td>{{ r.ownername or '—' }}</td>
+<td>{{ stage_ar[r.stage] }}</td><td class="en">{% if r.next_action_at %}{{ r.next_action_at }}{% if r.next_action_at <= today %} <span class="badge b-pending">{{ _('now') }}</span>{% endif %}{% else %}—{% endif %}</td>
+<td>{{ r.days }}</td><td>{{ r.lost_reason or '—' }}</td></tr>{% else %}<tr><td colspan="8" class="muted">{{ _('No leads yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% if sees_all %}<div class="two-col"><div class="card"><h3>{{ _('By source') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Source') }}</th><th>{{ _('Leads') }}</th><th>{{ _('Registered') }}</th><th>{{ _('Conversion') }}</th></tr></thead><tbody>
+{% for r in src %}<tr><td>{{ r.src }}</td><td>{{ r.n }}</td><td>{{ r.won or 0 }}</td><td>{{ ((100*(r.won or 0)/r.n)|round|int) if r.n else 0 }}%</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="card"><h3>{{ _('Who closes most') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Leads') }}</th><th>{{ _('Registered') }}</th></tr></thead><tbody>
+{% for r in own %}<tr><td>{{ r.name }}</td><td>{{ r.n }}</td><td>{{ r.won or 0 }}</td></tr>{% else %}<tr><td colspan="3" class="muted">—</td></tr>{% endfor %}</tbody></table></div>
+<form method="post" action="{{ url_for('sales_target') }}" class="row gap" style="margin-top:10px">{{ m.csrf_in() }}<label>{{ _('Monthly target') }}<input name="target" type="number" value="{{ target }}" style="max-width:120px"></label><button class="btn small">{{ _('Save') }}</button></form></div></div>{% endif %}
+{% call m.modal('newlead', _('Add a lead')) %}<form method="post" class="stack">{{ m.csrf_in() }}
+<label>{{ _('Name') }}<input name="name" required maxlength="80"></label>
+<div class="grid2"><label>{{ _('Phone') }}<input name="phone" dir="ltr" maxlength="20"></label><label>{{ _('Source') }}<input name="source" list="srcs" maxlength="40"><datalist id="srcs">{% for s in sources %}<option value="{{ s }}">{% endfor %}</datalist></label></div>
+<label>{{ _('Taken by') }}<select name="owner_id">{% for t in team %}<option value="{{ t.id }}" {{ 'selected' if t.id==me.id }}>{{ t.name }}</option>{% endfor %}</select></label>
+<label>{{ _('Note') }}<textarea name="note" rows="2" maxlength="400"></textarea></label>
+<button class="btn primary">{{ _('Add') }}</button></form>{% endcall %}
+{% endblock %}

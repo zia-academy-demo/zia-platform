@@ -1007,7 +1007,7 @@ def register(app):
         keeps every screen, the menu just changes to the department he is standing in."""
         session["dept"] = "" if dept in ("all", "") else dept
         return redirect(url_for({"supervisor": "supervisor_home", "accountant": "finance_home",
-                                 "admin": "admin_home", "hr": "hr_home", "ops": "ops_home"}.get(dept, "admin_home")))
+                                 "admin": "admin_home", "hr": "hr_home", "ops": "ops_home", "sales": "sales_home"}.get(dept, "admin_home")))
 
     @app.route("/admin/enrollments/<int:eid>/plan", methods=["POST"])
     @need("admin")
@@ -1912,5 +1912,7 @@ def register(app):
     export.register_export(app, SimpleNamespace(need=need))
     from . import finance
     finance.register_finance(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean))
+    from . import sales as _sales
+    _sales.register_sales(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))
     from . import hr as _hr
     _hr.register_hr(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))

@@ -3,7 +3,7 @@ import os
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 12
+SCHEMA_VERSION = 13
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS enrollments(
   level_id INTEGER NOT NULL REFERENCES levels(id), group_id INTEGER REFERENCES groups(id) ON DELETE SET NULL,
   status TEXT NOT NULL DEFAULT 'pending_payment' CHECK(status IN ('pending_payment','waitlist','active','completed','dropped')),
   package_levels INTEGER NOT NULL DEFAULT 1, price INTEGER NOT NULL DEFAULT 0, discount INTEGER NOT NULL DEFAULT 0,
+  created_by INTEGER REFERENCES users(id),
   created_at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS packages(
   levels INTEGER PRIMARY KEY, price INTEGER NOT NULL DEFAULT 0);
@@ -229,7 +230,29 @@ def init_schema(db):
         _migrate_11(db)
     if ver < 12:
         _migrate_12(db)
+    if ver < 13:
+        _migrate_13(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
+
+
+def _migrate_13(db):
+    """Schema 13: leads, the sales journey (ليد -> تحديد المستوى -> Visitor -> waiting -> مسجل, or lost) and the
+    follow-up date on each one. New tables only."""
+    db.execute("""CREATE TABLE IF NOT EXISTS leads(
+      id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT DEFAULT '', source TEXT DEFAULT '',
+      owner_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+      stage TEXT NOT NULL DEFAULT 'lead' CHECK(stage IN ('lead','placement','visitor','waiting','registered','lost')),
+      next_action_at TEXT DEFAULT '', note TEXT DEFAULT '', lost_reason TEXT DEFAULT '',
+      student_id INTEGER REFERENCES users(id) ON DELETE SET NULL, stage_at TEXT DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')), updated_at TEXT)""")
+    cols = [r[1] for r in db.execute("PRAGMA table_info(enrollments)")]
+    if "created_by" not in cols:
+        db.execute("ALTER TABLE enrollments ADD COLUMN created_by INTEGER")
+    db.execute("""CREATE TABLE IF NOT EXISTS lead_events(
+      id INTEGER PRIMARY KEY, lead_id INTEGER NOT NULL REFERENCES leads(id) ON DELETE CASCADE,
+      stage TEXT NOT NULL DEFAULT '', note TEXT DEFAULT '', by_user INTEGER REFERENCES users(id),
+      at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    db.commit()
 
 
 def _migrate_12(db):

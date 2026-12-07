@@ -42,7 +42,7 @@
   {% set staff = [('admin_home','Overview'),('admin_groups','Groups'),('admin_instructors','Instructors'),('hr_home','Team'),('admin_students','Students'),('admin_payments','Payments'),('admin_private','Private Sessions'),('admin_followups','Follow-ups'),('admin_placement','Placement test'),('admin_meetings','Intro meetings'),('admin_lectures','Free lectures'),('admin_quiz','Quiz questions'),('admin_levels','Levels & exams'),('admin_offers','Offers & prices'),('admin_integrations','Zoom & WhatsApp'),('admin_automation','Automation'),('finance_home','Finance'),('finance_receivables','Receivables'),('admin_export','Backup')] + supervision %}
   {% if me.role in ('owner','admin','management') %}{% set staff = staff + [('admin_users','Accounts')] %}{% endif %}
   {% set nav = {
-   'owner': staff, 'admin': staff, 'supervisor': [('hr_home','Team')] + supervision, 'ops': [('ops_home','Operations'),('hr_home','Team')],
+   'owner': staff, 'admin': staff, 'supervisor': [('hr_home','Team')] + supervision, 'ops': [('ops_home','Operations'),('sales_home','Sales'),('hr_home','Team')],
    'accountant': [('finance_home','Finance'),('finance_payments','Payments'),('finance_expenses','Expenses'),('finance_receivables','Receivables'),('finance_reports','Statements')],
    'teacher': [('teacher_groups','My Groups'),('teacher_schedule','Schedule'),('teacher_materials','Materials'),('teacher_meetings','Intro meetings')],
    'student': [('student_course','My Course'),('student_evaluations','My evaluations'),('student_lectures','Free lectures'),('student_meeting','One-to-one meeting'),('student_schedule','Schedule'),('student_materials','Materials'),('student_payments','Payments')],
@@ -59,6 +59,7 @@
   <a class="btn small {{ 'primary' if dept=='accountant' }}" href="{{ url_for('switch_dept', dept='accountant') }}">{{ _('Accountant') }}</a>
   <a class="btn small {{ 'primary' if dept=='hr' }}" href="{{ url_for('switch_dept', dept='hr') }}">{{ _('Team') }}</a>
   <a class="btn small {{ 'primary' if dept=='ops' }}" href="{{ url_for('switch_dept', dept='ops') }}">{{ _('Operations') }}</a>
+  <a class="btn small {{ 'primary' if dept=='sales' }}" href="{{ url_for('switch_dept', dept='sales') }}">{{ _('Sales') }}</a>
   </div></div>
   {% if dept %}{% set deptnav = {
     'supervisor': supervision + [('admin_instructors','Instructors')],

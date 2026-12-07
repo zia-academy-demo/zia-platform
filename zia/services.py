@@ -398,12 +398,14 @@ def payment_state(db, eid):
     return "pending" if p else "unpaid"
 
 
-def enroll(db, student_id, level_id):
+def enroll(db, student_id, level_id, created_by=None):
+    """Registrations record who entered them, so "what each person did today" is complete."""
     ex_ = q("SELECT id FROM enrollments WHERE student_id=? AND level_id=? AND status IN ('pending_payment','waitlist','active')",
             (student_id, level_id), one=True, db=db)
     if ex_:
         return ex_["id"]
-    return ex("INSERT INTO enrollments(student_id,level_id,status) VALUES(?,?,'pending_payment')", (student_id, level_id), db=db)
+    return ex("INSERT INTO enrollments(student_id,level_id,status,created_by) VALUES(?,?,'pending_payment',?)",
+              (student_id, level_id, created_by), db=db)
 
 
 def find_group_for(db, level_id):

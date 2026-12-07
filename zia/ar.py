@@ -1102,6 +1102,27 @@ actions ||| حركة
 Registrations do not record who entered them yet, so they are not counted here. Everything else comes from the platform itself. ||| التسجيلات لسه ما بتسجلش مين اللي دخلها، فمش محسوبة هنا. الباقي كله من المنصة نفسها.
 Sales ||| مبيعات
 Callcenter ||| كول سنتر
+Every lead, where it got to, and what is due next. ||| كل ليد وصل لفين، وإيه اللي جاي عليه.
+Add a lead ||| ضيف ليد
+All leads ||| كل الليدز
+Due today ||| مستحق النهارده
+Due now ||| مستحق دلوقتي
+Taken by ||| أخده مين
+Days in stage ||| أيام في المرحلة
+Lost reason ||| سبب الرفض
+By source ||| حسب المصدر
+Leads ||| ليدز
+Conversion ||| التحويل
+Who closes most ||| مين بيقفل أكتر
+Monthly target ||| تارجت الشهر
+Move it ||| حرّكه
+What happened ||| اللي حصل
+The journey ||| الرحلة
+The lead is added. ||| الليد اتضاف.
+A name is required. ||| الاسم مطلوب.
+Only mine ||| بتوعي بس
+No leads yet. ||| مفيش ليدز لسه.
+now ||| دلوقتي
 """
 
 AR = {}
