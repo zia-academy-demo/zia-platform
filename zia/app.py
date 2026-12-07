@@ -1919,7 +1919,9 @@ def register(app):
     finance.register_finance(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean))
     from . import sales as _sales
     from . import audit as _audit
+    from . import prices as _prices
     _sales.register_sales(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))
     from . import hr as _hr
+    _prices.register_prices(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))
     _audit.register_audit(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))
     _hr.register_hr(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))

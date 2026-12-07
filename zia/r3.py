@@ -62,7 +62,8 @@ def sheet(db, student_id, gid):
             if mx:
                 written = round(W["written"] * pts / mx, 1)
     d = dict(att=att, written=written, commitment=row["commitment"] if row else None, interaction=row["interaction"] if row else None,
-             home=row["home_tracker"] if row else None, presentation=row["presentation"] if row else None, absent=st["absent"])
+             home=row["home_tracker"] if row else None, presentation=row["presentation"] if row else None, absent=st["absent"],
+             scored_by=(row["scored_by"] if row and "scored_by" in row.keys() else None))
     parts = [d[k] for k in ("att", "commitment", "interaction", "home", "written", "presentation")]
     d["complete"] = all(p is not None for p in parts)
     d["total"] = round(sum(p for p in parts if p is not None), 1)
@@ -406,10 +407,10 @@ def register_r3(app, H):
                         vals[k] = max(0.0, min(float(mx), float(v))) if v != "" else None
                     except ValueError:
                         vals[k] = None
-                ex("""INSERT INTO score_sheets(student_id,group_id,commitment,interaction,home_tracker,presentation) VALUES(?,?,?,?,?,?)
+                ex("""INSERT INTO score_sheets(student_id,group_id,commitment,interaction,home_tracker,presentation,scored_by) VALUES(?,?,?,?,?,?,?)
                       ON CONFLICT(student_id,group_id) DO UPDATE SET commitment=excluded.commitment, interaction=excluded.interaction,
-                      home_tracker=excluded.home_tracker, presentation=excluded.presentation""",
-                   (m_["id"], gid, vals["commitment"], vals["interaction"], vals["home_tracker"], vals["presentation"]))
+                      home_tracker=excluded.home_tracker, presentation=excluded.presentation, scored_by=excluded.scored_by""",
+                   (m_["id"], gid, vals["commitment"], vals["interaction"], vals["home_tracker"], vals["presentation"], g.user["id"]))
                 sh = sheet(d_, m_["id"], gid)
                 if sh["passed"] and not q("SELECT certified_at FROM score_sheets WHERE student_id=? AND group_id=?", (m_["id"], gid), one=True)["certified_at"]:
                     ex("UPDATE score_sheets SET certified_at=datetime('now') WHERE student_id=? AND group_id=?", (m_["id"], gid))

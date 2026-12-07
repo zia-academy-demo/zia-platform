@@ -1,6 +1,27 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
+Prices ||| الأسعار
+Stopped ||| موقوف
+The price list ||| الأسعار والعروض
+One price per thing, with the date it applies from. A change never rewrites what an existing student owes. ||| سعر واحد لكل حاجة، ومعاه التاريخ اللي بيسري منه. التغيير مش بيلغي اللي الطالب القديم عليه.
+The price ||| السعر
+Applies from ||| يسري من
+Save the price ||| احفظ السعر
+The change history ||| تاريخ التغييرات
+Offers ||| العروض
+Add an offer ||| ضيف عرض
+Stop this offer ||| وقف العرض
+Bring it back ||| رجّعه
+One level ||| مستوى واحد
+Two levels ||| مستويين
+Three levels ||| 3 مستويات
+Private session ||| محاضرة خاصة
+Placement test ||| اختبار تحديد المستوى
+The price is saved. ||| السعر اتحفظ.
+The offer is added. ||| العرض اتضاف.
+A name and a price are needed. ||| الاسم والسعر مطلوبين.
+Enter the price. ||| اكتب السعر.
 Students too ||| الطلاب كمان
 The movement log ||| سجل الحركات
 Every action on the platform with the name of the account that did it, in that person's own colour. ||| كل حركة على الموقع واسم الحساب اللي عملها، بلونه.

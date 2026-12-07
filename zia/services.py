@@ -273,6 +273,10 @@ def level_price(db, level_id, n=1):
     """The price of the package he sells: 1 level 1100, 2 levels 1600, 3 levels 2100 (the academy's own table).
     Falls back to the level prices added up if a package is not set."""
     n = max(1, int(n or 1))
+    from . import prices as P
+    v = P.current(db, "package:%d" % n)
+    if v:
+        return v
     row = q("SELECT price FROM packages WHERE levels=?", (n,), one=True, db=db)
     if row and row["price"]:
         return row["price"]

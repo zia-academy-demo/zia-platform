@@ -3,7 +3,7 @@ import os
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 14
+SCHEMA_VERSION = 15
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -235,7 +235,39 @@ def init_schema(db):
         _migrate_13(db)
     if ver < 14:
         _migrate_14(db)
+    if ver < 15:
+        _migrate_15(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
+
+
+def _migrate_15(db):
+    """Schema 15: the price list with an effective date on every price (a change never rewrites what an existing
+    student owes), the offers he can add and switch off, and who entered a score sheet."""
+    db.execute("""CREATE TABLE IF NOT EXISTS prices(
+      id INTEGER PRIMARY KEY, key TEXT NOT NULL, label TEXT DEFAULT '', amount INTEGER NOT NULL DEFAULT 0,
+      effective_from TEXT NOT NULL, created_by INTEGER REFERENCES users(id),
+      created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    db.execute("CREATE INDEX IF NOT EXISTS prices_key ON prices(key, effective_from)")
+    db.execute("""CREATE TABLE IF NOT EXISTS offers(
+      id INTEGER PRIMARY KEY, label TEXT NOT NULL, levels INTEGER NOT NULL DEFAULT 1, amount INTEGER NOT NULL DEFAULT 0,
+      effective_from TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, created_by INTEGER REFERENCES users(id),
+      created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    cols = [r[1] for r in db.execute("PRAGMA table_info(score_sheets)")]
+    if "scored_by" not in cols:
+        db.execute("ALTER TABLE score_sheets ADD COLUMN scored_by INTEGER")
+    if not db.execute("SELECT 1 FROM prices").fetchone():
+        today = db.execute("SELECT date('now')").fetchone()[0]
+        for r in db.execute("SELECT number, name_en, price FROM levels").fetchall():
+            db.execute("INSERT INTO prices(key,label,amount,effective_from) VALUES(?,?,?,?)",
+                       ("level:%d" % r[0], r[1], r[2] or 0, today))
+        for r in db.execute("SELECT levels, price FROM packages").fetchall():
+            db.execute("INSERT INTO prices(key,label,amount,effective_from) VALUES(?,?,?,?)",
+                       ("package:%d" % r[0], "%d levels" % r[0], r[1] or 0, today))
+        for key, label in (("private", "Private session"), ("placement", "Placement test")):
+            row = db.execute("SELECT value FROM settings WHERE key=?", ("price_" + key if key == "private" else "placement_price",)).fetchone()
+            db.execute("INSERT INTO prices(key,label,amount,effective_from) VALUES(?,?,?,?)",
+                       (key, label, int(row[0]) if row and str(row[0]).isdigit() else 0, today))
+    db.commit()
 
 
 def _migrate_14(db):
