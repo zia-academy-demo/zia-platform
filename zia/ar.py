@@ -791,7 +791,12 @@ Free lectures ||| المحاضرات المجانية
 Quiz questions ||| أسئلة الكويزات
 Waiting for the instructor to correct ||| مستنية تصحيح المدرس
 Intro meetings to arrange ||| اجتماعات تعريف محتاجة ترتيب
+Articles ||| مقالات
+Practical notes on learning English, for adults and for parents. ||| ملاحظات عملية عن تعلم الإنجليزية، للكبار وللآباء والأمهات.
+Read the article ||| اقرأ المقال
+All articles ||| كل المقالات
 """
+
 AR = {}
 for _line in _RAW.split("\n"):
     if " ||| " in _line:

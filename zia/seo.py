@@ -1,0 +1,276 @@
+"""Search and answer-engine metadata.
+
+Titles, descriptions, canonical and hreflang links, structured data, robots.txt and sitemap.xml.
+Nothing here changes what a visitor reads on a page: it tells search engines and AI answer engines
+what the page is, which language it is in, and which pages must stay out of the index.
+
+The site serves Arabic and English from the same address (the choice lives in a cookie), so the
+English version of a page is its address with ?lang=en. The canonical link and the hreflang pair
+below use exactly that, which is what lets the two languages be indexed separately.
+"""
+import json
+from xml.sax.saxutils import escape
+
+SITE = "https://ziaacademy.pythonanywhere.com"
+BRAND = "Zia Academy"
+LOGO = SITE + "/static/logo.png"
+OG_IMAGE = SITE + "/static/og-image.png"
+PHONE_E164 = "+201558082392"          # fallback: the number published in the site footer, in international form
+
+# The academy's address, as the owner gave it. Kept in Arabic for both languages: it is the
+# address the map listing will match, and Egypt addresses are written that way.
+ADDRESS = {
+    "@type": "PostalAddress",
+    "streetAddress": "1 شارع المستشارين، خلف مطعم ماكدونالدز",
+    "addressLocality": "المنصورة",
+    "addressRegion": "الدقهلية",
+    "addressCountry": "EG",
+}
+LANGS = ("ar", "en")
+
+# Endpoints a search engine may index. Everything else (the signed-in platform, uploads, the health
+# check, the language switch) is private: those responses carry X-Robots-Tag: noindex and are
+# disallowed in robots.txt.
+INDEXABLE = ("index", "register_student", "login", "articles", "article", "robots_txt", "sitemap_xml")
+
+PUBLISHED = "2026-12-07"          # the day the articles section went live
+
+PAGES = {
+    "index": {
+        "ar": ("كورسات إنجليزي في المنصورة وأونلاين | Zia Academy",
+               "أكاديمية Zia لتعليم الإنجليزية في المنصورة وأونلاين: مجموعات صغيرة، 14 مستوى، مدرسون محترفون، "
+               "واختبار تحديد مستوى مجاني تبدأ بعده في المستوى المناسب لك."),
+        "en": ("English courses in Mansoura and online | Zia Academy",
+               "Zia Academy teaches English in Mansoura and online: small groups, 14 levels, experienced "
+               "instructors, a free placement test, and a start in the group that fits your level."),
+    },
+    "register_student": {
+        "ar": ("سجّل وابدأ اختبار تحديد المستوى المجاني | Zia Academy",
+               "أنشئ حسابك في دقيقة، ثم اختبار قصير يحدد مستواك ويضعك في المجموعة المناسبة. "
+               "التسجيل واختبار تحديد المستوى مجانيان."),
+        "en": ("Register and take the free placement test | Zia Academy",
+               "Create your account in a minute, then a short test that finds your level and puts you in "
+               "the right group. Registration and the placement test are free."),
+    },
+    "login": {
+        "ar": ("تسجيل الدخول | Zia Academy",
+               "سجّل دخولك إلى حسابك في Zia Academy لمتابعة مستواك ومجموعتك ومحاضراتك."),
+        "en": ("Sign in | Zia Academy",
+               "Sign in to your Zia Academy account to follow your level, your group and your lectures."),
+    },
+    "articles": {
+        "ar": ("مقالات عن تعلم الإنجليزية | Zia Academy",
+               "مقالات عملية عن تعلم الإنجليزية للكبار وللآباء والأمهات: خطة واضحة، وأخطاء شائعة، "
+               "وطرق تحفظ بها ما تتعلمه."),
+        "en": ("Articles on learning English | Zia Academy",
+               "Practical articles on learning English, for adults and for parents: clear plans, common "
+               "mistakes, and ways to keep what you learn."),
+    },
+}
+
+DEFAULT = {
+    "ar": ("Zia Academy", "أكاديمية Zia لتعليم اللغة الإنجليزية في المنصورة وأونلاين."),
+    "en": ("Zia Academy", "Zia Academy teaches English in Mansoura and online."),
+}
+
+
+def _lang(lang):
+    return lang if lang in LANGS else "ar"
+
+
+def to_e164(raw):
+    """01558082392 -> +201558082392. Anything that does not look like an Egyptian number is returned as given."""
+    digits = "".join(ch for ch in str(raw or "") if ch.isdigit())
+    if not digits:
+        return PHONE_E164
+    if digits.startswith("00"):
+        return "+" + digits[2:]
+    if digits.startswith("20"):
+        return "+" + digits
+    if digits.startswith("0"):
+        return "+20" + digits[1:]
+    return "+" + digits
+
+
+def meta(endpoint, lang):
+    """Title and meta description for one page in one language."""
+    lang = _lang(lang)
+    title, desc = PAGES.get(endpoint or "", DEFAULT).get(lang, DEFAULT[lang])
+    return {"title": title, "description": desc}
+
+
+def canonical(path, lang):
+    path = path or "/"
+    return SITE + path + ("?lang=en" if _lang(lang) == "en" else "")
+
+
+def alternates(path):
+    """The Arabic page, the English page and the default, as hreflang wants them."""
+    path = path or "/"
+    return [
+        {"hreflang": "ar", "href": SITE + path},
+        {"hreflang": "en", "href": SITE + path + "?lang=en"},
+        {"hreflang": "x-default", "href": SITE + path},
+    ]
+
+
+def robots_txt():
+    lines = [
+        "User-agent: *",
+        "Allow: /",
+        # the platform behind the sign-in: nothing there is a public page
+        "Disallow: /admin",
+        "Disallow: /student",
+        "Disallow: /teacher",
+        "Disallow: /management",
+        "Disallow: /files/",
+        "Disallow: /password",
+        "Disallow: /setup",
+        "Disallow: /logout",
+        "Disallow: /notifications",
+        "Disallow: /healthz",
+        "Disallow: /lang/",
+        "",
+        "Sitemap: " + SITE + "/sitemap.xml",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def sitemap_paths():
+    """Public pages worth listing. The articles section adds its pages here when it goes live."""
+    return ("/", "/register")
+
+
+def sitemap_xml(extra_paths=()):
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           'xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for path in tuple(sitemap_paths()) + tuple(extra_paths):
+        for lang in LANGS:
+            out.append("  <url>")
+            out.append("    <loc>%s</loc>" % escape(canonical(path, lang)))
+            for alt in alternates(path):
+                out.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>'
+                           % (alt["hreflang"], escape(alt["href"])))
+            out.append("    <changefreq>weekly</changefreq>")
+            out.append("  </url>")
+    out.append("</urlset>")
+    out.append("")
+    return "\n".join(out)
+
+
+def article_meta(a, lang):
+    """Title and description for one article, taken from the article itself."""
+    lang = _lang(lang)
+    t = a[lang]
+    return {"title": "%s | %s" % (t["title"], BRAND), "description": _clean(t["excerpt"], 200)}
+
+
+def article_url(a, lang):
+    return canonical("/articles/" + a["slug"], lang)
+
+
+def article_jsonld(a, lang):
+    lang = _lang(lang)
+    t = a[lang]
+    url = article_url(a, lang)
+    org = {"@id": SITE + "/#organization"}
+    return _script({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "@id": url + "#article", "headline": t["title"],
+         "description": _clean(t["excerpt"], 200), "inLanguage": lang,
+         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+         "author": org, "publisher": org,
+         "datePublished": PUBLISHED, "dateModified": PUBLISHED,
+         "articleSection": "Learning English" if lang == "en" else "تعلم الإنجليزية",
+         "isPartOf": {"@id": SITE + "/#website"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": BRAND, "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Articles" if lang == "en" else "مقالات",
+             "item": SITE + "/articles"},
+            {"@type": "ListItem", "position": 3, "name": t["title"], "item": url}]},
+    ]})
+
+
+def article_list_jsonld(lang, articles):
+    lang = _lang(lang)
+    items = [{"@type": "ListItem", "position": i + 1, "name": a[lang]["title"],
+              "url": article_url(a, lang)} for i, a in enumerate(articles)]
+    return _script({"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": SITE + "/articles",
+         "name": meta("articles", lang)["title"], "inLanguage": lang,
+         "isPartOf": {"@id": SITE + "/#website"}},
+        {"@type": "ItemList", "itemListElement": items},
+    ]})
+
+
+def _clean(text, limit=320):
+    text = " ".join(str(text or "").split())
+    if len(text) > limit:
+        text = text[:limit].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
+    return text
+
+
+def home_jsonld(lang, landing, phone=None):
+    """Structured data for the home page, built only from facts the page itself states.
+
+    No reviews, ratings, prices or street address: the site publishes none of those, and inventing
+    them is exactly what gets a site penalised. The courses and the FAQ come from the copy already
+    on the page.
+    """
+    lang = _lang(lang)
+    ar = lang == "ar"
+    org = {
+        # LocalBusiness as a second type is what makes the address eligible for local results;
+        # EducationalOrganization alone is not one of the types Google lists for those.
+        "@type": ["EducationalOrganization", "LocalBusiness"],
+        "@id": SITE + "/#organization",
+        "name": BRAND,
+        "url": SITE,
+        "logo": LOGO,
+        "image": OG_IMAGE,
+        "telephone": to_e164(phone),
+        "description": meta("index", lang)["description"],
+        "address": ADDRESS,
+        "areaServed": [
+            {"@type": "City", "name": "المنصورة" if ar else "Mansoura"},
+            {"@type": "Country", "name": "مصر" if ar else "Egypt"},
+        ],
+        "knowsLanguage": ["ar", "en"],
+    }
+    website = {
+        "@type": "WebSite",
+        "@id": SITE + "/#website",
+        "url": SITE,
+        "name": BRAND,
+        "inLanguage": lang,
+        "publisher": {"@id": SITE + "/#organization"},
+    }
+    graph = [org, website]
+    for c in (landing.get("courses", {}) or {}).get("items", []) or []:
+        body = c.get("body") or []
+        if isinstance(body, str):
+            body = [body]
+        desc = _clean(" ".join([c.get("tagline", "")] + list(body)))
+        if not c.get("title"):
+            continue
+        graph.append({
+            "@type": "Course",
+            "name": c["title"],
+            "description": desc,
+            "inLanguage": lang,
+            "provider": {"@id": SITE + "/#organization"},
+            "url": canonical("/", lang),
+        })
+    faq = (landing.get("faq", {}) or {}).get("items", []) or []
+    qa = [{"@type": "Question", "name": _clean(f.get("q"), 200),
+           "acceptedAnswer": {"@type": "Answer", "text": _clean(f.get("a"), 1200)}}
+          for f in faq if f.get("q") and f.get("a")]
+    if qa:
+        graph.append({"@type": "FAQPage", "@id": SITE + "/#faq", "inLanguage": lang, "mainEntity": qa})
+    return _script({"@context": "https://schema.org", "@graph": graph})
+
+
+def _script(obj):
+    """JSON-LD body, safe to drop inside a script element."""
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

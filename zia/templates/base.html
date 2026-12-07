@@ -1,17 +1,24 @@
 {% import '_m.html' as m with context %}<!doctype html>
 <html lang="{{ lang }}" dir="{{ dir }}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}{{ _('Zia Academy') }}{% endblock %}</title>
+<title>{% block title %}{{ meta_title }}{% endblock %}</title>
 <link rel="icon" href="{{ url_for('static', filename='icon.png') }}">
-{% set og_url = 'https://ziaacademy.pythonanywhere.com/' %}{% set og_desc = _('Small groups, excellent instructors, 14 levels. Free placement test, and start in the right group for you.') %}{% set og_title = 'Zia Academy · ' ~ _('Get ready for the world.') %}
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='icon.png') }}">
+<link rel="preload" href="{{ url_for('static', filename='gothic.woff2') }}" as="font" type="font/woff2" crossorigin>
+{% set og_url = canonical or ('https://ziaacademy.pythonanywhere.com' ~ request.path) %}{% set og_desc = meta_description %}{% set og_title = meta_title %}
+{% block robots %}<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">{% endblock %}
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">
+{% for a in alternates %}<link rel="alternate" hreflang="{{ a.hreflang }}" href="{{ a.href }}">
+{% endfor %}{% endif %}
 <meta name="description" content="{{ og_desc }}">
+<meta name="theme-color" content="#7e1337">
 <meta property="og:site_name" content="Zia Academy">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ og_url }}">
 <meta property="og:title" content="{{ og_title }}">
 <meta property="og:description" content="{{ og_desc }}">
-<meta property="og:image" content="{{ og_url }}static/og-image.png">
-<meta property="og:image:secure_url" content="{{ og_url }}static/og-image.png">
+<meta property="og:image" content="https://ziaacademy.pythonanywhere.com/static/og-image.png">
+<meta property="og:image:secure_url" content="https://ziaacademy.pythonanywhere.com/static/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
@@ -21,8 +28,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ og_title }}">
 <meta name="twitter:description" content="{{ og_desc }}">
-<meta name="twitter:image" content="{{ og_url }}static/og-image.png">
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261202c"></head>
+<meta name="twitter:image" content="https://ziaacademy.pythonanywhere.com/static/og-image.png">
+{% block jsonld %}{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261207a"></head>
 <body class="role-{{ me.role if me else 'guest' }}">
 {% macro flashes() %}{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, t in msgs %}<div class="flash {{ c }}" role="status">{{ t }}</div>{% endfor %}{% endwith %}{% endmacro %}
 {% if me %}
@@ -61,8 +69,8 @@
 {% else %}
 <header class="pub-top"><div class="in">
   <a href="{{ url_for('index') }}"><img class="logo-img" src="{{ url_for('static', filename='logo.png') }}" alt="Zia Academy"></a>
-  <details class="pubmenu"><summary aria-label="{{ _('Menu') }}">☰</summary><div class="pm"><a href="{{ url_for('index') }}#courses">{{ _('Our Courses') }}</a><a href="{{ url_for('index') }}#why">{{ _('Why ZIA') }}</a><a href="{{ url_for('index') }}#levels">{{ _('Levels') }}</a><a href="{{ url_for('index') }}#how">{{ _('How it works') }}</a><a href="{{ url_for('index') }}#faq">{{ _('FAQ') }}</a><a href="{{ url_for('index') }}#reviews">{{ _('Feedback') }}</a></div></details>
-  <nav><a href="{{ url_for('index') }}#courses">{{ _('Our Courses') }}</a><a href="{{ url_for('index') }}#why">{{ _('Why ZIA') }}</a><a href="{{ url_for('index') }}#levels">{{ _('Levels') }}</a><a href="{{ url_for('index') }}#how">{{ _('How it works') }}</a><a href="{{ url_for('index') }}#faq">{{ _('FAQ') }}</a><a href="{{ url_for('index') }}#reviews">{{ _('Feedback') }}</a></nav>
+  <details class="pubmenu"><summary aria-label="{{ _('Menu') }}">☰</summary><div class="pm"><a href="{{ url_for('index') }}#courses">{{ _('Our Courses') }}</a><a href="{{ url_for('index') }}#why">{{ _('Why ZIA') }}</a><a href="{{ url_for('index') }}#levels">{{ _('Levels') }}</a><a href="{{ url_for('index') }}#how">{{ _('How it works') }}</a><a href="{{ url_for('index') }}#faq">{{ _('FAQ') }}</a><a href="{{ url_for('articles') }}">{{ _('Articles') }}</a><a href="{{ url_for('index') }}#reviews">{{ _('Feedback') }}</a></div></details>
+  <nav><a href="{{ url_for('index') }}#courses">{{ _('Our Courses') }}</a><a href="{{ url_for('index') }}#why">{{ _('Why ZIA') }}</a><a href="{{ url_for('index') }}#levels">{{ _('Levels') }}</a><a href="{{ url_for('index') }}#how">{{ _('How it works') }}</a><a href="{{ url_for('index') }}#faq">{{ _('FAQ') }}</a><a href="{{ url_for('articles') }}">{{ _('Articles') }}</a><a href="{{ url_for('index') }}#reviews">{{ _('Feedback') }}</a></nav>
   <span class="grow"></span>
   <a class="lang" href="{{ url_for('set_lang', code='en' if lang=='ar' else 'ar') }}">{{ 'English' if lang=='ar' else 'العربية' }}</a>
   <a class="btn" href="{{ url_for('login') }}">{{ _('Sign in') }}</a>
@@ -73,6 +81,6 @@
 <footer class="pub-foot"><div class="in"><div><img class="logo-img" style="filter:brightness(0) invert(1)" src="{{ url_for('static', filename='logo.png') }}" alt="Zia Academy"><br>{{ _('Get ready for the world.') }}</div>
 <div>{{ _('Call or WhatsApp') }}: <a href="tel:{{ prices().contact_phone }}" dir="ltr">{{ prices().contact_phone }}</a></div><div>© Zia Academy</div></div></footer>
 {% endif %}
-<script src="{{ url_for('static', filename='app.js') }}?v=20261202c"></script>
+<script src="{{ url_for('static', filename='app.js') }}?v=20261207a"></script>
 <script src="{{ url_for('static', filename='r3.js') }}"></script>
 </body></html>

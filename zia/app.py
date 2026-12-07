@@ -10,6 +10,8 @@ from datetime import timedelta
 from functools import wraps
 from types import SimpleNamespace
 
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
 from flask import (Flask, abort, flash, g, make_response, redirect, render_template, request, send_from_directory,
                    session, url_for, Response)
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -17,6 +19,8 @@ from werkzeug.utils import secure_filename
 
 from . import content as C
 from . import seed
+from . import seo
+from .articles import ARTICLES
 from . import services as S
 from . import zoom
 from .db import audit, close_db, connect, ex, get_db, get_setting, init_schema, q, set_setting
@@ -117,6 +121,12 @@ def register(app):
         g.lang = request.cookies.get("lang", "ar")
         if g.lang not in ("ar", "en"):
             g.lang = "ar"
+        # ?lang=en serves the English version at an address of its own, so search engines can
+        # index the two languages separately (the cookie alone leaves them one address).
+        q_lang = request.args.get("lang")
+        if q_lang in ("ar", "en") and request.method == "GET":
+            g.lang = q_lang
+            g.lang_pinned = True
         if request.method == "POST":
             tok = request.form.get("_csrf") or request.headers.get("X-CSRF")
             if not tok or tok != session.get("csrf"):
@@ -130,8 +140,15 @@ def register(app):
         resp.headers["X-Frame-Options"] = "DENY"
         resp.headers["Referrer-Policy"] = "same-origin"
         resp.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-ancestors 'none'"
-        if request.endpoint not in ("static",):
+        if request.endpoint == "static":
+            # style.css and app.js carry ?v= stamps, so they can be cached hard
+            resp.headers["Cache-Control"] = "public, max-age=604800"
+        else:
             resp.headers["Cache-Control"] = "no-store"
+        if request.endpoint != "static" and request.endpoint not in seo.INDEXABLE:
+            resp.headers["X-Robots-Tag"] = "noindex, nofollow"
+        if getattr(g, "lang_pinned", False):
+            resp.set_cookie("lang", g.lang, max_age=365 * 86400, samesite="Lax")
         return resp
 
     @app.context_processor
@@ -168,8 +185,18 @@ def register(app):
         def days_text(s):
             return " + ".join(day(d) for d in S.parse_days(s))
 
-        return dict(_=_, csrf=csrf, lang=lang, L=LANDING.get(lang, LANDING["en"]), ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
+        page = request.endpoint or ""
+        info = getattr(g, "page_meta", None) or seo.meta(page, lang)
+        canon = seo.canonical(request.path, lang) if page in seo.INDEXABLE else ""
+        return dict(_=_, csrf=csrf, lang=lang, L=LANDING.get(lang, LANDING["en"]),
+                    meta_title=info["title"], meta_description=info["description"],
+                    canonical=canon, alternates=seo.alternates(request.path) if canon else [], ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
                     me=g.get("user"), wa_link=S.wa_link, money=lambda v: "{:,}".format(int(v or 0)), today=S.today().isoformat())
+
+    @app.template_global()
+    def jsonld_home():
+        lang = g.get("lang", "ar")
+        return seo.home_jsonld(lang, LANDING.get(lang, LANDING["en"]), prices()["contact_phone"])
 
     @app.errorhandler(403)
     def e403(e):
@@ -276,12 +303,42 @@ def register(app):
             return redirect(url_for(HOME[g.user["role"]]))
         return render_template("public/home.html", levels=q("SELECT * FROM levels ORDER BY number"), stages=C.STAGES, reviews=REVIEWS)
 
+    @app.route("/articles")
+    def articles():
+        return render_template("public/articles.html", articles=ARTICLES,
+                               jsonld=seo.article_list_jsonld(g.lang, ARTICLES))
+
+    @app.route("/articles/<slug>")
+    def article(slug):
+        for a in ARTICLES:
+            if a["slug"] == slug:
+                g.page_meta = seo.article_meta(a, g.lang)
+                return render_template("public/article.html", a=a, jsonld=seo.article_jsonld(a, g.lang))
+        abort(404)
+
     @app.route("/lang/<code>")
     def set_lang(code):
-        resp = make_response(redirect(request.referrer or url_for("index")))
+        # back to where the visitor was, dropping any ?lang= so the switch is not undone by it
+        nxt = request.referrer or url_for("index")
+        parts = urlsplit(nxt)
+        if parts.netloc and parts.netloc != request.host:
+            nxt = url_for("index")
+        else:
+            keep = [(k, v) for k, v in parse_qsl(parts.query) if k != "lang"]
+            nxt = urlunsplit(("", "", parts.path or "/", urlencode(keep), parts.fragment))
+        resp = make_response(redirect(nxt))
         if code in ("ar", "en"):
             resp.set_cookie("lang", code, max_age=365 * 86400, samesite="Lax")
         return resp
+
+    @app.route("/robots.txt")
+    def robots_txt():
+        return Response(seo.robots_txt(), mimetype="text/plain")
+
+    @app.route("/sitemap.xml")
+    def sitemap_xml():
+        extra = ["/articles"] + ["/articles/" + a["slug"] for a in ARTICLES]
+        return Response(seo.sitemap_xml(extra), mimetype="application/xml")
 
     def find_login(ident):
         ident = clean(ident).lower()
