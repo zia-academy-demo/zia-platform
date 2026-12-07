@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="{{ url_for('static', filename='icon.png') }}">
 <link rel="preload" href="{{ url_for('static', filename='gothic.woff2') }}" as="font" type="font/woff2" crossorigin>
 {% set og_url = canonical or ('https://ziaacademy.pythonanywhere.com' ~ request.path) %}{% set og_desc = meta_description %}{% set og_title = meta_title %}
-{% block robots %}<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">{% endblock %}
+{% block robots %}<meta name="robots" content="{{ robots_meta }}">{% endblock %}
 {% if canonical %}<link rel="canonical" href="{{ canonical }}">
 {% for a in alternates %}<link rel="alternate" hreflang="{{ a.hreflang }}" href="{{ a.href }}">
 {% endfor %}{% endif %}
@@ -17,8 +17,8 @@
 <meta property="og:url" content="{{ og_url }}">
 <meta property="og:title" content="{{ og_title }}">
 <meta property="og:description" content="{{ og_desc }}">
-<meta property="og:image" content="https://ziaacademy.pythonanywhere.com/static/og-image.png">
-<meta property="og:image:secure_url" content="https://ziaacademy.pythonanywhere.com/static/og-image.png">
+<meta property="og:image" content="{{ asset_base }}/static/og-image.png">
+<meta property="og:image:secure_url" content="{{ asset_base }}/static/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ og_title }}">
 <meta name="twitter:description" content="{{ og_desc }}">
-<meta name="twitter:image" content="https://ziaacademy.pythonanywhere.com/static/og-image.png">
+<meta name="twitter:image" content="{{ asset_base }}/static/og-image.png">
 {% block jsonld %}{% endblock %}
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261207a"></head>
 <body class="role-{{ me.role if me else 'guest' }}">

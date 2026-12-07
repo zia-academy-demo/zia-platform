@@ -6,7 +6,7 @@
 <p class="sub c" style="margin:0 auto 26px">{{ _('Practical notes on learning English, for adults and for parents.') }}</p>
 <div class="course-grid">
 {% for a in articles %}<article class="course"><h2><a href="{{ url_for('article', slug=a.slug) }}">{{ a[lang].title }}</a></h2>
-<p class="tg">{{ a[lang].excerpt }}</p>
+<p class="ex">{{ a[lang].excerpt }}</p>
 <p class="more"><a href="{{ url_for('article', slug=a.slug) }}">{{ _('Read the article') }} →</a></p></article>{% endfor %}
 </div></div></section>
 {% endblock %}

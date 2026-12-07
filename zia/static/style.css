@@ -198,4 +198,5 @@ section[id]{scroll-margin-top:84px}
 .art p.big{margin:0 0 18px}
 .course-grid .course h2{margin:.1em 0 .5em;color:var(--p2);font-family:Cairo;font-size:21px;line-height:1.4}
 .course-grid .course h2 a{color:inherit}
+.course-grid .course .ex{color:#4a3340;margin:0 0 12px;font-size:15.5px;line-height:1.75}
 .course-grid .course .more{font-weight:700;font-size:14.5px;margin:10px 0 0}

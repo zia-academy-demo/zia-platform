@@ -9,9 +9,18 @@ English version of a page is its address with ?lang=en. The canonical link and t
 below use exactly that, which is what lets the two languages be indexed separately.
 """
 import json
+import os
 from xml.sax.saxutils import escape
 
-SITE = "https://ziaacademy.pythonanywhere.com"
+# The address the site will live on. Everything search engines read (canonical, hreflang, sitemap,
+# structured data) names this, so launch day is a DNS change rather than a rewrite. Until then the
+# app is served from the staging hostname and ZIA_INDEXING stays off.
+SITE = os.environ.get("ZIA_PUBLIC_URL", "https://ziaacademy-eg.com").rstrip("/")
+
+# Staging switch. Off = every page is noindex (meta robots + X-Robots-Tag) and robots.txt does not
+# point at the sitemap, so this build cannot compete with the real site for the same brand and phone.
+# On launch day: set ZIA_INDEXING=1 in the web app environment and reload. Nothing else changes.
+INDEXING = os.environ.get("ZIA_INDEXING", "0") == "1"
 BRAND = "Zia Academy"
 LOGO = SITE + "/static/logo.png"
 OG_IMAGE = SITE + "/static/og-image.png"
@@ -114,7 +123,24 @@ def alternates(path):
     ]
 
 
+def robots_meta():
+    """Value for the robots meta tag and the X-Robots-Tag header."""
+    if not INDEXING:
+        return "noindex, nofollow"
+    return "index, follow, max-image-preview:large, max-snippet:-1"
+
+
 def robots_txt():
+    if not INDEXING:
+        # Crawling stays open on purpose: a page Google can fetch is a page it can read the noindex
+        # from and then drop. No Sitemap line while this is staging.
+        return "\n".join([
+            "# Staging build of ziaacademy-eg.com. Not for search engines until launch.",
+            "# Every page is served with noindex, and the sitemap is deliberately not listed here.",
+            "User-agent: *",
+            "Allow: /",
+            "",
+        ])
     lines = [
         "User-agent: *",
         "Allow: /",
@@ -211,7 +237,7 @@ def _clean(text, limit=320):
     return text
 
 
-def home_jsonld(lang, landing, phone=None):
+def home_jsonld(lang, landing, phone=None, asset_base=None):
     """Structured data for the home page, built only from facts the page itself states.
 
     No reviews, ratings, prices or street address: the site publishes none of those, and inventing
@@ -220,6 +246,7 @@ def home_jsonld(lang, landing, phone=None):
     """
     lang = _lang(lang)
     ar = lang == "ar"
+    asset_base = (asset_base or SITE).rstrip("/")
     org = {
         # LocalBusiness as a second type is what makes the address eligible for local results;
         # EducationalOrganization alone is not one of the types Google lists for those.
@@ -227,8 +254,8 @@ def home_jsonld(lang, landing, phone=None):
         "@id": SITE + "/#organization",
         "name": BRAND,
         "url": SITE,
-        "logo": LOGO,
-        "image": OG_IMAGE,
+        "logo": asset_base + "/static/logo.png",
+        "image": asset_base + "/static/og-image.png",
         "telephone": to_e164(phone),
         "description": meta("index", lang)["description"],
         "address": ADDRESS,

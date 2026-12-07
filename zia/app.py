@@ -10,10 +10,12 @@ from datetime import timedelta
 from functools import wraps
 from types import SimpleNamespace
 
+import re
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from flask import (Flask, abort, flash, g, make_response, redirect, render_template, request, send_from_directory,
                    session, url_for, Response)
+from markupsafe import Markup, escape
 from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
 
@@ -30,6 +32,7 @@ from .reviews import REVIEWS
 
 ALLOWED_EXT = {"pdf", "png", "jpg", "jpeg", "mp3", "m4a", "wav", "mp4", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "txt", "zip"}
 PROOF_EXT = {"png", "jpg", "jpeg", "pdf"}
+_LATIN_RUN = re.compile(r"([A-Za-z][A-Za-z0-9'’\-]*(?:[ ,.;:!?][A-Za-z0-9'’\-]+)*)")
 HOME = {"owner": "admin_home", "admin": "admin_home", "teacher": "teacher_groups", "student": "student_course", "management": "management_dashboard"}
 
 
@@ -145,7 +148,11 @@ def register(app):
             resp.headers["Cache-Control"] = "public, max-age=604800"
         else:
             resp.headers["Cache-Control"] = "no-store"
-        if request.endpoint != "static" and request.endpoint not in seo.INDEXABLE:
+        if not seo.INDEXING:
+            # staging: keep every page out of the index, whatever its endpoint
+            if request.endpoint not in ("static", "robots_txt", "sitemap_xml"):
+                resp.headers["X-Robots-Tag"] = "noindex, nofollow"
+        elif request.endpoint != "static" and request.endpoint not in seo.INDEXABLE:
             resp.headers["X-Robots-Tag"] = "noindex, nofollow"
         if getattr(g, "lang_pinned", False):
             resp.set_cookie("lang", g.lang, max_age=365 * 86400, samesite="Lax")
@@ -190,13 +197,24 @@ def register(app):
         canon = seo.canonical(request.path, lang) if page in seo.INDEXABLE else ""
         return dict(_=_, csrf=csrf, lang=lang, L=LANDING.get(lang, LANDING["en"]),
                     meta_title=info["title"], meta_description=info["description"],
+                    robots_meta=seo.robots_meta(), asset_base=request.url_root.rstrip("/"),
                     canonical=canon, alternates=seo.alternates(request.path) if canon else [], ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
                     me=g.get("user"), wa_link=S.wa_link, money=lambda v: "{:,}".format(int(v or 0)), today=S.today().isoformat())
 
     @app.template_global()
+    def para(text):
+        """Arabic paragraphs carry English words and phrases; without isolation the browser reorders
+        the punctuation around them and the sentence reads wrong. <bdi> keeps each run in its own
+        direction without changing a word of the text."""
+        if g.get("lang") != "ar" or not isinstance(text, str):
+            return text
+        return Markup(_LATIN_RUN.sub(r"<bdi>\1</bdi>", str(escape(text))))
+
+    @app.template_global()
     def jsonld_home():
         lang = g.get("lang", "ar")
-        return seo.home_jsonld(lang, LANDING.get(lang, LANDING["en"]), prices()["contact_phone"])
+        return seo.home_jsonld(lang, LANDING.get(lang, LANDING["en"]), prices()["contact_phone"],
+                               asset_base=request.url_root.rstrip("/"))
 
     @app.errorhandler(403)
     def e403(e):
