@@ -1210,6 +1210,19 @@ A name is required. ||| الاسم مطلوب.
 Only mine ||| بتوعي بس
 No leads yet. ||| مفيش ليدز لسه.
 now ||| دلوقتي
+Student stages ||| مراحل الطلاب
+The student stage ||| مرحلة الطالب
+The stage ||| المرحلة
+Stage level ||| مستوى المرحلة
+Not recorded ||| مش متسجلة
+Students with no stage recorded ||| طلاب من غير مرحلة متسجلة
+Nobody is recorded here yet. ||| مفيش حد متسجل هنا لسه.
+Set by ||| سجلها
+Remaining ||| الباقي
+Save the stage ||| احفظ المرحلة
+The student stage is saved. ||| مرحلة الطالب اتحفظت.
+Recorded on ||| متسجلة في
+All ||| الكل
 """
 
 AR = {}

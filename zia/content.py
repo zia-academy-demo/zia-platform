@@ -106,5 +106,10 @@ LISTENING = [
 ]
 ESSAY_PROMPT = "Write 5 to 8 sentences in English: tell us about yourself and why you want to learn English. If you can, also describe a place you like."
 
+# The student stages, exactly the words the academy uses in its sheet. key, English, Arabic.
+STAGE_TAGS = [("waiting", "waiting", "waiting"), ("deferred", "Deferred", "المؤجلين"),
+              ("relevel", "Re-level", "Re-level"), ("visitor", "Visitor", "Visitor"),
+              ("last_level", "Last Level", "Last Level")]
+
 # Stages: levels are shown grouped under these (same 14 levels).
 STAGES = [("Starter", [1]), ("A1", [2, 3, 4]), ("A2", [5, 6, 7]), ("B1", [8, 9, 10]), ("B2", [11, 12, 13]), ("C1", [14])]

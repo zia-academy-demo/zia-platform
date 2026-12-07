@@ -3,7 +3,7 @@ import os
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 19
+SCHEMA_VERSION = 20
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -245,7 +245,21 @@ def init_schema(db):
         _migrate_18(db)
     if ver < 19:
         _migrate_19(db)
+    if ver < 20:
+        _migrate_20(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
+    db.commit()
+
+
+def _migrate_20(db):
+    """Schema 20: the student stage, the five labels the academy already uses (waiting, deferred, Re-level, Visitor,
+    Last Level). An empty value means nobody recorded one, and the screen says so instead of guessing."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(students)")]
+    for col, ddl in (("stage_tag", "TEXT DEFAULT ''"), ("stage_tag_level", "TEXT DEFAULT ''"),
+                     ("stage_tag_note", "TEXT DEFAULT ''"), ("stage_tag_at", "TEXT DEFAULT ''"),
+                     ("stage_tag_by", "INTEGER")):
+        if col not in cols:
+            db.execute("ALTER TABLE students ADD COLUMN %s %s" % (col, ddl))
     db.commit()
 
 

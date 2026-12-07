@@ -865,6 +865,28 @@ def register(app):
         commit()
         return back("index")
 
+    # student stages
+    def student_stage_rows(tag=""):
+        sql = """SELECT u.id, u.name, u.phone, s.stage_tag, s.stage_tag_level, s.stage_tag_note, s.stage_tag_at,
+                        s.stage_tag_by, s.status sstatus, l.number lnum
+                 FROM users u JOIN students s ON s.user_id=u.id LEFT JOIN levels l ON l.id=s.level_id
+                 WHERE s.status!='left'"""
+        args = []
+        if tag == "none":
+            sql += " AND COALESCE(s.stage_tag,'')=''"
+        elif tag:
+            sql += " AND s.stage_tag=?"
+            args.append(tag)
+        rows = [dict(r) for r in q(sql + " ORDER BY u.name", tuple(args))]
+        net = {r["student_id"]: r["s"] for r in q("""SELECT student_id,
+                    SUM(MAX(0, price-COALESCE(discount,0)-COALESCE(credit,0))) s FROM enrollments GROUP BY student_id""")}
+        paid = {r["student_id"]: r["s"] for r in q("SELECT student_id, SUM(amount) s FROM payments WHERE status='approved' GROUP BY student_id")}
+        back = {r["student_id"]: r["s"] for r in q("SELECT student_id, SUM(amount) s FROM refunds GROUP BY student_id")}
+        for r in rows:
+            r["paid"] = paid.get(r["id"], 0) - back.get(r["id"], 0)
+            r["remain"] = max(0, net.get(r["id"], 0) - r["paid"])
+        return rows
+
     # students
     @app.route("/admin/students")
     @need("admin")
@@ -903,7 +925,8 @@ def register(app):
     def admin_student(sid):
         db = get_db()
         u = q("""SELECT u.*, s.level_id, s.notes, s.status sstatus, s.placement_score, s.course_type, s.mode, s.format, s.stage,
-                 s.interview_when, s.interview_notes, s.interview_level_id, l.number lnum FROM users u JOIN students s ON s.user_id=u.id
+                 s.interview_when, s.interview_notes, s.interview_level_id, s.stage_tag, s.stage_tag_level, s.stage_tag_note,
+                 s.stage_tag_at, s.stage_tag_by, l.number lnum FROM users u JOIN students s ON s.user_id=u.id
                  LEFT JOIN levels l ON l.id=s.level_id WHERE u.id=?""", (sid,), one=True)
         if not u:
             abort(404)
@@ -929,7 +952,40 @@ def register(app):
                                refunds=q("""SELECT r.*, u.name uname FROM refunds r LEFT JOIN users u ON u.id=r.by_user
                                             WHERE r.student_id=? ORDER BY r.id DESC""", (sid,)),
                                credit=S.credit_balance(get_db(), sid),
-                               can_note=True, is_admin=True, next_url=request.path)
+                               can_note=True, is_admin=True, next_url=request.path, stage_tags=C.STAGE_TAGS)
+
+    @app.route("/admin/stages")
+    @need("admin", "management", "ops")
+    def admin_stages():
+        tag = request.args.get("tag", "")
+        counts = {"all": 0, "none": 0}
+        for k, _en, _ar in C.STAGE_TAGS:
+            counts[k] = 0
+        for r in q("""SELECT COALESCE(s.stage_tag,'') t, COUNT(*) c FROM users u JOIN students s ON s.user_id=u.id
+                      WHERE s.status!='left' GROUP BY 1"""):
+            counts[r["t"] or "none"] = r["c"]
+            counts["all"] += r["c"]
+        return render_template("admin/stages.html", rows=student_stage_rows(tag), tag=tag, counts=counts,
+                               tags=C.STAGE_TAGS)
+
+    @app.route("/admin/students/<int:sid>/stage", methods=["POST"])
+    @need("admin", "management", "ops")
+    def admin_student_stage(sid):
+        tag = request.form.get("stage_tag", "")
+        if tag and tag not in [k for k, _en, _ar in C.STAGE_TAGS]:
+            abort(400)
+        old = q("SELECT COALESCE(stage_tag,'') t FROM students WHERE user_id=?", (sid,), one=True)
+        if not old:
+            abort(404)
+        lv = clean(request.form.get("stage_level"), 40)
+        note = clean(request.form.get("stage_note"), 200)
+        ex("""UPDATE students SET stage_tag=?, stage_tag_level=?, stage_tag_note=?, stage_tag_at=?, stage_tag_by=?
+              WHERE user_id=?""",
+           (tag, lv, note, S.today().isoformat() if tag else "", g.user["id"] if tag else None, sid))
+        audit(g.user["id"], "stage_set", "%s %s -> %s" % (sid, old["t"] or "-", tag or "-"))
+        commit()
+        flash(tr(g.lang, "The student stage is saved."), "ok")
+        return redirect(url_for("admin_student", sid=sid))
 
     @app.route("/admin/students/<int:sid>/edit", methods=["POST"])
     @need("admin")

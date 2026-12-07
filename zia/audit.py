@@ -29,6 +29,7 @@ ACTION_AR = {
     "attendance": "حضور",
     "expense_deleted": "حذف مصروف",
     "student_note": "إضافة ملاحظة",
+    "stage_set": "مرحلة الطالب",
     "broadcast": "رسالة جماعية",
     "offers_saved": "تعديل العروض",
     "zoom_settings": "إعدادات زووم",

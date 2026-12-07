@@ -48,6 +48,14 @@
 <label>{{ _('First due') }}<input type="date" name="first_due" value="{{ a.inst[0].due_date if a.inst else today }}"></label>
 <button class="btn">{{ _('Save the plan') }}</button></form>
 {% if a.money.discount %}<p class="small">{% if a.discount_approved_by %}<span class="badge b-active">{{ _('Approved') }}</span> {{ who(a.discount_approved_by) }}{% if a.discount_reason %} · {{ a.discount_reason }}{% endif %}{% else %}<span class="badge b-pending">{{ _('Waiting for approval') }}</span>{% if a.discount_reason %} · {{ a.discount_reason }}{% endif %}{% if me.role in ('owner','management') %}<form method="post" action="{{ url_for('admin_approve_discount', eid=a.id) }}" style="display:inline">{{ m.csrf_in() }}<button class="btn small">{{ _('Approve it') }}</button></form>{% endif %}{% endif %}</p>{% endif %}</div>{% endfor %}
+<div class="card"><h3>{{ _('The student stage') }}</h3>
+<form method="post" action="{{ url_for('admin_student_stage', sid=u.id) }}">{{ m.csrf_in() }}
+<div class="two-col"><label>{{ _('The stage') }}<select name="stage_tag"><option value="">{{ _('Not recorded') }}</option>{% for k,en,ar_ in stage_tags %}<option value="{{ k }}" {{ 'selected' if u.stage_tag==k }}>{{ ar_ if lang=='ar' else en }}</option>{% endfor %}</select></label>
+<label>{{ _('Stage level') }}<input name="stage_level" value="{{ u.stage_tag_level or '' }}" maxlength="40" placeholder="B1 low"></label></div>
+<label>{{ _('Note') }}<input name="stage_note" value="{{ u.stage_tag_note or '' }}" maxlength="200"></label>
+<button class="btn">{{ _('Save the stage') }}</button>
+{% if u.stage_tag_at %}<p class="small muted">{{ _('Recorded on') }} {{ u.stage_tag_at }}{% if u.stage_tag_by %} · {{ who(u.stage_tag_by) }}{% endif %}</p>{% endif %}
+</form></div>
 <div class="card"><h3>{{ _('Refunds and credit') }}</h3>
 <p class="small">{{ _('Credit with the academy') }}: <b>{{ money(credit) }} EGP</b></p>
 <form method="post" action="{{ url_for('admin_refund_new') }}" class="row gap" style="flex-wrap:wrap">{{ m.csrf_in() }}
