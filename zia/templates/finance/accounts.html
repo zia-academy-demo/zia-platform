@@ -1,0 +1,38 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Cash, bank and wallet') }}</h1><div class="muted">{{ _('Where the money actually sits, what moved between the accounts, and the daily cash close.') }}</div></div>
+<a class="btn" href="{{ url_for('finance_home') }}">{{ _('Accounts') }}</a></div>
+<div class="stats">
+{% for key, label in accounts %}<div class="stat"><span>{{ _(label) }}</span><b>{{ money(bal.get(key, 0)) }}</b><small>EGP</small></div>{% endfor %}
+</div>
+
+<div class="two-col">
+<div class="card"><h3>{{ _('Move money between the accounts') }}</h3>
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="transfer">
+<div class="grid2"><label>{{ _('From') }}<select name="from_acct">{% for key, label in accounts %}<option value="{{ key }}">{{ _(label) }}</option>{% endfor %}</select></label>
+<label>{{ _('To') }}<select name="to_acct">{% for key, label in accounts %}<option value="{{ key }}" {{ 'selected' if key=='instapay' }}>{{ _(label) }}</option>{% endfor %}</select></label></div>
+<div class="grid2"><label>{{ _('Amount') }} (EGP)<input type="number" name="amount" min="1" required></label>
+<label>{{ _('Date') }}<input type="date" name="date" value="{{ today }}"></label></div>
+<label>{{ _('Note') }}<input name="note" maxlength="200"></label>
+<button class="btn primary">{{ _('Move it') }}</button></form>
+<p class="muted small">{{ _('A move is not income and not an expense: the money stays with the academy, it just sits somewhere else.') }}</p></div>
+
+<div class="card"><h3>{{ _('The daily cash close') }}</h3>
+<form method="get" class="row gap"><label>{{ _('The day') }}<input type="date" name="date" value="{{ day }}" onchange="this.form.submit()"></label></form>
+<p>{{ _('The drawer should hold') }}: <b>{{ money(expected) }} EGP</b></p>
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="close"><input type="hidden" name="date" value="{{ day }}">
+<div class="grid2"><label>{{ _('What was counted') }} (EGP)<input type="number" name="counted" value="{{ closed.counted if closed else expected }}"></label>
+<label>{{ _('Difference') }}<input value="{{ (closed.counted - closed.expected) if closed else 0 }}" disabled></label></div>
+<label>{{ _('Note') }}<input name="note" maxlength="200" value="{{ closed.note if closed else '' }}"></label>
+<button class="btn primary">{{ _('Close the day') }}</button></form>
+{% if closed %}<p class="small">{{ _('Closed by') }} {{ who(closed.by_user) }} · {{ closed.created_at }}</p>{% endif %}</div>
+</div>
+
+<div class="card"><h3>{{ _('Recent closes') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('The day') }}</th><th>{{ _('The drawer should hold') }}</th><th>{{ _('Counted') }}</th><th>{{ _('Difference') }}</th><th>{{ _('Closed by') }}</th><th>{{ _('Note') }}</th></tr></thead><tbody>
+{% for c in closes %}<tr><td class="en">{{ c.date }}</td><td>{{ money(c.expected) }}</td><td>{{ money(c.counted) }}</td>
+<td>{% set d = c.counted - c.expected %}{% if d == 0 %}<span class="badge b-active">0</span>{% else %}<b style="color:#a8321e">{{ money(d) }}</b>{% endif %}</td>
+<td>{{ who(c.by_user) }}</td><td class="small">{{ c.note or '—' }}</td></tr>{% else %}<tr><td colspan="6" class="muted">{{ _('Nothing closed yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+
+<div class="card"><h3>{{ _('Money moved between the accounts') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Date') }}</th><th>{{ _('From') }}</th><th>{{ _('To') }}</th><th>{{ _('Amount') }}</th><th>{{ _('By') }}</th><th>{{ _('Note') }}</th></tr></thead><tbody>
+{% for t in transfers %}<tr><td class="en">{{ t.date }}</td><td>{{ method_ar(t.from_acct) }}</td><td>{{ method_ar(t.to_acct) }}</td><td>{{ money(t.amount) }}</td><td>{{ who(t.by_user) }}</td><td class="small">{{ t.note or '—' }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">{{ _('Nothing moved yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

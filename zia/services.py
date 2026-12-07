@@ -291,8 +291,10 @@ def enrollment_money(db, eid):
     if not e:
         return {"price": 0, "discount": 0, "net": 0, "paid": 0, "balance": 0}
     paid = q("SELECT COALESCE(SUM(amount),0) s FROM payments WHERE enrollment_id=? AND status='approved'", (eid,), one=True, db=db)["s"]
-    net = max(0, (e["price"] or 0) - (e["discount"] or 0))
-    return {"price": e["price"] or 0, "discount": e["discount"] or 0, "net": net, "paid": paid, "balance": max(0, net - paid)}
+    credit = e["credit"] if "credit" in e.keys() else 0
+    net = max(0, (e["price"] or 0) - (e["discount"] or 0) - (credit or 0))
+    return {"price": e["price"] or 0, "discount": e["discount"] or 0, "credit": credit or 0, "net": net,
+            "paid": paid, "balance": max(0, net - paid)}
 
 
 def installments_for(db, eid):
@@ -408,8 +410,25 @@ def enroll(db, student_id, level_id, created_by=None):
             (student_id, level_id), one=True, db=db)
     if ex_:
         return ex_["id"]
-    return ex("INSERT INTO enrollments(student_id,level_id,status,created_by) VALUES(?,?,'pending_payment',?)",
-              (student_id, level_id, created_by), db=db)
+    eid = ex("INSERT INTO enrollments(student_id,level_id,status,created_by) VALUES(?,?,'pending_payment',?)",
+             (student_id, level_id, created_by), db=db)
+    apply_placement_credit(db, student_id, eid, created_by)
+    return eid
+
+
+def apply_placement_credit(db, student_id, eid, user_id=None):
+    """A placement fee marked «تتخصم من الاشتراك» comes off this enrollment once, and the movement log says so."""
+    rows = q("""SELECT * FROM payments WHERE student_id=? AND enrollment_id IS NULL AND status='approved'
+                AND credit_package=1 AND credit_applied=0""", (student_id,), db=db)
+    total = 0
+    for r in rows:
+        total += r["amount"]
+        ex("UPDATE payments SET credit_applied=? WHERE id=?", (eid, r["id"]), db=db)
+    if total:
+        ex("UPDATE enrollments SET credit=COALESCE(credit,0)+? WHERE id=?", (total, eid), db=db)
+        from .db import audit
+        audit(user_id, "placement_credit", "%s -> enrollment %s %s" % (student_id, eid, total), db=db)
+    return total
 
 
 def find_group_for(db, level_id):

@@ -538,6 +538,10 @@ def register(app):
             return render_template("placement.html", sections=items, step=step, steps=PT_STEPS, prompt=C.ESSAY_PROMPT, preview=True)
         if g.user["must_change_password"]:
             return redirect(url_for("password"))
+        from . import prices as PR
+        fee = PR.current(get_db(), "placement") or 0
+        if fee and not placement_paid(g.user["id"]):
+            return render_template("placement_pay.html", fee=fee)
         prev = S.placement_attempt_for(get_db(), g.user["id"])
         if prev:
             lv = q("SELECT * FROM levels WHERE number=?", (prev["suggested_level"],), one=True)
@@ -1220,6 +1224,12 @@ def register(app):
                                groups=q("SELECT id,name FROM groups WHERE status IN ('forming','active') ORDER BY name"),
                                levels=q("SELECT * FROM levels ORDER BY number"))
 
+    def placement_paid(uid, db=None):
+        """A paid placement test is one approved fee payment with no enrollment behind it."""
+        db = db or get_db()
+        return q("""SELECT 1 FROM payments WHERE student_id=? AND enrollment_id IS NULL AND status='approved'
+                    AND channel='placement'""", (uid,), one=True, db=db)
+
     # placement management
     @app.route("/admin/placement", methods=["GET", "POST"])
     @need("admin")
@@ -1238,7 +1248,34 @@ def register(app):
             return redirect(url_for("admin_placement"))
         attempts = q("""SELECT a.*, u.name, u.phone, l.number lnum FROM placement_attempts a JOIN users u ON u.id=a.student_id
                         JOIN levels l ON l.number=a.suggested_level ORDER BY a.id DESC LIMIT 100""")
-        return render_template("admin/placement.html", attempts=attempts, qs=q("SELECT * FROM placement_questions ORDER BY section, step, id"))
+        from . import prices as PR
+        return render_template("admin/placement.html", attempts=attempts, qs=q("SELECT * FROM placement_questions ORDER BY section, step, id"),
+                               fee=PR.current(get_db(), "placement") or 0,
+                               credit_default=get_setting("placement_credit_default", "0"),
+                               students=q("SELECT id, name FROM users WHERE role='student' AND active=1 ORDER BY name"),
+                               fees=q("""SELECT p.*, u.name sname FROM payments p JOIN users u ON u.id=p.student_id
+                                          WHERE p.channel='placement' ORDER BY p.id DESC LIMIT 40"""))
+
+    @app.route("/placement/fee", methods=["POST"])
+    @need("admin", "management", "ops")
+    def placement_fee():
+        """The test fee, with the switch that says whether it comes off the package when the student registers."""
+        f = request.form
+        uid = to_int(f.get("uid"))
+        amount = to_int(f.get("amount"))
+        if not uid or amount <= 0:
+            flash_(tr(g.lang, "Choose the student and the amount."), "err")
+            return redirect(url_for("admin_placement"))
+        credited = 1 if f.get("credit") == "1" else 0
+        pid = S.add_payment(get_db(), uid, None, amount,
+                            f.get("method") if f.get("method") in ("cash", "instapay", "wallet") else "cash",
+                            "approved", clean(f.get("reference"), 80), "", g.user["id"], f.get("paid_at") or None,
+                            "placement fee", receipt_no=clean(f.get("receipt_no"), 40), channel="placement")
+        q("UPDATE payments SET credit_package=? WHERE id=?", (credited, pid))
+        audit(g.user["id"], "placement_fee", "%s %s credited=%s" % (uid, amount, credited))
+        commit()
+        flash_(tr(g.lang, "The test fee is recorded."))
+        return redirect(url_for("admin_placement"))
 
     @app.route("/admin/placement/q/<int:qid>/toggle", methods=["POST"])
     @need("admin")

@@ -6,7 +6,7 @@ every change is written to the movement log with the old and the new value.
 """
 from flask import g, redirect, render_template, request, url_for
 
-from .db import audit, get_db, q
+from .db import audit, get_db, get_setting, q
 from .services import today
 
 KINDS = (("package", "The packages he sells"), ("level", "A single level"), ("other", "Other prices"))
@@ -142,6 +142,12 @@ def register_prices(app, ns):
                     audit(g.user["id"], "offer_added", "%s %s" % (label, amount), db=db)
                     commit()
                     flash_(tr(g.lang, "The offer is added."))
+            elif act == "credit_default":
+                from .db import set_setting
+                set_setting("placement_credit_default", "1" if request.form.get("credit_default") == "1" else "0", db=db)
+                audit(g.user["id"], "placement_credit_default", request.form.get("credit_default", "0"), db=db)
+                commit()
+                flash_(tr(g.lang, "Saved."))
             elif act == "offer_off":
                 oid = to_int(request.form.get("oid"))
                 r = q("SELECT * FROM offers WHERE id=?", (oid,), one=True, db=db)
@@ -153,4 +159,5 @@ def register_prices(app, ns):
             return redirect(url_for("price_list"))
         return render_template("prices.html", rows=[(k, l, current(db, k)) for k, l in keys(db)],
                                hist=history(db, limit=40), offers=offers(db),
-                               today=today().isoformat(), kinds=KINDS)
+                               today=today().isoformat(), kinds=KINDS,
+                               credit_default=get_setting("placement_credit_default", "0", db=db))

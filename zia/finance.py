@@ -89,6 +89,33 @@ def to_int_setting(db, key, default=0):
         return default
 
 
+ACCOUNTS = (("cash", "Cash"), ("instapay", "Bank / InstaPay"), ("wallet", "Wallet"), ("card", "Card"))
+
+
+def account_balances(db, day=None):
+    """What sits in each account: the approved money in, less the money out, plus and minus the transfers."""
+    out = {k: 0 for k, _ in ACCOUNTS}
+    for r in q("SELECT method, COALESCE(SUM(amount),0) s FROM payments WHERE status='approved' GROUP BY method", db=db):
+        out[r["method"]] = out.get(r["method"], 0) + r["s"]
+    for r in q("SELECT method, COALESCE(SUM(amount),0) s FROM expenses GROUP BY method", db=db):
+        out[r["method"]] = out.get(r["method"], 0) - r["s"]
+    for r in q("SELECT from_acct, to_acct, amount FROM transfers", db=db):
+        out[r["from_acct"]] = out.get(r["from_acct"], 0) - r["amount"]
+        out[r["to_acct"]] = out.get(r["to_acct"], 0) + r["amount"]
+    return out
+
+
+def day_cash(db, day):
+    """What the cash drawer should hold at the end of a day: the opening balance, every cash pound in and out up to
+    that day, and the cash moved in or out of the other accounts. Nothing is typed by hand except the count."""
+    inn = q("""SELECT COALESCE(SUM(amount),0) s FROM payments WHERE status='approved' AND method='cash' AND paid_at<=?""",
+            (day,), one=True, db=db)["s"]
+    out = q("SELECT COALESCE(SUM(amount),0) s FROM expenses WHERE method='cash' AND date<=?", (day,), one=True, db=db)["s"]
+    tin = q("SELECT COALESCE(SUM(amount),0) s FROM transfers WHERE to_acct='cash' AND date<=?", (day,), one=True, db=db)["s"]
+    tout = q("SELECT COALESCE(SUM(amount),0) s FROM transfers WHERE from_acct='cash' AND date<=?", (day,), one=True, db=db)["s"]
+    return to_int_setting(db, "opening_balance", 0) + inn - out + tin - tout
+
+
 def register_finance(app, ns):
     app.jinja_env.globals["method_ar"] = lambda mm: METHOD_AR.get(mm or "", mm or "")
     need = ns.need
@@ -133,6 +160,50 @@ def register_finance(app, ns):
                                total_in=total_in, total_out=total_out, net=total_in - total_out, cash=cash,
                                pending=pending["s"], pending_n=pending["c"], no_receipt=no_receipt, cats=cats,
                                series=series[-6:], movements=movements, opening=opening)
+
+    @app.route("/finance/accounts", methods=["GET", "POST"])
+    @need()
+    @guard
+    def finance_accounts():
+        db = get_db()
+        if request.method == "POST":
+            f = request.form
+            act = f.get("action")
+            try:
+                if act == "transfer":
+                    a1, a2 = f.get("from_acct"), f.get("to_acct")
+                    amount = to_int(f.get("amount"))
+                    if a1 not in dict(ACCOUNTS) or a2 not in dict(ACCOUNTS) or a1 == a2 or amount <= 0:
+                        raise ValueError("Choose two different accounts and an amount.")
+                    q("INSERT INTO transfers(date,from_acct,to_acct,amount,note,by_user) VALUES(?,?,?,?,?,?)",
+                      (clean(f.get("date"), 10) or S.today().isoformat(), a1, a2, amount, clean(f.get("note"), 200),
+                       g.user["id"]), db=db)
+                    audit(g.user["id"], "transfer", "%s->%s %s" % (a1, a2, amount), db=db)
+                    commit()
+                    flash_("تم النقل.")
+                elif act == "close":
+                    day = clean(f.get("date"), 10) or S.today().isoformat()
+                    counted = to_int(f.get("counted"))
+                    expected = day_cash(db, day)
+                    q("""INSERT INTO cash_closes(date,expected,counted,note,by_user) VALUES(?,?,?,?,?)
+                         ON CONFLICT(date) DO UPDATE SET expected=excluded.expected, counted=excluded.counted,
+                         note=excluded.note, by_user=excluded.by_user""",
+                      (day, expected, counted, clean(f.get("note"), 200), g.user["id"]), db=db)
+                    audit(g.user["id"], "cash_close", "%s expected=%s counted=%s" % (day, expected, counted), db=db)
+                    commit()
+                    flash_("تم تقفيل اليوم.")
+            except ValueError as e:
+                db.rollback()
+                flash_(str(e), "err")
+            return redirect(url_for("finance_accounts"))
+        day = clean(request.args.get("date"), 10) or S.today().isoformat()
+        return render_template("finance/accounts.html", bal=account_balances(db), accounts=ACCOUNTS,
+                               transfers=q("""SELECT t.*, u.name uname FROM transfers t LEFT JOIN users u ON u.id=t.by_user
+                                              ORDER BY t.date DESC, t.id DESC LIMIT 40""", db=db),
+                               closes=q("""SELECT c.*, u.name uname FROM cash_closes c LEFT JOIN users u ON u.id=c.by_user
+                                           ORDER BY c.date DESC LIMIT 30""", db=db),
+                               day=day, expected=day_cash(db, day), today=S.today().isoformat(),
+                               closed=q("SELECT * FROM cash_closes WHERE date=?", (day,), one=True, db=db))
 
     @app.route("/finance/expenses", methods=["GET", "POST"])
     @need()

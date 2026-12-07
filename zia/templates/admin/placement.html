@@ -1,6 +1,18 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><h1>{{ _('Placement test') }}</h1><div class="row gap"><a class="btn" href="{{ url_for('placement') }}">{{ _('Preview the test') }}</a><button class="btn" data-open="newq">＋ {{ _('Add question') }}</button></div></div>
 <div class="card"><p class="small muted">{{ _('Students take the test right after they register. Grammar, vocabulary, reading and listening are scored automatically by CEFR step (a step is passed with 60% correct). The essay is reviewed by an instructor. The score is a suggestion: the final level comes from the instructor chat.') }}</p></div>
+<div class="card"><h3>{{ _('The test fee') }}</h3>
+<p class="small">{{ _('The fee comes from the price list. Zero means the test is free and nobody is stopped; an amount means the fee is recorded before the test.') }} <b>{{ money(fee) }} EGP</b></p>
+<form method="post" action="{{ url_for('placement_fee') }}" class="row gap" style="flex-wrap:wrap">{{ m.csrf_in() }}
+<label>{{ _('Student') }}<select name="uid" required>{% for s in students %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
+<label>{{ _('Amount') }}<input name="amount" type="number" min="1" value="{{ fee or '' }}" style="max-width:110px"></label>
+<label>{{ _('Method') }}<select name="method"><option value="cash">{{ _('Cash') }}</option><option value="instapay">InstaPay</option><option value="wallet">{{ _('Wallet') }}</option></select></label>
+<label>{{ _('Receipt number') }}<input name="receipt_no" maxlength="40" dir="ltr" style="max-width:120px"></label>
+<label>{{ _('Date') }}<input type="date" name="paid_at" value="{{ today }}"></label>
+<label class="row gap"><input type="checkbox" name="credit" value="1" {{ 'checked' if credit_default=='1' }}> {{ _('Credited against the subscription') }}</label>
+<button class="btn primary">{{ _('Record the fee') }}</button></form>
+{% if fees %}<div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>{{ _('Student') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Receipt') }}</th><th>{{ _('Credited against the subscription') }}</th><th>{{ _('Recorded by') }}</th></tr></thead><tbody>
+{% for f in fees %}<tr><td>{{ f.sname }}</td><td>{{ money(f.amount) }}</td><td class="en">{{ f.receipt_no or '—' }}</td><td>{% if f.credit_package %}<span class="badge b-active">{{ _('Yes') }}</span>{% if f.credit_applied %}<span class="small muted"> · {{ _('applied') }}</span>{% endif %}{% else %}<span class="muted">—</span>{% endif %}</td><td>{{ who(f.recorded_by) }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}</div>
 <div class="card"><h3>{{ _('Results') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Score') }}</th><th>{{ _('Suggested level') }}</th><th>{{ _('Date') }}</th><th></th></tr></thead><tbody>
 {% for a in attempts %}<tr><td>{{ a.name }}</td><td class="en">{{ a.phone }}</td><td>{{ a.correct }}/{{ a.total }}</td><td>{{ lvl(a.suggested_level) }}</td><td class="small">{{ a.created_at }}</td><td><a class="btn small" href="{{ url_for('admin_student', sid=a.student_id) }}">{{ _('Open') }}</a></td></tr>
 {% else %}<tr><td colspan="6" class="muted">{{ _('No results yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>

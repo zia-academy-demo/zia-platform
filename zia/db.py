@@ -3,7 +3,7 @@ import os
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 15
+SCHEMA_VERSION = 17
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -237,7 +237,39 @@ def init_schema(db):
         _migrate_14(db)
     if ver < 15:
         _migrate_15(db)
+    if ver < 16:
+        _migrate_16(db)
+    if ver < 17:
+        _migrate_17(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
+
+
+def _migrate_17(db):
+    """Schema 17: the placement test fee. It is a payment like any other, with a switch on it saying whether it is
+    credited against the package when the student registers, and a credit line on the enrollment for when it is."""
+    pcols = [r[1] for r in db.execute("PRAGMA table_info(payments)")]
+    if "credit_package" not in pcols:
+        db.execute("ALTER TABLE payments ADD COLUMN credit_package INTEGER NOT NULL DEFAULT 0")
+    if "credit_applied" not in pcols:
+        db.execute("ALTER TABLE payments ADD COLUMN credit_applied INTEGER NOT NULL DEFAULT 0")
+    ecols = [r[1] for r in db.execute("PRAGMA table_info(enrollments)")]
+    if "credit" not in ecols:
+        db.execute("ALTER TABLE enrollments ADD COLUMN credit INTEGER NOT NULL DEFAULT 0")
+    db.commit()
+
+
+def _migrate_16(db):
+    """Schema 16: the money split by where it actually sits - cash, bank/InstaPay, wallet, card - money moved between
+    them, and the daily cash close the desk signs off at the end of the day."""
+    db.execute("""CREATE TABLE IF NOT EXISTS transfers(
+      id INTEGER PRIMARY KEY, date TEXT NOT NULL, from_acct TEXT NOT NULL, to_acct TEXT NOT NULL,
+      amount INTEGER NOT NULL, note TEXT DEFAULT '', by_user INTEGER REFERENCES users(id),
+      created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS cash_closes(
+      id INTEGER PRIMARY KEY, date TEXT NOT NULL UNIQUE, expected INTEGER NOT NULL DEFAULT 0,
+      counted INTEGER NOT NULL DEFAULT 0, note TEXT DEFAULT '', by_user INTEGER REFERENCES users(id),
+      created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    db.commit()
 
 
 def _migrate_15(db):

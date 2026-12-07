@@ -1,6 +1,36 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
+The test fee ||| رسوم الاختبار
+The test fee is recorded. ||| رسوم الاختبار اتسجلت.
+The placement test costs ||| اختبار تحديد المستوى بفلوس
+at the moment. The desk records the fee, then the test opens for you. ||| دلوقتي. الاستقبال بيسجل الرسوم، وبعدها الاختبار بيفتح لك.
+If you already paid, tell the desk and they will open it for you straight away. ||| لو دفعت خلاص، قول للاستقبال وهيفتحوه لك على طول.
+Credited against the subscription ||| تتخصم من الاشتراك
+Credited against the subscription by default ||| تتخصم من الاشتراك افتراضيًا
+The fee comes from the price list. Zero means the test is free and nobody is stopped; an amount means the fee is recorded before the test. ||| الرسوم جاية من قايمة الأسعار. صفر معناه الاختبار مجاني ومحدش بيتوقف، ومبلغ معناه الرسوم بتتسجل قبل الاختبار.
+Zero in the price list means the test is free and the student goes straight in. An amount means the fee is recorded first. This only decides what the credit switch starts as on each fee. ||| صفر في قايمة الأسعار معناه الاختبار مجاني والطالب بيدخل على طول. ومبلغ معناه الرسوم بتتسجل الأول. الحاجة دي بتحدد بس مفتاح الخصم بيبدأ إزاي في كل رسوم.
+Record the fee ||| سجل الرسوم
+Placement test fee ||| رسوم اختبار تحديد المستوى
+Choose the student and the amount. ||| اختار الطالب والمبلغ.
+Cash, bank and wallet ||| الكاش والبنك والمحفظة
+Where the money actually sits, what moved between the accounts, and the daily cash close. ||| الفلوس قاعدة فين بالظبط، وإيه اللي اتنقل بين الحسابات، وتقفيل الكاش اليومي.
+Bank / InstaPay ||| البنك / إنستاباي
+Move money between the accounts ||| انقل فلوس بين الحسابات
+Move it ||| انقل
+A move is not income and not an expense: the money stays with the academy, it just sits somewhere else. ||| النقل مش إيراد ولا مصروف: الفلوس بتفضل في الأكاديمية، بس بتقعد في مكان تاني.
+The daily cash close ||| تقفيل الكاش اليومي
+The day ||| اليوم
+The drawer should hold ||| المفروض في الدرج
+What was counted ||| اللي اتعدّ
+Difference ||| الفرق
+Close the day ||| اقفل اليوم
+Closed by ||| قفله
+Recent closes ||| آخر التقفيلات
+Counted ||| اللي اتعدّ
+Nothing closed yet. ||| مفيش تقفيلات لسه.
+Money moved between the accounts ||| فلوس اتنقلت بين الحسابات
+Nothing moved yet. ||| مفيش نقل لسه.
 Prices ||| الأسعار
 Stopped ||| موقوف
 The price list ||| الأسعار والعروض

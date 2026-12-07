@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}{{ _('Placement test') }}{% endblock %}
+{% block body %}<h1>{{ _('Placement test') }}</h1>
+<div class="card"><p>{{ _('The placement test costs') }} <b>{{ money(fee) }} EGP</b> {{ _('at the moment. The desk records the fee, then the test opens for you.') }}</p>
+<p class="muted small">{{ _('If you already paid, tell the desk and they will open it for you straight away.') }}</p>
+<a class="btn" href="{{ url_for('student_payments') }}">{{ _('My payments') }}</a></div>
+{% endblock %}
