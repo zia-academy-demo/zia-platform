@@ -86,6 +86,7 @@ Choose a level. ||| اختار مستوى.
 Choose a student enrollment. ||| اختار تسجيل الطالب.
 Choose online or offline. ||| اختار أونلاين ولا أوفلاين.
 Choose the level the instructor reported. ||| اختار المستوى اللي قاله المدرس.
+Chat with us on WhatsApp ||| كلمنا على واتساب
 Close ||| قفل
 Completed ||| خلص
 Confirm password ||| أكّد كلمة السر
