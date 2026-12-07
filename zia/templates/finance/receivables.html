@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Who owes money') }}</h1><div class="muted">{{ _('What each student still owes on what they bought, and how long it has been due.') }}</div></div>
+<a class="btn" href="{{ url_for('finance_payments') }}">{{ _('Payments and receipts') }}</a></div>
+<div class="stats"><div class="stat"><span>{{ _('Still owed') }}</span><b>{{ money(totals.balance) }}</b><small>{{ totals.count }} {{ _('students') }}</small></div>
+<div class="stat"><span>{{ _('Late') }}</span><b>{{ money(totals.late) }}</b><small>{{ totals.late_count }} {{ _('students') }}</small></div>
+<div class="stat"><span>1-30 {{ _('days') }}</span><b>{{ money(buckets['1-30']) }}</b></div>
+<div class="stat"><span>30-60 {{ _('days') }}</span><b>{{ money(buckets['30-60']) }}</b></div>
+<div class="stat"><span>60-90 {{ _('days') }}</span><b>{{ money(buckets['60-90']) }}</b></div>
+<div class="stat"><span>90+ {{ _('days') }}</span><b>{{ money(buckets['90+']) }}</b></div></div>
+<form method="get" class="row gap"><label>{{ _('Show') }}<select name="only" onchange="this.form.submit()">
+<option value="all" {{ 'selected' if only=='all' }}>{{ _('Everyone who owes') }}</option>
+<option value="late" {{ 'selected' if only=='late' }}>{{ _('Late only') }}</option>
+<option value="due" {{ 'selected' if only=='due' }}>{{ _('Not late yet') }}</option></select></label></form>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Student') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Level') }}</th><th>{{ _('Group') }}</th><th>{{ _('Sold') }}</th><th>{{ _('Paid') }}</th><th>{{ _('Still owed') }}</th><th>{{ _('Next due') }}</th><th>{{ _('Late by') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{ url_for('admin_student', sid=r.sid) }}">{{ r.name }}</a></td><td class="en">{{ r.phone }}</td><td>{{ lvl(r.lnum) }}{% if r.package_levels>1 %} <small class="muted">({{ r.package_levels }} {{ _('levels') }})</small>{% endif %}</td><td>{{ r.gname or '—' }}</td><td>{{ money(r.net) }}</td><td>{{ money(r.paid) }}</td><td><b>{{ money(r.balance) }}</b></td><td class="en">{{ r.next_due or '—' }}</td>
+<td>{% if r.days_late %}{{ r.days_late }} {{ _('days') }} <span class="badge b-pending">{{ r.bucket }}</span>{% else %}<span class="muted">—</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="9" class="muted">{{ _('Nobody owes anything.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

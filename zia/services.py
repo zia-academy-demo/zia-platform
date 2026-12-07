@@ -268,6 +268,122 @@ def held_count(db, gid):
     return q("SELECT COUNT(*) c FROM sessions WHERE group_id=? AND status='held'", (gid,), one=True, db=db)["c"]
 
 
+# ---------- what was sold, what is paid, what is still owed ----------
+def level_price(db, level_id, n=1):
+    """The price of the package he sells: 1 level 1100, 2 levels 1600, 3 levels 2100 (the academy's own table).
+    Falls back to the level prices added up if a package is not set."""
+    n = max(1, int(n or 1))
+    row = q("SELECT price FROM packages WHERE levels=?", (n,), one=True, db=db)
+    if row and row["price"]:
+        return row["price"]
+    lvl = q("SELECT number FROM levels WHERE id=?", (level_id,), one=True, db=db)
+    if not lvl:
+        return 0
+    return sum(r["price"] for r in q("SELECT price FROM levels WHERE number>=? ORDER BY number LIMIT ?", (lvl["number"], n), db=db))
+
+
+def enrollment_money(db, eid):
+    e = q("SELECT * FROM enrollments WHERE id=?", (eid,), one=True, db=db)
+    if not e:
+        return {"price": 0, "discount": 0, "net": 0, "paid": 0, "balance": 0}
+    paid = q("SELECT COALESCE(SUM(amount),0) s FROM payments WHERE enrollment_id=? AND status='approved'", (eid,), one=True, db=db)["s"]
+    net = max(0, (e["price"] or 0) - (e["discount"] or 0))
+    return {"price": e["price"] or 0, "discount": e["discount"] or 0, "net": net, "paid": paid, "balance": max(0, net - paid)}
+
+
+def installments_for(db, eid):
+    """Each installment is settled out of the approved payments in order, so the money lives in one place only."""
+    rows = q("SELECT * FROM installments WHERE enrollment_id=? ORDER BY position", (eid,), db=db)
+    paid = enrollment_money(db, eid)["paid"]
+    out, cum = [], 0
+    t = today().isoformat()
+    for r in rows:
+        before, cum = cum, cum + r["amount"]
+        covered = max(0, min(r["amount"], paid - before))
+        if covered >= r["amount"]:
+            state = "paid"
+        elif r["due_date"] < t:
+            state = "late"
+        else:
+            state = "due"
+        out.append(dict(r, paid_part=covered, left=r["amount"] - covered, state=state,
+                        days_late=(parse_date(t) - parse_date(r["due_date"])).days if state == "late" else 0))
+    return out
+
+
+def plan_installments(db, eid, parts=1, first_due=None):
+    """Split what is still owed into equal installments, one every 30 days from the first due date."""
+    m = enrollment_money(db, eid)
+    ex("DELETE FROM installments WHERE enrollment_id=?", (eid,), db=db)
+    total = m["net"]
+    if total <= 0:
+        return []
+    parts = max(1, min(6, int(parts or 1)))
+    first = parse_date(first_due or today().isoformat())
+    share = total // parts
+    for i in range(parts):
+        amount = share if i < parts - 1 else total - share * (parts - 1)
+        ex("INSERT INTO installments(enrollment_id,position,due_date,amount) VALUES(?,?,?,?)",
+           (eid, i + 1, (first + timedelta(days=30 * i)).isoformat(), amount), db=db)
+    return installments_for(db, eid)
+
+
+def set_enrollment_plan(db, eid, levels_n=1, price=None, discount=0, parts=1, first_due=None):
+    e = q("SELECT * FROM enrollments WHERE id=?", (eid,), one=True, db=db)
+    if not e:
+        raise ValueError("This enrollment does not exist.")
+    levels_n = max(1, min(3, int(levels_n or 1)))
+    auto = level_price(db, e["level_id"], levels_n)
+    total = int(price or 0) or auto
+    ex("UPDATE enrollments SET package_levels=?, price=?, discount=? WHERE id=?",
+       (levels_n, total, max(0, int(discount or 0)), eid), db=db)
+    return plan_installments(db, eid, parts, first_due)
+
+
+def balance_of_student(db, student_id):
+    """What the student still owes on their open enrollments."""
+    rows = q("""SELECT id FROM enrollments WHERE student_id=? AND status IN ('active','pending_payment','waitlist')""",
+             (student_id,), db=db)
+    return sum(enrollment_money(db, r["id"])["balance"] for r in rows)
+
+
+def receivables(db, only="all"):
+    """Who owes money, how much, and for how long. only = all | late | due."""
+    rows = q("""SELECT e.id eid, e.price, e.discount, e.package_levels, u.id sid, u.name, u.phone, l.number lnum, g.name gname,
+                       (SELECT COALESCE(SUM(p.amount),0) FROM payments p WHERE p.enrollment_id=e.id AND p.status='approved') paid
+                FROM enrollments e JOIN users u ON u.id=e.student_id JOIN levels l ON l.id=e.level_id
+                LEFT JOIN groups g ON g.id=e.group_id
+                WHERE e.status IN ('active','pending_payment','waitlist')""", db=db)
+    out = []
+    for r in rows:
+        net = max(0, (r["price"] or 0) - (r["discount"] or 0))
+        bal = max(0, net - (r["paid"] or 0))
+        if bal <= 0:
+            continue
+        inst = installments_for(db, r["eid"])
+        open_inst = [i for i in inst if i["state"] in ("late", "due")]
+        late = [i for i in open_inst if i["state"] == "late"]
+        days = max([i["days_late"] for i in late], default=0)
+        if days > 90:
+            bucket = "90+"
+        elif days > 60:
+            bucket = "60-90"
+        elif days > 30:
+            bucket = "30-60"
+        elif days > 0:
+            bucket = "1-30"
+        else:
+            bucket = "not_due"
+        out.append(dict(r, net=net, balance=bal, next_due=(open_inst[0]["due_date"] if open_inst else ""),
+                        days_late=days, bucket=bucket, parts=len(inst)))
+    if only == "late":
+        out = [r for r in out if r["days_late"] > 0]
+    elif only == "due":
+        out = [r for r in out if r["days_late"] == 0]
+    out.sort(key=lambda x: (-x["days_late"], -x["balance"]))
+    return out
+
+
 def enrollment_paid(db, eid):
     e = q("SELECT * FROM enrollments WHERE id=?", (eid,), one=True, db=db)
     lvl = q("SELECT price FROM levels WHERE id=?", (e["level_id"],), one=True, db=db)

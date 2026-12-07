@@ -202,8 +202,27 @@ def register_finance(app, ns):
             sql += " AND p.status='approved' AND COALESCE(p.receipt_no,'')=''"
         rows = q(sql + " ORDER BY p.paid_at DESC, p.id DESC", tuple(args), db=db)
         total = sum(r["amount"] for r in rows if r["status"] == "approved")
+        balances = {}
+        for r in rows:
+            if r["enrollment_id"] and r["enrollment_id"] not in balances:
+                balances[r["enrollment_id"]] = S.enrollment_money(db, r["enrollment_id"])
         return render_template("finance/payments.html", rows=rows, month=month, status=status, missing=missing,
-                               total=total, months=months_back(12), today=S.today().isoformat())
+                               total=total, months=months_back(12), today=S.today().isoformat(), balances=balances)
+
+    @app.route("/finance/receivables")
+    @need()
+    @guard
+    def finance_receivables():
+        db = get_db()
+        only = request.args.get("only", "all")
+        rows = S.receivables(db, only)
+        totals = {"balance": sum(r["balance"] for r in rows), "late": sum(r["balance"] for r in rows if r["days_late"] > 0),
+                  "count": len(rows), "late_count": sum(1 for r in rows if r["days_late"] > 0)}
+        buckets = {"1-30": 0, "30-60": 0, "60-90": 0, "90+": 0, "not_due": 0}
+        for r in rows:
+            buckets[r["bucket"]] = buckets.get(r["bucket"], 0) + r["balance"]
+        return render_template("finance/receivables.html", rows=rows, only=only, totals=totals, buckets=buckets,
+                               today=S.today().isoformat())
 
     @app.route("/finance/reports")
     @need()

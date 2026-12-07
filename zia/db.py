@@ -3,7 +3,7 @@ import os
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 9
+SCHEMA_VERSION = 10
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -41,7 +41,14 @@ CREATE TABLE IF NOT EXISTS enrollments(
   id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   level_id INTEGER NOT NULL REFERENCES levels(id), group_id INTEGER REFERENCES groups(id) ON DELETE SET NULL,
   status TEXT NOT NULL DEFAULT 'pending_payment' CHECK(status IN ('pending_payment','waitlist','active','completed','dropped')),
+  package_levels INTEGER NOT NULL DEFAULT 1, price INTEGER NOT NULL DEFAULT 0, discount INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS packages(
+  levels INTEGER PRIMARY KEY, price INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS installments(
+  id INTEGER PRIMARY KEY, enrollment_id INTEGER NOT NULL REFERENCES enrollments(id) ON DELETE CASCADE,
+  position INTEGER NOT NULL, due_date TEXT NOT NULL, amount INTEGER NOT NULL, note TEXT DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')), UNIQUE(enrollment_id, position));
 CREATE TABLE IF NOT EXISTS payments(
   id INTEGER PRIMARY KEY, enrollment_id INTEGER REFERENCES enrollments(id) ON DELETE SET NULL,
   student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, amount INTEGER NOT NULL,
@@ -216,7 +223,35 @@ def init_schema(db):
         _migrate_8(db)
     if ver < 9:
         _migrate_9(db)
+    if ver < 10:
+        _migrate_10(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
+
+
+def _migrate_10(db):
+    """Schema 10: the enrollment carries what was sold (a package of one, two or three levels at their prices), the
+    installments plan and the balance. Every existing enrollment gets its level price and one installment, so the
+    receivables report has a due date to measure lateness against."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(enrollments)")]
+    for col, ddl in (("package_levels", "INTEGER NOT NULL DEFAULT 1"), ("price", "INTEGER NOT NULL DEFAULT 0"),
+                     ("discount", "INTEGER NOT NULL DEFAULT 0")):
+        if col not in cols:
+            db.execute("ALTER TABLE enrollments ADD COLUMN %s %s" % (col, ddl))
+    db.execute("""CREATE TABLE IF NOT EXISTS installments(
+      id INTEGER PRIMARY KEY, enrollment_id INTEGER NOT NULL REFERENCES enrollments(id) ON DELETE CASCADE,
+      position INTEGER NOT NULL, due_date TEXT NOT NULL, amount INTEGER NOT NULL, note TEXT DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')), UNIQUE(enrollment_id, position))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS packages(levels INTEGER PRIMARY KEY, price INTEGER NOT NULL DEFAULT 0)""")
+    if not db.execute("SELECT 1 FROM packages").fetchone():
+        base = db.execute("SELECT COALESCE(MIN(price),0) FROM levels").fetchone()[0] or 0
+        for n, price in ((1, base), (2, 1600), (3, 2100)):
+            db.execute("INSERT OR IGNORE INTO packages(levels,price) VALUES(?,?)", (n, price))
+    db.execute("""UPDATE enrollments SET price=(SELECT price FROM levels WHERE levels.id=enrollments.level_id)
+                  WHERE COALESCE(price,0)=0""")
+    db.execute("""INSERT OR IGNORE INTO installments(enrollment_id,position,due_date,amount)
+                  SELECT e.id, 1, COALESCE(substr(e.created_at,1,10), date('now')), e.price FROM enrollments e
+                  WHERE COALESCE(e.price,0)>0 AND NOT EXISTS (SELECT 1 FROM installments i WHERE i.enrollment_id=e.id)""")
+    db.commit()
 
 
 def _migrate_9(db):

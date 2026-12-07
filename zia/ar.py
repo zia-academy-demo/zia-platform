@@ -1007,6 +1007,36 @@ Session %s is back on %s. ||| المحاضرة %s رجعت يوم %s.
 You are excused from session %s on %s. A make-up session is booked for you on %s. ||| انت معذور من محاضرة %s يوم %s، واتعملك تعويضية يوم %s.
 Your make-up session is now on %s. ||| محاضرتك التعويضية بقت يوم %s.
 For ||| لمين
+Who owes money ||| مين عليه فلوس
+What each student still owes on what they bought, and how long it has been due. ||| كل طالب عليه كام من اللي اشتراه، ومن إمتى.
+Still owed ||| المتبقي
+days ||| يوم
+Everyone who owes ||| كل اللي عليهم فلوس
+Late only ||| المتأخرين بس
+Not late yet ||| لسه ما تأخروش
+Sold ||| اللي اشتراه
+Next due ||| أقرب استحقاق
+Late by ||| متأخر قد إيه
+Nobody owes anything. ||| محدش عليه حاجة.
+The account ||| الحساب
+level ||| مستوى
+After a discount of ||| بعد خصم
+No discount ||| من غير خصم
+Installments ||| الأقساط
+Due date ||| الاستحقاق
+Record this installment ||| سجّل القسط ده
+Package ||| الباقة
+Total price ||| السعر الإجمالي
+Discount ||| الخصم
+Split into ||| قسّطها على
+First due ||| أول استحقاق
+Save the plan ||| حفظ الخطة
+The plan is saved. ||| الخطة اتحفظت.
+Still owed on your level: ||| المتبقي عليك في مستواك:
+next due ||| أقرب استحقاق
+Installment ||| قسط
+Receivables ||| المتأخرات
+students ||| طالب
 """
 
 AR = {}

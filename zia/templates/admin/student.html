@@ -29,6 +29,22 @@
 <label>{{ _('Mode') }}<select name="mode"><option value="online" {{ 'selected' if u.mode=='online' }}>{{ _('Online') }}</option><option value="offline" {{ 'selected' if u.mode=='offline' }}>{{ _('Offline') }}</option></select></label></div>
 <label>{{ _('Status') }}<select name="status">{% for s in ['active','paused','left'] %}<option value="{{ s }}" {{ 'selected' if u.sstatus==s }}>{{ _(s|capitalize) }}</option>{% endfor %}</select></label>
 <label>{{ _('Notes') }}<textarea name="notes" rows="2" maxlength="1000">{{ u.notes }}</textarea></label><button class="btn primary">{{ _('Save') }}</button></form></div></div>
+{% for a in accounts %}<div class="card"><div class="page-h"><h3>{{ _('The account') }} · {{ lvl(a.lnum) }}</h3><span class="badge">{{ a.package_levels }} {{ _('levels') if a.package_levels>1 else _('level') }}</span></div>
+<div class="stats"><div class="stat"><span>{{ _('Sold') }}</span><b>{{ money(a.money.net) }}</b><small>{% if a.money.discount %}{{ _('After a discount of') }} {{ money(a.money.discount) }}{% else %}{{ _('No discount') }}{% endif %}</small></div>
+<div class="stat"><span>{{ _('Paid') }}</span><b>{{ money(a.money.paid) }}</b></div>
+<div class="stat"><span>{{ _('Still owed') }}</span><b>{{ money(a.money.balance) }}</b></div>
+<div class="stat"><span>{{ _('Installments') }}</span><b>{{ a.inst|length }}</b><small>{{ a.inst[0].due_date if a.inst else '—' }}</small></div></div>
+{% if a.inst %}<div class="tablewrap"><table><thead><tr><th>#</th><th>{{ _('Due date') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Paid') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>
+{% for i in a.inst %}<tr><td>{{ i.position }}</td><td class="en">{{ i.due_date }}</td><td>{{ money(i.amount) }}</td><td>{{ money(i.paid_part) }}</td>
+<td>{% if i.state=='paid' %}{{ m.badge('approved') }}{% elif i.state=='late' %}<span class="badge b-pending">{{ _('Late') }} {{ i.days_late }} {{ _('days') }}</span>{% else %}{{ m.badge('pending') }}{% endif %}</td>
+<td>{% if i.state!='paid' %}<form method="post" action="{{ url_for('admin_payment_new') }}" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="eid" value="{{ a.id }}"><input type="hidden" name="amount" value="{{ i.left }}"><input type="hidden" name="method" value="cash"><input type="hidden" name="note" value="{{ _('Installment') }} {{ i.position }}"><button class="btn small">{{ _('Record this installment') }}</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+<form method="post" action="{{ url_for('admin_enrollment_plan', eid=a.id) }}" class="row gap" style="margin-top:10px">{{ m.csrf_in() }}
+<label>{{ _('Package') }}<select name="levels">{% for n in [1,2,3] %}<option value="{{ n }}" {{ 'selected' if n==a.package_levels }}>{{ n }} {{ _('levels') if n>1 else _('level') }}</option>{% endfor %}</select></label>
+<label>{{ _('Total price') }}<input name="price" type="number" value="{{ a.money.price }}" style="max-width:110px"></label>
+<label>{{ _('Discount') }}<input name="discount" type="number" value="{{ a.money.discount }}" style="max-width:100px"></label>
+<label>{{ _('Split into') }}<select name="parts">{% for n in [1,2,3,4] %}<option value="{{ n }}">{{ n }}</option>{% endfor %}</select></label>
+<label>{{ _('First due') }}<input type="date" name="first_due" value="{{ a.inst[0].due_date if a.inst else today }}"></label>
+<button class="btn">{{ _('Save the plan') }}</button></form></div>{% endfor %}
 <div class="two-col"><div class="card"><h3>{{ _('Payments') }}</h3>{% for p in pays %}<div class="li row"><span>{{ money(p.amount) }} EGP · {{ p.paid_at }}</span>{{ m.badge(p.status) }}</div>{% else %}<p class="muted">—</p>{% endfor %}</div>
 <div class="card"><h3>{{ _('Follow-ups') }}</h3>{% for f in fups %}<div class="li row"><span>{{ _(f.kind|capitalize) }} · <small class="muted">{{ f.note }}</small></span>{{ m.badge(f.status) }}</div>{% else %}<p class="muted">—</p>{% endfor %}</div></div>
 {% include '_record.html' %}

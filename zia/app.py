@@ -902,6 +902,8 @@ def register(app):
         for e in q("SELECT e.*, l.number lnum, l.price, g.name gname FROM enrollments e JOIN levels l ON l.id=e.level_id LEFT JOIN groups g ON g.id=e.group_id WHERE e.student_id=? ORDER BY e.id DESC", (sid,)):
             d = dict(e)
             d["pay"] = S.payment_state(db, e["id"])
+            d["money"] = S.enrollment_money(db, e["id"])
+            d["inst"] = S.installments_for(db, e["id"])
             d["att"] = S.attendance_stats(db, sid, e["group_id"]) if e["group_id"] else None
             enr.append(d)
         prepare_record(sid)
@@ -910,7 +912,7 @@ def register(app):
         open_groups = q("""SELECT g.*, l.number lnum, (SELECT COUNT(*) FROM enrollments e WHERE e.group_id=g.id AND e.status='active') used
                            FROM groups g JOIN levels l ON l.id=g.level_id WHERE g.status IN ('forming','active')
                            ORDER BY (g.level_id=?) DESC, (g.course_type=?) DESC, g.start_date""", (u["level_id"], u["course_type"]))
-        return render_template("admin/student.html", u=u, enr=enr, att=att, per=per, open_groups=open_groups, levels=q("SELECT * FROM levels ORDER BY number"),
+        return render_template("admin/student.html", u=u, enr=enr, accounts=enr, today=S.today().isoformat(), att=att, per=per, open_groups=open_groups, levels=q("SELECT * FROM levels ORDER BY number"),
                                pays=q("SELECT p.*, l.number lnum FROM payments p LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id WHERE p.student_id=? ORDER BY p.id DESC", (sid,)),
                                fups=q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,)),
                                msgs=q("SELECT * FROM messages WHERE student_id=? ORDER BY id DESC LIMIT 10", (sid,)),
@@ -997,6 +999,24 @@ def register(app):
         opts = q("""SELECT e.id eid, u.name, l.number lnum, l.price FROM enrollments e JOIN users u ON u.id=e.student_id JOIN levels l ON l.id=e.level_id
                     WHERE e.status IN ('pending_payment','waitlist','active') ORDER BY u.name""")
         return render_template("admin/payments.html", rows=q(sql + " ORDER BY p.paid_at DESC, p.id DESC", args), f=dict(status=st, method=mt), opts=opts)
+
+    @app.route("/admin/enrollments/<int:eid>/plan", methods=["POST"])
+    @need("admin")
+    def admin_enrollment_plan(eid):
+        e = q("SELECT * FROM enrollments WHERE id=?", (eid,), one=True)
+        if not e:
+            abort(404)
+        f = request.form
+        try:
+            S.set_enrollment_plan(get_db(), eid, to_int(f.get("levels"), 1), to_int(f.get("price")), to_int(f.get("discount"), 0),
+                                  to_int(f.get("parts"), 1), f.get("first_due") or None)
+            audit(g.user["id"], "enrollment_plan", "%s levels=%s price=%s parts=%s" % (eid, f.get("levels"), f.get("price"), f.get("parts")))
+            commit()
+            flash_(tr(g.lang, "The plan is saved."))
+        except (ValueError, TypeError) as ex_:
+            get_db().rollback()
+            flash_(tr(g.lang, str(ex_)), "err")
+        return redirect(url_for("admin_student", sid=e["student_id"]))
 
     @app.route("/admin/payments/new", methods=["POST"])
     @need("admin")
@@ -1793,8 +1813,14 @@ def register(app):
             if _sh["passed"]:
                 certs.append(dict(gid=e["group_id"], gname=e["gname"], letter=_sh["letter"], total=_sh["total"]))
         my_rating = q("SELECT * FROM instructor_ratings WHERE student_id=? AND group_id=?", (g.user["id"], e["group_id"]), one=True) if e and e["group_id"] else None
+        money_ = None
+        if e:
+            _m = S.enrollment_money(get_db(), e["id"])
+            _open = [i for i in S.installments_for(get_db(), e["id"]) if i["state"] in ("late", "due")]
+            money_ = dict(_m, next_due=(_open[0]["due_date"] if _open else ""))
         return render_template("student/course.html", e=e, st=st, att=att, nxt=nxt, live=live, exam=exam, new_mat=new_mat, sess=sess, certs=certs, my_rating=my_rating,
                                makeups=S.student_makeups(get_db(), g.user["id"]) if e else [],
+                               money=money_,
                                left=max(0, (e["lectures"] if e else 0) - ((att or {}).get("present") or 0)),
                                pay=S.payment_state(get_db(), e["id"]) if e else None,
                                attempt=S.placement_attempt_for(get_db(), g.user["id"]),
