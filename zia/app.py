@@ -1000,6 +1000,15 @@ def register(app):
                     WHERE e.status IN ('pending_payment','waitlist','active') ORDER BY u.name""")
         return render_template("admin/payments.html", rows=q(sql + " ORDER BY p.paid_at DESC, p.id DESC", args), f=dict(status=st, method=mt), opts=opts)
 
+    @app.route("/switch/<dept>")
+    @need("owner", "admin", "management")
+    def switch_dept(dept):
+        """The owner flips between the departments' own menus and screens. Organisation, not permissions: the owner
+        keeps every screen, the menu just changes to the department he is standing in."""
+        session["dept"] = "" if dept in ("all", "") else dept
+        return redirect(url_for({"supervisor": "supervisor_home", "accountant": "finance_home",
+                                 "admin": "admin_home", "hr": "hr_home"}.get(dept, "admin_home")))
+
     @app.route("/admin/enrollments/<int:eid>/plan", methods=["POST"])
     @need("admin")
     def admin_enrollment_plan(eid):

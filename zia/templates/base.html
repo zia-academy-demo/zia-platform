@@ -48,6 +48,24 @@
    'student': [('student_course','My Course'),('student_evaluations','My evaluations'),('student_lectures','Free lectures'),('student_meeting','One-to-one meeting'),('student_schedule','Schedule'),('student_materials','Materials'),('student_payments','Payments')],
    'management': [('management_dashboard','Dashboard'),('hr_home','Team'),('management_students','Students'),('management_payments','Payments'),('finance_home','Finance'),('finance_receivables','Receivables'),('admin_export','Backup')] + supervision + [('admin_users','Accounts')] }[me.role] %}
   {% if me.supervisor and me.role not in ('owner','admin','management','supervisor') %}{% set nav = nav + supervision %}{% endif %}
+  {% set dept = session.get('dept','') %}
+  {% if me.role in ('owner','admin','management') %}
+  <style>.deptbar{margin:0 0 10px}.deptbar .row{flex-wrap:wrap;gap:4px}.deptbar .btn.small{padding:4px 7px;font-size:11px}</style>
+  <div class="deptbar"><div class="muted small">{{ _('Switch department') }}</div>
+  <div class="row gap small">
+  <a class="btn small {{ 'primary' if not dept }}" href="{{ url_for('switch_dept', dept='all') }}">{{ _('Everything') }}</a>
+  <a class="btn small {{ 'primary' if dept=='supervisor' }}" href="{{ url_for('switch_dept', dept='supervisor') }}">{{ _('Supervision') }}</a>
+  <a class="btn small {{ 'primary' if dept=='admin' }}" href="{{ url_for('switch_dept', dept='admin') }}">{{ _('Admin') }}</a>
+  <a class="btn small {{ 'primary' if dept=='accountant' }}" href="{{ url_for('switch_dept', dept='accountant') }}">{{ _('Accountant') }}</a>
+  <a class="btn small {{ 'primary' if dept=='hr' }}" href="{{ url_for('switch_dept', dept='hr') }}">{{ _('Team') }}</a>
+  </div></div>
+  {% if dept %}{% set deptnav = {
+    'supervisor': supervision + [('admin_instructors','Instructors')],
+    'accountant': [('finance_home','Finance'),('finance_payments','Payments'),('finance_expenses','Expenses'),('finance_receivables','Receivables'),('finance_reports','Statements')],
+    'admin': staff,
+    'hr': [('hr_home','Team'),('hr_payroll','Payroll'),('hr_leaderboard','Leaderboard'),('admin_instructors','Instructors')]
+  } %}{% set nav = deptnav.get(dept, nav) %}{% endif %}
+  {% endif %}
   {% for ep, label in nav %}{% set p = ep[:-1] if ep.endswith('s') else ep %}<a href="{{ url_for(ep) }}" class="{{ 'on' if (request.endpoint or '') == ep or (ep != 'admin_home' and (request.endpoint or '').startswith(p)) else '' }}">{{ _(label) }}</a>{% endfor %}
   </nav>
   <div class="side-foot">{{ _('Get ready for the world.') }}</div>

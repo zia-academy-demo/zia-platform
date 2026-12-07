@@ -1091,6 +1091,8 @@ the list price ||| السعر الأساسي
 after a discount of ||| بعد خصم
 no discount ||| من غير خصم
 Team ||| الفريق
+Switch department ||| بدّل القسم
+Everything ||| كل الأقسام
 """
 
 AR = {}
