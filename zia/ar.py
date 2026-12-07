@@ -1037,6 +1037,60 @@ next due ||| أقرب استحقاق
 Installment ||| قسط
 Receivables ||| المتأخرات
 students ||| طالب
+The team ||| الفريق
+What each one taught, how they are doing, and what the month costs. ||| كل واحد درّس إيه، عامل إيه، والشهر بيكلف كام.
+Leaderboard ||| الترتيب
+Payroll ||| المرتبات
+On the team ||| عدد الفريق
+Payroll this month ||| مرتبات الشهر
+Best instructor ||| أحسن مدرب
+Pay ||| الدفع
+Hours ||| الساعات
+Tasks ||| المهام
+Evaluation ||| التقييم
+Monthly ||| شهري
+Hourly ||| بالساعة
+hour ||| ساعة
+min ||| دقيقة
+private ||| فردية
+cancelled ||| ملغية
+Postponed ||| مؤجلة
+Late this month ||| تأخير الشهر ده
+How they are paid ||| بيتقاضى إزاي
+Not set ||| مش محدد
+Rate ||| القيمة
+Job ||| الوظيفة
+Started on ||| بدأ في
+Vodafone Cash ||| فودافون كاش
+InstaPay ||| انستاباي
+Teaches up to ||| بيدرّس لحد
+Date of birth ||| تاريخ الميلاد
+This month ||| الشهر ده
+sessions ||| محاضرة
+The supervisor evaluation ||| تقييم المشرف
+Out of 20 ||| من 20
+Development plan and how they are doing ||| خطة التطوير ومستواه
+Save the evaluation ||| حفظ التقييم
+Not evaluated yet. ||| لسه ما اتقيّمش.
+The evaluation is saved. ||| التقييم اتحفظ.
+Computed from the sessions each one actually taught. Posting it puts it in the expenses, once. ||| محسوبة من المحاضرات اللي اتعملت فعلاً. الاعتماد بيحطها في المصروفات مرة واحدة.
+Posted ||| معتمد
+Post to the expenses ||| اعتمد في المصروفات
+Post this month payroll to the expenses? ||| تعتمد مرتبات الشهر ده في المصروفات؟
+Payroll posted to the expenses. ||| المرتبات اتعمدت في المصروفات.
+Payroll posted ||| المرتبات معتمدة
+The score is commitment plus the supervisor evaluation. ||| الدرجة = الالتزام + تقييم المشرف.
+Best instructor of the month ||| أحسن مدرب الشهر
+Admins ||| الأدمنية
+The score is 100 for commitment, minus 5 for every postponed lecture, 8 for a cancelled one, 1 for every late start, and 10 if the material is not going up; plus the supervisor evaluation out of 20. ||| الالتزام بيبدأ 100، ناقص 5 لكل محاضرة اتأجلت، و8 لكل واحدة اتلغت، و1 لكل تأخير، و10 لو المادة ما بتنزلش؛ وبعدين تقييم المشرف من 20.
+The admin score comes from the supervisor evaluation; the platform does not record their leads yet. ||| درجة الأدمن من تقييم المشرف؛ المنصة لسه ما بتسجلش الليدز بتاعتهم.
+Posted lines land in المصروفات as مرتبات, and the finance screens read the same rows, so the payroll is not a second number. ||| البنود المعتمدة بتنزل في المصروفات تحت مرتبات، وشاشات المالية بتقرأ نفس الصفوف، فالمرتب واحد مش رقمين.
+Value ||| القيمة
+The rest ||| الباقي
+the list price ||| السعر الأساسي
+after a discount of ||| بعد خصم
+no discount ||| من غير خصم
+Team ||| الفريق
 """
 
 AR = {}

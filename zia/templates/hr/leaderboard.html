@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block body %}
+<p class="small"><a href="{{ url_for('hr_home', month=month) }}">← {{ _('The team') }}</a></p>
+<div class="page-h"><div><h1>{{ _('Leaderboard') }} · {{ month }}</h1><div class="muted">{{ _('The score is commitment plus the supervisor evaluation.') }}</div></div></div>
+<div class="two-col"><div class="card"><h3>{{ _('Instructors') }}</h3><div class="tablewrap"><table><thead><tr><th>#</th><th>{{ _('Name') }}</th><th>{{ _('Lectures') }}</th><th>{{ _('Late') }}</th><th>{{ _('Postponed') }}</th><th>{{ _('Score') }}</th></tr></thead><tbody>
+{% for r in teachers %}<tr><td>{{ loop.index }}</td><td><a href="{{ url_for('hr_person', uid=r.id, month=month) }}">{{ r.name }}</a></td><td>{{ r.st.sessions }}</td><td>{{ r.st.late }}</td><td>{{ r.st.postponements }}</td><td><b>{{ r.st.total }}</b></td></tr>{% else %}<tr><td colspan="6" class="muted">—</td></tr>{% endfor %}</tbody></table></div>
+{% if teachers %}<p class="small">{{ _('Best instructor of the month') }}: <b>{{ teachers[0].name }}</b> · {{ teachers[0].st.total }}</p>{% endif %}</div>
+<div class="card"><h3>{{ _('Admins') }}</h3><div class="tablewrap"><table><thead><tr><th>#</th><th>{{ _('Name') }}</th><th>{{ _('Evaluation') }}</th><th>{{ _('Score') }}</th></tr></thead><tbody>
+{% for r in admins %}<tr><td>{{ loop.index }}</td><td><a href="{{ url_for('hr_person', uid=r.id, month=month) }}">{{ r.name }}</a></td><td>{{ r.st.manual }}/20</td><td><b>{{ r.st.total }}</b></td></tr>{% else %}<tr><td colspan="4" class="muted">—</td></tr>{% endfor %}</tbody></table></div>
+<p class="muted small">{{ _('The admin score comes from the supervisor evaluation; the platform does not record their leads yet.') }}</p></div></div>
+{% endblock %}

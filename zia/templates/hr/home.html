@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('The team') }}</h1><div class="muted">{{ _('What each one taught, how they are doing, and what the month costs.') }}</div></div>
+<div class="row gap"><a class="btn" href="{{ url_for('hr_leaderboard', month=month) }}">{{ _('Leaderboard') }}</a><a class="btn" href="{{ url_for('hr_payroll', month=month) }}">{{ _('Payroll') }}</a></div></div>
+<form method="get" class="row gap"><label>{{ _('Month') }}<input type="month" name="month" value="{{ month }}" onchange="this.form.submit()"></label></form>
+<div class="stats"><div class="stat"><span>{{ _('On the team') }}</span><b>{{ team }}</b></div>
+<div class="stat"><span>{{ _('Instructors') }}</span><b>{{ teachers }}</b></div>
+<div class="stat"><span>{{ _('Payroll this month') }}</span><b>{{ money(total) }}</b></div>
+<div class="stat"><span>{{ _('Best instructor') }}</span><b>{{ best.name if best else '—' }}</b><small>{{ best.st.total if best else '' }}</small></div></div>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Role') }}</th><th>{{ _('Pay') }}</th><th>{{ _('Lectures') }}</th><th>{{ _('Hours') }}</th><th>{{ _('Late') }}</th><th>{{ _('Material') }}</th><th>{{ _('Tasks') }}</th><th>{{ _('Commitment') }}</th><th>{{ _('Evaluation') }}</th><th>{{ _('Score') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{ url_for('hr_person', uid=r.id, month=month) }}">{{ r.name }}</a></td>
+<td>{{ _(r.role|capitalize) }}{% if r.job=='admin' %} · {{ _('Admin') }}{% endif %}</td>
+<td>{% if r.pay.kind=='monthly' %}{{ _('Monthly') }} {{ money(r.pay.amount) }}{% elif r.rate %}{{ money(r.rate) }} / {{ _('hour') }}{% else %}—{% endif %}</td>
+<td>{{ r.st.sessions }}{% if r.st.private %} + {{ r.st.private }}{% endif %}</td><td>{{ r.st.hours }}</td>
+<td>{{ r.st.late }}{% if r.st.late %} <small class="muted">{{ r.st.late_minutes }} {{ _('min') }}</small>{% endif %}</td>
+<td>{{ r.st.materials }}</td><td>{{ r.st.tasks }}</td><td><b>{{ r.st.commitment }}</b></td><td>{{ r.st.manual }}/20</td><td><b>{{ r.st.total }}</b></td></tr>{% endfor %}</tbody></table></div>
+<p class="muted small">{{ _('The score is 100 for commitment, minus 5 for every postponed lecture, 8 for a cancelled one, 1 for every late start, and 10 if the material is not going up; plus the supervisor evaluation out of 20.') }}</p></div>
+{% endblock %}

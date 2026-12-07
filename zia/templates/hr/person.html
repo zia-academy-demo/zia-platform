@@ -1,0 +1,31 @@
+{% extends 'base.html' %}{% block body %}
+<p class="small"><a href="{{ url_for('hr_home', month=month) }}">← {{ _('The team') }}</a></p>
+<div class="page-h"><div><h1>{{ u.name }}</h1><div class="muted">{{ _(u.role|capitalize) }}{% if u.job %} · {{ _('Instructor') if u.job=='instructor' else _('Admin') }}{% endif %} · {{ u.email }}</div></div>
+{% if posted %}<span class="badge">{{ _('Payroll posted') }} · {{ money(posted.amount) }}</span>{% endif %}</div>
+<div class="stats"><div class="stat"><span>{{ _('Lectures') }}</span><b>{{ st.sessions }}</b><small>{{ st.private }} {{ _('private') }}</small></div>
+<div class="stat"><span>{{ _('Hours') }}</span><b>{{ st.hours }}</b><small>{{ st.group_hours }} + {{ st.private_hours }}</small></div>
+<div class="stat"><span>{{ _('Late this month') }}</span><b>{{ st.late }}</b><small>{{ st.late_minutes }} {{ _('min') }}</small></div>
+<div class="stat"><span>{{ _('Material') }}</span><b>{{ st.materials }}</b><small>{{ st.tasks }} {{ _('tasks') }}</small></div>
+<div class="stat"><span>{{ _('Postponed') }}</span><b>{{ st.postponements }}</b><small>{{ st.cancellations }} {{ _('cancelled') }}</small></div>
+<div class="stat"><span>{{ _('Score') }}</span><b>{{ st.total }}</b><small>{{ st.commitment }} + {{ st.manual }}/20</small></div></div>
+<div class="two-col"><div class="card"><h3>{{ _('Pay') }}</h3>
+{% if me.role in ('owner','admin') %}<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="pay">
+<div class="grid2"><label>{{ _('How they are paid') }}<select name="pay_type"><option value="">{{ _('Not set') }}</option>{% for p in pay_types %}<option value="{{ p }}" {{ 'selected' if u.pay_type==p }}>{{ _('Hourly') if p=='hourly' else _('Monthly') }}</option>{% endfor %}</select></label>
+<label>{{ _('Rate') }}<input name="rate" type="number" value="{{ u.rate or 0 }}"></label></div>
+<p class="muted small">{{ _('Part-time is per hour and the hours are the session length: a group session is 2 hours, a private one 1.5. Full-time and admin carry a monthly salary.') }}</p>
+<div class="grid2"><label>{{ _('Job') }}<select name="job"><option value=""></option>{% for j in jobs %}<option value="{{ j }}" {{ 'selected' if u.job==j }}>{{ _('Instructor') if j=='instructor' else _('Admin') }}</option>{% endfor %}</select></label>
+<label>{{ _('Started on') }}<input type="date" name="start_date" value="{{ u.start_date or '' }}"></label></div>
+<div class="grid2"><label>{{ _('Vodafone Cash') }}<input name="voda_cash" dir="ltr" value="{{ u.voda_cash or '' }}"></label><label>{{ _('InstaPay') }}<input name="instapay" dir="ltr" value="{{ u.instapay or '' }}"></label></div>
+<div class="grid2"><label>{{ _('Teaches up to') }}<input name="upto" value="{{ u.upto or '' }}"></label><label>{{ _('Date of birth') }}<input type="date" name="dob" value="{{ u.dob or '' }}"></label></div>
+<button class="btn primary">{{ _('Save') }}</button></form>{% else %}
+<div class="li">{{ _('Pay') }}: {% if pay.kind=='monthly' %}{{ _('Monthly') }} {{ money(pay.amount) }}{% else %}{{ money(u.rate) }} / {{ _('hour') }} · {{ pay.hours }} {{ _('hours') }} = {{ money(pay.amount) }}{% endif %}</div>{% endif %}
+<div class="li">{{ _('This month') }}: {% if pay.kind=='monthly' %}{{ money(pay.amount) }}{% else %}{{ pay.sessions }} {{ _('sessions') }} · {{ pay.hours }} {{ _('hours') }} · <b>{{ money(pay.amount) }}</b>{% endif %}</div></div>
+<div class="card"><h3>{{ _('The supervisor evaluation') }}</h3>
+{% if me.role in ('supervisor','admin','management','owner') %}<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="evaluate">
+<label>{{ _('Out of 20') }}<input name="score" type="number" min="0" max="20" value="{{ st.manual }}"></label>
+<label>{{ _('Development plan and how they are doing') }}<textarea name="note" rows="3" maxlength="400">{{ st.eval_note }}</textarea></label>
+<button class="btn primary">{{ _('Save the evaluation') }}</button></form>{% else %}<p class="muted">{{ st.eval_note or _('Not evaluated yet.') }}</p>{% endif %}
+{% if evals %}<div class="tablewrap"><table><thead><tr><th>{{ _('Month') }}</th><th>{{ _('Score') }}</th><th>{{ _('Note') }}</th></tr></thead><tbody>
+{% for e in evals %}<tr><td>{{ e.month }}</td><td>{{ e.score }}/20</td><td>{{ e.note }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}</div></div>
+<div class="card"><h3>{{ _('Groups') }}</h3>{% for gr in groups %}<div class="li row"><span>{{ gr.name }} · {{ lvl(gr.lnum) }}</span><span class="grow"></span><span class="muted small">{{ gr.start_date }}</span></div>{% else %}<p class="muted">—</p>{% endfor %}</div>
+{% endblock %}

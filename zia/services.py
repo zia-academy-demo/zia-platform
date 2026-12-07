@@ -318,7 +318,7 @@ def plan_installments(db, eid, parts=1, first_due=None):
     total = m["net"]
     if total <= 0:
         return []
-    parts = max(1, min(6, int(parts or 1)))
+    parts = max(1, min(5, int(parts or 1)))
     first = parse_date(first_due or today().isoformat())
     share = total // parts
     for i in range(parts):

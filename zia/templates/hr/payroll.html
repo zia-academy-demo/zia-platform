@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block body %}
+<p class="small"><a href="{{ url_for('hr_home', month=month) }}">← {{ _('The team') }}</a></p>
+<div class="page-h"><div><h1>{{ _('Payroll') }} · {{ month }}</h1><div class="muted">{{ _('Computed from the sessions each one actually taught. Posting it puts it in the expenses, once.') }}</div></div></div>
+<form method="get" class="row gap"><label>{{ _('Month') }}<input type="month" name="month" value="{{ month }}" onchange="this.form.submit()"></label></form>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Pay') }}</th><th>{{ _('Lectures') }}</th><th>{{ _('Hours') }}</th><th>{{ _('Amount') }}</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{ url_for('hr_person', uid=r.id, month=month) }}">{{ r.name }}</a></td>
+<td>{{ _('Monthly') if r.pay.kind=='monthly' else (_('Hourly') + ' ' + money(r.rate)) }}</td><td>{{ r.pay.sessions }}</td><td>{{ r.pay.hours }}</td><td><b>{{ money(r.pay.amount) }}</b></td>
+<td>{% if posted.get(r.id) %}<span class="badge">{{ _('Posted') }}</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+<div class="row gap" style="margin-top:12px"><b>{{ _('Total') }}: {{ money(total) }}</b><span class="grow"></span>
+{% if me.role in ('owner','admin','accountant') %}<form method="post" data-confirm="{{ _('Post this month payroll to the expenses?') }}">{{ m.csrf_in() }}<button class="btn primary">{{ _('Post to the expenses') }}</button></form>{% endif %}</div>
+<p class="muted small">{{ _('Posted lines land in المصروفات as مرتبات, and the finance screens read the same rows, so the payroll is not a second number.') }}</p></div>
+{% endblock %}

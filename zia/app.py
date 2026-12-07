@@ -1903,3 +1903,5 @@ def register(app):
     export.register_export(app, SimpleNamespace(need=need))
     from . import finance
     finance.register_finance(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean))
+    from . import hr as _hr
+    _hr.register_hr(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))

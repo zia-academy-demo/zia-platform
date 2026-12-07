@@ -1,0 +1,229 @@
+"""The team: who is on it, what they actually taught, how committed they were, and the month's payroll.
+
+The pay rule is the owner's (2026-12-07): part-time is hourly and the hours are the session's own length
+(a group session is 2 hours, a private one 1.5); full-time and admin carry a monthly salary. The payroll here is the
+one number the finance screens post, so the same instructor is never paid two different figures.
+"""
+from datetime import datetime
+
+from flask import abort, g, redirect, render_template, request, url_for
+
+from . import services as S
+from .db import audit, ex, get_db, q
+
+GROUP_HOURS = 2.0
+PRIVATE_HOURS = 1.5
+PAY_TYPES = ("hourly", "monthly")
+JOBS = ("instructor", "admin")
+STAFF_ROLES = ("admin", "management", "owner", "supervisor")
+MONTHLY_CATEGORY = "مرتبات"
+
+
+def this_month():
+    return S.today().strftime("%Y-%m")
+
+
+def hours_between(a, b):
+    """The session's own length. Falls back to the standard length when the times are missing or odd."""
+    try:
+        s = datetime.strptime((a or "")[:5], "%H:%M")
+        e = datetime.strptime((b or "")[:5], "%H:%M")
+        h = (e - s).total_seconds() / 3600.0
+        return round(h, 2) if 0 < h <= 8 else None
+    except (ValueError, TypeError):
+        return None
+
+
+def minutes_late(session):
+    """How many minutes after the session's own start time the instructor opened it."""
+    st = session["started_at"]
+    if not st:
+        return 0
+    try:
+        hh, mm = [int(x) for x in session["start_time"][:5].split(":")]
+        got = datetime.strptime(st[:16], "%Y-%m-%d %H:%M")
+        return max(0, (got.hour * 60 + got.minute) - (hh * 60 + mm))
+    except (ValueError, TypeError):
+        return 0
+
+
+def stats(db, uid, month):
+    sess = q("""SELECT s.* FROM sessions s JOIN groups g ON g.id=s.group_id
+                WHERE g.teacher_id=? AND substr(s.date,1,7)=? ORDER BY s.date""", (uid, month), db=db)
+    held = [s for s in sess if s["status"] == "held"]
+    group_hours = sum((hours_between(s["start_time"], s["end_time"]) or GROUP_HOURS) for s in held)
+    late = 0
+    late_minutes = 0
+    for s in held:
+        m = minutes_late(s)
+        if m > 10:
+            late += 1
+            late_minutes += m
+    priv = [p for p in q("SELECT * FROM private_sessions WHERE teacher_id=? AND substr(date,1,7)=?", (uid, month), db=db)
+            if (p["status"] or "scheduled") != "cancelled"]
+    private_hours = sum((hours_between(p["start_time"], p["end_time"]) or PRIVATE_HOURS) for p in priv)
+    materials = q("SELECT COUNT(*) c FROM materials WHERE uploaded_by=? AND substr(created_at,1,7)=?", (uid, month), one=True, db=db)["c"]
+    tasks = q("""SELECT COUNT(*) c FROM session_material sm JOIN sessions s ON s.id=sm.session_id
+                 JOIN groups g ON g.id=s.group_id WHERE g.teacher_id=? AND sm.task_released=1 AND substr(s.date,1,7)=?""",
+              (uid, month), one=True, db=db)["c"]
+    postponements = q("""SELECT COUNT(*) c FROM session_cancellations c JOIN groups g ON g.id=c.group_id
+                         WHERE g.teacher_id=? AND c.scope='group' AND c.undone=0 AND substr(c.from_date,1,7)=?""",
+                      (uid, month), one=True, db=db)["c"]
+    cancellations = q("""SELECT COUNT(*) c FROM sessions s JOIN groups g ON g.id=s.group_id
+                         WHERE g.teacher_id=? AND s.status='cancelled' AND substr(s.date,1,7)=?""", (uid, month), one=True, db=db)["c"]
+    entered = q("""SELECT COUNT(*) c FROM attendance a JOIN sessions s ON s.id=a.session_id
+                   WHERE a.marked_by=? AND substr(s.date,1,7)=?""", (uid, month), one=True, db=db)["c"]
+    ev = q("SELECT * FROM hr_evaluations WHERE user_id=? AND month=?", (uid, month), one=True, db=db)
+    manual = int(ev["score"]) if ev else 0
+    penalty = 5 * postponements + 8 * cancellations + min(15, late)
+    if held and (tasks / max(1, len(held))) < 0.7:
+        penalty += 10
+    commitment = max(0, 100 - penalty)
+    return dict(sessions=len(held), private=len(priv), group_hours=round(group_hours, 2),
+                private_hours=round(private_hours, 2), hours=round(group_hours + private_hours, 2),
+                late=late, late_minutes=late_minutes, materials=materials, tasks=tasks,
+                postponements=postponements, cancellations=cancellations, attendance_entered=entered,
+                manual=manual, commitment=commitment, total=commitment + manual,
+                eval_note=(ev["note"] if ev else ""))
+
+
+def pay(u, st):
+    """Hourly for part-time (the hours they actually taught), a monthly salary for full-time and admin."""
+    rate = int(u["rate"] or 0)
+    if (u["pay_type"] or "") == "monthly":
+        return {"kind": "monthly", "hours": 0.0, "sessions": 0, "amount": rate}
+    return {"kind": "hourly", "hours": st["hours"], "sessions": st["sessions"] + st["private"],
+            "amount": int(round(st["hours"] * rate))}
+
+
+def staff_rows(db, month=None):
+    month = month or this_month()
+    out = []
+    for u in q("""SELECT * FROM users WHERE active=1 AND role IN ('teacher','admin','management','owner','supervisor')
+                  ORDER BY role, name""", db=db):
+        st = stats(db, u["id"], month)
+        out.append(dict(u, st=st, pay=pay(u, st)))
+    return out
+
+
+def register_hr(app, ns):
+    need = ns.need
+    commit = ns.commit
+    flash_ = ns.flash_
+    to_int = ns.to_int
+    clean = ns.clean
+    tr = ns.tr
+
+    def guard(fn):
+        from functools import wraps
+
+        @wraps(fn)
+        def wrap(*a, **kw):
+            if not g.user or g.user["role"] not in STAFF_ROLES:
+                abort(403)
+            return fn(*a, **kw)
+        return wrap
+
+    def month_arg():
+        m = request.args.get("month", "")
+        return m if len(m) == 7 and m[4] == "-" else this_month()
+
+    @app.route("/hr")
+    @need()
+    @guard
+    def hr_home():
+        db = get_db()
+        month = month_arg()
+        rows = staff_rows(db, month)
+        teachers = [r for r in rows if r["role"] == "teacher"]
+        total = sum(r["pay"]["amount"] for r in rows)
+        best = max(teachers, key=lambda r: r["st"]["total"], default=None)
+        return render_template("hr/home.html", rows=rows, month=month, total=total, best=best,
+                               teachers=len(teachers), team=len(rows))
+
+    @app.route("/hr/person/<int:uid>", methods=["GET", "POST"])
+    @need()
+    @guard
+    def hr_person(uid):
+        db = get_db()
+        u = q("SELECT * FROM users WHERE id=?", (uid,), one=True, db=db)
+        if not u:
+            abort(404)
+        month = month_arg()
+        f = request.form
+        if request.method == "POST":
+            a = f.get("action")
+            try:
+                if a == "evaluate":
+                    if g.user["role"] not in ("supervisor", "admin", "management", "owner"):
+                        abort(403)
+                    score = max(0, min(20, to_int(f.get("score"), 0)))
+                    ex("""INSERT INTO hr_evaluations(user_id,month,score,note,by_user) VALUES(?,?,?,?,?)
+                          ON CONFLICT(user_id,month) DO UPDATE SET score=excluded.score, note=excluded.note, by_user=excluded.by_user""",
+                       (uid, month, score, clean(f.get("note"), 400), g.user["id"]), db=db)
+                    audit(g.user["id"], "hr_evaluation", "%s %s %s" % (uid, month, score), db=db)
+                    flash_(tr(g.lang, "The evaluation is saved."))
+                elif a == "pay":
+                    if g.user["role"] not in ("owner", "admin"):
+                        abort(403)
+                    ex("""UPDATE users SET pay_type=?, rate=?, job=?, start_date=?, voda_cash=?, instapay=?, upto=?, dob=?
+                          WHERE id=?""",
+                       (f.get("pay_type") if f.get("pay_type") in PAY_TYPES else "",
+                        max(0, to_int(f.get("rate"), 0)), f.get("job") if f.get("job") in JOBS else "",
+                        clean(f.get("start_date"), 10), clean(f.get("voda_cash"), 20), clean(f.get("instapay"), 20),
+                        clean(f.get("upto"), 20), clean(f.get("dob"), 10), uid), db=db)
+                    audit(g.user["id"], "hr_pay_set", "%s %s/%s" % (uid, f.get("pay_type"), f.get("rate")), db=db)
+                    flash_(tr(g.lang, "Saved."))
+                commit()
+            except ValueError as e:
+                db.rollback()
+                flash_(tr(g.lang, str(e)), "err")
+            return redirect(url_for("hr_person", uid=uid, month=month))
+        st = stats(db, uid, month)
+        groups = q("""SELECT g.*, l.number lnum FROM groups g JOIN levels l ON l.id=g.level_id
+                      WHERE g.teacher_id=? ORDER BY g.start_date DESC""", (uid,), db=db)
+        posted = q("SELECT * FROM payroll_posts WHERE month=? AND user_id=?", (month, uid), one=True, db=db)
+        return render_template("hr/person.html", u=u, st=st, pay=pay(u, st), month=month, groups=groups,
+                               posted=posted, pay_types=PAY_TYPES, jobs=JOBS,
+                               evals=q("SELECT * FROM hr_evaluations WHERE user_id=? ORDER BY month DESC LIMIT 12", (uid,), db=db))
+
+    @app.route("/hr/payroll", methods=["GET", "POST"])
+    @need()
+    @guard
+    def hr_payroll():
+        db = get_db()
+        month = month_arg()
+        rows = staff_rows(db, month)
+        if request.method == "POST":
+            if g.user["role"] not in ("owner", "admin", "accountant"):
+                abort(403)
+            made = 0
+            for r in rows:
+                amount = r["pay"]["amount"]
+                if amount <= 0 or q("SELECT 1 FROM payroll_posts WHERE month=? AND user_id=?", (month, r["id"]), one=True, db=db):
+                    continue
+                eid = ex("""INSERT INTO expenses(date,category,description,amount,method,receipt_no,vendor,note,recorded_by)
+                            VALUES(?,?,?,?,?,?,?,?,?)""",
+                         (S.today().isoformat(), MONTHLY_CATEGORY, tr("ar", "Payroll") + " · " + r["name"] + " · " + month,
+                          amount, "cash", "", r["name"], "%s %s" % (r["pay"]["kind"], month), g.user["id"]), db=db)
+                ex("""INSERT INTO payroll_posts(month,user_id,expense_id,amount,hours,sessions) VALUES(?,?,?,?,?,?)""",
+                   (month, r["id"], eid, amount, r["pay"]["hours"], r["pay"]["sessions"]), db=db)
+                made += 1
+            audit(g.user["id"], "payroll_posted", "%s %s" % (month, made), db=db)
+            commit()
+            flash_(tr(g.lang, "Payroll posted to the expenses."))
+            return redirect(url_for("hr_payroll", month=month))
+        posted = {r["user_id"]: r for r in q("SELECT * FROM payroll_posts WHERE month=?", (month,), db=db)}
+        total = sum(r["pay"]["amount"] for r in rows)
+        return render_template("hr/payroll.html", rows=rows, month=month, posted=posted, total=total)
+
+    @app.route("/hr/leaderboard")
+    @need()
+    @guard
+    def hr_leaderboard():
+        db = get_db()
+        month = month_arg()
+        rows = staff_rows(db, month)
+        teachers = sorted([r for r in rows if r["role"] == "teacher"], key=lambda r: -r["st"]["total"])
+        admins = sorted([r for r in rows if r["role"] in ("admin", "management")], key=lambda r: -r["st"]["total"])
+        return render_template("hr/leaderboard.html", month=month, teachers=teachers, admins=admins)

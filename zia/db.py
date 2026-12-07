@@ -3,7 +3,7 @@ import os
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 10
+SCHEMA_VERSION = 11
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -225,7 +225,29 @@ def init_schema(db):
         _migrate_9(db)
     if ver < 10:
         _migrate_10(db)
+    if ver < 11:
+        _migrate_11(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
+
+
+def _migrate_11(db):
+    """Schema 11: the team. How each staff member is paid, what they teach up to, how to send them money, and the
+    supervisor's monthly evaluation. Columns and two new tables; nothing is dropped."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(users)")]
+    for col, ddl in (("pay_type", "TEXT DEFAULT ''"), ("rate", "INTEGER NOT NULL DEFAULT 0"), ("job", "TEXT DEFAULT ''"),
+                     ("start_date", "TEXT DEFAULT ''"), ("voda_cash", "TEXT DEFAULT ''"), ("instapay", "TEXT DEFAULT ''"),
+                     ("upto", "TEXT DEFAULT ''"), ("dob", "TEXT DEFAULT ''")):
+        if col not in cols:
+            db.execute("ALTER TABLE users ADD COLUMN %s %s" % (col, ddl))
+    db.execute("""CREATE TABLE IF NOT EXISTS hr_evaluations(
+      id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, month TEXT NOT NULL,
+      score INTEGER NOT NULL DEFAULT 0, note TEXT DEFAULT '', by_user INTEGER REFERENCES users(id),
+      created_at TEXT NOT NULL DEFAULT (datetime('now')), UNIQUE(user_id, month))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS payroll_posts(
+      month TEXT NOT NULL, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      expense_id INTEGER, amount INTEGER NOT NULL DEFAULT 0, hours REAL DEFAULT 0, sessions INTEGER DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')), PRIMARY KEY(month, user_id))""")
+    db.commit()
 
 
 def _migrate_10(db):
