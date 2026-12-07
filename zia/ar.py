@@ -970,6 +970,43 @@ Choose a rating from 1 to 5. ||| اختار تقييم من 1 لـ 5.
 Thanks. Your rating of the instructor is saved. ||| شكرًا. تقييمك للإنستراكتور اتحفظ.
 Account not found. ||| الحساب مش موجود.
 %s (%s): the lecture on %s ended %s hours ago and the material is still not uploaded. ||| %s (%s): محاضرة %s خلصت من %s ساعة والمادة لسه ما نزلتش.
+Cancel or postpone this session ||| إلغاء أو تأجيل المحاضرة
+This session moved here from %s. ||| المحاضرة دي اتنقلت هنا من %s.
+Cancel this session? The lectures after it move one slot, so nobody loses a lecture. ||| تلغي المحاضرة دي؟ اللي بعدها هيتزحزح مكان واحد، ومحدش هيخسر محاضرة.
+Why? (instructor cancelled, postponed…) ||| السبب؟ (المدرس اعتذر، تأجيل…)
+Why? ||| السبب؟
+Cancel the whole session ||| إلغاء المحاضرة للجروب كله
+The lecture moves to the next scheduled day and every lecture after it shifts with it. The number of lectures stays the same. ||| المحاضرة تتنقل لأقرب يوم في الجدول، وكل اللي بعدها يتزحزح معاها. عدد المحاضرات ما بيتغيرش.
+One student only ||| طالب واحد بس
+The student is excused from this lecture and gets a make-up after the last one, so their count stays honest. ||| الطالب يتعذر عن المحاضرة دي وياخد تعويضية بعد آخر محاضرة، وعدده يفضل صح.
+What moved ||| اللي اتزحزح
+moved from %s ||| اتأجلت من %s
+From ||| من
+Reason ||| السبب
+The whole group ||| الجروب كله
+Undone ||| اتلغى
+Undo ||| تراجع
+Make-up sessions ||| محاضرات تعويضية
+Make-up session ||| محاضرة تعويضية
+Lecture ||| المحاضرة
+Lectures left ||| محاضرات فاضلة
+Session %s moved from %s to %s, and %s lectures moved with it. ||| المحاضرة %s اتنقلت من %s لـ %s، و%s محاضرة اتزحزحت معاها.
+Saved. A make-up session is booked after the last lecture. ||| اتسجل. اتعملت محاضرة تعويضية بعد آخر محاضرة.
+Undone: the session is back on %s. ||| اترجع: المحاضرة رجعت يوم %s.
+This session was already held, it cannot be cancelled. ||| المحاضرة دي اتاخدت خلاص، مش هينفع تتلغي.
+This session was already held. Mark the student absent instead. ||| المحاضرة دي اتاخدت خلاص. سجل الطالب غايب بدل كده.
+This session does not exist. ||| المحاضرة دي مش موجودة.
+This group does not exist. ||| الجروب ده مش موجود.
+Nothing to undo. ||| مفيش حاجة تترجع.
+Only a whole-session cancellation can be undone. ||| التراجع بيبقى لإلغاء المحاضرة للجروب كله بس.
+Undo the newest cancellation first. ||| اترجّع آخر إلغاء الأول.
+This make-up session does not exist. ||| المحاضرة التعويضية دي مش موجودة.
+Session %s moved from %s to %s. The lectures after it moved with it, so you take all of them. ||| المحاضرة %s اتنقلت من %s لـ %s. اللي بعدها اتزحزح معاها، فهتاخدهم كلهم.
+Session %s in %s moved from %s to %s. The lectures after it moved with it. ||| المحاضرة %s في %s اتنقلت من %s لـ %s. واللي بعدها اتزحزح معاها.
+Session %s is back on %s. ||| المحاضرة %s رجعت يوم %s.
+You are excused from session %s on %s. A make-up session is booked for you on %s. ||| انت معذور من محاضرة %s يوم %s، واتعملك تعويضية يوم %s.
+Your make-up session is now on %s. ||| محاضرتك التعويضية بقت يوم %s.
+For ||| لمين
 """
 
 AR = {}

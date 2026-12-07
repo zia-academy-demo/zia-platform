@@ -13,7 +13,8 @@
 {% if e %}<div class="card"><div class="muted">{{ _('Current level') }}</div><h2>{{ lvl(e.lnum) }}</h2>
 <div class="bar levelbar"><i style="width: {{ (100*e.lnum/14)|round|int }}%"></i></div>
 {% if e.status=='active' %}<p>{{ e.gname }} · {{ e.tname or '' }}<br><span class="muted">{{ days_text(e.days) }} · {{ e.start_time }}–{{ e.end_time }} · {{ _('Online') if e.mode=='online' else (e.location or _('Offline')) }}</span></p>
-<div class="row small"><span>{{ _('Lectures attended') }}</span><b>{{ att.present if att else 0 }}/{{ e.lectures }}</b></div><div class="bar"><i style="width: {{ (100*(att.present if att else 0)/e.lectures)|round|int }}%"></i></div>
+<div class="row small"><span>{{ _('Lectures attended') }}</span><b>{{ att.present if att else 0 }}/{{ e.lectures }}</b></div>
+<div class="row small"><span>{{ _('Lectures left') }}</span><b>{{ left }}</b></div>{% if makeups %}{% for k in makeups %}<div class="row small"><span>{{ _('Make-up session') }} · #{{ k.lecture_number }}</span><b class="en">{{ k.date }}</b></div>{% endfor %}{% endif %}<div class="bar"><i style="width: {{ (100*(att.present if att else 0)/e.lectures)|round|int }}%"></i></div>
 <h3>{{ _('Next session') }}</h3>{% if nxt %}<div class="card inner"><b>{{ nxt.date }}</b><div>{{ nxt.start_time }}–{{ nxt.end_time }}</div><div class="muted">{{ _('Session') }} #{{ nxt.number }}{% if nxt.kind=='exam' %} · {{ _('Level exam') }}{% endif %}</div></div>{% else %}<p class="muted">{{ _('No upcoming sessions.') }}</p>{% endif %}
 {% elif e.status=='waitlist' %}<div class="flash warn">{{ _('You are on the waiting list. We will seat you as soon as a group opens.') }}</div>
 {% else %}<div class="flash warn">{{ _('Your payment is not confirmed yet.') }} <a href="{{ url_for('student_payments') }}">{{ _('Pay now') }}</a></div>{% endif %}</div>{% endif %}

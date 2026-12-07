@@ -1599,7 +1599,8 @@ def register(app):
         qcount = q("SELECT COUNT(*) c FROM quiz_questions WHERE level_id=? AND session_number=?", (gr["level_id"], cur["number"]), one=True)["c"] if cur else 0
         return render_template(template, g_=gr, sessions=sessions, cur=cur, members=mem, zoom_ok=zoom.configured(db), smat=smat, qcount=qcount, qsess=qsess,
                                exam_ready=bool(exam and q("SELECT 1 FROM exam_questions WHERE exam_id=?", (exam["id"],), one=True)),
-                               materials=q("SELECT * FROM materials WHERE group_id=? ORDER BY created_at DESC", (gr["id"],)), **extra)
+                               materials=q("SELECT * FROM materials WHERE group_id=? ORDER BY created_at DESC", (gr["id"],)),
+                               cancels=S.group_cancellations(db, gr["id"]), makeups=S.group_makeups(db, gr["id"]), **extra)
 
     @app.route("/teacher/groups/<int:gid>/message", methods=["POST"])
     @need("teacher", "admin")
@@ -1628,6 +1629,71 @@ def register(app):
         commit()
         flash_(tr(g.lang, "Attendance saved."))
         return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=s["group_id"], session=sid))
+
+    @app.route("/teacher/session/<int:sid>/cancel", methods=["POST"])
+    @need("teacher", "admin")
+    def session_cancel(sid):
+        s_, gr = my_session(sid)
+        try:
+            r = S.cancel_group_session(get_db(), sid, request.form.get("reason", ""), g.user["id"])
+            audit(g.user["id"], "session_cancelled", "%s %s->%s" % (sid, r["from"], r["to"]))
+            commit()
+            flash_(tr(g.lang, "Session %s moved from %s to %s, and %s lectures moved with it.") % (s_["number"], r["from"], r["to"], len(r["moved"])))
+        except ValueError as e:
+            get_db().rollback()
+            flash_(tr(g.lang, str(e)), "err")
+        return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
+
+    @app.route("/teacher/session/<int:sid>/student-off", methods=["POST"])
+    @need("teacher", "admin")
+    def session_student_off(sid):
+        s_, gr = my_session(sid)
+        try:
+            r = S.cancel_student_session(get_db(), sid, to_int(request.form.get("student_id")), request.form.get("reason", ""), g.user["id"])
+            audit(g.user["id"], "session_student_off", "%s %s" % (sid, r["makeup_id"]))
+            commit()
+            flash_(tr(g.lang, "Saved. A make-up session is booked after the last lecture."))
+        except (ValueError, TypeError) as e:
+            get_db().rollback()
+            flash_(tr(g.lang, str(e)), "err")
+        return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
+
+    @app.route("/teacher/cancel/<int:cid>/undo", methods=["POST"])
+    @need("teacher", "admin")
+    def session_undo_cancel(cid):
+        c = q("SELECT * FROM session_cancellations WHERE id=?", (cid,), one=True)
+        if not c:
+            abort(404)
+        gr = q("SELECT * FROM groups WHERE id=?", (c["group_id"],), one=True)
+        if g.user["role"] == "teacher" and gr["teacher_id"] != g.user["id"]:
+            abort(403)
+        try:
+            S.undo_group_cancellation(get_db(), cid, g.user["id"])
+            audit(g.user["id"], "session_cancel_undone", str(cid))
+            commit()
+            flash_(tr(g.lang, "Undone: the session is back on %s.") % c["from_date"])
+        except ValueError as e:
+            get_db().rollback()
+            flash_(tr(g.lang, str(e)), "err")
+        return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"]))
+
+    @app.route("/teacher/makeup/<int:mid>", methods=["POST"])
+    @need("teacher", "admin")
+    def makeup_action(mid):
+        mk = q("SELECT * FROM makeups WHERE id=?", (mid,), one=True)
+        if not mk:
+            abort(404)
+        gr = q("SELECT * FROM groups WHERE id=?", (mk["group_id"],), one=True)
+        if g.user["role"] == "teacher" and gr["teacher_id"] != g.user["id"]:
+            abort(403)
+        try:
+            S.set_makeup(get_db(), mid, request.form.get("action", ""), request.form.get("date") or None, g.user["id"])
+            commit()
+            flash_(tr(g.lang, "Saved."))
+        except ValueError as e:
+            get_db().rollback()
+            flash_(tr(g.lang, str(e)), "err")
+        return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=mk["group_id"]))
 
     @app.route("/teacher/session/<int:sid>/meeting", methods=["POST"])
     @need("teacher", "admin")
@@ -1728,6 +1794,8 @@ def register(app):
                 certs.append(dict(gid=e["group_id"], gname=e["gname"], letter=_sh["letter"], total=_sh["total"]))
         my_rating = q("SELECT * FROM instructor_ratings WHERE student_id=? AND group_id=?", (g.user["id"], e["group_id"]), one=True) if e and e["group_id"] else None
         return render_template("student/course.html", e=e, st=st, att=att, nxt=nxt, live=live, exam=exam, new_mat=new_mat, sess=sess, certs=certs, my_rating=my_rating,
+                               makeups=S.student_makeups(get_db(), g.user["id"]) if e else [],
+                               left=max(0, (e["lectures"] if e else 0) - ((att or {}).get("present") or 0)),
                                pay=S.payment_state(get_db(), e["id"]) if e else None,
                                attempt=S.placement_attempt_for(get_db(), g.user["id"]),
                                held=S.held_count(get_db(), e["group_id"]) if e and e["group_id"] else 0)

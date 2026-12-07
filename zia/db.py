@@ -3,7 +3,7 @@ import os
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 8
+SCHEMA_VERSION = 9
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS sessions(
   number INTEGER NOT NULL, date TEXT NOT NULL, start_time TEXT NOT NULL, end_time TEXT NOT NULL,
   kind TEXT NOT NULL DEFAULT 'lecture', status TEXT NOT NULL DEFAULT 'scheduled' CHECK(status IN ('scheduled','held','cancelled')),
   join_url TEXT DEFAULT '', start_url TEXT DEFAULT '', started_at TEXT, exam_released_at TEXT,
+  moved_from TEXT DEFAULT '', shift_note TEXT DEFAULT '',
   UNIQUE(group_id, number));
 CREATE TABLE IF NOT EXISTS enrollments(
   id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -154,6 +155,20 @@ CREATE TABLE IF NOT EXISTS expenses(
   id INTEGER PRIMARY KEY, date TEXT NOT NULL, category TEXT NOT NULL DEFAULT '', description TEXT NOT NULL DEFAULT '',
   amount INTEGER NOT NULL, method TEXT NOT NULL DEFAULT 'cash', receipt_no TEXT DEFAULT '', vendor TEXT DEFAULT '',
   note TEXT DEFAULT '', recorded_by INTEGER REFERENCES users(id), created_at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS session_cancellations(
+  id INTEGER PRIMARY KEY, session_id INTEGER NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+  group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+  scope TEXT NOT NULL DEFAULT 'group' CHECK(scope IN ('group','student')),
+  student_id INTEGER REFERENCES users(id) ON DELETE CASCADE, reason TEXT DEFAULT '',
+  from_date TEXT, to_date TEXT, by_user INTEGER REFERENCES users(id),
+  created_at TEXT NOT NULL DEFAULT (datetime('now')), undone INTEGER NOT NULL DEFAULT 0, undo_at TEXT);
+CREATE TABLE IF NOT EXISTS makeups(
+  id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+  session_id INTEGER REFERENCES sessions(id) ON DELETE SET NULL, lecture_number INTEGER NOT NULL,
+  date TEXT NOT NULL, start_time TEXT DEFAULT '', end_time TEXT DEFAULT '', note TEXT DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'scheduled' CHECK(status IN ('scheduled','done','missed')),
+  created_at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS instructor_ratings(
   id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   teacher_id INTEGER NOT NULL REFERENCES users(id), group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
@@ -199,7 +214,34 @@ def init_schema(db):
         _migrate_7(db)
     if ver < 8:
         _migrate_8(db)
+    if ver < 9:
+        _migrate_9(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
+
+
+def _migrate_9(db):
+    """Schema 9: a session can be cancelled or postponed, for the whole group or for one student, and the lectures
+    after it shift so nobody loses one. Columns only; nothing is dropped."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(sessions)")]
+    if "moved_from" not in cols:
+        db.execute("ALTER TABLE sessions ADD COLUMN moved_from TEXT DEFAULT ''")
+    if "shift_note" not in cols:
+        db.execute("ALTER TABLE sessions ADD COLUMN shift_note TEXT DEFAULT ''")
+    db.execute("""CREATE TABLE IF NOT EXISTS session_cancellations(
+      id INTEGER PRIMARY KEY, session_id INTEGER NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+      group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+      scope TEXT NOT NULL DEFAULT 'group' CHECK(scope IN ('group','student')),
+      student_id INTEGER REFERENCES users(id) ON DELETE CASCADE, reason TEXT DEFAULT '',
+      from_date TEXT, to_date TEXT, by_user INTEGER REFERENCES users(id),
+      created_at TEXT NOT NULL DEFAULT (datetime('now')), undone INTEGER NOT NULL DEFAULT 0, undo_at TEXT)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS makeups(
+      id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+      session_id INTEGER REFERENCES sessions(id) ON DELETE SET NULL, lecture_number INTEGER NOT NULL,
+      date TEXT NOT NULL, start_time TEXT DEFAULT '', end_time TEXT DEFAULT '', note TEXT DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'scheduled' CHECK(status IN ('scheduled','done','missed')),
+      created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    db.commit()
 
 
 def _migrate_8(db):

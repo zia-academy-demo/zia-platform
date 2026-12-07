@@ -131,6 +131,130 @@ def reschedule_group(db, gid, start_date=None, start_time=None, end_time=None, d
        (sd.isoformat(), start_time, end_time, ",".join(map(str, days)), gid), db=db)
 
 
+# ---------- cancelling and postponing a session ----------
+def _shift_tail(db, group_id, from_number, first_date, days):
+    """Move every session from `from_number` on (the ones not held yet) into the free slots, starting at first_date.
+    The lecture numbers never change: lecture 7 stays lecture 7, it just happens on the next scheduled day."""
+    tail = q("""SELECT * FROM sessions WHERE group_id=? AND number>=? AND status='scheduled' ORDER BY number""",
+             (group_id, from_number), db=db)
+    moved = []
+    for sess, d in zip(tail, next_dates(first_date, days, len(tail))):
+        nd = d.isoformat()
+        if sess["date"] != nd:
+            moved.append({"number": sess["number"], "from": sess["date"], "to": nd, "id": sess["id"]})
+        orig = sess["moved_from"] or ""
+        if orig and orig == nd:
+            keep = ""
+        else:
+            keep = orig or sess["date"]
+        ex("UPDATE sessions SET date=?, moved_from=? WHERE id=?", (nd, keep, sess["id"]), db=db)
+        ex("UPDATE one_to_ones SET date=? WHERE group_id=? AND lecture_number=? AND status='scheduled'",
+           (nd, group_id, sess["number"]), db=db)
+    return moved
+
+
+def cancel_group_session(db, session_id, reason="", user_id=None):
+    """The instructor cancels: the lecture moves to the next scheduled day and every lecture after it shifts one slot,
+    so the group still takes all of them and the level ends one slot later."""
+    s = q("SELECT * FROM sessions WHERE id=?", (session_id,), one=True, db=db)
+    if not s:
+        raise ValueError("This session does not exist.")
+    if s["status"] == "held":
+        raise ValueError("This session was already held, it cannot be cancelled.")
+    grp = q("SELECT * FROM groups WHERE id=?", (s["group_id"],), one=True, db=db)
+    if not grp:
+        raise ValueError("This group does not exist.")
+    days = parse_days(grp["days"])
+    moved = _shift_tail(db, s["group_id"], s["number"], parse_date(s["date"]) + timedelta(days=1), days)
+    to_date = next((m["to"] for m in moved if m["number"] == s["number"]), s["date"])
+    cid = ex("""INSERT INTO session_cancellations(session_id,group_id,scope,reason,from_date,to_date,by_user)
+                VALUES(?,?,'group',?,?,?,?)""",
+             (session_id, s["group_id"], (reason or "")[:200], s["date"], to_date, user_id), db=db)
+    for m in members(db, s["group_id"]):
+        send_message(db, m["id"], "schedule",
+                     tr(m["lang"], "Session %s moved from %s to %s. The lectures after it moved with it, so you take all of them.") % (s["number"], s["date"], to_date), wa=False)
+    if grp["teacher_id"]:
+        send_message(db, grp["teacher_id"], "schedule",
+                     tr("ar", "Session %s in %s moved from %s to %s. The lectures after it moved with it.") % (s["number"], grp["name"], s["date"], to_date), wa=False)
+    return {"id": cid, "from": s["date"], "to": to_date, "moved": moved}
+
+
+def undo_group_cancellation(db, cid, user_id=None):
+    """Put a session back where it was and pull the lectures after it back too."""
+    c = q("SELECT * FROM session_cancellations WHERE id=? AND undone=0", (cid,), one=True, db=db)
+    if not c:
+        raise ValueError("Nothing to undo.")
+    if c["scope"] != "group":
+        raise ValueError("Only a whole-session cancellation can be undone.")
+    newer = q("""SELECT 1 FROM session_cancellations WHERE group_id=? AND scope='group' AND undone=0 AND id>?""",
+              (c["group_id"], cid), one=True, db=db)
+    if newer:
+        raise ValueError("Undo the newest cancellation first.")
+    grp = q("SELECT * FROM groups WHERE id=?", (c["group_id"],), one=True, db=db)
+    s = q("SELECT * FROM sessions WHERE id=?", (c["session_id"],), one=True, db=db)
+    moved = _shift_tail(db, c["group_id"], s["number"], parse_date(c["from_date"]), parse_days(grp["days"]))
+    ex("UPDATE session_cancellations SET undone=1, undo_at=datetime('now') WHERE id=?", (cid,), db=db)
+    for m in members(db, c["group_id"]):
+        send_message(db, m["id"], "schedule",
+                     tr(m["lang"], "Session %s is back on %s.") % (s["number"], c["from_date"]), wa=False)
+    return {"moved": moved}
+
+
+def cancel_student_session(db, session_id, student_id, reason="", user_id=None):
+    """One student only: they are excused from this lecture and get a make-up after the group ends, so the lectures
+    they have left stay honest."""
+    s = q("SELECT * FROM sessions WHERE id=?", (session_id,), one=True, db=db)
+    if not s:
+        raise ValueError("This session does not exist.")
+    if s["status"] == "held":
+        raise ValueError("This session was already held. Mark the student absent instead.")
+    grp = q("SELECT * FROM groups WHERE id=?", (s["group_id"],), one=True, db=db)
+    ex("""INSERT INTO attendance(session_id,student_id,status,marked_by) VALUES(?,?,'excused',?)
+          ON CONFLICT(session_id,student_id) DO UPDATE SET status='excused', marked_by=excluded.marked_by""",
+       (session_id, student_id, user_id), db=db)
+    mid = q("SELECT id FROM makeups WHERE student_id=? AND session_id=?", (student_id, session_id), one=True, db=db)
+    if not mid:
+        last = q("SELECT MAX(date) d FROM sessions WHERE group_id=?", (s["group_id"],), one=True, db=db)["d"] or s["date"]
+        md = next_dates(parse_date(last) + timedelta(days=1), parse_days(grp["days"]), 1)[0].isoformat()
+        mid = ex("""INSERT INTO makeups(student_id,group_id,session_id,lecture_number,date,start_time,end_time,note)
+                    VALUES(?,?,?,?,?,?,?,?)""",
+                 (student_id, s["group_id"], session_id, s["number"], md, grp["start_time"], grp["end_time"], (reason or "")[:200]), db=db)
+        ex("""INSERT INTO session_cancellations(session_id,group_id,scope,student_id,reason,from_date,to_date,by_user)
+              VALUES(?,?,'student',?,?,?,?,?)""",
+           (session_id, s["group_id"], student_id, (reason or "")[:200], s["date"], md, user_id), db=db)
+        send_message(db, student_id, "schedule",
+                     tr("ar", "You are excused from session %s on %s. A make-up session is booked for you on %s.") % (s["number"], s["date"], md), wa=False)
+    return {"makeup_id": mid, "session_number": s["number"], "from": s["date"]}
+
+
+def set_makeup(db, mid, action, date=None, user_id=None):
+    m = q("SELECT * FROM makeups WHERE id=?", (mid,), one=True, db=db)
+    if not m:
+        raise ValueError("This make-up session does not exist.")
+    if action in ("done", "missed", "scheduled"):
+        ex("UPDATE makeups SET status=? WHERE id=?", (action, mid), db=db)
+    if date:
+        ex("UPDATE makeups SET date=? WHERE id=?", (date, mid), db=db)
+        send_message(db, m["student_id"], "schedule",
+                     tr("ar", "Your make-up session is now on %s.") % date, wa=False)
+
+
+def group_cancellations(db, group_id):
+    return q("""SELECT c.*, s.number snum, u.name sname FROM session_cancellations c
+                JOIN sessions s ON s.id=c.session_id LEFT JOIN users u ON u.id=c.student_id
+                WHERE c.group_id=? ORDER BY c.id DESC LIMIT 20""", (group_id,), db=db)
+
+
+def group_makeups(db, group_id):
+    return q("""SELECT m.*, u.name sname FROM makeups m JOIN users u ON u.id=m.student_id
+                WHERE m.group_id=? ORDER BY m.date, m.lecture_number""", (group_id,), db=db)
+
+
+def student_makeups(db, student_id):
+    return q("""SELECT m.*, g.name gname FROM makeups m JOIN groups g ON g.id=m.group_id
+                WHERE m.student_id=? ORDER BY m.date""", (student_id,), db=db)
+
+
 def members(db, gid):
     return q("""SELECT u.*, e.id eid, e.status estatus FROM enrollments e JOIN users u ON u.id=e.student_id
                 WHERE e.group_id=? AND e.status='active' ORDER BY u.name""", (gid,), db=db)

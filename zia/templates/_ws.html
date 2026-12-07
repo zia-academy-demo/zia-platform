@@ -1,7 +1,7 @@
 {# group workspace: meeting, attendance, exam, materials. Used by teacher and admin group pages #}
 {% set base_ep = 'teacher_group' if me.role == 'teacher' else 'admin_group' %}
 <div class="card"><div class="page-h"><h3>{{ _('Session') }}</h3>
-<div class="row gap"><form method="get" class="row gap"><select name="session" data-autosubmit>{% for s in sessions %}<option value="{{ s.id }}" {{ 'selected' if cur and s.id==cur.id }}>#{{ s.number }} · {{ s.date }}{{ ' · ' ~ _('Level exam') if s.kind=='exam' }}</option>{% endfor %}</select></form>
+<div class="row gap"><form method="get" class="row gap"><select name="session" data-autosubmit>{% for s in sessions %}<option value="{{ s.id }}" {{ 'selected' if cur and s.id==cur.id }}>#{{ s.number }} · {{ s.date }}{{ ' · ' ~ _('Level exam') if s.kind=='exam' }}{{ ' · ' ~ _('moved from %s')|format(s.moved_from) if s.moved_from }}</option>{% endfor %}</select></form>
 <a class="btn small gold" href="{{ url_for('group_scores', gid=g_.id) }}">{{ _('Score sheet & certificates') }}</a></div></div>
 {% if cur %}
 {% if g_.mode == 'online' %}<div class="livebox" style="background:linear-gradient(135deg,#f8eaf0,#fff);color:var(--tx);border:1px solid var(--line)"><div><b>{{ _('Online class') }}</b><div class="small muted">{% if cur.join_url %}{{ _('Link sent to the students') }}{% else %}{{ _('Start the meeting and the link goes to every student in the group.') }}{% endif %}</div></div>
@@ -16,6 +16,21 @@
 <div class="seg">{% for v,l in [('present','Present'),('late','Late'),('absent','Absent'),('excused','Excused')] %}<label class="seg-i s-{{ v }}"><input type="radio" name="m_{{ s.id }}" value="{{ v }}" {{ 'checked' if s.mark==v }} required><span>{{ _(l) }}</span></label>{% endfor %}</div></div>
 {% else %}<p class="muted">{{ _('No students in this group yet.') }}</p>{% endfor %}
 {% if members %}<button class="btn primary">{{ _('Save attendance') }}</button><p class="muted small">{{ _('If a student is marked absent, the admin and the student are notified right away.') }}</p>{% endif %}</form>
+{% if cur and cur.status=='scheduled' and g_.status in ('forming','active') %}
+<h4 style="margin-top:18px">{{ _('Cancel or postpone this session') }}</h4>
+{% if cur.moved_from %}<div class="flash warn">{{ _('This session moved here from %s.')|format(cur.moved_from) }}</div>{% endif %}
+<form method="post" action="{{ url_for('session_cancel', sid=cur.id) }}" class="row gap" data-confirm="{{ _('Cancel this session? The lectures after it move one slot, so nobody loses a lecture.') }}">{{ m.csrf_in() }}
+<input name="reason" placeholder="{{ _('Why? (instructor cancelled, postponed…)') }}" maxlength="120"><button class="btn danger">{{ _('Cancel the whole session') }}</button></form>
+<p class="muted small">{{ _('The lecture moves to the next scheduled day and every lecture after it shifts with it. The number of lectures stays the same.') }}</p>
+<form method="post" action="{{ url_for('session_student_off', sid=cur.id) }}" class="row gap">{{ m.csrf_in() }}
+<select name="student_id">{% for s in members %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select>
+<input name="reason" placeholder="{{ _('Why?') }}" maxlength="120"><button class="btn">{{ _('One student only') }}</button></form>
+<p class="muted small">{{ _('The student is excused from this lecture and gets a make-up after the last one, so their count stays honest.') }}</p>
+{% endif %}
+{% if cancels %}<h4 style="margin-top:18px">{{ _('What moved') }}</h4><div class="tablewrap"><table><thead><tr><th>{{ _('Session') }}</th><th>{{ _('From') }}</th><th>{{ _('To') }}</th><th>{{ _('For') }}</th><th>{{ _('Reason') }}</th><th></th></tr></thead><tbody>
+{% for c in cancels %}<tr class="{{ 'muted' if c.undone }}"><td>#{{ c.snum }}</td><td class="en">{{ c.from_date }}</td><td class="en">{{ c.to_date }}</td><td>{{ c.sname or _('The whole group') }}</td><td>{{ c.reason or '—' }}{% if c.undone %} <span class="badge">{{ _('Undone') }}</span>{% endif %}</td><td>{% if not c.undone and c.scope=='group' %}<form method="post" action="{{ url_for('session_undo_cancel', cid=c.id) }}">{{ m.csrf_in() }}<button class="btn small">{{ _('Undo') }}</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% if makeups %}<h4 style="margin-top:18px">{{ _('Make-up sessions') }}</h4><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Lecture') }}</th><th>{{ _('Date') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>
+{% for k in makeups %}<tr><td>{{ k.sname }}</td><td>#{{ k.lecture_number }}</td><td><form method="post" action="{{ url_for('makeup_action', mid=k.id) }}" class="row gap">{{ m.csrf_in() }}<input type="date" name="date" value="{{ k.date }}" style="width:150px"><input type="hidden" name="action" value="scheduled"><button class="btn small">{{ _('Save') }}</button></form></td><td>{{ m.badge(k.status) }}</td><td>{% if k.status!='done' %}<form method="post" action="{{ url_for('makeup_action', mid=k.id) }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="done"><button class="btn small">{{ _('Done') }}</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
 {% if cur.kind == 'exam' %}<h4 style="margin-top:18px">{{ _('Level exam') }}</h4>
 {% if not exam_ready %}<div class="flash warn">{{ _('No exam questions for this level yet. The owner uploads them under Levels & exams.') }}</div>{% endif %}
 <div class="row gap"><span class="muted small">{{ _('The exam notice and link go out automatically at the session time.') }}</span><span class="grow"></span>
