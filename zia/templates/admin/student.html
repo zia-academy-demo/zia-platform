@@ -46,6 +46,18 @@
 <label>{{ _('Split into') }}<select name="parts">{% for n in [1,2,3,4,5] %}<option value="{{ n }}">{{ n }}</option>{% endfor %}</select></label>
 <label>{{ _('First due') }}<input type="date" name="first_due" value="{{ a.inst[0].due_date if a.inst else today }}"></label>
 <button class="btn">{{ _('Save the plan') }}</button></form></div>{% endfor %}
+<div class="card"><h3>{{ _('Refunds and credit') }}</h3>
+<p class="small">{{ _('Credit with the academy') }}: <b>{{ money(credit) }} EGP</b></p>
+<form method="post" action="{{ url_for('admin_refund_new') }}" class="row gap" style="flex-wrap:wrap">{{ m.csrf_in() }}
+<input type="hidden" name="sid" value="{{ u.id }}"><input type="hidden" name="eid" value="{{ enr[0].id if enr }}">
+<label>{{ _('Amount') }}<input name="amount" type="number" min="1" style="max-width:110px"></label>
+<label>{{ _('Cash back or credit') }}<select name="kind"><option value="cash">{{ _('Cash back') }}</option><option value="credit">{{ _('Keep it as credit') }}</option></select></label>
+<label>{{ _('Method') }}<select name="method"><option value="cash">{{ _('Cash') }}</option><option value="instapay">InstaPay</option><option value="wallet">{{ _('Wallet') }}</option></select></label>
+<label>{{ _('The reason') }}<input name="reason" maxlength="200"></label>
+<label>{{ _('Date') }}<input type="date" name="date" value="{{ today }}"></label>
+<button class="btn">{{ _('Record the refund') }}</button></form>
+{% for r in refunds %}<div class="li row"><span>{{ money(r.amount) }} EGP · {{ r.date }} · {{ _('Cash back') if r.kind=='cash' else _('Credit') }}</span><span class="muted small">{{ r.reason or '' }}</span><span class="grow"></span>{{ who(r.by_user) }}</div>{% endfor %}</div>
+
 <div class="two-col"><div class="card"><h3>{{ _('Payments') }}</h3>{% for p in pays %}<div class="li row"><span>{{ money(p.amount) }} EGP · {{ p.paid_at }}</span>{{ m.badge(p.status) }}</div>{% else %}<p class="muted">—</p>{% endfor %}</div>
 <div class="card"><h3>{{ _('Follow-ups') }}</h3>{% for f in fups %}<div class="li row"><span>{{ _(f.kind|capitalize) }} · <small class="muted">{{ f.note }}</small></span>{{ m.badge(f.status) }}</div>{% else %}<p class="muted">—</p>{% endfor %}</div></div>
 {% include '_record.html' %}

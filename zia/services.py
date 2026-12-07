@@ -291,10 +291,42 @@ def enrollment_money(db, eid):
     if not e:
         return {"price": 0, "discount": 0, "net": 0, "paid": 0, "balance": 0}
     paid = q("SELECT COALESCE(SUM(amount),0) s FROM payments WHERE enrollment_id=? AND status='approved'", (eid,), one=True, db=db)["s"]
+    paid -= q("SELECT COALESCE(SUM(amount),0) s FROM refunds WHERE enrollment_id=?", (eid,), one=True, db=db)["s"]
     credit = e["credit"] if "credit" in e.keys() else 0
     net = max(0, (e["price"] or 0) - (e["discount"] or 0) - (credit or 0))
     return {"price": e["price"] or 0, "discount": e["discount"] or 0, "credit": credit or 0, "net": net,
             "paid": paid, "balance": max(0, net - paid)}
+
+
+def credit_balance(db, student_id):
+    """What the student has with us as credit, not tied to one enrollment."""
+    return q("SELECT COALESCE(SUM(remaining),0) s FROM student_credits WHERE student_id=?", (student_id,), one=True, db=db)["s"]
+
+
+def refund(db, student_id, enrollment_id, amount, kind, method, reason, user_id=None, day=None):
+    """Money back to the student, or kept as credit with the academy. Either way it comes off what he has paid."""
+    amount = int(amount)
+    if amount <= 0:
+        raise ValueError("Enter the amount.")
+    if kind not in ("cash", "credit"):
+        raise ValueError("Choose cash or credit.")
+    if method not in METHODS:
+        raise ValueError("Invalid method.")
+    paid = q("SELECT COALESCE(SUM(amount),0) s FROM payments WHERE enrollment_id=? AND status='approved'",
+             (enrollment_id,), one=True, db=db)["s"] if enrollment_id else 0
+    already = q("SELECT COALESCE(SUM(amount),0) s FROM refunds WHERE enrollment_id=?",
+                (enrollment_id,), one=True, db=db)["s"] if enrollment_id else 0
+    if enrollment_id and amount > max(0, paid - already):
+        raise ValueError("A refund cannot be more than what was actually paid.")
+    rid = ex("""INSERT INTO refunds(student_id,enrollment_id,amount,kind,method,reason,by_user,date)
+                VALUES(?,?,?,?,?,?,?,?)""",
+             (student_id, enrollment_id, amount, kind, method, reason, user_id, day or today().isoformat()), db=db)
+    if kind == "credit":
+        ex("INSERT INTO student_credits(student_id,amount,remaining,reason,by_user) VALUES(?,?,?,?,?)",
+           (student_id, amount, amount, reason, user_id), db=db)
+    from .db import audit
+    audit(user_id, "refund", "%s %s %s %s" % (student_id, amount, kind, reason or ""), db=db)
+    return rid
 
 
 def installments_for(db, eid):

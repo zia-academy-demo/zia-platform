@@ -55,7 +55,9 @@ def money_out(db, month=None):
         extra = " AND substr(e.date,1,7)=?"
         args.append(month)
     r = q("SELECT COALESCE(SUM(e.amount),0) s, COUNT(*) c FROM expenses e WHERE 1=1" + extra, tuple(args), one=True, db=db)
-    return r["s"], r["c"]
+    ref = q("SELECT COALESCE(SUM(amount),0) s, COUNT(*) c FROM refunds WHERE kind='cash'" +
+            (" AND substr(date,1,7)=?" if month else ""), tuple(args), one=True, db=db)
+    return r["s"] + ref["s"], r["c"] + ref["c"]
 
 
 def expenses_by_category(db, month=None):

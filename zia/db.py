@@ -3,7 +3,7 @@ import os
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 17
+SCHEMA_VERSION = 18
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -241,7 +241,25 @@ def init_schema(db):
         _migrate_16(db)
     if ver < 17:
         _migrate_17(db)
+    if ver < 18:
+        _migrate_18(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
+    db.commit()
+
+
+def _migrate_18(db):
+    """Schema 18: refunds (money back to the student, or kept as credit with the academy) and the credit balance."""
+    db.execute("""CREATE TABLE IF NOT EXISTS refunds(
+      id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      enrollment_id INTEGER REFERENCES enrollments(id) ON DELETE SET NULL, amount INTEGER NOT NULL,
+      kind TEXT NOT NULL DEFAULT 'cash' CHECK(kind IN ('cash','credit')), method TEXT DEFAULT 'cash',
+      reason TEXT DEFAULT '', by_user INTEGER REFERENCES users(id),
+      date TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS student_credits(
+      id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      amount INTEGER NOT NULL, remaining INTEGER NOT NULL, reason TEXT DEFAULT '',
+      by_user INTEGER REFERENCES users(id), created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    db.commit()
 
 
 def _migrate_17(db):

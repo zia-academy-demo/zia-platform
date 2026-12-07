@@ -926,6 +926,9 @@ def register(app):
                                fups=q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,)),
                                msgs=q("SELECT * FROM messages WHERE student_id=? ORDER BY id DESC LIMIT 10", (sid,)),
                                notes=record_for(sid, g.user["role"])[0], o2o=record_for(sid, g.user["role"])[1],
+                               refunds=q("""SELECT r.*, u.name uname FROM refunds r LEFT JOIN users u ON u.id=r.by_user
+                                            WHERE r.student_id=? ORDER BY r.id DESC""", (sid,)),
+                               credit=S.credit_balance(get_db(), sid),
                                can_note=True, is_admin=True, next_url=request.path)
 
     @app.route("/admin/students/<int:sid>/edit", methods=["POST"])
@@ -1054,6 +1057,25 @@ def register(app):
             get_db().rollback()
             flash_(tr(g.lang, str(ex_)), "err")
         return redirect(url_for("admin_payments"))
+
+    @app.route("/admin/refunds/new", methods=["POST"])
+    @need("admin", "management", "ops")
+    def admin_refund_new():
+        f = request.form
+        sid = to_int(f.get("sid"))
+        eid = to_int(f.get("eid")) or None
+        try:
+            if not sid:
+                raise ValueError("Choose the student.")
+            S.refund(get_db(), sid, eid, to_int(f.get("amount")), f.get("kind", "cash"),
+                     f.get("method") if f.get("method") in ("cash", "instapay", "wallet") else "cash",
+                     clean(f.get("reason"), 200), g.user["id"], f.get("date") or None)
+            commit()
+            flash_(tr(g.lang, "The refund is recorded."))
+        except ValueError as e:
+            get_db().rollback()
+            flash_(tr(g.lang, str(e)), "err")
+        return redirect(url_for("admin_student", sid=sid) if sid else url_for("admin_payments"))
 
     @app.route("/admin/payments/<int:pid>/<act>", methods=["POST"])
     @need("admin")

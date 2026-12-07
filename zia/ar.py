@@ -1,6 +1,17 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
+Refunds and credit ||| المرتجعات والرصيد
+Credit with the academy ||| رصيد عند الأكاديمية
+Cash back or credit ||| كاش أو رصيد
+Cash back ||| كاش
+Keep it as credit ||| يتحول لرصيد
+The reason ||| السبب
+Record the refund ||| سجل المرتجع
+The refund is recorded. ||| المرتجع اتسجل.
+A refund cannot be more than what was actually paid. ||| المرتجع مش ممكن يزيد عن اللي اتدفع فعلًا.
+Choose cash or credit. ||| اختار كاش أو رصيد.
+Enter the amount. ||| اكتب المبلغ.
 The test fee ||| رسوم الاختبار
 The test fee is recorded. ||| رسوم الاختبار اتسجلت.
 The placement test costs ||| اختبار تحديد المستوى بفلوس
