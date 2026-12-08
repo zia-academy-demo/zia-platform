@@ -300,6 +300,17 @@ section[id]{scroll-margin-top:84px}
 .acard h2{padding:14px 16px 0;margin:0}
 .acard .ameta,.acard .ex,.acard .more{padding-inline:16px}
 .acard .more{padding-bottom:16px}
+/* covers on the list cards: the photo sits at the top of the card, the chip and title below it.
+   The category gradient stays behind the photo, so a slow or missing image leaves the old band. */
+.acard{border-top:0;display:flex;flex-direction:column}
+.acard .more{margin-top:auto}
+.acard .acover{display:block;height:auto;aspect-ratio:2/1;padding:0;overflow:hidden;position:relative}
+.acard .acover picture,.acard .acover img{display:block;width:100%;height:100%;object-fit:cover}
+.acard .acover.has-photo::after{display:none}
+.acard .achip{align-self:flex-start;margin:14px 16px 0}
+.acard h2{padding:10px 16px 0}
+.acard .ex{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
 .acard .ex{color:var(--mu);font-size:14px}
 .cat-parents{background:linear-gradient(120deg,#7e1337,#a8335a)}
 .cat-work{background:linear-gradient(120deg,#4d0b23,#7e1337)}

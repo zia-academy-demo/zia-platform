@@ -12,6 +12,19 @@ CATEGORIES = {
     "skills": ("Skills", "المهارات"),
 }
 
+# The cover photo for each article: the key names the files img/cover-<key>.jpg and .webp.
+# Same map for the article page and the list cards, so a swap happens in one place.
+COVER = {
+    "learn-english-as-an-adult": "adult",
+    "raise-a-child-who-loves-english": "child",
+    "job-interview-questions": "interview",
+    "ielts-academic-vs-general": "ielts",
+    "30-day-speaking-plan": "speaking",
+    "pronunciation-mistakes": "pronunciation",
+    "remember-vocabulary": "vocab",
+    "english-at-work": "work",
+}
+
 CATEGORY = {
     "learn-english-as-an-adult": "skills",
     "raise-a-child-who-loves-english": "parents",

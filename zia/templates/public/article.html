@@ -3,8 +3,8 @@
 {% block guest %}
 <section class="sec"><div class="art">
 <a class="back muted" href="{{ url_for('articles') }}">← {{ _('All articles') }}</a>
-{% set covers = {'learn-english-as-an-adult':'adult','raise-a-child-who-loves-english':'child','job-interview-questions':'interview','ielts-academic-vs-general':'ielts','30-day-speaking-plan':'speaking','pronunciation-mistakes':'pronunciation','remember-vocabulary':'vocab','english-at-work':'work'} %}
-{% if a.slug in covers %}<figure class="aphoto"><picture><source type="image/webp" srcset="{{ url_for('static', filename='img/cover-' ~ covers[a.slug] ~ '.webp') }}"><img src="{{ url_for('static', filename='img/cover-' ~ covers[a.slug] ~ '.jpg') }}" width="1400" height="700" alt="{{ a[lang].title }}" decoding="async" fetchpriority="high"></picture></figure>{% endif %}
+{% set cv = AM.COVER.get(a.slug) %}
+{% if cv %}<figure class="aphoto"><picture><source type="image/webp" srcset="{{ url_for('static', filename='img/cover-' ~ cv ~ '.webp') }}"><img src="{{ url_for('static', filename='img/cover-' ~ cv ~ '.jpg') }}" width="1400" height="700" alt="{{ a[lang].title }}" decoding="async" fetchpriority="high"></picture></figure>{% endif %}
 <a class="achip cat-{{ AM.CATEGORY[a.slug] }}" href="{{ url_for('articles') }}">{{ AM.label(a.slug, lang) }}</a>
 <h1>{{ a[lang].title }}</h1>
 <p class="ameta">{{ _('Article by') }} {{ _('Abeer Saeed') }} · {{ AM.reading_minutes(a, lang) }} {{ AM.reading_label(AM.reading_minutes(a, lang), lang) }}</p>
