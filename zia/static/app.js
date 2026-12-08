@@ -113,3 +113,17 @@ document.addEventListener('change', function (e) {
     last = y; clearTimeout(t); t = setTimeout(function () { fab.classList.remove('away'); }, 1400);
   }, { passive: true });
 })();
+
+/* contact form: compose the message and open WhatsApp. No mail, no server. */
+(function () {
+  var f = document.getElementById('waform');
+  if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = (f.querySelector('[name=name]').value || '').trim();
+    var p = (f.querySelector('[name=phone]').value || '').trim();
+    var m = (f.querySelector('[name=msg]').value || '').trim();
+    var text = (f.dataset.intro || '') + ' ' + n + ' - ' + p + (m ? ' - ' + m : '');
+    window.open('https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  });
+})();

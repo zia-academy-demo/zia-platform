@@ -93,7 +93,7 @@ Every record now carries the account that made it, so the log below is the recor
 3 levels ||| 3 مستويات
 10 sessions per level ||| 10 حصص في كل مستوى
 One clear roadmap ||| طريق واضح قدامك
-1 Al-Mostasharin St., behind McDonald's, University District, Mansoura, Dakahlia ||| 1 شارع المستشارين خلف مطعم ماكدونالدز حى الجامعة المنصورة الدقهلية
+1 Al-Mostasharin St., behind McDonald's, University District, Mansoura, Dakahlia ||| 1 شارع المستشارين ـ خلف مطعم ماكدونالدز ـ حى الجامعة ـ المنصورة ـ الدقهلية
 Open the Zia Academy address on Google Maps ||| افتح عنوان أكاديمية زيا على خرائط جوجل
 Our Courses ||| كورساتنا
 Why ZIA ||| ليه زيا
@@ -111,6 +111,7 @@ The test has 5 short parts: grammar, vocabulary, reading, listening and writing.
 After the test you see your suggested level. The academy then contacts you for a short chat with an instructor, and you join a group. ||| بعد الاختبار بتشوف مستواك المقترح، وبعدها الأكاديمية بتكلمك لمحادثة قصيرة مع مدرس، وبعدها بتنضم لمجموعة.
 Prefer to ask first? Message us on WhatsApp. ||| عايز تسأل الأول؟ كلمنا على واتساب.
 Hello Zia Academy, I want to book a course. ||| أهلاً زيا أكاديمي، عايز أحجز كورس.
+Hello Zia Academy, I want to arrange my lecture times. ||| أهلاً زيا أكاديمي، عايز أنسق مواعيد المحاضرات.
 Have another question? Message us on WhatsApp. ||| عندك سؤال تاني؟ كلمنا على واتساب.
 out of 5 ||| من 5
 reviews on Google ||| تقييم على جوجل
@@ -536,7 +537,7 @@ Sign in ||| دخول
 Sign in to your Zia Academy account ||| سجّل دخولك لحسابك في Zia Academy
 Sign in with your email or phone number ||| ادخل بالإيميل أو رقم التليفون
 Sign out ||| خروج
-Small groups, real instructors, 14 clear levels. Take a free placement test, meet your instructor on Zoom, and start in the right group. ||| مجموعات صغيرة، مدرسين حقيقيين، و14 مستوى واضح. اعمل اختبار تحديد مستوى مجاني، وقابل مدرسك على زوم، وابدأ في المجموعة المناسبة ليك.
+Small groups, real instructors, clear levels from the first step up. Take a free placement test, meet your instructor on Zoom, and start in the right group. ||| مجموعات صغيرة، مدرسين حقيقيين، ومستويات واضحة من أول خطوة. اعمل اختبار تحديد مستوى مجاني، وقابل مدرسك على زوم، وابدأ في المجموعة المناسبة ليك.
 Speak English ||| اتكلم إنجليزي
 Staff ||| الموظفين
 Stage ||| المرحلة
@@ -640,7 +641,7 @@ Your exam was submitted. Your instructor will share the result. ||| الامتح
 Your group ||| مجموعتك
 Your level exam is open ||| امتحان مستواك اتفتح
 Your path ||| طريقك
-14 levels, from the first step to mastery ||| ١٤ مستوى من أول خطوة للاحتراف
+Levels from the first step to mastery ||| مستويات من أول خطوة للاحتراف
 Your payment is not confirmed yet. ||| الدفع بتاعك لسه ماتأكدش.
 Your score ||| درجتك
 Zia Academy ||| Zia Academy
@@ -1270,6 +1271,21 @@ The Zia Academy reception and logo wall ||| استقبال أكاديمية Zia 
 The waiting area at Zia Academy ||| منطقة الانتظار في أكاديمية Zia
 A classroom with a whiteboard and a screen ||| فصل فيه سبورة وشاشة
 The Zia Academy building at night ||| مبنى الأكاديمية بالليل
+Talk to us ||| كلمنا
+Leave your name and number and we will answer you on WhatsApp, or come to the branch. ||| سيب اسمك ورقمك وهنرد عليك على واتساب، أو تعالى الفرع.
+Address ||| العنوان
+Opening hours ||| مواعيد العمل
+Every day 10 am to 10 pm, closed Friday. ||| كل يوم من 10 صباحًا لـ 10 مساءً، والجمعة مغلق
+Your name ||| اسمك
+Your mobile ||| رقم موبايلك
+What do you want to ask about? ||| عايز تسأل عن إيه؟
+Optional ||| اختياري
+Send on WhatsApp ||| ابعت على واتساب
+This opens WhatsApp with your message ready to send. ||| هيتفتح واتساب والرسالة جاهزة للإرسال.
+Hello Zia Academy, my name is ||| أهلاً زيا أكاديمي، أنا
+years of experience ||| سنين خبرة
+Abeer Saeed ||| عبير سعيد
+Article by ||| بقلم
 """
 
 AR = {}

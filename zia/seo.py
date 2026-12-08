@@ -10,6 +10,7 @@ below use exactly that, which is what lets the two languages be indexed separate
 """
 import json
 import os
+import re
 from xml.sax.saxutils import escape
 
 # The address the site will live on. Everything search engines read (canonical, hreflang, sitemap,
@@ -30,7 +31,7 @@ PHONE_E164 = "+201558082392"          # fallback: the number published in the si
 # address the map listing will match, and Egypt addresses are written that way.
 ADDRESS = {
     "@type": "PostalAddress",
-    "streetAddress": "1 شارع المستشارين، خلف مطعم ماكدونالدز",
+    "streetAddress": "1 شارع المستشارين ـ خلف مطعم ماكدونالدز ـ حى الجامعة ـ المنصورة ـ الدقهلية",
     "addressLocality": "المنصورة",
     "addressRegion": "الدقهلية",
     "postalCode": "35516",
@@ -64,11 +65,11 @@ PUBLISHED = "2026-12-07"          # the day the articles section went live
 PAGES = {
     "index": {
         "ar": ("كورسات إنجليزي في المنصورة وأونلاين | Zia Academy",
-               "أكاديمية Zia لتعليم الإنجليزية في المنصورة وأونلاين: مجموعات صغيرة، 14 مستوى، مدرسون محترفون، "
-               "واختبار تحديد مستوى مجاني تبدأ بعده في المستوى المناسب لك."),
+               "أكاديمية Zia لتعليم الإنجليزية في المنصورة وأونلاين: كورسات للأطفال والمراهقين والكبار، "
+               "مجموعات صغيرة، مدرسون محترفون، واختبار تحديد مستوى مجاني."),
         "en": ("English courses in Mansoura and online | Zia Academy",
-               "Zia Academy teaches English in Mansoura and online: small groups, 14 levels, experienced "
-               "instructors, a free placement test, and a start in the group that fits your level."),
+               "Zia Academy teaches English in Mansoura and online: courses for kids, teens and adults, "
+               "small groups, experienced instructors and a free placement test."),
     },
     "register_student": {
         "ar": ("سجّل وابدأ اختبار تحديد المستوى المجاني | Zia Academy",
@@ -83,6 +84,16 @@ PAGES = {
                "سجّل دخولك إلى حسابك في Zia Academy لمتابعة مستواك ومجموعتك ومحاضراتك."),
         "en": ("Sign in | Zia Academy",
                "Sign in to your Zia Academy account to follow your level, your group and your lectures."),
+    },
+    "terms": {
+        "ar": ("الشروط والأحكام | Zia Academy",
+               "شروط الاشتراك في محاضرات Zia Academy: المجموعات والمحاضرات الخاصة، المواعيد، "
+               "الغياب والتعويض، والدفع."),
+        # The page itself is the Arabic contract, so the English slot carries the same Arabic text:
+        # a title has to say what the page actually shows.
+        "en": ("الشروط والأحكام | Zia Academy",
+               "شروط الاشتراك في محاضرات Zia Academy: المجموعات والمحاضرات الخاصة، المواعيد، "
+               "الغياب والتعويض، والدفع."),
     },
     "articles": {
         "ar": ("مقالات عن تعلم الإنجليزية | Zia Academy",
@@ -203,11 +214,34 @@ def sitemap_xml(extra_paths=()):
     return "\n".join(out)
 
 
+def _desc(text, limit=158):
+    """A meta description cut to what a search result shows: whole sentences while they fit, then
+    whole words. It never breaks a word and never stops on a comma."""
+    text = " ".join(str(text or "").split())
+    if len(text) <= limit:
+        return text
+    parts = [p.strip() for p in re.findall(r"[^.!?\u061f]+[.!?\u061f]*", text) if p.strip()]
+    out = ""
+    for part in parts:
+        cand = (out + " " + part).strip()
+        if len(cand) <= limit:
+            out = cand
+        else:
+            break
+    if len(out) < 110:
+        rest = text[len(out):].strip()
+        room = limit - len(out) - 2
+        if room > 25:
+            add = rest[:room].rsplit(" ", 1)[0].rstrip(",.;:\u060c")
+            out = (out + " " + add).strip()
+    return out
+
+
 def article_meta(a, lang):
     """Title and description for one article, taken from the article itself."""
     lang = _lang(lang)
     t = a[lang]
-    return {"title": "%s | %s" % (t["title"], BRAND), "description": _clean(t["excerpt"], 200)}
+    return {"title": "%s | %s" % (t["title"], BRAND), "description": _desc(t["excerpt"])}
 
 
 def article_url(a, lang):
@@ -223,7 +257,7 @@ def article_jsonld(a, lang):
         {"@type": "Article", "@id": url + "#article", "headline": t["title"],
          "description": _clean(t["excerpt"], 200), "inLanguage": lang,
          "mainEntityOfPage": {"@type": "WebPage", "@id": url},
-         "author": org, "publisher": org,
+         "author": {"@type": "Person", "name": "عبير سعيد" if lang == "ar" else "Abeer Saeed"}, "publisher": org,
          "datePublished": PUBLISHED, "dateModified": PUBLISHED,
          "articleSection": "Learning English" if lang == "en" else "تعلم الإنجليزية",
          "isPartOf": {"@id": SITE + "/#website"}},

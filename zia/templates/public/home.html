@@ -3,7 +3,7 @@
 {% block guest %}
 <section class="hero"><svg class="spark" style="top:34px;inset-inline-end:46%;width:26px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
 <svg class="spark" style="bottom:40px;inset-inline-start:6%;width:18px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
-<div class="in"><div>
+<div class="in"><div class="txt">
   <span class="chip">{{ _('Online and offline') }}</span>
   <h1>{{ _('Speak English') }} <em>{{ _('with confidence') }}</em></h1>
   <p class="lead">{{ _('Small groups, excellent instructors. Free placement test, and start in the right group for you.') }}</p>
@@ -11,6 +11,15 @@
   <div class="cta"><a class="btn gold lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a><a class="btn ghost lg" href="#courses">{{ _('Our Courses') }}</a></div>
   <div class="chips"><span class="chip">{{ _('Free placement test') }}</span></div>
 </div>
+<div class="ph"><picture>
+<source type="image/webp" srcset="{{ url_for('static', filename='img/hero-branch-800.webp') }} 800w, {{ url_for('static', filename='img/hero-branch-1200.webp') }} 1200w" sizes="(max-width:900px) 100vw, 46vw">
+<img src="{{ url_for('static', filename='img/hero-branch-1200.jpg') }}" srcset="{{ url_for('static', filename='img/hero-branch-800.jpg') }} 800w, {{ url_for('static', filename='img/hero-branch-1200.jpg') }} 1200w" sizes="(max-width:900px) 100vw, 46vw" width="1200" height="900" alt="{{ _('The Zia Academy reception and logo wall') }}" fetchpriority="high" decoding="async">
+</picture></div>
+</div></section>
+
+<section class="stats"><div class="in">
+<div class="st"><b>+10</b><span>{{ _('years of experience') }}</span></div>
+<div class="st"><b>+2000</b><span>{{ _('students') }}</span></div>
 </div></section>
 
 <section class="sec white" id="about"><div class="wrap">
@@ -35,7 +44,7 @@
 
 <section class="sec pale" id="how"><div class="wrap"><h2>{{ L.how.title }}</h2><p class="sub">{{ L.how.subtitle }}</p>
 <p class="lead2">{{ L.how.body }}</p>
-<div class="steps">{% for s in L.how.steps %}<div class="s{% if loop.index <= 3 %} act{% endif %}"><h3>{% if loop.index == 1 %}<a href="{{ url_for('register_student') }}">{{ s.title }}</a>{% elif loop.index == 2 %}<a href="#courses">{{ s.title }}</a>{% elif loop.index == 3 %}<a href="https://wa.me/201558082392?text={{ _('Hello Zia Academy, I want to book a course.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</h3><p>{{ s.body }}</p></div>{% endfor %}</div>
+<div class="steps">{% for s in L.how.steps %}<div class="s act"><h3>{% if loop.index == 1 %}<a href="{{ url_for('register_student') }}">{{ s.title }}</a>{% elif loop.index == 2 %}<a href="#courses">{{ s.title }}</a>{% elif loop.index == 3 %}<a href="https://wa.me/201558082392?text={{ _('Hello Zia Academy, I want to book a course.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a>{% elif loop.index == 4 %}<a href="https://wa.me/201558082392?text={{ _('Hello Zia Academy, I want to arrange my lecture times.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a>{% elif loop.index == 5 %}<a href="{{ url_for('login') }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</h3><p>{{ s.body }}</p></div>{% endfor %}</div>
 <p class="c steps-cta"><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a></p></div></section>
 
 <section class="sec white follow" id="follow"><div class="wrap"><h2>{{ L.follow.title }}</h2>
@@ -68,11 +77,27 @@
 
 <section class="sec pale" id="place"><div class="wrap">
 <h2>{{ _('Mansoura Branch') }}</h2>
-<figure class="pwide"><img src="{{ url_for('static', filename='img/branch-exterior.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The Zia Academy building at night') }}"></figure>
+<figure class="pwide"><picture><source type="image/webp" srcset="{{ url_for('static', filename='img/branch-exterior.webp') }}"><img src="{{ url_for('static', filename='img/branch-exterior.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The Zia Academy building at night') }}"></picture></figure>
 <div class="pgrid">
-<figure><img src="{{ url_for('static', filename='img/branch-logo-wall.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The Zia Academy reception and logo wall') }}"></figure>
-<figure><img src="{{ url_for('static', filename='img/branch-waiting.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The waiting area at Zia Academy') }}"></figure>
-<figure><img src="{{ url_for('static', filename='img/branch-classroom.jpg') }}" loading="lazy" decoding="async" alt="{{ _('A classroom with a whiteboard and a screen') }}"></figure>
+<figure><picture><source type="image/webp" srcset="{{ url_for('static', filename='img/branch-logo-wall.webp') }}"><img src="{{ url_for('static', filename='img/branch-logo-wall.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The Zia Academy reception and logo wall') }}"></picture></figure>
+<figure><picture><source type="image/webp" srcset="{{ url_for('static', filename='img/branch-waiting.webp') }}"><img src="{{ url_for('static', filename='img/branch-waiting.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The waiting area at Zia Academy') }}"></picture></figure>
+<figure><picture><source type="image/webp" srcset="{{ url_for('static', filename='img/branch-classroom.webp') }}"><img src="{{ url_for('static', filename='img/branch-classroom.jpg') }}" loading="lazy" decoding="async" alt="{{ _('A classroom with a whiteboard and a screen') }}"></picture></figure>
+</div></div></section>
+
+<section class="sec white" id="contact"><div class="wrap"><h2>{{ _('Talk to us') }}</h2><p class="sub">{{ _('Leave your name and number and we will answer you on WhatsApp, or come to the branch.') }}</p>
+<div class="cgrid">
+<div class="cinfo">
+<p><b>{{ _('Address') }}</b><a class="addr" href="https://www.google.com/maps?cid=16530678478681637156" target="_blank" rel="noopener noreferrer">{{ _('1 Al-Mostasharin St., behind McDonald\'s, University District, Mansoura, Dakahlia') }}</a></p>
+<p><b>{{ _('Call or WhatsApp') }}</b><a href="tel:{{ prices().contact_phone }}" dir="ltr">{{ prices().contact_phone }}</a></p>
+<p><b>{{ _('Opening hours') }}</b>{{ _('Every day 10 am to 10 pm, closed Friday.') }}</p>
+</div>
+<form class="cform" id="waform" data-wa="201558082392" data-intro="{{ _('Hello Zia Academy, my name is') }}">
+<label>{{ _('Your name') }}<input name="name" type="text" autocomplete="name" required></label>
+<label>{{ _('Your mobile') }}<input name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="(\+?20|0)?1[0125][0-9]{8}" required></label>
+<label>{{ _('What do you want to ask about?') }} ({{ _('Optional') }})<textarea name="msg" rows="3"></textarea></label>
+<button class="btn primary lg" type="submit">{{ _('Send on WhatsApp') }}</button>
+<p class="hint">{{ _('This opens WhatsApp with your message ready to send.') }}</p>
+</form>
 </div></div></section>
 
 <section class="sec white"><div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a></div></section>

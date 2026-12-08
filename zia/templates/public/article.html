@@ -3,9 +3,11 @@
 {% block guest %}
 <section class="sec"><div class="art">
 <a class="back muted" href="{{ url_for('articles') }}">← {{ _('All articles') }}</a>
+{% set covers = {'learn-english-as-an-adult':'adult','raise-a-child-who-loves-english':'child','job-interview-questions':'interview','ielts-academic-vs-general':'ielts','30-day-speaking-plan':'speaking','pronunciation-mistakes':'pronunciation','remember-vocabulary':'vocab','english-at-work':'work'} %}
+{% if a.slug in covers %}<figure class="aphoto"><picture><source type="image/webp" srcset="{{ url_for('static', filename='img/cover-' ~ covers[a.slug] ~ '.webp') }}"><img src="{{ url_for('static', filename='img/cover-' ~ covers[a.slug] ~ '.jpg') }}" width="1400" height="700" alt="{{ a[lang].title }}" decoding="async" fetchpriority="high"></picture></figure>{% endif %}
 <a class="achip cat-{{ AM.CATEGORY[a.slug] }}" href="{{ url_for('articles') }}">{{ AM.label(a.slug, lang) }}</a>
 <h1>{{ a[lang].title }}</h1>
-<p class="ameta">{{ AM.reading_minutes(a, lang) }} {{ AM.reading_label(AM.reading_minutes(a, lang), lang) }}</p>
+<p class="ameta">{{ _('Article by') }} {{ _('Abeer Saeed') }} · {{ AM.reading_minutes(a, lang) }} {{ AM.reading_label(AM.reading_minutes(a, lang), lang) }}</p>
 <p class="lead2">{{ a[lang].excerpt }}</p>
 {% for p in a[lang].body %}{% if loop.index0 in AM.SECTIONS[a.slug][lang] %}<h2 class="ash">{{ AM.SECTIONS[a.slug][lang][loop.index0] }}</h2>{% endif %}<p class="big">{{ para(p) }}</p>{% endfor %}
 <div class="cta-band" style="margin:30px 0 0"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a></div>
