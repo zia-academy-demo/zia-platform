@@ -93,6 +93,8 @@ Every record now carries the account that made it, so the log below is the recor
 3 levels ||| 3 مستويات
 10 sessions per level ||| 10 حصص في كل مستوى
 One clear roadmap ||| طريق واضح قدامك
+1 Al-Mostasharin St., behind McDonald's, University District, Mansoura, Dakahlia ||| 1 شارع المستشارين خلف مطعم ماكدونالدز حى الجامعة المنصورة الدقهلية
+Open the Zia Academy address on Google Maps ||| افتح عنوان أكاديمية زيا على خرائط جوجل
 Zia Academy on Facebook ||| أكاديمية زيا على فيسبوك
 Zia Academy on Instagram ||| أكاديمية زيا على إنستجرام
 Zia Academy on Google: location and reviews ||| أكاديمية زيا على جوجل: الموقع والتقييمات
