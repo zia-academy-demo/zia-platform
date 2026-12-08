@@ -319,3 +319,24 @@ section[id]{scroll-margin-top:84px}
 .rel .achip{margin:0}
 .rel .achip{justify-self:start}
 @media (max-width:620px){.acover{height:74px}}
+
+/* batch D: section rhythm, heading scale, one rule for Latin runs in Arabic */
+.sec.white,.sec.pale,.sec.dark{max-width:none}
+.sec.white{background:#fff}
+.sec.pale{background:#fbeef3}
+.sec.dark{background:radial-gradient(1100px 460px at 85% -10%,#a82a54 0%,transparent 60%),linear-gradient(135deg,#7e1337,#5c0e29)}
+.sec.white>.wrap,.sec.pale>.wrap,.sec.dark>.wrap{max-width:1180px;margin:0 auto}
+.sec.dark h2{color:#fff}
+.sec.dark .sub{color:#f4d3e0}
+.sec.dark .fc{background:#ffffff12;border-color:#ffffff33}
+.sec.dark .fc h3{color:var(--gold)}
+.sec.dark .fc p{color:#fbe6ee}
+.sec.dark .steps .s{background:#ffffff12;border-color:#ffffff33}
+.sec.dark .steps .s h3{color:#fff}
+.sec.dark .steps .s p{color:#f4d3e0}
+.sec.dark .steps .s:before{background:var(--gold);color:#3b2a00}
+.vm-card h2,.course-grid .course h2,.relbox h2{font-size:20px;line-height:1.4}
+[dir=rtl] bdi,[dir=rtl] .en{font-size:inherit;font-weight:inherit;font-style:normal;letter-spacing:0}
+.sec.dark .fgrid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.stg .subs span{color:var(--p2);font-weight:600;font-size:13.5px;direction:ltr;unicode-bidi:isolate}
+.sec.white>.wrap,.sec.pale>.wrap,.sec.dark>.wrap{padding-inline:0}

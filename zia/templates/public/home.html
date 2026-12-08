@@ -13,40 +13,40 @@
 </div>
 </div></section>
 
-<section class="sec band" id="about"><div class="wrap">
+<section class="sec white" id="about"><div class="wrap">
 <h2>{{ L.more.title }}</h2>
 {% for p in L.more.body %}<p class="big">{{ p }}</p>{% endfor %}
 <p class="tag">{{ L.more.tagline }}</p></div></section>
 
-<section class="sec tint" id="courses"><div class="wrap"><h2>{{ L.courses.title }}</h2><p class="sub">{{ L.courses.subtitle }}</p>
+<section class="sec pale" id="courses"><div class="wrap"><h2>{{ L.courses.title }}</h2><p class="sub">{{ L.courses.subtitle }}</p>
 <p class="lead2">{{ L.courses.body }}</p>
 <div class="course-grid">{% for c in L.courses['items'] %}<article class="course{% if loop.first %} course-wide{% endif %}"><h3>{{ c.title }}</h3><p class="tg">{{ c.tagline }}</p>
 {% for p in c.body %}<p>{{ p }}</p>{% endfor %}{% if loop.first %}
 <div class="levels-in" id="levels"><h4>{{ _('One clear roadmap') }}</h4>
 <div class="stages">{% for name, nums in stages %}<div class="stg"><b>{{ name }}</b><div class="subs">{% for l in levels if l.number in nums %}<span>{{ l.name_en.replace(name ~ ' ', '') if nums|length > 1 else l.name_en }}</span>{% endfor %}</div></div>{% endfor %}</div></div>{% endif %}</article>{% endfor %}</div></div></section>
 
-<section class="sec" id="why"><h2>{{ L.why.title }}</h2><p class="sub">{{ L.why.subtitle }}</p>
-<div class="fgrid">{% for w in L.why['items'] %}<div class="fc"><h3>{{ w.title }}</h3><p>{{ w.body }}</p></div>{% endfor %}</div></section>
+<section class="sec dark" id="why"><div class="wrap"><h2>{{ L.why.title }}</h2><p class="sub">{{ L.why.subtitle }}</p>
+<div class="fgrid">{% for w in L.why['items'] %}<div class="fc"><h3>{{ w.title }}</h3><p>{{ w.body }}</p></div>{% endfor %}</div></div></section>
 
-<section class="sec tint" id="vision"><div class="wrap vm">
+<section class="sec white" id="vision"><div class="wrap vm">
 <div class="vm-card"><h2>{{ L.vision.title }}</h2><p>{{ L.vision.body }}</p></div>
 <div class="vm-card"><h2>{{ L.mission.title }}</h2><p>{{ L.mission.body }}</p></div></div></section>
 
 
-<section class="sec tint" id="how"><div class="wrap"><h2>{{ L.how.title }}</h2><p class="sub">{{ L.how.subtitle }}</p>
+<section class="sec pale" id="how"><div class="wrap"><h2>{{ L.how.title }}</h2><p class="sub">{{ L.how.subtitle }}</p>
 <p class="lead2">{{ L.how.body }}</p>
 <div class="steps">{% for s in L.how.steps %}<div class="s{% if loop.index <= 3 %} act{% endif %}"><h3>{% if loop.index == 1 %}<a href="{{ url_for('register_student') }}">{{ s.title }}</a>{% elif loop.index == 2 %}<a href="#courses">{{ s.title }}</a>{% elif loop.index == 3 %}<a href="https://wa.me/201558082392?text={{ _('Hello Zia Academy, I want to book a course.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</h3><p>{{ s.body }}</p></div>{% endfor %}</div>
 <p class="c steps-cta"><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a></p></div></section>
 
-<section class="sec follow" id="follow"><h2>{{ L.follow.title }}</h2>
+<section class="sec white follow" id="follow"><div class="wrap"><h2>{{ L.follow.title }}</h2>
 <p class="sub fa">{{ L.follow.sub }}</p>
 <p class="fa"><b>{{ L.follow.body }}</b></p>
 <div class="fgrid fa">{% for it in L.follow['items'] %}<div class="fc"><h3>{{ it.n }}</h3><p>{{ it.body }}</p></div>{% endfor %}</div>
 <div class="fgrid fa" style="margin-top:14px">
 {% for m in L.follow.modes %}<div class="fc {{ 'on' if m.on else 'off' }}"><h3>{{ m.title }}</h3><p>{% for para in m.body %}{{ para }}{% if not loop.last %}<br><br>{% endif %}{% endfor %}</p></div>
-{% endfor %}</div></section>
+{% endfor %}</div></div></section>
 
-<section class="sec tint" id="faq"><div class="wrap"><h2>{{ L.faq.title }}</h2><p class="sub">{{ L.faq.subtitle }}</p>
+<section class="sec pale" id="faq"><div class="wrap"><h2>{{ L.faq.title }}</h2><p class="sub">{{ L.faq.subtitle }}</p>
 <p class="lead2">{{ L.faq.body }}</p>
 <div class="faq">{% for f in L.faq['items'] %}<details{% if loop.index <= 3 %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div>
 <p class="c faq-wa"><a class="btn" href="https://wa.me/201558082392?text={{ _('Hello Zia Academy, I have a question about the courses.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ _('Have another question? Message us on WhatsApp.') }}</a></p></div></section>
@@ -55,7 +55,7 @@
    on 8 December 2026 at 10:34 Cairo: 4.9 stars, 65 reviews. Re-read the listing before changing these two numbers. #}
 {% set g_rating, g_count = '4.9', 65 %}
 {% macro revstars(score) %}<div class="stars" role="img" aria-label="{{ score }} / 5">{% for i in range(5) %}{% if i < score %}&#9733;{% else %}<span class="off">&#9734;</span>{% endif %}{% endfor %}</div>{% endmacro %}
-<section class="sec" id="reviews"><h2>{{ _('What our students say') }}</h2><p class="sub">{{ _('Real reviews from our Google page.') }}</p>
+<section class="sec white" id="reviews"><div class="wrap"><h2>{{ _('What our students say') }}</h2><p class="sub">{{ _('Real reviews from our Google page.') }}</p>
 <div class="rating">
   <span class="stars big" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
   <b class="rnum">{{ g_rating }}</b><span class="muted">{{ _('out of 5') }} · {{ g_count }} {{ _('reviews on Google') }}</span>
@@ -64,7 +64,7 @@
 <div class="tgrid">{% for r in reviews[:9] %}<div class="tcard">{{ revstars(r.s) }}<p class="ttext" dir="auto">{{ r.t }}</p><div class="tname" dir="auto">{{ r.n }}</div></div>{% endfor %}</div>
 {% if reviews|length > 9 %}<details class="allrev"><summary><span class="btn">{{ _('See all reviews') }} ({{ reviews|length }})</span></summary>
 <div class="tgrid">{% for r in reviews[9:] %}<div class="tcard">{{ revstars(r.s) }}<p class="ttext" dir="auto">{{ r.t }}</p><div class="tname" dir="auto">{{ r.n }}</div></div>{% endfor %}</div></details>{% endif %}
-</section>
+</div></section>
 
-<section class="sec"><div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a></div></section>
+<section class="sec white"><div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a></div></section>
 {% endblock %}
