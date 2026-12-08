@@ -46,15 +46,6 @@
 {% for m in L.follow.modes %}<div class="fc {{ 'on' if m.on else 'off' }}"><h3>{{ m.title }}</h3><p>{% for para in m.body %}{{ para }}{% if not loop.last %}<br><br>{% endif %}{% endfor %}</p></div>
 {% endfor %}</div></div></section>
 
-<section class="sec white" id="place"><div class="wrap">
-<h2>{{ _('Our place in Mansoura') }}</h2><p class="sub">{{ _('Photos from the academy: the reception, the waiting area, the building and a classroom.') }}</p>
-<div class="pgrid">
-<figure><img src="{{ url_for('static', filename='img/branch-logo-wall.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The Zia Academy reception and logo wall') }}"></figure>
-<figure><img src="{{ url_for('static', filename='img/branch-waiting.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The waiting area at Zia Academy') }}"></figure>
-<figure><img src="{{ url_for('static', filename='img/branch-classroom.jpg') }}" loading="lazy" decoding="async" alt="{{ _('A classroom with a whiteboard and a screen') }}"></figure>
-<figure><img src="{{ url_for('static', filename='img/branch-exterior.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The Zia Academy building at night') }}"></figure>
-</div></div></section>
-
 <section class="sec pale" id="faq"><div class="wrap"><h2>{{ L.faq.title }}</h2><p class="sub">{{ L.faq.subtitle }}</p>
 <p class="lead2">{{ L.faq.body }}</p>
 <div class="faq">{% for f in L.faq['items'] %}<details{% if loop.index <= 3 %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div>
@@ -74,6 +65,15 @@
 {% if reviews|length > 9 %}<details class="allrev"><summary><span class="btn">{{ _('See all reviews') }} ({{ reviews|length }})</span></summary>
 <div class="tgrid">{% for r in reviews[9:] %}<div class="tcard">{{ revstars(r.s) }}<p class="ttext" dir="auto">{{ r.t }}</p><div class="tname" dir="auto">{{ r.n }}</div></div>{% endfor %}</div></details>{% endif %}
 </div></section>
+
+<section class="sec pale" id="place"><div class="wrap">
+<h2>{{ _('Our place in Mansoura') }}</h2><p class="sub">{{ _('Photos from the academy: the reception, the waiting area, the building and a classroom.') }}</p>
+<div class="pgrid">
+<figure><img src="{{ url_for('static', filename='img/branch-logo-wall.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The Zia Academy reception and logo wall') }}"></figure>
+<figure><img src="{{ url_for('static', filename='img/branch-waiting.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The waiting area at Zia Academy') }}"></figure>
+<figure><img src="{{ url_for('static', filename='img/branch-classroom.jpg') }}" loading="lazy" decoding="async" alt="{{ _('A classroom with a whiteboard and a screen') }}"></figure>
+<figure><img src="{{ url_for('static', filename='img/branch-exterior.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The Zia Academy building at night') }}"></figure>
+</div></div></section>
 
 <section class="sec white"><div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a></div></section>
 {% endblock %}
