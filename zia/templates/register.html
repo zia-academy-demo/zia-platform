@@ -6,10 +6,10 @@
 <label>{{ _('Phone number') }}<input name="phone" type="tel" inputmode="tel" required pattern="(\+?20|0)?1[0125][0-9]{8}" value="{{ form.get('phone','') }}" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" aria-describedby="ph-h"></label><p class="hint" id="ph-h">{{ _('An Egyptian mobile number, like 01012345678. We use it to contact you.') }}</p>
 <label>{{ _('Email (optional)') }}<input name="email" type="email" value="{{ form.get('email','') }}" autocomplete="email" dir="ltr"></label>
 <label>{{ _('Course type') }}<select name="course_type">{% for k,en,ar in course_types %}<option value="{{ k }}" {{ 'selected' if form.get('course_type')==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select></label>
-<div><div class="lbl">{{ _('How do you want to study?') }}</div><div class="seg2">
+<div><div class="lbl" id="mode-l">{{ _('How do you want to study?') }}</div><div class="seg2" role="radiogroup" aria-labelledby="mode-l">
 <label><input type="radio" name="mode" value="online" {{ 'checked' if form.get('mode','online')=='online' }}> {{ _('Online') }}</label>
 <label><input type="radio" name="mode" value="offline" {{ 'checked' if form.get('mode')=='offline' }}> {{ _('Offline') }}</label></div></div>
-<div><div class="seg2">
+<div><div class="lbl" id="fmt-l">{{ _('Group or private?') }}</div><div class="seg2" role="radiogroup" aria-labelledby="fmt-l">
 <label><input type="radio" name="format" value="group" {{ 'checked' if form.get('format','group')=='group' }}> {{ _('Group') }}</label>
 <label><input type="radio" name="format" value="private" {{ 'checked' if form.get('format')=='private' }}> {{ _('Private') }}</label></div></div>
 <label>{{ _('Password') }}<input name="password" type="password" minlength="8" required autocomplete="new-password" aria-describedby="pw-h"></label><p class="hint" id="pw-h">{{ _('At least 8 characters.') }}</p>
