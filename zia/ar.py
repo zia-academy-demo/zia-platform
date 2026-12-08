@@ -1263,9 +1263,8 @@ Enter a number. ||| اكتب رقم.
 The amount cannot be negative. ||| المبلغ مينفعش يكون بالسالب.
 Enter an amount. ||| اكتب المبلغ.
 That amount is too large. The most this field accepts is 1,000,000. ||| المبلغ ده كبير أوي. أقصى حاجة الحقل ده بيقبلها 1,000,000.
-"""
-
 Group or private? ||| المجموعة ولا برايفت؟
+"""
 
 AR = {}
 for _line in _RAW.split("\n"):
