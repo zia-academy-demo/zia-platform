@@ -95,6 +95,14 @@ Every record now carries the account that made it, so the log below is the recor
 One clear roadmap ||| طريق واضح قدامك
 1 Al-Mostasharin St., behind McDonald's, University District, Mansoura, Dakahlia ||| 1 شارع المستشارين خلف مطعم ماكدونالدز حى الجامعة المنصورة الدقهلية
 Open the Zia Academy address on Google Maps ||| افتح عنوان أكاديمية زيا على خرائط جوجل
+Our Courses ||| كورساتنا
+Why ZIA ||| ليه زيا
+FAQ ||| الأسئلة الشائعة
+Close menu ||| قفل القائمة
+English courses for kids, teens and adults, in Mansoura and online. ||| كورسات إنجليزي للأطفال والمراهقين والكبار، في المنصورة وأونلاين.
+Hello Zia Academy, I have a question about the courses. ||| أهلاً زيا أكاديمي، عندي سؤال عن الكورسات.
+Hello Zia Academy, I have a question about registering. ||| أهلاً زيا أكاديمي، عندي سؤال عن التسجيل.
+Hello Zia Academy, I read your article and have a question. ||| أهلاً زيا أكاديمي، قرأت مقالكم وعندي سؤال.
 Zia Academy on Facebook ||| أكاديمية زيا على فيسبوك
 Zia Academy on Instagram ||| أكاديمية زيا على إنستجرام
 Zia Academy on Google: location and reviews ||| أكاديمية زيا على جوجل: الموقع والتقييمات
@@ -672,7 +680,7 @@ Just you with the instructor ||| لوحدك مع المدرس
 From registration to your first lecture ||| من التسجيل لحد أول محاضرة
 We add you to your group. ||| بنضيفك لمجموعتك
 Grammar, vocabulary, reading, listening and a short essay. ||| جرامر، كلمات، قراءة، استماع ومقال قصير.
-Following-up system ||| نظام المتابعة (Following-up system)
+Following-up system ||| نظام المتابعة
 Online course ||| الكورس الأونلاين
 Offline course ||| الكورس الأوفلاين
 What our students say ||| الطلبة بيقولوا إيه عننا

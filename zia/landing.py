@@ -87,7 +87,7 @@ LANDING = {
         "follow": {
             "title": "Following-up system",
             "sub": "Let's be clear about one thing: if you learn something and there is no one to assess you, give you ongoing feedback and show you how to fix your mistakes, you will feel lost.",
-            "body": "That is why we run a full follow-up system before, during and after every session, split into three parts: Cracker, Home tracker and Self-tracking, so we are always with you and you never feel like you are on your own.",
+            "body": "That is why we run a full follow-up system before, during and after every session, split into four parts: Cracker, Self-tracking, Home tracker and Self study, so we are always with you and you never feel like you are on your own.",
             "items": [
                 {"n": "1- Cracker", "body": "A qualified assessor who evaluates you continuously. Your instructor does not just follow up with you every session; they also sit with you twice per level, one to one, to see exactly where you are, what needs adjusting and what to work on, and whether you are on track or not."},
                 {"n": "2- Self-tracking", "body": "We know the instructor cannot be the only one who sees your progress, so you need to feel it too. Through Self-tracking you assess yourself twice per level using a set of questions you answer, which shows where you stand and whether you are moving at a pace that suits you."},

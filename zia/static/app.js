@@ -85,3 +85,31 @@ document.addEventListener('change', function (e) {
   window.addEventListener('pageshow', function (e) { if (e.persisted && !internal) window.scrollTo(0, 0); });
   window.addEventListener('hashchange', function () { jump(location.hash); });
 })();
+
+/* batch A: menu close/selection, current section, whatsapp button steps aside while scrolling down */
+(function () {
+  var det = document.querySelector('.pubmenu');
+  if (det) {
+    var shut = function () { det.removeAttribute('open'); };
+    det.querySelectorAll('.pm a').forEach(function (a) { a.addEventListener('click', shut); });
+    var cb = det.querySelector('.pm-close'); if (cb) cb.addEventListener('click', function () { shut(); var s = det.querySelector('summary'); if (s) s.focus(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+    document.addEventListener('click', function (e) { if (!det.contains(e.target)) shut(); });
+  }
+  var links = [].slice.call(document.querySelectorAll('.pub-top nav a, .pubmenu .pm a'));
+  var map = {};
+  links.forEach(function (a) { var h = a.getAttribute('href') || ''; var i = h.indexOf('#'); if (i > -1) (map[h.slice(i + 1)] = map[h.slice(i + 1)] || []).push(a); });
+  var ids = Object.keys(map).filter(function (id) { return document.getElementById(id); });
+  if (ids.length && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { links.forEach(function (a) { a.removeAttribute('aria-current'); }); (map[en.target.id] || []).forEach(function (a) { a.setAttribute('aria-current', 'true'); }); } });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    ids.forEach(function (id) { io.observe(document.getElementById(id)); });
+  }
+  var fab = document.querySelector('.wa-fab'), last = window.scrollY, t;
+  if (fab) window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    if (y > last + 6 && y > 300) fab.classList.add('away'); else if (y < last - 6) fab.classList.remove('away');
+    last = y; clearTimeout(t); t = setTimeout(function () { fab.classList.remove('away'); }, 1400);
+  }, { passive: true });
+})();
