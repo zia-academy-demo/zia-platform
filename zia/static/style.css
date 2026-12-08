@@ -342,3 +342,9 @@ section[id]{scroll-margin-top:84px}
 .sec.white>.wrap,.sec.pale>.wrap,.sec.dark>.wrap{padding-inline:0}
 /* rating line: keep the Google link at reading size */
 .rating .g-link{font-size:13.5px}
+
+/* branch photo grid */
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:10px}
+.pgrid figure{margin:0;border-radius:16px;overflow:hidden;background:var(--soft);box-shadow:0 10px 24px #7e133714}
+.pgrid img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+@media(min-width:860px){.pgrid{grid-template-columns:repeat(4,1fr)}}
