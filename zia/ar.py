@@ -1265,8 +1265,7 @@ Enter an amount. ||| اكتب المبلغ.
 That amount is too large. The most this field accepts is 1,000,000. ||| المبلغ ده كبير أوي. أقصى حاجة الحقل ده بيقبلها 1,000,000.
 Group or private? ||| المجموعة ولا برايفت؟
 
-Our place in Mansoura ||| مكان الأكاديمية
-Photos from the academy: the reception, the waiting area, the building and a classroom. ||| صور من مقر الأكاديمية في المنصورة: الاستقبال، ومنطقة الانتظار، والمبنى، وفصل من الفصول.
+Mansoura Branch ||| فرع المنصورة
 The Zia Academy reception and logo wall ||| استقبال أكاديمية Zia وحائط اللوجو
 The waiting area at Zia Academy ||| منطقة الانتظار في أكاديمية Zia
 A classroom with a whiteboard and a screen ||| فصل فيه سبورة وشاشة
