@@ -51,9 +51,20 @@
 <div class="faq">{% for f in L.faq['items'] %}<details{% if loop.index <= 3 %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div>
 <p class="c faq-wa"><a class="btn" href="https://wa.me/201558082392?text={{ _('Hello Zia Academy, I have a question about the courses.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ _('Have another question? Message us on WhatsApp.') }}</a></p></div></section>
 
+{# Google rating and count read off the live listing (Zia Academy, Training center, cid 16530678478681637156)
+   on 8 December 2026 at 10:34 Cairo: 4.9 stars, 65 reviews. Re-read the listing before changing these two numbers. #}
+{% set g_rating, g_count = '4.9', 65 %}
+{% macro revstars(score) %}<div class="stars" role="img" aria-label="{{ score }} / 5">{% for i in range(5) %}{% if i < score %}&#9733;{% else %}<span class="off">&#9734;</span>{% endif %}{% endfor %}</div>{% endmacro %}
 <section class="sec" id="reviews"><h2>{{ _('What our students say') }}</h2><p class="sub">{{ _('Real reviews from our Google page.') }}</p>
-<div class="rating"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="muted">{{ _('from our students\' Google reviews') }}</span></div>
-<div class="tgrid">{% for r in reviews %}<div class="tcard"><div class="stars">{% for i in range(5) %}{% if i < r.s %}&#9733;{% else %}<span class="off">&#9733;</span>{% endif %}{% endfor %}</div><p class="ttext" dir="auto">{{ r.t }}</p><div class="tname" dir="auto">{{ r.n }}</div></div>{% endfor %}</div></section>
+<div class="rating">
+  <span class="stars big" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+  <b class="rnum">{{ g_rating }}</b><span class="muted">{{ _('out of 5') }} · {{ g_count }} {{ _('reviews on Google') }}</span>
+  <a class="g-link" href="https://www.google.com/maps?cid=16530678478681637156" target="_blank" rel="noopener noreferrer">{{ _('See the reviews on Google') }}</a>
+</div>
+<div class="tgrid">{% for r in reviews[:9] %}<div class="tcard">{{ revstars(r.s) }}<p class="ttext" dir="auto">{{ r.t }}</p><div class="tname" dir="auto">{{ r.n }}</div></div>{% endfor %}</div>
+{% if reviews|length > 9 %}<details class="allrev"><summary><span class="btn">{{ _('See all reviews') }} ({{ reviews|length }})</span></summary>
+<div class="tgrid">{% for r in reviews[9:] %}<div class="tcard">{{ revstars(r.s) }}<p class="ttext" dir="auto">{{ r.t }}</p><div class="tname" dir="auto">{{ r.n }}</div></div>{% endfor %}</div></details>{% endif %}
+</section>
 
 <section class="sec"><div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a></div></section>
 {% endblock %}

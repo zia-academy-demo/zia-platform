@@ -5,7 +5,9 @@
 <h1 class="c" style="font-family:Cairo;font-weight:800;font-size:clamp(26px,3.4vw,38px);color:var(--p2);margin:0 0 6px">{{ _('Articles') }}</h1>
 <p class="sub c" style="margin:0 auto 26px">{{ _('Practical notes on learning English, for adults and for parents.') }}</p>
 <div class="course-grid">
-{% for a in articles %}<article class="course"><h2><a href="{{ url_for('article', slug=a.slug) }}">{{ a[lang].title }}</a></h2>
+{% for a in articles %}<article class="course acard"><a class="acover cat-{{ AM.CATEGORY[a.slug] }}" href="{{ url_for('article', slug=a.slug) }}" aria-hidden="true" tabindex="-1"><span>{{ AM.label(a.slug, lang) }}</span></a>
+<h2><a href="{{ url_for('article', slug=a.slug) }}">{{ a[lang].title }}</a></h2>
+<p class="ameta">{{ AM.label(a.slug, lang) }} · {{ AM.reading_minutes(a, lang) }} {{ AM.reading_label(AM.reading_minutes(a, lang), lang) }}</p>
 <p class="ex">{{ a[lang].excerpt }}</p>
 <p class="more"><a href="{{ url_for('article', slug=a.slug) }}">{{ _('Read the article') }} →</a></p></article>{% endfor %}
 </div></div></section>

@@ -112,6 +112,16 @@ After the test you see your suggested level. The academy then contacts you for a
 Prefer to ask first? Message us on WhatsApp. ||| عايز تسأل الأول؟ كلمنا على واتساب.
 Hello Zia Academy, I want to book a course. ||| أهلاً زيا أكاديمي، عايز أحجز كورس.
 Have another question? Message us on WhatsApp. ||| عندك سؤال تاني؟ كلمنا على واتساب.
+out of 5 ||| من 5
+reviews on Google ||| تقييم على جوجل
+See the reviews on Google ||| شوف التقييمات على جوجل
+See all reviews ||| شوف كل التقييمات
+min read ||| دقائق قراءة
+Read next ||| اقرأ أيضًا
+For parents ||| للأهل
+Work ||| العمل
+Exams ||| الامتحانات
+Skills ||| المهارات
 Zia Academy on Facebook ||| أكاديمية زيا على فيسبوك
 Zia Academy on Instagram ||| أكاديمية زيا على إنستجرام
 Zia Academy on Google: location and reviews ||| أكاديمية زيا على جوجل: الموقع والتقييمات

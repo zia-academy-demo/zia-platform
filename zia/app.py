@@ -29,6 +29,7 @@ from .db import audit, close_db, connect, ex, get_db, get_setting, init_schema, 
 from .i18n import DAY_AR, tr
 from .landing import LANDING
 from .reviews import REVIEWS
+from . import article_meta as AM
 
 ALLOWED_EXT = {"pdf", "png", "jpg", "jpeg", "mp3", "m4a", "wav", "mp4", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "txt", "zip"}
 PROOF_EXT = {"png", "jpg", "jpeg", "pdf"}
@@ -387,7 +388,7 @@ def register(app):
 
     @app.route("/articles")
     def articles():
-        return render_template("public/articles.html", articles=ARTICLES,
+        return render_template("public/articles.html", articles=ARTICLES, AM=AM,
                                jsonld=seo.article_list_jsonld(g.lang, ARTICLES))
 
     @app.route("/articles/<slug>")
@@ -395,7 +396,8 @@ def register(app):
         for a in ARTICLES:
             if a["slug"] == slug:
                 g.page_meta = seo.article_meta(a, g.lang)
-                return render_template("public/article.html", a=a, jsonld=seo.article_jsonld(a, g.lang))
+                return render_template("public/article.html", a=a, AM=AM,
+                                       related=AM.related(slug, ARTICLES), jsonld=seo.article_jsonld(a, g.lang))
         abort(404)
 
     @app.route("/lang/<code>")

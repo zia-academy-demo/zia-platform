@@ -3,10 +3,15 @@
 {% block guest %}
 <section class="sec"><div class="art">
 <a class="back muted" href="{{ url_for('articles') }}">← {{ _('All articles') }}</a>
+<a class="achip cat-{{ AM.CATEGORY[a.slug] }}" href="{{ url_for('articles') }}">{{ AM.label(a.slug, lang) }}</a>
 <h1>{{ a[lang].title }}</h1>
+<p class="ameta">{{ AM.reading_minutes(a, lang) }} {{ AM.reading_label(AM.reading_minutes(a, lang), lang) }}</p>
 <p class="lead2">{{ a[lang].excerpt }}</p>
-{% for p in a[lang].body %}<p class="big">{{ para(p) }}</p>{% endfor %}
+{% for p in a[lang].body %}{% if loop.index0 in AM.SECTIONS[a.slug][lang] %}<h2 class="ash">{{ AM.SECTIONS[a.slug][lang][loop.index0] }}</h2>{% endif %}<p class="big">{{ para(p) }}</p>{% endfor %}
 <div class="cta-band" style="margin:30px 0 0"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a></div>
+<section class="relbox"><h2>{{ _('Read next') }}</h2><div class="relgrid">
+{% for r in related %}<a class="rel" href="{{ url_for('article', slug=r.slug) }}"><span class="achip cat-{{ AM.CATEGORY[r.slug] }}">{{ AM.label(r.slug, lang) }}</span><b>{{ r[lang].title }}</b><span class="muted small">{{ AM.reading_minutes(r, lang) }} {{ AM.reading_label(AM.reading_minutes(r, lang), lang) }}</span></a>{% endfor %}
+</div></section>
 <p style="margin:22px 0 0"><a href="{{ url_for('articles') }}">← {{ _('All articles') }}</a></p>
 </div></section>
 {% endblock %}

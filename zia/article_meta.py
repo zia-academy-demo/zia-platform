@@ -1,0 +1,86 @@
+"""Presentation facts for the articles: category, reading time and section headings.
+
+Nothing here changes an article's wording. A heading is placed above the paragraph at that index,
+so the body keeps every sentence it had; the headings are section titles, written to match the
+paragraph that follows them.
+"""
+
+CATEGORIES = {
+    "parents": ("For parents", "للأهل"),
+    "work": ("Work", "العمل"),
+    "exams": ("Exams", "الامتحانات"),
+    "skills": ("Skills", "المهارات"),
+}
+
+CATEGORY = {
+    "learn-english-as-an-adult": "skills",
+    "raise-a-child-who-loves-english": "parents",
+    "job-interview-questions": "work",
+    "ielts-academic-vs-general": "exams",
+    "30-day-speaking-plan": "skills",
+    "pronunciation-mistakes": "skills",
+    "remember-vocabulary": "skills",
+    "english-at-work": "work",
+}
+
+SECTIONS = {
+    "learn-english-as-an-adult": {
+        "ar": {0: "السن ليس العقبة", 4: "استمع إلى ما تفهمه", 8: "سجّل صوتك واستمع إليه"},
+        "en": {0: "Your age is not the obstacle", 4: "Listen to what you understand", 8: "Record yourself and listen back"},
+    },
+    "raise-a-child-who-loves-english": {
+        "ar": {0: "الطفل يحب التجربة", 4: "في السن الصغيرة: يسمع ويجرب", 8: "دعه يعلّمك"},
+        "en": {0: "A child loves the experience", 4: "At a young age: hear it, try it", 8: "Let them teach you"},
+    },
+    "job-interview-questions": {
+        "ar": {0: "حدثني عن نفسك", 4: "نقاط الضعف", 8: "هل لديك أسئلة لنا؟"},
+        "en": {0: "Tell me about yourself", 4: "Your weaknesses", 8: "Do you have any questions for us?"},
+    },
+    "ielts-academic-vs-general": {
+        "ar": {0: "من يحتاج أي اختبار؟", 4: "الفرق بين الاختبارين", 8: "اختر ما تطلبه جهتك"},
+        "en": {0: "Who needs which test?", 4: "How the two tests differ", 8: "Choose what your institution asks for"},
+    },
+    "30-day-speaking-plan": {
+        "ar": {0: "المشكلة أنك لا تتكلم", 4: "الأسبوع الثاني: الأسئلة", 8: "خطأ واحد في اليوم"},
+        "en": {0: "The problem is that you do not speak", 4: "Week two: questions", 8: "One mistake a day"},
+    },
+    "pronunciation-mistakes": {
+        "ar": {0: "الأخطاء ليست في الإنجليزية", 4: "أصوات لا توجد في لغتك", 8: "لا تنطق الكلمة كما تُكتب"},
+        "en": {0: "The mistakes are not about English", 4: "Sounds your language does not have", 8: "Do not say it as it is written"},
+    },
+    "remember-vocabulary": {
+        "ar": {0: "المشكلة هي النسيان", 4: "تعلّم الكلمة مع ما تصاحبه", 8: "خمس كلمات في اليوم"},
+        "en": {0: "The problem is forgetting", 4: "Learn the word with its pairings", 8: "Five words a day"},
+    },
+    "english-at-work": {
+        "ar": {0: "إنجليزية العمل ليست إنجليزية الامتحان", 4: "جمل قصيرة", 8: "إذا لم تفهم، اسأل"},
+        "en": {0: "Work English is not exam English", 4: "Short sentences", 8: "If you do not understand, ask"},
+    },
+}
+
+
+def label(slug, lang):
+    """The category name in the reader's language."""
+    en, ar = CATEGORIES[CATEGORY[slug]]
+    return ar if lang == "ar" else en
+
+
+def reading_minutes(a, lang):
+    """Words at a reading pace of 200 a minute, never less than one minute."""
+    words = sum(len(p.split()) for p in a[lang]["body"])
+    return max(1, round(words / 200))
+
+
+def reading_label(n, lang):
+    """The words after the number: Arabic takes a singular for one minute."""
+    if lang == "ar":
+        return "دقيقة قراءة" if n == 1 else "دقائق قراءة"
+    return "min read"
+
+
+def related(slug, articles, n=3):
+    """Other articles, the ones in the same category first, then the rest in their own order."""
+    cat = CATEGORY[slug]
+    same = [a for a in articles if a["slug"] != slug and CATEGORY[a["slug"]] == cat]
+    other = [a for a in articles if a["slug"] != slug and CATEGORY[a["slug"]] != cat]
+    return (same + other)[:n]
