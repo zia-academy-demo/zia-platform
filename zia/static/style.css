@@ -340,3 +340,5 @@ section[id]{scroll-margin-top:84px}
 .sec.dark .fgrid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
 .stg .subs span{color:var(--p2);font-weight:600;font-size:13.5px;direction:ltr;unicode-bidi:isolate}
 .sec.white>.wrap,.sec.pale>.wrap,.sec.dark>.wrap{padding-inline:0}
+/* rating line: keep the Google link at reading size */
+.rating .g-link{font-size:13.5px}
