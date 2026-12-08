@@ -3,8 +3,8 @@
 <div class="card auth"><h1 class="c">{{ _('Create your account') }}</h1><p class="muted c">{{ _('After you register you take a short placement test to find your level.') }}</p>
 <form method="post" class="stack">{{ m.csrf_in() }}
 <label>{{ _('Full name') }}<input name="name" required value="{{ form.get('name','') }}" autocomplete="name"></label>
-<label>{{ _('Phone number') }}<input name="phone" type="tel" inputmode="tel" value="{{ form.get('phone','') }}" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx"></label>
-<label>{{ _('Email (optional if you gave a phone)') }}<input name="email" type="email" value="{{ form.get('email','') }}" autocomplete="email" dir="ltr"></label>
+<label>{{ _('Phone number') }}<input name="phone" type="tel" inputmode="tel" required pattern="(\+?20|0)?1[0125][0-9]{8}" value="{{ form.get('phone','') }}" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" aria-describedby="ph-h"></label><p class="hint" id="ph-h">{{ _('An Egyptian mobile number, like 01012345678. We use it to contact you.') }}</p>
+<label>{{ _('Email (optional)') }}<input name="email" type="email" value="{{ form.get('email','') }}" autocomplete="email" dir="ltr"></label>
 <label>{{ _('Course type') }}<select name="course_type">{% for k,en,ar in course_types %}<option value="{{ k }}" {{ 'selected' if form.get('course_type')==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select></label>
 <div><div class="lbl">{{ _('How do you want to study?') }}</div><div class="seg2">
 <label><input type="radio" name="mode" value="online" {{ 'checked' if form.get('mode','online')=='online' }}> {{ _('Online') }}</label>
@@ -12,8 +12,10 @@
 <div><div class="seg2">
 <label><input type="radio" name="format" value="group" {{ 'checked' if form.get('format','group')=='group' }}> {{ _('Group') }}</label>
 <label><input type="radio" name="format" value="private" {{ 'checked' if form.get('format')=='private' }}> {{ _('Private') }}</label></div></div>
-<label>{{ _('Password') }}<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+<label>{{ _('Password') }}<input name="password" type="password" minlength="8" required autocomplete="new-password" aria-describedby="pw-h"></label><p class="hint" id="pw-h">{{ _('At least 8 characters.') }}</p>
 <label>{{ _('Confirm password') }}<input name="password2" type="password" minlength="8" required autocomplete="new-password"></label>
 <button class="btn primary lg">{{ _('Register and start the placement test') }}</button></form>
+<ul class="reassure"><li>{{ _('Registering and the placement test are free.') }}</li><li>{{ _('The test has 5 short parts: grammar, vocabulary, reading, listening and writing.') }}</li><li>{{ _('After the test you see your suggested level. The academy then contacts you for a short chat with an instructor, and you join a group.') }}</li></ul>
+<p class="c small"><a class="wa-inline" href="https://wa.me/201558082392?text={{ _('Hello Zia Academy, I have a question about registering.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ _('Prefer to ask first? Message us on WhatsApp.') }}</a></p>
 <p class="c small">{{ _('Already registered?') }} <a href="{{ url_for('login') }}">{{ _('Sign in') }}</a></p></div>
 {% endblock %}

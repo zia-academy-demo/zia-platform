@@ -478,8 +478,8 @@ def register(app):
             err = None
             if not name:
                 err = "Enter your name."
-            elif len(phone) < 10 and "@" not in email:
-                err = "Enter a phone number or an email."
+            elif not re.fullmatch(r"01[0125][0-9]{8}", phone):
+                err = "Enter an Egyptian mobile number, like 01012345678."
             elif email and ("@" not in email or "." not in email.split("@")[-1]):
                 err = "Enter a valid email."
             elif len(pw) < 8:

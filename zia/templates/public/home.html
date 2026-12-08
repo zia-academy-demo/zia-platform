@@ -35,7 +35,8 @@
 
 <section class="sec tint" id="how"><div class="wrap"><h2>{{ L.how.title }}</h2><p class="sub">{{ L.how.subtitle }}</p>
 <p class="lead2">{{ L.how.body }}</p>
-<div class="steps">{% for s in L.how.steps %}<div class="s"><h3>{{ s.title }}</h3><p>{{ s.body }}</p></div>{% endfor %}</div></div></section>
+<div class="steps">{% for s in L.how.steps %}<div class="s{% if loop.index <= 3 %} act{% endif %}"><h3>{% if loop.index == 1 %}<a href="{{ url_for('register_student') }}">{{ s.title }}</a>{% elif loop.index == 2 %}<a href="#courses">{{ s.title }}</a>{% elif loop.index == 3 %}<a href="https://wa.me/201558082392?text={{ _('Hello Zia Academy, I want to book a course.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</h3><p>{{ s.body }}</p></div>{% endfor %}</div>
+<p class="c steps-cta"><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a></p></div></section>
 
 <section class="sec follow" id="follow"><h2>{{ L.follow.title }}</h2>
 <p class="sub fa">{{ L.follow.sub }}</p>
@@ -47,7 +48,8 @@
 
 <section class="sec tint" id="faq"><div class="wrap"><h2>{{ L.faq.title }}</h2><p class="sub">{{ L.faq.subtitle }}</p>
 <p class="lead2">{{ L.faq.body }}</p>
-<div class="faq">{% for f in L.faq['items'] %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div></div></section>
+<div class="faq">{% for f in L.faq['items'] %}<details{% if loop.index <= 3 %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div>
+<p class="c faq-wa"><a class="btn" href="https://wa.me/201558082392?text={{ _('Hello Zia Academy, I have a question about the courses.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ _('Have another question? Message us on WhatsApp.') }}</a></p></div></section>
 
 <section class="sec" id="reviews"><h2>{{ _('What our students say') }}</h2><p class="sub">{{ _('Real reviews from our Google page.') }}</p>
 <div class="rating"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="muted">{{ _('from our students\' Google reviews') }}</span></div>

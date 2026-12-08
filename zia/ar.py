@@ -103,6 +103,15 @@ English courses for kids, teens and adults, in Mansoura and online. ||| كورس
 Hello Zia Academy, I have a question about the courses. ||| أهلاً زيا أكاديمي، عندي سؤال عن الكورسات.
 Hello Zia Academy, I have a question about registering. ||| أهلاً زيا أكاديمي، عندي سؤال عن التسجيل.
 Hello Zia Academy, I read your article and have a question. ||| أهلاً زيا أكاديمي، قرأت مقالكم وعندي سؤال.
+Enter an Egyptian mobile number, like 01012345678. ||| اكتب رقم موبايل مصري، زي 01012345678.
+An Egyptian mobile number, like 01012345678. We use it to contact you. ||| رقم موبايل مصري، زي 01012345678. هنكلمك عليه.
+Email (optional) ||| الإيميل (اختياري)
+At least 8 characters. ||| 8 حروف أو أرقام على الأقل.
+The test has 5 short parts: grammar, vocabulary, reading, listening and writing. ||| الاختبار 5 أجزاء قصيرة: قواعد، مفردات، قراءة، استماع، وكتابة.
+After the test you see your suggested level. The academy then contacts you for a short chat with an instructor, and you join a group. ||| بعد الاختبار بتشوف مستواك المقترح، وبعدها الأكاديمية بتكلمك لمحادثة قصيرة مع مدرس، وبعدها بتنضم لمجموعة.
+Prefer to ask first? Message us on WhatsApp. ||| عايز تسأل الأول؟ كلمنا على واتساب.
+Hello Zia Academy, I want to book a course. ||| أهلاً زيا أكاديمي، عايز أحجز كورس.
+Have another question? Message us on WhatsApp. ||| عندك سؤال تاني؟ كلمنا على واتساب.
 Zia Academy on Facebook ||| أكاديمية زيا على فيسبوك
 Zia Academy on Instagram ||| أكاديمية زيا على إنستجرام
 Zia Academy on Google: location and reviews ||| أكاديمية زيا على جوجل: الموقع والتقييمات

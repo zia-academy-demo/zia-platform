@@ -262,3 +262,16 @@ section[id]{scroll-margin-top:84px}
 .wa-fab{transition:transform .25s ease,opacity .25s ease}
 .wa-fab.away{transform:translateY(120px);opacity:0;pointer-events:none}
 @media (max-width:600px){.wa-fab{width:46px;min-height:46px;padding:0;justify-content:center}.wa-fab span{display:none}}
+
+/* batch B: register, steps, faq */
+.auth .hint{margin:-4px 0 6px;font-size:13px;color:#6b5560}
+.reassure{list-style:none;margin:16px 0 8px;padding:12px 14px;background:#fdf6f9;border:1px solid #f0dce5;border-radius:12px;display:grid;gap:6px;font-size:14px;color:#4a3340}
+.reassure li::before{content:"✓";color:#7e1337;font-weight:800;margin-inline-end:8px}
+.auth .wa-inline{font-weight:700}
+.steps .s.act{position:relative;transition:box-shadow .2s,border-color .2s}
+.steps .s.act:hover{box-shadow:0 10px 24px #7e133722;border-color:#e3b9c9}
+.steps .s h3 a{color:inherit;text-decoration:none}
+.steps .s.act h3 a::after{content:"";position:absolute;inset:0}
+.steps .s.act h3 a:focus-visible{outline:3px solid #f2cb05;outline-offset:4px;border-radius:8px}
+.steps-cta{margin-top:22px}
+.faq-wa{margin-top:20px}
