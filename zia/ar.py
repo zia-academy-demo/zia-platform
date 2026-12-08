@@ -93,6 +93,9 @@ Every record now carries the account that made it, so the log below is the recor
 3 levels ||| 3 مستويات
 10 sessions per level ||| 10 حصص في كل مستوى
 One clear roadmap ||| طريق واضح قدامك
+Zia Academy on Facebook ||| أكاديمية زيا على فيسبوك
+Zia Academy on Instagram ||| أكاديمية زيا على إنستجرام
+Zia Academy on Google: location and reviews ||| أكاديمية زيا على جوجل: الموقع والتقييمات
 A 10 to 15 minute Zoom chat confirms your level. ||| مكالمة زوم من 10 لـ 15 دقيقة مع مدرس بتأكد مستواك.
 A group meets exactly %d days a week. ||| المجموعة بتتقابل %d أيام بالظبط في الأسبوع.
 A group meets exactly 2 days a week. ||| المجموعة بتتقابل يومين بالظبط في الأسبوع.
