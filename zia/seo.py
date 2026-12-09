@@ -66,7 +66,7 @@ PAGES = {
     "index": {
         # The owner's own words, given on 2026-12-09. Do not reword: the two languages mirror each other.
         "ar": ("كورسات إنجليزي أوفلاين في المنصورة وأونلاين من أي مكان | Zia Academy",
-               "أكاديمية Zia: كورسات إنجليزي أوفلاين في المنصورة، وأونلاين من اى مكان — للأطفال والمراهقين "
+               "أكاديمية Zia: كورسات إنجليزي أوفلاين في المنصورة، وأونلاين من أي مكان — للأطفال والمراهقين "
                "والكبار، مجموعات صغيرة، واختبار تحديد مستوى مجاني."),
         "en": ("English courses offline in Mansoura and online from anywhere | Zia Academy",
                "Zia Academy: English courses offline in Mansoura and online from anywhere, for kids, teens "
