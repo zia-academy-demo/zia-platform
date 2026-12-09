@@ -9,7 +9,7 @@
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" data-confirm="{{ _('Reset password?') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="reset"><button class="btn">{{ _('Reset password') }}</button></form></div></div>
 
 <div class="stats mini">
-<div class="stat"><span>{{ _('Registered on') }}</span><b class="en" style="font-size:17px">{{ (u.created_at or '')[:10] }}</b></div>
+<div class="stat"><span>{{ _('Registered on') }}</span><b class="en" style="font-size:17px">{{ (u.created_at or '')|dt('%Y-%m-%d') }}</b></div>
 <div class="stat"><span>{{ _('How did you hear about us?') }}</span><b style="font-size:17px">{{ u.hear_about or '—' }}</b></div>
 <div class="stat"><span>{{ _('Customer service agent') }}</span><b style="font-size:17px">{{ who(u.cs_agent) if u.cs_agent else '—' }}</b></div>
 <div class="stat"><span>{{ _('Booked on') }}</span><b class="en" style="font-size:17px">{{ u.booked_at or '—' }}</b></div>
@@ -126,5 +126,5 @@
 
 <div class="two-col"><div class="card"><h3>{{ _('Payments') }}</h3>{% for p in pays %}<div class="li row"><span>{{ money(p.amount) }} EGP · {{ p.paid_at }}{% if p.channel=='placement' %} · {{ _('Placement test fee') }}{% endif %}</span>{{ m.badge(p.status) }}</div>{% else %}<p class="muted">—</p>{% endfor %}</div>
 <div class="card"><h3>{{ _('Follow-ups') }}</h3>{% for f in fups %}<div class="li row"><span>{{ _(f.kind|capitalize) }} · <small class="muted">{{ f.note }}</small></span>{{ m.badge(f.status) }}</div>{% else %}<p class="muted">—</p>{% endfor %}</div></div>
-{% if msgs %}<div class="card"><h3>{{ _('Recent messages') }}</h3>{% for x in msgs %}<div class="li small">{{ x.created_at }} · {{ x.kind }}<div class="muted">{{ x.body }}</div></div>{% endfor %}</div>{% endif %}
+{% if msgs %}<div class="card"><h3>{{ _('Recent messages') }}</h3>{% for x in msgs %}<div class="li small">{{ x.created_at|dt }} · {{ x.kind }}<div class="muted">{{ x.body }}</div></div>{% endfor %}</div>{% endif %}
 {% endblock %}

@@ -5,6 +5,6 @@
 {% for o in o2o %}<div class="li row"><span><b>{{ _('Meeting') }} {{ o.slot }}</b> · {{ _('after lecture') }} {{ o.lecture_number }} · {{ o.date }} {{ o.start_time }}{% if o.tname %} · {{ o.tname }}{% endif %}</span><span class="grow"></span>{{ m.badge(o.status) }}</div>
 {% else %}<p class="muted">{{ _('No one-to-one meetings yet.') }}</p>{% endfor %}</div>
 <div class="card"><h3>{{ _('What your instructors wrote') }}</h3>
-{% for n in notes %}<div class="li"><div class="row small"><b>{{ who(n.author_id) }}</b><span class="muted">· {{ n.created_at }}</span></div><div>{{ n.body }}</div>{% if n.video %}<a class="btn small" href="{{ url_for('student_note_video', sid=me.id, nid=n.id) }}" target="_blank" rel="noopener">{{ _('Open the video') }}</a>{% endif %}</div>
+{% for n in notes %}<div class="li"><div class="row small"><b>{{ who(n.author_id) }}</b><span class="muted">· {{ n.created_at|dt }}</span></div><div>{{ n.body }}</div>{% if n.video %}<a class="btn small" href="{{ url_for('student_note_video', sid=me.id, nid=n.id) }}" target="_blank" rel="noopener">{{ _('Open the video') }}</a>{% endif %}</div>
 {% else %}<p class="muted">{{ _('Nothing here yet.') }}</p>{% endfor %}</div>
 {% endblock %}

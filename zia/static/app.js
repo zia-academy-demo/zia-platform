@@ -127,3 +127,16 @@ document.addEventListener('change', function (e) {
     window.open('https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
   });
 })();
+
+// A link can ask for a dialog to open on arrival (?new=1 on the groups page). Inline scripts are
+// blocked by our CSP, so the marker element carries the dialog id and this opens it.
+(function () {
+  function auto() {
+    var m = document.querySelector('[data-autonew]');
+    if (!m) return;
+    var d = document.getElementById(m.getAttribute('data-autonew'));
+    if (d && d.showModal && !d.open) d.showModal();
+  }
+  if (document.readyState === 'complete') setTimeout(auto, 30);
+  else window.addEventListener('load', function () { setTimeout(auto, 30); });
+})();

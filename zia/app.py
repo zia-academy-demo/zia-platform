@@ -6,9 +6,10 @@ import os
 import secrets
 import threading
 import time
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from functools import wraps
 from types import SimpleNamespace
+from zoneinfo import ZoneInfo
 
 import re
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -182,6 +183,22 @@ def register(app):
         if getattr(g, "lang_pinned", False):
             resp.set_cookie("lang", g.lang, max_age=365 * 86400, samesite="Lax")
         return resp
+
+    cairo_tz = ZoneInfo("Africa/Cairo")
+
+    @app.template_filter("dt")
+    def _dt(value, fmt="%Y-%m-%d %H:%M"):
+        """Stored times are UTC; the office reads them in Cairo."""
+        s = str(value or "").strip()
+        if not s:
+            return ""
+        try:
+            d = datetime.fromisoformat(s)
+        except ValueError:
+            return s
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=timezone.utc)
+        return d.astimezone(cairo_tz).strftime(fmt)
 
     @app.context_processor
     def inject():
