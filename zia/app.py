@@ -688,7 +688,7 @@ def register(app):
 
     # ======================= ADMIN (owners and admins) =======================
     def student_rows(search="", level="", status="", ct="", mode="", stage="", course=""):
-        sql = """SELECT u.*, s.level_id, s.status sstatus, s.placement_score, s.course_type, s.mode, s.stage, l.number lnum,
+        sql = """SELECT u.*, s.level_id, s.status sstatus, s.hear_about, s.placement_score, s.course_type, s.mode, s.stage, l.number lnum,
                  (SELECT e.status FROM enrollments e WHERE e.student_id=u.id ORDER BY e.id DESC LIMIT 1) estatus,
                  (SELECT e.id FROM enrollments e WHERE e.student_id=u.id ORDER BY e.id DESC LIMIT 1) eid,
                  (SELECT g.name FROM enrollments e JOIN groups g ON g.id=e.group_id WHERE e.student_id=u.id AND e.status='active' LIMIT 1) gname,
@@ -980,13 +980,13 @@ def register(app):
 
     # students
     @app.route("/admin/students")
-    @need("admin")
+    @need("admin", "ops")
     def admin_students():
         a = request.args
         f = dict(q=a.get("q", ""), level=a.get("level", ""), status=a.get("status", ""), ct=a.get("ct", ""), mode=a.get("mode", ""),
                  stage=a.get("stage", ""), course=a.get("course", ""))
         return render_template("admin/students.html", rows=student_rows(f["q"], f["level"], f["status"], f["ct"], f["mode"], f["stage"], f["course"]),
-                               f=f, levels=q("SELECT * FROM levels ORDER BY number"))
+                               f=f, levels=q("SELECT * FROM levels ORDER BY number"), statuses=C.STATUSES)
 
     @app.route("/admin/students/new", methods=["POST"])
     @need("admin")
@@ -1012,7 +1012,7 @@ def register(app):
         return redirect(url_for("admin_student", sid=uid))
 
     @app.route("/admin/students/<int:sid>")
-    @need("admin")
+    @need("admin", "ops")
     def admin_student(sid):
         db = get_db()
         u = q("""SELECT u.*, s.level_id, s.notes, s.status sstatus, s.placement_score, s.course_type, s.mode, s.format, s.stage,
