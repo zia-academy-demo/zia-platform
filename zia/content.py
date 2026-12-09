@@ -111,5 +111,14 @@ STAGE_TAGS = [("waiting", "waiting", "waiting"), ("deferred", "Deferred", "ال�
               ("relevel", "Re-level", "Re-level"), ("visitor", "Visitor", "Visitor"),
               ("last_level", "Last Level", "Last Level")]
 
+# The student status, in the owner's own five words. This is the only status a student has: the old
+# active / paused / left is gone, and every student who was on one of them was moved to a booking in migration 21.
+STATUSES = (("booking", "Booking", "حجز"), ("visitor", "Visitor", "زائر"), ("refund", "Refund", "استرد"),
+            ("invite", "Invite", "دعوة"), ("free_session", "Free session", "سيشن مجانية"))
+STATUS_KEYS = tuple(k for k, _en, _ar in STATUSES)
+
+# The three words the platform used before the owner's five. Kept only to show a migrated student where he came from.
+OLD_STATUSES = (("active", "Active", "شغال"), ("paused", "Paused", "مؤقتاً"), ("left", "Left", "سابه"))
+
 # Stages: levels are shown grouped under these (same 14 levels).
 STAGES = [("Starter", [1]), ("A1", [2, 3, 4]), ("A2", [5, 6, 7]), ("B1", [8, 9, 10]), ("B2", [11, 12, 13]), ("C1", [14])]

@@ -106,6 +106,37 @@ Hello Zia Academy, I read your article and have a question. ||| أهلاً زي�
 Enter an Egyptian mobile number, like 01012345678. ||| اكتب رقم موبايل مصري، زي 01012345678.
 An Egyptian mobile number, like 01012345678. We use it to contact you. ||| رقم موبايل مصري، زي 01012345678. هنكلمك عليه.
 Email (optional) ||| الإيميل (اختياري)
+How did you hear about us? ||| عرفنا منين؟
+A friend, Facebook, Google... ||| صاحبك، فيسبوك، جوجل...
+Tell us how you heard about us. ||| قولنا عرفت عننا منين.
+Customer service agent ||| موظف خدمة العملاء
+Registered on ||| مسجل من
+The booking ||| الحجز
+The offer ||| العرض
+No offer ||| من غير عرض
+The level booked ||| المستوى المحجوز
+Booked by ||| الحجز اتم على إيد
+Booked on ||| تاريخ الحجز
+Save the booking ||| احفظ الحجز
+The booking was saved. ||| الحجز اتحفظ.
+The contract ||| العقد
+He read the contract and signed it ||| الطالب قرأ العقد ووقّعه
+Signed ||| موقّع
+Not signed yet ||| لسه موقّعش
+Record the signature ||| سجل التوقيع
+Signed on ||| اتوقّع في
+Recorded by ||| سجله
+The contract was recorded. ||| العقد اتسجل.
+The placement test was free ||| اختبار تحديد المستوى كان مجاني
+The placement test was paid ||| اختبار تحديد المستوى كان بفلوس
+Stays a separate payment ||| بتفضل دفعة لوحدها
+A note cannot be edited or deleted once it is written. Only the owner can delete one. ||| الملاحظة مينفعش تتعدل ولا تتحذف بعد ما تتكتب. الحذف للمالك بس.
+Delete ||| امسح
+Delete this note? ||| تمسح الملاحظة دي؟
+The note was deleted. ||| الملاحظة اتمسحت.
+No group for this level yet ||| مفيش جروب للمستوى ده لسه
+Open a new group for this level ||| افتح جروب جديد للمستوى ده
+The status in the old system ||| الحالة في النظام القديم
 At least 8 characters. ||| 8 حروف أو أرقام على الأقل.
 The test has 5 short parts: grammar, vocabulary, reading, listening and writing. ||| الاختبار 5 أجزاء قصيرة: قواعد، مفردات، قراءة، استماع، وكتابة.
 After the test you see your suggested level. The academy then contacts you for a short chat with an instructor, and you join a group. ||| بعد الاختبار بتشوف مستواك المقترح، وبعدها الأكاديمية بتكلمك لمحادثة قصيرة مع مدرس، وبعدها بتنضم لمجموعة.
@@ -724,6 +755,7 @@ Send ||| ابعت
 Message sent. ||| الرسالة اتبعتت.
 Message from your instructor %s: ||| رسالة من المدرس %s:
 Instructors ||| المدرسين
+Teacher supervision ||| إشراف مدرسين
 Choose an instructor ||| اختار مدرس
 Number of groups ||| عدد الجروبات
 Session number ||| رقم الحصة

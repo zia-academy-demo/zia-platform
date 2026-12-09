@@ -4,6 +4,7 @@ from io import BytesIO
 
 from flask import abort, g, render_template, request, send_file
 
+from . import content as C
 from . import services as S
 from . import xlsx
 from .db import get_db, q
@@ -18,6 +19,7 @@ GRP_AR = {"forming": "بيتكون", "active": "شغال", "completed": "خلص"
 SES_AR = {"scheduled": "قادمة", "held": "اتعملت", "cancelled": "ملغية"}
 PAY_AR = {"pending": "مستني المراجعة", "approved": "مقبول", "rejected": "مرفوض"}
 KIND_AR = {"lecture": "محاضرة", "exam": "امتحان المستوى"}
+STATUS_AR = {k: ar for k, _en, ar in C.STATUSES}
 MODE_AR = {"online": "أونلاين", "offline": "أوفلاين"}
 YES = lambda v: "نعم" if v else "لا"
 
@@ -39,7 +41,7 @@ def sheet_list(db):
     """Every sheet of the workbook, in order: (name, headers, rows)."""
     s = []
 
-    rows = q("""SELECT u.name, u.phone, u.email, l.number lnum, g.name gname, t.name tname, g.mode, e.status estatus,
+    rows = q("""SELECT u.name, u.phone, u.email, l.number lnum, g.name gname, t.name tname, g.mode, e.status estatus, st.status sstatus, st.hear_about,
                        st.placement_score, st.stage, e.created_at, st.notes,
                        (SELECT COUNT(*) FROM attendance a WHERE a.student_id=u.id) marks,
                        (SELECT COUNT(*) FROM attendance a WHERE a.student_id=u.id AND a.status IN ('present','late')) present
@@ -50,10 +52,10 @@ def sheet_list(db):
                 LEFT JOIN groups g ON g.id=e.group_id
                 LEFT JOIN users t ON t.id=g.teacher_id
                 WHERE u.role='student' ORDER BY u.name""", db=db)
-    s.append(("الطلاب", ["الاسم", "الموبايل", "الإيميل", "المستوى", "المجموعة", "الإنستراكتور", "النظام", "حالة التسجيل",
+    s.append(("الطلاب", ["الاسم", "الموبايل", "الإيميل", "المستوى", "المجموعة", "الإنستراكتور", "النظام", "حالة التسجيل", "حالة الطالب", "عرفنا منين",
                         "درجة تحديد المستوى", "المرحلة", "تاريخ التسجيل", "ملاحظات", "مرات تسجيل الحضور", "مرات الحضور"],
               [[r["name"], r["phone"], r["email"], ("مستوى %s" % r["lnum"]) if r["lnum"] else "", r["gname"], r["tname"],
-                MODE_AR.get(r["mode"], r["mode"] or ""), ENR_AR.get(r["estatus"], r["estatus"] or ""), r["placement_score"],
+                MODE_AR.get(r["mode"], r["mode"] or ""), ENR_AR.get(r["estatus"], r["estatus"] or ""), STATUS_AR.get(r["sstatus"], r["sstatus"] or ""), r["hear_about"] or "", r["placement_score"],
                 r["stage"] or "", _dt(r["created_at"]), r["notes"], r["marks"], r["present"]] for r in rows]))
 
     rows = q("""SELECT u.name, u.email, u.phone, u.active,

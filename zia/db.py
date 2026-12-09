@@ -1,9 +1,10 @@
 """SQLite helpers and schema for Zia Academy."""
 import os
+import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 20
+SCHEMA_VERSION = 21
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -20,7 +21,10 @@ CREATE TABLE IF NOT EXISTS levels(
 CREATE TABLE IF NOT EXISTS students(
   user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
   level_id INTEGER REFERENCES levels(id), placement_score INTEGER, notes TEXT DEFAULT '',
-  status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','paused','left')),
+  status TEXT NOT NULL DEFAULT 'booking' CHECK(status IN ('booking','visitor','refund','invite','free_session')),
+  status_prev TEXT DEFAULT '', hear_about TEXT DEFAULT '', cs_agent INTEGER REFERENCES users(id),
+  booked_at TEXT DEFAULT '', contract_signed INTEGER NOT NULL DEFAULT 0, contract_at TEXT DEFAULT '',
+  contract_by INTEGER REFERENCES users(id),
   course_type TEXT NOT NULL DEFAULT 'general', mode TEXT NOT NULL DEFAULT 'online', format TEXT NOT NULL DEFAULT 'group',
   stage TEXT NOT NULL DEFAULT 'registered' CHECK(stage IN ('registered','tested','interviewed','placed')),
   interview_when TEXT DEFAULT '', interview_notes TEXT DEFAULT '', interview_level_id INTEGER REFERENCES levels(id));
@@ -247,6 +251,8 @@ def init_schema(db):
         _migrate_19(db)
     if ver < 20:
         _migrate_20(db)
+    if ver < 21:
+        _migrate_21(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -272,6 +278,52 @@ def _create_indexes(db):
     """Indexes for the columns the screens filter and join on. Created after the migrations, because some of the
     tables they cover are added by a migration rather than by the base schema."""
     db.executescript(INDEXES)
+
+
+def _migrate_21(db):
+    """Schema 21: the status the academy actually uses (booking, visitor, refund, invite, a free session) in place of
+    active/paused/left, plus what the record needs to show about the booking: how he heard about us, the customer
+    service agent who took the booking, the contract he signed, and the offer he was sold. Every student who was on an
+    old value moves to a booking and keeps his old word in status_prev, so nothing is lost and the office can move him
+    to another of the five from the students list."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(students)")]
+    for col, ddl in (("status_prev", "TEXT DEFAULT ''"), ("hear_about", "TEXT DEFAULT ''"), ("cs_agent", "INTEGER"),
+                     ("booked_at", "TEXT DEFAULT ''"), ("contract_signed", "INTEGER NOT NULL DEFAULT 0"),
+                     ("contract_at", "TEXT DEFAULT ''"), ("contract_by", "INTEGER")):
+        if col not in cols:
+            db.execute("ALTER TABLE students ADD COLUMN %s %s" % (col, ddl))
+    # the status column carries a CHECK on the old three words, and SQLite cannot alter a CHECK: rebuild the table
+    sql = db.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='students'").fetchone()[0]
+    if "'booking'" not in sql:
+        db.commit()
+        db.execute("PRAGMA foreign_keys=OFF")
+        new = sql.replace("CREATE TABLE students", "CREATE TABLE students_new", 1)
+        new = re.sub(r"CHECK\s*\(status IN\s*\([^)]*\)\)",
+                     "CHECK(status IN ('booking','visitor','refund','invite','free_session'))", new, count=1)
+        new = new.replace("DEFAULT 'active'", "DEFAULT 'booking'")
+        db.executescript(new + ";")
+        names = [r[1] for r in db.execute("PRAGMA table_info(students)")]
+        cols_now = ", ".join('"%s"' % c for c in names)
+        # an old word becomes a booking and is kept beside him in status_prev, so nothing is lost and the office can
+        # move him to another of the five from the students list
+        pick = []
+        for c in names:
+            if c == "status":
+                pick.append("CASE WHEN status IN ('active','paused','left') THEN 'booking' ELSE status END")
+            elif c == "status_prev":
+                pick.append("CASE WHEN status IN ('active','paused','left') THEN status ELSE COALESCE(status_prev,'') END")
+            else:
+                pick.append('"%s"' % c)
+        db.execute("INSERT INTO students_new (%s) SELECT %s FROM students" % (cols_now, ", ".join(pick)))
+        db.execute("DROP TABLE students")
+        db.execute("ALTER TABLE students_new RENAME TO students")
+        db.commit()
+        db.execute("PRAGMA foreign_keys=ON")
+
+    ecols = [r[1] for r in db.execute("PRAGMA table_info(enrollments)")]
+    if "offer_id" not in ecols:
+        db.execute("ALTER TABLE enrollments ADD COLUMN offer_id INTEGER REFERENCES offers(id)")
+    db.commit()
 
 
 def _migrate_20(db):

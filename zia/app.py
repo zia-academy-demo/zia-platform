@@ -23,6 +23,7 @@ from . import content as C
 from . import seed
 from . import seo
 from .articles import ARTICLES
+from . import prices as PR
 from . import services as S
 from . import zoom
 from .db import audit, close_db, connect, ex, get_db, get_setting, init_schema, q, set_setting
@@ -482,6 +483,8 @@ def register(app):
                 err = "Enter your name."
             elif not re.fullmatch(r"01[0125][0-9]{8}", phone):
                 err = "Enter an Egyptian mobile number, like 01012345678."
+            elif not clean(f.get("hear_about"), 120):
+                err = "Tell us how you heard about us."
             elif email and ("@" not in email or "." not in email.split("@")[-1]):
                 err = "Enter a valid email."
             elif len(pw) < 8:
@@ -502,8 +505,8 @@ def register(app):
             ex("INSERT INTO login_attempts(email,ip) VALUES('register',?)", (request.remote_addr or "",))
             uid = ex("INSERT INTO users(name,email,phone,role,password_hash,lang) VALUES(?,?,?,?,?,?)",
                      (name, email or None, phone, "student", generate_password_hash(pw), g.lang))
-            ex("INSERT INTO students(user_id,course_type,mode,format) VALUES(?,?,?,?)",
-               (uid, ct, mode, "private" if f.get("format") == "private" else "group"))
+            ex("INSERT INTO students(user_id,course_type,mode,format,hear_about) VALUES(?,?,?,?,?)",
+               (uid, ct, mode, "private" if f.get("format") == "private" else "group", clean(f.get("hear_about"), 120)))
             S.notify_staff(get_db(), "registered", "New client registered: %s (%s).", args=(name, phone or email),
                            link="/admin/students/%d" % uid, dedupe="reg-u%d" % uid, admins_first=True)
             audit(uid, "registered")
@@ -941,7 +944,7 @@ def register(app):
         sql = """SELECT u.id, u.name, u.phone, s.stage_tag, s.stage_tag_level, s.stage_tag_note, s.stage_tag_at,
                         s.stage_tag_by, s.status sstatus, l.number lnum
                  FROM users u JOIN students s ON s.user_id=u.id LEFT JOIN levels l ON l.id=s.level_id
-                 WHERE s.status!='left'"""
+                 WHERE 1=1"""
         args = []
         if tag == "none":
             sql += " AND COALESCE(s.stage_tag,'')=''"
@@ -997,7 +1000,8 @@ def register(app):
         db = get_db()
         u = q("""SELECT u.*, s.level_id, s.notes, s.status sstatus, s.placement_score, s.course_type, s.mode, s.format, s.stage,
                  s.interview_when, s.interview_notes, s.interview_level_id, s.stage_tag, s.stage_tag_level, s.stage_tag_note,
-                 s.stage_tag_at, s.stage_tag_by, l.number lnum FROM users u JOIN students s ON s.user_id=u.id
+                 s.stage_tag_at, s.stage_tag_by, s.hear_about, s.status_prev, s.cs_agent, s.booked_at,
+                 s.contract_signed, s.contract_at, s.contract_by, l.number lnum FROM users u JOIN students s ON s.user_id=u.id
                  LEFT JOIN levels l ON l.id=s.level_id WHERE u.id=?""", (sid,), one=True)
         if not u:
             abort(404)
@@ -1026,7 +1030,14 @@ def register(app):
                                refunds=q("""SELECT r.*, u.name uname FROM refunds r LEFT JOIN users u ON u.id=r.by_user
                                             WHERE r.student_id=? ORDER BY r.id DESC""", (sid,)),
                                credit=S.credit_balance(get_db(), sid),
-                               can_note=True, is_admin=True, next_url=request.path, stage_tags=C.STAGE_TAGS)
+                               can_note=True, is_admin=True, next_url=request.path, stage_tags=C.STAGE_TAGS,
+                               offers=q("SELECT * FROM offers WHERE active=1 ORDER BY label"),
+                               staff_list=q("""SELECT id, name, role FROM users WHERE active=1 AND role IN
+                                               ('owner','admin','management','ops','supervisor') ORDER BY name"""),
+                               fee=PR.current(get_db(), "placement") or 0,
+                               pfee=q("SELECT * FROM payments WHERE student_id=? AND channel='placement' ORDER BY id DESC",
+                                      (sid,), one=True),
+                               statuses=C.STATUSES, old_statuses=C.OLD_STATUSES)
 
     @app.route("/admin/stages")
     @need("admin", "management", "ops")
@@ -1036,7 +1047,7 @@ def register(app):
         for k, _en, _ar in C.STAGE_TAGS:
             counts[k] = 0
         for r in q("""SELECT COALESCE(s.stage_tag,'') t, COUNT(*) c FROM users u JOIN students s ON s.user_id=u.id
-                      WHERE s.status!='left' GROUP BY 1"""):
+                      GROUP BY 1"""):
             counts[r["t"] or "none"] = r["c"]
             counts["all"] += r["c"]
         return render_template("admin/stages.html", rows=student_stage_rows(tag), tag=tag, counts=counts,
@@ -1097,6 +1108,26 @@ def register(app):
             except ValueError as e:
                 get_db().rollback()
                 flash_(tr(g.lang, str(e)), "err")
+        elif a == "booking":
+            oid = to_int(f.get("offer_id"))
+            lv = to_int(f.get("level_id"))
+            cs = to_int(f.get("cs_agent"))
+            ex("UPDATE students SET cs_agent=?, booked_at=? WHERE user_id=?",
+               (cs or None, clean(f.get("booked_at"), 20), sid))
+            for e in q("SELECT id FROM enrollments WHERE student_id=? ORDER BY id DESC LIMIT 1", (sid,)):
+                ex("UPDATE enrollments SET offer_id=? WHERE id=?", (oid or None, e["id"]))
+            if lv and q("SELECT 1 FROM levels WHERE id=?", (lv,), one=True):
+                ex("UPDATE students SET level_id=? WHERE user_id=?", (lv, sid))
+            audit(g.user["id"], "booking", "%s offer=%s level=%s cs=%s" % (sid, oid, lv, cs))
+            commit()
+            flash_(tr(g.lang, "The booking was saved."))
+        elif a == "contract":
+            signed = 1 if f.get("signed") == "1" else 0
+            ex("UPDATE students SET contract_signed=?, contract_at=?, contract_by=? WHERE user_id=?",
+               (signed, clean(f.get("contract_at"), 20) if signed else "", g.user["id"] if signed else None, sid))
+            audit(g.user["id"], "contract", "%s signed=%s" % (sid, signed))
+            commit()
+            flash_(tr(g.lang, "The contract was recorded."))
         elif a == "enroll":
             lv = to_int(f.get("level_id"))
             if q("SELECT 1 FROM levels WHERE id=?", (lv,), one=True):
@@ -1113,13 +1144,10 @@ def register(app):
             elif (email and q("SELECT 1 FROM users WHERE email=? AND id!=?", (email, sid), one=True)) or (phone and q("SELECT 1 FROM users WHERE phone=? AND id!=?", (phone, sid), one=True)):
                 flash_(tr(g.lang, "This email or phone is already used."), "err")
             else:
-                ex("UPDATE users SET name=?, phone=?, email=?, active=? WHERE id=?", (name, phone, email or None, 0 if f.get("status") == "left" else 1, sid))
-                st = f.get("status") if f.get("status") in ("active", "paused", "left") else "active"
+                ex("UPDATE users SET name=?, phone=?, email=? WHERE id=?", (name, phone, email or None, sid))
+                st = f.get("status") if f.get("status") in C.STATUS_KEYS else "booking"
                 ex("UPDATE students SET notes=?, status=?, course_type=?, mode=? WHERE user_id=?",
                    (clean(f.get("notes"), 1000), st, ct if ct in C.CT_KEYS else "general", mode if mode in C.MODES else "online", sid))
-                if st == "left":
-                    for e in q("SELECT id FROM enrollments WHERE student_id=? AND status IN ('active','waitlist','pending_payment')", (sid,)):
-                        S.drop_enrollment(get_db(), e["id"])
                 commit()
                 flash_(tr(g.lang, "Saved."))
         return redirect(url_for("admin_student", sid=sid))
@@ -1253,10 +1281,11 @@ def register(app):
             for r in q("""SELECT p.*, u.name, l.number lnum FROM payments p JOIN users u ON u.id=p.student_id
                           LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id ORDER BY p.paid_at"""):
                 w.writerow([r["id"], r["name"], r["lnum"], r["amount"], r["method"], r["status"], r["paid_at"], r["reference"]])
-        elif what == "students" and g.user["role"] == "admin":
+        elif what == "students" and g.user["role"] in ("admin", "owner", "management"):
             w.writerow(["id", "name", "phone", "email", "level", "status"])
             for r in student_rows():
-                w.writerow([r["id"], r["name"], r["phone"], r["email"], r["lnum"], r["sstatus"]])
+                st_ar = {k: ar for k, _en, ar in C.STATUSES}
+                w.writerow([r["id"], r["name"], r["phone"], r["email"], r["lnum"], st_ar.get(r["sstatus"], r["sstatus"])])
         else:
             abort(404)
         return Response("\ufeff" + out.getvalue(), mimetype="text/csv",
@@ -1743,6 +1772,19 @@ def register(app):
             commit()
             flash_(tr(g.lang, "Saved."))
         return redirect(request.form.get("next") or url_for("index"))
+
+    @app.route("/admin/students/<int:sid>/notes/<int:nid>/delete", methods=["POST"])
+    @need("owner")
+    def student_note_delete(sid, nid):
+        """A note is a record: nobody edits or deletes one after it is written, and the owner alone may remove one.
+        The permission is checked here on the server, not by hiding the button."""
+        if not q("SELECT 1 FROM student_notes WHERE id=? AND student_id=?", (nid, sid), one=True):
+            abort(404)
+        ex("DELETE FROM student_notes WHERE id=?", (nid,))
+        audit(g.user["id"], "note_delete", "%d:%d" % (sid, nid))
+        commit()
+        flash_(tr(g.lang, "The note was deleted."))
+        return redirect(url_for("admin_student", sid=sid))
 
     @app.route("/students/<int:sid>/note/<int:nid>/video")
     @need("teacher", "admin", "management", "student")

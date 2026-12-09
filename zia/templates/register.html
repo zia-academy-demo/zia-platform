@@ -4,6 +4,7 @@
 <form method="post" class="stack">{{ m.csrf_in() }}
 <label>{{ _('Full name') }}<input name="name" required value="{{ form.get('name','') }}" autocomplete="name"></label>
 <label>{{ _('Phone number') }}<input name="phone" type="tel" inputmode="tel" required pattern="(\+?20|0)?1[0125][0-9]{8}" value="{{ form.get('phone','') }}" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" aria-describedby="ph-h"></label><p class="hint" id="ph-h">{{ _('An Egyptian mobile number, like 01012345678. We use it to contact you.') }}</p>
+<label>{{ _('How did you hear about us?') }}<input name="hear_about" required maxlength="80" value="{{ form.get('hear_about','') }}" placeholder="{{ _('A friend, Facebook, Google...') }}"></label>
 <label>{{ _('Email (optional)') }}<input name="email" type="email" value="{{ form.get('email','') }}" autocomplete="email" dir="ltr"></label>
 <label>{{ _('Course type') }}<select name="course_type">{% for k,en,ar in course_types %}<option value="{{ k }}" {{ 'selected' if form.get('course_type')==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select></label>
 <div><div class="lbl" id="mode-l">{{ _('How do you want to study?') }}</div><div class="seg2" role="radiogroup" aria-labelledby="mode-l">
