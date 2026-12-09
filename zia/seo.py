@@ -68,7 +68,7 @@ PAGES = {
         "ar": ("كورسات إنجليزي أوفلاين في المنصورة وأونلاين من أي مكان | Zia Academy",
                "أكاديمية Zia: كورسات إنجليزي أوفلاين في المنصورة، وأونلاين من أي مكان — للأطفال والمراهقين "
                "والكبار، مجموعات صغيرة، واختبار تحديد مستوى مجاني."),
-        "en": ("English courses offline in Mansoura and online from anywhere | Zia Academy",
+        "en": ("English courses offline in Mansoura and online from anywhere",
                "Zia Academy: English courses offline in Mansoura and online from anywhere, for kids, teens "
                "and adults, small groups, and a free placement test."),
     },
