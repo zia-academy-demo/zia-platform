@@ -27,11 +27,11 @@ LOGO = SITE + "/static/logo.png"
 OG_IMAGE = SITE + "/static/og-image.png"
 PHONE_E164 = "+201558082392"          # fallback: the number published in the site footer, in international form
 
-# The academy's address, as the owner gave it. Kept in Arabic for both languages: it is the
+# The academy's address, as the owner gave it, then corrected on 2026-12-09 to add الزعفران. Kept in Arabic for both languages: it is the
 # address the map listing will match, and Egypt addresses are written that way.
 ADDRESS = {
     "@type": "PostalAddress",
-    "streetAddress": "1 شارع المستشارين ـ خلف مطعم ماكدونالدز ـ حى الجامعة ـ المنصورة ـ الدقهلية",
+    "streetAddress": "1 شارع المستشارين - خلف مطعم ماكدونالدز - الزعفران - حى الجامعة - المنصورة - الدقهلية",
     "addressLocality": "المنصورة",
     "addressRegion": "الدقهلية",
     "postalCode": "35516",
