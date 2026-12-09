@@ -64,12 +64,13 @@ PUBLISHED = "2026-12-07"          # the day the articles section went live
 
 PAGES = {
     "index": {
-        "ar": ("كورسات إنجليزي في المنصورة وأونلاين | Zia Academy",
-               "أكاديمية Zia لتعليم الإنجليزية في المنصورة وأونلاين: كورسات للأطفال والمراهقين والكبار، "
-               "مجموعات صغيرة، مدرسون محترفون، واختبار تحديد مستوى مجاني."),
-        "en": ("English courses in Mansoura and online | Zia Academy",
-               "Zia Academy teaches English in Mansoura and online: courses for kids, teens and adults, "
-               "small groups, experienced instructors and a free placement test."),
+        # The owner's own words, given on 2026-12-09. Do not reword: the two languages mirror each other.
+        "ar": ("كورسات إنجليزي أوفلاين في المنصورة وأونلاين من أي مكان | Zia Academy",
+               "أكاديمية Zia: كورسات إنجليزي أوفلاين في المنصورة، وأونلاين من اى مكان — للأطفال والمراهقين "
+               "والكبار، مجموعات صغيرة، واختبار تحديد مستوى مجاني."),
+        "en": ("English courses offline in Mansoura and online from anywhere | Zia Academy",
+               "Zia Academy: English courses offline in Mansoura and online from anywhere, for kids, teens "
+               "and adults, small groups, and a free placement test."),
     },
     "register_student": {
         "ar": ("سجّل وابدأ اختبار تحديد المستوى المجاني | Zia Academy",
