@@ -33,7 +33,7 @@ ENR_AR = {"pending_payment": "مستني الدفع", "waitlist": "قائمة ا
 GRP_AR = {"forming": "بيتكون", "active": "شغال", "completed": "خلص", "cancelled": "ملغي"}
 SES_AR = {"scheduled": "قادمة", "held": "اتعملت", "cancelled": "ملغية"}
 PAY_AR = {"pending": "مستني المراجعة", "approved": "مقبول", "rejected": "مرفوض"}
-KIND_AR = {"lecture": "محاضرة", "exam": "امتحان المستوى"}
+KIND_AR = {"lecture": "محاضرة", "exam": "امتحان نهائي"}
 STATUS_AR = {k: ar for k, _en, ar in C.STATUSES}
 MODE_AR = {"online": "أونلاين", "offline": "أوفلاين — فرع المنصورة"}
 YES = lambda v: "نعم" if v else "لا"
@@ -152,7 +152,7 @@ def sheet_list(db):
     rows = q("""SELECT a.submitted_at, g.name gname, s.number, u.name sname, a.score, a.max_score, a.needs_review, a.manual_score
                 FROM exam_attempts a JOIN sessions s ON s.id=a.session_id JOIN groups g ON g.id=s.group_id
                 JOIN users u ON u.id=a.student_id ORDER BY a.submitted_at DESC""", db=db)
-    s.append(("امتحانات المستوى", ["وقت التسليم", "المجموعة", "رقم المحاضرة", "الطالب", "الدرجة", "من", "محتاج مراجعة", "درجة يدوية"],
+    s.append(("الامتحانات النهائية", ["وقت التسليم", "المجموعة", "رقم المحاضرة", "الطالب", "الدرجة", "من", "محتاج مراجعة", "درجة يدوية"],
               [[_dt(r["submitted_at"]), r["gname"], r["number"], r["sname"], r["score"], r["max_score"],
                 YES(r["needs_review"]), r["manual_score"]] for r in rows]))
 

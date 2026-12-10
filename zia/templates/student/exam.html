@@ -1,4 +1,4 @@
-{% extends 'base.html' %}{% block body %}<h1>{{ _('Level exam') }} · {{ lvl(g_.lnum) }}</h1>
+{% extends 'base.html' %}{% block body %}<h1>{{ _('Final Exam') }} · {{ lvl(g_.lnum) }}</h1>
 {% if not exam %}<div class="card"><p class="muted">{{ _('The exam is not open yet. You will get a notification when it starts.') }}</p></div>
 {% elif done %}<div class="card"><p>{{ _('Your exam was submitted. Your instructor will share the result.') }}</p><a class="btn" href="{{ url_for('student_course') }}">{{ _('Back') }}</a></div>
 {% else %}<p class="muted">{{ exam.instructions }}</p>

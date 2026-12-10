@@ -311,7 +311,7 @@ Enter your name and a valid phone number. ||| اكتب اسمك ورقم تلي�
 Essay ||| المقال
 Essay review note ||| ملاحظة على المقال
 Every course type is available as a group or as private sessions. ||| كل نوع كورس متاح جروب أو برايفت.
-Every level is 10 sessions. The 10th session is the level exam. ||| كل مستوى 10 حصص. الحصة العاشرة هي امتحان المستوى.
+Every level is 10 sessions. The 10th session is the final exam. ||| كل مستوى 10 حصص. الحصة العاشرة هي الامتحان النهائي.
 Excused ||| بعذر
 Exam sent ||| الامتحان اتبعت
 Export payments ||| تصدير المدفوعات
@@ -332,7 +332,7 @@ Format ||| النظام
 Forming ||| بتتكوّن
 forming ||| بتتكوّن
 Free placement test ||| اختبار تحديد مستوى مجاني
-From Starter to C1. Each level is 10 sessions, and the 10th is your level exam. ||| من Starter لحد C1. كل مستوى 10 حصص، والعاشرة هي امتحان المستوى.
+From Starter to C1. Each level is 10 sessions, and the 10th is your final exam. ||| من Starter لحد C1. كل مستوى 10 حصص، والعاشرة هي الامتحان النهائي.
 From registration to your first class ||| من التسجيل لحد أول حصة
 Full name ||| الاسم بالكامل
 Get ready for the world. ||| جهّز نفسك للعالم.
@@ -379,7 +379,7 @@ Lectures ||| المحاضرات
 Lectures attended ||| المحاضرات اللي حضرتها
 Left ||| سابوا
 Level ||| المستوى
-Level exam ||| امتحان المستوى
+Final Exam ||| امتحان نهائي
 Level exam with oral ||| امتحان مستوى فيه شفوي
 Level reported by the instructor ||| المستوى اللي قاله المدرس
 Levels ||| المستويات
@@ -643,7 +643,7 @@ This email is already used. ||| الإيميل ده مستخدم قبل كده.
 This email or phone is already used. ||| الإيميل أو التليفون ده مستخدم قبل كده.
 This level has no exam questions yet. Add them under Levels > Exam. ||| المستوى ده لسه مفيهوش أسئلة امتحان. ضيفها من المستويات > الامتحان.
 This phone number is already registered. Sign in instead. ||| الرقم ده مسجل قبل كده. ادخل بيه.
-This session is not the level exam. ||| الحصة دي مش امتحان المستوى.
+This session is not the final exam. ||| الحصة دي مش الامتحان النهائي.
 This student is already in the group. ||| الطالب ده في المجموعة أصلًا.
 Time ||| الوقت
 Title ||| العنوان
@@ -690,7 +690,7 @@ Your class is live ||| حصتك شغالة دلوقتي
 Your essay is reviewed by an instructor. It is not scored by the computer. ||| المقال بيراجعه مدرس. الكمبيوتر مابيصححوش.
 Your exam was submitted. Your instructor will share the result. ||| الامتحان اتسلّم. المدرس هيعرّفك النتيجة.
 Your group ||| مجموعتك
-Your level exam is open ||| امتحان مستواك اتفتح
+Your final exam is open ||| امتحانك النهائي اتفتح
 Your path ||| طريقك
 Levels from the first step to mastery ||| مستويات من أول خطوة للاحتراف
 Your payment is not confirmed yet. ||| الدفع بتاعك لسه ماتأكدش.
@@ -732,8 +732,8 @@ We missed you in %s (session %s). Is everything okay? Please tell your instructo
  Join: %s ||| ، اللينك: %s
 Reminder: %s is tomorrow at %s (%s). ||| تذكير: %s بكرة الساعة %s (%s).
 Your class %s is starting now. Join here: %s ||| حصتك %s بتبدأ دلوقتي. ادخل من هنا: %s
-Your level exam for %s is open. Solve it now. ||| امتحان مستواك في %s اتفتح. حلّه دلوقتي.
-%s submitted the level exam (%s). ||| %s سلّم امتحان المستوى (%s).
+Your final exam for %s is open. Solve it now. ||| امتحانك النهائي في %s اتفتح. حلّه دلوقتي.
+%s submitted the final exam (%s). ||| %s سلّم الامتحان النهائي (%s).
 %s finished the placement test: level %s (%s/%s). ||| %s خلّص اختبار تحديد المستوى: المستوى %s (%s/%s).
 New client registered: %s (%s). ||| عميل جديد سجّل: %s (%s).
 New material in %s: %s ||| مادة جديدة في %s: %s
@@ -1125,7 +1125,6 @@ No notes yet. ||| مفيش ملاحظات لسه.
 Back ||| رجوع
 Their activity ||| نشاطه
 Capacity ||| السعة
-Level exam ||| امتحان المستوى
 Attendance and grades ||| الحضور والدرجات
 Marks ||| التسجيلات
 Quiz points ||| درجات الكويز
