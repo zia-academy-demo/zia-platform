@@ -4,7 +4,7 @@
 <div class="stats mini">
 <div class="stat"><span>{{ _('Total groups worked on') }}</span><b>{{ hist.total }}</b><small>{{ _('Since the beginning') }}</small></div>
 <div class="stat"><span>{{ _('Groups running now') }}</span><b>{{ sel.groups }}</b><small>{{ _('Offline groups') }} {{ sel.off }} · {{ _('Online groups') }} {{ sel.on }}</small></div>
-<div class="stat"><span>{{ _('Period') }}</span><b class="en" style="font-size:16px">{{ hist.first or '—' }}</b><small class="en">{{ _('To') }} {{ hist.last or '' }}</small></div>
+<div class="stat"><span>{{ _('Period') }}</span><b class="en" style="font-size:16px">{{ hist.first or '—' }}</b><small><span>{{ _('To') }}</span> <span class="en" dir="ltr">{{ hist.last or '' }}</span></small></div>
 </div>
 <h4>{{ _('Levels taught') }}</h4>
 <div class="tablewrap"><table><thead><tr><th>{{ _('Level') }}</th><th>{{ _('Number of groups') }}</th></tr></thead><tbody>
