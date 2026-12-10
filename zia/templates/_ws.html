@@ -17,11 +17,20 @@
 {% else %}<p class="muted">{{ _('No students in this group yet.') }}</p>{% endfor %}
 {% if members %}<button class="btn primary">{{ _('Save attendance') }}</button><p class="muted small">{{ _('If a student is marked absent, the admin and the student are notified right away.') }}</p>{% endif %}</form>
 {% if cur and cur.status=='scheduled' and g_.status in ('forming','active') %}
-<h4 style="margin-top:18px">{{ _('Cancel or postpone this session') }}</h4>
-{% if cur.moved_from %}<div class="flash warn">{{ _('This session moved here from %s.')|format(cur.moved_from) }}</div>{% endif %}
+<h4 style="margin-top:18px">{{ _('Hold, defer or compensate this session') }}</h4>
+{% if cur.on_hold %}<div class="flash warn">{{ _('This session is on hold: it is out of the students and the instructor schedule until you defer it or compensate it.') }}</div>{% endif %}
+{% if cur.shift_note == 'compensated' and cur.moved_from %}<div class="flash warn">{{ _('Compensated: moved here from %s.')|format(cur.moved_from) }}</div>{% elif cur.moved_from %}<div class="flash warn">{{ _('This session moved here from %s.')|format(cur.moved_from) }}</div>{% endif %}
+<div class="grid3">
+  <form method="post" action="{{ url_for('session_hold', sid=cur.id) }}">{{ m.csrf_in() }}<button class="btn">{{ _('Put on hold') }}</button></form>
+  {% if cur.on_hold %}<form method="post" action="{{ url_for('session_release', sid=cur.id) }}">{{ m.csrf_in() }}<button class="btn">{{ _('Back to its place') }}</button></form>{% endif %}
+</div>
+<p class="muted small">{{ _('On hold: the lecture belongs to nobody for now. Then choose one of the two:') }}</p>
 <form method="post" action="{{ url_for('session_cancel', sid=cur.id) }}" class="row gap" data-confirm="{{ _('Cancel this session? The lectures after it move one slot, so nobody loses a lecture.') }}">{{ m.csrf_in() }}
-<input name="reason" placeholder="{{ _('Why? (instructor cancelled, postponed…)') }}" maxlength="120"><button class="btn danger">{{ _('Cancel the whole session') }}</button></form>
-<p class="muted small">{{ _('The lecture moves to the next scheduled day and every lecture after it shifts with it. The number of lectures stays the same.') }}</p>
+<input name="reason" placeholder="{{ _('Why? (instructor cancelled, postponed…)') }}" maxlength="120"><button class="btn danger">{{ _('Defer to the next scheduled day') }}</button></form>
+<p class="muted small">{{ _('The lecture moves to the next scheduled day and every lecture after it shifts with it, and the numbering follows. The number of lectures stays the same.') }}</p>
+<form method="post" action="{{ url_for('session_compensate', sid=cur.id) }}" class="row gap">{{ m.csrf_in() }}
+<input type="date" name="date" required><input type="time" name="start_time" required><input type="time" name="end_time" required><button class="btn">{{ _('Compensate at another time') }}</button></form>
+<p class="muted small">{{ _('Compensation: this lecture only is given at the time you pick, then the group goes back to its normal schedule. The numbering does not change.') }}</p>
 <form method="post" action="{{ url_for('session_student_off', sid=cur.id) }}" class="row gap">{{ m.csrf_in() }}
 <select name="student_id">{% for s in members %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select>
 <input name="reason" placeholder="{{ _('Why?') }}" maxlength="120"><button class="btn">{{ _('One student only') }}</button></form>

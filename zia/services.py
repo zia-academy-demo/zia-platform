@@ -153,6 +153,41 @@ def _shift_tail(db, group_id, from_number, first_date, days):
     return moved
 
 
+def hold_session(db, sid, uid):
+    """Takes one session out of everyone's schedule and leaves it there, waiting for the admin to defer it or compensate it."""
+    s = q("SELECT * FROM sessions WHERE id=?", (sid,), one=True, db=db)
+    if not s:
+        raise ValueError("Session not found.")
+    if s["status"] == "held":
+        raise ValueError("This session already happened.")
+    ex("UPDATE sessions SET on_hold=1 WHERE id=?", (sid,), db=db)
+
+
+def release_session(db, sid, uid):
+    s = q("SELECT * FROM sessions WHERE id=?", (sid,), one=True, db=db)
+    if not s:
+        raise ValueError("Session not found.")
+    ex("UPDATE sessions SET on_hold=0 WHERE id=?", (sid,), db=db)
+
+
+def compensate_session(db, sid, date, start_time, end_time, uid):
+    """Gives the lecture once at another time. The order and the numbering do not change: the next lecture stays where it was."""
+    s = q("SELECT * FROM sessions WHERE id=?", (sid,), one=True, db=db)
+    if not s:
+        raise ValueError("Session not found.")
+    if s["status"] == "held":
+        raise ValueError("This session already happened.")
+    if not date or not start_time or not end_time or start_time >= end_time:
+        raise ValueError("Enter a date and a valid time range.")
+    clash = q("""SELECT 1 FROM sessions WHERE group_id=? AND id!=? AND date=? AND status!='cancelled' AND on_hold=0
+                 AND start_time<? AND end_time>?""", (s["group_id"], sid, date, end_time, start_time), one=True, db=db)
+    if clash:
+        raise ValueError("There is another lecture on that date and time.")
+    ex("UPDATE sessions SET date=?, start_time=?, end_time=?, on_hold=0, shift_note='compensated', moved_from=CASE WHEN moved_from='' THEN date ELSE moved_from END WHERE id=?",
+       (date, start_time, end_time, sid), db=db)
+    return {"from": s["date"], "to": date}
+
+
 def cancel_group_session(db, session_id, reason="", user_id=None):
     """The instructor cancels: the lecture moves to the next scheduled day and every lecture after it shifts one slot,
     so the group still takes all of them and the level ends one slot later."""

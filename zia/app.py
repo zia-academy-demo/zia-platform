@@ -2334,6 +2334,49 @@ def register(app):
             flash_(tr(g.lang, str(e)), "err")
         return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
 
+    @app.route("/teacher/session/<int:sid>/hold", methods=["POST"])
+    @need("teacher", "admin")
+    def session_hold(sid):
+        s_, gr = my_session(sid)
+        try:
+            S.hold_session(get_db(), sid, g.user["id"])
+            audit(g.user["id"], "session_held", str(sid))
+            commit()
+            flash_(tr(g.lang, "The session is on hold: it is out of everyone's schedule until you defer it or compensate it."))
+        except ValueError as e:
+            get_db().rollback()
+            flash_(tr(g.lang, str(e)), "err")
+        return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
+
+    @app.route("/teacher/session/<int:sid>/release", methods=["POST"])
+    @need("teacher", "admin")
+    def session_release(sid):
+        s_, gr = my_session(sid)
+        try:
+            S.release_session(get_db(), sid, g.user["id"])
+            audit(g.user["id"], "session_released", str(sid))
+            commit()
+            flash_(tr(g.lang, "The session is back in its place."))
+        except ValueError as e:
+            get_db().rollback()
+            flash_(tr(g.lang, str(e)), "err")
+        return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
+
+    @app.route("/teacher/session/<int:sid>/compensate", methods=["POST"])
+    @need("teacher", "admin")
+    def session_compensate(sid):
+        s_, gr = my_session(sid)
+        f = request.form
+        try:
+            r = S.compensate_session(get_db(), sid, f.get("date", ""), f.get("start_time", ""), f.get("end_time", ""), g.user["id"])
+            audit(g.user["id"], "session_compensated", "%s %s->%s" % (sid, r["from"], r["to"]))
+            commit()
+            flash_(tr(g.lang, "Compensated: this lecture only moved to %s. The rest of the schedule and the numbering stay as they are.") % r["to"])
+        except ValueError as e:
+            get_db().rollback()
+            flash_(tr(g.lang, str(e)), "err")
+        return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
+
     @app.route("/teacher/session/<int:sid>/student-off", methods=["POST"])
     @need("teacher", "admin")
     def session_student_off(sid):
@@ -2440,7 +2483,7 @@ def register(app):
         for i in range(7):
             d = start + timedelta(days=i)
             items = [dict(kind="group", title=r["gname"], start=r["start_time"], end=r["end_time"], mode=r["mode"], gid=r["group_id"]) for r in
-                     q("""SELECT s.*, g.name gname, g.mode FROM sessions s JOIN groups g ON g.id=s.group_id WHERE g.teacher_id=? AND s.date=? AND s.status!='cancelled'""", (g.user["id"], d.isoformat()))]
+                     q("""SELECT s.*, g.name gname, g.mode FROM sessions s JOIN groups g ON g.id=s.group_id WHERE g.teacher_id=? AND s.date=? AND s.status!='cancelled' AND s.on_hold=0""", (g.user["id"], d.isoformat()))]
             items += [dict(kind="trial", title=r["note"] or "", start=r["start_time"], end=r["end_time"], mode=r["mode"], location=r["location"]) for r in
                       q("SELECT * FROM trial_sessions WHERE teacher_id=? AND date=? AND status='scheduled'", (g.user["id"], d.isoformat()))]
             items += [dict(kind="private", title=r["sname"], start=r["start_time"], end=r["end_time"], mode=r["mode"], location=r["location"]) for r in
@@ -2527,7 +2570,7 @@ def register(app):
     def student_schedule():
         sessions = q("""SELECT s.*, g.name gname, g.mode, g.location, t.name tname FROM sessions s JOIN groups g ON g.id=s.group_id
                         JOIN enrollments e ON e.group_id=g.id AND e.student_id=? AND e.status='active' LEFT JOIN users t ON t.id=g.teacher_id
-                        WHERE s.status!='cancelled' ORDER BY s.date""", (g.user["id"],))
+                        WHERE s.status!='cancelled' AND s.on_hold=0 ORDER BY s.date""", (g.user["id"],))
         priv = q("SELECT p.*, t.name tname FROM private_sessions p JOIN users t ON t.id=p.teacher_id WHERE p.student_id=? AND p.status='scheduled' ORDER BY p.date", (g.user["id"],))
         return render_template("student/schedule.html", sessions=sessions, priv=priv)
 

@@ -222,6 +222,21 @@ Cancel ||| إلغاء
 Cancel group ||| إلغاء المجموعة
 Cancel this group? Students go back to the waiting list. ||| تلغي المجموعة دي؟ الطلاب هيرجعوا لقائمة الانتظار.
 Cancel this session? ||| تلغي المحاضرة دي؟
+Hold, defer or compensate this session ||| إيقاف المحاضرة، تأجيلها، أو تعويضها
+Put on hold ||| إيقاف مؤقت
+Back to its place ||| رجوع لمكانها
+Defer to the next scheduled day ||| تأجيل المحاضرة لليوم اللي بعده
+Compensate at another time ||| تعويض المحاضرة في وقت تاني
+On hold: the lecture belongs to nobody for now. Then choose one of the two: ||| وهي موقوفة المحاضرة مش في جدول حد. وبعدين تختار واحد من الاتنين:
+The lecture moves to the next scheduled day and every lecture after it shifts with it, and the numbering follows. The number of lectures stays the same. ||| المحاضرة تتنقل لأقرب يوم في الجدول وكل اللي بعدها يتزحزح معاها، والترقيم بيتظبط عليها. عدد المحاضرات ما بيتغيرش.
+Compensation: this lecture only is given at the time you pick, then the group goes back to its normal schedule. The numbering does not change. ||| التعويض: المحاضرة دي بس بتتعمل في الوقت اللي تختاره، وبعدها المجموعة ترجع لجدولها الطبيعي. الترقيم ما بيتغيرش.
+The session is on hold: it is out of everyone's schedule until you defer it or compensate it. ||| المحاضرة اتحطت على إيقاف مؤقت: خرجت من جدول الكل لحد ما تأجلها أو تعوضها.
+This session is on hold: it is out of the students and the instructor schedule until you defer it or compensate it. ||| المحاضرة دي موقوفة مؤقتاً: خارجة من جدول الطلبة والمدرس لحد ما تأجلها أو تعوضها.
+The session is back in its place. ||| المحاضرة رجعت لمكانها.
+Compensated: this lecture only moved to %s. The rest of the schedule and the numbering stay as they are. ||| اتعوضت: المحاضرة دي بس اتنقلت لـ %s. باقي الجدول والترقيم زي ما هما.
+Compensated: moved here from %s. ||| تعويض: اتنقلت هنا من %s.
+This session already happened. ||| المحاضرة دي اتعملت خلاص.
+There is another lecture on that date and time. ||| فيه محاضرة تانية في نفس اليوم والوقت.
 Cancelled ||| ملغي
 Cannot reschedule: sessions were already held. ||| مينفعش نغيّر المواعيد: فيه حصص اتعملت خلاص.
 Capacity ||| العدد الأقصى

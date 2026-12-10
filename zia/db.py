@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 28
+SCHEMA_VERSION = 29
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS sessions(
   number INTEGER NOT NULL, date TEXT NOT NULL, start_time TEXT NOT NULL, end_time TEXT NOT NULL,
   kind TEXT NOT NULL DEFAULT 'lecture', status TEXT NOT NULL DEFAULT 'scheduled' CHECK(status IN ('scheduled','held','cancelled')),
   join_url TEXT DEFAULT '', start_url TEXT DEFAULT '', started_at TEXT, exam_released_at TEXT,
-  moved_from TEXT DEFAULT '', shift_note TEXT DEFAULT '',
+  moved_from TEXT DEFAULT '', shift_note TEXT DEFAULT '', on_hold INTEGER NOT NULL DEFAULT 0,
   UNIQUE(group_id, number));
 CREATE TABLE IF NOT EXISTS enrollments(
   id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -277,6 +277,8 @@ def init_schema(db):
         _migrate_26(db)
     if ver < 27:
         _migrate_27(db)
+    if ver < 29:
+        _migrate_29(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -302,6 +304,14 @@ def _create_indexes(db):
     """Indexes for the columns the screens filter and join on. Created after the migrations, because some of the
     tables they cover are added by a migration rather than by the base schema."""
     db.executescript(INDEXES)
+
+
+def _migrate_29(db):
+    """Schema 29: a session can be put on hold, then either deferred to the next slot or compensated once."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(sessions)")]
+    if "on_hold" not in cols:
+        db.execute("ALTER TABLE sessions ADD COLUMN on_hold INTEGER NOT NULL DEFAULT 0")
+        db.commit()
 
 
 def _migrate_27(db):
