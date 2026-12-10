@@ -182,22 +182,11 @@ document.addEventListener('change', function (e) {
   paint();
 })();
 
-/* free story library: level tabs, word popovers, spoken audio, story quiz */
+/* free story library: level tabs, word popovers, recorded audio, story quiz */
 (function () {
   var cards = [].slice.call(document.querySelectorAll('.st-card'));
   if (!cards.length) return;
-  var synth = window.speechSynthesis || null;
-
-  function stopSpeech() {
-    if (synth) { try { synth.cancel(); } catch (e) {} }
-    cards.forEach(function (c) {
-      var p = c.querySelector('.st-player'); if (!p) return;
-      var b = p.querySelector('.st-play'); if (b) b.classList.remove('on');
-      var bar = p.querySelector('.st-bar i'); if (bar) bar.style.width = '0';
-      var t = p.querySelector('.st-time');
-      if (t) t.textContent = '0:00 / ' + (p.getAttribute('data-total') || '0:00');
-    });
-  }
+  var players = [];
 
   function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
 
@@ -209,74 +198,58 @@ document.addEventListener('change', function (e) {
         t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
       });
       cards.forEach(function (c) { c.classList.toggle('hide', c.getAttribute('data-lv') !== lv); });
-      stopSpeech();
+      players.forEach(function (a) { try { a.pause(); } catch (e) {} });
     });
   });
-
-  function say(text, rate) {
-    if (!synth || !text) return;
-    try {
-      synth.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-GB'; u.rate = rate || 0.95;
-      synth.speak(u);
-    } catch (e) {}
-  }
 
   cards.forEach(function (card) {
     var pl = card.querySelector('.st-player');
     if (!pl) return;
-    var words = parseInt(pl.getAttribute('data-words'), 10) || 120;
-    var est = words / 150 * 60;
-    var total = fmt(est);
-    pl.setAttribute('data-total', total);
+    var src = pl.getAttribute('data-src');
+    if (!src) return;
     var btn = pl.querySelector('.st-play');
     var time = pl.querySelector('.st-time');
     var bar = pl.querySelector('.st-bar i');
-    var rate = 1, started = 0, timer = null, playing = false;
-    time.textContent = '0:00 / ' + total;
+    var total = pl.getAttribute('data-total') || '0:00';
+    var rate = 1;
+    var audio = new Audio();
+    audio.preload = 'metadata';
+    audio.src = src;
+    players.push(audio);
 
-    function reset() {
-      playing = false;
-      if (timer) { clearInterval(timer); timer = null; }
-      btn.classList.remove('on');
-      bar.style.width = '0';
+    audio.addEventListener('loadedmetadata', function () {
+      if (isFinite(audio.duration) && audio.duration > 0) {
+        total = fmt(audio.duration);
+        time.textContent = '0:00 / ' + total;
+      }
+    });
+    audio.addEventListener('timeupdate', function () {
+      var d = audio.duration;
+      time.textContent = fmt(audio.currentTime) + ' / ' + (isFinite(d) && d > 0 ? fmt(d) : total);
+      bar.style.width = (isFinite(d) && d > 0 ? Math.min(100, audio.currentTime / d * 100) : 0) + '%';
+    });
+    audio.addEventListener('play', function () { btn.classList.add('on'); });
+    audio.addEventListener('pause', function () { btn.classList.remove('on'); });
+    audio.addEventListener('ended', function () {
+      btn.classList.remove('on'); bar.style.width = '0';
       time.textContent = '0:00 / ' + total;
-    }
-    function tick() {
-      var el = (Date.now() - started) / 1000;
-      time.textContent = fmt(el) + ' / ' + total;
-      bar.style.width = Math.min(100, el / est * 100) + '%';
-    }
+    });
     btn.addEventListener('click', function () {
-      if (!synth) { time.textContent = 'المتصفح ده مش بيدعم الصوت'; return; }
-      if (playing) { stopSpeech(); return; }
-      stopSpeech();
-      var passage = card.querySelector('.st-passage');
-      var text = (passage ? passage.innerText : '').replace(/\s+/g, ' ').trim();
-      try {
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = 'en-GB'; u.rate = rate;
-        u.onend = reset; u.onerror = reset;
-        started = Date.now(); playing = true;
-        btn.classList.add('on');
-        timer = setInterval(tick, 250);
-        synth.speak(u);
-      } catch (e) { reset(); }
+      if (audio.paused) {
+        players.forEach(function (a) { if (a !== audio) { try { a.pause(); } catch (e) {} } });
+        audio.playbackRate = rate;
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        audio.pause();
+      }
     });
     pl.querySelectorAll('.st-sp').forEach(function (b) {
       b.addEventListener('click', function () {
         pl.querySelectorAll('.st-sp').forEach(function (x) { x.classList.toggle('on', x === b); });
         rate = parseFloat(b.getAttribute('data-rate')) || 1;
-        if (playing) { stopSpeech(); }
+        audio.playbackRate = rate;
       });
-    });
-  });
-
-  document.querySelectorAll('.st-say').forEach(function (b) {
-    b.addEventListener('click', function (e) {
-      e.stopPropagation();
-      say(b.getAttribute('data-say'), 0.95);
     });
   });
 
@@ -293,9 +266,9 @@ document.addEventListener('change', function (e) {
         pop.innerHTML = '';
         var b = document.createElement('b'); b.textContent = item.querySelector('b').textContent;
         var sp = document.createElement('span'); sp.dir = 'ltr'; sp.textContent = item.querySelector('.st-ipa').textContent;
-        var p = document.createElement('p'); p.textContent = item.querySelector('p').textContent;
+        var p2 = document.createElement('p'); p2.textContent = item.querySelector('p').textContent;
         var x = document.createElement('button'); x.type = 'button'; x.className = 'st-popx'; x.setAttribute('aria-label', 'إغلاق'); x.textContent = '✕';
-        pop.appendChild(b); pop.appendChild(sp); pop.appendChild(p); pop.appendChild(x);
+        pop.appendChild(b); pop.appendChild(sp); pop.appendChild(p2); pop.appendChild(x);
         var r = kw.getBoundingClientRect();
         pop.classList.remove('hide');
         var pw = pop.offsetWidth, ph = pop.offsetHeight;
@@ -305,7 +278,6 @@ document.addEventListener('change', function (e) {
         pop.style.left = left + 'px';
         pop.style.top = (top + window.pageYOffset) + 'px';
         x.addEventListener('click', function () { pop.classList.add('hide'); });
-        say(kw.textContent, 0.95);
       }
       return;
     }

@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% block jsonld %}{% endblock %}
+{% block body %}{{ self.guest() }}{% endblock %}
 {% block guest %}
 <section class="sec pale st-page"><div class="wrap">
 
@@ -30,7 +31,7 @@
     <p class="st-meta"><b class="st-lv">{{ s.level }}</b> <span>{{ s.words }} كلمة · {{ s.minutes }} دقيقة قراية</span></p>
   </div>
 
-  <div class="st-player" data-words="{{ s.words }}">
+  <div class="st-player" data-src="{{ url_for('static', filename=s.audio) }}" data-total="{{ s.dur }}">
     <button type="button" class="st-play" aria-label="اسمع القصة"><span class="st-ico"></span></button>
     <span class="st-alabel">اسمع القصة</span>
     <span class="st-time" dir="ltr">0:00 / {{ s.dur }}</span>
@@ -61,8 +62,17 @@
 </article>
 {% endfor %}
 
+{% if not stories %}
+<div class="st-lock">
+  <span class="st-lockico" aria-hidden="true">🔒</span>
+  <h2>المكتبة للطلاب المسجلين</h2>
+  <p>سجّل حساب مجاني أو ادخل بحسابك، والمكتبة تفتح لك على طول: القصص الثلاثة بمستوياتها، مع التسجيل الصوتي والكلمات المشروحة والتدريب على كل قصة.</p>
+  <div class="st-lockbtns"><a class="btn primary lg" href="{{ url_for('register_student') }}">سجل الآن</a><a class="btn lg" href="{{ url_for('login', next=url_for('stories')) }}">ادخل بحسابك</a></div>
+</div>
+{% else %}
 <div class="st-cta"><div><h2>عايز المكتبة كلها؟</h2><p>قصة جديدة كل يوم مع تسجيلها، من أول مستوى لحد الأعلى.</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">سجل الآن</a></div>
 <p class="st-note">دي معاينة: 3 قصص من 365. في النسخة الكاملة القصص بتتحط في نفس المكان ده في المنصة، وقصة جديدة بتفتح كل يوم.</p>
+{% endif %}
 
 </div></section>
 {% endblock %}

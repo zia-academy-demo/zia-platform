@@ -506,6 +506,11 @@ section[id]{scroll-margin-top:84px}
 .st-pop span{display:block;font-size:12px;color:var(--mu);margin:2px 0 4px}
 .st-pop p{margin:0;font-size:13px;line-height:1.6;color:var(--mu)}
 .st-popx{position:absolute;top:4px;inset-inline-end:6px;border:0;background:transparent;color:var(--mu);cursor:pointer;font-size:14px}
+.st-lock{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 26px;text-align:center;margin:6px 0 0}
+.st-lockico{font-size:26px}
+.st-lock h2{margin:10px 0 8px;font-size:22px}
+.st-lock p{margin:0 auto 18px;max-width:560px;font-size:15px;line-height:1.9;color:var(--mu)}
+.st-lockbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .st-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:6px 0 0}
 .st-cta h2{margin:0 0 4px;font-size:19px}
 .st-cta p{margin:0;font-size:14px;color:var(--mu)}
