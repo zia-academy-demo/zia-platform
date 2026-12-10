@@ -181,3 +181,173 @@ document.addEventListener('change', function (e) {
   }
   paint();
 })();
+
+/* free story library: level tabs, word popovers, spoken audio, story quiz */
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.st-card'));
+  if (!cards.length) return;
+  var synth = window.speechSynthesis || null;
+
+  function stopSpeech() {
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    cards.forEach(function (c) {
+      var p = c.querySelector('.st-player'); if (!p) return;
+      var b = p.querySelector('.st-play'); if (b) b.classList.remove('on');
+      var bar = p.querySelector('.st-bar i'); if (bar) bar.style.width = '0';
+      var t = p.querySelector('.st-time');
+      if (t) t.textContent = '0:00 / ' + (p.getAttribute('data-total') || '0:00');
+    });
+  }
+
+  function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+
+  document.querySelectorAll('.st-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var lv = tab.getAttribute('data-lv');
+      document.querySelectorAll('.st-tab').forEach(function (t) {
+        t.classList.toggle('on', t === tab);
+        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      });
+      cards.forEach(function (c) { c.classList.toggle('hide', c.getAttribute('data-lv') !== lv); });
+      stopSpeech();
+    });
+  });
+
+  function say(text, rate) {
+    if (!synth || !text) return;
+    try {
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = rate || 0.95;
+      synth.speak(u);
+    } catch (e) {}
+  }
+
+  cards.forEach(function (card) {
+    var pl = card.querySelector('.st-player');
+    if (!pl) return;
+    var words = parseInt(pl.getAttribute('data-words'), 10) || 120;
+    var est = words / 150 * 60;
+    var total = fmt(est);
+    pl.setAttribute('data-total', total);
+    var btn = pl.querySelector('.st-play');
+    var time = pl.querySelector('.st-time');
+    var bar = pl.querySelector('.st-bar i');
+    var rate = 1, started = 0, timer = null, playing = false;
+    time.textContent = '0:00 / ' + total;
+
+    function reset() {
+      playing = false;
+      if (timer) { clearInterval(timer); timer = null; }
+      btn.classList.remove('on');
+      bar.style.width = '0';
+      time.textContent = '0:00 / ' + total;
+    }
+    function tick() {
+      var el = (Date.now() - started) / 1000;
+      time.textContent = fmt(el) + ' / ' + total;
+      bar.style.width = Math.min(100, el / est * 100) + '%';
+    }
+    btn.addEventListener('click', function () {
+      if (!synth) { time.textContent = 'المتصفح ده مش بيدعم الصوت'; return; }
+      if (playing) { stopSpeech(); return; }
+      stopSpeech();
+      var passage = card.querySelector('.st-passage');
+      var text = (passage ? passage.innerText : '').replace(/\s+/g, ' ').trim();
+      try {
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-GB'; u.rate = rate;
+        u.onend = reset; u.onerror = reset;
+        started = Date.now(); playing = true;
+        btn.classList.add('on');
+        timer = setInterval(tick, 250);
+        synth.speak(u);
+      } catch (e) { reset(); }
+    });
+    pl.querySelectorAll('.st-sp').forEach(function (b) {
+      b.addEventListener('click', function () {
+        pl.querySelectorAll('.st-sp').forEach(function (x) { x.classList.toggle('on', x === b); });
+        rate = parseFloat(b.getAttribute('data-rate')) || 1;
+        if (playing) { stopSpeech(); }
+      });
+    });
+  });
+
+  document.querySelectorAll('.st-say').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      say(b.getAttribute('data-say'), 0.95);
+    });
+  });
+
+  var pop = document.createElement('div');
+  pop.className = 'st-pop hide';
+  document.body.appendChild(pop);
+
+  document.addEventListener('click', function (e) {
+    var kw = e.target.closest ? e.target.closest('.st-kw') : null;
+    if (kw) {
+      var card = kw.closest('.st-card');
+      var item = card ? card.querySelector('.st-w[data-w="' + kw.getAttribute('data-w') + '"]') : null;
+      if (item) {
+        pop.innerHTML = '';
+        var b = document.createElement('b'); b.textContent = item.querySelector('b').textContent;
+        var sp = document.createElement('span'); sp.dir = 'ltr'; sp.textContent = item.querySelector('.st-ipa').textContent;
+        var p = document.createElement('p'); p.textContent = item.querySelector('p').textContent;
+        var x = document.createElement('button'); x.type = 'button'; x.className = 'st-popx'; x.setAttribute('aria-label', 'إغلاق'); x.textContent = '✕';
+        pop.appendChild(b); pop.appendChild(sp); pop.appendChild(p); pop.appendChild(x);
+        var r = kw.getBoundingClientRect();
+        pop.classList.remove('hide');
+        var pw = pop.offsetWidth, ph = pop.offsetHeight;
+        var left = Math.min(Math.max(8, r.left + r.width / 2 - pw / 2), window.innerWidth - pw - 8);
+        var top = r.bottom + 8;
+        if (top + ph > window.innerHeight - 8) top = Math.max(8, r.top - ph - 8);
+        pop.style.left = left + 'px';
+        pop.style.top = (top + window.pageYOffset) + 'px';
+        x.addEventListener('click', function () { pop.classList.add('hide'); });
+        say(kw.textContent, 0.95);
+      }
+      return;
+    }
+    if (!e.target.closest || !e.target.closest('.st-pop')) pop.classList.add('hide');
+  });
+
+  cards.forEach(function (card) {
+    var quiz = card.querySelector('.st-quiz');
+    if (!quiz) return;
+    var qs = [].slice.call(quiz.querySelectorAll('.st-q'));
+    var scoreEl = quiz.querySelector('.st-score');
+    var retry = quiz.querySelector('.st-retry');
+    var score = 0, done = 0;
+    function paint() {
+      scoreEl.textContent = score + ' / ' + qs.length;
+      retry.classList.toggle('hide', done < qs.length);
+    }
+    qs.forEach(function (q) {
+      var a = parseInt(q.getAttribute('data-a'), 10);
+      q.querySelectorAll('.st-opt').forEach(function (o) {
+        o.addEventListener('click', function () {
+          if (q.classList.contains('ans')) return;
+          q.classList.add('ans');
+          var i = parseInt(o.getAttribute('data-i'), 10);
+          if (i === a) { o.classList.add('ok'); score++; }
+          else {
+            o.classList.add('bad');
+            var right = q.querySelector('.st-opt[data-i="' + a + '"]');
+            if (right) right.classList.add('ok');
+          }
+          done++; paint();
+        });
+      });
+    });
+    retry.addEventListener('click', function () {
+      score = 0; done = 0;
+      qs.forEach(function (q) {
+        q.classList.remove('ans');
+        q.querySelectorAll('.st-opt').forEach(function (o) { o.classList.remove('ok', 'bad'); });
+      });
+      paint();
+    });
+    paint();
+  });
+})();

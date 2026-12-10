@@ -490,6 +490,11 @@ def register(app):
                                        related=AM.related(slug, ARTICLES), jsonld=seo.article_jsonld(a, g.lang))
         abort(404)
 
+    @app.route("/stories")
+    def stories():
+        from .stories import STORIES
+        return render_template("public/stories.html", stories=STORIES)
+
     @app.route("/lang/<code>")
     def set_lang(code):
         # back to where the visitor was, dropping any ?lang= so the switch is not undone by it
