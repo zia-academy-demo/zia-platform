@@ -20,6 +20,7 @@ _JSON = os.path.join(os.path.dirname(__file__), "content", "stories.json")
 MARK = re.compile(r"\*([^*]+)\*")
 LEVEL_ORDER = ("A1", "A2", "B1", "B2", "C1")
 LEVEL_AR = {"A1": "مبتدئ", "A2": "ما قبل المتوسط", "B1": "متوسط", "B2": "فوق المتوسط", "C1": "متقدم"}
+LEVEL_EN = {"A1": "Beginner", "A2": "Pre-Intermediate", "B1": "Intermediate", "B2": "Upper-Intermediate", "C1": "Advanced"}
 
 
 def _load():
@@ -64,7 +65,7 @@ STORIES = sorted((_build(s) for s in DATA["stories"]), key=lambda s: (LEVEL_ORDE
 LEVELS = []
 for code in LEVEL_ORDER:
     items = [s for s in STORIES if s["level"] == code]
-    LEVELS.append({"code": code, "ar": LEVEL_AR[code], "stories": items, "count": len(items)})
+    LEVELS.append({"code": code, "ar": LEVEL_AR[code], "en": LEVEL_EN[code], "stories": items, "count": len(items)})
 
 BY_ID = {s["id"]: s for s in STORIES}
 

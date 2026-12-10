@@ -19,7 +19,7 @@
 </div>
 
 <div class="st-tabs" role="tablist">
-{% for lv in levels %}<a class="st-tab{% if cur_level and lv.code == cur_level.code %} on{% endif %}" role="tab" aria-selected="{{ 'true' if cur_level and lv.code == cur_level.code else 'false' }}" href="{{ url_for('stories', level=lv.code) }}"><b>{{ lv.code }}</b><span>{{ lv.ar }} · {% if lv.count %}{{ lv.count }}{% else %}قريبًا{% endif %}</span></a>{% endfor %}
+{% for lv in levels %}<a class="st-tab{% if cur_level and lv.code == cur_level.code %} on{% endif %}" role="tab" aria-selected="{{ 'true' if cur_level and lv.code == cur_level.code else 'false' }}" href="{{ url_for('stories', level=lv.code) }}"><b>{{ lv.code }}</b><i class="st-dot" aria-hidden="true">·</i><span>{{ lv.ar }}</span><i class="st-dot" aria-hidden="true">·</i><span dir="ltr">{{ lv.en }}</span><i class="st-dot" aria-hidden="true">·</i><span class="st-n">{% if lv.count %}{{ lv.count }}{% else %}قريبًا{% endif %}</span></a>{% endfor %}
 </div>
 
 {% if story %}

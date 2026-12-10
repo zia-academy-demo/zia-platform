@@ -345,3 +345,19 @@ document.addEventListener('change', function (e) {
     paint();
   });
 })();
+
+/* keep the selected level tab visible in the scrolling tab row */
+(function () {
+  var row = document.querySelector('.st-tabs');
+  if (!row) return;
+  var on = row.querySelector('.st-tab.on');
+  if (!on) return;
+  function center() {
+    var tr = on.getBoundingClientRect(), rr = row.getBoundingClientRect();
+    var delta = (tr.left - rr.left) - (rr.width - tr.width) / 2;
+    if (Math.abs(delta) > 1) row.scrollLeft += delta;
+  }
+  center();
+  window.addEventListener('load', center);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(center);
+})();
