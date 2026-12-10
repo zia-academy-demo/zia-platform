@@ -11,6 +11,7 @@
 <label>{{ _('What to work on') }}<textarea name="work_on" rows="3" maxlength="1500"></textarea></label>
 <label>{{ _('The plan to follow') }}<textarea name="plan" rows="3" maxlength="1500"></textarea></label>
 {% if links %}<div class="small muted">{{ _('Our material links are added automatically') }}</div>{% endif %}
+{% if files %}<div class="small muted">{{ _('Attached files') }}: {% for f in files %}{{ f.name }}{{ ', ' if not loop.last }}{% endfor %}</div>{% endif %}
 <button class="btn primary">{{ _('Send the feedback') }}</button></form></details>
 {% else %}<div class="small" style="margin-top:10px"><b>{{ _('Sent feedback') }}</b><div>{{ r.fb.strengths }}</div><div class="muted">{{ r.fb.work_on }}</div><div class="muted">{{ r.fb.plan }}</div></div>{% endif %}</div>
 {% else %}<div class="card"><p class="muted">{{ _('No meetings assigned to you yet.') }}</p></div>{% endfor %}{% endblock %}

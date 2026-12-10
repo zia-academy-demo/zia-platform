@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 30
+SCHEMA_VERSION = 31
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -122,6 +122,9 @@ CREATE TABLE IF NOT EXISTS messages(
 CREATE UNIQUE INDEX IF NOT EXISTS msg_dedupe ON messages(student_id, dedupe) WHERE dedupe IS NOT NULL;
 CREATE TABLE IF NOT EXISTS free_lectures(
   id INTEGER PRIMARY KEY, title TEXT NOT NULL, url TEXT NOT NULL, position INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS feedback_files(
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, filename TEXT NOT NULL, mime TEXT DEFAULT '',
+  size INTEGER NOT NULL DEFAULT 0, uploaded_at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS trial_sessions(
   id INTEGER PRIMARY KEY, teacher_id INTEGER REFERENCES users(id), mode TEXT NOT NULL DEFAULT 'online',
   location TEXT DEFAULT '', online_link TEXT DEFAULT '', date TEXT NOT NULL, start_time TEXT NOT NULL,

@@ -1416,6 +1416,15 @@ Ends ||| بينتهي
 %s of %s student ||| %s من %s طالب
 Students ask for a one-to-one meeting and pick 3 slots. The student suggests three times. Pick the date and time that suit the instructor, and both the instructor and the student are notified. ||| الطالب بيطلب اجتماع فردي ويختار 3 مواعيد. انت اختار الميعاد اللي يناسب الإنستراكتور، والطالب والإنستراكتور هيتبلغوا بيه.
 Book your one-to-one meeting with an instructor before your group starts. ||| احجز اجتماعك الفردي مع الإنستراكتور قبل ما تبدأ مجموعتك.
+Only PDF and Word files. ||| الملفات المسموحة PDF أو Word بس.
+The file is bigger than 10 MB. ||| الملف أكبر من 10 ميجا.
+Attached files ||| ملفات مرفقة
+These files go to the student with the evaluation the instructor sends. PDF or Word, up to 10 MB each. ||| الملفات دي بتوصل للطالب مع التقييم اللي الإنستراكتور بيبعته. PDF أو Word، وبحد أقصى 10 ميجا للملف.
+Upload ||| ارفع
+Download ||| نزّل
+Book your one-to-one meeting ||| احجز اجتماعك الفردي
+Before you start, let us talk a little 👋 ||| قبل ما تبدأ، خلينا نتكلم شوية 👋
+Book your meeting ||| احجز اجتماعك
 """
 
 AR = {}

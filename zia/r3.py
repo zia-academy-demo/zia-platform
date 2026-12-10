@@ -394,6 +394,7 @@ def register_r3(app, H):
             rows.append(dd)
         paid = {r["student_id"] for r in q("SELECT DISTINCT student_id FROM payments WHERE status='approved'")}
         return render_template("r3/admin_meetings.html", rows=rows, paid=paid, links=get_setting("feedback_links", ""),
+                               files=q("SELECT * FROM feedback_files ORDER BY id"),
                                teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"))
 
     @app.route("/admin/meetings/<int:rid>/free", methods=["POST"])
@@ -436,6 +437,60 @@ def register_r3(app, H):
         commit()
         flash_(tr(g.lang, "Saved."))
         return redirect(url_for("admin_meetings"))
+
+    FEEDBACK_EXT = {"pdf", "doc", "docx"}
+    FEEDBACK_MAX = 10 * 1024 * 1024      # 10 MB a file; the request as a whole is capped at 15 MB
+
+    @app.route("/admin/meetings/files", methods=["POST"])
+    @need("admin")
+    def admin_meeting_files():
+        added = 0
+        for f in request.files.getlist("files"):
+            if not f or not f.filename:
+                continue
+            ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
+            if ext not in FEEDBACK_EXT:
+                flash_(tr(g.lang, "Only PDF and Word files."), "err")
+                continue
+            data = f.read()
+            if len(data) > FEEDBACK_MAX:
+                flash_(tr(g.lang, "The file is bigger than 10 MB."), "err")
+                continue
+            if not data:
+                continue
+            f.stream.seek(0)
+            stored = save_upload(f, FEEDBACK_EXT, "fb")
+            ex("INSERT INTO feedback_files(name,filename,mime,size) VALUES(?,?,?,?)",
+               (clean(f.filename, 120), stored, f.mimetype or "", len(data)))
+            added += 1
+        if added:
+            audit(g.user["id"], "feedback_files_added", str(added))
+            commit()
+            flash_(tr(g.lang, "Saved."))
+        return redirect(url_for("admin_meetings"))
+
+    @app.route("/admin/meetings/files/<int:fid>/delete", methods=["POST"])
+    @need("admin")
+    def admin_meeting_file_delete(fid):
+        r = q("SELECT * FROM feedback_files WHERE id=?", (fid,), one=True)
+        if r:
+            try:
+                os.remove(os.path.join(UP, r["filename"]))
+            except OSError:
+                pass
+            ex("DELETE FROM feedback_files WHERE id=?", (fid,))
+            audit(g.user["id"], "feedback_file_deleted", str(fid))
+            commit()
+            flash_(tr(g.lang, "Saved."))
+        return redirect(url_for("admin_meetings"))
+
+    @app.route("/files/feedback/<int:fid>")
+    @need("student", "teacher", "admin")
+    def feedback_file(fid):
+        r = q("SELECT * FROM feedback_files WHERE id=?", (fid,), one=True)
+        if not r:
+            abort(404)
+        return send_from_directory(UP, r["filename"], as_attachment=True, download_name=r["name"])
 
     @app.route("/admin/quiz", methods=["GET", "POST"])
     @need("admin")
@@ -603,7 +658,8 @@ def register_r3(app, H):
                 fb = {"strengths": raw}
             dd["fb"] = fb if isinstance(fb, dict) else {"strengths": raw}
             rows.append(dd)
-        return render_template("r3/teacher_meetings.html", rows=rows, links=get_setting("feedback_links", ""), zoom_ok=zoom.configured(db()))
+        return render_template("r3/teacher_meetings.html", rows=rows, links=get_setting("feedback_links", ""),
+                               files=q("SELECT id,name FROM feedback_files ORDER BY id"), zoom_ok=zoom.configured(db()))
 
     def my_meeting(rid):
         r = q("SELECT r.*, u.name sname FROM intro_requests r JOIN users u ON u.id=r.student_id WHERE r.id=? AND r.instructor_id=?", (rid, g.user["id"]), one=True)
@@ -636,7 +692,8 @@ def register_r3(app, H):
     def teacher_meeting_feedback(rid):
         r = my_meeting(rid)
         f = request.form
-        fb = dict(strengths=clean(f.get("strengths"), 1500), work_on=clean(f.get("work_on"), 1500), plan=clean(f.get("plan"), 1500), links=get_setting("feedback_links", ""))
+        fb = dict(strengths=clean(f.get("strengths"), 1500), work_on=clean(f.get("work_on"), 1500), plan=clean(f.get("plan"), 1500), links=get_setting("feedback_links", ""),
+                  files=[dict(id=x["id"], name=x["name"]) for x in q("SELECT id,name FROM feedback_files ORDER BY id")])
         if not (fb["strengths"] or fb["work_on"] or fb["plan"]):
             flash_(tr(g.lang, "Write the feedback first."), "err")
             return redirect(url_for("teacher_meetings"))

@@ -12,4 +12,9 @@
 <div class="card"><h3>{{ _('Fixed material links') }}</h3>
 <p class="muted small">{{ _('These links appear in the feedback form the instructor sends after the one-to-one meeting.') }}</p>
 <form method="post" action="{{ url_for('admin_meeting_links') }}" class="stack">{{ m.csrf_in() }}
-<textarea name="links" rows="5" dir="ltr" placeholder="https://...">{% if links %}{{ links }}{% endif %}</textarea><button class="btn primary">{{ _('Save') }}</button></form></div>{% endblock %}
+<textarea name="links" rows="5" dir="ltr" placeholder="https://...">{% if links %}{{ links }}{% endif %}</textarea><button class="btn primary">{{ _('Save') }}</button></form>
+<div style="margin-top:14px"><b>{{ _('Attached files') }}</b><p class="muted small">{{ _('These files go to the student with the evaluation the instructor sends. PDF or Word, up to 10 MB each.') }}</p>
+{% for f in files %}<div class="li row"><span>{{ f.name }} <small class="muted">{{ (f.size / 1048576)|round(1) }} MB</small></span><span class="grow"></span>
+<form method="post" action="{{ url_for('admin_meeting_file_delete', fid=f.id) }}">{{ m.csrf_in() }}<button class="btn small">{{ _('Delete') }}</button></form></div>{% endfor %}
+<form method="post" action="{{ url_for('admin_meeting_files') }}" enctype="multipart/form-data" class="row gap" style="margin-top:8px">{{ m.csrf_in() }}
+<input type="file" name="files" accept=".pdf,.doc,.docx" multiple required><button class="btn primary">{{ _('Upload') }}</button></form></div></div>{% endblock %}

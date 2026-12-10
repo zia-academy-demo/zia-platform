@@ -15,5 +15,6 @@
 <h4>{{ _('Strengths and weaknesses') }}</h4><p>{{ fb.strengths or '—' }}</p>
 <h4>{{ _('What to work on') }}</h4><p>{{ fb.work_on or '—' }}</p>
 <h4>{{ _('The plan to follow') }}</h4><p>{{ fb.plan or '—' }}</p>
-{% if fb.links %}<h4>{{ _('Our material') }}</h4><p style="white-space:pre-line">{{ fb.links }}</p>{% endif %}</div>{% endif %}
+{% if fb.links %}<h4>{{ _('Our material') }}</h4><p style="white-space:pre-line">{{ fb.links }}</p>{% endif %}
+{% if fb.files %}<h4>{{ _('Attached files') }}</h4>{% for f in fb.files %}<div class="li row"><span>{{ f.name }}</span><span class="grow"></span><a class="btn small" href="{{ url_for('feedback_file', fid=f.id) }}">{{ _('Download') }}</a></div>{% endfor %}{% endif %}</div>{% endif %}
 {% endif %}{% endblock %}
