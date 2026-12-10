@@ -38,8 +38,8 @@ PROOF_EXT = {"png", "jpg", "jpeg", "pdf"}
 _LATIN_RUN = re.compile(r"([A-Za-z][A-Za-z0-9'’\-]*(?:[ ,.;:!?][A-Za-z0-9'’\-]+)*)")
 # Every role in the users table needs a home page here. tests/test_roles.py fails the build if one is missing.
 HOME = {"owner": "admin_home", "admin": "admin_home", "teacher": "teacher_groups", "student": "student_course",
-        "management": "management_dashboard", "supervisor": "supervisor_home", "accountant": "finance_home",
-        "ops": "ops_home"}
+        "management": "management_dashboard", "supervisor": "supervisor_dash", "accountant": "finance_home",
+        "ops": "ops_dash"}
 
 
 def create_app(config=None):
@@ -1884,12 +1884,15 @@ def register(app):
                 email = clean(f.get("email")).lower()
                 phone = S.norm_phone(f.get("phone"))
                 role = f.get("role")
-                if role not in ROLE_OPTIONS or not clean(f.get("name")) or "@" not in email:
+                given = (f.get("password") or "").strip()
+                if given and len(given) < 8:
+                    flash_(tr(g.lang, "The password must be at least 8 characters."), "err")
+                elif role not in ROLE_OPTIONS or not clean(f.get("name")) or "@" not in email:
                     flash_(tr(g.lang, "Name and a valid email are required."), "err")
                 elif q("SELECT 1 FROM users WHERE email=?", (email,), one=True) or (phone and q("SELECT 1 FROM users WHERE phone=?", (phone,), one=True)):
                     flash_(tr(g.lang, "This email or phone is already used."), "err")
                 else:
-                    pw = new_password()
+                    pw = given or new_password()
                     ex("INSERT INTO users(name,email,phone,role,password_hash,must_change_password,supervisor) VALUES(?,?,?,?,?,1,?)",
                        (clean(f.get("name"), 80), email, phone, role, generate_password_hash(pw), 1 if f.get("sv") else 0))
                     audit(g.user["id"], "user_created", "%s:%s" % (role, email))
@@ -2065,6 +2068,7 @@ def register(app):
         u = student_profile(sid)
         if not u or not teacher_may_see(sid):
             abort(404)
+        u = {k: v for k, v in dict(u).items() if k not in ("phone", "email", "password_hash")}
         prepare_record(sid)
         notes, o2o = record_for(sid, "teacher")
         return render_template("teacher/student.html", u=u, notes=notes, o2o=o2o, groups=groups_with_attendance(sid),
@@ -2342,7 +2346,7 @@ def register(app):
             d["booked_levels"] = (bk_["levels"] if bk_ else 0) or ((en_["package_levels"] if en_ else 0) or 1)
             # money from the price the booking saved and the approved payments, never from today's offer price
             d["money"] = money_map.get(m["eid"]) or {"paid": 0, "balance": 0}
-            if g.user["role"] == "teacher":
+            if g.user["role"] in ("teacher", "supervisor"):
                 for k_ in ("phone", "email", "pay", "money", "password_hash"):
                     d.pop(k_, None)
             d["notes_count"] = note_counts.get(m["id"], 0)

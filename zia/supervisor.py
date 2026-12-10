@@ -353,6 +353,40 @@ def register_supervisor(app, ns):
         return render_template("supervisor/group.html", gr=gr, sessions=sessions, students=students, att=att,
                                quiz=quiz, exam=exam, notes=notes, quiz_rows=quiz_rows, per_student=per_student)
 
+    LOW_ATT = 70
+
+    @app.route("/supervisor/dashboard")
+    @need("supervisor", "admin", "management")
+    @guarded
+    def supervisor_dash():
+        """The supervisor's landing page: the running groups, today's lectures, the average attendance,
+        the groups whose attendance is low and the groups carrying an open make-up. No money on this page."""
+        db = get_db()
+        today = S.today()
+        groups = q("""SELECT g.id, g.name, g.status, g.capacity, l.number lnum, t.name tname,
+                             (SELECT COUNT(*) FROM enrollments e WHERE e.group_id=g.id AND e.status='active') n
+                      FROM groups g LEFT JOIN users t ON t.id=g.teacher_id LEFT JOIN levels l ON l.id=g.level_id
+                      WHERE g.status IN ('forming','active') ORDER BY g.status='forming', g.name""", db=db)
+        running = len([x for x in groups if x["status"] == "active"])
+        today_sessions = q("""SELECT s.id, s.number, s.start_time, s.end_time, s.kind, g.id gid, g.name gname, t.name tname
+                              FROM sessions s JOIN groups g ON g.id=s.group_id LEFT JOIN users t ON t.id=g.teacher_id
+                              WHERE s.date=? AND s.status!='cancelled' AND COALESCE(s.on_hold,0)=0
+                                AND g.status IN ('forming','active') ORDER BY s.start_time""", (today.isoformat(),), db=db)
+        tot = q("""SELECT SUM(a.status IN ('present','late')) p, COUNT(*) n FROM attendance a
+                   JOIN sessions s ON s.id=a.session_id JOIN groups g ON g.id=s.group_id
+                   WHERE g.status IN ('forming','active')""", one=True, db=db)
+        att_avg = pct(tot["p"] or 0, tot["n"] or 0)
+        per = []
+        for x in groups:
+            p_ = S.group_attendance_pct(db, x["id"])
+            mk = q("SELECT COUNT(*) c FROM makeups WHERE group_id=? AND status!='done'", (x["id"],), one=True, db=db)["c"]
+            per.append(dict(x, att=p_, makeups=mk))
+        low = [r for r in per if r["att"] is not None and r["att"] < LOW_ATT]
+        need_mk = [r for r in per if r["makeups"]]
+        return render_template("supervisor/dashboard.html", running=running, forming=len(groups) - running,
+                               today=today, today_sessions=today_sessions, att_avg=att_avg, low=low,
+                               need_mk=need_mk, low_line=LOW_ATT)
+
     @app.route("/supervisor/alerts", methods=["GET", "POST"])
     @need()
     @guarded

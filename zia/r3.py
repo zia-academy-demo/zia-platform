@@ -281,6 +281,8 @@ def register_r3(app, H):
                       LEFT JOIN trial_sessions ts ON ts.id=r.session_id LEFT JOIN users t ON t.id=ts.teacher_id
                       ORDER BY r.status!='requested', r.id DESC LIMIT 200"""):
             dd = dict(r)
+            if g.user["role"] == "supervisor":
+                dd.pop("sphone", None)
             dd["slot_list"] = json.loads(r["slots"] or "[]")
             rows.append(dd)
         sessions = []

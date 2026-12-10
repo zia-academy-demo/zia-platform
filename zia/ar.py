@@ -1493,6 +1493,22 @@ Pick one or two days a week. The buttons above fill in the usual pairs. ||| اخ
 Choose at least one day a week. ||| اختار يوم واحد على الأقل في الأسبوع.
 A group meets one or two days a week. ||| المجموعة بتقابل يوم أو يومين في الأسبوع.
 Choose a day of the week. ||| اختار يوم من أيام الأسبوع.
+Groups running ||| مجموعات شغالة
+Today's sessions ||| محاضرات النهاردة
+Average attendance ||| متوسط الحضور
+Groups forming ||| مجموعات بتتكوّن
+Low attendance ||| حضور نازل
+Open make-ups ||| تعويضات مفتوحة
+Nothing scheduled today. ||| مفيش محاضرات النهاردة.
+No group is below that attendance. ||| مفيش مجموعة تحت النسبة دي.
+No open make-ups. ||| مفيش تعويضات مفتوحة.
+Operations dashboard ||| لوحة التشغيل
+New students this week ||| طلاب جداد الأسبوع ده
+Attendance not recorded ||| محاضرات من غير حضور
+All sessions have attendance recorded. ||| كل المحاضرات اتسجل حضورها.
+The password must be at least 8 characters. ||| كلمة السر لازم 8 حروف على الأقل.
+Starting password (leave it empty and the platform makes one) ||| كلمة سر مبدئية (سيبها فاضية والمنصة تعمل واحدة)
+Recorded ||| اتسجل
 """
 
 AR = {}

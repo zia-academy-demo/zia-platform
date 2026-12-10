@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Dashboard') }}</h1><div class="muted">{{ today }}</div></div>
+<a class="btn" href="{{ url_for('supervisor_home') }}">{{ _('Supervision') }}</a></div>
+<div class="stats">
+<a class="stat" href="{{ url_for('admin_groups') }}"><b>{{ running }}</b><span>{{ _('Groups running') }}</span></a>
+<div class="stat"><b>{{ today_sessions|length }}</b><span>{{ _("Today's sessions") }}</span></div>
+<div class="stat"><b>{{ (att_avg|string ~ '%') if att_avg is not none else '—' }}</b><span>{{ _('Average attendance') }}</span></div>
+<div class="stat"><b>{{ forming }}</b><span>{{ _('Groups forming') }}</span></div>
+<div class="stat"><b>{{ low|length }}</b><span>{{ _('Low attendance') }}</span></div>
+<div class="stat"><b>{{ need_mk|length }}</b><span>{{ _('Open make-ups') }}</span></div>
+</div>
+<div class="card"><h3>{{ _("Today's sessions") }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Time') }}</th><th>{{ _('Group') }}</th><th>{{ _('Instructor') }}</th><th>{{ _('Session') }}</th></tr></thead><tbody>
+{% for s in today_sessions %}<tr><td class="en">{{ s.start_time }}–{{ s.end_time }}</td><td><a href="{{ url_for('admin_group', gid=s.gid) }}">{{ s.gname }}</a></td><td>{{ s.tname or '—' }}</td><td>#{{ s.number }}{% if s.kind=='exam' %} · {{ _('Level exam') }}{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">{{ _('Nothing scheduled today.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="card"><h3>{{ _('Low attendance') }} &lt; {{ low_line }}%</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Group') }}</th><th>{{ _('Instructor') }}</th><th>{{ _('Attendance') }}</th><th>{{ _('Students') }}</th></tr></thead><tbody>
+{% for r in low %}<tr><td><a href="{{ url_for('admin_group', gid=r.id) }}">{{ r.name }}</a></td><td>{{ r.tname or '—' }}</td><td>{{ r.att }}%</td><td>{{ r.n }}/{{ r.capacity }}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">{{ _('No group is below that attendance.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="card"><h3>{{ _('Open make-ups') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Group') }}</th><th>{{ _('Instructor') }}</th><th>{{ _('Open make-ups') }}</th></tr></thead><tbody>
+{% for r in need_mk %}<tr><td><a href="{{ url_for('admin_group', gid=r.id) }}">{{ r.name }}</a></td><td>{{ r.tname or '—' }}</td><td>{{ r.makeups }}</td></tr>
+{% else %}<tr><td colspan="3" class="muted">{{ _('No open make-ups.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

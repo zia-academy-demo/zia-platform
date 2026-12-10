@@ -279,6 +279,34 @@ def register_hr(app, ns):
         return render_template("hr/ops.html", rows=rows, month=month, today=S.today().isoformat(),
                                did=A.today_actions(db))
 
+    @app.route("/ops/dashboard")
+    @need("ops", "admin", "management")
+    def ops_dash():
+        """The operations landing page: the running groups, today's lectures, the students who joined this week,
+        and the lectures whose attendance has not been recorded yet. No money on this page."""
+        from datetime import timedelta
+        db = get_db()
+        today = S.today()
+        groups = q("""SELECT g.id, g.name, g.status, g.capacity, l.number lnum, t.name tname,
+                             (SELECT COUNT(*) FROM enrollments e WHERE e.group_id=g.id AND e.status='active') n
+                      FROM groups g LEFT JOIN users t ON t.id=g.teacher_id LEFT JOIN levels l ON l.id=g.level_id
+                      WHERE g.status IN ('forming','active') ORDER BY g.status='forming', g.name""", db=db)
+        running = len([x for x in groups if x["status"] == "active"])
+        today_sessions = q("""SELECT s.id, s.number, s.start_time, s.end_time, s.kind, g.id gid, g.name gname, t.name tname,
+                                     (SELECT COUNT(*) FROM attendance a WHERE a.session_id=s.id) marked
+                              FROM sessions s JOIN groups g ON g.id=s.group_id LEFT JOIN users t ON t.id=g.teacher_id
+                              WHERE s.date=? AND s.status!='cancelled' AND COALESCE(s.on_hold,0)=0
+                                AND g.status IN ('forming','active') ORDER BY s.start_time""", (today.isoformat(),), db=db)
+        since = (today - timedelta(days=7)).isoformat()
+        new_students = q("SELECT COUNT(*) c FROM users WHERE role='student' AND date(created_at)>=?", (since,), one=True, db=db)["c"]
+        missing = q("""SELECT s.id, s.number, s.date, s.start_time, s.end_time, s.kind, g.id gid, g.name gname, t.name tname
+                       FROM sessions s JOIN groups g ON g.id=s.group_id LEFT JOIN users t ON t.id=g.teacher_id
+                       WHERE g.status IN ('forming','active') AND s.status!='cancelled' AND COALESCE(s.on_hold,0)=0
+                         AND s.date<=? AND NOT EXISTS (SELECT 1 FROM attendance a WHERE a.session_id=s.id)
+                       ORDER BY s.date DESC, s.start_time LIMIT 20""", (today.isoformat(),), db=db)
+        return render_template("hr/ops_dash.html", running=running, forming=len(groups) - running, today=today,
+                               today_sessions=today_sessions, new_students=new_students, missing=missing, since=since)
+
     @app.route("/hr/payroll", methods=["GET", "POST"])
     @need()
     @guard
