@@ -495,7 +495,8 @@ def register(app):
         from . import stories as lib
         # the free library is open to everyone, signed in or not
         lv, story = lib.pick(request.args.get("level"), request.args.get("story"))
-        return render_template("public/stories.html", levels=lib.LEVELS, cur_level=lv, story=story)
+        return render_template("public/stories.html", levels=lib.LEVELS, cur_level=lv, story=story,
+                               total=len(lib.STORIES))
 
     @app.route("/lang/<code>")
     def set_lang(code):
