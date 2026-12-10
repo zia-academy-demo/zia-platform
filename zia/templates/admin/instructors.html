@@ -1,6 +1,16 @@
 {% extends 'base.html' %}{% block body %}<h1>{{ _('Teacher supervision') }}</h1>
 <form method="get" class="row gap" onsubmit="return false"><select onchange="if(this.value)location.href=this.value"><option value="">{{ _('Choose an instructor') }}</option>{% for i in ins %}<option value="{{ url_for('admin_instructors', tid=i.id) }}" {{ 'selected' if sel and sel.id==i.id }}>{{ i.name }} ({{ i.groups }})</option>{% endfor %}</select></form>
-{% if sel %}<div class="card"><h3>{{ sel.name }}</h3><p>{{ _('Number of groups') }}: <b>{{ sel.groups }}</b> <span class="muted">— {{ _('Offline groups') }} {{ sel.off }} · {{ _('Online groups') }} {{ sel.on }}</span></p>
+{% if sel %}<div class="card"><h3>{{ sel.name }}</h3>
+<div class="stats mini">
+<div class="stat"><span>{{ _('Total groups worked on') }}</span><b>{{ hist.total }}</b><small>{{ _('Since the beginning') }}</small></div>
+<div class="stat"><span>{{ _('Groups running now') }}</span><b>{{ sel.groups }}</b><small>{{ _('Offline groups') }} {{ sel.off }} · {{ _('Online groups') }} {{ sel.on }}</small></div>
+<div class="stat"><span>{{ _('Period') }}</span><b class="en" style="font-size:16px">{{ hist.first or '—' }}</b><small class="en">{{ _('To') }} {{ hist.last or '' }}</small></div>
+</div>
+<h4>{{ _('Levels taught') }}</h4>
+<div class="tablewrap"><table><thead><tr><th>{{ _('Level') }}</th><th>{{ _('Number of groups') }}</th></tr></thead><tbody>
+{% for x in hist.levels %}<tr><td>{{ lvl(x.lnum) }}</td><td>{{ x.c }}</td></tr>{% else %}<tr><td colspan="2" class="muted">—</td></tr>{% endfor %}</tbody></table></div>
+</div>
+<div class="card"><h3>{{ _('Groups') }}</h3>
 <div class="tablewrap"><table><thead><tr><th>{{ _('Group') }}</th><th>{{ _('Level') }}</th><th>{{ _('Session number') }}</th><th>{{ _('Mode') }}</th><th>{{ _('Start date') }}</th><th>{{ _('End date') }}</th></tr></thead><tbody>
 {% for r in groups %}<tr><td><a href="{{ url_for('admin_group', gid=r.id) }}">{{ r.name }}</a></td><td>{{ lvl(r.lnum) }}</td><td>{{ r.cur }}/10</td><td>{{ _('Online') if r.mode=='online' else _('Offline') }}</td><td>{{ r.start_date }}</td><td>{{ r.end or '' }}</td></tr>{% else %}<tr><td colspan="6" class="muted">{{ _('No groups yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
 {% else %}<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Instructor') }}</th><th>{{ _('Number of groups') }}</th></tr></thead><tbody>{% for i in ins %}<tr><td><a href="{{ url_for('admin_instructors', tid=i.id) }}">{{ i.name }}</a></td><td>{{ i.groups }} <small class="muted">— {{ _('Offline groups') }} {{ i.off }} · {{ _('Online groups') }} {{ i.on }}</small></td></tr>{% else %}<tr><td colspan="2" class="muted">{{ _('No instructors yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>{% endif %}{% endblock %}

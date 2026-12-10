@@ -800,12 +800,22 @@ def register(app):
         ins = instructor_rows()
         sel = next((i for i in ins if i["id"] == tid), None)
         gl = []
+        hist = None
         if sel:
+            # his whole history: every group he was given that actually ran (a cancelled group never did), which
+            # levels he taught, how many groups per level, and the span from his first start date to his last session.
+            lv = [dict(r) for r in q("""SELECT l.number lnum, COUNT(*) c FROM groups g JOIN levels l ON l.id=g.level_id
+                                        WHERE g.teacher_id=? AND g.status!='cancelled'
+                                        GROUP BY l.number ORDER BY l.number""", (tid,))]
+            span = q("""SELECT COUNT(*) c, MIN(g.start_date) a,
+                               MAX(COALESCE((SELECT MAX(s.date) FROM sessions s WHERE s.group_id=g.id), g.start_date)) b
+                        FROM groups g WHERE g.teacher_id=? AND g.status!='cancelled'""", (tid,), one=True)
+            hist = dict(total=span["c"], first=span["a"], last=span["b"], levels=lv)
             for r in q("""SELECT g.*, l.number lnum FROM groups g JOIN levels l ON l.id=g.level_id WHERE g.teacher_id=? AND g.status!='cancelled' ORDER BY g.status='completed', g.start_date""", (tid,)):
                 held = S.held_count(get_db(), r["id"])
                 last = q("SELECT MAX(date) d FROM sessions WHERE group_id=?", (r["id"],), one=True)["d"]
                 gl.append(dict(r, held=held, cur=min(held + 1, 10) if r["status"] != "completed" else 10, end=last))
-        return render_template("admin/instructors.html", ins=ins, sel=sel, groups=gl)
+        return render_template("admin/instructors.html", ins=ins, sel=sel, groups=gl, hist=hist)
 
     @app.route("/admin/groups")
     @need("admin")

@@ -1354,6 +1354,11 @@ No notes yet. ||| مفيش نوت لسه.
 Accountant ||| المحاسب
 Offline groups ||| أوفلاين
 Online groups ||| أونلاين
+Total groups worked on ||| إجمالي الجروبات اللي اشتغل عليها
+Since the beginning ||| من الأول
+Groups running now ||| عدد الجروبات الشغالة
+Period ||| الفترة
+Levels taught ||| المستويات اللي درّسها
 """
 
 AR = {}
