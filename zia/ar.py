@@ -1593,6 +1593,9 @@ This question may be cut off ||| السؤال ده ممكن يكون مقطوع
 Six options kept ||| ست اختيارات محفوظة
 %d questions were saved. %d stayed behind because something is still missing. ||| %d سؤال اتحفظوا. %d فضلوا بره عشان لسه ناقصهم حاجة.
 Nothing is ready to save yet: every question still needs its text, and a choice question needs its options and the correct one. ||| لسه مفيش سؤال جاهز للحفظ: كل سؤال محتاج نصه، وسؤال الاختيار محتاج اختياراته والإجابة الصح.
+Placement test results ||| نتيجة اختبار تحديد المستوى
+No placement questions yet. ||| لسه مفيش أسئلة لاختبار تحديد المستوى.
+There is one placement test for everybody, so there is no level to pick. Grammar and vocabulary are scored automatically by CEFR step (a step is passed with 60% correct); the essay is reviewed by an instructor. Add the questions one by one, or upload them from a file and check them before saving. ||| فيه اختبار تحديد مستوى واحد للكل، فمفيش مستوى تختاره. القواعد والمفردات بيتصححوا أوتوماتيك على حسب خطوة الـ CEFR (الخطوة بتتعدي بـ ٦٠٪ صح)، والمقال بيراجعه مدرس. ضيف الأسئلة سؤال سؤال، أو ارفعها من ملف وراجعها قبل الحفظ.
 """
 
 AR = {}

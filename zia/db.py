@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 35
+SCHEMA_VERSION = 36
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -83,7 +83,8 @@ CREATE TABLE IF NOT EXISTS placement_passages(
 CREATE TABLE IF NOT EXISTS placement_questions(
   id INTEGER PRIMARY KEY, section TEXT NOT NULL CHECK(section IN ('grammar','vocab','reading','listening')),
   step INTEGER NOT NULL, passage_id INTEGER REFERENCES placement_passages(id) ON DELETE CASCADE,
-  text TEXT NOT NULL, options TEXT NOT NULL, answer INTEGER NOT NULL, active INTEGER NOT NULL DEFAULT 1);
+  text TEXT NOT NULL, options TEXT NOT NULL, answer INTEGER NOT NULL, active INTEGER NOT NULL DEFAULT 1,
+  audio TEXT NOT NULL DEFAULT '');
 CREATE TABLE IF NOT EXISTS placement_attempts(
   id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, answers TEXT NOT NULL,
   essay TEXT DEFAULT '', correct INTEGER NOT NULL, total INTEGER NOT NULL, per_step TEXT NOT NULL DEFAULT '{}',
@@ -300,6 +301,8 @@ def init_schema(db):
         _migrate_34(db)
     if ver < 35:
         _migrate_35(db)
+    if ver < 36:
+        _migrate_36(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -334,6 +337,15 @@ def _migrate_33(db):
         db.execute("ALTER TABLE messages ADD COLUMN via TEXT NOT NULL DEFAULT 'platform'")
         db.commit()
 
+
+
+def _migrate_36(db):
+    """Schema 36: a placement question can carry its own listening audio, the way a home-tracker question does.
+    The column starts empty, so every question written so far reads exactly as before."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(placement_questions)")]
+    if "audio" not in cols:
+        db.execute("ALTER TABLE placement_questions ADD COLUMN audio TEXT NOT NULL DEFAULT ''")
+    db.commit()
 
 
 def _migrate_35(db):

@@ -695,7 +695,7 @@ def register_r3(app, H):
             if lv:
                 return redirect(url_for("admin_exam", lid=lv["id"]))
         if imp["kind"] == "placement":
-            return redirect(url_for("admin_placement"))
+            return redirect(url_for("admin_placement_questions"))
         return redirect(url_for("admin_quiz"))
 
     @app.route("/admin/quiz", methods=["GET", "POST"])

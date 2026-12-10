@@ -6,12 +6,12 @@
 {% set titles = {'grammar':_('Grammar questions'),'vocab':_('Vocabulary questions'),'reading':_('Reading questions'),'listening':_('Listening questions')} %}
 {% if step < 4 %}{% set sec, flat, pas = sections[step] %}
 <section class="tsec on"><h2>{{ step+1 }}. {{ titles[sec] }}</h2>
-{% if flat is not none %}{% for x in flat %}<fieldset class="q"><legend>{{ loop.index }}. {{ x.text }}</legend>{% for o in x.options %}<label><input type="radio" name="q{{ x.id }}" value="{{ loop.index0 }}" {{ 'checked' if saved and saved.get(x.id|string) == loop.index0 }}> {{ o }}</label>{% endfor %}</fieldset>{% endfor %}
+{% if flat is not none %}{% for x in flat %}<fieldset class="q"><legend>{{ loop.index }}. {{ x.text }}</legend>{% if x.audio %}<audio controls src="{{ url_for('file_placement_audio', qid=x.id) }}" style="width:100%;max-width:380px;margin:6px 0"></audio>{% endif %}{% for o in x.options %}<label><input type="radio" name="q{{ x.id }}" value="{{ loop.index0 }}" {{ 'checked' if saved and saved.get(x.id|string) == loop.index0 }}> {{ o }}</label>{% endfor %}</fieldset>{% endfor %}
 {% else %}{% for p in pas %}<div class="card"><h3>{{ p.title }}</h3>
 {% if sec == 'reading' %}<div class="passage">{{ p.body }}</div>
 {% else %}<button type="button" class="btn play" data-speak="{{ p.body }}">▶ {{ _('Play the audio') }}</button>
 <details class="tx"><summary class="muted small">{{ _('Audio not working? Show the text') }}</summary><div class="passage">{{ p.body }}</div></details>{% endif %}
-{% for x in p.qs %}<fieldset class="q"><legend>{{ loop.index }}. {{ x.text }}</legend>{% for o in x.options %}<label><input type="radio" name="q{{ x.id }}" value="{{ loop.index0 }}" {{ 'checked' if saved and saved.get(x.id|string) == loop.index0 }}> {{ o }}</label>{% endfor %}</fieldset>{% endfor %}</div>{% endfor %}{% endif %}
+{% for x in p.qs %}<fieldset class="q"><legend>{{ loop.index }}. {{ x.text }}</legend>{% if x.audio %}<audio controls src="{{ url_for('file_placement_audio', qid=x.id) }}" style="width:100%;max-width:380px;margin:6px 0"></audio>{% endif %}{% for o in x.options %}<label><input type="radio" name="q{{ x.id }}" value="{{ loop.index0 }}" {{ 'checked' if saved and saved.get(x.id|string) == loop.index0 }}> {{ o }}</label>{% endfor %}</fieldset>{% endfor %}</div>{% endfor %}{% endif %}
 </section>
 {% else %}
 <section class="tsec on"><h2>5. {{ _('Writing') }}</h2><div class="passage">{{ prompt }}</div>

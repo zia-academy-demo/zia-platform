@@ -1,0 +1,32 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><h1>{{ _('Placement exam questions') }}</h1><div class="row gap"><a class="btn" href="{{ url_for('admin_placement') }}">{{ _('Placement test results') }}</a><a class="btn" href="{{ url_for('placement') }}">{{ _('Preview the test') }}</a></div></div>
+<div class="card"><p class="small muted">{{ _('There is one placement test for everybody, so there is no level to pick. Grammar and vocabulary are scored automatically by CEFR step (a step is passed with 60% correct); the essay is reviewed by an instructor. Add the questions one by one, or upload them from a file and check them before saving.') }}</p></div>
+
+<div class="card"><h3>{{ _('Questions') }}</h3>
+{% for x in qs %}<div class="li" style="border-bottom:1px solid var(--line);padding:10px 0">
+<div class="row gap wrap"><span class="badge">{{ x.section }} · {{ x.step }}</span><b>{{ loop.index }}. {{ x.text }}</b><span class="grow"></span>
+<form method="post" action="{{ url_for('admin_placement_toggle', qid=x.id) }}">{{ m.csrf_in() }}<button class="btn small">{{ _('Disable') if x.active else _('Enable') }}</button></form></div>
+{% if x.opts %}<div class="small" style="margin-top:4px">{% for o in x.opts %}<span class="badge {{ 'b-present' if loop.index0==x.answer }}">{{ loop.index }}. {{ o }}</span> {% endfor %}</div>{% endif %}
+{% if x.audio %}<div class="row gap wrap" style="align-items:center;margin-top:6px"><span class="badge">{{ _('Listening') }}</span><audio controls src="{{ url_for('file_placement_audio', qid=x.id) }}" style="width:100%;max-width:360px"></audio></div>{% endif %}
+<form method="post" enctype="multipart/form-data" class="row gap wrap" style="margin-top:6px">{{ m.csrf_in() }}<input type="hidden" name="action" value="audio"><input type="hidden" name="qid" value="{{ x.id }}">
+<span class="muted small">{{ _('Audio for this question') }}</span><input type="file" name="audio" accept="audio/*"><button class="btn small">{{ _('Save the audio') }}</button></form></div>
+{% else %}<p class="muted">{{ _('No placement questions yet.') }}</p>{% endfor %}</div>
+
+<div class="card"><h3>{{ _('Add a question') }}</h3>
+<form method="post" enctype="multipart/form-data" class="stack">{{ m.csrf_in() }}
+<div class="grid2"><label>{{ _('Section') }}<select name="section"><option value="grammar">{{ _('Grammar') }}</option><option value="vocab">{{ _('Vocabulary') }}</option></select></label>
+<label>{{ _('CEFR step (0 Starter, 1 A1, 2 A2, 3 B1, 4 B2, 5 C1)') }}<input type="number" name="step" min="0" max="5" value="1"></label></div>
+<label>{{ _('Question') }}<input name="text" required maxlength="300"></label>
+{% for i in range(4) %}<label>{{ _('Option') }} {{ i+1 }}<input name="o{{ i }}" required maxlength="120"></label>{% endfor %}
+<div class="grid2"><label>{{ _('Correct option') }}<select name="answer">{% for i in range(4) %}<option value="{{ i }}">{{ i+1 }}</option>{% endfor %}</select></label>
+<label>{{ _('Audio file (listening)') }}<input type="file" name="audio" accept="audio/*"></label></div>
+<button class="btn primary">{{ _('Add') }}</button></form></div>
+
+<div class="card"><h3>{{ _('Add the questions from a file') }}</h3>
+<p class="muted small">{{ _('Upload the placement test as a PDF, a Word file or a text file. I read it and show you every question on a review page; nothing is saved until you press save.') }}</p>
+<form method="post" action="{{ url_for('q_import_upload') }}" enctype="multipart/form-data" class="row gap" style="flex-wrap:wrap">{{ m.csrf_in() }}
+<input type="hidden" name="kind" value="placement"><input type="hidden" name="level" value="0"><input type="hidden" name="no" value="0">
+<label>{{ _('The file') }}<input type="file" name="file" accept="application/pdf,.pdf,.docx,.txt" required></label>
+<button class="btn primary">{{ _('Upload and review') }}</button></form>
+{% for i in imports %}<div class="li small"><a href="{{ url_for('q_import_review', iid=i.id) }}">{{ i.filename }}</a> · {{ i.status }} · {{ i.created_at }}</div>{% endfor %}</div>
+{% endblock %}

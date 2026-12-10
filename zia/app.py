@@ -666,7 +666,7 @@ def register(app):
     def placement_items():
         sections = []
         for sec in ("grammar", "vocab", "reading", "listening"):
-            qs = [dict(id=r["id"], step=r["step"], passage_id=r["passage_id"], text=r["text"], options=json.loads(r["options"]))
+            qs = [dict(id=r["id"], step=r["step"], passage_id=r["passage_id"], text=r["text"], options=json.loads(r["options"]), audio=r["audio"])
                   for r in q("SELECT * FROM placement_questions WHERE active=1 AND section=? ORDER BY step, id", (sec,))]
             if sec in ("reading", "listening"):
                 pas = []
@@ -1726,26 +1726,63 @@ def register(app):
                     AND channel='placement'""", (uid,), one=True, db=db)
 
     # placement management
-    @app.route("/admin/placement", methods=["GET", "POST"])
+    @app.route("/admin/placement/questions", methods=["GET", "POST"])
     @need("admin")
-    def admin_placement():
+    def admin_placement_questions():
+        """The placement question bank: one test for everybody, so there is no level to pick. Questions go in one
+        by one with their answers and their audio, or out of a file with a review page before anything saves."""
         if request.method == "POST":
             f = request.form
+            if f.get("action") == "audio":
+                qid = to_int(f.get("qid"))
+                try:
+                    audio = save_upload(request.files.get("audio"), EXAM_AUDIO_EXT, "pa")
+                except ValueError as e:
+                    flash_(tr(g.lang, str(e)), "err")
+                    return redirect(url_for("admin_placement_questions"))
+                if audio:
+                    ex("UPDATE placement_questions SET audio=? WHERE id=?", (audio, qid))
+                else:
+                    flash_(tr(g.lang, "Pick the audio file first."), "err")
+                commit()
+                flash_(tr(g.lang, "Saved."))
+                return redirect(url_for("admin_placement_questions"))
             opts = [clean(f.get("o%d" % i), 120) for i in range(4)]
             sec = f.get("section") if f.get("section") in ("grammar", "vocab") else "grammar"
+            try:
+                audio = save_upload(request.files.get("audio"), EXAM_AUDIO_EXT, "pa")
+            except ValueError as e:
+                flash_(tr(g.lang, str(e)), "err")
+                return redirect(url_for("admin_placement_questions"))
             if not clean(f.get("text"), 300) or any(not o for o in opts):
                 flash_(tr(g.lang, "Fill the question and all 4 options."), "err")
             else:
-                ex("INSERT INTO placement_questions(section,step,text,options,answer) VALUES(?,?,?,?,?)",
-                   (sec, min(5, max(0, to_int(f.get("step"), 1))), clean(f.get("text"), 300), json.dumps(opts), min(3, max(0, to_int(f.get("answer"))))))
+                ex("INSERT INTO placement_questions(section,step,text,options,answer,audio) VALUES(?,?,?,?,?,?)",
+                   (sec, min(5, max(0, to_int(f.get("step"), 1))), clean(f.get("text"), 300), json.dumps(opts), min(3, max(0, to_int(f.get("answer")))), audio))
                 commit()
                 flash_(tr(g.lang, "Question added."))
-            return redirect(url_for("admin_placement"))
+            return redirect(url_for("admin_placement_questions"))
+        qs = []
+        for x in q("SELECT * FROM placement_questions ORDER BY section, step, id"):
+            d = dict(x); d["opts"] = json.loads(x["options"] or "[]"); qs.append(d)
+        return render_template("admin/placement_q.html", qs=qs,
+                               imports=q("SELECT * FROM q_imports WHERE kind='placement' ORDER BY id DESC LIMIT 6"))
+
+    @app.route("/files/placeaudio/<int:qid>")
+    @need()
+    def file_placement_audio(qid):
+        x = q("SELECT * FROM placement_questions WHERE id=?", (qid,), one=True)
+        if not x or not x["audio"]:
+            abort(404)
+        return send_from_directory(app.config["UPLOAD_DIR"], x["audio"])
+
+    @app.route("/admin/placement", methods=["GET", "POST"])
+    @need("admin")
+    def admin_placement():
         attempts = q("""SELECT a.*, u.name, u.phone, l.number lnum FROM placement_attempts a JOIN users u ON u.id=a.student_id
                         JOIN levels l ON l.number=a.suggested_level ORDER BY a.id DESC LIMIT 100""")
         from . import prices as PR
-        return render_template("admin/placement.html", attempts=attempts, qs=q("SELECT * FROM placement_questions ORDER BY section, step, id"),
-                               imports=q("SELECT * FROM q_imports WHERE kind='placement' ORDER BY id DESC LIMIT 6"),
+        return render_template("admin/placement.html", attempts=attempts,
                                fee=PR.current(get_db(), "placement") or 0,
                                credit_default=get_setting("placement_credit_default", "0"),
                                students=q("SELECT id, name FROM users WHERE role='student' AND active=1 ORDER BY name"),
@@ -1778,7 +1815,7 @@ def register(app):
     def admin_placement_toggle(qid):
         ex("UPDATE placement_questions SET active=1-active WHERE id=?", (qid,))
         commit()
-        return redirect(url_for("admin_placement"))
+        return redirect(url_for("admin_placement_questions"))
 
     # levels, prices, level exams
     @app.route("/admin/levels", methods=["GET", "POST"])
