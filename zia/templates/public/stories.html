@@ -2,13 +2,13 @@
 {% block jsonld %}{% endblock %}
 {% block body %}{{ self.guest() }}{% endblock %}
 {% block guest %}
-<section class="sec pale st-page"><div class="wrap">
+<section class="sec pale st-page lang-{{ lang }}"><div class="wrap">
 
 <div class="st-hero">
-  <span class="st-eyebrow">خطة تطوير مجانية</span>
-  <h1>قصص إنجليزي مجانية</h1>
-  <p>قصص إنجليزي مجانية بمستويات مختلفة، مع تسجيل صوتي وكلمات مهمة مشروحة. قصة جديدة كل يوم.</p>
-  <span class="st-pill">قصص جديدة كل يوم · {{ total }} قصة من 365</span>
+  <span class="st-eyebrow">{{ txt.eyebrow }}</span>
+  <h1>{{ txt.title }}</h1>
+  <p>{{ txt.blurb }}</p>
+  <span class="st-pill">{{ txt.pill.format(n=total) }}</span>
 </div>
 
 <div class="st-tabs" role="tablist">
@@ -18,9 +18,9 @@
 {% if story %}
 {% if cur_level.stories|length > 1 %}
 <details class="st-pick">
-  <summary><span class="st-pickl">القصة {{ story.day }} من {{ cur_level.count }}</span><b dir="ltr">{{ story.title }}</b><span class="st-pickar">{{ story.titleAr }}</span><span class="st-pickchev" aria-hidden="true">▾</span></summary>
+  <summary><span class="st-pickl">{{ txt.story_of.format(a=story.day, b=cur_level.count) }}</span><b dir="ltr">{{ story.title }}</b><span class="st-pickar">{{ story.titleAr }}</span><span class="st-pickchev" aria-hidden="true">▾</span></summary>
   <div class="st-picklist">
-  {% for s in cur_level.stories %}<a class="st-pickrow{% if s.id == story.id %} on{% endif %}" href="{{ url_for('stories', level=cur_level.code, story=s.id) }}"><i>يوم {{ s.day }}</i><b dir="ltr">{{ s.title }}</b><span>{{ s.titleAr }}</span></a>{% endfor %}
+  {% for s in cur_level.stories %}<a class="st-pickrow{% if s.id == story.id %} on{% endif %}" href="{{ url_for('stories', level=cur_level.code, story=s.id) }}"><i>{{ txt.day.format(n=s.day) }}</i><b dir="ltr">{{ s.title }}</b><span>{{ s.titleAr }}</span></a>{% endfor %}
   </div>
 </details>
 {% endif %}
@@ -28,52 +28,52 @@
 <article class="st-card" data-lv="{{ story.level }}">
   <div class="st-head">
     <span class="st-topic">{{ story.theme }}</span>
-    <span class="st-day">يوم {{ story.day }}</span>
+    <span class="st-day">{{ txt.day.format(n=story.day) }}</span>
     <h2 class="st-title" dir="ltr">{{ story.title }}</h2>
     <p class="st-tar">{{ story.titleAr }}</p>
-    <p class="st-meta"><b class="st-lv">{{ story.level }}</b> <span class="st-lven" dir="ltr">{{ cur_level.en }}</span> <span>{{ story.words }} كلمة · {{ story.minutes }} دقيقة قراية</span></p>
-    {% if story.canDo %}<p class="st-cando">بعد القصة دي تقدر: {{ story.canDo }}</p>{% endif %}
+    <p class="st-meta"><b class="st-lv">{{ story.level }}</b> <span class="st-lven" dir="ltr">{{ cur_level.en }}</span> <span>{{ txt.meta.format(w=story.words, m=story.minutes) }}</span></p>
+    {% if story.canDo %}<p class="st-cando">{{ txt.cando }}{{ story.canDo }}</p>{% endif %}
   </div>
 
   <div class="st-player" data-src="{{ url_for('static', filename=story.audio_src) }}" data-total="0:00">
-    <button type="button" class="st-play" aria-label="اسمع القصة"><span class="st-ico"></span></button>
-    <span class="st-alabel">اسمع القصة</span>
+    <button type="button" class="st-play" aria-label="{{ txt.listen }}"><span class="st-ico"></span></button>
+    <span class="st-alabel">{{ txt.listen }}</span>
     <span class="st-time" dir="ltr">0:00 / 0:00</span>
     <span class="st-grow"></span>
     <button type="button" class="st-sp" data-rate="0.75">0.75×</button>
     <button type="button" class="st-sp on" data-rate="1">1×</button>
     <div class="st-bar"><i></i></div>
   </div>
-  <p class="st-hint">دوس على أي كلمة في القصة توصل لمعناها</p>
+  <p class="st-hint">{{ txt.hint }}</p>
 
   <div class="st-body">
     <div class="st-passage" dir="ltr">{% for p in story.paras_html %}<p>{{ p }}</p>{% endfor %}</div>
-    <aside class="st-gloss"><h3>كلمات مهمة</h3>
-      {% for g in story.vocab %}<div class="st-w" data-w="{{ g.word }}"><div class="st-wt"><b>{{ g.word }}</b>{% if g.clip %}<button type="button" class="st-say" data-clip="{{ url_for('static', filename=g.clip) }}" aria-label="اسمع الكلمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>{% endif %}</div><span class="st-ipa" dir="ltr">{{ g.ipa }}</span><p>{{ g.def }}</p></div>{% endfor %}
+    <aside class="st-gloss"><h3>{{ txt.words_head }}</h3>
+      {% for g in story.vocab %}<div class="st-w" data-w="{{ g.word }}"><div class="st-wt"><b>{{ g.word }}</b>{% if g.clip %}<button type="button" class="st-say" data-clip="{{ url_for('static', filename=g.clip) }}" aria-label="{{ txt.say_word }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>{% endif %}</div><span class="st-ipa" dir="ltr">{{ g.ipa }}</span><p>{{ g.def }}</p></div>{% endfor %}
     </aside>
   </div>
 
-  <div class="st-quiz">
-    <div class="st-qhead"><h3>تدريب على القصة</h3><span class="st-score" dir="ltr">0 / {{ story.quiz|length }}</span></div>
+  <div class="st-quiz" data-cor="{{ txt.correct }}">
+    <div class="st-qhead"><h3>{{ txt.quiz }}</h3><span class="st-score" dir="ltr">0 / {{ story.quiz|length }}</span></div>
     {% for q in story.quiz %}
     <div class="st-q" data-a="{{ q.answer }}">
       <p class="st-qq"><span class="st-qn">{{ loop.index }}</span><span class="st-qt" dir="ltr">{{ q.q }}</span></p>
       <div class="st-opts">{% for o in q.options %}<button type="button" class="st-opt" data-i="{{ loop.index0 }}"><i>{{ 'ABCD'[loop.index0] }}</i><span dir="ltr">{{ o }}</span></button>{% endfor %}</div>
     </div>
     {% endfor %}
-    <button type="button" class="btn st-retry hide">حاول تاني</button>
+    <button type="button" class="btn st-retry hide">{{ txt.retry }}</button>
   </div>
 </article>
 {% elif cur_level %}
 <div class="st-empty">
   <span class="st-lockico" aria-hidden="true">📖</span>
-  <h2>قصص المستوى ده جاية قريب</h2>
-  <p>اختار مستوى تاني من التابات فوق، وهتلاقي قصصه جاهزة.</p>
+  <h2>{{ txt.empty_title }}</h2>
+  <p>{{ txt.empty_line }}</p>
 </div>
 {% else %}
 <div class="st-gate">
-  <p>القصص مجانية، بس محتاجة أكونت. اعمل حساب مجاني وخش، وهتلاقي كل القصص والتسجيل الصوتي والأسئلة مفتوحة ليك.</p>
-  <div class="st-gatebtns"><a class="btn primary lg" href="{{ url_for('register_student') }}">اعمل أكونت مجاني</a><a class="btn lg" href="{{ url_for('login', next=url_for('stories')) }}">ادخل بحسابك</a></div>
+  <p>{{ txt.gate }}</p>
+  <div class="st-gatebtns"><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ txt.gate_reg }}</a><a class="btn lg" href="{{ url_for('login', next=url_for('stories')) }}">{{ txt.gate_login }}</a></div>
 </div>
 {% endif %}
 

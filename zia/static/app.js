@@ -329,6 +329,14 @@ document.addEventListener('change', function (e) {
             o.classList.add('bad');
             var right = q.querySelector('.st-opt[data-i="' + a + '"]');
             if (right) right.classList.add('ok');
+            var lbl = quiz.getAttribute('data-cor');
+            var rtxt = right && right.querySelector('span');
+            if (lbl && rtxt) {
+              var line = document.createElement('p');
+              line.className = 'st-cor';
+              line.textContent = lbl + ' ' + rtxt.textContent;
+              q.appendChild(line);
+            }
           }
           done++; paint();
         });
@@ -339,6 +347,7 @@ document.addEventListener('change', function (e) {
       qs.forEach(function (q) {
         q.classList.remove('ans');
         q.querySelectorAll('.st-opt').forEach(function (o) { o.classList.remove('ok', 'bad'); });
+        q.querySelectorAll('.st-cor').forEach(function (el) { el.remove(); });
       });
       paint();
     });

@@ -67,6 +67,53 @@ for code in LEVEL_ORDER:
     items = [s for s in STORIES if s["level"] == code]
     LEVELS.append({"code": code, "ar": LEVEL_AR[code], "en": LEVEL_EN[code], "stories": items, "count": len(items)})
 
+TXT = {
+    "ar": {
+        "eyebrow": "خطة تطوير مجانية",
+        "title": "قصص إنجليزي مجانية",
+        "blurb": "قصص إنجليزي مجانية بمستويات مختلفة، مع تسجيل صوتي وكلمات مهمة مشروحة. قصة جديدة كل يوم.",
+        "pill": "قصص جديدة كل يوم · {n} قصة من 365",
+        "story_of": "القصة {a} من {b}",
+        "day": "يوم {n}",
+        "meta": "{w} كلمة · {m} دقيقة قراية",
+        "cando": "بعد القصة دي تقدر: ",
+        "words_head": "كلمات مهمة",
+        "listen": "اسمع القصة",
+        "say_word": "اسمع الكلمة",
+        "hint": "دوس على أي كلمة في القصة توصل لمعناها",
+        "quiz": "تدريب على القصة",
+        "retry": "حاول تاني",
+        "correct": "الإجابة الصح:",
+        "empty_title": "قصص المستوى ده جاية قريب",
+        "empty_line": "اختار مستوى تاني من التابات فوق، وهتلاقي قصصه جاهزة.",
+        "gate": "القصص مجانية، بس محتاجة أكونت. اعمل حساب مجاني وخش، وهتلاقي كل القصص والتسجيل الصوتي والأسئلة مفتوحة ليك.",
+        "gate_reg": "اعمل أكونت مجاني",
+        "gate_login": "ادخل بحسابك",
+    },
+    "en": {
+        "eyebrow": "Free development plan",
+        "title": "Free English stories",
+        "blurb": "Free English stories at different levels, with audio and important words explained. A new story every day.",
+        "pill": "{n} stories of 365",
+        "story_of": "Story {a} of {b}",
+        "day": "Day {n}",
+        "meta": "{w} words \u00b7 {m} min read",
+        "cando": "After this story you can: ",
+        "words_head": "Important words",
+        "listen": "Listen to the story",
+        "say_word": "Hear the word",
+        "hint": "Tap any word in the story to hear it",
+        "quiz": "Practice on the story",
+        "retry": "Try again",
+        "correct": "Correct answer:",
+        "empty_title": "Stories for this level are coming soon",
+        "empty_line": "Pick another level above and you will find its stories ready.",
+        "gate": "Stories are free, but you need an account. Create a free account and sign in, and you will find all the stories, the audio and the questions open for you.",
+        "gate_reg": "Create a free account",
+        "gate_login": "Sign in",
+    },
+}
+
 BY_ID = {s["id"]: s for s in STORIES}
 
 

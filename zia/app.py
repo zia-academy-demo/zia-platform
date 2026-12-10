@@ -497,10 +497,10 @@ def register(app):
         # the stories themselves open once they have an account
         if not g.user:
             return render_template("public/stories.html", levels=lib.LEVELS, cur_level=None, story=None,
-                                   total=len(lib.STORIES))
+                                   total=len(lib.STORIES), txt=lib.TXT[g.lang])
         lv, story = lib.pick(request.args.get("level"), request.args.get("story"))
         return render_template("public/stories.html", levels=lib.LEVELS, cur_level=lv, story=story,
-                               total=len(lib.STORIES))
+                               total=len(lib.STORIES), txt=lib.TXT[g.lang])
 
     @app.route("/lang/<code>")
     def set_lang(code):
