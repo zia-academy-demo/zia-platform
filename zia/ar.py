@@ -1341,6 +1341,17 @@ The student came back ||| الطالب عاد
 Levels he covered before and booked again. His last level is the repeated one. ||| مستويات خدها قبل كده وحجزها تاني. آخره مستوى هو المستوى المتكرر.
 Repeated level ||| المستوى المتكرر
 Repeat ||| تكرار
+Last level ||| آخر ليفل
+Levels booked ||| عدد المستويات
+Paid so far ||| دفع كام
+Group note ||| نوت
+Group notes ||| نوت الجروب
+Add a group note ||| ضيف نوت
+Add a note ||| ضيف النوت
+Only management, admin and operations write and read these notes. ||| النوت ده بيكتبه ويقراه المالك والأدمن والتشغيل بس.
+Write the note first. ||| اكتب النوت الأول.
+No notes yet. ||| مفيش نوت لسه.
+Accountant ||| المحاسب
 """
 
 AR = {}

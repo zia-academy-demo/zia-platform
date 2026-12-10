@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 25
+SCHEMA_VERSION = 26
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -262,6 +262,8 @@ def init_schema(db):
         _migrate_24(db)
     if ver < 25:
         _migrate_25(db)
+    if ver < 26:
+        _migrate_26(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -287,6 +289,22 @@ def _create_indexes(db):
     """Indexes for the columns the screens filter and join on. Created after the migrations, because some of the
     tables they cover are added by a migration rather than by the base schema."""
     db.executescript(INDEXES)
+
+
+def _migrate_26(db):
+    """Schema 26: a note written on a student inside a group page. It belongs to the pair (student, group): it is not
+    the student-page record note and not the instructor's note on the student, and the three never appear in each
+    other's place. The author's role is stored with the note so the office's notes can be told from anyone else's
+    without looking the author up again."""
+    db.executescript("""
+CREATE TABLE IF NOT EXISTS group_notes(
+  id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+  author_id INTEGER REFERENCES users(id), author_role TEXT NOT NULL DEFAULT '',
+  body TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE INDEX IF NOT EXISTS ix_gnote_pair ON group_notes(group_id, student_id);
+""")
+    db.commit()
 
 
 def _migrate_25(db):

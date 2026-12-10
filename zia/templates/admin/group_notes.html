@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block body %}
+<p class="small"><a href="{{ url_for('admin_group', gid=g_.id) }}">← {{ g_.name }}</a></p>
+<div class="page-h"><div><h1>{{ s.name }}</h1><div class="muted">{{ lvl(g_.lnum) }} · {{ g_.name }}</div></div></div>
+<div class="card"><h3>{{ _('Add a group note') }}</h3>
+<form method="post" action="{{ url_for('admin_group_notes', gid=g_.id, sid=s.id) }}" class="stack">{{ m.csrf_in() }}
+<textarea name="body" rows="3" maxlength="2000" required></textarea>
+<div class="row gap"><button class="btn primary">{{ _('Add a note') }}</button><span class="muted small">{{ _('Only management, admin and operations write and read these notes.') }}</span></div>
+</form></div>
+<div class="card"><h3>{{ _('Group notes') }} ({{ notes|length }})</h3>
+{% for n in notes %}<div class="li"><div class="row gap"><b>{{ n.aname or '—' }}</b><span class="muted small">{{ n.role_label }} · {{ n.created_at[:16] }}</span><span class="grow"></span>
+{% if me and me.role == 'owner' %}<form method="post" action="{{ url_for('admin_group_note_delete', gid=g_.id, sid=s.id, nid=n.id) }}" data-confirm="{{ _('Delete this note?') }}">{{ m.csrf_in() }}<button class="btn small danger">{{ _('Delete') }}</button></form>{% endif %}</div>
+<div>{{ n.body }}</div></div>
+{% else %}<p class="muted">{{ _('No notes yet.') }}</p>{% endfor %}</div>
+{% endblock %}

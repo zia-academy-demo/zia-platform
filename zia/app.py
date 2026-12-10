@@ -2044,6 +2044,77 @@ def register(app):
         gr = my_group(gid)
         return group_workspace(gr, "teacher/group.html")
 
+    # ======================= GROUP NOTES: a note on a student inside one group =======================
+    # The office writes these. They are their own record: not the student-page note and not the instructor's note,
+    # and the three never show in each other's place. Who reads them is decided here, on the server, for every
+    # screen and every list that could show one.
+    GROUP_NOTE_WRITERS = ("owner", "management", "admin", "ops")
+    GROUP_NOTE_OFFICE = ("owner", "management", "admin", "ops")
+    GROUP_NOTE_ROLE_LABEL = {"owner": "Owner", "management": "Management", "admin": "Admin", "ops": "Operations",
+                             "teacher": "Instructor", "supervisor": "Supervisor", "accountant": "Accountant"}
+
+    def group_note_visible(role, n, uid):
+        """Management reads every group note. The office reads the ones the office wrote. An instructor reads only
+        what he wrote himself, and he writes these nowhere, so he reads none. The supervisor and the student read
+        none of them."""
+        if role in ("owner", "management"):
+            return True
+        if role in ("admin", "ops"):
+            return (n["author_role"] or "") in GROUP_NOTE_OFFICE
+        return n["author_id"] == uid
+
+    def group_note_rows(db, gid, sid, role, uid):
+        sql = """SELECT n.*, a.name aname FROM group_notes n LEFT JOIN users a ON a.id=n.author_id
+                 WHERE n.group_id=?"""
+        args = [gid]
+        if sid:
+            sql += " AND n.student_id=?"
+            args.append(sid)
+        rows = []
+        for n in q(sql + " ORDER BY n.id DESC", tuple(args), db=db):
+            if group_note_visible(role, n, uid):
+                d = dict(n)
+                d["role_label"] = tr(g.lang, GROUP_NOTE_ROLE_LABEL.get(n["author_role"] or "", n["author_role"] or ""))
+                rows.append(d)
+        return rows
+
+    @app.route("/admin/groups/<int:gid>/student/<int:sid>/notes", methods=["GET", "POST"])
+    @need("admin", "ops", "management")
+    def admin_group_notes(gid, sid):
+        db = get_db()
+        gr = q("""SELECT g.*, l.number lnum FROM groups g JOIN levels l ON l.id=g.level_id WHERE g.id=?""", (gid,), one=True)
+        if not gr:
+            abort(404)
+        s_ = q("""SELECT u.*, e.id eid FROM enrollments e JOIN users u ON u.id=e.student_id
+                  WHERE e.group_id=? AND e.student_id=? AND e.status='active'""", (gid, sid), one=True)
+        if not s_:
+            abort(404)
+        if request.method == "POST":
+            body = clean(request.form.get("body"), 2000)
+            if not body:
+                flash_(tr(g.lang, "Write the note first."), "err")
+            else:
+                nid = ex("""INSERT INTO group_notes(student_id,group_id,author_id,author_role,body)
+                            VALUES(?,?,?,?,?)""", (sid, gid, g.user["id"], g.user["role"], body))
+                audit(g.user["id"], "group_note", "%d:%d:%d" % (gid, sid, nid))
+                commit()
+                flash_(tr(g.lang, "Saved."))
+            return redirect(url_for("admin_group_notes", gid=gid, sid=sid))
+        return render_template("admin/group_notes.html", g_=gr, s=s_,
+                               notes=group_note_rows(db, gid, sid, g.user["role"], g.user["id"]))
+
+    @app.route("/admin/groups/<int:gid>/student/<int:sid>/notes/<int:nid>/delete", methods=["POST"])
+    @need("owner")
+    def admin_group_note_delete(gid, sid, nid):
+        """A note is a record: nobody edits one, and the owner alone may remove one."""
+        if not q("SELECT 1 FROM group_notes WHERE id=? AND group_id=? AND student_id=?", (nid, gid, sid), one=True):
+            abort(404)
+        ex("DELETE FROM group_notes WHERE id=?", (nid,))
+        audit(g.user["id"], "group_note_delete", "%d:%d:%d" % (gid, sid, nid))
+        commit()
+        flash_(tr(g.lang, "The note was deleted."))
+        return redirect(url_for("admin_group_notes", gid=gid, sid=sid))
+
     def group_workspace(gr, template, **extra):
         db = get_db()
         sessions = q("SELECT * FROM sessions WHERE group_id=? ORDER BY number", (gr["id"],))
@@ -2052,16 +2123,40 @@ def register(app):
         if not cur:
             t = S.today().isoformat()
             cur = next((s for s in sessions if s["date"] >= t and s["status"] != "cancelled"), sessions[-1] if sessions else None)
+        rows_ = S.members(db, gr["id"])
+        money_map = S.enrollment_money_map(db, [m["eid"] for m in rows_])
+        latest_bk = {}
+        if rows_:
+            marks = ",".join("?" * len(rows_))
+            # the last booking is what he was sold: its run says where he is and how many levels he took
+            for b_ in q("""SELECT student_id, level_sequence, levels, level_id FROM bookings
+                           WHERE student_id IN (%s) ORDER BY id""" % marks, tuple(m["id"] for m in rows_), db=db):
+                latest_bk[b_["student_id"]] = b_
+        can_note = g.user["role"] in GROUP_NOTE_WRITERS
+        note_counts = {}
+        if can_note and rows_:
+            for r_ in group_note_rows(db, gr["id"], None, g.user["role"], g.user["id"]):
+                note_counts[r_["student_id"]] = note_counts.get(r_["student_id"], 0) + 1
         mem = []
-        for m in S.members(db, gr["id"]):
+        for m in rows_:
             d = dict(m)
             d.update(S.attendance_stats(db, m["id"], gr["id"]))
             d["pay"] = S.payment_state(db, m["eid"])
             st_ = q("SELECT s.level_id, l.number lnum FROM students s LEFT JOIN levels l ON l.id=s.level_id WHERE s.user_id=?", (m["id"],), one=True)
             d["lnum"] = st_["lnum"] if st_ else None
+            en_ = q("""SELECT e.package_levels, l.number lnum FROM enrollments e LEFT JOIN levels l ON l.id=e.level_id
+                       WHERE e.id=?""", (m["eid"],), one=True)
+            bk_ = latest_bk.get(m["id"])
+            run_ = [int(x) for x in ((bk_["level_sequence"] if bk_ else "") or "").split(",") if x.isdigit()]
+            # the last level of his run when he has one, otherwise the level of his subscription
+            d["last_level"] = run_[-1] if run_ else ((en_["lnum"] if en_ else None) or d["lnum"])
+            d["booked_levels"] = (bk_["levels"] if bk_ else 0) or ((en_["package_levels"] if en_ else 0) or 1)
+            # money from the price the booking saved and the approved payments, never from today's offer price
+            d["money"] = money_map.get(m["eid"]) or {"paid": 0, "balance": 0}
             if g.user["role"] == "teacher":
-                for k_ in ("phone", "email", "pay", "password_hash"):
+                for k_ in ("phone", "email", "pay", "money", "password_hash"):
                     d.pop(k_, None)
+            d["notes_count"] = note_counts.get(m["id"], 0)
             a = q("SELECT status FROM attendance WHERE session_id=? AND student_id=?", (cur["id"], m["id"]), one=True) if cur else None
             d["mark"] = a["status"] if a else ""
             if cur and cur["kind"] == "exam":
@@ -2072,7 +2167,7 @@ def register(app):
         smat = q("SELECT * FROM session_material WHERE session_id=?", (cur["id"],), one=True) if cur else None
         qsess = q("SELECT * FROM sessions WHERE group_id=? ORDER BY number", (gr["id"],))
         qcount = q("SELECT COUNT(*) c FROM quiz_questions WHERE level_id=? AND session_number=?", (gr["level_id"], cur["number"]), one=True)["c"] if cur else 0
-        return render_template(template, g_=gr, sessions=sessions, cur=cur, members=mem, zoom_ok=zoom.configured(db), smat=smat, qcount=qcount, qsess=qsess,
+        return render_template(template, g_=gr, sessions=sessions, cur=cur, members=mem, can_note=can_note, zoom_ok=zoom.configured(db), smat=smat, qcount=qcount, qsess=qsess,
                                exam_ready=bool(exam and q("SELECT 1 FROM exam_questions WHERE exam_id=?", (exam["id"],), one=True)),
                                materials=q("SELECT * FROM materials WHERE group_id=? ORDER BY created_at DESC", (gr["id"],)),
                                cancels=S.group_cancellations(db, gr["id"]), makeups=S.group_makeups(db, gr["id"]), **extra)
