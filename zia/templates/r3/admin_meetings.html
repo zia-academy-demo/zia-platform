@@ -8,4 +8,8 @@
 <input type="date" name="cdate" style="width:150px"><input type="time" name="ctime" style="width:110px">
 <select name="teacher" required><option value="">{{ _('Instructor') }}</option>{% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if r.instructor_id==t.id }}>{{ t.name }}</option>{% endfor %}</select>
 <button class="btn primary small">{{ _('Assign') }}</button></form>{% else %}<div class="small muted">{{ r.chosen }}{% if r.tname %} · {{ r.tname }}{% endif %}{% if r.join_url %} · <a href="{{ r.join_url }}" target="_blank" rel="noopener">{{ _('Link') }}</a>{% endif %}</div>{% endif %}
-</div>{% else %}<p class="muted">{{ _('No requests yet.') }}</p>{% endfor %}</div>{% endblock %}
+</div>{% else %}<p class="muted">{{ _('No requests yet.') }}</p>{% endfor %}</div>
+<div class="card"><h3>{{ _('Fixed material links') }}</h3>
+<p class="muted small">{{ _('These links appear in the feedback form the instructor sends after the one-to-one meeting.') }}</p>
+<form method="post" action="{{ url_for('admin_meeting_links') }}" class="stack">{{ m.csrf_in() }}
+<textarea name="links" rows="5" dir="ltr" placeholder="https://...">{% if links %}{{ links }}{% endif %}</textarea><button class="btn primary">{{ _('Save') }}</button></form></div>{% endblock %}

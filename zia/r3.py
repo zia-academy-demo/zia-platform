@@ -179,12 +179,7 @@ def register_r3(app, H):
             abort(403)
         return s
 
-    # ---------------- student journey: free lectures, intro meeting ----------------
-    @app.route("/student/lectures")
-    @need("student")
-    def student_lectures():
-        return render_template("r3/lectures_student.html", rows=q("SELECT * FROM free_lectures ORDER BY position, id"))
-
+    # ---------------- student journey: intro meeting ----------------
     def slot_options():
         days = [(S.today() + timedelta(days=i)) for i in range(1, 15)]
         times = ["%02d:%02d" % (h, m) for h in range(10, 22) for m in (0, 30)]
@@ -225,8 +220,7 @@ def register_r3(app, H):
             fb = {"strengths": raw}
         if fb is not None and not isinstance(fb, dict):
             fb = {"strengths": raw}
-        return render_template("r3/meeting_student.html", req=req, slots=json.loads(req["slots"]) if req else [], days=days, times=times, fb=fb,
-                               watched=bool(q("SELECT 1 FROM free_lectures", one=True)))
+        return render_template("r3/meeting_student.html", req=req, slots=json.loads(req["slots"]) if req else [], days=days, times=times, fb=fb)
 
     # ---------------- free trial lecture: the student asks, the academy sets the time ----------------
     @app.route("/student/trial", methods=["GET", "POST"])
@@ -399,7 +393,7 @@ def register_r3(app, H):
             dd["slot_list"] = json.loads(r["slots"])
             rows.append(dd)
         paid = {r["student_id"] for r in q("SELECT DISTINCT student_id FROM payments WHERE status='approved'")}
-        return render_template("r3/admin_meetings.html", rows=rows, paid=paid,
+        return render_template("r3/admin_meetings.html", rows=rows, paid=paid, links=get_setting("feedback_links", ""),
                                teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"))
 
     @app.route("/admin/meetings/<int:rid>/free", methods=["POST"])
@@ -434,26 +428,14 @@ def register_r3(app, H):
         flash_(tr(g.lang, "Saved."))
         return redirect(url_for("admin_meetings"))
 
-    @app.route("/admin/lectures", methods=["GET", "POST"])
+    @app.route("/admin/meetings/links", methods=["POST"])
     @need("admin")
-    def admin_lectures():
-        if request.method == "POST":
-            f = request.form
-            act = f.get("act")
-            if act == "add" and clean(f.get("title"), 120) and f.get("url", "").startswith(("http://", "https://")):
-                ex("INSERT INTO free_lectures(title,url,position) VALUES(?,?,?)", (clean(f.get("title"), 120), clean(f.get("url"), 500),
-                   (q("SELECT COALESCE(MAX(position),0)+1 p FROM free_lectures", one=True)["p"])))
-            elif act == "del":
-                ex("DELETE FROM free_lectures WHERE id=?", (to_int(f.get("id")),))
-            elif act == "links":
-                set_setting("feedback_links", clean(f.get("links"), 2000))
-            else:
-                flash_(tr(g.lang, "Fill the title and a link starting with http."), "err")
-                return redirect(url_for("admin_lectures"))
-            commit()
-            flash_(tr(g.lang, "Saved."))
-            return redirect(url_for("admin_lectures"))
-        return render_template("r3/admin_lectures.html", rows=q("SELECT * FROM free_lectures ORDER BY position, id"), links=get_setting("feedback_links", ""))
+    def admin_meeting_links():
+        set_setting("feedback_links", clean(request.form.get("links"), 2000))
+        audit(g.user["id"], "feedback_links_saved", "")
+        commit()
+        flash_(tr(g.lang, "Saved."))
+        return redirect(url_for("admin_meetings"))
 
     @app.route("/admin/quiz", methods=["GET", "POST"])
     @need("admin")

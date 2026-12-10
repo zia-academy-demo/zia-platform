@@ -1,6 +1,0 @@
-{% extends 'base.html' %}{% block body %}<h1>{{ _('Free recorded lectures') }}</h1>
-<p class="muted">{{ _('Two free recorded lectures before your one-to-one meeting. Watch them, then pick your meeting times.') }}</p>
-<div class="card">{% for x in rows %}<div class="li row"><span><b>{{ x.title }}</b></span><span class="grow"></span>
-<a class="btn small" href="{{ x.url }}" target="_blank" rel="noopener">{{ _('Watch') }}</a></div>
-{% else %}<p class="muted">{{ _('The lectures will be uploaded soon.') }}</p>{% endfor %}</div>
-<div class="row gap"><a class="btn" href="{{ url_for('student_course') }}">{{ _('Back') }}</a><a class="btn primary" href="{{ url_for('student_meeting') }}">{{ _('Book my meeting') }}</a></div>{% endblock %}

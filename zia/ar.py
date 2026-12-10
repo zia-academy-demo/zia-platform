@@ -1415,6 +1415,7 @@ Levels taught ||| المستويات اللي درّسها
 Ends ||| بينتهي
 %s of %s student ||| %s من %s طالب
 Students ask for a one-to-one meeting and pick 3 slots. The student suggests three times. Pick the date and time that suit the instructor, and both the instructor and the student are notified. ||| الطالب بيطلب اجتماع فردي ويختار 3 مواعيد. انت اختار الميعاد اللي يناسب الإنستراكتور، والطالب والإنستراكتور هيتبلغوا بيه.
+Book your one-to-one meeting with an instructor before your group starts. ||| احجز اجتماعك الفردي مع الإنستراكتور قبل ما تبدأ مجموعتك.
 """
 
 AR = {}
