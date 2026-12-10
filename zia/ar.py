@@ -213,7 +213,7 @@ Average attendance ||| متوسط الحضور
 Back ||| رجوع
 Best value ||| الأوفر
 Book ||| احجز
-Book private session ||| احجز حصة برايفت
+Add a compensatory lecture ||| أضف محاضرة تعويضية
 Broadcast ||| رسالة جماعية
 CEFR step (0 Starter, 1 A1, 2 A2, 3 B1, 4 B2, 5 C1) ||| مرحلة CEFR (0 مبتدئ، 1 A1، 2 A2، 3 B1، 4 B2، 5 C1)
 Call ||| مكالمة
@@ -221,7 +221,7 @@ Call or WhatsApp ||| كلمنا أو ابعتلنا واتساب
 Cancel ||| إلغاء
 Cancel group ||| إلغاء المجموعة
 Cancel this group? Students go back to the waiting list. ||| تلغي المجموعة دي؟ الطلاب هيرجعوا لقائمة الانتظار.
-Cancel this session? ||| تلغي الحصة دي؟
+Cancel this session? ||| تلغي المحاضرة دي؟
 Cancelled ||| ملغي
 Cannot reschedule: sessions were already held. ||| مينفعش نغيّر المواعيد: فيه حصص اتعملت خلاص.
 Capacity ||| العدد الأقصى
@@ -419,7 +419,7 @@ No materials yet. ||| لسه مفيش مواد.
 No members yet. ||| لسه مفيش أعضاء.
 No notifications yet. ||| لسه مفيش إشعارات.
 No payments. ||| مفيش مدفوعات.
-No private sessions. ||| مفيش حصص برايفت.
+No compensatory lectures yet. ||| مفيش محاضرات تعويضية.
 No results yet. ||| لسه مفيش نتايج.
 No sessions ||| مفيش حصص
 No sessions yet. ||| لسه مفيش حصص.
@@ -498,9 +498,11 @@ Preview the test ||| عاين الاختبار
 Price ||| السعر
 Prices must be numbers. ||| الأسعار لازم تكون أرقام.
 Private ||| برايفت
-Private Sessions ||| الحصص البرايفت
-Private session ||| حصة برايفت
-Private session booked. ||| اتحجزت الحصة البرايفت.
+Compensatory lectures ||| المحاضرات التعويضية
+Compensatory lecture ||| محاضرة تعويضية
+Compensatory lecture added. ||| اتضافت المحاضرة التعويضية.
+Compensatory lecture with %s on %s, %s–%s (%s). It counts in your lectures. ||| محاضرة تعويضية مع %s يوم %s الساعة %s–%s (%s). بتتحسب لك في المحاضرات.
+Your compensatory lecture is set: %s, %s–%s (%s) with %s. ||| محاضرة تعويضية ليك اتحددت: %s الساعة %s–%s (%s) مع %s.
 Profile ||| البيانات
 Proof ||| الإثبات
 Question ||| السؤال

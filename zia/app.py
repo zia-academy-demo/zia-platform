@@ -1437,7 +1437,7 @@ def register(app):
     @app.route("/admin/private")
     @need("admin")
     def admin_private():
-        rows = q("""SELECT p.*, s.name sname, t.name tname FROM private_sessions p JOIN users s ON s.id=p.student_id
+        rows = q("""SELECT p.*, s.name sname, s.phone sphone, t.name tname FROM private_sessions p JOIN users s ON s.id=p.student_id
                     JOIN users t ON t.id=p.teacher_id ORDER BY p.date DESC, p.start_time""")
         return render_template("admin/private.html", rows=rows,
                                students=q("SELECT u.id,u.name FROM users u JOIN students s ON s.user_id=u.id WHERE u.active=1 ORDER BY u.name"),
@@ -1458,11 +1458,28 @@ def register(app):
                           AND s.start_time<? AND s.end_time>?""", (t, f["date"], f["end_time"], f["start_time"]), one=True)
             if clash or clash2:
                 raise ValueError("The teacher already has a session at that time.")
-            ex("INSERT INTO private_sessions(student_id,teacher_id,mode,date,start_time,end_time,price,paid) VALUES(?,?,?,?,?,?,?,?)",
-               (to_int(f.get("student_id")), t, "online" if f.get("mode") == "online" else "offline", f["date"], f["start_time"], f["end_time"],
-                max(0, to_int(f.get("price"))), 1 if f.get("paid") else 0))
+            sid = to_int(f.get("student_id"))
+            mode = "online" if f.get("mode") == "online" else "offline"
+            loc = clean(f.get("location"), 120) if mode == "offline" else ""
+            ex("INSERT INTO private_sessions(student_id,teacher_id,mode,location,date,start_time,end_time,price,paid,note) VALUES(?,?,?,?,?,?,?,?,?,?)",
+               (sid, t, mode, loc, f["date"], f["start_time"], f["end_time"],
+                max(0, to_int(f.get("price"))), 1 if f.get("paid") else 0, clean(f.get("note"), 300)))
             commit()
-            flash_(tr(g.lang, "Private session booked."))
+            # the instructor and the student both get the session, with its place, the moment it is recorded
+            db_ = get_db()
+            srow = q("SELECT name FROM users WHERE id=?", (sid,), one=True)
+            trow = q("SELECT name FROM users WHERE id=?", (t,), one=True)
+            where = loc or tr(g.lang, "Offline") if mode == "offline" else tr(g.lang, "Online")
+            S.send_message(db_, t, "compensatory",
+                           "Compensatory lecture with %s on %s, %s–%s (%s). It counts in your lectures.",
+                           args=(srow["name"] if srow else "", f["date"], f["start_time"], f["end_time"], where),
+                           link="/teacher/schedule")
+            S.send_message(db_, sid, "compensatory",
+                           "Your compensatory lecture is set: %s, %s–%s (%s) with %s.",
+                           args=(f["date"], f["start_time"], f["end_time"], where, trow["name"] if trow else ""),
+                           link="/student/schedule")
+            commit()
+            flash_(tr(g.lang, "Compensatory lecture added."))
         except ValueError as e:
             get_db().rollback()
             flash_(tr(g.lang, str(e)), "err")
@@ -2362,7 +2379,7 @@ def register(app):
             d = start + timedelta(days=i)
             items = [dict(kind="group", title=r["gname"], start=r["start_time"], end=r["end_time"], mode=r["mode"], gid=r["group_id"]) for r in
                      q("""SELECT s.*, g.name gname, g.mode FROM sessions s JOIN groups g ON g.id=s.group_id WHERE g.teacher_id=? AND s.date=? AND s.status!='cancelled'""", (g.user["id"], d.isoformat()))]
-            items += [dict(kind="private", title=r["sname"], start=r["start_time"], end=r["end_time"], mode=r["mode"]) for r in
+            items += [dict(kind="private", title=r["sname"], start=r["start_time"], end=r["end_time"], mode=r["mode"], location=r["location"]) for r in
                       q("""SELECT p.*, u.name sname FROM private_sessions p JOIN users u ON u.id=p.student_id WHERE p.teacher_id=? AND p.date=? AND p.status='scheduled'""", (g.user["id"], d.isoformat()))]
             days.append((d, sorted(items, key=lambda x: x["start"])))
         return render_template("teacher/schedule.html", days=days, off=off)

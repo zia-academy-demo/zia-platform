@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% block body %}
 <p class="small"><a href="{{ url_for('teacher_groups') }}">← {{ _('My Groups') }}</a></p>
-<div class="page-h"><div><h1>{{ g_.name }}</h1><div class="muted">{{ lvl(g_.lnum) }} · {{ ct_name(g_.course_type) }} · {{ days_text(g_.days) }} · {{ g_.start_time }}–{{ g_.end_time }}</div></div>{{ m.badge(g_.status) }}</div>
+<div class="page-h"><div><h1>{{ g_.name }}</h1><div class="muted">{{ lvl(g_.lnum) }} · {{ ct_name(g_.course_type) }} · {{ days_text(g_.days) }} · <span class="en">{{ g_.start_time }}–{{ g_.end_time }}</span></div></div>{{ m.badge(g_.status) }}</div>
 {% include '_ws.html' %}
 {% endblock %}

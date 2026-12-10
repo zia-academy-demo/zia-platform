@@ -13,7 +13,7 @@
 <div class="row">{{ m.badge(r.status) }}<span class="badge pill-gold">{{ ct_name(r.course_type) }}</span><span class="muted">{{ _('Online') if r.mode=='online' else _('Offline') }}</span></div>
 <h3>{{ r.title }}</h3>
 <div class="small">{{ r.tname or _('No teacher') }}</div>
-<div class="small">{{ days_text(r.days) }} · {{ r.start_time }}–{{ r.end_time }}</div>
+<div class="small">{{ days_text(r.days) }} · <span class="en">{{ r.start_time }}–{{ r.end_time }}</span></div>
 <div class="row small"><span>{{ _('Enrolled') }}</span><b>{{ (_('%s of %s student') if r.capacity|int == 1 else _('%s of %s students'))|format(r.used, r.capacity) }}</b></div>
 <div class="bar"><i style="width: {{ (100*r.used/r.capacity)|round|int }}%"></i></div>
 <div class="small muted">{{ _('Starts') }} <span class="en">{{ r.start_date }}</span> · {{ r.held }}/10 {{ _('sessions held') }}</div>

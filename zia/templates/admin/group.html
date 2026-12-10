@@ -6,7 +6,7 @@
 {% if g_.status=='forming' %}<form method="post" action="{{ url_for('admin_group_action', gid=g_.id) }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="start"><button class="btn">{{ _('Start now') }}</button></form>{% endif %}
 {% if g_.status=='active' %}<form method="post" action="{{ url_for('admin_group_action', gid=g_.id) }}" data-confirm="{{ _('Finish this level? Students move to the next level.') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="complete"><button class="btn">{{ _('Finish level') }}</button></form>{% endif %}
 {% if g_.status in ('forming','active') %}<form method="post" action="{{ url_for('admin_group_action', gid=g_.id) }}" data-confirm="{{ _('Cancel this group? Students go back to the waiting list.') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="cancel"><button class="btn danger">{{ _('Cancel group') }}</button></form>{% endif %}</div></div>
-<div class="stats"><div class="stat"><span>{{ _('Schedule') }}</span><b>{{ days_text(g_.days) }}</b><small>{{ g_.start_time }}–{{ g_.end_time }}</small></div>
+<div class="stats"><div class="stat"><span>{{ _('Schedule') }}</span><b>{{ days_text(g_.days) }}</b><small><span class="en">{{ g_.start_time }}–{{ g_.end_time }}</span></small></div>
 <div class="stat"><span>{{ _('Seats') }}</span><b>{{ used }}/{{ g_.capacity }}</b><small>{{ _('Minimum to start') }}: {{ g_.min_students }}</small></div>
 <div class="stat"><span>{{ _('Attendance') }}</span><b>{{ (att|string+'%') if att is not none else '—' }}</b></div>
 <div class="stat"><span>{{ _('Where') }}</span><b>{{ _('Online') if g_.mode=='online' else _('Offline') }}</b><small>{{ g_.location or g_.online_link }}</small></div></div>

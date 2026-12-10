@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 26
+SCHEMA_VERSION = 27
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS materials(
   filename TEXT DEFAULT '', uploaded_by INTEGER REFERENCES users(id), created_at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS private_sessions(
   id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  teacher_id INTEGER NOT NULL REFERENCES users(id), mode TEXT NOT NULL DEFAULT 'offline',
+  teacher_id INTEGER NOT NULL REFERENCES users(id), mode TEXT NOT NULL DEFAULT 'offline', location TEXT DEFAULT '',
   date TEXT NOT NULL, start_time TEXT NOT NULL, end_time TEXT NOT NULL, price INTEGER NOT NULL DEFAULT 0,
   paid INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'scheduled', note TEXT DEFAULT '');
 CREATE TABLE IF NOT EXISTS placement_passages(
@@ -264,6 +264,8 @@ def init_schema(db):
         _migrate_25(db)
     if ver < 26:
         _migrate_26(db)
+    if ver < 27:
+        _migrate_27(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -289,6 +291,14 @@ def _create_indexes(db):
     """Indexes for the columns the screens filter and join on. Created after the migrations, because some of the
     tables they cover are added by a migration rather than by the base schema."""
     db.executescript(INDEXES)
+
+
+def _migrate_27(db):
+    """Schema 27: a compensatory lecture records the branch it is held at when it is offline."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(private_sessions)")]
+    if "location" not in cols:
+        db.execute("ALTER TABLE private_sessions ADD COLUMN location TEXT DEFAULT ''")
+        db.commit()
 
 
 def _migrate_26(db):
