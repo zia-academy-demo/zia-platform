@@ -77,13 +77,6 @@
   <h2>قصص المستوى ده جاية قريب</h2>
   <p>اختار مستوى تاني من التابات فوق، وهتلاقي قصصه جاهزة.</p>
 </div>
-{% else %}
-<div class="st-lock">
-  <span class="st-lockico" aria-hidden="true">🔒</span>
-  <h2>المكتبة للطلاب المسجلين</h2>
-  <p>سجّل حساب مجاني أو ادخل بحسابك، والمكتبة تفتح لك على طول: القصص بمستوياتها، مع التسجيل الصوتي والكلمات المشروحة والتدريب على كل قصة.</p>
-  <div class="st-lockbtns"><a class="btn primary lg" href="{{ url_for('register_student') }}">سجّل الآن</a><a class="btn lg" href="{{ url_for('login', next=url_for('stories')) }}">ادخل بحسابك</a></div>
-</div>
 {% endif %}
 
 </div></section>

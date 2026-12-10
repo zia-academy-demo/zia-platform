@@ -512,11 +512,7 @@ section[id]{scroll-margin-top:84px}
 .st-pop span{display:block;font-size:12px;color:var(--mu);margin:2px 0 4px}
 .st-pop p{margin:0;font-size:13px;line-height:1.6;color:var(--mu)}
 .st-popx{position:absolute;top:4px;inset-inline-end:6px;border:0;background:transparent;color:var(--mu);cursor:pointer;font-size:14px}
-.st-lock{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 26px;text-align:center;margin:6px 0 0}
 .st-lockico{font-size:26px}
-.st-lock h2{margin:10px 0 8px;font-size:22px}
-.st-lock p{margin:0 auto 18px;max-width:560px;font-size:15px;line-height:1.9;color:var(--mu)}
-.st-lockbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .st-day{display:inline-block;margin-inline-start:6px;background:var(--pl);color:var(--p2);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
 .st-cando{margin:8px 0 0;font-size:13px;line-height:1.7;color:var(--p2);background:var(--soft);border-radius:10px;padding:8px 12px}
 .st-pick{display:block;margin:0 0 16px}
