@@ -228,6 +228,146 @@ def register_r3(app, H):
         return render_template("r3/meeting_student.html", req=req, slots=json.loads(req["slots"]) if req else [], days=days, times=times, fb=fb,
                                watched=bool(q("SELECT 1 FROM free_lectures", one=True)))
 
+    # ---------------- free trial lecture: the student asks, the academy sets the time ----------------
+    @app.route("/student/trial", methods=["GET", "POST"])
+    @need("student")
+    def student_trial():
+        d_ = db()
+        req = q("""SELECT r.*, t.name tname, ts.date sdate, ts.start_time sstart, ts.end_time send_, ts.mode smode,
+                          ts.location slocation, ts.online_link slink
+                   FROM trial_requests r
+                   LEFT JOIN trial_sessions ts ON ts.id=r.session_id
+                   LEFT JOIN users t ON t.id=ts.teacher_id
+                   WHERE r.student_id=? ORDER BY r.id DESC LIMIT 1""", (g.user["id"],), one=True)
+        if request.method == "POST":
+            if req and req["status"] in ("requested", "scheduled"):
+                flash_(tr(g.lang, "You already have a free trial lecture request."), "err")
+                return redirect(url_for("student_trial"))
+            slots, days_seen = [], set()
+            for i in (1, 2, 3):
+                dd, tt = request.form.get("d%d" % i, ""), request.form.get("t%d" % i, "")
+                if not dd or not tt:
+                    continue
+                try:
+                    dt = datetime.strptime(dd + " " + tt, "%Y-%m-%d %H:%M")
+                except ValueError:
+                    continue
+                if dt.date() <= S.today() or dd in days_seen:
+                    continue
+                days_seen.add(dd)
+                slots.append(dd + " " + tt)
+            when_text = clean(request.form.get("when_text"), 200)
+            if not slots and not when_text:
+                flash_(tr(g.lang, "Pick a time or write when it suits you."), "err")
+                return redirect(url_for("student_trial"))
+            ex("INSERT INTO trial_requests(student_id,level,when_text,slots,note) VALUES(?,?,?,?,?)",
+               (g.user["id"], clean(request.form.get("level"), 40), when_text, json.dumps(slots),
+                clean(request.form.get("note"), 300)), db=d_)
+            S.notify_staff(d_, "trial_request", "%s asked for a free trial lecture.", args=(g.user["name"],),
+                           link="/admin/trial", admins_first=True)
+            audit(g.user["id"], "trial_requested")
+            commit()
+            flash_(tr(g.lang, "Sent. The academy will confirm the time with you."))
+            return redirect(url_for("student_trial"))
+        days, times = slot_options()
+        return render_template("r3/trial_student.html", req=req,
+                               slots=json.loads(req["slots"] or "[]") if req else [], days=days, times=times,
+                               levels=q("SELECT * FROM levels ORDER BY number"))
+
+    @app.route("/admin/trial")
+    @need("admin", "supervisor", "ops")
+    def admin_trial():
+        rows = []
+        for r in q("""SELECT r.*, u.name sname, u.phone sphone, ts.date sdate, ts.start_time sstart, ts.end_time send_,
+                             t.name tname, ts.mode smode, ts.location slocation
+                      FROM trial_requests r JOIN users u ON u.id=r.student_id
+                      LEFT JOIN trial_sessions ts ON ts.id=r.session_id LEFT JOIN users t ON t.id=ts.teacher_id
+                      ORDER BY r.status!='requested', r.id DESC LIMIT 200"""):
+            dd = dict(r)
+            dd["slot_list"] = json.loads(r["slots"] or "[]")
+            rows.append(dd)
+        sessions = []
+        for s_ in q("""SELECT ts.*, t.name tname,
+                              (SELECT COUNT(*) FROM trial_requests r WHERE r.session_id=ts.id AND r.status='scheduled') n
+                       FROM trial_sessions ts LEFT JOIN users t ON t.id=ts.teacher_id
+                       ORDER BY ts.status!='scheduled', ts.date DESC, ts.start_time"""):
+            dd = dict(s_)
+            dd["students"] = q("""SELECT u.name FROM trial_requests r JOIN users u ON u.id=r.student_id
+                                  WHERE r.session_id=? AND r.status='scheduled' ORDER BY u.name""", (s_["id"],))
+            sessions.append(dd)
+        return render_template("r3/admin_trial.html", rows=rows, sessions=sessions,
+                               teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"))
+
+    @app.route("/admin/trial/session/new", methods=["POST"])
+    @need("admin", "supervisor", "ops")
+    def admin_trial_session_new():
+        f = request.form
+        try:
+            if not f.get("date") or not f.get("start_time") or f.get("start_time", "") >= f.get("end_time", ""):
+                raise ValueError("Enter a date and a valid time range.")
+            mode = "offline" if f.get("mode") == "offline" else "online"
+            loc = clean(f.get("location"), 120) if mode == "offline" else ""
+            t = to_int(f.get("teacher_id")) or None
+            sid_ = ex("""INSERT INTO trial_sessions(teacher_id,mode,location,online_link,date,start_time,end_time,capacity,note)
+                         VALUES(?,?,?,?,?,?,?,?,?)""",
+                      (t, mode, loc, clean(f.get("online_link"), 300), f["date"], f["start_time"], f["end_time"],
+                       max(1, to_int(f.get("capacity"), 6)), clean(f.get("note"), 300)))
+            if t:
+                where = loc or tr(g.lang, "Offline") if mode == "offline" else tr(g.lang, "Online")
+                S.send_message(db(), t, "trial_session", "You have a free trial lecture on %s, %s–%s (%s).",
+                               args=(f["date"], f["start_time"], f["end_time"], where), link="/teacher/schedule")
+            audit(g.user["id"], "trial_session_created", str(sid_))
+            commit()
+            flash_(tr(g.lang, "Saved."))
+        except ValueError as e:
+            get_db().rollback()
+            flash_(tr(g.lang, str(e)), "err")
+        return redirect(url_for("admin_trial"))
+
+    @app.route("/admin/trial/<int:rid>/assign", methods=["POST"])
+    @need("admin", "supervisor", "ops")
+    def admin_trial_assign(rid):
+        r = q("SELECT r.*, u.name sname FROM trial_requests r JOIN users u ON u.id=r.student_id WHERE r.id=?", (rid,), one=True)
+        s_ = q("""SELECT ts.*, t.name tname FROM trial_sessions ts LEFT JOIN users t ON t.id=ts.teacher_id
+                  WHERE ts.id=?""", (to_int(request.form.get("session")),), one=True)
+        if not r or not s_ or s_["status"] != "scheduled":
+            flash_(tr(g.lang, "Choose a scheduled session."), "err")
+            return redirect(url_for("admin_trial"))
+        taken = q("SELECT COUNT(*) c FROM trial_requests WHERE session_id=? AND status='scheduled'", (s_["id"],), one=True)["c"]
+        if taken >= (s_["capacity"] or 0):
+            flash_(tr(g.lang, "This trial session is full."), "err")
+            return redirect(url_for("admin_trial"))
+        ex("UPDATE trial_requests SET session_id=?, status='scheduled', decided_at=datetime('now') WHERE id=?", (s_["id"], rid))
+        where = (s_["location"] or tr(g.lang, "Offline")) if s_["mode"] == "offline" else tr(g.lang, "Online")
+        S.send_message(db(), r["student_id"], "trial_set", "Your free trial lecture is set: %s, %s–%s (%s) with %s.",
+                       args=(s_["date"], s_["start_time"], s_["end_time"], where, s_["tname"] or ""), link="/student/trial")
+        if s_["teacher_id"]:
+            S.send_message(db(), s_["teacher_id"], "trial_join", "A student joined your free trial lecture: %s.",
+                           args=(r["sname"],), link="/teacher/schedule")
+        audit(g.user["id"], "trial_assigned", str(rid))
+        commit()
+        flash_(tr(g.lang, "Saved."))
+        return redirect(url_for("admin_trial"))
+
+    @app.route("/admin/trial/session/<int:sid>/<act>", methods=["POST"])
+    @need("admin", "supervisor", "ops")
+    def admin_trial_session_act(sid, act):
+        if act == "cancel":
+            ex("UPDATE trial_sessions SET status='cancelled' WHERE id=?", (sid,))
+            for r in q("SELECT * FROM trial_requests WHERE session_id=? AND status='scheduled'", (sid,)):
+                ex("UPDATE trial_requests SET session_id=NULL, status='requested', decided_at=NULL WHERE id=?", (r["id"],))
+                S.send_message(db(), r["student_id"], "trial_back",
+                               "Your free trial lecture was cancelled. We will offer you another time.", link="/student/trial")
+        elif act == "done":
+            ex("UPDATE trial_sessions SET status='done' WHERE id=?", (sid,))
+            ex("UPDATE trial_requests SET status='done' WHERE session_id=?", (sid,))
+        else:
+            abort(404)
+        audit(g.user["id"], "trial_session_" + act, str(sid))
+        commit()
+        flash_(tr(g.lang, "Saved."))
+        return redirect(url_for("admin_trial"))
+
     # ---------------- admin: meeting requests, free lectures, quiz questions ----------------
     @app.route("/admin/meetings")
     @need("admin")

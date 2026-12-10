@@ -1,0 +1,37 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><h1>{{ _('Your free trial lecture') }}</h1></div>
+
+{% if req and req.status == 'scheduled' %}
+<div class="card">
+  <div class="row"><b>{{ _('Free trial lecture') }}</b><span class="grow"></span><span class="badge b-active">{{ _('Booked') }}</span></div>
+  <p><b><span class="en">{{ req.sdate }} · {{ req.sstart }}–{{ req.send_ }}</span></b></p>
+  <p class="muted">{{ req.tname or '' }} · {{ _('Online') if req.smode=='online' else (req.slocation or _('Offline')) }}</p>
+  {% if req.smode == 'online' and req.slink %}<p><a class="btn" href="{{ req.slink }}" target="_blank" rel="noopener">{{ _('Join') }}</a></p>{% endif %}
+  <p class="muted small">{{ _('You can bring a friend, or come on your own.') }}</p>
+</div>
+{% elif req and req.status == 'requested' %}
+<div class="card">
+  <div class="row"><b>{{ _('Free trial lecture') }}</b><span class="grow"></span><span class="badge b-pending">{{ _('Requested') }}</span></div>
+  <p class="muted">{{ _('The academy sets the final time and the instructor.') }}</p>
+  {% if req.slot_list %}<p class="small">{{ _('Suggested times') }}: {% for s in req.slot_list %}<span class="en">{{ s }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  {% if req.when_text %}<p class="small">{{ req.when_text }}</p>{% endif %}
+</div>
+{% else %}
+<div class="card">
+  <p class="muted">{{ _('The academy sets the final time and the instructor.') }}</p>
+  <form method="post" action="{{ url_for('student_trial') }}" class="stack">
+    <input type="hidden" name="_csrf" value="{{ csrf() }}">
+    <div class="grid3">
+      {% for i in (1, 2, 3) %}
+      <div class="stack"><label>{{ _('Day') }}<select name="d{{ i }}"><option value="">—</option>{% for d in days %}<option value="{{ d.isoformat() }}">{{ day(d.weekday()) }} <span class="en">{{ d.isoformat() }}</span></option>{% endfor %}</select></label>
+      <label>{{ _('Time') }}<select name="t{{ i }}"><option value="">—</option>{% for t in times %}<option value="{{ t }}">{{ t }}</option>{% endfor %}</select></label></div>
+      {% endfor %}
+    </div>
+    <label>{{ _('Or write the times that suit you') }}<input name="when_text" maxlength="200" placeholder="{{ _('For example: any weekday after 6pm') }}"></label>
+    <div class="grid2"><label>{{ _('Level') }}<select name="level">{% for l in levels %}<option value="{{ l.number }}">{{ l.name_en }}</option>{% endfor %}</select></label>
+    <label>{{ _('Note') }}<input name="note" maxlength="300"></label></div>
+    <button class="btn primary">{{ _('Ask for a free trial lecture') }}</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 27
+SCHEMA_VERSION = 28
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -122,6 +122,17 @@ CREATE TABLE IF NOT EXISTS messages(
 CREATE UNIQUE INDEX IF NOT EXISTS msg_dedupe ON messages(student_id, dedupe) WHERE dedupe IS NOT NULL;
 CREATE TABLE IF NOT EXISTS free_lectures(
   id INTEGER PRIMARY KEY, title TEXT NOT NULL, url TEXT NOT NULL, position INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS trial_sessions(
+  id INTEGER PRIMARY KEY, teacher_id INTEGER REFERENCES users(id), mode TEXT NOT NULL DEFAULT 'online',
+  location TEXT DEFAULT '', online_link TEXT DEFAULT '', date TEXT NOT NULL, start_time TEXT NOT NULL,
+  end_time TEXT NOT NULL, capacity INTEGER NOT NULL DEFAULT 6, status TEXT NOT NULL DEFAULT 'scheduled',
+  note TEXT DEFAULT '', created_at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS trial_requests(
+  id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  level TEXT DEFAULT '', when_text TEXT DEFAULT '', slots TEXT NOT NULL DEFAULT '[]', note TEXT DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'requested' CHECK(status IN ('requested','scheduled','done','cancelled')),
+  session_id INTEGER REFERENCES trial_sessions(id) ON DELETE SET NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')), decided_at TEXT);
 CREATE TABLE IF NOT EXISTS one_to_ones(
   id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE, teacher_id INTEGER REFERENCES users(id),

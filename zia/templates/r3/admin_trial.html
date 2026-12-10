@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><h1>{{ _('Free trial lectures') }}</h1><button class="btn primary" data-open="newsess">{{ _('Add a trial session') }}</button></div>
+
+<h2>{{ _('Requests') }}</h2>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Student') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Level') }}</th><th>{{ _('Suggested times') }}</th><th>{{ _('Note') }}</th><th>{{ _('Assigned to') }}</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.sname }}</td><td class="en">{{ r.sphone or '—' }}</td><td>{{ r.level or '—' }}</td><td>{% for s in r.slot_list %}<span class="en">{{ s }}</span><br>{% endfor %}{% if r.when_text %}<span class="small">{{ r.when_text }}</span>{% endif %}{% if not r.slot_list and not r.when_text %}—{% endif %}</td><td>{{ r.note or '—' }}</td>
+<td>{% if r.status == 'scheduled' %}{{ r.sdate }} <span class="en">{{ r.sstart }}–{{ r.send_ }}</span><div class="muted small">{{ r.tname or '' }}</div>{% else %}{{ m.badge(r.status) }}{% endif %}</td>
+<td>{% if r.status == 'requested' %}<form method="post" action="{{ url_for('admin_trial_assign', rid=r.id) }}" class="row gap">{{ m.csrf_in() }}<select name="session">{% for s in sessions if s.status == 'scheduled' %}<option value="{{ s.id }}">{{ s.date }} {{ s.start_time }} · {{ s.tname or '—' }} ({{ s.n }}/{{ s.capacity }})</option>{% endfor %}</select><button class="btn small primary">{{ _('Save') }}</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">{{ _('No free trial lecture yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+
+<h2>{{ _('Trial sessions') }}</h2>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Date') }} / {{ _('Time') }}</th><th>{{ _('Teacher') }}</th><th>{{ _('Offline or online') }}</th><th>{{ _('Location') }}</th><th>{{ _('Booked') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>
+{% for s in sessions %}<tr><td><span class="en">{{ s.date }} · {{ s.start_time }}–{{ s.end_time }}</span>{% if s.note %}<div class="muted small">{{ s.note }}</div>{% endif %}</td><td>{{ s.tname or '—' }}</td><td>{{ _('Online') if s.mode == 'online' else _('Offline') }}</td><td>{% if s.mode == 'offline' %}{{ s.location or _('Offline') }}{% else %}{{ s.online_link or '—' }}{% endif %}</td><td>{{ s.n }}/{{ s.capacity }}{% if s.students %}<div class="muted small">{% for st in s.students %}{{ st.name }}{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endif %}</td><td>{{ m.badge(s.status) }}</td>
+<td class="row gap">{% if s.status == 'scheduled' %}<form method="post" action="{{ url_for('admin_trial_session_act', sid=s.id, act='done') }}">{{ m.csrf_in() }}<button class="btn small">{{ _('Done') }}</button></form><form method="post" action="{{ url_for('admin_trial_session_act', sid=s.id, act='cancel') }}" data-confirm="{{ _('Cancel this session?') }}">{{ m.csrf_in() }}<button class="btn small danger">{{ _('Cancel') }}</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">{{ _('No sessions yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+
+{% call m.modal('newsess', _('Add a trial session')) %}
+<form method="post" action="{{ url_for('admin_trial_session_new') }}" class="stack">{{ m.csrf_in() }}
+<div class="grid2"><label>{{ _('Teacher') }}<select name="teacher_id">{% for t in teachers %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select></label>
+<label>{{ _('Offline or online') }}<select name="mode"><option value="online">{{ _('Online') }}</option><option value="offline">{{ _('Offline') }}</option></select></label></div>
+<div class="grid3"><label>{{ _('Date') }}<input type="date" name="date" required></label><label>{{ _('Start') }}<input type="time" name="start_time" value="18:00" required></label><label>{{ _('End') }}<input type="time" name="end_time" value="19:00" required></label></div>
+<div class="grid2"><label>{{ _('Location') }}<select name="location"><option value="فرع المنصورة">فرع المنصورة</option></select></label><label>{{ _('Capacity') }}<input type="number" name="capacity" value="6" min="1" max="50"></label></div>
+<div class="grid2"><label>{{ _('Online link') }}<input name="online_link" maxlength="300"></label><label>{{ _('Note') }}<input name="note" maxlength="300" placeholder="{{ _('For example: trial lecture for A1 beginners') }}"></label></div>
+<button class="btn primary">{{ _('Save') }}</button></form>{% endcall %}
+{% endblock %}

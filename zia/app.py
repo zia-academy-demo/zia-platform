@@ -860,6 +860,7 @@ def register(app):
             to_group=pipe.get("interviewed", 0),
             absences=one("SELECT COUNT(*) c FROM attendance WHERE status='absent' AND marked_at>=datetime('now','-1 day')"),
             meetings=one("SELECT COUNT(*) c FROM intro_requests WHERE status IN ('requested','assigned')"),
+            trials=one("SELECT COUNT(*) c FROM trial_requests WHERE status='requested'"),
             pending_pay=one("SELECT COUNT(*) c FROM payments WHERE status='pending'"),
             paid_month=q("SELECT COALESCE(SUM(amount),0) c FROM payments WHERE status='approved' AND substr(paid_at,1,7)=?", (S.today().strftime("%Y-%m"),), one=True)["c"],
             t_registered=one("SELECT COUNT(*) c FROM users WHERE role='student' AND created_at>=?", (S.today().isoformat(),)),
@@ -2440,6 +2441,8 @@ def register(app):
             d = start + timedelta(days=i)
             items = [dict(kind="group", title=r["gname"], start=r["start_time"], end=r["end_time"], mode=r["mode"], gid=r["group_id"]) for r in
                      q("""SELECT s.*, g.name gname, g.mode FROM sessions s JOIN groups g ON g.id=s.group_id WHERE g.teacher_id=? AND s.date=? AND s.status!='cancelled'""", (g.user["id"], d.isoformat()))]
+            items += [dict(kind="trial", title=r["note"] or "", start=r["start_time"], end=r["end_time"], mode=r["mode"], location=r["location"]) for r in
+                      q("SELECT * FROM trial_sessions WHERE teacher_id=? AND date=? AND status='scheduled'", (g.user["id"], d.isoformat()))]
             items += [dict(kind="private", title=r["sname"], start=r["start_time"], end=r["end_time"], mode=r["mode"], location=r["location"]) for r in
                       q("""SELECT p.*, u.name sname FROM private_sessions p JOIN users u ON u.id=p.student_id WHERE p.teacher_id=? AND p.date=? AND p.status='scheduled'""", (g.user["id"], d.isoformat()))]
             days.append((d, sorted(items, key=lambda x: x["start"])))

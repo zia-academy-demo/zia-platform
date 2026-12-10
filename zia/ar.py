@@ -948,6 +948,34 @@ or type a time ||| أو اكتب ميعاد
 points ||| نقطة
 to correct ||| للتصحيح
 Free lectures ||| المحاضرات المجانية
+Free trial lecture ||| محاضرة تجريبية مجانية
+Free trial lectures ||| المحاضرات التجريبية المجانية
+Ask for a free trial lecture ||| اطلب محاضرة تجريبية مجانية
+The academy sets the final time and the instructor. ||| الأكاديمية هي اللي بتحدد الميعاد النهائي والمدرس.
+Pick a time or write when it suits you. ||| اختار ميعاد أو اكتب اللي يناسبك.
+Sent. The academy will confirm the time with you. ||| اتبعت. الأكاديمية هتكلمك تأكدلك الميعاد.
+You already have a free trial lecture request. ||| عندك طلب محاضرة تجريبية مجانية بالفعل.
+%s asked for a free trial lecture. ||| %s طلب محاضرة تجريبية مجانية.
+You have a free trial lecture on %s, %s–%s (%s). ||| عندك محاضرة تجريبية مجانية يوم %s الساعة %s–%s (%s).
+A student joined your free trial lecture: %s. ||| انضم طالب للمحاضرة التجريبية بتاعتك: %s.
+Your free trial lecture is set: %s, %s–%s (%s) with %s. ||| محاضرتك التجريبية المجانية اتحددت: %s الساعة %s–%s (%s) مع %s.
+Choose a scheduled session. ||| اختار جلسة مجدولة.
+This trial session is full. ||| الجلسة التجريبية دي كاملة.
+Trial sessions ||| الجلسات التجريبية
+Trial lectures ||| المحاضرات التجريبية
+You can bring a friend, or come on your own. ||| تقدر تجيب صاحبك معاك، أو تيجي لوحدك.
+Join ||| انضم
+For example: any weekday after 6pm ||| مثال: أي يوم بعد 6 بالليل
+For example: trial lecture for A1 beginners ||| مثال: محاضرة تجريبية للمبتدئين
+Requests ||| الطلبات
+Suggested times ||| الأوقات المقترحة
+Or write the times that suit you ||| أو اكتب الأوقات اللي تناسبك
+Booked ||| محجوز
+Assigned to ||| محجوز في
+Add a trial session ||| أضف جلسة تجريبية
+Trial lectures to arrange ||| محاضرات تجريبية محتاجة ترتيب
+Your free trial lecture ||| محاضرتك التجريبية المجانية
+No free trial lecture yet. ||| لسه مفيش محاضرة تجريبية.
 Quiz questions ||| أسئلة الكويزات
 Waiting for the instructor to correct ||| مستنية تصحيح المدرس
 Intro meetings to arrange ||| اجتماعات تعريف محتاجة ترتيب
