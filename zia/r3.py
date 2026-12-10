@@ -386,11 +386,15 @@ def register_r3(app, H):
         r = q("SELECT r.*, u.name sname FROM intro_requests r JOIN users u ON u.id=r.student_id WHERE r.id=?", (rid,), one=True)
         t = q("SELECT * FROM users WHERE id=? AND role='teacher' AND active=1", (to_int(request.form.get("teacher")),), one=True)
         slot = request.form.get("slot", "")
-        if not r or not t or slot not in json.loads(r["slots"]) + [request.form.get("custom", "").strip()] or not slot:
+        cdate, ctime = request.form.get("cdate", "").strip(), request.form.get("ctime", "").strip()
+        if cdate and ctime:
+            slot = cdate + " " + ctime
+        if not r or not t or not slot:
             flash_(tr(g.lang, "Choose a slot and an instructor."), "err")
             return redirect(url_for("admin_meetings"))
         ex("UPDATE intro_requests SET instructor_id=?, chosen=?, status=CASE WHEN status='requested' THEN 'assigned' ELSE status END WHERE id=?", (t["id"], slot, rid))
         S.send_message(db(), t["id"], "meeting_assigned", "New one-to-one meeting: %s on %s. Open Intro meetings to send the Zoom link.", args=(r["sname"], slot), link="/teacher/meetings")
+        S.send_message(db(), r["student_id"], "meeting_set", "Your one-to-one meeting is set: %s with %s.", args=(slot, t["name"]), link="/student/meeting")
         audit(g.user["id"], "meeting_assigned", str(rid))
         commit()
         flash_(tr(g.lang, "Saved."))

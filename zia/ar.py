@@ -845,6 +845,7 @@ No task for this session. ||| مفيش واجب للحصة دي.
 Not complete ||| لسه مكتملش
 Nothing to correct in this session. ||| مفيش حاجة محتاجة تصحيح في الحصة دي.
 Nothing yet. ||| مفيش حاجة لسه.
+Your one-to-one meeting is set: %s with %s. ||| اجتماعك الفردي اتحدد: %s مع %s.
 One-to-one meeting ||| اجتماع فردي
 Open the material ||| افتح المادة
 Options, one per line (multiple choice and listening) ||| الاختيارات، كل واحد في سطر (اختيار من متعدد واستماع)
