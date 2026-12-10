@@ -1558,6 +1558,16 @@ Admin analytics and evaluations ||| تحليلات وتقييمات الأدمن
 The movement log ||| سجل الحركات
 Sales, leads and follow-ups ||| المبيعات والعملاء والمتابعات
 Permission ||| الصلاحية
+Absence ||| الغياب
+Interaction ||| التفاعل
+Home tracker ||| متابعة البيت
+Written Test ||| الامتحان التحريري
+Presentation ||| التقديم
+Grade ||| التقدير
+Fail ||| راسب
+Your final result ||| نتيجتك النهائية
+out of 100 ||| من ١٠٠
+Absence and the written test fill themselves. The rest is yours to type, and the total and the grade follow. ||| الغياب والامتحان التحريري بيتملوا لوحدهم. الباقي بتكتبه، والمجموع والتقدير بيطلعوا لوحدهم.
 """
 
 AR = {}

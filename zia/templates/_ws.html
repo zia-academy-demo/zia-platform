@@ -51,8 +51,20 @@
 {% if not exam_ready %}<div class="flash warn">{{ _('No exam questions for this level yet. The owner uploads them under Levels & exams.') }}</div>{% endif %}
 <div class="row gap"><span class="muted small">{{ _('The exam notice and link go out automatically at the session time.') }}</span><span class="grow"></span>
 <form method="post" action="{{ url_for('session_exam_release', sid=cur.id) }}">{{ m.csrf_in() }}<button class="btn gold" {{ 'disabled' if cur.exam_released_at }}>{{ _('Exam sent') if cur.exam_released_at else _('Send exam link now') }}</button></form></div>
-<div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Written') }}</th></tr></thead><tbody>
-{% for s in members %}<tr><td>{{ s.name }}</td><td>{% if s.exam %}{{ s.exam.manual_score if s.exam.manual_score is not none else s.exam.score }}/{{ s.exam.max_score }}{% if s.exam.needs_review %} <span class="badge b-pending">{{ _('Needs review') }}</span>{% endif %}{% else %}—{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+<form method="post" action="{{ url_for('session_final_marks', sid=cur.id) }}">{{ m.csrf_in() }}<div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th>
+<th>{{ _('Absence') }} <small class="muted">/20</small></th><th>{{ _('Commitment') }} <small class="muted">/10</small></th><th>{{ _('Interaction') }} <small class="muted">/10</small></th><th>{{ _('Home tracker') }} <small class="muted">/10</small></th>
+<th>{{ _('Written Test') }} <small class="muted">/35</small></th><th>{{ _('Presentation') }} <small class="muted">/15</small></th><th>{{ _('Score') }}</th><th>{{ _('Grade') }}</th></tr></thead><tbody>
+{% for s in members %}{% set sh = s.sheet or {} %}<tr><td>{{ s.name }}{% if s.exam and s.exam.needs_review %} <span class="badge b-pending">{{ _('Needs review') }}</span>{% endif %}</td>
+<td>{{ fmt_(sh.att) or '—' }}</td>
+<td><input name="commitment{{ s.id }}" value="{{ fmt_(sh.commitment) }}" inputmode="decimal" style="width:58px"></td>
+<td><input name="interaction{{ s.id }}" value="{{ fmt_(sh.interaction) }}" inputmode="decimal" style="width:58px"></td>
+<td>{{ fmt_(sh.home) or '—' }}</td>
+<td>{{ fmt_(sh.written) or '—' }}</td>
+<td><input name="presentation{{ s.id }}" value="{{ fmt_(sh.presentation) }}" inputmode="decimal" style="width:58px"></td>
+<td><b>{{ fmt_(sh.total) or '—' }}</b></td>
+<td>{% if sh.letter %}{% if sh.passed %}{{ sh.letter }}{% else %}<span class="pill-fail">{{ sh.letter }} · {{ _('Fail') }}</span>{% endif %}{% else %}—{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+<p class="muted small">{{ _('Absence and the written test fill themselves. The rest is yours to type, and the total and the grade follow.') }}</p>
+<button class="btn primary">{{ _('Save') }}</button></form>{% endif %}
 {% if can_teach %}<h4 style="margin-top:18px">{{ _('Session material and task') }}</h4>
 <form method="post" action="{{ url_for('session_material', sid=cur.id) }}" class="stack">{{ m.csrf_in() }}
 <div class="grid2"><label>{{ _('Session recording link') }}<input name="recording" dir="ltr" placeholder="https://" value="{{ smat.recording_url if smat else '' }}" maxlength="500"></label>

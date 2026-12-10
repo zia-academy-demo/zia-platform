@@ -2330,6 +2330,7 @@ def register(app):
         if can_note and rows_:
             for r_ in group_note_rows(db, gr["id"], None, g.user["role"], g.user["id"]):
                 note_counts[r_["student_id"]] = note_counts.get(r_["student_id"], 0) + 1
+        from . import r3 as _r3
         mem = []
         for m in rows_:
             d = dict(m)
@@ -2354,13 +2355,13 @@ def register(app):
             d["mark"] = a["status"] if a else ""
             if cur and cur["kind"] == "exam":
                 d["exam"] = q("SELECT * FROM exam_attempts WHERE session_id=? AND student_id=?", (cur["id"], m["id"]), one=True)
-                d["oral"] = q("SELECT * FROM oral_exams WHERE session_id=? AND student_id=?", (cur["id"], m["id"]), one=True)
+                d["sheet"] = _r3.sheet(db, m["id"], gr["id"])
             mem.append(d)
         exam = S.exam_for_level(db, gr["level_id"])
         smat = q("SELECT * FROM session_material WHERE session_id=?", (cur["id"],), one=True) if cur else None
         qsess = q("SELECT * FROM sessions WHERE group_id=? ORDER BY number", (gr["id"],))
         qcount = q("SELECT COUNT(*) c FROM quiz_questions WHERE level_id=? AND session_number=?", (gr["level_id"], cur["number"]), one=True)["c"] if cur else 0
-        return render_template(template, g_=gr, sessions=sessions, cur=cur, members=mem, can_note=can_note, zoom_ok=zoom.configured(db), smat=smat, qcount=qcount, qsess=qsess,
+        return render_template(template, g_=gr, sessions=sessions, cur=cur, members=mem, can_note=can_note, fmt_=_r3.fmt, zoom_ok=zoom.configured(db), smat=smat, qcount=qcount, qsess=qsess,
                                exam_ready=bool(exam and q("SELECT 1 FROM exam_questions WHERE exam_id=?", (exam["id"],), one=True)),
                                materials=q("SELECT * FROM materials WHERE group_id=? ORDER BY created_at DESC", (gr["id"],)),
                                cancels=S.group_cancellations(db, gr["id"]), makeups=S.group_makeups(db, gr["id"]), **extra)
@@ -2530,6 +2531,18 @@ def register(app):
             flash_(tr(g.lang, str(e)), "err")
         return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
 
+    @app.route("/teacher/session/<int:sid>/final", methods=["POST"])
+    @need("teacher", "admin")
+    def session_final_marks(sid):
+        """The four parts the instructor types on the final exam. Absence and the written test are computed."""
+        s_, gr = my_session(sid)
+        from . import r3 as _r3
+        _r3.save_score_sheet(get_db(), gr["id"], g.user["id"], request.form)
+        audit(g.user["id"], "scores_saved", str(gr["id"]))
+        commit()
+        flash_(tr(g.lang, "Saved."))
+        return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
+
     @app.route("/teacher/session/<int:sid>/oral", methods=["POST"])
     @need("teacher", "admin")
     def session_oral(sid):
@@ -2611,7 +2624,7 @@ def register(app):
                                money=money_,
                                left=max(0, (e["lectures"] if e else 0) - ((att or {}).get("present") or 0)),
                                pay=S.payment_state(get_db(), e["id"]) if e else None,
-                               attempt=S.placement_attempt_for(get_db(), g.user["id"]),
+                               attempt=S.placement_attempt_for(get_db(), g.user["id"]), result=_sh if e and e["group_id"] else None,
                                held=S.held_count(get_db(), e["group_id"]) if e and e["group_id"] else 0)
 
     @app.route("/student/exam/<int:sid>", methods=["GET", "POST"])

@@ -18,7 +18,7 @@ from . import zoom
 from .db import audit, ex, get_setting, q, set_setting, get_db
 from .i18n import tr
 
-W = dict(absence=20, commitment=10, interaction=10, home=8, written=37, presentation=15)
+W = dict(absence=20, commitment=10, interaction=10, home=10, written=35, presentation=15)
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 AUTO_KINDS = ("mcq", "listening")
 AUDIO_EXT = {"mp3", "m4a", "wav", "ogg", "webm", "mp4", "aac"}
@@ -44,14 +44,30 @@ def fmt(v):
     return ("%.1f" % v).rstrip("0").rstrip(".")
 
 
+def home_points(db, student_id, gid, maximum=None):
+    """Out of 10, from the quizzes the student submitted after his sessions. No quiz yet counts as zero."""
+    maximum = W["home"] if maximum is None else maximum
+    got = tot = 0.0
+    any_ = False
+    for s_ in q("SELECT id FROM sessions WHERE group_id=? ORDER BY number", (gid,), db=db):
+        qs = quiz_summary(db, student_id, s_["id"])
+        if qs and qs.get("submitted") and qs.get("max"):
+            got += qs["score"]
+            tot += qs["max"]
+            any_ = True
+    if not any_ or not tot:
+        return 0
+    return round(maximum * got / tot, 1)
+
+
 def sheet(db, student_id, gid):
     """Score sheet of one student in one group (level). Automatic parts fill themselves; the rest is typed by the instructor."""
     row = q("SELECT * FROM score_sheets WHERE student_id=? AND group_id=?", (student_id, gid), one=True, db=db)
     st = S.attendance_stats(db, student_id, gid)
     n = q("""SELECT COUNT(*) n, SUM(a.status IN ('present','late','excused')) ok FROM attendance a JOIN sessions s ON s.id=a.session_id
              WHERE s.group_id=? AND a.student_id=?""", (gid, student_id), one=True, db=db)
-    att = round(W["absence"] * (n["ok"] or 0) / n["n"], 1) if n["n"] else None
-    written = None
+    att = round(W["absence"] * (n["ok"] or 0) / n["n"], 1) if n["n"] else 0
+    written = 0
     es = q("SELECT id FROM sessions WHERE group_id=? AND kind='exam' ORDER BY number DESC LIMIT 1", (gid,), one=True, db=db)
     if es:
         at = q("SELECT * FROM exam_attempts WHERE session_id=? AND student_id=?", (es["id"], student_id), one=True, db=db)
@@ -65,7 +81,7 @@ def sheet(db, student_id, gid):
             if mx:
                 written = round(W["written"] * pts / mx, 1)
     d = dict(att=att, written=written, commitment=row["commitment"] if row else None, interaction=row["interaction"] if row else None,
-             home=row["home_tracker"] if row else None, presentation=row["presentation"] if row else None, absent=st["absent"],
+             home=home_points(db, student_id, gid), presentation=row["presentation"] if row else None, absent=st["absent"],
              scored_by=(row["scored_by"] if row and "scored_by" in row.keys() else None))
     parts = [d[k] for k in ("att", "commitment", "interaction", "home", "written", "presentation")]
     d["complete"] = all(p is not None for p in parts)
@@ -90,6 +106,30 @@ def quiz_summary(db, student_id, session_id):
     score = sum((a["points"] or 0) for a in ans.values())
     pending = sum(1 for a in ans.values() if not a["graded"])
     return dict(submitted=True, score=score, max=sum(x["points"] for x in qs), pending=pending)
+
+
+def save_score_sheet(db, gid, user_id, form, members=None):
+    """The four parts the instructor types, one row per student in the group. The score sheet page and the final exam
+    page both call this, so the two screens can never disagree."""
+    mem = members if members is not None else S.members(db, gid)
+    lim = dict(commitment=W["commitment"], interaction=W["interaction"], presentation=W["presentation"])
+    for m_ in mem:
+        vals = {}
+        for k, mx in lim.items():
+            v = (form.get("%s%d" % (k, m_["id"]), "") or "").strip().replace(",", ".")
+            try:
+                vals[k] = max(0.0, min(float(mx), float(v))) if v != "" else None
+            except ValueError:
+                vals[k] = None
+        ex("""INSERT INTO score_sheets(student_id,group_id,commitment,interaction,presentation,scored_by) VALUES(?,?,?,?,?,?)
+              ON CONFLICT(student_id,group_id) DO UPDATE SET commitment=excluded.commitment, interaction=excluded.interaction,
+              presentation=excluded.presentation, scored_by=excluded.scored_by""",
+           (m_["id"], gid, vals["commitment"], vals["interaction"], vals["presentation"], user_id))
+        sh = sheet(db, m_["id"], gid)
+        if sh["passed"] and not q("SELECT certified_at FROM score_sheets WHERE student_id=? AND group_id=?", (m_["id"], gid), one=True)["certified_at"]:
+            ex("UPDATE score_sheets SET certified_at=datetime('now') WHERE student_id=? AND group_id=?", (m_["id"], gid))
+            S.send_message(db, m_["id"], "certificate", "Congratulations! Your result is ready (%s) and your certificate can be downloaded.", args=(sh["letter"],),
+                           link="/student", dedupe="cert-g%d" % gid)
 
 
 def cert_name(db, uid):
@@ -781,24 +821,7 @@ def register_r3(app, H):
         d_ = db()
         mem = S.members(d_, gid)
         if request.method == "POST":
-            lim = dict(commitment=W["commitment"], interaction=W["interaction"], home_tracker=W["home"], presentation=W["presentation"])
-            for m_ in mem:
-                vals = {}
-                for k, mx in lim.items():
-                    v = request.form.get("%s%d" % (k, m_["id"]), "").strip().replace(",", ".")
-                    try:
-                        vals[k] = max(0.0, min(float(mx), float(v))) if v != "" else None
-                    except ValueError:
-                        vals[k] = None
-                ex("""INSERT INTO score_sheets(student_id,group_id,commitment,interaction,home_tracker,presentation,scored_by) VALUES(?,?,?,?,?,?,?)
-                      ON CONFLICT(student_id,group_id) DO UPDATE SET commitment=excluded.commitment, interaction=excluded.interaction,
-                      home_tracker=excluded.home_tracker, presentation=excluded.presentation, scored_by=excluded.scored_by""",
-                   (m_["id"], gid, vals["commitment"], vals["interaction"], vals["home_tracker"], vals["presentation"], g.user["id"]))
-                sh = sheet(d_, m_["id"], gid)
-                if sh["passed"] and not q("SELECT certified_at FROM score_sheets WHERE student_id=? AND group_id=?", (m_["id"], gid), one=True)["certified_at"]:
-                    ex("UPDATE score_sheets SET certified_at=datetime('now') WHERE student_id=? AND group_id=?", (m_["id"], gid))
-                    S.send_message(d_, m_["id"], "certificate", "Congratulations! Your result is ready (%s) and your certificate can be downloaded.", args=(sh["letter"],),
-                                   link="/student", dedupe="cert-g%d" % gid)
+            save_score_sheet(d_, gid, g.user["id"], request.form, mem)
             audit(g.user["id"], "scores_saved", str(gid))
             commit()
             flash_(tr(g.lang, "Saved."))

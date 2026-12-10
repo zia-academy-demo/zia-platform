@@ -8,7 +8,7 @@
 <td>{{ fmt(r.att) if r.att is not none else '—' }}</td>
 <td><input name="commitment{{ r.id }}" value="{{ fmt(r.commitment) }}" inputmode="decimal" style="width:64px"></td>
 <td><input name="interaction{{ r.id }}" value="{{ fmt(r.interaction) }}" inputmode="decimal" style="width:64px"></td>
-<td><input name="home_tracker{{ r.id }}" value="{{ fmt(r.home) }}" inputmode="decimal" style="width:64px"></td>
+<td>{{ fmt(r.home) or '—' }}</td>
 <td>{{ fmt(r.written) if r.written is not none else '—' }}</td>
 <td><input name="presentation{{ r.id }}" value="{{ fmt(r.presentation) }}" inputmode="decimal" style="width:64px"></td>
 <td><b>{{ fmt(r.total) }}</b></td>
