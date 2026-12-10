@@ -257,8 +257,8 @@ def register_r3(app, H):
                 days_seen.add(dd)
                 slots.append(dd + " " + tt)
             when_text = clean(request.form.get("when_text"), 200)
-            if not slots and not when_text:
-                flash_(tr(g.lang, "Pick a time or write when it suits you."), "err")
+            if len(slots) != 3:
+                flash_(tr(g.lang, "Pick 3 time slots on 3 different days."), "err")
                 return redirect(url_for("student_trial"))
             ex("INSERT INTO trial_requests(student_id,level,when_text,slots,note) VALUES(?,?,?,?,?)",
                (g.user["id"], clean(request.form.get("level"), 40), when_text, json.dumps(slots),
@@ -328,8 +328,28 @@ def register_r3(app, H):
     @need("admin", "supervisor", "ops")
     def admin_trial_assign(rid):
         r = q("SELECT r.*, u.name sname FROM trial_requests r JOIN users u ON u.id=r.student_id WHERE r.id=?", (rid,), one=True)
-        s_ = q("""SELECT ts.*, t.name tname FROM trial_sessions ts LEFT JOIN users t ON t.id=ts.teacher_id
-                  WHERE ts.id=?""", (to_int(request.form.get("session")),), one=True)
+        f = request.form
+        cdate, cstart, cend = f.get("cdate", "").strip(), f.get("cstart", "").strip(), f.get("cend", "").strip()
+        if cdate and cstart and cend:
+            if cstart >= cend:
+                flash_(tr(g.lang, "Enter a date and a valid time range."), "err")
+                return redirect(url_for("admin_trial"))
+            teacher = to_int(f.get("teacher")) or None
+            s_ = q("""SELECT ts.*, t.name tname FROM trial_sessions ts LEFT JOIN users t ON t.id=ts.teacher_id
+                      WHERE ts.date=? AND ts.start_time=? AND ts.status='scheduled'
+                        AND (ts.teacher_id IS ? OR ts.teacher_id=?)""", (cdate, cstart, teacher, teacher), one=True)
+            if not s_:
+                sid_new = ex("""INSERT INTO trial_sessions(teacher_id,mode,location,date,start_time,end_time,capacity,note)
+                                VALUES(?,?,?,?,?,?,?,?)""",
+                             (teacher, "offline", "فرع المنصورة", cdate, cstart, cend, max(1, to_int(f.get("capacity"), 6)), ""))
+                if teacher:
+                    S.send_message(db(), teacher, "trial_session", "You have a free trial lecture on %s, %s–%s (%s).",
+                                   args=(cdate, cstart, cend, tr(g.lang, "Offline")), link="/teacher/schedule")
+                s_ = q("""SELECT ts.*, t.name tname FROM trial_sessions ts LEFT JOIN users t ON t.id=ts.teacher_id
+                          WHERE ts.id=?""", (sid_new,), one=True)
+        else:
+            s_ = q("""SELECT ts.*, t.name tname FROM trial_sessions ts LEFT JOIN users t ON t.id=ts.teacher_id
+                      WHERE ts.id=?""", (to_int(f.get("session")),), one=True)
         if not r or not s_ or s_["status"] != "scheduled":
             flash_(tr(g.lang, "Choose a scheduled session."), "err")
             return redirect(url_for("admin_trial"))
@@ -378,7 +398,21 @@ def register_r3(app, H):
             dd = dict(r)
             dd["slot_list"] = json.loads(r["slots"])
             rows.append(dd)
-        return render_template("r3/admin_meetings.html", rows=rows, teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"))
+        paid = {r["student_id"] for r in q("SELECT DISTINCT student_id FROM payments WHERE status='approved'")}
+        return render_template("r3/admin_meetings.html", rows=rows, paid=paid,
+                               teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"))
+
+    @app.route("/admin/meetings/<int:rid>/free", methods=["POST"])
+    @need("admin")
+    def admin_meeting_free(rid):
+        r = q("SELECT * FROM intro_requests WHERE id=?", (rid,), one=True)
+        if not r:
+            abort(404)
+        ex("UPDATE intro_requests SET free=? WHERE id=?", (0 if r["free"] else 1, rid))
+        audit(g.user["id"], "meeting_free_toggled", str(rid))
+        commit()
+        flash_(tr(g.lang, "Saved."))
+        return redirect(url_for("admin_meetings"))
 
     @app.route("/admin/meetings/<int:rid>/assign", methods=["POST"])
     @need("admin")

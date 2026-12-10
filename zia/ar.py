@@ -965,6 +965,9 @@ points ||| نقطة
 to correct ||| للتصحيح
 Free lectures ||| المحاضرات المجانية
 Free trial lecture ||| محاضرة تجريبية مجانية
+Make it free ||| خليها مجانية
+Not free ||| مش مجانية
+Free ||| مجانية
 Free trial lectures ||| المحاضرات التجريبية المجانية
 Ask for a free trial lecture ||| اطلب محاضرة تجريبية مجانية
 The academy sets the final time and the instructor. ||| الأكاديمية هي اللي بتحدد الميعاد النهائي والمدرس.

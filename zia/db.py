@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 29
+SCHEMA_VERSION = 30
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -279,6 +279,8 @@ def init_schema(db):
         _migrate_27(db)
     if ver < 29:
         _migrate_29(db)
+    if ver < 30:
+        _migrate_30(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -304,6 +306,14 @@ def _create_indexes(db):
     """Indexes for the columns the screens filter and join on. Created after the migrations, because some of the
     tables they cover are added by a migration rather than by the base schema."""
     db.executescript(INDEXES)
+
+
+def _migrate_30(db):
+    """Schema 30: an intro meeting can be marked free for a student instead of paid."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(intro_requests)")]
+    if "free" not in cols:
+        db.execute("ALTER TABLE intro_requests ADD COLUMN free INTEGER NOT NULL DEFAULT 0")
+        db.commit()
 
 
 def _migrate_29(db):

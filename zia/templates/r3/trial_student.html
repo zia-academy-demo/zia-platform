@@ -21,13 +21,13 @@
   <p class="muted">{{ _('The academy sets the final time and the instructor.') }}</p>
   <form method="post" action="{{ url_for('student_trial') }}" class="stack">
     <input type="hidden" name="_csrf" value="{{ csrf() }}">
-    <div class="grid3">
+    <div class="grid3" style="align-items:start">
       {% for i in (1, 2, 3) %}
-      <div class="stack"><label>{{ _('Day') }}<select name="d{{ i }}"><option value="">—</option>{% for d in days %}<option value="{{ d.isoformat() }}">{{ day(d.weekday()) }} <span class="en">{{ d.isoformat() }}</span></option>{% endfor %}</select></label>
-      <label>{{ _('Time') }}<select name="t{{ i }}"><option value="">—</option>{% for t in times %}<option value="{{ t }}">{{ t }}</option>{% endfor %}</select></label></div>
+      <div class="stack"><label>{{ _('Day') }} {{ i }}<select name="d{{ i }}" required><option value="">—</option>{% for d in days %}<option value="{{ d.isoformat() }}">{{ day(d.weekday()) }} <span class="en">{{ d.isoformat() }}</span></option>{% endfor %}</select></label>
+      <label>{{ _('Time') }} {{ i }}<select name="t{{ i }}" required><option value="">—</option>{% for t in times %}<option value="{{ t }}">{{ t }}</option>{% endfor %}</select></label></div>
       {% endfor %}
     </div>
-    <label>{{ _('Or write the times that suit you') }}<input name="when_text" maxlength="200" placeholder="{{ _('For example: any weekday after 6pm') }}"></label>
+    <p class="muted small">{{ _('Pick 3 time slots on 3 different days.') }} {{ _('The academy sets the final time and the instructor.') }}</p>
     <div class="grid2"><label>{{ _('Level') }}<select name="level">{% for l in levels %}<option value="{{ l.number }}">{{ l.name_en }}</option>{% endfor %}</select></label>
     <label>{{ _('Note') }}<input name="note" maxlength="300"></label></div>
     <button class="btn primary">{{ _('Ask for a free trial lecture') }}</button>
