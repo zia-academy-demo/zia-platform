@@ -8,8 +8,8 @@
   <h1>{{ _('Speak English') }} <em>{{ _('with confidence') }}</em></h1>
   <p class="lead">{{ _('Small groups, excellent instructors. Free placement test, and start in the right group for you.') }}</p>
   <p class="aud">{{ _('English courses for kids, teens and adults, in Mansoura and online.') }}</p>
-  <div class="cta"><a class="btn gold lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a><a class="btn ghost lg" href="#courses">{{ _('Our Courses') }}</a></div>
-  <div class="chips"><a class="chip" href="{{ url_for('placement') }}">{{ _('Free placement test') }}</a><a class="chip" href="{{ url_for('student_trial') }}">{{ _('Free trial lecture') }}</a></div>
+  <div class="cta"><a class="btn gold lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a></div>
+  <div class="cta cta2"><a class="btn gold" href="{{ url_for('placement') }}">{{ _('Free placement test') }}</a><a class="btn gold" href="{{ url_for('student_trial') }}">{{ _('Free trial lecture') }}</a></div>
 </div>
 <div class="ph"><picture>
 <source type="image/webp" srcset="{{ url_for('static', filename='img/hero-branch-800.webp') }} 800w, {{ url_for('static', filename='img/hero-branch-1200.webp') }} 1200w" sizes="(max-width:900px) 100vw, 46vw">

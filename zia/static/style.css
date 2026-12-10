@@ -90,6 +90,8 @@ h1{font-weight:800;color:var(--p2)}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero p.lead{font-size:clamp(16px,2vw,20px);color:#fbe6ee;max-width:640px;margin-inline:auto}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;justify-content:center}
+.hero .cta.cta2{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;justify-content:center}
+.hero .cta.cta2 .btn{padding:11px 20px;font-size:16px;border-radius:12px;box-shadow:0 0 0 2px #ffffff70}
 .hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;justify-content:center}.chip{background:#ffffff1c;border:1px solid #ffffff33;padding:5px 14px;border-radius:99px;font-size:14px}
 .spark{position:absolute;fill:var(--gold);opacity:.9}
 .hero .art{position:relative;min-height:340px;min-width:0;width:100%}
