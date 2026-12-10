@@ -7,8 +7,8 @@
 <div class="st-hero">
   <span class="st-eyebrow">خطة تطوير مجانية</span>
   <h1>قصص إنجليزي مجانية</h1>
-  <p>قصص إنجليزي مجانية بمستويات مختلفة، وكل قصة معاها تسجيل صوتي وكلمات مهمة مشروحة. دي 3 قصص تجريبية عشان تشوف الشكل.</p>
-  <span class="st-pill">معاينة · 3 قصص من 365</span>
+  <p>قصص إنجليزي مجانية بمستويات مختلفة، مع تسجيل صوتي وكلمات مهمة مشروحة. قصة جديدة كل يوم، ومعاها تدريب من ٥ أسئلة.</p>
+  <span class="st-pill">قصص جديدة كل يوم · 31 قصة من 365</span>
 </div>
 
 <h2 class="st-h2">بتشتغل إزاي</h2>
@@ -24,12 +24,12 @@
 
 {% if story %}
 {% if cur_level.stories|length > 1 %}
-<form class="st-pick" method="get" action="{{ url_for('stories') }}">
-  <input type="hidden" name="level" value="{{ cur_level.code }}">
-  <label for="st-story">القصة</label>
-  <select id="st-story" name="story">{% for s in cur_level.stories %}<option value="{{ s.id }}"{% if s.id == story.id %} selected{% endif %}>يوم {{ s.day }} · {{ s.title }} — {{ s.titleAr }}</option>{% endfor %}</select>
-  <noscript><button class="btn" type="submit">اعرض</button></noscript>
-</form>
+<details class="st-pick">
+  <summary><span class="st-pickl">القصة {{ story.day }} من {{ cur_level.count }}</span><b dir="ltr">{{ story.title }}</b><span class="st-pickar">{{ story.titleAr }}</span><span class="st-pickchev" aria-hidden="true">▾</span></summary>
+  <div class="st-picklist">
+  {% for s in cur_level.stories %}<a class="st-pickrow{% if s.id == story.id %} on{% endif %}" href="{{ url_for('stories', level=cur_level.code, story=s.id) }}"><i>يوم {{ s.day }}</i><b dir="ltr">{{ s.title }}</b><span>{{ s.titleAr }}</span></a>{% endfor %}
+  </div>
+</details>
 {% endif %}
 
 <article class="st-card" data-lv="{{ story.level }}">

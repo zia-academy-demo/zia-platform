@@ -513,9 +513,21 @@ section[id]{scroll-margin-top:84px}
 .st-lockbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .st-day{display:inline-block;margin-inline-start:6px;background:var(--pl);color:var(--p2);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
 .st-cando{margin:8px 0 0;font-size:13px;line-height:1.7;color:var(--p2);background:var(--soft);border-radius:10px;padding:8px 12px}
-.st-pick{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
-.st-pick label{font-size:13px;color:var(--mu)}
-.st-pick select{flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:inherit;font-size:14px;color:var(--tx)}
+.st-pick{display:block;margin:0 0 16px}
+.st-pick>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.st-pick>summary::-webkit-details-marker{display:none}
+.st-pickl{font-size:12px;font-weight:700;color:var(--p);background:var(--soft);border-radius:999px;padding:4px 10px}
+.st-pick>summary b{font-size:15px;color:var(--tx)}
+.st-pickar{font-size:13px;color:var(--mu)}
+.st-pickchev{margin-inline-start:auto;color:var(--mu);font-size:12px}
+.st-pick[open] .st-pickchev{transform:rotate(180deg)}
+.st-picklist{max-height:340px;overflow:auto;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.st-pickrow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:11px 14px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--tx);font-size:14px}
+.st-pickrow:last-child{border-bottom:0}
+.st-pickrow i{font-style:normal;font-size:12px;color:var(--mu);min-width:52px}
+.st-pickrow b{flex:1;font-weight:600}
+.st-pickrow span{font-size:12px;color:var(--mu)}
+.st-pickrow.on{background:var(--soft)}
 .st-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:6px 0 0}
 .st-cta h2{margin:0 0 4px;font-size:19px}
 .st-cta p{margin:0;font-size:14px;color:var(--mu)}
