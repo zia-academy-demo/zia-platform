@@ -99,7 +99,7 @@ Our Courses ||| كورساتنا
 Why ZIA ||| ليه زيا
 FAQ ||| الأسئلة الشائعة
 Close menu ||| قفل القائمة
-English courses for kids, teens and adults, in Mansoura and online. ||| كورسات إنجليزي أونلاين وفي المنصورة، للأطفال والمراهقين والكبار
+English courses for kids, teens and adults, in Mansoura and online. ||| كورسات إنجليزي أونلاين وأوفلاين للأطفال والكبار
 Hello Zia Academy, I have a question about the courses. ||| أهلاً زيا أكاديمي، عندي سؤال عن الكورسات.
 Hello Zia Academy, I have a question about registering. ||| أهلاً زيا أكاديمي، عندي سؤال عن التسجيل.
 Hello Zia Academy, I read your article and have a question. ||| أهلاً زيا أكاديمي، قرأت مقالكم وعندي سؤال.
