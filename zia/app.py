@@ -2381,7 +2381,7 @@ def register(app):
         return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=s["group_id"], session=sid))
 
     @app.route("/teacher/session/<int:sid>/cancel", methods=["POST"])
-    @need("teacher", "admin")
+    @need("admin", "supervisor", "ops")
     def session_cancel(sid):
         s_, gr = my_session(sid)
         try:
@@ -2395,7 +2395,7 @@ def register(app):
         return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
 
     @app.route("/teacher/session/<int:sid>/hold", methods=["POST"])
-    @need("teacher", "admin")
+    @need("admin", "supervisor", "ops")
     def session_hold(sid):
         s_, gr = my_session(sid)
         try:
@@ -2409,7 +2409,7 @@ def register(app):
         return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
 
     @app.route("/teacher/session/<int:sid>/release", methods=["POST"])
-    @need("teacher", "admin")
+    @need("admin", "supervisor", "ops")
     def session_release(sid):
         s_, gr = my_session(sid)
         try:
@@ -2423,7 +2423,7 @@ def register(app):
         return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
 
     @app.route("/teacher/session/<int:sid>/compensate", methods=["POST"])
-    @need("teacher", "admin")
+    @need("admin", "supervisor", "ops")
     def session_compensate(sid):
         s_, gr = my_session(sid)
         f = request.form
@@ -2438,7 +2438,7 @@ def register(app):
         return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
 
     @app.route("/teacher/session/<int:sid>/student-off", methods=["POST"])
-    @need("teacher", "admin")
+    @need("admin", "supervisor", "ops")
     def session_student_off(sid):
         s_, gr = my_session(sid)
         try:
@@ -2452,7 +2452,7 @@ def register(app):
         return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
 
     @app.route("/teacher/cancel/<int:cid>/undo", methods=["POST"])
-    @need("teacher", "admin")
+    @need("admin", "supervisor", "ops")
     def session_undo_cancel(cid):
         c = q("SELECT * FROM session_cancellations WHERE id=?", (cid,), one=True)
         if not c:

@@ -1481,6 +1481,12 @@ WhatsApp has no sender connected yet, so nothing left the site. ||| مفيش م�
 There is nobody in this audience. ||| مفيش حد في الجمهور ده.
 The platform ||| المنصة
 and %d more ||| و%d غيرهم
+The compensation slot is set ||| موعد التعويض اتحدد
+Step 1: put the lecture on hold ||| الخطوة 1: وقّف المحاضرة
+Step 2: defer it to the next scheduled day ||| الخطوة 2: حوّلها لليوم اللي بعده
+Step 2: compensate it at another time ||| الخطوة 2: عوّضها في وقت تاني
+Compensation: this lecture only is given at the time you pick, then the group goes back to its normal schedule. The numbering does not change. It is for the whole group. ||| التعويض: المحاضرة دي بس بتتاخد في الوقت اللي تختاره، وبعدها المجموعة بترجع لمواعيدها الطبيعية. الترقيم مابيتغيرش. وده للمجموعة كلها.
+On hold: the lecture belongs to nobody for now. Then choose one of the two below. ||| في الإيقاف: المحاضرة مش بتاعة حد دلوقتي. بعد كده اختار واحدة من الاتنين اللي تحت.
 """
 
 AR = {}
