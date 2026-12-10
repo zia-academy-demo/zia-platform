@@ -1,0 +1,161 @@
+"""The management layer over a team: the supervisor heads the instructors, the operations manager heads the admins.
+
+Each seat sees the analytics of the people below it, writes their monthly evaluation, and (for the supervisor) can
+move a group from one instructor to another. Account changes stay with the owner: nothing here creates an account,
+changes a role or a password. Money stays exactly as each seat has it today: this module neither adds nor removes it.
+"""
+from flask import abort, g, redirect, render_template, request, url_for
+
+from . import hr
+from . import services as S
+from .db import audit, ex, get_db, q
+from .i18n import tr
+
+HEAD_OF = {"supervisor": "teacher", "ops": "admin"}
+
+# what each seat reaches today, read off the route gates. own = only their own groups.
+ROWS = [
+    ("Groups: the group page, hold, defer and compensate", ("owner", "admin", "supervisor", "ops"), ()),
+    ("Groups: create, edit, add and remove students", ("owner", "admin"), ()),
+    ("Attendance taking", ("owner", "admin"), ("teacher",)),
+    ("Materials, the homework and quiz publish", ("owner", "admin"), ("teacher",)),
+    ("Exams, grades and the score sheet", ("owner", "admin"), ("teacher",)),
+    ("Students: the list and the student profile", ("owner", "admin", "ops"), ()),
+    ("Money: payments, receivables and payroll", ("owner", "admin", "accountant", "management"), ()),
+    ("The students' phone numbers and the money on the group page", ("owner", "admin", "supervisor", "ops"), ()),
+    ("Accounts: create, roles, passwords", ("owner", "management"), ()),
+    ("Instructor analytics and evaluations", ("owner", "admin", "management", "supervisor"), ()),
+    ("Admin analytics and evaluations", ("owner", "admin", "management", "ops"), ()),
+    ("The movement log", ("owner", "admin", "management", "supervisor", "ops", "accountant"), ()),
+    ("Sales, leads and follow-ups", ("owner", "admin", "ops"), ()),
+]
+COLS = ("owner", "admin", "management", "supervisor", "ops", "teacher", "accountant")
+
+
+def register_team(app, ns):
+    need, clean, to_int, flash_, commit = ns.need, ns.clean, ns.to_int, ns.flash_, ns.commit
+
+    def this_month():
+        return S.today().strftime("%Y-%m")
+
+    def month_arg():
+        m = request.args.get("month", "")
+        return m if len(m) == 7 and m[4] == "-" else this_month()
+
+    def kind_of(user, want=None):
+        """The team this seat heads. The owners may open either team."""
+        mine = HEAD_OF.get(user["role"])
+        if user["role"] in ("owner", "admin", "management"):
+            return want if want in ("teacher", "admin") else (mine or "teacher")
+        if not mine:
+            abort(403)
+        return mine
+
+    def team(db, kind):
+        if kind == "teacher":
+            return q("SELECT * FROM users WHERE role='teacher' ORDER BY active DESC, name", db=db)
+        return q("""SELECT * FROM users WHERE role='admin' OR (job='admin' AND role NOT IN ('student','teacher'))
+                    ORDER BY active DESC, name""", db=db)
+
+    def may_manage(user, person, kind):
+        if person["id"] == user["id"]:
+            return False
+        if user["role"] in ("owner", "admin", "management"):
+            return True
+        return HEAD_OF.get(user["role"]) == kind
+
+    def figures(db, person, kind, month):
+        out = dict(hr.stats(db, person["id"], month))
+        out["act"] = hr.today_activity(db, person["id"], S.today().isoformat())
+        out["ev"] = q("SELECT * FROM hr_evaluations WHERE user_id=? AND month=?", (person["id"], month), one=True, db=db)
+        if kind == "teacher":
+            out["groups"] = q("SELECT COUNT(*) c FROM groups WHERE teacher_id=? AND status IN ('forming','active')",
+                              (person["id"],), one=True, db=db)["c"]
+            r = q("SELECT COUNT(*) n, AVG(stars) a FROM instructor_ratings WHERE teacher_id=?", (person["id"],), one=True, db=db)
+            out["ratings"], out["stars"] = (r["n"] or 0), (round(r["a"], 1) if r["a"] else None)
+            a = q("""SELECT SUM(a.status IN ('present','late')) p, COUNT(*) n FROM attendance a
+                     JOIN sessions s ON s.id=a.session_id JOIN groups g ON g.id=s.group_id WHERE g.teacher_id=?""",
+                  (person["id"],), one=True, db=db)
+            out["att"] = round(100 * (a["p"] or 0) / a["n"]) if a["n"] else None
+        else:
+            out["enrollments"] = q("SELECT COUNT(*) c FROM enrollments WHERE created_by=? AND substr(created_at,1,7)=?",
+                                   (person["id"], month), one=True, db=db)["c"]
+            out["actions"] = q("SELECT COUNT(*) c FROM audit WHERE user_id=? AND substr(at,1,7)=?", (person["id"], month), one=True, db=db)["c"]
+        return out
+
+    @app.route("/team", methods=["GET", "POST"])
+    @need("supervisor", "ops", "management", "admin")
+    def team_home():
+        db = get_db()
+        kind = kind_of(g.user, request.args.get("team"))
+        month = month_arg()
+        if request.method == "POST":
+            uid = to_int(request.form.get("uid"))
+            person = q("SELECT * FROM users WHERE id=?", (uid,), one=True, db=db)
+            if not person or not may_manage(g.user, person, kind):
+                abort(403)
+            score = max(0, min(20, to_int(request.form.get("score"), 0)))
+            ex("""INSERT INTO hr_evaluations(user_id,month,score,note,by_user) VALUES(?,?,?,?,?)
+                  ON CONFLICT(user_id,month) DO UPDATE SET score=excluded.score, note=excluded.note, by_user=excluded.by_user""",
+               (uid, month, score, clean(request.form.get("note"), 400), g.user["id"]), db=db)
+            audit(g.user["id"], "team_evaluation", "%s %s %s" % (uid, month, score), db=db)
+            commit()
+            flash_(tr(g.lang, "The evaluation is saved."))
+            return redirect(url_for("team_home", team=kind, month=month))
+        rows = [dict(p, f=figures(db, p, kind, month)) for p in team(db, kind)]
+        return render_template("team/index.html", rows=rows, kind=kind, month=month,
+                               instructors=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name", db=db))
+
+    @app.route("/team/<int:uid>")
+    @need("supervisor", "ops", "management", "admin")
+    def team_person(uid):
+        db = get_db()
+        person = q("SELECT * FROM users WHERE id=?", (uid,), one=True, db=db)
+        if not person:
+            abort(404)
+        kind = "teacher" if person["role"] == "teacher" else "admin"
+        if not may_manage(g.user, person, kind) and g.user["id"] != uid:
+            abort(403)
+        month = month_arg()
+        f = figures(db, person, kind, month)
+        evals = q("""SELECT e.*, b.name bname FROM hr_evaluations e LEFT JOIN users b ON b.id=e.by_user
+                     WHERE e.user_id=? ORDER BY e.month DESC LIMIT 12""", (uid,), db=db)
+        groups = q("""SELECT g.*, l.number lnum, (SELECT COUNT(*) FROM enrollments e WHERE e.group_id=g.id AND e.status='active') n
+                      FROM groups g JOIN levels l ON l.id=g.level_id WHERE g.teacher_id=? ORDER BY g.status='completed', g.start_date DESC""",
+                   (uid,), db=db) if kind == "teacher" else []
+        ratings = q("""SELECT r.*, u.name sname FROM instructor_ratings r JOIN users u ON u.id=r.student_id
+                       WHERE r.teacher_id=? ORDER BY r.created_at DESC LIMIT 12""", (uid,), db=db) if kind == "teacher" else []
+        log = q("SELECT action, at FROM audit WHERE user_id=? ORDER BY id DESC LIMIT 15", (uid,), db=db)
+        return render_template("team/person.html", p=person, kind=kind, f=f, month=month, evals=evals, groups=groups,
+                               ratings=ratings, log=log,
+                               instructors=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name", db=db))
+
+    @app.route("/team/group/<int:gid>/teacher", methods=["POST"])
+    @need("supervisor", "management", "admin")
+    def team_group_teacher(gid):
+        """Move a group to another instructor. The head of the instructors manages who teaches what; the accounts
+        and the money stay out of this."""
+        db = get_db()
+        if HEAD_OF.get(g.user["role"]) not in (None, "teacher"):
+            abort(403)
+        gr = q("SELECT * FROM groups WHERE id=?", (gid,), one=True, db=db)
+        tid = to_int(request.form.get("teacher_id")) or None
+        t = q("SELECT * FROM users WHERE id=? AND role='teacher' AND active=1", (tid,), one=True, db=db) if tid else None
+        if not gr:
+            abort(404)
+        if tid and not t:
+            flash_(tr(g.lang, "Choose an active instructor."), "err")
+            return redirect(url_for("team_person", uid=gr["teacher_id"] or g.user["id"]))
+        ex("UPDATE groups SET teacher_id=? WHERE id=?", (tid, gid), db=db)
+        audit(g.user["id"], "group_teacher_changed", "%s %s->%s" % (gid, gr["teacher_id"], tid), db=db)
+        commit()
+        flash_(tr(g.lang, "The group moved to another instructor."))
+        return redirect(request.form.get("next") or url_for("team_person", uid=tid or g.user["id"]))
+
+    @app.route("/team/permissions")
+    @need("supervisor", "ops", "management", "admin")
+    def team_permissions():
+        db = get_db()
+        kind = kind_of(g.user, request.args.get("team"))
+        rows = team(db, kind)
+        return render_template("team/permissions.html", rows=rows, kind=kind, matrix=ROWS, cols=COLS)

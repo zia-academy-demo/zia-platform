@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Team') }}</h1><div class="muted">{{ _('Instructors') if kind == 'teacher' else _('Admins') }} · <span class="en">{{ month }}</span></div></div>
+<div class="row gap">{% if me.role in ('owner', 'admin', 'management') %}<a class="btn" href="{{ url_for('team_home', team='admin' if kind == 'teacher' else 'teacher') }}">{{ _('The other team') }}</a>{% endif %}<a class="btn" href="{{ url_for('team_permissions', team=kind) }}">{{ _('Permissions') }}</a></div></div>
+<form method="get" class="row gap" style="margin:0 0 10px"><input type="hidden" name="team" value="{{ kind }}"><label class="small">{{ _('Month') }} <input type="month" name="month" value="{{ month }}" onchange="this.form.submit()"></label></form>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th>
+{% if kind == 'teacher' %}<th>{{ _('Groups') }}</th><th>{{ _('Lectures') }}</th><th>{{ _('Attendance') }}</th><th>{{ _('Rating') }}</th><th>{{ _('Late') }}</th><th>{{ _('Materials') }}</th>
+{% else %}<th>{{ _('Registrations') }}</th><th>{{ _('Actions') }}</th><th>{{ _('Last action') }}</th>{% endif %}
+<th>{{ _('Commitment') }}</th><th>{{ _('Evaluation') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr>
+<td><a href="{{ url_for('team_person', uid=r.id) }}">{{ r.name }}</a>{% if not r.active %} <span class="badge">{{ _('Inactive') }}</span>{% endif %}</td>
+{% if kind == 'teacher' %}
+<td>{{ r.f.groups }}</td><td>{{ r.f.sessions }}</td><td>{{ (r.f.att|string + '%') if r.f.att is not none else '—' }}</td>
+<td>{{ (r.f.stars|string + ' ★') if r.f.stars else '—' }}{% if r.f.ratings %} <small class="muted">({{ r.f.ratings }})</small>{% endif %}</td>
+<td>{{ r.f.late }}</td><td>{{ r.f.materials }}</td>
+{% else %}
+<td>{{ r.f.enrollments }}</td><td>{{ r.f.act.actions }}</td><td class="small muted">{{ r.f.act.last_action or '—' }}</td>
+{% endif %}
+<td>{{ r.f.commitment }}</td>
+<td><form method="post" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="uid" value="{{ r.id }}"><input name="score" type="number" min="0" max="20" value="{{ r.f.ev.score if r.f.ev else 0 }}" style="max-width:64px"><input name="note" value="{{ r.f.ev.note if r.f.ev else '' }}" placeholder="{{ _('Note') }}" maxlength="200" style="min-width:120px"><button class="btn small">{{ _('Save') }}</button></form></td>
+</tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

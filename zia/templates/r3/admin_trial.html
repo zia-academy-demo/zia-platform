@@ -2,11 +2,11 @@
 <div class="page-h"><h1>{{ _('Free trial lectures') }}</h1><button class="btn primary" data-open="newsess">{{ _('Add a trial session') }}</button></div>
 
 <h2>{{ _('Requests') }}</h2>
-<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Student') }}</th>{% if me.role != 'supervisor' %}<th>{{ _('Phone') }}</th>{% endif %}<th>{{ _('Level') }}</th><th>{{ _('Suggested times') }}</th><th>{{ _('Note') }}</th><th>{{ _('Assigned to') }}</th><th></th></tr></thead><tbody>
-{% for r in rows %}<tr><td>{{ r.sname }}</td>{% if me.role != 'supervisor' %}<td class="en">{{ r.sphone or '—' }}</td>{% endif %}<td>{{ r.level or '—' }}</td><td>{% for s in r.slot_list %}<span class="en">{{ s }}</span><br>{% endfor %}{% if r.when_text %}<span class="small">{{ r.when_text }}</span>{% endif %}{% if not r.slot_list and not r.when_text %}—{% endif %}</td><td>{{ r.note or '—' }}</td>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Student') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Level') }}</th><th>{{ _('Suggested times') }}</th><th>{{ _('Note') }}</th><th>{{ _('Assigned to') }}</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.sname }}</td><td class="en">{{ r.sphone or '—' }}</td><td>{{ r.level or '—' }}</td><td>{% for s in r.slot_list %}<span class="en">{{ s }}</span><br>{% endfor %}{% if r.when_text %}<span class="small">{{ r.when_text }}</span>{% endif %}{% if not r.slot_list and not r.when_text %}—{% endif %}</td><td>{{ r.note or '—' }}</td>
 <td>{% if r.status == 'scheduled' %}{{ r.sdate }} <span class="en">{{ r.sstart }}–{{ r.send_ }}</span><div class="muted small">{{ r.tname or '' }}</div>{% else %}{{ m.badge(r.status) }}{% endif %}</td>
 <td>{% if r.status == 'requested' %}<form method="post" action="{{ url_for('admin_trial_assign', rid=r.id) }}" class="row gap">{{ m.csrf_in() }}<input type="date" name="cdate" required style="width:150px"><input type="time" name="cstart" required style="width:110px"><input type="time" name="cend" required style="width:110px"><select name="teacher" required><option value="">{{ _('Teacher') }}</option>{% for t in teachers %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select><button class="btn small primary">{{ _('Assign') }}</button></form>{% endif %}</td></tr>
-{% else %}<tr><td colspan="{{ 7 if me.role != 'supervisor' else 6 }}" class="muted">{{ _('No free trial lecture yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% else %}<tr><td colspan="7" class="muted">{{ _('No free trial lecture yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
 
 <h2>{{ _('Trial sessions') }}</h2>
 <div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Date') }} / {{ _('Time') }}</th><th>{{ _('Teacher') }}</th><th>{{ _('Offline or online') }}</th><th>{{ _('Location') }}</th><th>{{ _('Booked') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>

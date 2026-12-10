@@ -1,4 +1,4 @@
-{% extends 'base.html' %}{% block body %}{% set can_manage = me.role in ('owner', 'admin') %}{% set show_money = me.role in ('owner', 'admin', 'ops') %}
+{% extends 'base.html' %}{% block body %}{% set can_manage = me.role in ('owner', 'admin') %}{% set show_money = me.role in ('owner', 'admin', 'ops', 'supervisor') %}
 <p class="small"><a href="{{ url_for('admin_groups') }}">← {{ _('Groups') }}</a></p>
 <div class="page-h"><div><h1>{{ g_.name }}</h1><div class="muted">{{ lvl(g_.lnum) }} · {{ ct_name(g_.course_type) }} · {{ _(g_.format|capitalize) }} · {{ g_.tname or _('No teacher') }}</div></div>
 <div class="row gap">{{ m.badge(g_.status) }}

@@ -1509,6 +1509,56 @@ All sessions have attendance recorded. ||| كل المحاضرات اتسجل ح
 The password must be at least 8 characters. ||| كلمة السر لازم 8 حروف على الأقل.
 Starting password (leave it empty and the platform makes one) ||| كلمة سر مبدئية (سيبها فاضية والمنصة تعمل واحدة)
 Recorded ||| اتسجل
+Team ||| الفريق
+Instructors ||| المدرسين
+Admins ||| الأدمنز
+The other team ||| الفريق التاني
+Rating ||| التقييم
+Late ||| متأخر
+Commitment ||| الالتزام
+Evaluation ||| التقييم الشهري
+Registrations ||| التسجيلات
+Actions ||| الحركات
+Last action ||| آخر حركة
+Permissions ||| الصلاحيات
+Inactive ||| موقوف
+Move to another instructor ||| نقله لمدرس تاني
+The group moved to another instructor. ||| المجموعة اتنقلت لمدرس تاني.
+Choose an active instructor. ||| اختار مدرس شغال.
+Who can do what ||| مين يقدر يعمل إيه
+This is what the platform allows today. ||| ده اللي المنصة بتسمح بيه دلوقتي.
+The evaluation is saved. ||| التقييم اتسجل.
+His groups ||| مجموعاته
+Evaluations ||| التقييمات
+The movement log ||| سجل الحركات
+his own only ||| مجموعته بس
+Move ||| انقل
+Choose ||| اختار
+Action ||| الحركة
+forming ||| تحت التكوين
+active ||| شغالة
+completed ||| خلصت
+role_owner ||| المالك
+role_admin ||| أدمن
+role_management ||| إدارة
+role_supervisor ||| مشرف
+role_ops ||| تشغيل
+role_teacher ||| مدرس
+role_accountant ||| محاسب
+Groups: the group page, hold, defer and compensate ||| المجموعات: صفحة المجموعة، الإيقاف والتأجيل والتعويض
+Groups: create, edit, add and remove students ||| المجموعات: إنشاء وتعديل وزيادة ومسح طلاب
+Attendance taking ||| تسجيل الحضور
+Materials, the homework and quiz publish ||| المواد والواجب والاختبار
+Exams, grades and the score sheet ||| الامتحانات والدرجات وشيت الدرجات
+Students: the list and the student profile ||| الطلاب: القائمة وملف الطالب
+Money: payments, receivables and payroll ||| الفلوس: المدفوعات والمتأخرات والرواتب
+The students' phone numbers and the money on the group page ||| أرقام تليفونات الطلاب والفلوس في صفحة المجموعة
+Accounts: create, roles, passwords ||| الحسابات: إنشاء وأدوار وكلمات سر
+Instructor analytics and evaluations ||| تحليلات وتقييمات المدرسين
+Admin analytics and evaluations ||| تحليلات وتقييمات الأدمنز
+The movement log ||| سجل الحركات
+Sales, leads and follow-ups ||| المبيعات والعملاء والمتابعات
+Permission ||| الصلاحية
 """
 
 AR = {}

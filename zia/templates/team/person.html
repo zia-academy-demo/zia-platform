@@ -1,0 +1,38 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ p.name }}</h1><div class="muted">{{ _('Instructors') if kind == 'teacher' else _('Admins') }}{% if not p.active %} · {{ _('Inactive') }}{% endif %} · <span class="en">{{ month }}</span></div></div>
+<a class="btn" href="{{ url_for('team_home', team=kind, month=month) }}">{{ _('Team') }}</a></div>
+<div class="grid3">
+<div class="card stat"><div class="k">{{ _('Commitment') }}</div><div class="v">{{ f.commitment }}</div></div>
+{% if kind == 'teacher' %}
+<div class="card stat"><div class="k">{{ _('Groups') }}</div><div class="v">{{ f.groups }}</div></div>
+<div class="card stat"><div class="k">{{ _('Lectures') }}</div><div class="v">{{ f.sessions }}</div></div>
+<div class="card stat"><div class="k">{{ _('Attendance') }}</div><div class="v">{{ (f.att|string + '%') if f.att is not none else '—' }}</div></div>
+<div class="card stat"><div class="k">{{ _('Rating') }}</div><div class="v">{{ (f.stars|string + ' ★') if f.stars else '—' }}</div><div class="small muted">{{ f.ratings }} {{ _('Evaluations') }}</div></div>
+<div class="card stat"><div class="k">{{ _('Late') }}</div><div class="v">{{ f.late }}</div></div>
+{% else %}
+<div class="card stat"><div class="k">{{ _('Registrations') }}</div><div class="v">{{ f.enrollments }}</div></div>
+<div class="card stat"><div class="k">{{ _('Actions') }}</div><div class="v">{{ f.act.actions }}</div></div>
+{% endif %}
+</div>
+<div class="card"><h2>{{ _('Evaluation') }}</h2>
+<form method="post" action="{{ url_for('team_home', team=kind, month=month) }}" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="uid" value="{{ p.id }}">
+<label class="small">{{ _('Month') }} <input type="month" name="month" value="{{ month }}"></label>
+<label class="small">{{ _('Score') }} <input name="score" type="number" min="0" max="20" value="{{ f.ev.score if f.ev else 0 }}" style="max-width:70px"></label>
+<input name="note" value="{{ f.ev.note if f.ev else '' }}" placeholder="{{ _('Note') }}" maxlength="200" style="min-width:220px">
+<button class="btn">{{ _('Save') }}</button></form>
+{% if evals %}<div class="tablewrap"><table><thead><tr><th>{{ _('Month') }}</th><th>{{ _('Score') }}</th><th>{{ _('Note') }}</th><th></th></tr></thead><tbody>
+{% for e in evals %}<tr><td class="en">{{ e.month }}</td><td>{{ e.score }}</td><td>{{ e.note or '—' }}</td><td class="small muted">{{ e.bname or '—' }}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}</div>
+{% if kind == 'teacher' %}
+<div class="card"><h2>{{ _('His groups') }}</h2><div class="tablewrap"><table><thead><tr><th>{{ _('Level') }}</th><th>{{ _('Start') }}</th><th>{{ _('Students') }}</th><th>{{ _('Status') }}</th><th>{{ _('Move to another instructor') }}</th></tr></thead><tbody>
+{% for g in groups %}<tr><td><a href="{{ url_for('admin_group', gid=g.id) }}">{{ _('Level') }} {{ g.lnum }}</a></td><td class="en">{{ g.start_date or '—' }}</td><td>{{ g.n }}</td><td class="small">{{ _(g.status) }}</td>
+<td><form method="post" action="{{ url_for('team_group_teacher', gid=g.id) }}" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="next" value="{{ url_for('team_person', uid=p.id) }}"><select name="teacher_id"><option value="">{{ _('Choose') }}</option>{% for t in instructors if t.id != p.id %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select><button class="btn small">{{ _('Move') }}</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="muted">{{ _('No groups yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% if ratings %}<div class="card"><h2>{{ _('Evaluations') }}</h2><div class="tablewrap"><table><thead><tr><th>{{ _('Student') }}</th><th>{{ _('Rating') }}</th><th>{{ _('Note') }}</th><th></th></tr></thead><tbody>
+{% for r in ratings %}<tr><td>{{ r.sname }}</td><td>{{ r.stars }} ★</td><td>{{ r.comment or '—' }}</td><td class="small muted en">{{ (r.created_at or '')[:10] }}</td></tr>{% endfor %}
+</tbody></table></div></div>{% endif %}
+{% endif %}
+{% if log %}<div class="card"><h2>{{ _('The movement log') }}</h2><div class="tablewrap"><table><thead><tr><th>{{ _('Action') }}</th><th></th></tr></thead><tbody>
+{% for a in log %}<tr><td class="small">{{ a.action }}</td><td class="small muted en">{{ (a.at or '')[:16] }}</td></tr>{% endfor %}
+</tbody></table></div></div>{% endif %}
+{% endblock %}

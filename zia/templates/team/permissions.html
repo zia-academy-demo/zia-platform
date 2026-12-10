@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Permissions') }}</h1><div class="muted">{{ _('Who can do what') }} · {{ _('This is what the platform allows today.') }}</div></div>
+<a class="btn" href="{{ url_for('team_home', team=kind) }}">{{ _('Team') }}</a></div>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Permission') }}</th>{% for c in cols %}<th class="small">{{ _('role_' ~ c) }}</th>{% endfor %}</tr></thead><tbody>
+{% for label, roles, own in matrix %}<tr><td>{{ _(label) }}</td>{% for c in cols %}<td>{% if c in roles %}<span class="ok">✓</span>{% elif c in own %}<span class="muted small">{{ _('his own only') }}</span>{% else %}<span class="muted">—</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div></div>
+<div class="card"><h2>{{ _('Instructors') if kind == 'teacher' else _('Admins') }}</h2><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Status') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{ url_for('team_person', uid=r.id) }}">{{ r.name }}</a></td><td>{% if r.active %}{{ _('Active') }}{% else %}{{ _('Inactive') }}{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

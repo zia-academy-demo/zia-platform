@@ -2346,7 +2346,7 @@ def register(app):
             d["booked_levels"] = (bk_["levels"] if bk_ else 0) or ((en_["package_levels"] if en_ else 0) or 1)
             # money from the price the booking saved and the approved payments, never from today's offer price
             d["money"] = money_map.get(m["eid"]) or {"paid": 0, "balance": 0}
-            if g.user["role"] in ("teacher", "supervisor"):
+            if g.user["role"] == "teacher":
                 for k_ in ("phone", "email", "pay", "money", "password_hash"):
                     d.pop(k_, None)
             d["notes_count"] = note_counts.get(m["id"], 0)
@@ -2700,3 +2700,5 @@ def register(app):
     _prices.register_prices(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))
     _audit.register_audit(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))
     _hr.register_hr(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))
+    from . import team as _team
+    _team.register_team(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))
