@@ -33,6 +33,8 @@ from .landing import LANDING
 from .reviews import REVIEWS
 from . import article_meta as AM
 
+EXAM_AUDIO_EXT = {"mp3", "m4a", "wav", "ogg", "webm", "mp4", "aac"}
+
 ALLOWED_EXT = {"pdf", "png", "jpg", "jpeg", "mp3", "m4a", "wav", "mp4", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "txt", "zip"}
 PROOF_EXT = {"png", "jpg", "jpeg", "pdf"}
 _LATIN_RUN = re.compile(r"([A-Za-z][A-Za-z0-9'’\-]*(?:[ ,.;:!?][A-Za-z0-9'’\-]+)*)")
@@ -1743,6 +1745,7 @@ def register(app):
                         JOIN levels l ON l.number=a.suggested_level ORDER BY a.id DESC LIMIT 100""")
         from . import prices as PR
         return render_template("admin/placement.html", attempts=attempts, qs=q("SELECT * FROM placement_questions ORDER BY section, step, id"),
+                               imports=q("SELECT * FROM q_imports WHERE kind='placement' ORDER BY id DESC LIMIT 6"),
                                fee=PR.current(get_db(), "placement") or 0,
                                credit_default=get_setting("placement_credit_default", "0"),
                                students=q("SELECT id, name FROM users WHERE role='student' AND active=1 ORDER BY name"),
@@ -1826,6 +1829,26 @@ def register(app):
             return redirect(url_for("admin_offers"))
         return render_template("admin/offers.html", v={k: get_setting(k) for k in keys}, **PR.book_data(get_db()))
 
+    @app.route("/admin/exams")
+    @need("admin")
+    def admin_exams():
+        """The menu entry for the final-exam questions: one exam per level, so it opens the first level's exam."""
+        lid = to_int(request.args.get("level"), 0)
+        levels = q("SELECT * FROM levels ORDER BY number")
+        if not lid and levels:
+            lid = levels[0]["id"]
+        if not lid:
+            return redirect(url_for("admin_levels"))
+        return redirect(url_for("admin_exam", lid=lid))
+
+    @app.route("/files/examaudio/<int:qid>")
+    @need()
+    def file_exam_audio(qid):
+        x = q("SELECT * FROM exam_questions WHERE id=?", (qid,), one=True)
+        if not x or not x["audio"]:
+            abort(404)
+        return send_from_directory(app.config["UPLOAD_DIR"], x["audio"])
+
     @app.route("/admin/levels/<int:lid>/exam", methods=["GET", "POST"])
     @need("admin")
     def admin_exam(lid):
@@ -1843,21 +1866,44 @@ def register(app):
             if a == "meta":
                 ex("UPDATE exams SET title=?, instructions=? WHERE id=?", (clean(f.get("title"), 120), clean(f.get("instructions"), 600), eid))
             elif a == "add":
-                kind = "text" if f.get("kind") == "text" else "mcq"
+                want = f.get("kind")
+                kind = "text" if want == "text" else "mcq"
                 opts = [clean(f.get("o%d" % i), 200) for i in range(4)]
+                try:
+                    audio = save_upload(request.files.get("audio"), EXAM_AUDIO_EXT, "ea")
+                except ValueError as e:
+                    flash_(tr(g.lang, str(e)), "err")
+                    return redirect(url_for("admin_exam", lid=lid))
                 if not clean(f.get("text"), 600) or (kind == "mcq" and sum(1 for o in opts if o) < 2):
                     flash_(tr(g.lang, "Write the question (and at least 2 options for a multiple-choice question)."), "err")
                     return redirect(url_for("admin_exam", lid=lid))
+                if want == "listening" and not audio:
+                    flash_(tr(g.lang, "A listening question needs its audio file. Upload it and add the question again."), "err")
+                    return redirect(url_for("admin_exam", lid=lid))
                 pos = q("SELECT COALESCE(MAX(position),0)+1 p FROM exam_questions WHERE exam_id=?", (eid,), one=True)["p"]
-                ex("INSERT INTO exam_questions(exam_id,position,kind,text,options,answer,points) VALUES(?,?,?,?,?,?,?)",
-                   (eid, pos, kind, clean(f.get("text"), 600), json.dumps([o for o in opts if o]), min(3, max(0, to_int(f.get("answer")))), max(1, to_int(f.get("points"), 1))))
+                ex("INSERT INTO exam_questions(exam_id,position,kind,text,options,answer,points,audio) VALUES(?,?,?,?,?,?,?,?)",
+                   (eid, pos, kind, clean(f.get("text"), 600), json.dumps([o for o in opts if o]), min(3, max(0, to_int(f.get("answer")))), max(1, to_int(f.get("points"), 1)), audio))
+            elif a == "audio":
+                qid = to_int(f.get("qid"))
+                try:
+                    audio = save_upload(request.files.get("audio"), EXAM_AUDIO_EXT, "ea")
+                except ValueError as e:
+                    flash_(tr(g.lang, str(e)), "err")
+                    return redirect(url_for("admin_exam", lid=lid))
+                if not audio:
+                    flash_(tr(g.lang, "Pick the audio file first."), "err")
+                    return redirect(url_for("admin_exam", lid=lid))
+                ex("UPDATE exam_questions SET audio=? WHERE id=? AND exam_id=?", (audio, qid, eid))
             elif a == "delete":
                 ex("DELETE FROM exam_questions WHERE id=? AND exam_id=?", (to_int(f.get("qid")), eid))
             commit()
             flash_(tr(g.lang, "Saved."))
             return redirect(url_for("admin_exam", lid=lid))
         qs = S.exam_questions(get_db(), ex_["id"]) if ex_ else []
-        return render_template("admin/exam.html", lv=lv, exam=ex_, qs=qs)
+        counts = {r["level_id"]: r["c"] for r in q("SELECT e.level_id, COUNT(*) c FROM exam_questions x JOIN exams e ON e.id=x.exam_id GROUP BY e.level_id")}
+        return render_template("admin/exam.html", lv=lv, exam=ex_, qs=qs, counts=counts,
+                               levels=q("SELECT * FROM levels ORDER BY number"),
+                               imports=q("SELECT * FROM q_imports WHERE kind='exam' AND level_id=? ORDER BY id DESC LIMIT 6", (lv["id"],)))
 
     @app.route("/admin/integrations", methods=["GET", "POST"])
     @need("admin")

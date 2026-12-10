@@ -91,7 +91,7 @@ Every record now carries the account that made it, so the log below is the recor
 1 level ||| مستوى واحد
 2 levels ||| مستويين
 3 levels ||| 3 مستويات
-10 sessions per level ||| 10 حصص في كل مستوى
+10 sessions per level ||| 10 محاضرات في كل مستوى
 One clear roadmap ||| طريق واضح قدامك
 1 Al-Mostasharin St., behind McDonald's, Al-Zafaran, University District, Mansoura, Dakahlia ||| 1 شارع المستشارين - خلف مطعم ماكدونالدز - الزعفران - حى الجامعة - المنصورة - الدقهلية
 Open the Zia Academy address on Google Maps ||| افتح عنوان أكاديمية زيا على خرائط جوجل
@@ -238,12 +238,12 @@ Compensated: moved here from %s. ||| تعويض: اتنقلت هنا من %s.
 This session already happened. ||| المحاضرة دي اتعملت خلاص.
 There is another lecture on that date and time. ||| فيه محاضرة تانية في نفس اليوم والوقت.
 Cancelled ||| ملغي
-Cannot reschedule: sessions were already held. ||| مينفعش نغيّر المواعيد: فيه حصص اتعملت خلاص.
+Cannot reschedule: sessions were already held. ||| مينفعش نغيّر المواعيد: فيه محاضرات اتعملت خلاص.
 Capacity ||| العدد الأقصى
 Capacity must be at least 1. ||| العدد الأقصى لازم يكون 1 على الأقل.
 Cash ||| كاش
 Change password ||| تغيير كلمة السر
-Change the schedule (sessions will be regenerated): ||| غيّر المواعيد (الحصص هتتعمل من جديد):
+Change the schedule (sessions will be regenerated): ||| غيّر المواعيد (المحاضرات هتتعمل من جديد):
 Chat with an instructor ||| اتكلم مع مدرس
 Checks done: ||| الفحص خلص:
 Choose a course type. ||| اختار نوع الكورس.
@@ -311,7 +311,7 @@ Enter your name and a valid phone number. ||| اكتب اسمك ورقم تلي�
 Essay ||| المقال
 Essay review note ||| ملاحظة على المقال
 Every course type is available as a group or as private sessions. ||| كل نوع كورس متاح جروب أو برايفت.
-Every level is 10 sessions. The 10th session is the final exam. ||| كل مستوى 10 حصص. الحصة العاشرة هي الامتحان النهائي.
+Every level is 10 sessions. The 10th session is the final exam. ||| كل مستوى 10 محاضرات. المحاضرة العاشرة هي الامتحان النهائي.
 Excused ||| بعذر
 Exam sent ||| الامتحان اتبعت
 Export payments ||| تصدير المدفوعات
@@ -322,7 +322,7 @@ File type not allowed. ||| نوع الملف مش مسموح.
 Fill the question and all 4 options. ||| اكتب السؤال والـ 4 اختيارات.
 Finish level ||| إنهاء المستوى
 Finish this level? Students move to the next level. ||| تنهي المستوى ده؟ الطلاب هيروحوا للمستوى اللي بعده.
-First session date ||| تاريخ أول حصة
+First session date ||| تاريخ أول محاضرة
 First-time setup ||| الإعداد لأول مرة
 Five parts: grammar, vocabulary, reading, listening and a short essay. About 30 minutes. No dictionary. ||| 5 أجزاء: جرامر، مفردات، قراءة، استماع ومقال قصير. حوالي 30 دقيقة. من غير قاموس.
 Follow-ups ||| المتابعات
@@ -332,8 +332,8 @@ Format ||| النظام
 Forming ||| بتتكوّن
 forming ||| بتتكوّن
 Free placement test ||| اختبار تحديد مستوى مجاني
-From Starter to C1. Each level is 10 sessions, and the 10th is your final exam. ||| من Starter لحد C1. كل مستوى 10 حصص، والعاشرة هي الامتحان النهائي.
-From registration to your first class ||| من التسجيل لحد أول حصة
+From Starter to C1. Each level is 10 sessions, and the 10th is your final exam. ||| من Starter لحد C1. كل مستوى 10 محاضرات، والعاشرة هي الامتحان النهائي.
+From registration to your first class ||| من التسجيل لحد أول محاضرة
 Full name ||| الاسم بالكامل
 Get ready for the world. ||| جهّز نفسك للعالم.
 Go home ||| الرئيسية
@@ -343,7 +343,7 @@ Grammar and vocabulary questions ||| أسئلة الجرامر والمفردا�
 Grammar, vocabulary, reading, listening and a short essay. ||| جرامر، مفردات، قراءة، استماع ومقال قصير.
 Group ||| جروب
 Group and private ||| جروب وبرايفت
-Group created. 10 sessions were scheduled. ||| اتعملت المجموعة. واتجدولت 10 حصص.
+Group created. 10 sessions were scheduled. ||| اتعملت المجموعة. واتجدولت 10 محاضرات.
 Group fill rate ||| نسبة امتلاء المجموعات
 Group is closed. ||| المجموعة مقفولة.
 Group is full. ||| المجموعة مكتملة.
@@ -368,7 +368,7 @@ Instructor chat (Zoom, 10 to 15 minutes) ||| الكلام مع المدرس (ز�
 Instructor chat done ||| خلّص الكلام مع المدرس
 Instructor notes ||| ملاحظات المدرس
 Invalid method. ||| طريقة غلط.
-Join class ||| ادخل الحصة
+Join class ||| ادخل المحاضرة
 Join your group ||| انضم لمجموعتك
 Last contact ||| آخر تواصل
 Late ||| متأخر
@@ -382,7 +382,7 @@ Level ||| المستوى
 Final Exam ||| امتحان نهائي
 Level reported by the instructor ||| المستوى اللي قاله المدرس
 Levels ||| المستويات
-Levels & exams ||| المستويات والامتحانات
+Levels & exams ||| إعداد المستويات
 Limited offer ||| عرض لفترة محدودة
 Link ||| لينك
 Link sent to the students ||| اللينك اتبعت للطلاب
@@ -423,10 +423,10 @@ New this week ||| جداد الأسبوع ده
 Newest clients ||| أحدث العملاء
 Next ||| التالي
 Next action ||| الخطوة الجاية
-Next session ||| الحصة الجاية
+Next session ||| المحاضرة الجاية
 No active level. Contact the academy. ||| مفيش مستوى شغال. كلّم الأكاديمية.
 No clients yet. ||| لسه مفيش عملاء.
-No exam questions for this level yet. The owner uploads them under Levels & exams. ||| لسه مفيش أسئلة امتحان للمستوى ده. المالك بيرفعها من المستويات والامتحانات.
+No exam questions for this level yet. The owner uploads them under Levels & exams. ||| لسه مفيش أسئلة امتحان للمستوى ده. المالك بيرفعها من إعداد المستويات.
 No groups yet. ||| لسه مفيش مجموعات.
 No materials uploaded yet. Upload them from a group page. ||| لسه مفيش مواد. ارفعها من صفحة المجموعة.
 No materials yet. ||| لسه مفيش مواد.
@@ -435,13 +435,13 @@ No notifications yet. ||| لسه مفيش إشعارات.
 No payments. ||| مفيش مدفوعات.
 No compensatory lectures yet. ||| مفيش محاضرات تعويضية.
 No results yet. ||| لسه مفيش نتايج.
-No sessions ||| مفيش حصص
-No sessions yet. ||| لسه مفيش حصص.
+No sessions ||| مفيش محاضرات
+No sessions yet. ||| لسه مفيش محاضرات.
 No student with this phone number. ||| مفيش طالب بالرقم ده.
 No students found. ||| مفيش طلاب.
 No students in this group yet. ||| لسه مفيش طلاب في المجموعة دي.
 No teacher ||| مفيش مدرس
-No upcoming sessions. ||| مفيش حصص جاية.
+No upcoming sessions. ||| مفيش محاضرات جاية.
 Nobody at risk. ||| مفيش حد في خطر.
 Nobody is waiting. ||| مفيش حد في الانتظار.
 None scheduled ||| مفيش مواعيد
@@ -462,7 +462,7 @@ One to one with your instructor ||| واحد لواحد مع المدرس
 Online ||| أونلاين
 Online and in-person ||| أونلاين ووش لوش
 Online and offline ||| أونلاين وأوفلاين
-Online class ||| حصة أونلاين
+Online class ||| محاضرة أونلاين
 Online link ||| لينك الأونلاين
 Online or offline ||| أونلاين أو أوفلاين
 Online written exam plus a short oral on Zoom. ||| امتحان كتابي أونلاين وشفوي قصير على زوم.
@@ -574,10 +574,10 @@ Send exam link now ||| ابعت لينك الامتحان دلوقتي
 Send for review ||| ابعت للمراجعة
 Send link again ||| ابعت اللينك تاني
 Sent. The academy will review your payment. ||| اتبعت. الأكاديمية هتراجع الدفع بتاعك.
-Session ||| الحصة
-Session number ||| رقم الحصة
+Session ||| المحاضرة
+Session number ||| رقم المحاضرة
 Several students match. Type the full phone number. ||| فيه أكتر من طالب بنفس الرقم. اكتب الرقم كامل.
-Sessions ||| الحصص
+Sessions ||| المحاضرات
 Sign in ||| دخول
 Sign in to your Zia Academy account ||| سجّل دخولك لحسابك في Zia Academy
 Sign in with your email or phone number ||| ادخل بالإيميل أو رقم التليفون
@@ -627,19 +627,19 @@ The academy will contact you on WhatsApp to confirm your level and group. ||| ا
 The exam is not open yet. ||| الامتحان لسه ماتفتحش.
 The exam is not open yet. You will get a notification when it starts. ||| الامتحان لسه ماتفتحش. هيوصلك إشعار لما يبدأ.
 The exam link was sent to all students in the group. ||| لينك الامتحان اتبعت لكل طلاب المجموعة.
-The exam notice and link go out automatically at the session time. ||| إشعار الامتحان واللينك بيتبعتوا أوتوماتيك في ميعاد الحصة.
+The exam notice and link go out automatically at the session time. ||| إشعار الامتحان واللينك بيتبعتوا أوتوماتيك في ميعاد المحاضرة.
 The meeting link was sent to all students in the group. ||| لينك الاجتماع اتبعت لكل طلاب المجموعة.
 The student has not taken the test yet. ||| الطالب لسه ماعملش الاختبار.
 The system opens follow-ups automatically: 2+ absences, unpaid level, finished level (renewal). Contact the student, log what happened, then resolve. ||| السيستم بيفتح المتابعات لوحده: غياب مرتين أو أكتر، مستوى مش مدفوع، مستوى خلص (تجديد). كلّم الطالب، وسجّل اللي حصل، وبعدين خلّص المتابعة.
-The system runs these checks every 10 minutes: class reminders, sending the exam link at the exam session time, absence follow-ups, unpaid follow-ups, and starting groups that reached their minimum. ||| السيستم بيعمل الفحوصات دي كل 10 دقايق: تذكير بالحصص، وإرسال لينك الامتحان في ميعاد حصة الامتحان، ومتابعة الغياب، ومتابعة اللي مادفعش، وبدء المجموعات اللي وصلت للحد الأدنى.
-The teacher already has a session at that time. ||| المدرس عنده حصة في الميعاد ده.
+The system runs these checks every 10 minutes: class reminders, sending the exam link at the exam session time, absence follow-ups, unpaid follow-ups, and starting groups that reached their minimum. ||| السيستم بيعمل الفحوصات دي كل 10 دقايق: تذكير بالمحاضرات، وإرسال لينك الامتحان في ميعاد محاضرة الامتحان، ومتابعة الغياب، ومتابعة اللي مادفعش، وبدء المجموعات اللي وصلت للحد الأدنى.
+The teacher already has a session at that time. ||| المدرس عنده محاضرة في الميعاد ده.
 These prices show on the public home page. Leave a "was" price empty to hide it. ||| الأسعار دي بتظهر في الصفحة الرئيسية للموقع. سيب السعر القديم فاضي لو مش عايز يظهر.
 This email is already registered. Sign in instead. ||| الإيميل ده مسجل قبل كده. ادخل بيه.
 This email is already used. ||| الإيميل ده مستخدم قبل كده.
 This email or phone is already used. ||| الإيميل أو التليفون ده مستخدم قبل كده.
 This level has no exam questions yet. Add them under Levels > Exam. ||| المستوى ده لسه مفيهوش أسئلة امتحان. ضيفها من المستويات > الامتحان.
 This phone number is already registered. Sign in instead. ||| الرقم ده مسجل قبل كده. ادخل بيه.
-This session is not the final exam. ||| الحصة دي مش الامتحان النهائي.
+This session is not the final exam. ||| المحاضرة دي مش الامتحان النهائي.
 This student is already in the group. ||| الطالب ده في المجموعة أصلًا.
 Time ||| الوقت
 Title ||| العنوان
@@ -682,7 +682,7 @@ You cannot deactivate yourself. ||| مينفعش توقّف نفسك.
 You do not have access to this page. ||| مفيش عندك صلاحية للصفحة دي.
 You have no groups yet. ||| لسه مفيش عندك مجموعات.
 You save ||| وفّرت
-Your class is live ||| حصتك شغالة دلوقتي
+Your class is live ||| محاضرتك شغالة دلوقتي
 Your essay is reviewed by an instructor. It is not scored by the computer. ||| المقال بيراجعه مدرس. الكمبيوتر مابيصححوش.
 Your exam was submitted. Your instructor will share the result. ||| الامتحان اتسلّم. المدرس هيعرّفك النتيجة.
 Your group ||| مجموعتك
@@ -712,8 +712,8 @@ placement ||| تحديد مستوى
 registered ||| سجّل
 reminders ||| تذكيرات
 seats ||| أماكن
-sessions held ||| حصص اتعملت
-sessions per level ||| حصص في كل مستوى
+sessions held ||| محاضرات اتعملت
+sessions per level ||| محاضرات في كل مستوى
 unpaid follow-ups ||| متابعات الدفع
 welcome ||| ترحيب
 with confidence ||| بثقة
@@ -721,19 +721,19 @@ Held ||| اتعملت
 Menu ||| القائمة
 Bad request ||| طلب غلط
 Page not found. ||| الصفحة مش موجودة.
-Welcome to %s! Your first session is on %s. ||| أهلًا بيك في %s! أول حصة ليك يوم %s.
-We missed you in %s (session %s). Is everything okay? Please tell your instructor why, and try to catch up on the material so you stay on track. ||| وحشتنا في %s (الحصة %s). كل حاجة تمام؟ قول لمدرسك إيه السبب، وحاول تعوّض المادة علشان ماتتأخرش.
-%s was absent. Level %s, group %s, session %s. ||| %s كان غايب. المستوى %s، المجموعة %s، الحصة %s.
+Welcome to %s! Your first session is on %s. ||| أهلًا بيك في %s! أول محاضرة ليك يوم %s.
+We missed you in %s (session %s). Is everything okay? Please tell your instructor why, and try to catch up on the material so you stay on track. ||| وحشتنا في %s (المحاضرة %s). كل حاجة تمام؟ قول لمدرسك إيه السبب، وحاول تعوّض المادة علشان ماتتأخرش.
+%s was absent. Level %s, group %s, session %s. ||| %s كان غايب. المستوى %s، المجموعة %s، المحاضرة %s.
 %s starts in 1 hour (%s). ||| %s هتبدأ كمان ساعة (%s).
  Join: %s ||| ، اللينك: %s
 Reminder: %s is tomorrow at %s (%s). ||| تذكير: %s بكرة الساعة %s (%s).
-Your class %s is starting now. Join here: %s ||| حصتك %s بتبدأ دلوقتي. ادخل من هنا: %s
+Your class %s is starting now. Join here: %s ||| محاضرتك %s بتبدأ دلوقتي. ادخل من هنا: %s
 Your final exam for %s is open. Solve it now. ||| امتحانك النهائي في %s اتفتح. حلّه دلوقتي.
 %s submitted the final exam (%s). ||| %s سلّم الامتحان النهائي (%s).
 %s finished the placement test: level %s (%s/%s). ||| %s خلّص اختبار تحديد المستوى: المستوى %s (%s/%s).
 New client registered: %s (%s). ||| عميل جديد سجّل: %s (%s).
 New material in %s: %s ||| مادة جديدة في %s: %s
-Hi %s, we missed you in your last sessions. Is everything okay? ||| أهلًا %s، وحشتنا في آخر حصص. كل حاجة تمام؟
+Hi %s, we missed you in your last sessions. Is everything okay? ||| أهلًا %s، وحشتنا في آخر محاضرات. كل حاجة تمام؟
 Hi %s, your level payment is still pending. Can we help? ||| أهلًا %s، دفع المستوى لسه مستني. نقدر نساعدك؟
 Hi %s, congratulations on finishing your level! Ready for the next one? ||| أهلًا %s، مبروك إنك خلّصت المستوى! جاهز للي بعده؟
 Hi %s, ||| أهلًا %s،
@@ -764,7 +764,7 @@ Your schedule is being arranged now. ||| جاري تظبيط المواعيد د
 The academy will contact you for a short chat with an instructor, then add you to a group. ||| الأكاديمية هتكلمك لمحادثة قصيرة مع مدرس، وبعدها هنضيفك لمجموعة.
 The academy will contact you for a short chat with an instructor, then add you to a group. You will get a notification here. ||| الأكاديمية هتكلمك لمحادثة قصيرة مع مدرس، وبعدها هنضيفك لمجموعة. وهيجيلك إشعار هنا.
 Instructor chat (10 to 15 minutes) ||| المحادثة مع المدرس (من 10 لـ 15 دقيقة)
-Offline group: the class is at the academy, no meeting link. ||| جروب أوفلاين: الحصة في الأكاديمية، من غير لينك اجتماع.
+Offline group: the class is at the academy, no meeting link. ||| جروب أوفلاين: المحاضرة في الأكاديمية، من غير لينك اجتماع.
 Message the students ||| ابعت رسالة للطلبة
 All students in the group ||| كل الطلبة في الجروب
 Send ||| ابعت
@@ -774,7 +774,7 @@ Instructors ||| المدرسين
 Teacher supervision ||| إشراف مدرسين
 Choose an instructor ||| اختار مدرس
 Number of groups ||| عدد الجروبات
-Session number ||| رقم الحصة
+Session number ||| رقم المحاضرة
 Start date ||| تاريخ البداية
 End date ||| تاريخ النهاية
 Instructor ||| المدرس
@@ -798,7 +798,7 @@ Finished the test ||| خلّص الاختبار
 Instructor chat done ||| خلّص المحادثة مع المدرس
 In a group ||| في جروب
 Answer ||| الإجابة
-Answer the questions of this session. The result appears right after you submit. ||| جاوب على أسئلة الحصة دي. النتيجة بتظهر على طول بعد ما تبعت.
+Answer the questions of this session. The result appears right after you submit. ||| جاوب على أسئلة المحاضرة دي. النتيجة بتظهر على طول بعد ما تبعت.
 Assigned ||| متعين
 Assign ||| تعيين
 Audio file (listening) ||| ملف صوتي (استماع)
@@ -824,22 +824,21 @@ Feedback sent to the student. ||| التقييم اتبعت للطالب.
 Fill the title and a link starting with http. ||| اكتب العنوان ولينك يبدأ بـ http.
 Fixed material links ||| لينكات المواد الثابتة
 Free lectures & material links ||| المحاضرات المجانية ولينكات المواد
-Free recorded lectures ||| محاضرات مسجلة مجانية
 Grade ||| التقدير
 Home tracker ||| متابعة البيت
 Interaction ||| التفاعل
 Intro meetings ||| اجتماعات التعريف
 Join the meeting ||| ادخل الاجتماع
 Microphone permission was refused. Upload an audio file instead. ||| المتصفح رفض إذن المايك. ارفع ملف صوتي بدل التسجيل.
-No material for this session. ||| مفيش مادة للحصة دي.
+No material for this session. ||| مفيش مادة للمحاضرة دي.
 No meetings assigned to you yet. ||| مفيش اجتماعات متعينة لك لسه.
-No questions yet for this session. ||| مفيش أسئلة للحصة دي لسه.
+No questions yet for this session. ||| مفيش أسئلة للمحاضرة دي لسه.
 No recording ||| مفيش تسجيل
-No recording for this session. ||| مفيش تسجيل للحصة دي.
+No recording for this session. ||| مفيش تسجيل للمحاضرة دي.
 No requests yet. ||| مفيش طلبات لسه.
-No task for this session. ||| مفيش واجب للحصة دي.
+No task for this session. ||| مفيش واجب للمحاضرة دي.
 Not complete ||| لسه مكتملش
-Nothing to correct in this session. ||| مفيش حاجة محتاجة تصحيح في الحصة دي.
+Nothing to correct in this session. ||| مفيش حاجة محتاجة تصحيح في المحاضرة دي.
 Nothing yet. ||| مفيش حاجة لسه.
 Your one-to-one meeting is set: %s with %s. ||| اجتماعك الفردي اتحدد: %s مع %s.
 One-to-one meeting ||| اجتماع فردي
@@ -853,7 +852,7 @@ Paste the meeting link ||| الصق لينك الاجتماع
 Pick 3 time slots on 3 different days ||| اختار 3 مواعيد في 3 أيام مختلفة
 Pick 3 time slots on 3 different days. ||| اختار 3 مواعيد في 3 أيام مختلفة.
 Presentation ||| العرض التقديمي
-Questions in this session ||| أسئلة الحصة دي
+Questions in this session ||| أسئلة المحاضرة دي
 Quiz results ||| نتايج الكويزات
 Record again ||| سجّل تاني
 Record my answer ||| سجّل إجابتي
@@ -873,12 +872,12 @@ Send the link ||| ابعت اللينك
 Send the meeting link to the student, then fill the feedback after the meeting. The academy sends you a reminder the day before and half an hour before. ||| ابعت لينك الاجتماع للطالب، وبعد الاجتماع اكتب التقييم. الأكاديمية هتفكرك قبلها بيوم وقبلها بنص ساعة.
 Sent feedback ||| التقييم اللي اتبعت
 Sent. The academy will contact you to confirm the time. ||| اتبعت. الأكاديمية هتتواصل معاك لتأكيد الميعاد.
-Session content ||| محتوى الحصص
-Session material and task ||| مادة الحصة والواجب
-Session material link ||| لينك مادة الحصة
-Session quiz questions ||| أسئلة كويز الحصة
-Session recording link ||| لينك تسجيل الحصة
-Session task ||| واجب الحصة
+Session content ||| محتوى المحاضرات
+Session material and task ||| مادة المحاضرة والواجب
+Session material link ||| لينك مادة المحاضرة
+Session quiz questions ||| أسئلة كويز المحاضرة
+Session recording link ||| لينك تسجيل المحاضرة
+Session task ||| واجب المحاضرة
 Speaking ||| التحدث
 Start the task ||| ابدأ الواجب
 Stop ||| وقف
@@ -888,23 +887,22 @@ Submit the task ||| ابعت الواجب
 Submit the task? You cannot change your answers. ||| تبعث الواجب؟ مش هتقدر تغيّر إجاباتك.
 Submitted. Your result is below. ||| اتبعت. نتيجتك تحت.
 The academy will contact you to confirm one of them, then an instructor sends you the meeting link. ||| الأكاديمية هتتواصل معاك تأكد واحد منهم، وبعدها المدرس هيبعتلك لينك الاجتماع.
-The instructor has not shared the content of this session yet. ||| المدرس لسه مابعتش محتوى الحصة دي.
+The instructor has not shared the content of this session yet. ||| المدرس لسه مابعتش محتوى المحاضرة دي.
 The lectures will be uploaded soon. ||| المحاضرات هتترفع قريب.
 The link was sent to the student. ||| اللينك اتبعت للطالب.
 The material ||| المادة
 The plan to follow ||| الخطة اللي تمشي عليها
 The recording ||| التسجيل
 The student sees these before booking the one-to-one meeting. ||| الطالب بيشوفهم قبل ما يحجز الاجتماع الفردي.
-The students see the recording, the material and the task inside the session as soon as you tick the box. ||| الطلاب بيشوفوا التسجيل والمادة والواجب جوه الحصة على طول لما تعلّم على المربع.
+The students see the recording, the material and the task inside the session as soon as you tick the box. ||| الطلاب بيشوفوا التسجيل والمادة والواجب جوه المحاضرة على طول لما تعلّم على المربع.
 The task ||| الواجب
-The task and quiz of this session are open to the students ||| واجب وكويز الحصة دي مفتوحين للطلاب
+The task and quiz of this session are open to the students ||| واجب وكويز المحاضرة دي مفتوحين للطلاب
 The times you chose ||| المواعيد اللي اخترتها
 These links appear in the feedback form the instructor sends after the one-to-one meeting. ||| اللينكات دي بتظهر في فورم التقييم اللي المدرس بيبعته بعد الاجتماع الفردي.
 Total ||| المجموع
-Two free recorded lectures before your one-to-one meeting. Watch them, then pick your meeting times. ||| محاضرتين مسجلين مجانًا قبل الاجتماع الفردي. اتفرج عليهم وبعدين اختار مواعيد الاجتماع.
-Upload the questions of each level and each session. Multiple choice and listening are corrected automatically. Writing is corrected by the instructor. Speaking: the student records their voice. ||| ارفع أسئلة كل مستوى وكل حصة. الاختيار من متعدد والاستماع بيتصححوا لوحدهم. الكتابة بيصححها المدرس. التحدث: الطالب بيسجل صوته.
+Upload the questions of each level and each session. Multiple choice and listening are corrected automatically. Writing is corrected by the instructor. Speaking: the student records their voice. ||| ارفع أسئلة كل مستوى وكل محاضرة. الاختيار من متعدد والاستماع بيتصححوا لوحدهم. الكتابة بيصححها المدرس. التحدث: الطالب بيسجل صوته.
 Watch ||| اتفرج
-Watch the session recording ||| اتفرج على تسجيل الحصة
+Watch the session recording ||| اتفرج على تسجيل المحاضرة
 Watch the two free recorded lectures, then book your one-to-one meeting with an instructor. ||| اتفرج على المحاضرتين المجانيين، وبعدين احجز اجتماعك الفردي مع مدرس.
 What to work on ||| تشتغل على إيه
 WhatsApp ||| واتساب
@@ -1423,25 +1421,25 @@ Book your meeting ||| احجز اجتماعك
 Oral placement meeting ||| تحديد المستوى الشفوي
 Teachers ||| مدرسين
 Review the questions before saving ||| راجع الأسئلة قبل الحفظ
-The PDF was read and the questions below were taken from it. Check each question, fix anything wrong, delete what does not belong, then save. Nothing reaches the students before you press save. ||| الملف اتقرأ والأسئلة اللي تحت اتاخدت منه. راجع كل سؤال، صلّح اللي غلط، امسح اللي مش من الأسئلة، وبعدين احفظ. مفيش حاجة بتوصل للطلاب قبل ما تدوس حفظ.
+The file was read and the questions below were taken from it. Check each question, fix anything wrong, delete what does not belong, then save. Nothing reaches the students before you press save. ||| الملف اتقرأ والأسئلة اللي تحت اتاخدت منه. راجع كل سؤال، صلّح اللي غلط، امسح اللي مش من الأسئلة، وبعدين احفظ. مفيش حاجة بتوصل للطلاب قبل ما تدوس حفظ.
 Session quiz ||| كويز المحاضرة
 Final exam ||| الامتحان النهائي
-The text read from the PDF ||| النص اللي اتقرأ من الملف
+The text read from the file ||| النص اللي اتقرأ من الملف
 If a question came out wrong, fix the text here and press read again, or fix the single question in the list below. ||| لو سؤال طلع غلط، صلّح النص هنا ودوس اقرأ تاني، أو صلّح السؤال نفسه في اللستة اللي تحت.
 Read the questions again ||| اقرأ الأسئلة تاني
 Options ||| الاختيارات
 Save this question ||| احفظ السؤال ده
-No questions were read yet. ||| لسه مفيش أسئلة اتقرأت.
-Saving adds these questions to the students. After saving you can still edit or delete any question from the quiz page. ||| الحفظ بيضيف الأسئلة دي للطلاب. بعد الحفظ تقدر تعدّل أو تمسح أي سؤال من صفحة الكويز.
+No questions were read yet. Paste the questions in the box above and press read. ||| لسه مفيش أسئلة اتقرأت. الصق الأسئلة في الصندوق اللي فوق ودوس اقرأ.
+Saving adds these questions to the students. A question that still has no text, or a choice question without its correct option, stays behind and is not saved. After saving you can still edit or delete any question from its page. ||| الحفظ بيضيف الأسئلة دي للطلاب. أي سؤال لسه من غير نص، أو سؤال اختيار من غير الإجابة الصح، هيفضل بره ومش هيتحفظ. بعد الحفظ تقدر تعدّل أو تمسح أي سؤال من صفحته.
 Save the questions for the students ||| احفظ الأسئلة للطلاب
-Add questions from a PDF ||| إضافة أسئلة من ملف PDF
-One PDF per quiz or per whole level. Upload it, I read it, and you check the questions on a review page before anything is saved for the students. ||| ملف PDF واحد لكل كويز أو لكل مستوى. ارفعه، أنا بقراه، وإنت بتراجع الأسئلة في صفحة مراجعة قبل ما أي حاجة تتحفظ للطلاب.
+Add questions from a file ||| إضافة أسئلة من ملف
+Upload the questions as a PDF, a Word file or a text file. I read it and show you every question on a review page; nothing reaches the students until you press save. Word files keep Arabic exactly as you typed it. ||| ارفع الأسئلة PDF أو ملف وورد أو ملف نص. أنا بقراه وبعرضلك كل سؤال في صفحة مراجعة؛ مفيش حاجة بتوصل للطلاب قبل ما تدوس حفظ. ملفات وورد بتحفظ العربي زي ما كتبته بالظبط.
 What is this PDF for? ||| الملف ده بتاع إيه؟
-PDF file ||| ملف PDF
+The file ||| الملف
 Upload and review ||| ارفع و راجع
-Read the PDF. Check the questions before saving. ||| الملف اتقرأ. راجع الأسئلة قبل الحفظ.
-The PDF has no readable text. Paste the questions below and press Read the questions. ||| الملف مفيش فيه نص مقروء. الصق الأسئلة تحت ودوس اقرأ الأسئلة.
-Upload a PDF file. ||| ارفع ملف PDF.
+Read the file. %d questions came out; check them before saving. ||| الملف اتقرأ. طلع منه %d سؤال؛ راجعهم قبل الحفظ.
+Nothing readable came out of this file. If it is a scan or a picture, paste the questions below and press read again. ||| الملف ده مفيش فيه نص مقروء. لو سكانر أو صورة، الصق الأسئلة تحت ودوس اقرأ تاني.
+Upload a PDF, a Word file or a text file. ||| ارفع ملف PDF أو وورد أو نص.
 Read the questions. Check them before saving. ||| اتقرأ. راجع الأسئلة قبل الحفظ.
 Nothing to save yet. ||| مفيش حاجة تتحفظ لسه.
 Questions saved. ||| الأسئلة اتحفظت.
@@ -1574,6 +1572,27 @@ A student keeps the price recorded at his enrollment. A new price applies from i
 Private, one level ||| مستوى واحد برايفت
 Free lecture ||| محاضرة مجانية
 Placement test, free ||| اختبار تحديد المستوى مجاني
+Home tracker questions ||| أسئلة هوم تراكر
+The home tracker runs for lectures 1 to 8; lectures 9 and 10 have none. Pick the level and the lecture, then add the questions one by one or upload them from a file. Multiple choice and listening are corrected automatically. Writing is corrected by the instructor. Speaking: the student records their voice. ||| الهوم تراكر للمحاضرات من ١ لـ ٨ بس؛ المحاضرة ٩ و١٠ مفيش لهم هوم تراكر. اختار المستوى والمحاضرة، وبعدين ضيف الأسئلة سؤال سؤال أو ارفعها من ملف. الاختيار من متعدد والاستماع بيتصححوا أوتوماتيك. الكتابة بيصححها المدرس. التحدث: الطالب بيسجل صوته.
+Audio for this question ||| الصوت بتاع السؤال ده
+Save the audio ||| احفظ الصوت
+Pick the audio file first. ||| اختار ملف الصوت الأول.
+A listening question needs its audio file. Upload it and add the question again. ||| سؤال الاستماع محتاج ملف الصوت بتاعه. ارفعه وضيف السؤال تاني.
+Home tracker section ||| هوم تراكر
+Levels setup ||| إعداد المستويات
+Every level is 10 sessions. The 10th session is the level exam. ||| كل مستوى 10 محاضرات. المحاضرة العاشرة هي امتحان المستوى.
+Each level here holds its name, its price, its weeks, its lectures and its final exam. Every level is 10 lectures, and the 10th is the level exam. ||| الصفحة دي فيها كل مستوى: اسمه، وسعره، وعدد أسابيعه، وعدد محاضراته، وامتحان آخر المستوى. وكل مستوى 10 محاضرات، والمحاضرة العاشرة هي امتحان المستوى.
+The correct option ||| الإجابة الصح
+No answer yet ||| لسه مفيش إجابة
+Check this one before saving ||| راجع السؤال ده قبل الحفظ
+No correct answer was found ||| مالقيتش الإجابة الصح
+No options were found ||| مالقيتش اختيارات
+Only one option was found ||| لقيت اختيار واحد بس
+No question text was found ||| مالقيتش نص السؤال
+This question may be cut off ||| السؤال ده ممكن يكون مقطوع
+Six options kept ||| ست اختيارات محفوظة
+%d questions were saved. %d stayed behind because something is still missing. ||| %d سؤال اتحفظوا. %d فضلوا بره عشان لسه ناقصهم حاجة.
+Nothing is ready to save yet: every question still needs its text, and a choice question needs its options and the correct one. ||| لسه مفيش سؤال جاهز للحفظ: كل سؤال محتاج نصه، وسؤال الاختيار محتاج اختياراته والإجابة الصح.
 """
 
 AR = {}

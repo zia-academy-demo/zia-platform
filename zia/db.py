@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 33
+SCHEMA_VERSION = 35
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -94,7 +94,7 @@ CREATE TABLE IF NOT EXISTS exams(
 CREATE TABLE IF NOT EXISTS exam_questions(
   id INTEGER PRIMARY KEY, exam_id INTEGER NOT NULL REFERENCES exams(id) ON DELETE CASCADE, position INTEGER NOT NULL DEFAULT 0,
   kind TEXT NOT NULL CHECK(kind IN ('mcq','text')), text TEXT NOT NULL, options TEXT NOT NULL DEFAULT '[]',
-  answer INTEGER NOT NULL DEFAULT 0, points INTEGER NOT NULL DEFAULT 1);
+  answer INTEGER NOT NULL DEFAULT 0, points INTEGER NOT NULL DEFAULT 1, audio TEXT NOT NULL DEFAULT '');
 CREATE TABLE IF NOT EXISTS exam_attempts(
   id INTEGER PRIMARY KEY, session_id INTEGER NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
   student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, answers TEXT NOT NULL DEFAULT '{}',
@@ -130,7 +130,8 @@ CREATE TABLE IF NOT EXISTS q_imports(
 CREATE TABLE IF NOT EXISTS q_import_rows(
   id INTEGER PRIMARY KEY, import_id INTEGER NOT NULL REFERENCES q_imports(id) ON DELETE CASCADE,
   position INTEGER NOT NULL DEFAULT 0, kind TEXT NOT NULL DEFAULT 'mcq', text TEXT NOT NULL DEFAULT '',
-  options TEXT NOT NULL DEFAULT '[]', answer INTEGER NOT NULL DEFAULT 0, points INTEGER NOT NULL DEFAULT 1);
+  options TEXT NOT NULL DEFAULT '[]', answer INTEGER NOT NULL DEFAULT 0, points INTEGER NOT NULL DEFAULT 1,
+  flag TEXT NOT NULL DEFAULT '');
 CREATE TABLE IF NOT EXISTS feedback_files(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, filename TEXT NOT NULL, mime TEXT DEFAULT '',
   size INTEGER NOT NULL DEFAULT 0, uploaded_at TEXT NOT NULL DEFAULT (datetime('now')));
@@ -295,6 +296,10 @@ def init_schema(db):
         _migrate_30(db)
     if ver < 33:
         _migrate_33(db)
+    if ver < 34:
+        _migrate_34(db)
+    if ver < 35:
+        _migrate_35(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -329,6 +334,22 @@ def _migrate_33(db):
         db.execute("ALTER TABLE messages ADD COLUMN via TEXT NOT NULL DEFAULT 'platform'")
         db.commit()
 
+
+
+def _migrate_35(db):
+    """Schema 35: a final-exam question can carry its listening audio, the way a quiz question does. The column
+    starts empty: every exam question written so far keeps no audio and reads exactly as before."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(exam_questions)")]
+    if "audio" not in cols:
+        db.execute("ALTER TABLE exam_questions ADD COLUMN audio TEXT NOT NULL DEFAULT ''")
+    db.commit()
+
+
+def _migrate_34(db):
+    """A question read out of a file can carry a note: what could not be read cleanly."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(q_import_rows)")]
+    if "flag" not in cols:
+        db.execute("ALTER TABLE q_import_rows ADD COLUMN flag TEXT NOT NULL DEFAULT ''")
 
 def _migrate_30(db):
     """Schema 30: an intro meeting can be marked free for a student instead of paid."""

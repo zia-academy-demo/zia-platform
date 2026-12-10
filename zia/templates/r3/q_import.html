@@ -1,18 +1,18 @@
 {% extends 'base.html' %}{% block body %}
 <h1>{{ _('Review the questions before saving') }}</h1>
-<p class="muted">{{ _('The PDF was read and the questions below were taken from it. Check each question, fix anything wrong, delete what does not belong, then save. Nothing reaches the students before you press save.') }}</p>
+<p class="muted">{{ _('The file was read and the questions below were taken from it. Check each question, fix anything wrong, delete what does not belong, then save. Nothing reaches the students before you press save.') }}</p>
 
 <div class="card">
 <div class="row gap wrap">
 <span class="badge">{{ imp.filename }}</span>
-<span class="badge">{{ {'quiz': _('Session quiz'), 'exam': _('Final exam'), 'placement': _('Placement test')}[imp.kind] }}</span>
+<span class="badge">{{ {'quiz': _('Home tracker section'), 'exam': _('Final exam'), 'placement': _('Placement test')}[imp.kind] }}</span>
 {% if imp.kind != 'placement' %}<span class="badge">{% for l in levels %}{% if l.id==imp.level_id %}{{ l.name_en }}{% endif %}{% endfor %}{% if imp.kind=='quiz' %} · {{ _('Session') }} #{{ imp.quiz_no }}{% endif %}</span>{% endif %}
 <span class="grow"></span>
 <span class="muted small">{{ rows|length }} {{ _('questions') }}</span>
 </div>
 </div>
 
-<div class="card"><h3>{{ _('The text read from the PDF') }}</h3>
+<div class="card"><h3>{{ _('The text read from the file') }}</h3>
 <p class="muted small">{{ _('If a question came out wrong, fix the text here and press read again, or fix the single question in the list below.') }}</p>
 <form method="post" action="{{ url_for('q_import_parse', iid=imp.id) }}" class="stack">{{ m.csrf_in() }}
 <textarea name="block" rows="8" dir="auto" style="font-family:monospace">{{ preview }}</textarea>
@@ -22,23 +22,31 @@
 {% for x in rows %}
 <div style="border-bottom:1px solid var(--line);padding:12px 0">
 <form method="post" action="{{ url_for('q_import_row', iid=imp.id, rid=x.id) }}" class="stack">{{ m.csrf_in() }}
-<div class="row gap wrap"><span class="badge">{{ loop.index }}</span><span class="badge">{{ x.kind }}</span><span class="grow"></span>
-<span class="muted small">{{ _('Question') }} · {{ _('Options') }} · {{ _('Correct option number') }} · {{ _('Points') }}</span></div>
+<div class="row gap wrap"><span class="badge">{{ loop.index }}</span>
+{% if x.flag %}<span class="badge" style="background:#fdecea;color:#8a1c14">{{ {'no-answer': _('No correct answer was found'), 'no-options': _('No options were found'), 'one-option': _('Only one option was found'), 'no-text': _('No question text was found'), 'cut': _('This question may be cut off'), 'six-kept': _('Six options kept')}.get(x.flag, x.flag) }}</span>{% endif %}
+<span class="grow"></span>
+<span class="muted small">{% if x.flag %}{{ _('Check this one before saving') }}{% endif %}</span></div>
 <textarea name="text" rows="2" dir="auto" maxlength="1500">{{ x.text }}</textarea>
 <div class="grid2">
 <textarea name="options" rows="4" dir="auto" placeholder="{{ _('Options, one per line (multiple choice and listening)') }}">{{ x.opts|join('\n') }}</textarea>
 <div class="stack">
-<label>{{ _('Correct option number') }}<input type="number" name="answer" value="{{ x.answer + 1 }}" min="1" max="6"></label>
+<label>{{ _('Type') }}<select name="kind">
+{% for k in ['mcq','listening','writing','speaking'] %}<option value="{{ k }}" {% if x.kind==k %}selected{% endif %}>{{ {'mcq': _('Multiple choice'), 'listening': _('Listening'), 'writing': _('Writing'), 'speaking': _('Speaking')}[k] }}</option>{% endfor %}
+</select></label>
+<label>{{ _('The correct option') }}<select name="answer">
+<option value="0" {% if x.answer < 0 %}selected{% endif %}>{{ _('No answer yet') }}</option>
+{% for o in x.opts %}<option value="{{ loop.index }}" {% if x.answer == loop.index - 1 %}selected{% endif %}>{{ loop.index }}. {{ o|truncate(44) }}</option>{% endfor %}
+</select></label>
 <label>{{ _('Points') }}<input type="number" name="points" value="{{ x.points }}" min="1" max="37"></label>
 <div class="row gap"><button class="btn small primary">{{ _('Save this question') }}</button>
 <button class="btn small" name="act" value="del" onclick="return confirm('{{ _('Delete this question?') }}')">{{ _('Delete') }}</button></div>
 </div></div></form></div>
-{% else %}<p class="muted">{{ _('No questions were read yet.') }}</p>{% endfor %}
+{% else %}<p class="muted">{{ _('No questions were read yet. Paste the questions in the box above and press read.') }}</p>{% endfor %}
 </div>
 
 <div class="card"><h3>{{ _('Save') }}</h3>
-<p class="muted small">{{ _('Saving adds these questions to the students. After saving you can still edit or delete any question from the quiz page.') }}</p>
+<p class="muted small">{{ _('Saving adds these questions to the students. A question that still has no text, or a choice question without its correct option, stays behind and is not saved. After saving you can still edit or delete any question from its page.') }}</p>
 <form method="post" action="{{ url_for('q_import_save', iid=imp.id) }}" class="row gap">{{ m.csrf_in() }}
 <button class="btn primary">{{ _('Save the questions for the students') }}</button>
-<a class="btn" href="{{ url_for('admin_quiz') }}">{{ _('Cancel') }}</a></form></div>
+<a class="btn" href="{% if imp.kind=='exam' and imp.level_id %}{{ url_for('admin_exam', lid=imp.level_id) }}{% elif imp.kind=='placement' %}{{ url_for('admin_placement') }}{% else %}{{ url_for('admin_quiz') }}{% endif %}">{{ _('Cancel') }}</a></form></div>
 {% endblock %}
