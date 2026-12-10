@@ -405,3 +405,11 @@ section[id]{scroll-margin-top:84px}
 .dp-d.dp-past{background:transparent;color:#c9bcc3;text-decoration:line-through;cursor:default}
 .dp-d.dp-off{background:transparent;color:#c9bcc3;cursor:default}
 .dp-d.dp-on{background:var(--p,#8a1c3b);color:#fff;font-weight:700}
+
+/* the sidebar keeps its own scroll so the menu and the page move separately */
+.side{position:sticky;top:0;height:100vh;height:100dvh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e3bccd transparent}
+.brand,.side nav,.side-foot{flex:0 0 auto}
+.side::-webkit-scrollbar{width:8px}
+.side::-webkit-scrollbar-thumb{background:#e3bccd;border-radius:99px}
+.side::-webkit-scrollbar-track{background:transparent}
+@media (max-width:900px){.side{position:fixed;inset-block:0;height:100vh;height:100dvh;max-height:100dvh;overflow-y:auto}}
