@@ -4,7 +4,8 @@
   "batch-1",
   "demo-preview",
   "starters-a2-b2",
-  "batch-1-renumber"
+  "batch-1-renumber",
+  "batch-2-a1-d42-51"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -4387,6 +4388,1106 @@
    ],
    "audio": "a1-d31-story.mp3",
    "words": 129
+  },
+  {
+   "id": "a1-d42",
+   "day": 42,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The First Night in the Flat",
+   "titleAr": "أول ليلة في الشقة",
+   "canDo": "تتكلم عن أول ليلة في مكان جديد.",
+   "audio": "a1-d42-story.mp3",
+   "passage": "The flat is *clean*, but it is empty. There is one *mattress* on the floor, a chair, and a *window* with no curtains. My bags are in the corner.\n\nOn the first night, the *noise* is different. In my old street, cars stopped at eleven. Here, a shop stays open, and somebody talks outside until two in the morning. I open the window and listen. I cannot sleep.\n\nAt three, the water stops. I try the tap twice. Nothing. I do not know who to call.\n\nIn the morning, the neighbour knocks. \"You are new,\" she says. \"The water comes at six. It is like this here.\"\n\n\"Can I *borrow* a bucket?\" I ask.\n\n\"Take two,\" she says. \"And tonight, close the window. The street is loud, but the window makes it worse.\"\n\nI *fix* the window with a small piece of wood. Then I sleep for ten hours.",
+   "vocab": [
+    {
+     "word": "clean",
+     "mark": "clean",
+     "ipa": "/kliːn/",
+     "def": "not dirty",
+     "audio": "a1-d42-w-clean.mp3"
+    },
+    {
+     "word": "mattress",
+     "mark": "mattress",
+     "ipa": "/ˈmætrəs/",
+     "def": "the soft part of a bed you sleep on",
+     "audio": "a1-d42-w-mattress.mp3"
+    },
+    {
+     "word": "window",
+     "mark": "window",
+     "ipa": "/ˈwɪndəʊ/",
+     "def": "the glass part of a wall that lets in light and air",
+     "audio": "a1-d42-w-window.mp3"
+    },
+    {
+     "word": "noise",
+     "mark": "noise",
+     "ipa": "/nɔɪz/",
+     "def": "a loud or unpleasant sound",
+     "audio": "a1-d42-w-noise.mp3"
+    },
+    {
+     "word": "borrow",
+     "mark": "borrow",
+     "ipa": "/ˈbɒrəʊ/",
+     "def": "to take something from someone and give it back later",
+     "audio": "a1-d42-w-borrow.mp3"
+    },
+    {
+     "word": "fix",
+     "mark": "fix",
+     "ipa": "/fɪks/",
+     "def": "to repair something that is broken",
+     "audio": "a1-d42-w-fix.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is in the flat on the first night?",
+     "options": [
+      "A bed and a sofa",
+      "Nothing at all",
+      "A mattress and a chair",
+      "A table and four chairs"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why can't he sleep?",
+     "options": [
+      "He is hungry",
+      "The noise from the street",
+      "The light is on",
+      "He is ill"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What happens at three in the morning?",
+     "options": [
+      "The water stops",
+      "The shop closes",
+      "The neighbour knocks",
+      "The window breaks"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the neighbour lend him?",
+     "options": [
+      "A chair",
+      "Some wood",
+      "A mattress",
+      "Two buckets"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"borrow\" mean?",
+     "options": [
+      "To give as a gift",
+      "To buy cheaply",
+      "To take and give back later",
+      "To throw away"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 149
+  },
+  {
+   "id": "a1-d43",
+   "day": 43,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "Where Do I Buy Bread?",
+   "titleAr": "أجيب العيش منين؟",
+   "canDo": "تسأل وين تلاقي حاجة محتاجها.",
+   "passage": "On my second morning, I need bread. I stop a man near the *corner*.\n\n\"Excuse me. Where can I buy bread?\"\n\n\"There is a *bakery* on this street,\" he says. \"It is *open* from five in the morning. The bread is *fresh* and hot.\"\n\n\"And milk?\"\n\n\"The small shop next to it *sells* milk, eggs and cheese. It opens at seven.\"\n\nI find the bakery. A man with white flour on his hands gives me a *loaf* still warm. It costs five pounds. I buy two.\n\n\"You are new,\" he says. \"Where are you from?\"\n\n\"From Mansoura. I work near here now.\"\n\n\"Then come at five,\" he says. \"At five, the bread is better. At nine, everybody comes and you wait.\"\n\nI go home with warm bread and cold milk. The flat does not feel so empty.",
+   "vocab": [
+    {
+     "word": "corner",
+     "mark": "corner",
+     "ipa": "/ˈkɔːnə(r)/",
+     "def": "the place where two streets meet",
+     "audio": "a1-d43-w-corner.mp3"
+    },
+    {
+     "word": "bakery",
+     "mark": "bakery",
+     "ipa": "/ˈbeɪkəri/",
+     "def": "a shop that makes and sells bread",
+     "audio": "a1-d43-w-bakery.mp3"
+    },
+    {
+     "word": "open",
+     "mark": "open",
+     "ipa": "/ˈəʊpən/",
+     "def": "not closed, ready for customers",
+     "audio": "a1-d43-w-open.mp3"
+    },
+    {
+     "word": "fresh",
+     "mark": "fresh",
+     "ipa": "/freʃ/",
+     "def": "new and good, not old",
+     "audio": "a1-d43-w-fresh.mp3"
+    },
+    {
+     "word": "sell",
+     "mark": "sells",
+     "ipa": "/sel/",
+     "def": "to give something to someone for money",
+     "audio": "a1-d43-w-sell.mp3"
+    },
+    {
+     "word": "loaf",
+     "mark": "loaf",
+     "ipa": "/ləʊf/",
+     "def": "one whole bread, before you cut it",
+     "audio": "a1-d43-w-loaf.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does he need on his second morning?",
+     "options": [
+      "Milk",
+      "Tea",
+      "Cheese",
+      "Bread"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "When does the bakery open?",
+     "options": [
+      "At nine",
+      "At seven",
+      "At five",
+      "At eleven"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much does one loaf cost?",
+     "options": [
+      "Two pounds",
+      "Five pounds",
+      "Seven pounds",
+      "Ten pounds"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When is the bread better, according to the baker?",
+     "options": [
+      "At five",
+      "At nine",
+      "At noon",
+      "In the evening"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"fresh\" mean?",
+     "options": [
+      "Old",
+      "Cold",
+      "Cheap",
+      "New and good"
+     ],
+     "answer": 3
+    }
+   ],
+   "audio": "a1-d43-story.mp3",
+   "words": 137
+  },
+  {
+   "id": "a1-d44",
+   "day": 44,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Key That Did Not Work",
+   "titleAr": "المفتاح اللي مش راضي يفتح",
+   "canDo": "تشتكي من مشكلة في البيت وتطلب حل.",
+   "passage": "On Thursday night, my key stops working. I put it in the *lock*, turn it, and nothing happens. I try again. The key is *stuck*.\n\nI knock on my neighbour's door. She comes out with a small *tool* and tries. \"The lock is old,\" she says. \"You need the owner.\"\n\nI call the owner. He is not *angry*, but he is not happy. \"It is eleven at night,\" he says.\n\n\"I know. I am sorry. I cannot open the door.\"\n\nHe comes in twenty minutes with a man who fixes doors. The man works for ten minutes and opens it. \"The lock is finished,\" he says. \"Tomorrow I bring a new one.\"\n\nI *explain* the problem to my neighbour in the morning, and she laughs. \"Welcome to the building,\" she says. \"Everything is old, and everybody *promises* to come tomorrow.\"\n\nShe is right. The new lock comes four days later.",
+   "vocab": [
+    {
+     "word": "lock",
+     "mark": "lock",
+     "ipa": "/lɒk/",
+     "def": "the metal part of a door that keeps it closed",
+     "audio": "a1-d44-w-lock.mp3"
+    },
+    {
+     "word": "stuck",
+     "mark": "stuck",
+     "ipa": "/stʌk/",
+     "def": "not able to move",
+     "audio": "a1-d44-w-stuck.mp3"
+    },
+    {
+     "word": "tool",
+     "mark": "tool",
+     "ipa": "/tuːl/",
+     "def": "a thing you hold to do work, like a hammer",
+     "audio": "a1-d44-w-tool.mp3"
+    },
+    {
+     "word": "angry",
+     "mark": "angry",
+     "ipa": "/ˈæŋɡri/",
+     "def": "feeling strong bad emotion about something",
+     "audio": "a1-d44-w-angry.mp3"
+    },
+    {
+     "word": "explain",
+     "mark": "explain",
+     "ipa": "/ɪkˈspleɪn/",
+     "def": "to tell someone about something so they understand",
+     "audio": "a1-d44-w-explain.mp3"
+    },
+    {
+     "word": "promise",
+     "mark": "promises",
+     "ipa": "/ˈprɒmɪs/",
+     "def": "to say you will do something for sure",
+     "audio": "a1-d44-w-promise.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What happens on Thursday night?",
+     "options": [
+      "His key does not work",
+      "The water stops",
+      "The window breaks",
+      "The neighbour moves"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who does he call?",
+     "options": [
+      "The police",
+      "His brother",
+      "The bakery",
+      "The owner"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How long does the man work on the door?",
+     "options": [
+      "Two minutes",
+      "One hour",
+      "Ten minutes",
+      "All night"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "When does the new lock come?",
+     "options": [
+      "The next morning",
+      "Four days later",
+      "Two days later",
+      "It never comes"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"stuck\" mean?",
+     "options": [
+      "Not able to move",
+      "Very new",
+      "Very cheap",
+      "Broken glass"
+     ],
+     "answer": 0
+    }
+   ],
+   "audio": "a1-d44-story.mp3",
+   "words": 150
+  },
+  {
+   "id": "a1-d45",
+   "day": 45,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "A Neighbour Says Hello",
+   "titleAr": "الجار بيقول صباح الخير",
+   "canDo": "تعرّف بنفسك لجارك وترد على التحية.",
+   "passage": "On Friday, the man from the flat next to mine knocks at my door. He carries a small plate of food.\n\n\"*Welcome*,\" he says. \"I am Abu Khaled. My wife made this for you.\"\n\nI take the plate and *introduce* myself. \"I am Sameh. I moved in last week.\"\n\n\"We know,\" he says, and he *waves* at the corridor. \"The whole floor knows. It is good. Nobody here is alone.\"\n\nHe asks about my work and my *family*. He is *polite* and not too curious, and when I say my wife is still in Mansoura, he nods and says nothing more.\n\n\"If you need anything, *knock*,\" he says. \"Number four. Any time, but not after ten. My wife sleeps early.\"\n\nI eat it that night: rice and meat. It is the best meal of my first week. In the morning I wash the plate and take it back.",
+   "vocab": [
+    {
+     "word": "introduce",
+     "mark": "introduce",
+     "ipa": "/ˌɪntrəˈdjuːs/",
+     "def": "to tell someone your name or another person's name",
+     "audio": "a1-d45-w-introduce.mp3"
+    },
+    {
+     "word": "wave",
+     "mark": "waves",
+     "ipa": "/weɪv/",
+     "def": "to move your hand to say hello",
+     "audio": "a1-d45-w-wave.mp3"
+    },
+    {
+     "word": "welcome",
+     "mark": "Welcome",
+     "ipa": "/ˈwelkəm/",
+     "def": "a word you say to someone who has just arrived",
+     "audio": "a1-d45-w-welcome.mp3"
+    },
+    {
+     "word": "family",
+     "mark": "family",
+     "ipa": "/ˈfæməli/",
+     "def": "your parents, children, and the people you live with",
+     "audio": "a1-d45-w-family.mp3"
+    },
+    {
+     "word": "polite",
+     "mark": "polite",
+     "ipa": "/pəˈlaɪt/",
+     "def": "behaving in a nice, correct way with people",
+     "audio": "a1-d45-w-polite.mp3"
+    },
+    {
+     "word": "knock",
+     "mark": "knock",
+     "ipa": "/nɒk/",
+     "def": "to hit a door with your hand so someone opens it",
+     "audio": "a1-d45-w-knock.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Who knocks at the door?",
+     "options": [
+      "The owner",
+      "A man from the next flat",
+      "The baker",
+      "The police"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does Abu Khaled bring?",
+     "options": [
+      "A plate of food",
+      "Bread",
+      "A key",
+      "A chair"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where is Sameh's wife?",
+     "options": [
+      "At work",
+      "In hospital",
+      "In the flat",
+      "In Mansoura"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "When should Sameh not knock?",
+     "options": [
+      "On Friday",
+      "Before seven",
+      "After ten at night",
+      "Never"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"polite\" mean?",
+     "options": [
+      "Very funny",
+      "Behaving nicely and correctly",
+      "Very quiet",
+      "Very rich"
+     ],
+     "answer": 1
+    }
+   ],
+   "audio": "a1-d45-story.mp3",
+   "words": 148
+  },
+  {
+   "id": "a1-d46",
+   "day": 46,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "Learning the Street Names",
+   "titleAr": "أسماء الشوارع",
+   "canDo": "تسأل عن اسم شارع وتفهم الوصف.",
+   "passage": "The street names here are difficult. I ask a woman at the *post office*.\n\n\"Excuse me. What is the name of this street?\"\n\n\"El-Geish,\" she says.\n\n\"How do you *spell* that?\"\n\nShe says it again slowly, letter by letter. I *repeat* it three times. Then I write it on my hand.\n\n\"And the *main road*?\" I ask.\n\n\"Go *across* the *square*, then straight. That is the main road. It goes to the station.\"\n\nI walk and say the names out loud like a child. El-Geish. El-Nabi. Suez Street. A man selling tea laughs at me.\n\n\"You are learning the streets?\"\n\n\"Yes. My phone is not always right.\"\n\n\"Your phone does not know the small streets,\" he says. \"The small streets are the good ones.\"\n\nHe is right. The bakery I like is in a small street with no name at all.",
+   "vocab": [
+    {
+     "word": "post office",
+     "mark": "post office",
+     "ipa": "/ˈpəʊst ɒfɪs/",
+     "def": "the place where you send letters and parcels",
+     "audio": "a1-d46-w-post-office.mp3"
+    },
+    {
+     "word": "spell",
+     "mark": "spell",
+     "ipa": "/spel/",
+     "def": "to say the letters of a word in order",
+     "audio": "a1-d46-w-spell.mp3"
+    },
+    {
+     "word": "repeat",
+     "mark": "repeat",
+     "ipa": "/rɪˈpiːt/",
+     "def": "to say something again",
+     "audio": "a1-d46-w-repeat.mp3"
+    },
+    {
+     "word": "main road",
+     "mark": "main road",
+     "ipa": "/ˌmeɪn ˈrəʊd/",
+     "def": "the biggest road in an area",
+     "audio": "a1-d46-w-main-road.mp3"
+    },
+    {
+     "word": "across",
+     "mark": "across",
+     "ipa": "/əˈkrɒs/",
+     "def": "from one side to the other side",
+     "audio": "a1-d46-w-across.mp3"
+    },
+    {
+     "word": "square",
+     "mark": "square",
+     "ipa": "/skweə(r)/",
+     "def": "an open place in a city where streets meet",
+     "audio": "a1-d46-w-square.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where does he ask about the street name?",
+     "options": [
+      "At the bakery",
+      "In a café",
+      "At the post office",
+      "At the station"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How many times does he repeat the name?",
+     "options": [
+      "Once",
+      "Three times",
+      "Twice",
+      "Ten times"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where does the main road go?",
+     "options": [
+      "To the station",
+      "To the sea",
+      "To the market",
+      "To the airport"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who laughs at him?",
+     "options": [
+      "The woman",
+      "The baker",
+      "His neighbour",
+      "A man selling tea"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"across\" mean?",
+     "options": [
+      "Behind",
+      "Under",
+      "From one side to the other",
+      "Very far"
+     ],
+     "answer": 2
+    }
+   ],
+   "audio": "a1-d46-story.mp3",
+   "words": 141
+  },
+  {
+   "id": "a1-d47",
+   "day": 47,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Man at the Electricity Office",
+   "titleAr": "الراجل في مكتب الكهربا",
+   "canDo": "تتعامل مع مكتب خدمات وتقول طلبك.",
+   "passage": "The first *bill* comes in a small envelope. It is for two months, and the number is big. I go to the electricity office to ask about it.\n\nInside, forty people wait at one window. I take a *number* and sit. After an hour, they call me.\n\n\"I do not understand this bill,\" I say at the *counter*. \"I moved in one month ago.\"\n\nShe looks at the paper. \"This is for the flat, not for you. The old man did not pay.\"\n\n\"What can I do?\"\n\n\"Fill this *form*,\" she says. \"Bring a *copy* of your contract and a *stamp* from the building. Then we change the name.\"\n\nI fill it at home. It takes two days and three visits, but in the end the bill has my name on it, and the number is small. My neighbour says it is normal. \"Here,\" he says, \"the paper is the hard part.\"",
+   "vocab": [
+    {
+     "word": "bill",
+     "mark": "bill",
+     "ipa": "/bɪl/",
+     "def": "a paper that says how much money you must pay",
+     "audio": "a1-d47-w-bill.mp3"
+    },
+    {
+     "word": "number",
+     "mark": "number",
+     "ipa": "/ˈnʌmbə(r)/",
+     "def": "a piece of paper with a number that keeps your place in a queue",
+     "audio": "a1-d47-w-number.mp3"
+    },
+    {
+     "word": "counter",
+     "mark": "counter",
+     "ipa": "/ˈkaʊntə(r)/",
+     "def": "the long desk where you speak to an office worker",
+     "audio": "a1-d47-w-counter.mp3"
+    },
+    {
+     "word": "form",
+     "mark": "form",
+     "ipa": "/fɔːm/",
+     "def": "a paper with spaces you must fill with your details",
+     "audio": "a1-d47-w-form.mp3"
+    },
+    {
+     "word": "copy",
+     "mark": "copy",
+     "ipa": "/ˈkɒpi/",
+     "def": "a second paper that is the same as the first",
+     "audio": "a1-d47-w-copy.mp3"
+    },
+    {
+     "word": "stamp",
+     "mark": "stamp",
+     "ipa": "/stæmp/",
+     "def": "a small mark or official paper that proves something",
+     "audio": "a1-d47-w-stamp.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many months is the first bill for?",
+     "options": [
+      "One",
+      "Six",
+      "Three",
+      "Two"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why is the bill big?",
+     "options": [
+      "He used a lot of electricity",
+      "It is a mistake in the office",
+      "The old man did not pay",
+      "The flat is very big"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How long does he wait?",
+     "options": [
+      "Ten minutes",
+      "One hour",
+      "Half an hour",
+      "Three hours"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What must he bring with the form?",
+     "options": [
+      "A copy of the contract and a stamp",
+      "A photo and money",
+      "A letter from his family",
+      "His passport"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"counter\"?",
+     "options": [
+      "A door",
+      "A machine that counts money",
+      "A kind of bill",
+      "The desk where you speak to an office worker"
+     ],
+     "answer": 3
+    }
+   ],
+   "audio": "a1-d47-story.mp3",
+   "words": 152
+  },
+  {
+   "id": "a1-d48",
+   "day": 48,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "A Bed and a Chair",
+   "titleAr": "سرير وكرسي",
+   "canDo": "تشتري أساسيات البيت وتسأل عن السعر والتوصيل.",
+   "passage": "My flat has a mattress on the floor and one chair. I need a bed, a table and a cupboard. I go to a shop that sells *second-hand* *furniture*.\n\nThe man there knows the shop well. \"For a small flat, take this bed. It is old, but strong.\"\n\n\"How much?\"\n\n\"Eight hundred for the bed and the cupboard together.\"\n\nI *measure* the room with my phone first, because my door is narrow. Then I *choose* a small table. \"Can you *deliver* it?\" I ask.\n\n\"Yes, but you must *carry* it up. I have no man today.\"\n\nOn Saturday the bed comes in a small truck. My neighbour Abu Khaled helps me carry it up the fourteen stairs. We drink tea after, and he says, \"Now it is a home. Before, it was a room.\"",
+   "vocab": [
+    {
+     "word": "second-hand",
+     "mark": "second-hand",
+     "ipa": "/ˌsekənd ˈhænd/",
+     "def": "not new, owned by someone before",
+     "audio": "a1-d48-w-second-hand.mp3"
+    },
+    {
+     "word": "furniture",
+     "mark": "furniture",
+     "ipa": "/ˈfɜːnɪtʃə(r)/",
+     "def": "beds, tables, chairs and cupboards",
+     "audio": "a1-d48-w-furniture.mp3"
+    },
+    {
+     "word": "measure",
+     "mark": "measure",
+     "ipa": "/ˈmeʒə(r)/",
+     "def": "to find the size or length of something",
+     "audio": "a1-d48-w-measure.mp3"
+    },
+    {
+     "word": "choose",
+     "mark": "choose",
+     "ipa": "/tʃuːz/",
+     "def": "to decide which one you want",
+     "audio": "a1-d48-w-choose.mp3"
+    },
+    {
+     "word": "deliver",
+     "mark": "deliver",
+     "ipa": "/dɪˈlɪvə(r)/",
+     "def": "to bring something to someone's home",
+     "audio": "a1-d48-w-deliver.mp3"
+    },
+    {
+     "word": "carry",
+     "mark": "carry",
+     "ipa": "/ˈkæri/",
+     "def": "to hold something and move it",
+     "audio": "a1-d48-w-carry.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the writer need?",
+     "options": [
+      "A bed, a table and a cupboard",
+      "A chair and a lamp",
+      "A new door",
+      "A carpet"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How much are the bed and the cupboard?",
+     "options": [
+      "Three hundred",
+      "Five hundred",
+      "One thousand",
+      "Eight hundred"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why does he measure the room?",
+     "options": [
+      "To paint it",
+      "To buy curtains",
+      "Because his door is narrow",
+      "To clean it"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Who helps him carry the bed?",
+     "options": [
+      "The shop man",
+      "Abu Khaled",
+      "His brother",
+      "Nobody"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"second-hand\" mean?",
+     "options": [
+      "Not new",
+      "Very expensive",
+      "Made by hand",
+      "Broken"
+     ],
+     "answer": 0
+    }
+   ],
+   "audio": "a1-d48-story.mp3",
+   "words": 134
+  },
+  {
+   "id": "a1-d49",
+   "day": 49,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Language of the Lift",
+   "titleAr": "لغة الأسانسير",
+   "canDo": "تتكلم مع الناس في الأسانسير بجمل قصيرة.",
+   "passage": "The lift in my building is small, old, and very slow. In the morning it is full of people from five floors, and nobody talks.\n\nI learn the rules in the first week. You *press* the *button* and wait. You do not *hold* the *door* for people who are far away. You say one word, not ten.\n\n\"Third?\" a man asks me, with his hand on the buttons.\n\n\"Yes, please.\"\n\nHe *nods* and presses. That is all. In the lift, this is *small talk*: three words, and everybody is happy.\n\nOn Friday, an old woman drops her bag of vegetables. I pick it up and give it to her. She says, \"Thank you, son,\" and then she says something about the weather. Nobody says anything about the weather in the lift. But she is old, so it is allowed.\n\nWe all smile at the door.",
+   "vocab": [
+    {
+     "word": "press",
+     "mark": "press",
+     "ipa": "/pres/",
+     "def": "to push a button with your finger",
+     "audio": "a1-d49-w-press.mp3"
+    },
+    {
+     "word": "button",
+     "mark": "button",
+     "ipa": "/ˈbʌtn/",
+     "def": "the small round thing you push on a machine",
+     "audio": "a1-d49-w-button.mp3"
+    },
+    {
+     "word": "hold",
+     "mark": "hold",
+     "ipa": "/həʊld/",
+     "def": "to keep something in your hand or keep a door open",
+     "audio": "a1-d49-w-hold.mp3"
+    },
+    {
+     "word": "door",
+     "mark": "door",
+     "ipa": "/dɔː(r)/",
+     "def": "the thing you open to go into a room",
+     "audio": "a1-d49-w-door.mp3"
+    },
+    {
+     "word": "nod",
+     "mark": "nods",
+     "ipa": "/nɒd/",
+     "def": "to move your head down and up to say yes",
+     "audio": "a1-d49-w-nod.mp3"
+    },
+    {
+     "word": "small talk",
+     "mark": "small talk",
+     "ipa": "/ˈsmɔːl tɔːk/",
+     "def": "short, friendly conversation about easy things",
+     "audio": "a1-d49-w-small-talk.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How is the lift?",
+     "options": [
+      "New and fast",
+      "Small, old and slow",
+      "Big and bright",
+      "Always broken"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the man ask him in the lift?",
+     "options": [
+      "If he wants the third floor",
+      "His name",
+      "Where he works",
+      "If he has a key"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the writer say in the lift?",
+     "options": [
+      "\"Good morning, everybody.\"",
+      "A long story",
+      "Nothing at all",
+      "\"Yes, please.\""
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Whose bag does he pick up?",
+     "options": [
+      "A man's",
+      "A child's",
+      "An old woman's",
+      "Abu Khaled's"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is \"small talk\"?",
+     "options": [
+      "A quiet voice",
+      "Short friendly conversation",
+      "A kind of lift",
+      "A short argument"
+     ],
+     "answer": 1
+    }
+   ],
+   "audio": "a1-d49-story.mp3",
+   "words": 145
+  },
+  {
+   "id": "a1-d50",
+   "day": 50,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "My First Friend Here",
+   "titleAr": "أول صاحب ليا هنا",
+   "canDo": "تعرّف على حد جديد وتسأله عن نفسه.",
+   "passage": "I *meet* Tarek at the bakery. He is waiting for bread, and he sees my phone case with a football team on it.\n\n\"You like them?\" he asks.\n\n\"Since I was ten.\"\n\n\"Me too.\" He smiles. \"Where do you watch the matches?\"\n\n\"At home. Alone.\"\n\n\"That is sad,\" he says. \"Come on Friday. I have *coffee* and a good screen.\"\n\nOn Friday I go. He lives with his mother and his sister, and the flat is loud and warm. We watch the match, and we *share* a plate of seeds. He tells me his *hobby* is fishing, and that he goes to the sea every *weekend* with his uncle.\n\n\"Come with us,\" he says. \"You do not need a rod. You can sit and watch.\"\n\nHe is *kind* without being soft. By the end of the match I know the names of his family, his job, and his favourite player.",
+   "vocab": [
+    {
+     "word": "meet",
+     "mark": "meet",
+     "ipa": "/miːt/",
+     "def": "to see and speak to someone for the first time",
+     "audio": "a1-d50-w-meet.mp3"
+    },
+    {
+     "word": "coffee",
+     "mark": "coffee",
+     "ipa": "/ˈkɒfi/",
+     "def": "a hot brown drink made from beans",
+     "audio": "a1-d50-w-coffee.mp3"
+    },
+    {
+     "word": "share",
+     "mark": "share",
+     "ipa": "/ʃeə(r)/",
+     "def": "to give part of something to other people",
+     "audio": "a1-d50-w-share.mp3"
+    },
+    {
+     "word": "hobby",
+     "mark": "hobby",
+     "ipa": "/ˈhɒbi/",
+     "def": "something you do for fun in your free time",
+     "audio": "a1-d50-w-hobby.mp3"
+    },
+    {
+     "word": "weekend",
+     "mark": "weekend",
+     "ipa": "/ˌwiːkˈend/",
+     "def": "Saturday and Friday, when you do not work",
+     "audio": "a1-d50-w-weekend.mp3"
+    },
+    {
+     "word": "kind",
+     "mark": "kind",
+     "ipa": "/kaɪnd/",
+     "def": "nice to other people and helpful",
+     "audio": "a1-d50-w-kind.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where do they meet?",
+     "options": [
+      "In the lift",
+      "At work",
+      "At the bakery",
+      "At the station"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What do they have in common?",
+     "options": [
+      "The same job",
+      "They like the same football team",
+      "They are from the same street",
+      "They both fish"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does Tarek invite him to do?",
+     "options": [
+      "Watch the match on Friday",
+      "Eat lunch",
+      "Go to the sea",
+      "Play football"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is Tarek's hobby?",
+     "options": [
+      "Reading",
+      "Cooking",
+      "Football",
+      "Fishing"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"kind\" mean?",
+     "options": [
+      "Rich",
+      "Quiet",
+      "Nice and helpful",
+      "Funny"
+     ],
+     "answer": 2
+    }
+   ],
+   "audio": "a1-d50-story.mp3",
+   "words": 150
+  },
+  {
+   "id": "a1-d51",
+   "day": 51,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Shop That Stays Open",
+   "titleAr": "الدكان اللي فاتح على طول",
+   "canDo": "تسأل عن مواعيد فتح وقفل المحل.",
+   "passage": "There is a small shop under my building that stays *all night*. The *owner* is called Hamdi, and he sits outside on a plastic chair until the morning.\n\n\"Are you open now?\" I ask the first night, at one in the morning.\n\n\"I am always open,\" he says. \"Water, bread, milk, *cigarettes*. Anything you forgot, I have it.\"\n\nHis shop is very small. There is one *shelf* of goods and a fridge with cold drinks. He also sells *credit* for phones: you pay, and he adds the money to your phone.\n\n\"When do you sleep?\" I ask.\n\n\"In the morning, after the *customer* stops coming. Six until eleven.\"\n\n\"And when do you close?\"\n\nHe thinks about this. \"On the day of my daughter's wedding,\" he says. \"Only that day.\"\n\nI buy water and go up. From my window I can see him, sitting under a small light, waiting for somebody like me.",
+   "vocab": [
+    {
+     "word": "all night",
+     "mark": "all night",
+     "ipa": "/ɔːl naɪt/",
+     "def": "from evening until morning",
+     "audio": "a1-d51-w-all-night.mp3"
+    },
+    {
+     "word": "owner",
+     "mark": "owner",
+     "ipa": "/ˈəʊnə(r)/",
+     "def": "the person a shop or building belongs to",
+     "audio": "a1-d51-w-owner.mp3"
+    },
+    {
+     "word": "cigarettes",
+     "mark": "cigarettes",
+     "ipa": "/ˌsɪɡəˈrets/",
+     "def": "small paper tubes of tobacco that people smoke",
+     "audio": "a1-d51-w-cigarettes.mp3"
+    },
+    {
+     "word": "shelf",
+     "mark": "shelf",
+     "ipa": "/ʃelf/",
+     "def": "a flat board on a wall where you put things",
+     "audio": "a1-d51-w-shelf.mp3"
+    },
+    {
+     "word": "credit",
+     "mark": "credit",
+     "ipa": "/ˈkredɪt/",
+     "def": "money you put on a phone to use later",
+     "audio": "a1-d51-w-credit.mp3"
+    },
+    {
+     "word": "customer",
+     "mark": "customer",
+     "ipa": "/ˈkʌstəmə(r)/",
+     "def": "a person who buys from a shop",
+     "audio": "a1-d51-w-customer.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When is the shop open?",
+     "options": [
+      "Only in the day",
+      "From six to eleven",
+      "Only in the morning",
+      "All night"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What is the owner's name?",
+     "options": [
+      "Abu Khaled",
+      "Tarek",
+      "Hamdi",
+      "Sameh"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "When does Hamdi sleep?",
+     "options": [
+      "At night",
+      "From six until eleven in the morning",
+      "He does not sleep",
+      "In the afternoon"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When does he close the shop?",
+     "options": [
+      "On his daughter's wedding day",
+      "On Friday",
+      "Every month",
+      "Never"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"customer\"?",
+     "options": [
+      "A kind of shelf",
+      "The shop owner",
+      "A neighbour",
+      "A person who buys from a shop"
+     ],
+     "answer": 3
+    }
+   ],
+   "audio": "a1-d51-story.mp3",
+   "words": 152
   }
  ]
 }
