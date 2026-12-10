@@ -745,6 +745,25 @@ def register(app):
             rows.append(d)
         return rows
 
+    def group_title(name):
+        """The card title is the group's own name. The course type and the branch already sit in the chips above
+        it, so a name built as "level · type · mode" drops those last two and keeps the level; a name the office
+        typed differently is kept exactly as it is."""
+        labels = set()
+        for k, en, ar in C.COURSE_TYPES:
+            labels.add(en)
+            labels.add(ar)
+        keep = []
+        for part in (name or "").split("·"):
+            part = part.strip()
+            if not part:
+                continue
+            if part in labels or part.lower() in ("online", "offline") or part in ("أونلاين", "أوفلاين") \
+                    or "فرع المنصورة" in part:
+                continue
+            keep.append(part)
+        return " · ".join(keep) or (name or "")
+
     def instructor_rows():
         """How many groups each instructor runs, split the way the office reads them: offline at the branch and
         online. One query for the whole page, grouped by instructor and mode."""
@@ -834,11 +853,15 @@ def register(app):
             args.append("%" + f_course + "%")
         used = {r["group_id"]: r["c"] for r in q("SELECT group_id, COUNT(*) c FROM enrollments WHERE status='active' GROUP BY group_id")}
         held = {r["group_id"]: r["c"] for r in q("SELECT group_id, COUNT(*) c FROM sessions WHERE status='held' GROUP BY group_id")}
+        # the end date is read from the sessions themselves, so a postponed or rescheduled group shows its new end
+        ends = {r["group_id"]: r["d"] for r in q("SELECT group_id, MAX(date) d FROM sessions GROUP BY group_id")}
         rows = []
         for r in q(sql + " ORDER BY g.status='completed', g.start_date DESC", args):
             d = dict(r)
             d["used"] = used.get(r["id"], 0)
             d["held"] = held.get(r["id"], 0)
+            d["end_date"] = ends.get(r["id"])
+            d["title"] = group_title(r["name"])
             rows.append(d)
         wait = q("""SELECT e.id, u.name, l.number lnum, e.status FROM enrollments e JOIN users u ON u.id=e.student_id
                     JOIN levels l ON l.id=e.level_id WHERE e.status IN ('waitlist','pending_payment') ORDER BY e.created_at""")
@@ -855,7 +878,7 @@ def register(app):
                 raise ValueError("Group name is required.")
             gid = S.create_group(get_db(), clean(f.get("name"), 80), to_int(f.get("level_id")), to_int(f.get("teacher_id")) or None,
                                  f.get("mode", "offline"), form_days(f), f.get("start_time", ""), f.get("end_time", ""),
-                                 to_int(f.get("capacity"), 8), f.get("start_date", ""), to_int(f.get("min_students"), 4),
+                                 to_int(f.get("capacity"), 10), f.get("start_date", ""), to_int(f.get("min_students"), 4),
                                  clean(f.get("location")), clean(f.get("online_link")), f.get("course_type", "general"), f.get("format", "group"))
             if not clean(f.get("name")):
                 raise ValueError("Group name is required.")
@@ -893,7 +916,7 @@ def register(app):
             ex("UPDATE groups SET name=?, teacher_id=?, mode=?, course_type=?, capacity=?, min_students=?, location=?, online_link=? WHERE id=?",
                (clean(f.get("name"), 80), to_int(f.get("teacher_id")) or None, f.get("mode", "offline") if f.get("mode") in ("online", "offline") else "offline",
                 f.get("course_type") if f.get("course_type") in C.CT_KEYS else "general",
-                max(1, to_int(f.get("capacity"), 8)), max(1, to_int(f.get("min_students"), 4)), clean(f.get("location")), clean(f.get("online_link")), gid))
+                max(1, to_int(f.get("capacity"), 10)), max(1, to_int(f.get("min_students"), 4)), clean(f.get("location")), clean(f.get("online_link")), gid))
             if f.get("days") or f.get("start_date"):
                 S.reschedule_group(get_db(), gid, f.get("start_date") or None, f.get("start_time") or None, f.get("end_time") or None,
                                    form_days(f) or None)

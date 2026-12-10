@@ -1359,6 +1359,9 @@ Since the beginning ||| من الأول
 Groups running now ||| عدد الجروبات الشغالة
 Period ||| الفترة
 Levels taught ||| المستويات اللي درّسها
+%s of %s students ||| %s من %s طلاب
+Ends ||| بينتهي
+%s of %s student ||| %s من %s طالب
 """
 
 AR = {}

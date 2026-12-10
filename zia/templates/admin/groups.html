@@ -11,12 +11,13 @@
 <div class="two-col"><div class="cards">
 {% for r in groups %}<a class="card gcard" href="{{ url_for('admin_group', gid=r.id) }}">
 <div class="row">{{ m.badge(r.status) }}<span class="badge pill-gold">{{ ct_name(r.course_type) }}</span><span class="muted">{{ _('Online') if r.mode=='online' else _('Offline') }}</span></div>
-<h3>{{ r.name }}</h3><div class="muted">{{ lvl(r.lnum) }}</div>
+<h3>{{ r.title }}</h3>
 <div class="small">{{ r.tname or _('No teacher') }}</div>
 <div class="small">{{ days_text(r.days) }} · {{ r.start_time }}–{{ r.end_time }}</div>
-<div class="row small"><span>{{ _('Enrolled') }}</span><b>{{ r.used }}/{{ r.capacity }}</b></div>
+<div class="row small"><span>{{ _('Enrolled') }}</span><b>{{ (_('%s of %s student') if r.capacity|int == 1 else _('%s of %s students'))|format(r.used, r.capacity) }}</b></div>
 <div class="bar"><i style="width: {{ (100*r.used/r.capacity)|round|int }}%"></i></div>
-<div class="small muted">{{ _('Starts') }} {{ r.start_date }} · {{ r.held }}/10 {{ _('sessions held') }}</div></a>
+<div class="small muted">{{ _('Starts') }} <span class="en">{{ r.start_date }}</span> · {{ r.held }}/10 {{ _('sessions held') }}</div>
+<div class="small muted">{{ _('Ends') }} <span class="en">{{ r.end_date or '—' }}</span></div></a>
 {% else %}<p class="muted">{{ _('No groups yet.') }}</p>{% endfor %}</div>
 <aside class="card"><h3>{{ _('Waiting list') }} ({{ wait|length }})</h3>
 {% for w in wait %}<div class="li"><b>{{ w.name }}</b><div class="muted small">{{ lvl(w.lnum) }} · {{ _('Payment pending') if w.status=='pending_payment' else _('Waiting for a seat') }}</div></div>{% else %}<p class="muted">{{ _('Nobody is waiting.') }}</p>{% endfor %}</aside></div>
@@ -30,7 +31,7 @@
 <label>{{ _('First session date') }}<input type="date" name="start_date" value="{{ today }}" required></label></div>
 <label>{{ _('Days') }}{{ m.daypair('6,2') }}</label><p class="muted small">{{ _('Friday is a day off.') }}</p>
 <div class="grid3"><label>{{ _('Start') }}<input type="time" name="start_time" value="18:00" required></label><label>{{ _('End') }}<input type="time" name="end_time" value="19:30" required></label>
-<label>{{ _('Capacity') }}<input type="number" name="capacity" value="8" min="1" max="40"></label></div>
+<label>{{ _('Capacity') }}<input type="number" name="capacity" value="10" min="1" max="40"></label></div>
 <div class="grid2"><label>{{ _('Minimum to start') }}<input type="number" name="min_students" value="4" min="1"></label><label>{{ _('Location or link') }}<input name="location" maxlength="200"></label></div>
 <button class="btn primary">{{ _('Create group') }}</button></form>{% endcall %}
 {% if request.args.get('new') %}<span data-autonew="newg" hidden></span>{% endif %}
