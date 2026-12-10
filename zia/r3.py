@@ -2,6 +2,7 @@
 import io
 import json
 import os
+import re
 import secrets
 import sys
 from datetime import datetime, timedelta
@@ -9,6 +10,8 @@ from types import SimpleNamespace
 
 from flask import abort, g, redirect, render_template, request, send_file, send_from_directory, url_for
 from werkzeug.utils import secure_filename
+
+from . import pdftext
 
 from . import services as S
 from . import zoom
@@ -492,6 +495,170 @@ def register_r3(app, H):
             abort(404)
         return send_from_directory(UP, r["filename"], as_attachment=True, download_name=r["name"])
 
+    # ---------------- owner: questions in from a file, reviewed before they save ----------------
+    Q_KINDS = ("quiz", "exam", "placement")
+
+    def split_q_blocks(raw):
+        """Group the text into one block per question: on 'Q:' lines when present, else on blank lines."""
+        lines = [l.rstrip() for l in raw.replace("\r", "").split("\n")]
+        qstart = [i for i, l in enumerate(lines) if re.match(r"^\s*(Q|q|\u0633|\u0633\u0624\u0627\u0644)\s*[:.\-]", l)]
+        if qstart:
+            out = []
+            for n, i in enumerate(qstart):
+                end = qstart[n + 1] if n + 1 < len(qstart) else len(lines)
+                out.append("\n".join(lines[i:end]))
+            return out
+        return [b for b in re.split(r"\n\s*\n", "\n".join(lines)) if b.strip()]
+
+    def q_rows_from_text(iid, raw):
+        """Replace the review rows of import iid with rows parsed from raw text."""
+        set_setting("q_import_text_%d" % iid, raw[:20000])
+        ex("DELETE FROM q_import_rows WHERE import_id=?", (iid,))
+        pos = 0
+        for block in split_q_blocks(raw):
+            row = parse_q_block(block)
+            if not row["text"]:
+                continue
+            if not row["options"]:
+                row["kind"] = row["kind"] if row["kind"] in ("writing", "speaking") else "writing"
+            pos += 1
+            ex("""INSERT INTO q_import_rows(import_id,position,kind,text,options,answer,points) VALUES(?,?,?,?,?,?,?)""",
+               (iid, pos, row["kind"], row["text"], json.dumps(row["options"]), max(0, row["answer"] - 1), row["points"]))
+        ex("UPDATE q_imports SET status='ready' WHERE id=?", (iid,))
+        return pos
+
+    def parse_q_block(block):
+        row = dict(kind="mcq", text="", options=[], answer=1, points=1)
+        for line in block.splitlines():
+            t = line.strip()
+            if not t:
+                continue
+            low = t.lower()
+            if low.startswith("q:"):
+                row["text"] = t[2:].strip()
+            elif low.startswith("a:"):
+                v = t[2:].strip()
+                row["answer"] = int(v) if v.isdigit() else 1
+            elif low.startswith("p:"):
+                v = t[2:].strip()
+                row["points"] = int(v) if v.isdigit() else 1
+            elif low.startswith("k:"):
+                row["kind"] = t[2:].strip().lower()
+            elif len(t) > 1 and t[0].isdigit() and t[1] in ").-" and row["text"]:
+                row["options"].append(t.split(")", 1)[-1].split(".")[-1].strip() if ")" in t or "." in t else t)
+            elif row["text"] and not row["options"]:
+                row["text"] += " " + t
+        return row
+
+    @app.route("/admin/questions/upload", methods=["POST"])
+    @need("owner")
+    def q_import_upload():
+        kind = request.form.get("kind", "quiz")
+        if kind not in Q_KINDS:
+            abort(400)
+        lv, no = to_int(request.form.get("level"), 0), to_int(request.form.get("no"), 0)
+        try:
+            stored = save_upload(request.files.get("file"), {"pdf"}, "q")
+        except ValueError:
+            flash_(tr(g.lang, "Upload a PDF file."), "err")
+            return redirect(url_for("admin_quiz"))
+        if not stored:
+            flash_(tr(g.lang, "Upload a PDF file."), "err")
+            return redirect(url_for("admin_quiz"))
+        ex("INSERT INTO q_imports(kind,level_id,quiz_no,filename,stored,status,created_by) VALUES(?,?,?,?,?, 'pending', ?)",
+           (kind, lv, no, clean(request.files["file"].filename, 120), stored, g.user["id"]))
+        iid = q("SELECT last_insert_rowid() i", one=True)["i"]
+        audit(g.user["id"], "q_import_uploaded", "%s %s" % (kind, iid))
+        commit()
+        try:
+            pdf_path = os.path.join(app.config["UPLOAD_DIR"], stored)
+            text = pdftext.extract(pdf_path)
+        except Exception:
+            text = ""
+        if text.strip():
+            q_rows_from_text(iid, text)
+            commit()
+            flash_(tr(g.lang, "Read the PDF. Check the questions before saving."))
+        else:
+            flash_(tr(g.lang, "The PDF has no readable text. Paste the questions below and press Read the questions."), "err")
+        return redirect(url_for("q_import_review", iid=iid))
+
+    @app.route("/admin/questions/<int:iid>")
+    @need("owner")
+    def q_import_review(iid):
+        imp = q("SELECT * FROM q_imports WHERE id=?", (iid,), one=True)
+        if not imp:
+            abort(404)
+        rows = [dict(r) for r in q("SELECT * FROM q_import_rows WHERE import_id=? ORDER BY position, id", (iid,))]
+        for r in rows:
+            r["opts"] = json.loads(r["options"] or "[]")
+        return render_template("r3/q_import.html", imp=imp, rows=rows,
+                               levels=q("SELECT * FROM levels ORDER BY number"),
+                               preview=get_setting("q_import_text_%d" % iid, ""))
+
+    @app.route("/admin/questions/<int:iid>/parse", methods=["POST"])
+    @need("owner")
+    def q_import_parse(iid):
+        imp = q("SELECT * FROM q_imports WHERE id=?", (iid,), one=True)
+        if not imp:
+            abort(404)
+        raw = request.form.get("block", "")
+        q_rows_from_text(iid, raw)
+        commit()
+        flash_(tr(g.lang, "Read the questions. Check them before saving."))
+        return redirect(url_for("q_import_review", iid=iid))
+
+    @app.route("/admin/questions/<int:iid>/row/<int:rid>", methods=["POST"])
+    @need("owner")
+    def q_import_row(iid, rid):
+        if request.form.get("act") == "del":
+            ex("DELETE FROM q_import_rows WHERE id=? AND import_id=?", (rid, iid))
+        else:
+            opts = [clean(x, 300) for x in request.form.get("options", "").splitlines() if x.strip()][:6]
+            ex("""UPDATE q_import_rows SET text=?, options=?, answer=?, points=? WHERE id=? AND import_id=?""",
+               (clean(request.form.get("text"), 1500), json.dumps(opts), max(0, to_int(request.form.get("answer"), 1) - 1),
+                max(1, to_int(request.form.get("points"), 1)), rid, iid))
+        commit()
+        flash_(tr(g.lang, "Saved."))
+        return redirect(url_for("q_import_review", iid=iid))
+
+    @app.route("/admin/questions/<int:iid>/save", methods=["POST"])
+    @need("owner")
+    def q_import_save(iid):
+        imp = q("SELECT * FROM q_imports WHERE id=?", (iid,), one=True)
+        if not imp:
+            abort(404)
+        rows = q("SELECT * FROM q_import_rows WHERE import_id=? ORDER BY position, id", (iid,))
+        if not rows:
+            flash_(tr(g.lang, "Nothing to save yet."), "err")
+            return redirect(url_for("q_import_review", iid=iid))
+        if imp["kind"] == "quiz":
+            base = q("SELECT coalesce(max(position),-1) p FROM quiz_questions WHERE level_id=? AND session_number=?",
+                     (imp["level_id"], imp["quiz_no"] or 1), one=True)["p"]
+            for i, r in enumerate(rows, 1):
+                ex("""INSERT INTO quiz_questions(level_id,session_number,position,kind,text,options,answer,points)
+                      VALUES(?,?,?,?,?,?,?,?)""",
+                   (imp["level_id"], imp["quiz_no"] or 1, base + i, r["kind"], r["text"], r["options"], r["answer"], r["points"]))
+        elif imp["kind"] == "exam":
+            exm = q("SELECT * FROM exams WHERE level_id=?", (imp["level_id"],), one=True)
+            if not exm:
+                ex("INSERT INTO exams(level_id,title) VALUES(?,?)", (imp["level_id"], "Final exam"))
+                eid = q("SELECT last_insert_rowid() i", one=True)["i"]
+            else:
+                eid = exm["id"]
+            for i, r in enumerate(rows, 1):
+                ex("""INSERT INTO exam_questions(exam_id,position,kind,text,options,answer,points) VALUES(?,?,?,?,?,?,?)""",
+                   (eid, i, "mcq" if r["kind"] == "mcq" else "text", r["text"], r["options"], r["answer"], r["points"]))
+        else:
+            for i, r in enumerate(rows, 1):
+                ex("""INSERT INTO placement_questions(section,step,text,options,answer,active) VALUES('grammar',?,?,?,?,1)""",
+                   (i, r["text"], r["options"], r["answer"]))
+        ex("UPDATE q_imports SET status='done' WHERE id=?", (iid,))
+        audit(g.user["id"], "q_import_saved", "%s %s rows" % (imp["kind"], len(rows)))
+        commit()
+        flash_(tr(g.lang, "Questions saved."))
+        return redirect(url_for("admin_quiz"))
+
     @app.route("/admin/quiz", methods=["GET", "POST"])
     @need("management")
     def admin_quiz():
@@ -522,13 +689,14 @@ def register_r3(app, H):
             commit()
             flash_(tr(g.lang, "Saved."))
             return redirect(url_for("admin_quiz", level=lv, no=no))
+        imports = q("SELECT * FROM q_imports ORDER BY id DESC LIMIT 12")
         qs = []
         for x in q("SELECT * FROM quiz_questions WHERE level_id=? AND session_number=? ORDER BY position, id", (lv, no)):
             dd = dict(x)
             dd["opts"] = json.loads(x["options"])
             qs.append(dd)
         counts = {r["session_number"]: r["c"] for r in q("SELECT session_number, COUNT(*) c FROM quiz_questions WHERE level_id=? GROUP BY session_number", (lv,))}
-        return render_template("r3/admin_quiz.html", levels=levels, lv=lv, no=no, qs=qs, counts=counts)
+        return render_template("r3/admin_quiz.html", imports=imports, levels=levels, lv=lv, no=no, qs=qs, counts=counts)
 
     @app.route("/files/quizaudio/<int:qid>")
     @need()

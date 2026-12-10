@@ -1427,6 +1427,29 @@ Before you start, let us talk a little 👋 ||| قبل ما تبدأ، خلين�
 Book your meeting ||| احجز اجتماعك
 Oral placement meeting ||| تحديد المستوى الشفوي
 Teachers ||| مدرسين
+Review the questions before saving ||| راجع الأسئلة قبل الحفظ
+The PDF was read and the questions below were taken from it. Check each question, fix anything wrong, delete what does not belong, then save. Nothing reaches the students before you press save. ||| الملف اتقرأ والأسئلة اللي تحت اتاخدت منه. راجع كل سؤال، صلّح اللي غلط، امسح اللي مش من الأسئلة، وبعدين احفظ. مفيش حاجة بتوصل للطلاب قبل ما تدوس حفظ.
+Session quiz ||| كويز المحاضرة
+Final exam ||| الامتحان النهائي
+The text read from the PDF ||| النص اللي اتقرأ من الملف
+If a question came out wrong, fix the text here and press read again, or fix the single question in the list below. ||| لو سؤال طلع غلط، صلّح النص هنا ودوس اقرأ تاني، أو صلّح السؤال نفسه في اللستة اللي تحت.
+Read the questions again ||| اقرأ الأسئلة تاني
+Options ||| الاختيارات
+Save this question ||| احفظ السؤال ده
+No questions were read yet. ||| لسه مفيش أسئلة اتقرأت.
+Saving adds these questions to the students. After saving you can still edit or delete any question from the quiz page. ||| الحفظ بيضيف الأسئلة دي للطلاب. بعد الحفظ تقدر تعدّل أو تمسح أي سؤال من صفحة الكويز.
+Save the questions for the students ||| احفظ الأسئلة للطلاب
+Add questions from a PDF ||| إضافة أسئلة من ملف PDF
+One PDF per quiz or per whole level. Upload it, I read it, and you check the questions on a review page before anything is saved for the students. ||| ملف PDF واحد لكل كويز أو لكل مستوى. ارفعه، أنا بقراه، وإنت بتراجع الأسئلة في صفحة مراجعة قبل ما أي حاجة تتحفظ للطلاب.
+What is this PDF for? ||| الملف ده بتاع إيه؟
+PDF file ||| ملف PDF
+Upload and review ||| ارفع و راجع
+Read the PDF. Check the questions before saving. ||| الملف اتقرأ. راجع الأسئلة قبل الحفظ.
+The PDF has no readable text. Paste the questions below and press Read the questions. ||| الملف مفيش فيه نص مقروء. الصق الأسئلة تحت ودوس اقرأ الأسئلة.
+Upload a PDF file. ||| ارفع ملف PDF.
+Read the questions. Check them before saving. ||| اتقرأ. راجع الأسئلة قبل الحفظ.
+Nothing to save yet. ||| مفيش حاجة تتحفظ لسه.
+Questions saved. ||| الأسئلة اتحفظت.
 """
 
 AR = {}

@@ -16,4 +16,14 @@
 <label>{{ _('Options, one per line (multiple choice and listening)') }}<textarea name="options" rows="4" placeholder="go&#10;goes&#10;going"></textarea></label>
 <label>{{ _('Correct option number') }}<input type="number" name="answer" value="1" min="1" max="6"></label>
 <label>{{ _('Audio file (listening)') }}<input type="file" name="audio" accept="audio/*"></label>
-<button class="btn primary">{{ _('Add') }}</button></form></div>{% endblock %}
+<button class="btn primary">{{ _('Add') }}</button></form></div><div class="card"><h3>{{ _('Add questions from a PDF') }}</h3>
+<p class="muted small">{{ _('One PDF per quiz or per whole level. Upload it, I read it, and you check the questions on a review page before anything is saved for the students.') }}</p>
+<form method="post" action="{{ url_for('q_import_upload') }}" enctype="multipart/form-data" class="stack">{{ m.csrf_in() }}
+<div class="grid2">
+<label>{{ _('What is this PDF for?') }}<select name="kind"><option value="quiz">{{ _('Session quiz') }}</option><option value="exam">{{ _('Final exam') }}</option><option value="placement">{{ _('Placement test') }}</option></select></label>
+<label>{{ _('Level') }}<select name="level">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if l.id==lv }}>{{ l.name_en }}</option>{% endfor %}</select></label></div>
+<label>{{ _('Session') }}<select name="no">{% for n in range(1,11) %}<option value="{{ n }}" {{ 'selected' if n==no }}>#{{ n }}</option>{% endfor %}</select></label>
+<label>{{ _('PDF file') }}<input type="file" name="file" accept="application/pdf,.pdf" required></label>
+<button class="btn primary">{{ _('Upload and review') }}</button></form>
+{% if imports %}<div style="margin-top:12px">{% for i in imports %}<div class="li small"><a href="{{ url_for('q_import_review', iid=i.id) }}">{{ i.filename }}</a> · {{ i.kind }}{% if i.quiz_no %} · #{{ i.quiz_no }}{% endif %} · {{ i.status }} · {{ i.created_at }}</div>{% endfor %}</div>{% endif %}</div>
+{% endblock %}
