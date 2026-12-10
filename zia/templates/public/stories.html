@@ -45,7 +45,7 @@
   <div class="st-body">
     <div class="st-passage" dir="ltr">{% for p in s.paras_html %}<p>{{ p }}</p>{% endfor %}</div>
     <aside class="st-gloss"><h3>كلمات مهمة</h3>
-      {% for g in s.glossary %}<div class="st-w" data-w="{{ g.w }}"><div class="st-wt"><b>{{ g.w }}</b><button type="button" class="st-say" data-say="{{ g.w }}" aria-label="اسمع الكلمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><span class="st-ipa" dir="ltr">{{ g.ipa }}</span><p>{{ g.d }}</p></div>{% endfor %}
+      {% for g in s.glossary %}<div class="st-w" data-w="{{ g.w }}"><div class="st-wt"><b>{{ g.w }}</b></div><span class="st-ipa" dir="ltr">{{ g.ipa }}</span><p>{{ g.d }}</p></div>{% endfor %}
     </aside>
   </div>
 
