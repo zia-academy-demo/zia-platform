@@ -30,7 +30,7 @@
 <meta name="twitter:description" content="{{ og_desc }}">
 <meta name="twitter:image" content="{{ asset_base }}/static/og-image.png">
 {% block jsonld %}{% endblock %}
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261210e"></head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261210f"></head>
 <body class="role-{{ me.role if me else 'guest' }}">
 {% macro flashes() %}{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, t in msgs %}<div class="flash {{ c }}" role="status">{{ t }}</div>{% endfor %}{% endwith %}{% endmacro %}
 {% if me %}
@@ -93,8 +93,8 @@
 {% else %}
 <header class="pub-top"><div class="in">
   <a href="{{ url_for('index') }}"><img class="logo-img" src="{{ url_for('static', filename='logo.png') }}" alt="Zia Academy"></a>
-  <details class="pubmenu"><summary aria-label="{{ _('Menu') }}">☰</summary><div class="pm"><a href="{{ url_for('index') }}#courses">{{ _('Our Courses') }}</a><a href="{{ url_for('index') }}#why">{{ _('Why ZIA') }}</a><a href="{{ url_for('index') }}#how">{{ _('How it works') }}</a><a href="{{ url_for('index') }}#faq">{{ _('FAQ') }}</a><a href="{{ url_for('articles') }}">{{ _('Articles') }}</a><a href="{{ url_for('index') }}#reviews">{{ _('Feedback') }}</a><a class="pm-auth" href="{{ url_for('login') }}">{{ _('Sign in') }}</a><a class="pm-auth pm-reg" href="{{ url_for('register_student') }}">{{ _('Register') }}</a><button type="button" class="pm-close" aria-label="{{ _('Close menu') }}">✕</button></div></details>
-  <nav><a href="{{ url_for('index') }}#courses">{{ _('Our Courses') }}</a><a href="{{ url_for('index') }}#why">{{ _('Why ZIA') }}</a><a href="{{ url_for('index') }}#how">{{ _('How it works') }}</a><a href="{{ url_for('index') }}#faq">{{ _('FAQ') }}</a><a href="{{ url_for('articles') }}">{{ _('Articles') }}</a><a href="{{ url_for('index') }}#reviews">{{ _('Feedback') }}</a></nav>
+  <details class="pubmenu"><summary aria-label="{{ _('Menu') }}">☰</summary><div class="pm"><a href="{{ url_for('index') }}#courses">{{ _('Our Courses') }}</a><a href="{{ url_for('index') }}#why">{{ _('Why ZIA') }}</a><a href="{{ url_for('index') }}#how">{{ _('How it works') }}</a><a href="{{ url_for('index') }}#faq">{{ _('FAQ') }}</a><a href="{{ url_for('articles') }}">{{ _('Articles') }}</a><a href="{{ url_for('index') }}#reviews">{{ _('Feedback') }}</a><a href="{{ url_for('student_trial') }}">{{ _('Free lecture') }}</a><a href="{{ url_for('placement') }}">{{ _('Placement test, free') }}</a><a class="pm-auth" href="{{ url_for('login') }}">{{ _('Sign in') }}</a><a class="pm-auth pm-reg" href="{{ url_for('register_student') }}">{{ _('Register') }}</a><button type="button" class="pm-close" aria-label="{{ _('Close menu') }}">✕</button></div></details>
+  <nav><a href="{{ url_for('index') }}#courses">{{ _('Our Courses') }}</a><a href="{{ url_for('index') }}#why">{{ _('Why ZIA') }}</a><a href="{{ url_for('index') }}#how">{{ _('How it works') }}</a><a href="{{ url_for('index') }}#faq">{{ _('FAQ') }}</a><a href="{{ url_for('articles') }}">{{ _('Articles') }}</a><a href="{{ url_for('index') }}#reviews">{{ _('Feedback') }}</a><a href="{{ url_for('student_trial') }}">{{ _('Free lecture') }}</a><a href="{{ url_for('placement') }}">{{ _('Placement test, free') }}</a></nav>
   <span class="grow"></span>
   <a class="lang" href="{{ url_for('set_lang', code='en' if lang=='ar' else 'ar') }}">{{ 'English' if lang=='ar' else 'العربية' }}</a>
   <a class="btn" href="{{ url_for('login') }}">{{ _('Sign in') }}</a>

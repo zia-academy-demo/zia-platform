@@ -1,10 +1,10 @@
 {% extends 'base.html' %}
 {% block guest %}
 <div class="card auth"><h1 class="c">{{ _('Welcome back') }}</h1><p class="muted c">{{ _('Sign in with your email or phone number') }}</p>
-<form method="post" class="stack">{{ m.csrf_in() }}
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="next" value="{{ request.values.get('next','') }}">
 <label>{{ _('Email or phone') }}<input name="email" required autocomplete="username" autofocus dir="ltr"></label>
 <label>{{ _('Password') }}<input name="password" type="password" required autocomplete="current-password"></label>
 <button class="btn primary lg">{{ _('Sign in') }}</button></form>
-<p class="c small">{{ _('New here?') }} <a href="{{ url_for('register_student') }}">{{ _('Register and take the free placement test') }}</a></p>
+<p class="c small">{{ _('New here?') }} <a href="{{ url_for('register_student', next=request.values.get('next','')) }}">{{ _('Register and take the free placement test') }}</a></p>
 <p class="muted small c">{{ _('Forgot your password? Ask the academy to reset it.') }}</p></div>
 {% endblock %}

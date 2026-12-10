@@ -599,7 +599,7 @@ def register(app):
             audit(uid, "registered")
             commit()
             start_session(q("SELECT * FROM users WHERE id=?", (uid,), one=True))
-            return redirect(url_for("placement"))
+            return redirect(safe_next(url_for("placement")))
         return render_template("register.html", form={})
 
     @app.route("/setup", methods=["GET", "POST"])
@@ -682,7 +682,7 @@ def register(app):
     @app.route("/placement", methods=["GET", "POST"])
     def placement():
         if not g.user:
-            return redirect(url_for("register_student"))
+            return redirect(url_for("register_student", next=request.path))
         items = placement_items()
         if g.user["role"] != "student":
             step = max(0, min(4, to_int(request.args.get("s"))))

@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block guest %}
 <div class="card auth"><h1 class="c">{{ _('Create your account') }}</h1><p class="muted c">{{ _('After you register you take a short placement test to find your level.') }}</p>
-<form method="post" class="stack">{{ m.csrf_in() }}
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="next" value="{{ request.values.get('next','') }}">
 <label>{{ _('Full name') }}<input name="name" required value="{{ form.get('name','') }}" autocomplete="name"></label>
 <label>{{ _('Phone number') }}<input name="phone" type="tel" inputmode="tel" required pattern="(\+?20|0)?1[0125][0-9]{8}" value="{{ form.get('phone','') }}" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" aria-describedby="ph-h"></label><p class="hint" id="ph-h">{{ _('An Egyptian mobile number, like 01012345678. We use it to contact you.') }}</p>
 <label>{{ _('How did you hear about us?') }}<input name="hear_about" required maxlength="80" value="{{ form.get('hear_about','') }}" placeholder="{{ _('A friend, Facebook, Google...') }}"></label>
@@ -18,5 +18,5 @@
 <button class="btn primary lg">{{ _('Register and start the placement test') }}</button></form>
 <ul class="reassure"><li>{{ _('Registering and the placement test are free.') }}</li><li>{{ _('The test has 5 short parts: grammar, vocabulary, reading, listening and writing.') }}</li><li>{{ _('After the test you see your suggested level. The academy then contacts you for a short chat with an instructor, and you join a group.') }}</li></ul>
 <p class="c small"><a class="wa-inline" href="https://wa.me/201558082392?text={{ _('Hello Zia Academy, I have a question about registering.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ _('Prefer to ask first? Message us on WhatsApp.') }}</a></p>
-<p class="c small">{{ _('Already registered?') }} <a href="{{ url_for('login') }}">{{ _('Sign in') }}</a></p></div>
+<p class="c small">{{ _('Already registered?') }} <a href="{{ url_for('login', next=request.values.get('next','')) }}">{{ _('Sign in') }}</a></p></div>
 {% endblock %}
