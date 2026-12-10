@@ -392,3 +392,16 @@ section[id]{scroll-margin-top:84px}
 
 @media(max-width:860px){.cgrid{grid-template-columns:1fr}}
 @media(max-width:520px){.stats .in{gap:26px;padding:16px 14px}.stats .st b{font-size:24px}.stats .st span{font-size:14px}.cinfo,.cform{padding:16px 16px}}
+
+/* start-date calendar: only the group's own weekdays are offered */
+.dp{border:1px solid var(--bd,#e7dde3);border-radius:12px;padding:10px;background:#fff;max-width:420px}
+.dp-val{font-weight:700;margin-bottom:8px}
+.dp-m+.dp-m{margin-top:10px}
+.dp-h{font-size:12px;color:#8a7b83;margin-bottom:4px}
+.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dp-w{font-size:11px;color:#8a7b83;text-align:center}
+.dp-e{height:30px}
+.dp-d{height:30px;border:0;border-radius:8px;background:#f6eef2;color:#3a2b33;font:inherit;font-size:13px;cursor:pointer}
+.dp-d.dp-past{background:transparent;color:#c9bcc3;text-decoration:line-through;cursor:default}
+.dp-d.dp-off{background:transparent;color:#c9bcc3;cursor:default}
+.dp-d.dp-on{background:var(--p,#8a1c3b);color:#fff;font-weight:700}

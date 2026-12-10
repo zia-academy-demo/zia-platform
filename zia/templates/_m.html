@@ -1,6 +1,6 @@
 {% macro badge(s) %}<span class="badge b-{{ s }}">{{ _(s|replace('_',' ')|capitalize) }}</span>{% endmacro %}
 {% macro csrf_in() %}<input type="hidden" name="_csrf" value="{{ csrf() }}">{% endmacro %}
 {% macro modal(id, title) %}<dialog id="{{ id }}" class="modal"><div class="modal-h"><h3>{{ title }}</h3><button type="button" class="x" data-close aria-label="{{ _('Close') }}">×</button></div>{{ caller() }}</dialog>{% endmacro %}
-{% macro daypair(sel='') %}<select name="days">{% for a,b in C.DAY_PAIRS %}<option value="{{ a }},{{ b }}" {% if sel and (a|string) in sel.split(',') and (b|string) in sel.split(',') %}selected{% endif %}>{{ day(a) }} + {{ day(b) }}</option>{% endfor %}</select>{% endmacro %}
+{% macro daypair(sel='') %}<select name="days" data-daysel>{% for a,b in C.DAY_PAIRS %}<option value="{{ a }},{{ b }}" {% if sel and (a|string) in sel.split(',') and (b|string) in sel.split(',') %}selected{% endif %}>{{ day(a) }} + {{ day(b) }}</option>{% endfor %}</select>{% endmacro %}
 {% macro entered(s) %}{% if s.started_at %}{{ s.entered_at }}{{ ' · ' ~ _('late') if s.late }}{% elif s.attendance_done %}{{ _('Attendance marked') }}{% elif s.ended %}{{ _('Did not enter') }}{% else %}—{% endif %}{% endmacro %}
 {% macro att(s) %}{% if s.attendance_done %}{{ s.att_p or 0 }}/{{ s.att_n or 0 }}{% elif s.ended %}{{ _('not marked') }}{% else %}—{% endif %}{% endmacro %}

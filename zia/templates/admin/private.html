@@ -9,7 +9,7 @@
 <div class="grid2"><label>{{ _('Student') }}<select name="student_id">{% for s in students %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
 <label>{{ _('Teacher') }}<select name="teacher_id">{% for t in teachers %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select></label></div>
 <div class="grid3"><label>{{ _('Date') }}<input type="date" name="date" value="{{ today }}" required></label><label>{{ _('Start') }}<input type="time" name="start_time" value="16:00" required></label><label>{{ _('End') }}<input type="time" name="end_time" value="17:00" required></label></div>
-<div class="grid2"><label>{{ _('Mode') }}<select name="mode"><option value="offline">{{ _('Offline') }}</option><option value="online">{{ _('Online') }}</option></select></label><label>{{ _('Location') }}<select name="location"><option value="فرع المنصورة">فرع المنصورة</option><option value="سان ستيفانو — الإسكندرية">سان ستيفانو — الإسكندرية</option></select></label></div>
+<div class="grid2"><label>{{ _('Mode') }}<select name="mode"><option value="offline">{{ _('Offline') }}</option><option value="online">{{ _('Online') }}</option></select></label><label>{{ _('Location') }}<select name="location"><option value="فرع المنصورة">فرع المنصورة</option></select></label></div>
 <div class="grid2"><label>{{ _('Amount') }} (EGP)<input type="number" name="price" min="1" required></label><label>{{ _('Note') }}<input type="text" name="note" maxlength="300"></label></div>
 <label class="chk"><input type="checkbox" name="paid" value="1"> {{ _('Already paid') }}</label><button class="btn primary">{{ _('Save') }}</button></form>{% endcall %}
 {% endblock %}

@@ -140,3 +140,30 @@ document.addEventListener('change', function (e) {
   if (document.readyState === 'complete') setTimeout(auto, 30);
   else window.addEventListener('load', function () { setTimeout(auto, 30); });
 })();
+
+// Start-date calendar: the day-pair select decides which weekdays can be picked, so a start date
+// can never land on a day the group does not meet.
+(function () {
+  var box = document.querySelector('[data-datepicker]');
+  if (!box) return;
+  var hidden = box.querySelector('input[name=start_date]');
+  var label = box.querySelector('.dp-val');
+  var sel = document.querySelector('[data-daysel]');
+  function picked() { return (sel ? sel.value : '').split(',').filter(Boolean); }
+  function paint() {
+    var on = picked();
+    box.querySelectorAll('.dp-d').forEach(function (b) {
+      b.classList.toggle('dp-off', on.indexOf(b.getAttribute('data-wd')) < 0);
+    });
+  }
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.dp-d');
+    if (!b || b.classList.contains('dp-off') || b.classList.contains('dp-past')) return;
+    hidden.value = b.getAttribute('data-date');
+    label.textContent = b.getAttribute('data-label');
+    box.querySelectorAll('.dp-d').forEach(function (x) { x.classList.remove('dp-on'); });
+    b.classList.add('dp-on');
+  });
+  if (sel) sel.addEventListener('change', paint);
+  paint();
+})();

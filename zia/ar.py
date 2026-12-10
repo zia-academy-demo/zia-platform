@@ -442,6 +442,7 @@ Offer ends on (optional) ||| العرض بينتهي يوم (اختياري)
 Offers ||| العروض
 Offers & prices ||| العروض والأسعار
 Offline ||| أوفلاين — فرع المنصورة
+Offline or online ||| أوفلاين ولا أونلاين
 Old price (crossed out) ||| السعر القديم (متشطّب)
 One to one with your instructor ||| واحد لواحد مع المدرس
 Online ||| أونلاين
@@ -575,6 +576,8 @@ Speak English ||| اتكلم إنجليزي
 Staff ||| الموظفين
 Stage ||| المرحلة
 Start ||| البداية
+Start date must be one of the group's days. ||| تاريخ البداية لازم يكون من أيام المجموعة.
+Enter a valid start date. ||| اكتب تاريخ بداية صحيح.
 Start exam ||| ابدأ الامتحان
 Start meeting ||| ابدأ الاجتماع
 Start now ||| ابدأ دلوقتي

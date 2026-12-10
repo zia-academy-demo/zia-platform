@@ -274,6 +274,65 @@ def register(app):
                     canonical=canon, alternates=seo.alternates(request.path) if canon else [], ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
                     me=g.get("user"), who=who, once=once, wa_link=S.wa_link, money=lambda v: "{:,}".format(int(v or 0)), today=S.today().isoformat())
 
+    MONTH_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+    MONTH_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+    @app.template_global()
+    def startpicker(value="", days="", months=2):
+        """A calendar that offers only the group's own weekdays, so a start date can never land on a day the group does not meet."""
+        today = S.today()
+        lg = g.get("lang") or "ar"
+        names = MONTH_AR if lg == "ar" else MONTH_EN
+        wdays = DAY_AR if lg == "ar" else S.DAYS
+        label = ""
+        if value:
+            try:
+                dv = S.parse_date(value)
+                label = "%s %d %s" % (wdays[dv.weekday()], dv.day, names[dv.month - 1])
+            except ValueError:
+                label = value
+        out = ['<div class="dp" data-datepicker>']
+        out.append('<input type="hidden" name="start_date" value="%s">' % escape(value or ""))
+        out.append('<div class="dp-val">%s</div>' % escape(label or ("اختار يوم من أيام المجموعة" if lg == "ar" else "Pick one of the group's days")))
+        y, m = today.year, today.month
+        for _ in range(months):
+            first = datetime(y, m, 1).date()
+            out.append('<div class="dp-m"><div class="dp-h">%s %d</div><div class="dp-grid">' % (names[m - 1], y))
+            for i in range(7):
+                out.append('<span class="dp-w">%s</span>' % wdays[i])
+            for _i in range(first.weekday()):
+                out.append('<span class="dp-e"></span>')
+            d = first
+            while d.month == m:
+                cls = "dp-d"
+                if d < today:
+                    cls += " dp-past"
+                if value and d.isoformat() == value:
+                    cls += " dp-on"
+                out.append('<button type="button" class="%s" data-wd="%d" data-date="%s" data-label="%s %d %s">%d</button>'
+                           % (cls, d.weekday(), d.isoformat(), wdays[d.weekday()], d.day, names[d.month - 1], d.day))
+                d += timedelta(days=1)
+            out.append('</div></div>')
+            m += 1
+            if m > 12:
+                m = 1
+                y += 1
+        out.append('</div>')
+        return Markup("".join(out))
+
+    def check_start_day(start_date, days):
+        """The picker only offers the group's days; this is the same rule on the server, so a hand-made post cannot slip another day in."""
+        if not start_date or not days:
+            return
+        if not isinstance(days, str):
+            days = ",".join(str(x) for x in days)
+        try:
+            wd = S.parse_date(start_date).weekday()
+        except ValueError:
+            raise ValueError("Enter a valid start date.")
+        if wd not in S.parse_days(days):
+            raise ValueError("Start date must be one of the group's days.")
+
     @app.template_global()
     def para(text):
         """Arabic paragraphs carry English words and phrases; without isolation the browser reorders
@@ -876,6 +935,7 @@ def register(app):
         try:
             if not clean(f.get("name")):
                 raise ValueError("Group name is required.")
+            check_start_day(f.get("start_date", ""), form_days(f))
             gid = S.create_group(get_db(), clean(f.get("name"), 80), to_int(f.get("level_id")), to_int(f.get("teacher_id")) or None,
                                  f.get("mode", "offline"), form_days(f), f.get("start_time", ""), f.get("end_time", ""),
                                  to_int(f.get("capacity"), 10), f.get("start_date", ""), to_int(f.get("min_students"), 4),
@@ -918,6 +978,7 @@ def register(app):
                 f.get("course_type") if f.get("course_type") in C.CT_KEYS else "general",
                 max(1, to_int(f.get("capacity"), 10)), max(1, to_int(f.get("min_students"), 4)), clean(f.get("location")), clean(f.get("online_link")), gid))
             if f.get("days") or f.get("start_date"):
+                check_start_day(f.get("start_date") or "", form_days(f))
                 S.reschedule_group(get_db(), gid, f.get("start_date") or None, f.get("start_time") or None, f.get("end_time") or None,
                                    form_days(f) or None)
             S.promote_waitlist(get_db(), q("SELECT level_id FROM groups WHERE id=?", (gid,), one=True)["level_id"])
