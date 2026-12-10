@@ -23,6 +23,16 @@ def keys(db):
     return out
 
 
+# The rows the owner sees in his table. The per-level prices stay in the book untouched: sync() pushes them into
+# levels.price on every save, and level_price() adds them up when a package price is missing, so hiding them here
+# changes nothing for groups or enrollments.
+SHOWN = ("package:1", "package:2", "package:3", "private", "placement")
+
+
+def shown_keys(db):
+    return [k for k in keys(db) if k[0] in SHOWN]
+
+
 def current(db, key, day=None):
     """The price in force on a date: the latest change that has already taken effect."""
     day = day or today().isoformat()
@@ -85,7 +95,7 @@ def sync(db):
 
 def book_data(db):
     """Everything the price-book half of the offers page needs."""
-    return dict(rows=[(k, l, current(db, k)) for k, l in keys(db)],
+    return dict(rows=[(k, l, current(db, k)) for k, l in shown_keys(db)],
                 hist=history(db, limit=40), offers=offers(db),
                 levels=q("SELECT * FROM levels ORDER BY number", db=db),
                 today=today().isoformat(), kinds=KINDS,

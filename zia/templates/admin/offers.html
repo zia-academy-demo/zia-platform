@@ -17,7 +17,7 @@
 <h2>{{ _('The price book') }}</h2>
 <p class="muted">{{ _('One price per thing, with the date it applies from. A change never rewrites what an existing student owes.') }}</p>
 {% set lvnames = {} %}{% for l in levels %}{% set _u = lvnames.update({l.number|string: lvl(l)}) %}{% endfor %}
-{% set pk = {'package:1': _('One level'), 'package:2': _('Two levels'), 'package:3': _('Three levels'), 'private': _('Private session'), 'placement': _('Placement test')} %}
+{% set pk = {'package:1': _('One level'), 'package:2': _('Two levels'), 'package:3': _('Three levels'), 'private': _('Private, one level'), 'placement': _('Placement test')} %}
 {% macro pname(key, label) %}{{ pk[key] if key in pk else (lvnames.get(key.split(':')[1], label) if key.startswith('level:') else label) }}{% endmacro %}
 <h3>{{ _('Prices') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('What') }}</th><th>{{ _('The price') }} (EGP)</th><th>{{ _('Applies from') }}</th><th></th></tr></thead><tbody>
 {% for key, label, amount in rows %}<tr><td>{{ pname(key, label) }}</td>
@@ -36,7 +36,6 @@
 <form method="post" class="row gap" action="{{ url_for('price_list') }}" style="margin-top:10px">{{ m.csrf_in() }}<input type="hidden" name="action" value="offer">
 <label>{{ _('What') }}<input name="label" maxlength="80" placeholder="2 levels 1,600"></label>
 <label>{{ _('Levels') }}<input name="levels" type="number" min="1" max="14" value="2" style="max-width:80px"></label>
-<label>{{ _('Level') }}<select name="level_number"><option value="">—</option>{% for l in levels %}<option value="{{ l.number }}">{{ lvl(l) }}</option>{% endfor %}</select></label>
 <label>{{ _('The price') }}<input name="amount" type="number" min="1" style="max-width:120px"></label>
 <label>{{ _('Applies from') }}<input type="date" name="effective_from" value="{{ today }}"></label>
 <button class="btn primary">{{ _('Add an offer') }}</button></form>
@@ -48,7 +47,7 @@
 <button class="btn">{{ _('Save') }}</button></form>
 
 <h3>{{ _('The change history') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('When') }}</th><th>{{ _('Who') }}</th><th>{{ _('What') }}</th></tr></thead><tbody>
-{% for h in hist %}<tr><td class="en small">{{ h.created_at }}</td><td>{{ who(h.created_by) }}</td><td class="small">{{ pname(h.key, h.key) }} · {{ money(h.amount) }} EGP · {{ h.effective_from }}</td></tr>
+{% for h in hist %}<tr><td class="en small">{{ h.created_at }}</td><td>{{ who(h.created_by) }}</td><td class="small">{% if h.key.startswith('level:') %}{{ _('Level') }} {{ h.key.split(':')[1] }}{% else %}{{ pname(h.key, h.key) }}{% endif %} · {{ money(h.amount) }} EGP · {{ h.effective_from }}</td></tr>
 {% else %}<tr><td colspan="3" class="muted">—</td></tr>{% endfor %}</tbody></table></div>
 </div>
 {% endblock %}
