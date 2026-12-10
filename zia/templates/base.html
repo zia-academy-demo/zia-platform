@@ -39,17 +39,18 @@
   <div class="brand"><img class="logo-img" src="{{ url_for('static', filename='logo.png') }}" alt="Zia Academy"></div>
   <nav>
   {% set supervision = [('supervisor_home','Supervision'),('supervisor_alerts','Alerts'),('supervisor_compare','Compare'),('admin_trial','Trial lectures')] %}
-  {% set staff = [('admin_home','Overview'),('admin_groups','Groups'),('admin_instructors','Teacher supervision'),('admin_students','Students'),('admin_stages','Student stages'),('admin_payments','Payments'),('admin_private','Compensatory lectures'),('admin_trial','Trial lectures'),('admin_followups','Follow-ups'),('admin_placement','Placement test'),('admin_meetings','Intro meetings'),('admin_quiz','Quiz questions'),('admin_levels','Levels & exams'),('admin_offers','Offers & prices'),('price_list','The price list'),('admin_integrations','Zoom & WhatsApp'),('admin_automation','Automation'),('finance_home','Finance'),('finance_receivables','Receivables'),('admin_export','Backup'),('audit_log','The movement log')] + supervision %}
-  {% if me.role in ('owner','admin','management') %}{% set staff = staff + [('admin_users','Accounts')] %}{% endif %}
+  {% set staff = [('admin_home','Overview'),('admin_groups','Groups'),('admin_instructors','Teachers'),('admin_students','Students'),('admin_stages','Student stages'),('admin_payments','Payments'),('admin_private','Compensatory lectures'),('admin_trial','Trial lectures'),('admin_followups','Follow-ups'),('admin_placement','Placement test'),('admin_meetings','Intro meetings'),('admin_quiz','Quiz questions'),('admin_levels','Levels & exams'),('admin_offers','Offers & prices'),('price_list','The price list'),('admin_integrations','Zoom & WhatsApp'),('admin_automation','Automation'),('finance_home','Finance'),('finance_receivables','Receivables'),('admin_export','Backup'),('audit_log','The movement log')] + supervision %}
+  {% set admin_nav = [('admin_home','Overview'),('admin_groups','Groups'),('admin_instructors','Teachers'),('admin_students','Students'),('admin_stages','Student stages'),('admin_payments','Payments'),('finance_receivables','Receivables'),('admin_private','Compensatory lectures'),('admin_trial','Trial lectures'),('admin_followups','Follow-ups'),('admin_placement','Placement test'),('admin_meetings','Oral placement meeting'),('admin_integrations','Zoom & WhatsApp'),('admin_automation','Automation'),('supervisor_alerts','Alerts')] %}
+  {% if me.role in ('owner','management') %}{% set staff = staff + [('admin_users','Accounts')] %}{% endif %}
   {% set nav = {
-   'owner': staff, 'admin': staff, 'supervisor': supervision, 'ops': [('ops_home','Operations'),('admin_trial','Trial lectures'),('sales_home','Sales'),('admin_students','Students'),('audit_log','The movement log')],
+   'owner': staff, 'admin': admin_nav, 'supervisor': supervision, 'ops': [('ops_home','Operations'),('admin_trial','Trial lectures'),('sales_home','Sales'),('admin_students','Students'),('audit_log','The movement log')],
    'accountant': [('finance_home','Finance'),('finance_accounts','Cash, bank and wallet'),('finance_payments','Payments'),('finance_expenses','Expenses'),('finance_receivables','Receivables'),('finance_reports','Statements'),('audit_log','The movement log')],
-   'teacher': [('teacher_groups','My Groups'),('teacher_schedule','Schedule'),('teacher_materials','Materials'),('teacher_meetings','Intro meetings')],
+   'teacher': [('teacher_groups','My Groups'),('teacher_schedule','Schedule'),('teacher_materials','Materials'),('teacher_meetings','Oral placement meeting')],
    'student': [('student_course','My Course'),('student_trial','Free trial lecture'),('student_evaluations','My evaluations'),('student_meeting','One-to-one meeting'),('student_schedule','Schedule'),('student_materials','Materials'),('student_payments','Payments')],
    'management': [('management_dashboard','Dashboard'),('management_students','Students'),('management_payments','Payments'),('finance_home','Finance'),('finance_receivables','Receivables'),('admin_export','Backup'),('audit_log','The movement log')] + supervision + [('admin_users','Accounts')] }[me.role] %}
   {% if me.supervisor and me.role not in ('owner','admin','management','supervisor') %}{% set nav = nav + supervision %}{% endif %}
   {% set dept = session.get('dept','') %}
-  {% if me.role in ('owner','admin','management') %}
+  {% if me.role in ('owner','management') %}
   <style>.deptbar{margin:0 0 10px}.deptbar .row{flex-wrap:wrap;gap:4px}.deptbar .btn.small{padding:4px 7px;font-size:11px}</style>
   <div class="deptbar"><div class="muted small">{{ _('Switch department') }}</div>
   <div class="row gap small">
@@ -61,12 +62,12 @@
   <a class="btn small {{ 'primary' if dept=='sales' }}" href="{{ url_for('switch_dept', dept='sales') }}">{{ _('Sales') }}</a>
   </div></div>
   {% if dept %}{% set deptnav = {
-    'supervisor': supervision + [('admin_instructors','Teacher supervision')],
+    'supervisor': supervision + [('admin_instructors','Teachers')],
     'accountant': [('finance_home','Finance'),('finance_accounts','Cash, bank and wallet'),('finance_payments','Payments'),('finance_expenses','Expenses'),('finance_receivables','Receivables'),('finance_reports','Statements'),('audit_log','The movement log')],
     'admin': staff
   } %}{% set nav = deptnav.get(dept, nav) %}{% endif %}
   {% endif %}
-  {% for ep, label in nav %}{% set p = ep[:-1] if ep.endswith('s') else ep %}<a href="{{ url_for(ep) }}" class="{{ 'on' if (request.endpoint or '') == ep or (ep != 'admin_home' and (request.endpoint or '').startswith(p)) else '' }}">{{ _(label) }}</a>{% endfor %}
+  {% set shown = namespace(e=[]) %}{% for ep, label in nav %}{% if ep not in shown.e %}{% set shown.e = shown.e + [ep] %}{% set p = ep[:-1] if ep.endswith('s') else ep %}<a href="{{ url_for(ep) }}" class="{{ 'on' if (request.endpoint or '') == ep or (ep != 'admin_home' and (request.endpoint or '').startswith(p)) else '' }}">{{ _(label) }}</a>{% endif %}{% endfor %}
   </nav>
   <div class="side-foot">{{ _('Get ready for the world.') }}</div>
 </aside>

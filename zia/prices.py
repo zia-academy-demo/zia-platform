@@ -110,7 +110,7 @@ def register_prices(app, ns):
         return wrap
 
     @app.route("/prices", methods=["GET", "POST"])
-    @need()
+    @need("student", "teacher", "supervisor", "ops", "accountant", "management")
     @guard
     def price_list():
         db = get_db()

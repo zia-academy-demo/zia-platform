@@ -255,7 +255,7 @@ def register_export(app, ns):
     need = ns.need
 
     @app.route("/admin/export")
-    @need("admin", "management")
+    @need("management")
     def admin_export():
         db = get_db()
         sheets = sheet_list(db)
@@ -263,7 +263,7 @@ def register_export(app, ns):
                                total=sum(len(rows) for _n, _h, rows in sheets), now=S.now())
 
     @app.route("/admin/export.xlsx")
-    @need("admin", "management")
+    @need("management")
     def admin_export_xlsx():
         db = get_db()
         data = xlsx.build(sheet_list(db))

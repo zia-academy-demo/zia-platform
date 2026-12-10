@@ -137,7 +137,7 @@ def register_finance(app, ns):
         return wrap
 
     @app.route("/finance")
-    @need()
+    @need("accountant", "management")
     @guard
     def finance_home():
         db = get_db()

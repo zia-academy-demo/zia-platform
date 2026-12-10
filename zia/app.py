@@ -1710,7 +1710,7 @@ def register(app):
 
     # levels, prices, level exams
     @app.route("/admin/levels", methods=["GET", "POST"])
-    @need("admin")
+    @need("management")
     def admin_levels():
         if request.method == "POST":
             for r in q("SELECT id FROM levels"):
@@ -1725,7 +1725,7 @@ def register(app):
         return render_template("admin/levels.html", levels=q("SELECT * FROM levels ORDER BY number"), counts=counts, stages=C.STAGES)
 
     @app.route("/admin/offers", methods=["GET", "POST"])
-    @need("admin")
+    @need("management")
     def admin_offers():
         keys = ["price_group_1", "price_group_1_was", "price_group_2", "price_group_2_was", "price_group_3", "price_group_3_was",
                 "price_private", "price_private_was", "offer_ends", "contact_phone"]
@@ -1806,7 +1806,7 @@ def register(app):
     ROLE_OPTIONS = ("admin", "teacher", "management", "owner", "supervisor", "accountant", "ops")
 
     @app.route("/admin/users", methods=["GET", "POST"])
-    @need("admin", "management")
+    @need("management")
     def admin_users():
         if request.method == "POST":
             f = request.form

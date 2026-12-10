@@ -1,4 +1,4 @@
-{% extends 'base.html' %}{% block body %}<h1>{{ _('Teacher supervision') }}</h1>
+{% extends 'base.html' %}{% block body %}<h1>{{ _('Teachers') }}</h1>
 <form method="get" class="row gap" onsubmit="return false"><select onchange="if(this.value)location.href=this.value"><option value="">{{ _('Choose an instructor') }}</option>{% for i in ins %}<option value="{{ url_for('admin_instructors', tid=i.id) }}" {{ 'selected' if sel and sel.id==i.id }}>{{ i.name }} ({{ i.groups }})</option>{% endfor %}</select></form>
 {% if sel %}<div class="card"><h3>{{ sel.name }}</h3>
 <div class="stats mini">

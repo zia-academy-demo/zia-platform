@@ -1425,6 +1425,8 @@ Download ||| نزّل
 Book your one-to-one meeting ||| احجز اجتماعك الفردي
 Before you start, let us talk a little 👋 ||| قبل ما تبدأ، خلينا نتكلم شوية 👋
 Book your meeting ||| احجز اجتماعك
+Oral placement meeting ||| تحديد المستوى الشفوي
+Teachers ||| مدرسين
 """
 
 AR = {}

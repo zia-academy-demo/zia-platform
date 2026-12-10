@@ -493,7 +493,7 @@ def register_r3(app, H):
         return send_from_directory(UP, r["filename"], as_attachment=True, download_name=r["name"])
 
     @app.route("/admin/quiz", methods=["GET", "POST"])
-    @need("admin")
+    @need("management")
     def admin_quiz():
         lv = to_int(request.values.get("level"), 0)
         no = to_int(request.values.get("no"), 1)

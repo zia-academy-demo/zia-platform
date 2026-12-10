@@ -1,4 +1,4 @@
-{% extends 'base.html' %}{% block body %}<h1>{{ _('Intro meetings') }}</h1>
+{% extends 'base.html' %}{% block body %}<h1>{{ _('Oral placement meeting') }}</h1>
 <p class="muted">{{ _('Send the meeting link to the student, then fill the feedback after the meeting. The academy sends you a reminder the day before and half an hour before.') }}</p>
 {% for r in rows %}<div class="card"><div class="row gap"><b>{{ r.sname }}</b>{{ m.badge(r.status) }}<span class="grow"></span><span class="muted small">{{ r.chosen }}</span></div>
 {% if not r.join_url %}<form method="post" action="{{ url_for('teacher_meeting_send', rid=r.id) }}" class="row gap" style="margin-top:8px">{{ m.csrf_in() }}

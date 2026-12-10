@@ -269,7 +269,7 @@ def register_supervisor(app, ns):
         return wrap
 
     @app.route("/supervisor")
-    @need()
+    @need("supervisor", "ops", "accountant", "management")
     @guarded
     def supervisor_home():
         db = get_db()
@@ -374,7 +374,7 @@ def register_supervisor(app, ns):
                                people=people, choices=ROLE_CHOICES, steps=steps, repeat=repeat)
 
     @app.route("/supervisor/compare")
-    @need()
+    @need("supervisor", "ops", "accountant", "management")
     @guarded
     def supervisor_compare():
         db = get_db()
