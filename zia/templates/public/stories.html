@@ -11,13 +11,6 @@
   <span class="st-pill">قصص جديدة كل يوم · 31 قصة من 365</span>
 </div>
 
-<h2 class="st-h2">بتشتغل إزاي</h2>
-<div class="st-steps">
-  <div class="st-step"><b>1</b><span>اختار المستوى اللى يناسبك، من A1 لـ C1.</span></div>
-  <div class="st-step"><b>2</b><span>افتح أى قصة واسمع التسجيل الصوتى.</span></div>
-  <div class="st-step"><b>3</b><span>دوس على أى كلمة صعبة تسمع نطقها، وبعد ما تخلص جاوب ٥ أسئلة.</span></div>
-</div>
-
 <div class="st-tabs" role="tablist">
 {% for lv in levels %}<a class="st-tab{% if not lv.count %} soon{% endif %}{% if cur_level and lv.code == cur_level.code %} on{% endif %}" role="tab" aria-selected="{{ 'true' if cur_level and lv.code == cur_level.code else 'false' }}" href="{{ url_for('stories', level=lv.code) }}"><b>{{ lv.code }}</b>{% if lv.count %}<span class="st-n">{{ lv.count }}</span>{% endif %}</a>{% endfor %}
 </div>
