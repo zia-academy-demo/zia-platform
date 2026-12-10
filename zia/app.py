@@ -186,6 +186,17 @@ def register(app):
 
     cairo_tz = ZoneInfo("Africa/Cairo")
 
+    @app.template_global()
+    def lvcount(n):
+        """How many levels, said the way a person says it: مستوى واحد / مستويين / تلات مستويات."""
+        try:
+            n = int(n or 1)
+        except (TypeError, ValueError):
+            n = 1
+        if g.get("lang", "ar") == "ar":
+            return {1: "مستوى واحد", 2: "مستويين", 3: "تلات مستويات"}.get(n, "%d مستويات" % n)
+        return "1 level" if n == 1 else "%d levels" % n
+
     @app.template_filter("dt")
     def _dt(value, fmt="%Y-%m-%d %H:%M"):
         """Stored times are UTC; the office reads them in Cairo."""
@@ -1049,6 +1060,9 @@ def register(app):
                                credit=S.credit_balance(get_db(), sid),
                                can_note=True, is_admin=True, next_url=request.path, stage_tags=C.STAGE_TAGS,
                                offers=q("SELECT * FROM offers WHERE active=1 ORDER BY label"),
+                               booking=q("""SELECT b.*, l.number lnum, u.name cs_name FROM bookings b
+                                            LEFT JOIN levels l ON l.id=b.level_id LEFT JOIN users u ON u.id=b.cs_agent
+                                            WHERE b.student_id=? ORDER BY b.id DESC LIMIT 1""", (sid,), one=True),
                                staff_list=q("""SELECT id, name, role FROM users WHERE active=1 AND role IN
                                                ('owner','admin','management','ops','supervisor') ORDER BY name"""),
                                fee=PR.current(get_db(), "placement") or 0,
@@ -1129,13 +1143,37 @@ def register(app):
             oid = to_int(f.get("offer_id"))
             lv = to_int(f.get("level_id"))
             cs = to_int(f.get("cs_agent"))
-            ex("UPDATE students SET cs_agent=?, booked_at=? WHERE user_id=?",
-               (cs or None, clean(f.get("booked_at"), 20), sid))
-            for e in q("SELECT id FROM enrollments WHERE student_id=? ORDER BY id DESC LIMIT 1", (sid,)):
-                ex("UPDATE enrollments SET offer_id=? WHERE id=?", (oid or None, e["id"]))
+            when = clean(f.get("booked_at"), 20)
+            offer = q("SELECT * FROM offers WHERE id=? AND active=1", (oid,), one=True) if oid else None
+            if oid and not offer:
+                flash_(tr(g.lang, "The offer is no longer available."), "err")
+                return redirect(url_for("admin_student", sid=sid))
+            if offer and offer["level_number"]:
+                lrow = q("SELECT id FROM levels WHERE number=?", (offer["level_number"],), one=True)
+                if lrow:
+                    lv = lrow["id"]
+            if offer and not lv:
+                flash_(tr(g.lang, "Pick the level the booking is for."), "err")
+                return redirect(url_for("admin_student", sid=sid))
+            amount = offer["amount"] if offer else 0
+            levels = offer["levels"] if offer else 1
+            ex("UPDATE students SET cs_agent=?, booked_at=? WHERE user_id=?", (cs or None, when, sid))
             if lv and q("SELECT 1 FROM levels WHERE id=?", (lv,), one=True):
                 ex("UPDATE students SET level_id=? WHERE user_id=?", (lv, sid))
-            audit(g.user["id"], "booking", "%s offer=%s level=%s cs=%s" % (sid, oid, lv, cs))
+            # the booking keeps the price agreed today, so a later change to the offer cannot rewrite what he was told
+            e = q("SELECT id FROM enrollments WHERE student_id=? ORDER BY id DESC LIMIT 1", (sid,), one=True)
+            eid = e["id"] if e else None
+            if offer and eid:
+                ex("UPDATE enrollments SET offer_id=?, price=?, package_levels=? WHERE id=?",
+                   (oid, amount, levels, eid))
+            elif offer:
+                eid = ex("""INSERT INTO enrollments(student_id,level_id,status,package_levels,price,offer_id,created_by)
+                            VALUES(?,?,'pending_payment',?,?,?,?)""",
+                         (sid, lv, levels, amount, oid, g.user["id"]))
+            ex("""INSERT INTO bookings(student_id,enrollment_id,offer_id,offer_label,amount,levels,level_id,cs_agent,booked_at,created_by)
+                  VALUES(?,?,?,?,?,?,?,?,?,?)""",
+               (sid, eid, oid or None, (offer["label"] if offer else ""), amount, levels, lv, cs or None, when, g.user["id"]))
+            audit(g.user["id"], "booking", "%s offer=%s amount=%s level=%s cs=%s" % (sid, oid, amount, lv, cs))
             commit()
             flash_(tr(g.lang, "The booking was saved."))
         elif a == "contract":

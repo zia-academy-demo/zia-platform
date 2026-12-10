@@ -9,7 +9,7 @@
 <p class="muted small">{{ _('A student keeps the price recorded at his enrollment. A new price applies from its own date and never goes back and changes an old account.') }}</p></div>
 
 <div class="card"><h3>{{ _('Offers') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('What') }}</th><th>{{ _('The price') }}</th><th>{{ _('Applies from') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>
-{% for o in offers %}<tr><td>{{ o.label }}</td><td>{{ money(o.amount) }} EGP</td><td class="en">{{ o.effective_from }}</td>
+{% for o in offers %}<tr><td>{{ o.label }}<div class="muted small">{{ lvcount(o.levels) }}{% if o.level_number %} · {{ _('Level') }} {{ o.level_number }}{% endif %}</div></td><td>{{ money(o.amount) }} EGP</td><td class="en">{{ o.effective_from }}</td>
 <td>{% if o.active %}<span class="badge b-active">{{ _('Active') }}</span>{% else %}<span class="badge">{{ _('Stopped') }}</span>{% endif %}</td>
 <td><form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="offer_off"><input type="hidden" name="oid" value="{{ o.id }}">
 <button class="btn small">{{ _('Stop this offer') if o.active else _('Bring it back') }}</button></form></td></tr>
@@ -17,6 +17,7 @@
 <form method="post" class="row gap" style="margin-top:10px">{{ m.csrf_in() }}<input type="hidden" name="action" value="offer">
 <label>{{ _('What') }}<input name="label" maxlength="80" placeholder="2 levels 1,600"></label>
 <label>{{ _('Levels') }}<input name="levels" type="number" min="1" max="14" value="2" style="max-width:80px"></label>
+<label>{{ _('Level') }}<select name="level_number"><option value="">—</option>{% for l in levels %}<option value="{{ l.number }}">{{ lvl(l) }}</option>{% endfor %}</select></label>
 <label>{{ _('The price') }}<input name="amount" type="number" min="1" style="max-width:120px"></label>
 <label>{{ _('Applies from') }}<input type="date" name="effective_from" value="{{ today }}"></label>
 <button class="btn primary">{{ _('Add an offer') }}</button></form></div>

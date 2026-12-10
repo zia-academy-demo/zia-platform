@@ -137,8 +137,11 @@ def register_prices(app, ns):
                 if not label or amount <= 0:
                     flash_(tr(g.lang, "A name and a price are needed."), "err")
                 else:
-                    q("INSERT INTO offers(label,levels,amount,effective_from,created_by) VALUES(?,?,?,?,?)",
-                      (label, levels, amount, day, g.user["id"]), db=db)
+                    lvn = to_int(request.form.get("level_number")) or None
+                    if lvn and not q("SELECT 1 FROM levels WHERE number=?", (lvn,), one=True, db=db):
+                        lvn = None
+                    q("INSERT INTO offers(label,levels,amount,level_number,effective_from,created_by) VALUES(?,?,?,?,?,?)",
+                      (label, levels, amount, lvn, day, g.user["id"]), db=db)
                     audit(g.user["id"], "offer_added", "%s %s" % (label, amount), db=db)
                     commit()
                     flash_(tr(g.lang, "The offer is added."))
@@ -159,5 +162,6 @@ def register_prices(app, ns):
             return redirect(url_for("price_list"))
         return render_template("prices.html", rows=[(k, l, current(db, k)) for k, l in keys(db)],
                                hist=history(db, limit=40), offers=offers(db),
+                               levels=q("SELECT * FROM levels ORDER BY number", db=db),
                                today=today().isoformat(), kinds=KINDS,
                                credit_default=get_setting("placement_credit_default", "0", db=db))

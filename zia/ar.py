@@ -130,7 +130,7 @@ The contract was recorded. ||| العقد اتسجل.
 The placement test was free ||| اختبار تحديد المستوى كان مجاني
 The placement test was paid ||| اختبار تحديد المستوى كان بفلوس
 Stays a separate payment ||| بتفضل دفعة لوحدها
-A note cannot be edited or deleted once it is written. Only the owner can delete one. ||| الملاحظة مينفعش تتعدل ولا تتحذف بعد ما تتكتب. الحذف للمالك بس.
+Only the owner can delete a note. ||| الحذف للمالك بس.
 Delete ||| امسح
 Delete this note? ||| تمسح الملاحظة دي؟
 The note was deleted. ||| الملاحظة اتمسحت.
@@ -913,7 +913,7 @@ Held ||| اتعمل
 Missed ||| ماحصلش
 No one-to-one meetings yet. ||| لسه مفيش اجتماعات فردية.
 Student record ||| سجل الطالب
-Everything the instructors wrote about this student, from the placement test to today. Nothing is deleted. ||| كل حاجة المدرسين كتبوها عن الطالب ده، من اختبار تحديد المستوى لحد النهاردة. مفيش حاجة بتتمسح.
+Everything the instructors wrote about this student, from the placement test to today. ||| كل حاجة المدرسين كتبوها عن الطالب ده، من اختبار تحديد المستوى لحد النهاردة.
 Admins and management only ||| للإدارة والمنيجمنت بس
 Visible to the student ||| الطالب بيشوفها
 Open the video ||| افتح الفيديو
@@ -1318,6 +1318,12 @@ Hello Zia Academy, my name is ||| أهلاً زيا أكاديمي، أنا
 years of experience ||| سنين خبرة
 Abeer Saeed ||| عبير سعيد
 Article by ||| بقلم
+Saved ||| اتحفظ
+from ||| من
+Choosing an offer sets the level and the price it was sold at. ||| اختيار العرض بيحدد المستوى والسعر اللي الطالب حجزه بيه.
+The offer is no longer available. ||| العرض ده مش متاح خلاص.
+Pick the level the booking is for. ||| اختار المستوى اللي الحجز عليه.
+Recorded by ||| سجّله
 """
 
 AR = {}

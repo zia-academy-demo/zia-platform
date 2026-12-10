@@ -5,8 +5,8 @@
 {% else %}<p class="muted">{{ _('No one-to-one meetings yet.') }}</p>{% endfor %}</div>
 
 <div class="card" id="record-log"><h3>{{ _('Student record') }}</h3>
-<p class="muted small">{{ _('Everything the instructors wrote about this student, from the placement test to today. Nothing is deleted.') }}</p>
-<p class="small">{{ _('A note cannot be edited or deleted once it is written. Only the owner can delete one.') }}</p>
+<p class="muted small">{{ _('Everything the instructors wrote about this student, from the placement test to today.') }}</p>
+<p class="small">{{ _('Only the owner can delete a note.') }}</p>
 {% for n in notes %}<div class="li"><div class="row small"><b>{{ who(n.author_id) }}</b><span class="muted">{{ _(n.arole|capitalize) if n.arole else '' }} · {{ n.created_at|dt }}</span><span class="grow"></span>{% if n.audience == 'admin' %}<span class="badge b-pending">{{ _('Admins and management only') }}</span>{% else %}<span class="badge b-active">{{ _('Visible to the student') }}</span>{% endif %}
 {% if me.role == 'owner' %}<form method="post" action="{{ url_for('student_note_delete', sid=u.id, nid=n.id) }}" style="display:inline" data-confirm="{{ _('Delete this note?') }}">{{ m.csrf_in() }}<button class="btn small">{{ _('Delete') }}</button></form>{% endif %}</div>
 <div>{{ n.body }}</div>{% if n.video %}<a class="btn small" href="{{ url_for('student_note_video', sid=u.id, nid=n.id) }}" target="_blank" rel="noopener">{{ _('Open the video') }}</a>{% endif %}</div>

@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 21
+SCHEMA_VERSION = 22
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -253,6 +253,8 @@ def init_schema(db):
         _migrate_20(db)
     if ver < 21:
         _migrate_21(db)
+    if ver < 22:
+        _migrate_22(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -278,6 +280,28 @@ def _create_indexes(db):
     """Indexes for the columns the screens filter and join on. Created after the migrations, because some of the
     tables they cover are added by a migration rather than by the base schema."""
     db.executescript(INDEXES)
+
+
+def _migrate_22(db):
+    """Schema 22: a booking becomes a row of its own, and an offer carries the level it starts at. Until now the
+    booking only overwrote "the latest enrollment": a student with none lost the offer silently, and the price agreed
+    on the day was never written anywhere, so a later change to the offer rewrote what he had been promised. The
+    bookings table keeps the offer, the amount at the moment of booking, how many levels, the level, the customer
+    service agent and the date, and the enrollment (created when the student has none, in "pending payment") carries
+    the same price so the money block reads from it. Existing students are untouched: the table starts empty and
+    offers only gain a nullable column."""
+    ocols = [r[1] for r in db.execute("PRAGMA table_info(offers)")]
+    if "level_number" not in ocols:
+        db.execute("ALTER TABLE offers ADD COLUMN level_number INTEGER")
+    db.execute("""CREATE TABLE IF NOT EXISTS bookings(
+      id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      enrollment_id INTEGER REFERENCES enrollments(id) ON DELETE SET NULL,
+      offer_id INTEGER REFERENCES offers(id), offer_label TEXT NOT NULL DEFAULT '',
+      amount INTEGER NOT NULL DEFAULT 0, levels INTEGER NOT NULL DEFAULT 1,
+      level_id INTEGER REFERENCES levels(id), cs_agent INTEGER REFERENCES users(id),
+      booked_at TEXT NOT NULL DEFAULT '', created_by INTEGER REFERENCES users(id),
+      created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    db.commit()
 
 
 def _migrate_21(db):
@@ -402,7 +426,15 @@ def _migrate_15(db):
     db.execute("CREATE INDEX IF NOT EXISTS prices_key ON prices(key, effective_from)")
     db.execute("""CREATE TABLE IF NOT EXISTS offers(
       id INTEGER PRIMARY KEY, label TEXT NOT NULL, levels INTEGER NOT NULL DEFAULT 1, amount INTEGER NOT NULL DEFAULT 0,
-      effective_from TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, created_by INTEGER REFERENCES users(id),
+      level_number INTEGER, effective_from TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, created_by INTEGER REFERENCES users(id),
+      created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS bookings(
+      id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      enrollment_id INTEGER REFERENCES enrollments(id) ON DELETE SET NULL,
+      offer_id INTEGER REFERENCES offers(id), offer_label TEXT NOT NULL DEFAULT '',
+      amount INTEGER NOT NULL DEFAULT 0, levels INTEGER NOT NULL DEFAULT 1,
+      level_id INTEGER REFERENCES levels(id), cs_agent INTEGER REFERENCES users(id),
+      booked_at TEXT NOT NULL DEFAULT '', created_by INTEGER REFERENCES users(id),
       created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
     cols = [r[1] for r in db.execute("PRAGMA table_info(score_sheets)")]
     if "scored_by" not in cols:

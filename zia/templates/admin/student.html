@@ -44,17 +44,21 @@
 
 {# 5 — what we promised him: the offer, the level, who booked it #}
 <div class="card"><h3>{{ _('The booking') }}</h3>
+{% if booking %}<p class="small"><span class="badge b-active">{{ _('Saved') }}</span>
+{% if booking.offer_label %}<b>{{ booking.offer_label }}</b> · {{ money(booking.amount) }} · {% endif %}{{ lvcount(booking.levels) }}{% if booking.lnum %} · {{ _('from') }} {{ lvl(booking.lnum) }}{% endif %}
+<span class="muted"> · {{ booking.booked_at or booking.created_at|dt('%Y-%m-%d') }}{% if booking.cs_name %} · {{ _('Booked by') }} {{ booking.cs_name }}{% endif %} · {{ _('Recorded by') }} {{ who(booking.created_by) }}</span></p>{% endif %}
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="booking">
 <div class="grid2">
-<label>{{ _('The offer') }}<select name="offer_id"><option value="">{{ _('No offer') }}</option>{% for o in offers %}<option value="{{ o.id }}" {{ 'selected' if enr and enr[0].offer_id==o.id }}>{{ o.label }} · {{ o.levels }} {{ _('levels') if o.levels>1 else _('level') }} · {{ money(o.amount) }}</option>{% endfor %}</select></label>
+<label>{{ _('The offer') }}<select name="offer_id"><option value="">{{ _('No offer') }}</option>{% for o in offers %}<option value="{{ o.id }}" {{ 'selected' if enr and enr[0].offer_id==o.id }}>{{ o.label }} · {{ lvcount(o.levels) }} · {{ money(o.amount) }}</option>{% endfor %}</select></label>
 <label>{{ _('The level booked') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if u.level_id==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label></div>
+<p class="muted small">{{ _('Choosing an offer sets the level and the price it was sold at.') }}</p>
 <div class="grid2">
 <label>{{ _('Booked by') }}<select name="cs_agent"><option value="">—</option>{% for p in staff_list %}<option value="{{ p.id }}" {{ 'selected' if u.cs_agent==p.id }}>{{ p.name }}</option>{% endfor %}</select></label>
 <label>{{ _('Booked on') }}<input type="date" name="booked_at" value="{{ u.booked_at or '' }}"></label></div>
 <button class="btn primary">{{ _('Save the booking') }}</button></form></div>
 
 {# 6 — the money: price, paid, the rest, the installments #}
-{% for a in accounts %}<div class="card"><div class="page-h"><h3>{{ _('The account') }} · {{ lvl(a.lnum) }}</h3><span class="badge">{{ a.package_levels }} {{ _('levels') if a.package_levels>1 else _('level') }}</span></div>
+{% for a in accounts %}<div class="card"><div class="page-h"><h3>{{ _('The account') }} · {{ lvl(a.lnum) }}</h3><span class="badge">{{ lvcount(a.package_levels) }}</span></div>
 <div class="stats"><div class="stat"><span>{{ _('Total') }}</span><b>{{ money(a.money.price) }}</b><small>{{ _('the list price') }}</small></div>
 <div class="stat"><span>{{ _('Value') }}</span><b>{{ money(a.money.net) }}</b><small>{% if a.money.discount %}{{ _('after a discount of') }} {{ money(a.money.discount) }}{% else %}{{ _('no discount') }}{% endif %}</small></div>
 <div class="stat"><span>{{ _('Paid') }}</span><b>{{ money(a.money.paid) }}</b></div>
@@ -65,7 +69,7 @@
 <td>{% if i.state=='paid' %}{{ m.badge('approved') }}{% elif i.state=='late' %}<span class="badge b-pending">{{ _('Late') }} {{ i.days_late }} {{ _('days') }}</span>{% else %}{{ m.badge('pending') }}{% endif %}</td>
 <td>{% if i.state!='paid' %}<form method="post" action="{{ url_for('admin_payment_new') }}" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="_once" value="{{ once() }}"><input type="hidden" name="eid" value="{{ a.id }}"><input type="hidden" name="amount" value="{{ i.left }}"><input type="hidden" name="method" value="cash"><input type="hidden" name="note" value="{{ _('Installment') }} {{ i.position }}"><button class="btn small">{{ _('Record this installment') }}</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
 <form method="post" action="{{ url_for('admin_enrollment_plan', eid=a.id) }}" class="row gap" style="margin-top:10px">{{ m.csrf_in() }}
-<label>{{ _('Package') }}<select name="levels">{% for n in [1,2,3] %}<option value="{{ n }}" {{ 'selected' if n==a.package_levels }}>{{ n }} {{ _('levels') if n>1 else _('level') }}</option>{% endfor %}</select></label>
+<label>{{ _('Package') }}<select name="levels">{% for n in [1,2,3] %}<option value="{{ n }}" {{ 'selected' if n==a.package_levels }}>{{ lvcount(n) }}</option>{% endfor %}</select></label>
 <label>{{ _('Total price') }}<input name="price" type="number" value="{{ a.money.price }}" style="max-width:110px"></label>
 <label>{{ _('Discount') }}<input name="discount" type="number" value="{{ a.money.discount }}" style="max-width:100px"></label>
 <label>{{ _('The reason for the discount') }}<input name="discount_reason" value="{{ a.discount_reason or '' }}" maxlength="200" placeholder="{{ _('Scholarship, a brother, a special case') }}"></label>
