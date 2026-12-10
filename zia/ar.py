@@ -441,7 +441,7 @@ Notify students ||| ابعت إشعار للطلاب
 Offer ends on (optional) ||| العرض بينتهي يوم (اختياري)
 Offers ||| العروض
 Offers & prices ||| العروض والأسعار
-Offline ||| أوفلاين
+Offline ||| أوفلاين — فرع المنصورة
 Old price (crossed out) ||| السعر القديم (متشطّب)
 One to one with your instructor ||| واحد لواحد مع المدرس
 Online ||| أونلاين
@@ -528,7 +528,7 @@ Registering and the placement test are free. ||| التسجيل واختبار �
 Reject ||| رفض
 Reject this payment? ||| ترفض الدفعة دي؟
 Rejected ||| مرفوض
-Remove ||| شيل
+Remove ||| حذف
 Remove this student from the group? ||| تشيل الطالب ده من المجموعة؟
 Renewal ||| تجديد
 Repeat new password ||| اكتب كلمة السر الجديدة تاني
@@ -1337,6 +1337,10 @@ Edit the booking ||| عدّل الحجز
 The booking was updated. ||| الحجز اتعدل.
 This booking covers ||| الحجز ده بيغطي
 The offer saves the price it was sold at. The level is yours to pick; the offer start level is only a suggestion. ||| العرض بيسجّل سعره وقت الحجز. المستوى بتختاره انت بنفسك، ومستوى بداية العرض مجرد اقتراح.
+The student came back ||| الطالب عاد
+Levels he covered before and booked again. His last level is the repeated one. ||| مستويات خدها قبل كده وحجزها تاني. آخره مستوى هو المستوى المتكرر.
+Repeated level ||| المستوى المتكرر
+Repeat ||| تكرار
 """
 
 AR = {}

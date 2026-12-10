@@ -1050,6 +1050,13 @@ def register(app):
         bk = q("""SELECT b.*, l.number lnum, u.name cs_name FROM bookings b
                   LEFT JOIN levels l ON l.id=b.level_id LEFT JOIN users u ON u.id=b.cs_agent
                   WHERE b.student_id=? ORDER BY b.id DESC LIMIT 1""", (sid,), one=True)
+        repeats = []
+        if g.user["role"] in ("admin", "ops", "owner", "management"):
+            for r in q("""SELECT b.*, u.name cs_name FROM bookings b LEFT JOIN users u ON u.id=b.cs_agent
+                          WHERE b.student_id=? AND b.repeat_levels<>'' ORDER BY b.booked_at DESC, b.id DESC""", (sid,)):
+                d = dict(r)
+                d["nums"] = [int(x) for x in (r["repeat_levels"] or "").split(",") if x.isdigit()]
+                repeats.append(d)
         open_groups = q("""SELECT g.*, l.number lnum, (SELECT COUNT(*) FROM enrollments e WHERE e.group_id=g.id AND e.status='active') used
                            FROM groups g JOIN levels l ON l.id=g.level_id WHERE g.status IN ('forming','active')
                            ORDER BY (g.level_id=?) DESC, (g.course_type=?) DESC, g.start_date""", (u["level_id"], u["course_type"]))
@@ -1063,7 +1070,7 @@ def register(app):
                                credit=S.credit_balance(get_db(), sid),
                                can_note=True, is_admin=True, next_url=request.path, stage_tags=C.STAGE_TAGS,
                                offers=q("SELECT * FROM offers WHERE active=1 ORDER BY label"),
-                               booking=bk,
+                               booking=bk, repeats=repeats,
                                booking_seq=[int(x) for x in (bk["level_sequence"] or "").split(",") if x.isdigit()] if bk else [],
                                staff_list=q("""SELECT id, name, role FROM users WHERE active=1 AND role IN
                                                ('owner','admin','management','ops','supervisor') ORDER BY name"""),
@@ -1161,12 +1168,18 @@ def register(app):
                 return redirect(url_for("admin_student", sid=sid))
             amount = offer["amount"] if offer else 0
             levels = offer["levels"] if offer else 1
-            ex("UPDATE students SET cs_agent=?, booked_at=? WHERE user_id=?", (cs or None, when, sid))
-            if lv and q("SELECT 1 FROM levels WHERE id=?", (lv,), one=True):
-                ex("UPDATE students SET level_id=? WHERE user_id=?", (lv, sid))
             # the booking keeps the price agreed today, so a later change to the offer cannot rewrite what he was told
             e = q("SELECT id FROM enrollments WHERE student_id=? ORDER BY id DESC LIMIT 1", (sid,), one=True)
             eid = e["id"] if e else None
+            # what he is about to cover, and whether he already covered any of it: a level he did before makes this
+            # booking a repeat, and the repeated level is the one he is on now. The subscription this booking rewrites
+            # is not counted against it.
+            run = level_run(lv, levels)
+            reps = repeats_in(sid, run, enrollment_id=eid)
+            ex("UPDATE students SET cs_agent=?, booked_at=? WHERE user_id=?", (cs or None, when, sid))
+            now_level = (level_id_of(reps[0]) if reps else None) or lv
+            if now_level and q("SELECT 1 FROM levels WHERE id=?", (now_level,), one=True):
+                ex("UPDATE students SET level_id=? WHERE user_id=?", (now_level, sid))
             if offer and eid:
                 ex("UPDATE enrollments SET offer_id=?, price=?, package_levels=? WHERE id=?",
                    (oid, amount, levels, eid))
@@ -1175,11 +1188,13 @@ def register(app):
                             VALUES(?,?,'pending_payment',?,?,?,?)""",
                          (sid, lv, levels, amount, oid, g.user["id"]))
             ex("""INSERT INTO bookings(student_id,enrollment_id,offer_id,offer_label,amount,levels,level_id,cs_agent,
-                                     booked_at,level_sequence,created_by)
-                  VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                                     booked_at,level_sequence,repeat_levels,created_by)
+                  VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
                (sid, eid, oid or None, (offer["label"] if offer else ""), amount, levels, lv, cs or None, when,
-                ",".join(str(x) for x in level_run(lv, levels)), g.user["id"]))
-            audit(g.user["id"], "booking", "%s offer=%s amount=%s level=%s cs=%s" % (sid, oid, amount, lv, cs))
+                ",".join(str(x) for x in run), ",".join(str(x) for x in reps), g.user["id"]))
+            recompute_repeats(sid)
+            audit(g.user["id"], "booking", "%s offer=%s amount=%s level=%s cs=%s repeat=%s"
+                  % (sid, oid, amount, lv, cs, ",".join(str(x) for x in reps) or "-"))
             commit()
             flash_(tr(g.lang, "The booking was saved."))
         elif a == "booking_edit":
@@ -1193,13 +1208,18 @@ def register(app):
             levels = max(1, min(3, levels))
             if lv and not q("SELECT 1 FROM levels WHERE id=?", (lv,), one=True):
                 lv = b["level_id"]
-            ex("UPDATE bookings SET level_id=?, levels=?, level_sequence=? WHERE id=?",
-               (lv, levels, ",".join(str(x) for x in level_run(lv, levels)), b["id"]))
+            run = level_run(lv, levels)
+            reps = repeats_in(sid, run, booking_id=b["id"], enrollment_id=b["enrollment_id"])
+            ex("UPDATE bookings SET level_id=?, levels=?, level_sequence=?, repeat_levels=? WHERE id=?",
+               (lv, levels, ",".join(str(x) for x in run), ",".join(str(x) for x in reps), b["id"]))
             if b["enrollment_id"] and q("SELECT 1 FROM enrollments WHERE id=?", (b["enrollment_id"],), one=True):
                 ex("UPDATE enrollments SET level_id=?, package_levels=? WHERE id=?", (lv, levels, b["enrollment_id"]))
-            if lv:
-                ex("UPDATE students SET level_id=? WHERE user_id=?", (lv, sid))
-            audit(g.user["id"], "booking_edit", "%s booking=%s level=%s levels=%s" % (sid, b["id"], lv, levels))
+            now_level = (level_id_of(reps[0]) if reps else None) or lv
+            if now_level:
+                ex("UPDATE students SET level_id=? WHERE user_id=?", (now_level, sid))
+            recompute_repeats(sid)
+            audit(g.user["id"], "booking_edit", "%s booking=%s level=%s levels=%s repeat=%s"
+                  % (sid, b["id"], lv, levels, ",".join(str(x) for x in reps) or "-"))
             commit()
             flash_(tr(g.lang, "The booking was updated."))
         elif a == "contract":
@@ -1793,6 +1813,38 @@ def register(app):
             return []
         return [r["number"] for r in q("SELECT number FROM levels WHERE number>=? ORDER BY number LIMIT ?",
                                        (row["number"], max(1, min(3, int(count or 1)))))]
+
+    def level_id_of(number):
+        row = q("SELECT id FROM levels WHERE number=?", (number,), one=True)
+        return row["id"] if row else None
+
+    def covered_levels(sid, before_id=None, exclude_enrollment=None):
+        """Every level the student had already been given before a booking: the runs of the bookings made before it,
+        and the levels of his subscriptions. A booking is a repeat when its run touches any of these."""
+        nums = set()
+        for b in q("SELECT id, level_sequence FROM bookings WHERE student_id=?", (sid,)):
+            if before_id is not None and b["id"] >= before_id:
+                continue
+            nums |= set(int(x) for x in (b["level_sequence"] or "").split(",") if x.isdigit())
+        for e in q("SELECT id, level_id, package_levels FROM enrollments WHERE student_id=?", (sid,)):
+            if exclude_enrollment and e["id"] == exclude_enrollment:
+                continue
+            nums |= set(level_run(e["level_id"], e["package_levels"] or 1))
+        return nums
+
+    def repeats_in(sid, run, booking_id=None, enrollment_id=None):
+        """Which levels of a run the student had already covered."""
+        return [n for n in run if n in covered_levels(sid, before_id=booking_id, exclude_enrollment=enrollment_id)]
+
+    def recompute_repeats(sid):
+        """Rebuild every repeat flag in the order the bookings were made, so changing one booking cannot leave a
+        later one flagged for a level that is no longer covered."""
+        for b in q("""SELECT id, level_sequence, repeat_levels, enrollment_id FROM bookings
+                      WHERE student_id=? ORDER BY id""", (sid,)):
+            run = [int(x) for x in (b["level_sequence"] or "").split(",") if x.isdigit()]
+            reps = repeats_in(sid, run, booking_id=b["id"], enrollment_id=b["enrollment_id"])
+            if reps != [int(x) for x in (b["repeat_levels"] or "").split(",") if x.isdigit()]:
+                ex("UPDATE bookings SET repeat_levels=? WHERE id=?", (",".join(str(x) for x in reps), b["id"]))
 
     def student_profile(sid):
         return q("""SELECT u.*, s.level_id, s.status sstatus, s.placement_score, s.course_type, s.mode, s.format, s.stage,

@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 24
+SCHEMA_VERSION = 25
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -260,6 +260,8 @@ def init_schema(db):
         _migrate_23(db)
     if ver < 24:
         _migrate_24(db)
+    if ver < 25:
+        _migrate_25(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -285,6 +287,18 @@ def _create_indexes(db):
     """Indexes for the columns the screens filter and join on. Created after the migrations, because some of the
     tables they cover are added by a migration rather than by the base schema."""
     db.executescript(INDEXES)
+
+
+def _migrate_25(db):
+    """Schema 25: a booking can repeat a level the student already covered. A student books three levels from
+    Starter, then comes back for A1 Low: the second booking covers a level he has already done, and that repeated
+    level is the one he is on now. The booking records which levels in its run were already covered, so the student
+    page can show the repeat without recomputing the history every time. Existing bookings are untouched: the column
+    starts empty, and empty means no repeat."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(bookings)")]
+    if "repeat_levels" not in cols:
+        db.execute("ALTER TABLE bookings ADD COLUMN repeat_levels TEXT NOT NULL DEFAULT ''")
+    db.commit()
 
 
 def _migrate_24(db):
@@ -329,6 +343,7 @@ def _migrate_22(db):
       amount INTEGER NOT NULL DEFAULT 0, levels INTEGER NOT NULL DEFAULT 1,
       level_id INTEGER REFERENCES levels(id), cs_agent INTEGER REFERENCES users(id),
       booked_at TEXT NOT NULL DEFAULT '', level_sequence TEXT NOT NULL DEFAULT '',
+      repeat_levels TEXT NOT NULL DEFAULT '',
       created_by INTEGER REFERENCES users(id),
       created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
     db.commit()

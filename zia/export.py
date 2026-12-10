@@ -35,7 +35,7 @@ SES_AR = {"scheduled": "قادمة", "held": "اتعملت", "cancelled": "مل�
 PAY_AR = {"pending": "مستني المراجعة", "approved": "مقبول", "rejected": "مرفوض"}
 KIND_AR = {"lecture": "محاضرة", "exam": "امتحان المستوى"}
 STATUS_AR = {k: ar for k, _en, ar in C.STATUSES}
-MODE_AR = {"online": "أونلاين", "offline": "أوفلاين"}
+MODE_AR = {"online": "أونلاين", "offline": "أوفلاين — فرع المنصورة"}
 YES = lambda v: "نعم" if v else "لا"
 
 
