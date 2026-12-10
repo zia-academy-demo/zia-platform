@@ -1414,6 +1414,7 @@ Levels taught ||| المستويات اللي درّسها
 %s of %s students ||| %s من %s طلاب
 Ends ||| بينتهي
 %s of %s student ||| %s من %s طالب
+Students ask for a one-to-one meeting and pick 3 slots. The student suggests three times. Pick the date and time that suit the instructor, and both the instructor and the student are notified. ||| الطالب بيطلب اجتماع فردي ويختار 3 مواعيد. انت اختار الميعاد اللي يناسب الإنستراكتور، والطالب والإنستراكتور هيتبلغوا بيه.
 """
 
 AR = {}
