@@ -493,7 +493,11 @@ def register(app):
     @app.route("/stories")
     def stories():
         from . import stories as lib
-        # the free library is open to everyone, signed in or not
+        # a signed-out visitor sees the hero, the level tabs and the free-account box;
+        # the stories themselves open once they have an account
+        if not g.user:
+            return render_template("public/stories.html", levels=lib.LEVELS, cur_level=None, story=None,
+                                   total=len(lib.STORIES))
         lv, story = lib.pick(request.args.get("level"), request.args.get("story"))
         return render_template("public/stories.html", levels=lib.LEVELS, cur_level=lv, story=story,
                                total=len(lib.STORIES))

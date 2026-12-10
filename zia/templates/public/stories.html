@@ -70,6 +70,11 @@
   <h2>قصص المستوى ده جاية قريب</h2>
   <p>اختار مستوى تاني من التابات فوق، وهتلاقي قصصه جاهزة.</p>
 </div>
+{% else %}
+<div class="st-gate">
+  <p>القصص مجانية، بس محتاجة أكونت. اعمل حساب مجاني وخش، وهتلاقي كل القصص والتسجيل الصوتي والأسئلة مفتوحة ليك.</p>
+  <div class="st-gatebtns"><a class="btn primary lg" href="{{ url_for('register_student') }}">اعمل أكونت مجاني</a><a class="btn lg" href="{{ url_for('login', next=url_for('stories')) }}">ادخل بحسابك</a></div>
+</div>
 {% endif %}
 
 </div></section>
