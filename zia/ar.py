@@ -1564,6 +1564,8 @@ Fail ||| راسب
 Your final result ||| نتيجتك النهائية
 out of 100 ||| من ١٠٠
 Absence and the written test fill themselves. The rest is yours to type, and the total and the grade follow. ||| الغياب والامتحان التحريري بيتملوا لوحدهم. الباقي بتكتبه، والمجموع والتقدير بيطلعوا لوحدهم.
+Final exam questions ||| أسئلة امتحانات آخر المستوى
+Placement exam questions ||| أسئلة امتحان تحديد المستوى
 """
 
 AR = {}
