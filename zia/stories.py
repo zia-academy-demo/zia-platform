@@ -18,7 +18,8 @@ AUDIO_DIR = "stories/audio/"
 _JSON = os.path.join(os.path.dirname(__file__), "content", "stories.json")
 
 MARK = re.compile(r"\*([^*]+)\*")
-LEVEL_ORDER = ("A1", "B1", "C1")
+LEVEL_ORDER = ("A1", "A2", "B1", "B2", "C1")
+LEVEL_AR = {"A1": "مبتدئ", "A2": "ما قبل المتوسط", "B1": "متوسط", "B2": "فوق المتوسط", "C1": "متقدم"}
 
 
 def _load():
@@ -63,8 +64,7 @@ STORIES = sorted((_build(s) for s in DATA["stories"]), key=lambda s: (LEVEL_ORDE
 LEVELS = []
 for code in LEVEL_ORDER:
     items = [s for s in STORIES if s["level"] == code]
-    if items:
-        LEVELS.append({"code": code, "ar": items[0].get("audience", ""), "stories": items, "count": len(items)})
+    LEVELS.append({"code": code, "ar": LEVEL_AR[code], "stories": items, "count": len(items)})
 
 BY_ID = {s["id"]: s for s in STORIES}
 
@@ -77,10 +77,15 @@ def level_of(code):
 
 
 def pick(level_code, story_id):
-    """The level to show, and the story inside it: the asked-for one, else the first of that level."""
+    """The level to show, and the story inside it: the asked-for one, else the first of that level.
+
+    A level with no stories yet still comes back, with story None, so the page can show its empty state.
+    """
     lv = level_of(level_code)
     if not lv:
         return None, None
+    if not lv["stories"]:
+        return lv, None
     story = BY_ID.get(story_id or "")
     if not story or story["level"] != lv["code"]:
         story = lv["stories"][0]
