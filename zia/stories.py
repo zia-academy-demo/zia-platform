@@ -48,8 +48,17 @@ def render(passage, vocab):
     return Markup("").join(out)
 
 
+THEME_EN = {
+    "routine": "Daily routine",
+    "travel": "Travel",
+    "settling": "Arriving and settling in",
+    "economics": "Economics",
+}
+
+
 def _build(s):
     s = dict(s)
+    s["themeEn"] = THEME_EN.get(s.get("theme_key"), "")
     s["paras_html"] = [render(p, s["vocab"]) for p in s["passage"].split("\n\n") if p.strip()]
     s["audio_src"] = AUDIO_DIR + s["audio"]
     for v in s["vocab"]:

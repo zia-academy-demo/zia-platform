@@ -18,21 +18,21 @@
 {% if story %}
 {% if cur_level.stories|length > 1 %}
 <details class="st-pick">
-  <summary><span class="st-pickl">{{ txt.story_of.format(a=story.day, b=cur_level.count) }}</span><b dir="ltr">{{ story.title }}</b><span class="st-pickar">{{ story.titleAr }}</span><span class="st-pickchev" aria-hidden="true">▾</span></summary>
+  <summary><span class="st-pickl">{{ txt.story_of.format(a=story.day, b=cur_level.count) }}</span><b dir="ltr">{{ story.title }}</b>{% if lang == 'ar' %}<span class="st-pickar">{{ story.titleAr }}</span>{% endif %}<span class="st-pickchev" aria-hidden="true">▾</span></summary>
   <div class="st-picklist">
-  {% for s in cur_level.stories %}<a class="st-pickrow{% if s.id == story.id %} on{% endif %}" href="{{ url_for('stories', level=cur_level.code, story=s.id) }}"><i>{{ txt.day.format(n=s.day) }}</i><b dir="ltr">{{ s.title }}</b><span>{{ s.titleAr }}</span></a>{% endfor %}
+  {% for s in cur_level.stories %}<a class="st-pickrow{% if s.id == story.id %} on{% endif %}" href="{{ url_for('stories', level=cur_level.code, story=s.id) }}"><i>{{ txt.day.format(n=s.day) }}</i><b dir="ltr">{{ s.title }}</b>{% if lang == 'ar' %}<span>{{ s.titleAr }}</span>{% endif %}</a>{% endfor %}
   </div>
 </details>
 {% endif %}
 
 <article class="st-card" data-lv="{{ story.level }}">
   <div class="st-head">
-    <span class="st-topic">{{ story.theme }}</span>
+    {% set topic = story.theme if lang == 'ar' else story.themeEn %}{% if topic %}<span class="st-topic">{{ topic }}</span>{% endif %}
     <span class="st-day">{{ txt.day.format(n=story.day) }}</span>
     <h2 class="st-title" dir="ltr">{{ story.title }}</h2>
-    <p class="st-tar">{{ story.titleAr }}</p>
+    {% if lang == 'ar' %}<p class="st-tar">{{ story.titleAr }}</p>{% endif %}
     <p class="st-meta"><b class="st-lv">{{ story.level }}</b> <span class="st-lven" dir="ltr">{{ cur_level.en }}</span> <span>{{ txt.meta.format(w=story.words, m=story.minutes) }}</span></p>
-    {% if story.canDo %}<p class="st-cando">{{ txt.cando }}{{ story.canDo }}</p>{% endif %}
+    {% if story.canDo and lang == 'ar' %}<p class="st-cando">{{ txt.cando }}{{ story.canDo }}</p>{% endif %}
   </div>
 
   <div class="st-player" data-src="{{ url_for('static', filename=story.audio_src) }}" data-total="0:00">
