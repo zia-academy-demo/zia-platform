@@ -1,5 +1,5 @@
-{% extends 'base.html' %}{% block body %}
-<div class="page-h"><h1>{{ _('Groups') }}</h1><button class="btn primary" data-open="newg">＋ {{ _('Create group') }}</button></div>
+{% extends 'base.html' %}{% block body %}{% set can_manage = me.role in ('owner', 'admin') %}
+<div class="page-h"><h1>{{ _('Groups') }}</h1>{% if can_manage %}<button class="btn primary" data-open="newg">＋ {{ _('Create group') }}</button>{% endif %}</div>
 <form class="filters" method="get">
 <select name="level" data-autosubmit><option value="">{{ _('All levels') }}</option>{% for l in levels %}<option value="{{ l.number }}" {{ 'selected' if f.level==l.number|string }}>{{ lvl(l) }}</option>{% endfor %}</select>
 <select name="mode" data-autosubmit><option value="">{{ _('All modes') }}</option><option value="offline" {{ 'selected' if f.mode=='offline' }}>{{ _('Offline') }}</option><option value="online" {{ 'selected' if f.mode=='online' }}>{{ _('Online') }}</option></select>
@@ -21,7 +21,7 @@
 {% else %}<p class="muted">{{ _('No groups yet.') }}</p>{% endfor %}</div>
 <aside class="card"><h3>{{ _('Waiting list') }} ({{ wait|length }})</h3>
 {% for w in wait %}<div class="li"><b>{{ w.name }}</b><div class="muted small">{{ lvl(w.lnum) }} · {{ _('Payment pending') if w.status=='pending_payment' else _('Waiting for a seat') }}</div></div>{% else %}<p class="muted">{{ _('Nobody is waiting.') }}</p>{% endfor %}</aside></div>
-{% call m.modal('newg', _('Create group')) %}
+{% if can_manage %}{% call m.modal('newg', _('Create group')) %}
 <form method="post" action="{{ url_for('admin_group_new') }}" class="stack">{{ m.csrf_in() }}
 <label>{{ _('Group name') }}<input name="name" required maxlength="80"></label>
 <div class="grid2"><label>{{ _('Level') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if request.args.get('level')|string == l.number|string }}>{{ lvl(l) }}</option>{% endfor %}</select></label>
@@ -29,11 +29,11 @@
 <div class="grid2"><label>{{ _('Course type') }}<select name="course_type">{% for k,en,ar in course_types %}<option value="{{ k }}">{{ ar if lang=='ar' else en }}</option>{% endfor %}</select></label><label>{{ _('Format') }}<select name="format"><option value="group">{{ _('Group') }}</option><option value="private">{{ _('Private') }}</option></select></label></div>
 <div class="grid2"><label>{{ _('Offline or online') }}<select name="mode"><option value="offline">{{ _('Offline') }}</option><option value="online">{{ _('Online') }}</option></select></label>
 </div>
-<label>{{ _('Days') }}{{ m.daypair('6,2') }}</label><p class="muted small">{{ _('Friday is a day off.') }}</p>
+<label>{{ _('Days') }}</label>{{ m.dayset('6,2') }}
 <label>{{ _('First session date') }}{{ startpicker() }}</label>
 <div class="grid3"><label>{{ _('Start') }}<input type="time" name="start_time" value="18:00" required></label><label>{{ _('End') }}<input type="time" name="end_time" value="19:30" required></label>
 <label>{{ _('Capacity') }}<input type="number" name="capacity" value="10" min="1" max="40"></label></div>
 <div class="grid2"><label>{{ _('Minimum to start') }}<input type="number" name="min_students" value="4" min="1"></label><label>{{ _('Location or link') }}<input name="location" maxlength="200"></label></div>
 <button class="btn primary">{{ _('Create group') }}</button></form>{% endcall %}
-{% if request.args.get('new') %}<span data-autonew="newg" hidden></span>{% endif %}
+{% if request.args.get('new') %}<span data-autonew="newg" hidden></span>{% endif %}{% endif %}
 {% endblock %}

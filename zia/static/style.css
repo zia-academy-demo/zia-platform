@@ -421,3 +421,9 @@ section[id]{scroll-margin-top:84px}
 .opt-row input[type=text],.opt-row input:not([type]){flex:1 1 240px;min-width:180px}
 .opt-row .btn{flex:0 0 auto;white-space:nowrap}
 @media(max-width:640px){.opt-row>*{flex:1 1 100%;width:100%}}
+.dayset{display:flex;flex-direction:column;gap:6px;margin:2px 0 4px}
+.dayset .presets{gap:6px}
+.dayset .daychips{gap:6px}
+.dayset .daychips .chk{border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:#fff;cursor:pointer}
+.dayset .daychips .chk:has(input:checked){border-color:var(--gold,#7e1337);background:#fdf6ec;font-weight:600}
+.dayset p{margin:0}

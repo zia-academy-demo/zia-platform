@@ -897,7 +897,7 @@ def register(app):
         return render_template("admin/instructors.html", ins=ins, sel=sel, groups=gl, hist=hist)
 
     @app.route("/admin/groups")
-    @need("admin")
+    @need("admin", "supervisor", "ops")
     def admin_groups():
         a = request.args
         f_level, f_mode, f_status, f_ct, f_course, f_fmt = (a.get(k, "") for k in ("level", "mode", "status", "ct", "course", "fmt"))
@@ -953,7 +953,7 @@ def register(app):
         return redirect(url_for("admin_group", gid=gid))
 
     @app.route("/admin/groups/<int:gid>")
-    @need("admin")
+    @need("admin", "supervisor", "ops")
     def admin_group(gid):
         db = get_db()
         gr = q("SELECT g.*, l.number lnum, l.lectures, t.name tname FROM groups g JOIN levels l ON l.id=g.level_id LEFT JOIN users t ON t.id=g.teacher_id WHERE g.id=?", (gid,), one=True)
@@ -1068,6 +1068,15 @@ def register(app):
             abort(403)
         ex("DELETE FROM materials WHERE id=?", (mid,))
         commit()
+        if m["filename"]:
+            path = os.path.join(app.config["UPLOAD_DIR"], m["filename"])
+            try:
+                if os.path.isfile(path):
+                    os.remove(path)
+            except OSError:
+                pass
+        audit(g.user["id"], "material_deleted", "%s %s" % (mid, m["title"]))
+        flash_(tr(g.lang, "Material deleted."))
         return back("index")
 
     # student stages

@@ -1487,6 +1487,12 @@ Step 2: defer it to the next scheduled day ||| الخطوة 2: حوّلها لل
 Step 2: compensate it at another time ||| الخطوة 2: عوّضها في وقت تاني
 Compensation: this lecture only is given at the time you pick, then the group goes back to its normal schedule. The numbering does not change. It is for the whole group. ||| التعويض: المحاضرة دي بس بتتاخد في الوقت اللي تختاره، وبعدها المجموعة بترجع لمواعيدها الطبيعية. الترقيم مابيتغيرش. وده للمجموعة كلها.
 On hold: the lecture belongs to nobody for now. Then choose one of the two below. ||| في الإيقاف: المحاضرة مش بتاعة حد دلوقتي. بعد كده اختار واحدة من الاتنين اللي تحت.
+Material deleted. ||| المادة اتمسحت.
+Delete this material? The file is deleted for good. ||| تمسح المادة دي؟ الملف بيتمسح خالص.
+Pick one or two days a week. The buttons above fill in the usual pairs. ||| اختار يوم أو يومين في الأسبوع. الأزرار اللي فوق بتحدد الأزواج المعتادة.
+Choose at least one day a week. ||| اختار يوم واحد على الأقل في الأسبوع.
+A group meets one or two days a week. ||| المجموعة بتقابل يوم أو يومين في الأسبوع.
+Choose a day of the week. ||| اختار يوم من أيام الأسبوع.
 """
 
 AR = {}

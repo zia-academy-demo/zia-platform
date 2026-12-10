@@ -141,19 +141,20 @@ document.addEventListener('change', function (e) {
   else window.addEventListener('load', function () { setTimeout(auto, 30); });
 })();
 
-// Start-date calendar: the day-pair select decides which weekdays can be picked, so a start date
+// Start-date calendar: the ticked weekdays decide which days can be picked, so a start date
 // can never land on a day the group does not meet.
 (function () {
   var box = document.querySelector('[data-datepicker]');
   if (!box) return;
   var hidden = box.querySelector('input[name=start_date]');
   var label = box.querySelector('.dp-val');
-  var sel = document.querySelector('[data-daysel]');
-  function picked() { return (sel ? sel.value : '').split(',').filter(Boolean); }
+  var set = document.querySelector('[data-dayset]');
+  function boxes() { return set ? Array.prototype.slice.call(set.querySelectorAll('input[name=days]')) : []; }
+  function picked() { return boxes().filter(function (b) { return b.checked; }).map(function (b) { return b.value; }); }
   function paint() {
     var on = picked();
     box.querySelectorAll('.dp-d').forEach(function (b) {
-      b.classList.toggle('dp-off', on.indexOf(b.getAttribute('data-wd')) < 0);
+      b.classList.toggle('dp-off', on.length === 0 || on.indexOf(b.getAttribute('data-wd')) < 0);
     });
   }
   box.addEventListener('click', function (e) {
@@ -164,6 +165,19 @@ document.addEventListener('change', function (e) {
     box.querySelectorAll('.dp-d').forEach(function (x) { x.classList.remove('dp-on'); });
     b.classList.add('dp-on');
   });
-  if (sel) sel.addEventListener('change', paint);
+  if (set) {
+    set.addEventListener('change', function (e) {
+      var b = e.target;
+      if (b && b.name === 'days' && b.checked && picked().length > 2) b.checked = false;
+      paint();
+    });
+    set.querySelectorAll('[data-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var vals = (btn.getAttribute('data-preset') || '').split(',').filter(Boolean);
+        boxes().forEach(function (x) { x.checked = vals.indexOf(x.value) >= 0; });
+        paint();
+      });
+    });
+  }
   paint();
 })();

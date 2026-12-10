@@ -15,7 +15,6 @@ DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sun
 METHODS = ["cash", "instapay", "wallet"]
 LEVELS = len(C.LEVELS)
 LECTURES = 10
-PER_WEEK = 2
 WEEKS = 5
 
 
@@ -61,6 +60,21 @@ def wa_link(phone, text=""):
 
 
 # ---------- groups & sessions ----------
+def check_days(days):
+    """The weekdays a group meets: one or two, any of Monday..Sunday."""
+    try:
+        out = sorted(set(int(d) for d in days))
+    except (TypeError, ValueError):
+        raise ValueError("Choose a day of the week.")
+    if any(d < 0 or d > 6 for d in out):
+        raise ValueError("Choose a day of the week.")
+    if not out:
+        raise ValueError("Choose at least one day a week.")
+    if len(out) > C.DAYS_MAX:
+        raise ValueError("A group meets one or two days a week.")
+    return out
+
+
 def next_dates(start, weekdays, count):
     out, d = [], start
     while len(out) < count:
@@ -80,11 +94,7 @@ def create_group(db, name, level_id, teacher_id, mode, days, start_time, end_tim
         fmt = "group"
     if fmt == "private":
         capacity, min_students = 1, 1
-    days = sorted(set(int(d) for d in days))
-    if len(days) != PER_WEEK:
-        raise ValueError("A group meets exactly %d days a week." % PER_WEEK)
-    if tuple(days) not in [tuple(sorted(p)) for p in C.DAY_PAIRS]:
-        raise ValueError("Groups run Saturday+Tuesday, Sunday+Wednesday or Monday+Thursday. Friday is a day off.")
+    days = check_days(days)
     lvl = q("SELECT * FROM levels WHERE id=?", (level_id,), one=True, db=db)
     if not lvl:
         raise ValueError("Unknown level.")
@@ -112,11 +122,7 @@ def make_sessions(db, gid, count, sd, days, start_time, end_time):
 def reschedule_group(db, gid, start_date=None, start_time=None, end_time=None, days=None):
     """Regenerate sessions that have not been held yet."""
     g = q("SELECT * FROM groups WHERE id=?", (gid,), one=True, db=db)
-    days = sorted(set(int(d) for d in (days or parse_days(g["days"]))))
-    if len(days) != PER_WEEK:
-        raise ValueError("A group meets exactly %d days a week." % PER_WEEK)
-    if tuple(days) not in [tuple(sorted(p)) for p in C.DAY_PAIRS]:
-        raise ValueError("Groups run Saturday+Tuesday, Sunday+Wednesday or Monday+Thursday. Friday is a day off.")
+    days = check_days(days or parse_days(g["days"]))
     held = q("SELECT COUNT(*) c FROM sessions WHERE group_id=? AND status='held'", (gid,), one=True, db=db)["c"]
     if held:
         raise ValueError("Cannot reschedule: sessions were already held.")
