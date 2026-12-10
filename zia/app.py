@@ -1811,11 +1811,20 @@ def register(app):
                         flash_(tr(g.lang, "Enter a valid date."), "err")
                         return redirect(url_for("admin_offers"))
                 set_setting(k, v)
+            # The four group prices are the same numbers as the price book, so a change here is written into the book
+            # too: it lands in the movement log, and the next price-book save can no longer reset it behind his back.
+            db = get_db()
+            book = {"price_group_1": ("package:1", "One level"), "price_group_2": ("package:2", "Two levels"),
+                    "price_group_3": ("package:3", "Three levels"), "price_private": ("private", "Private session")}
+            for setting_key, (pkey, label) in book.items():
+                v = clean(request.form.get(setting_key), 40)
+                if v and v.isdigit() and to_int(v) != PR.current(db, pkey):
+                    PR.set_price(db, pkey, label, to_int(v), S.today().isoformat(), g.user["id"])
             audit(g.user["id"], "offers_saved")
             commit()
             flash_(tr(g.lang, "Saved."))
             return redirect(url_for("admin_offers"))
-        return render_template("admin/offers.html", v={k: get_setting(k) for k in keys})
+        return render_template("admin/offers.html", v={k: get_setting(k) for k in keys}, **PR.book_data(get_db()))
 
     @app.route("/admin/levels/<int:lid>/exam", methods=["GET", "POST"])
     @need("admin")

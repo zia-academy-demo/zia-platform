@@ -1,7 +1,54 @@
-{% extends 'base.html' %}{% block body %}<h1>{{ _('Offers & prices') }}</h1><p class="muted">{{ _('These prices show on the public home page. Leave a "was" price empty to hide it.') }}</p>
-<form method="post" class="card stack" style="max-width:640px">{{ m.csrf_in() }}
+{% extends 'base.html' %}{% block body %}<h1>{{ _('Offers & prices') }}</h1>
+<p class="muted">{{ _('Two halves: the offer shown on the home page, and the price book that keeps a date on every price.') }}</p>
+
+<div class="card stack" style="max-width:900px">
+<h2>{{ _('The offer shown on the home page') }}</h2>
+<p class="muted">{{ _('These prices show on the public home page. Leave a "was" price empty to hide it.') }}</p>
+<form method="post" class="stack">{{ m.csrf_in() }}
 {% for key,lab in [('price_group_1',_('Group, 1 level')),('price_group_2',_('Group, 2 levels')),('price_group_3',_('Group, 3 levels')),('price_private',_('Private'))] %}
 <div class="grid2"><label>{{ lab }} ({{ _('EGP') }})<input name="{{ key }}" value="{{ v[key] }}" inputmode="numeric"></label><label>{{ _('Old price (crossed out)') }}<input name="{{ key }}_was" value="{{ v[key ~ '_was'] }}" inputmode="numeric"></label></div>{% endfor %}
 <label>{{ _('Offer ends on (optional)') }}<input type="date" name="offer_ends" value="{{ v.offer_ends }}"></label>
 <label>{{ _('Contact phone shown on the site') }}<input name="contact_phone" value="{{ v.contact_phone }}" dir="ltr"></label>
-<button class="btn primary">{{ _('Save') }}</button></form>{% endblock %}
+<button class="btn primary">{{ _('Save') }}</button></form>
+<p class="muted small">{{ _('Saving a price in the price book below updates the group prices here on its own.') }}</p>
+</div>
+
+<div class="card stack" style="max-width:900px;margin-top:18px">
+<h2>{{ _('The price book') }}</h2>
+<p class="muted">{{ _('One price per thing, with the date it applies from. A change never rewrites what an existing student owes.') }}</p>
+{% set lvnames = {} %}{% for l in levels %}{% set _u = lvnames.update({l.number|string: lvl(l)}) %}{% endfor %}
+{% set pk = {'package:1': _('One level'), 'package:2': _('Two levels'), 'package:3': _('Three levels'), 'private': _('Private session'), 'placement': _('Placement test')} %}
+{% macro pname(key, label) %}{{ pk[key] if key in pk else (lvnames.get(key.split(':')[1], label) if key.startswith('level:') else label) }}{% endmacro %}
+<h3>{{ _('Prices') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('What') }}</th><th>{{ _('The price') }} (EGP)</th><th>{{ _('Applies from') }}</th><th></th></tr></thead><tbody>
+{% for key, label, amount in rows %}<tr><td>{{ pname(key, label) }}</td>
+<td><form method="post" class="row gap" action="{{ url_for('price_list') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="price"><input type="hidden" name="key" value="{{ key }}"><input type="hidden" name="label" value="{{ label }}">
+<input name="amount" type="number" min="0" value="{{ amount if amount is not none else 0 }}" style="max-width:120px"></td>
+<td><input type="date" name="effective_from" value="{{ today }}"></td>
+<td><button class="btn small">{{ _('Save the price') }}</button></form></td></tr>{% endfor %}</tbody></table></div>
+<p class="muted small">{{ _('A student keeps the price recorded at his enrollment. A new price applies from its own date and never goes back and changes an old account.') }}</p>
+
+<h3>{{ _('Offers') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('What') }}</th><th>{{ _('The price') }}</th><th>{{ _('Applies from') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>
+{% for o in offers %}<tr><td>{{ o.label }}{% if o.level_number %}<div class="muted small">{{ _('Starts at level') }} {{ o.level_number }}</div>{% endif %}</td><td>{{ money(o.amount) }} EGP</td><td class="en">{{ o.effective_from }}</td>
+<td>{% if o.active %}<span class="badge b-active">{{ _('Active') }}</span>{% else %}<span class="badge">{{ _('Stopped') }}</span>{% endif %}</td>
+<td><form method="post" action="{{ url_for('price_list') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="offer_off"><input type="hidden" name="oid" value="{{ o.id }}">
+<button class="btn small">{{ _('Stop this offer') if o.active else _('Bring it back') }}</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="muted">—</td></tr>{% endfor %}</tbody></table></div>
+<form method="post" class="row gap" action="{{ url_for('price_list') }}" style="margin-top:10px">{{ m.csrf_in() }}<input type="hidden" name="action" value="offer">
+<label>{{ _('What') }}<input name="label" maxlength="80" placeholder="2 levels 1,600"></label>
+<label>{{ _('Levels') }}<input name="levels" type="number" min="1" max="14" value="2" style="max-width:80px"></label>
+<label>{{ _('Level') }}<select name="level_number"><option value="">—</option>{% for l in levels %}<option value="{{ l.number }}">{{ lvl(l) }}</option>{% endfor %}</select></label>
+<label>{{ _('The price') }}<input name="amount" type="number" min="1" style="max-width:120px"></label>
+<label>{{ _('Applies from') }}<input type="date" name="effective_from" value="{{ today }}"></label>
+<button class="btn primary">{{ _('Add an offer') }}</button></form>
+
+<h3>{{ _('Placement test fee') }}</h3>
+<p class="muted small">{{ _('Zero in the price list means the test is free and the student goes straight in. An amount means the fee is recorded first. This only decides what the credit switch starts as on each fee.') }}</p>
+<form method="post" class="row gap" action="{{ url_for('price_list') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="credit_default">
+<label class="row gap"><input type="checkbox" name="credit_default" value="1" {{ 'checked' if credit_default=='1' }}> {{ _('Credited against the subscription by default') }}</label>
+<button class="btn">{{ _('Save') }}</button></form>
+
+<h3>{{ _('The change history') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('When') }}</th><th>{{ _('Who') }}</th><th>{{ _('What') }}</th></tr></thead><tbody>
+{% for h in hist %}<tr><td class="en small">{{ h.created_at }}</td><td>{{ who(h.created_by) }}</td><td class="small">{{ pname(h.key, h.key) }} · {{ money(h.amount) }} EGP · {{ h.effective_from }}</td></tr>
+{% else %}<tr><td colspan="3" class="muted">—</td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% endblock %}

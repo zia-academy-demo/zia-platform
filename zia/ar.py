@@ -1566,6 +1566,11 @@ out of 100 ||| من ١٠٠
 Absence and the written test fill themselves. The rest is yours to type, and the total and the grade follow. ||| الغياب والامتحان التحريري بيتملوا لوحدهم. الباقي بتكتبه، والمجموع والتقدير بيطلعوا لوحدهم.
 Final exam questions ||| أسئلة امتحانات آخر المستوى
 Placement exam questions ||| أسئلة امتحان تحديد المستوى
+The offer shown on the home page ||| العرض اللي بيظهر في الصفحة الرئيسية
+The price book ||| دفتر الأسعار
+Two halves: the offer shown on the home page, and the price book that keeps a date on every price. ||| نصين: العرض اللي بيظهر في الصفحة الرئيسية، ودفتر الأسعار اللي بيحفظ تاريخ مع كل سعر.
+Saving a price in the price book below updates the group prices here on its own. ||| لما تحفظ سعر في دفتر الأسعار تحت، أسعار المجموعات اللي فوق بتتحدث لوحدها.
+A student keeps the price recorded at his enrollment. A new price applies from its own date and never goes back and changes an old account. ||| الطالب بيفضل على السعر اللي اتسجل بيه وقت التسجيل. السعر الجديد بيسري من تاريخه، ومش بيرجع يغير حساب قديم.
 """
 
 AR = {}

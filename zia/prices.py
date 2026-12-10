@@ -83,6 +83,15 @@ def sync(db):
               (setting, str(v)), db=db)
 
 
+def book_data(db):
+    """Everything the price-book half of the offers page needs."""
+    return dict(rows=[(k, l, current(db, k)) for k, l in keys(db)],
+                hist=history(db, limit=40), offers=offers(db),
+                levels=q("SELECT * FROM levels ORDER BY number", db=db),
+                today=today().isoformat(), kinds=KINDS,
+                credit_default=get_setting("placement_credit_default", "0", db=db))
+
+
 def offers(db, only_active=False):
     sql = """SELECT o.*, u.name uname FROM offers o LEFT JOIN users u ON u.id=o.created_by"""
     if only_active:
@@ -113,6 +122,7 @@ def register_prices(app, ns):
     @need("student", "teacher", "supervisor", "ops", "accountant", "management")
     @guard
     def price_list():
+        """The price book now sits in the bottom half of the offers page. /prices keeps working for old links."""
         db = get_db()
         if request.method == "POST":
             act = request.form.get("action")
@@ -159,9 +169,5 @@ def register_prices(app, ns):
                     audit(g.user["id"], "offer_toggled", "%s %s" % (r["label"], "off" if r["active"] else "on"), db=db)
                     commit()
                     flash_(tr(g.lang, "Saved."))
-            return redirect(url_for("price_list"))
-        return render_template("prices.html", rows=[(k, l, current(db, k)) for k, l in keys(db)],
-                               hist=history(db, limit=40), offers=offers(db),
-                               levels=q("SELECT * FROM levels ORDER BY number", db=db),
-                               today=today().isoformat(), kinds=KINDS,
-                               credit_default=get_setting("placement_credit_default", "0", db=db))
+            return redirect(url_for("admin_offers"))
+        return redirect(url_for("admin_offers"))
