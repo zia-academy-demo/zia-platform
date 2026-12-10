@@ -2,6 +2,7 @@
 import json
 import os
 import urllib.parse
+import urllib.request
 from datetime import date, datetime, timedelta
 
 from . import content as C
@@ -1020,17 +1021,58 @@ def run_checks(db, at=None):
 
 
 # ---------- notifications (in the site now; WhatsApp plugs in through deliver_whatsapp later) ----------
-def deliver_whatsapp(db, user, body, link=""):
-    """Placeholder for the WhatsApp Business API. Returns 'queued' while WhatsApp is switched on but no sender is
-    connected yet, '' while it is off. Replace the body with the real API call when the account is ready."""
-    if get_setting("whatsapp_enabled", "0", db=db) != "1" or not user["phone"]:
+def wa_number(phone):
+    """The number WhatsApp can actually reach, or '' when the stored phone is unusable.
+    Egyptian numbers are normalised to 20XXXXXXXXXX; anything else keeps its country code."""
+    if not phone:
         return ""
-    return "queued"
+    d = "".join(ch for ch in str(phone) if ch.isdigit())
+    if not d:
+        return ""
+    if d.startswith("00"):
+        d = d[2:]
+    if d.startswith("20"):
+        rest = d[2:]
+        if rest.startswith("0"):
+            rest = rest[1:]
+        return "20" + rest if len(rest) == 10 else ""
+    if d.startswith("0"):
+        rest = d[1:]
+        return "20" + rest if len(rest) == 10 else ""
+    if 10 <= len(d) <= 15:
+        return d
+    return ""
 
 
-def send_message(db, user_id, kind, body, dedupe=None, args=(), link="", wa=True):
-    """Saves an in-site notification for one user (it shows in the bell and the Notifications page).
-    wa=False keeps a message in the platform only (never handed to WhatsApp)."""
+def deliver_whatsapp(db, user, body, link=""):
+    """Send one WhatsApp text through the Meta Cloud API.
+    Returns 'sent', 'failed', 'no_number', 'no_gateway' or '' when WhatsApp is switched off.
+    Needs three settings: whatsapp_enabled=1, whatsapp_token (permanent token) and whatsapp_phone_id."""
+    if get_setting("whatsapp_enabled", "0", db=db) != "1":
+        return ""
+    to = wa_number(user["phone"] if "phone" in user.keys() else "")
+    if not to:
+        return "no_number"
+    token = get_setting("whatsapp_token", "", db=db)
+    pid = get_setting("whatsapp_phone_id", "", db=db)
+    if not token or not pid:
+        return "no_gateway"
+    text = body if not link else "%s\n%s" % (body, link)
+    payload = {"messaging_product": "whatsapp", "to": to, "type": "text", "text": {"body": text[:4000]}}
+    req = urllib.request.Request("https://graph.facebook.com/v21.0/%s/messages" % pid,
+                                 data=json.dumps(payload).encode("utf-8"), method="POST",
+                                 headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return "sent" if resp.status in (200, 201) else "failed"
+    except Exception:
+        return "failed"
+
+
+def send_message(db, user_id, kind, body, dedupe=None, args=(), link="", wa=True, inapp=True):
+    """Saves a notification for one user and optionally hands it to WhatsApp.
+    inapp=False keeps it out of the bell (WhatsApp only); wa=False never hands it to WhatsApp.
+    via records where it went: 'platform', 'whatsapp' or 'both'."""
     u = q("SELECT * FROM users WHERE id=?", (user_id,), one=True, db=db)
     if not u:
         return None
@@ -1040,8 +1082,9 @@ def send_message(db, user_id, kind, body, dedupe=None, args=(), link="", wa=True
     if args:
         body = body % tuple(args)
     wa_status = deliver_whatsapp(db, u, body, link) if wa else ""
-    return ex("INSERT INTO messages(student_id,channel,kind,body,link,dedupe,status,wa_status) VALUES(?,?,?,?,?,?,?,?)",
-              (user_id, "inapp", kind, body, link, dedupe, "unread", wa_status), db=db)
+    via = "both" if (wa and inapp) else ("whatsapp" if wa else "platform")
+    return ex("INSERT INTO messages(student_id,channel,kind,body,link,dedupe,status,wa_status,via) VALUES(?,?,?,?,?,?,?,?,?)",
+              (user_id, "inapp", kind, body, link, dedupe, "unread", wa_status, via), db=db)
 
 
 def notify_staff(db, kind, body, args=(), link="", dedupe=None, admins_first=False):
@@ -1057,7 +1100,7 @@ def notify_staff(db, kind, body, args=(), link="", dedupe=None, admins_first=Fal
 
 
 def unread_count(db, user_id):
-    return q("SELECT COUNT(*) c FROM messages WHERE student_id=? AND read_at IS NULL", (user_id,), one=True, db=db)["c"]
+    return q("SELECT COUNT(*) c FROM messages WHERE student_id=? AND read_at IS NULL AND via!='whatsapp'", (user_id,), one=True, db=db)["c"]
 
 
 # ---------- Zoom: instructor starts a meeting inside the group, students are notified ----------

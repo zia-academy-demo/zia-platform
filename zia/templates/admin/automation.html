@@ -1,12 +1,47 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><h1>{{ _('Automation') }}</h1>
 <form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="run"><button class="btn primary">{{ _('Run scheduled checks') }}</button></form></div>
-<div class="stats"><div class="stat"><span>{{ _('Messages this week') }}</span><b>{{ stat.c or 0 }}</b></div><div class="stat"><span>{{ _('Read') }}</span><b>{{ stat.r or 0 }}</b></div><div class="stat"><span>{{ _('Unread') }}</span><b>{{ stat.u or 0 }}</b></div></div>
+<div class="stats"><div class="stat"><span>{{ _('Messages this week') }}</span><b>{{ stat.c or 0 }}</b></div><div class="stat"><span>{{ _('Read') }}</span><b>{{ stat.r or 0 }}</b></div><div class="stat"><span>{{ _('Unread') }}</span><b>{{ stat.u or 0 }}</b></div><div class="stat"><span>{{ _('WhatsApp sent this week') }}</span><b>{{ wa_stat.sent or 0 }}</b></div></div>
 <div class="card"><p class="small">{{ _('The system runs these checks every 10 minutes: class reminders, sending the exam link at the exam session time, absence follow-ups, unpaid follow-ups, and starting groups that reached their minimum.') }}</p>
-<p class="small">{{ _('Messages appear in the in-site notifications. WhatsApp will be added later.') }}</p></div>
-<div class="card" style="max-width:640px"><h3>{{ _('Broadcast') }}</h3><form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="broadcast">
-<label>{{ _('To') }}<select name="target"><option value="all">{{ _('All active students') }}</option>{% for g in groups %}<option value="g{{ g.id }}">{{ g.name }}</option>{% endfor %}{% for l in levels %}<option value="l{{ l.id }}">{{ lvl(l) }}</option>{% endfor %}</select></label>
-<label>{{ _('Message') }}<textarea name="body" rows="3" maxlength="500" required></textarea></label><button class="btn primary">{{ _('Send') }}</button></form></div>
-<div class="card"><h3>{{ _('Message log') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('When') }}</th><th>{{ _('Student') }}</th><th>{{ _('Type') }}</th><th>{{ _('Message') }}</th><th>{{ _('Status') }}</th></tr></thead><tbody>
-{% for x in msgs %}<tr><td class="small">{{ x.created_at }}</td><td>{{ x.name }}</td><td>{{ x.kind }}</td><td>{{ x.body }}</td><td>{{ _('Read') if x.read_at else _('Unread') }}</td></tr>{% else %}<tr><td colspan="5" class="muted">—</td></tr>{% endfor %}</tbody></table></div></div>
+{% if not wa_on %}<p class="small">{{ _('WhatsApp is switched off in the integrations page, so nothing leaves the site.') }}</p>
+{% elif not wa_ready %}<p class="small">{{ _('WhatsApp is switched on but no sender is connected yet, so WhatsApp messages are recorded and not delivered.') }}</p>
+{% else %}<p class="small">{{ _('WhatsApp is connected and messages go out through the academy number.') }}</p>{% endif %}</div>
+
+<div class="card" style="max-width:720px"><h3>{{ _('Bulk message') }}</h3>
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="preview">
+<div class="grid2">
+<label>{{ _('To') }}<select name="audience">
+<option value="all" {{ 'selected' if form.audience=='all' }}>{{ _('All active students') }}</option>
+<option value="student" {{ 'selected' if form.audience=='student' }}>{{ _('One student') }}</option>
+<option value="group" {{ 'selected' if form.audience=='group' }}>{{ _('One group') }}</option></select></label>
+<label>{{ _('Channel') }}<select name="channel">
+<option value="platform" {{ 'selected' if form.channel=='platform' }}>{{ _('The platform only') }}</option>
+<option value="whatsapp" {{ 'selected' if form.channel=='whatsapp' }}>{{ _('WhatsApp only') }}</option>
+<option value="both" {{ 'selected' if form.channel=='both' }}>{{ _('Platform and WhatsApp') }}</option></select></label></div>
+<label>{{ _('Student') }}<select name="student_id"><option value="">{{ _('Choose a student') }}</option>{% for st in students %}<option value="{{ st.id }}" {{ 'selected' if form.student_id|string==st.id|string }}>{{ st.name }}{% if st.phone %} · {{ st.phone }}{% endif %}</option>{% endfor %}</select></label>
+<label>{{ _('Group') }}<select name="group_id"><option value="">{{ _('Choose a group') }}</option>{% for g in groups %}<option value="{{ g.id }}" {{ 'selected' if form.group_id|string==g.id|string }}>{{ g.name }}</option>{% endfor %}</select></label>
+<label>{{ _('Message') }}<textarea name="body" rows="3" maxlength="500" required>{{ form.body }}</textarea></label>
+<button class="btn">{{ _('Show me who will get it') }}</button></form>
+
+{% if preview %}<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+<h3>{{ _('Before you send') }}</h3>
+<div class="row gap wrap"><span class="badge">{{ preview.people|length }} {{ _('recipients') }}</span>
+<span class="badge b-present">{{ preview.ready|length }} {{ _('with a WhatsApp number') }}</span>
+{% if preview.missing %}<span class="badge b-late">{{ preview.missing|length }} {{ _('without a usable WhatsApp number') }}</span>{% endif %}</div>
+{% if form.channel in ('whatsapp','both') and not preview.wa_on %}<p class="small">{{ _('WhatsApp is switched off, so the WhatsApp part will not go out.') }}</p>{% endif %}
+{% if form.channel in ('whatsapp','both') and preview.wa_on and not preview.wa_ready %}<p class="small">{{ _('No WhatsApp sender is connected yet, so the WhatsApp part will be recorded and not delivered.') }}</p>{% endif %}
+{% if preview.missing and form.channel in ('whatsapp','both') %}<p class="small">{{ _('These people have no usable WhatsApp number and will get no WhatsApp message:') }} {{ preview.missing[:20]|map(attribute='name')|join('، ') }}{% if preview.missing|length > 20 %} {{ _('and %d more') % (preview.missing|length - 20) }}{% endif %}</p>{% endif %}
+{% if not preview.people %}<p class="muted">{{ _('There is nobody in this audience.') }}</p>{% else %}
+<form method="post" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="action" value="broadcast">
+<input type="hidden" name="audience" value="{{ form.audience }}"><input type="hidden" name="student_id" value="{{ form.student_id }}">
+<input type="hidden" name="group_id" value="{{ form.group_id }}"><input type="hidden" name="channel" value="{{ form.channel }}">
+<input type="hidden" name="body" value="{{ form.body }}">
+<button class="btn primary">{{ _('Send now') }}</button>
+<span class="small muted">{{ {'platform': _('The platform only'), 'whatsapp': _('WhatsApp only'), 'both': _('Platform and WhatsApp')}[form.channel] }}</span></form>
+{% endif %}</div>{% endif %}</div>
+
+<div class="card"><h3>{{ _('Message log') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('When') }}</th><th>{{ _('Student') }}</th><th>{{ _('Type') }}</th><th>{{ _('Message') }}</th><th>{{ _('Channel') }}</th><th>{{ _('Status') }}</th></tr></thead><tbody>
+{% for x in msgs %}<tr><td class="small">{{ x.created_at }}</td><td>{{ x.name }}</td><td>{{ x.kind }}</td><td>{{ x.body }}</td>
+<td class="small">{% if x.via=='whatsapp' %}{{ _('WhatsApp') }}{% elif x.via=='both' %}{{ _('Platform and WhatsApp') }}{% else %}{{ _('The platform') }}{% endif %}{% if x.wa_status %} · {{ x.wa_status }}{% endif %}</td>
+<td>{{ _('Read') if x.read_at else _('Unread') }}</td></tr>{% else %}<tr><td colspan="6" class="muted">—</td></tr>{% endfor %}</tbody></table></div></div>
 {% endblock %}

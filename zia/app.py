@@ -655,7 +655,7 @@ def register(app):
     @app.route("/notifications")
     @need()
     def notifications():
-        rows = q("SELECT * FROM messages WHERE student_id=? ORDER BY id DESC LIMIT 100", (g.user["id"],))
+        rows = q("SELECT * FROM messages WHERE student_id=? AND via!='whatsapp' ORDER BY id DESC LIMIT 100", (g.user["id"],))
         ex("UPDATE messages SET read_at=datetime('now'), status='read' WHERE student_id=? AND read_at IS NULL", (g.user["id"],))
         commit()
         return render_template("notifications.html", rows=rows)
@@ -869,7 +869,7 @@ def register(app):
             t_finished=jour.get("placement_done", 0),
             t_booked=one("SELECT COUNT(*) c FROM enrollments WHERE created_at>=?", (today,)),
             bookings=one("SELECT COUNT(*) c FROM enrollments WHERE status IN ('active','pending_payment','waitlist')"))
-        alerts = q("SELECT * FROM messages WHERE student_id=? ORDER BY id DESC LIMIT 6", (g.user["id"],))
+        alerts = q("SELECT * FROM messages WHERE student_id=? AND via!='whatsapp' ORDER BY id DESC LIMIT 6", (g.user["id"],))
         return render_template("admin/home.html", k=k, journey=journey_rows(), instructors=instructor_rows(), alerts=alerts)
 
     @app.route("/admin/instructors")
@@ -1166,7 +1166,7 @@ def register(app):
         return render_template("admin/student.html", u=u, enr=enr, accounts=enr, today=S.today().isoformat(), att=att, per=per, open_groups=open_groups, levels=q("SELECT * FROM levels ORDER BY number"),
                                pays=q("SELECT p.*, l.number lnum FROM payments p LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id WHERE p.student_id=? ORDER BY p.id DESC", (sid,)),
                                fups=q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,)),
-                               msgs=q("SELECT * FROM messages WHERE student_id=? ORDER BY id DESC LIMIT 10", (sid,)),
+                               msgs=q("SELECT * FROM messages WHERE student_id=? AND via!='whatsapp' ORDER BY id DESC LIMIT 10", (sid,)),
                                notes=rec[0], o2o=rec[1],
                                refunds=q("""SELECT r.*, u.name uname FROM refunds r LEFT JOIN users u ON u.id=r.by_user
                                             WHERE r.student_id=? ORDER BY r.id DESC""", (sid,)),
@@ -1618,35 +1618,95 @@ def register(app):
     @need("admin")
     def admin_automation():
         db = get_db()
+        preview = None
+        form = {"audience": "all", "student_id": "", "group_id": "", "channel": "platform", "body": ""}
         if request.method == "POST":
             a = request.form.get("action")
             if a == "run":
                 r = S.run_checks(db)
                 commit()
                 flash_(tr(g.lang, "Checks done:") + " %d %s, %d %s, %d %s" % (r["reminders"], tr(g.lang, "reminders"), r["absences"], tr(g.lang, "absence follow-ups"), r["unpaid"], tr(g.lang, "unpaid follow-ups")))
-            elif a == "broadcast":
-                body = clean(request.form.get("body"), 500)
-                target = request.form.get("target", "")
-                if not body:
-                    flash_(tr(g.lang, "Write a message first."), "err")
-                else:
-                    if target.startswith("g"):
-                        ids = [m["id"] for m in S.members(db, to_int(target[1:]))]
-                    elif target.startswith("l"):
-                        ids = [r["student_id"] for r in q("SELECT DISTINCT student_id FROM enrollments WHERE status='active' AND level_id=?", (to_int(target[1:]),))]
-                    else:
-                        ids = [r["student_id"] for r in q("SELECT DISTINCT student_id FROM enrollments WHERE status='active'")]
-                    for sid in ids:
-                        S.send_message(db, sid, "broadcast", body, link="/notifications")
-                    audit(g.user["id"], "broadcast", "%d recipients" % len(ids))
+                return redirect(url_for("admin_automation"))
+            if a in ("preview", "broadcast"):
+                form = {"audience": request.form.get("audience", "all"),
+                        "student_id": request.form.get("student_id", ""),
+                        "group_id": request.form.get("group_id", ""),
+                        "channel": request.form.get("channel", "platform"),
+                        "body": clean(request.form.get("body"), 500)}
+                if form["audience"] not in ("all", "student", "group"):
+                    form["audience"] = "all"
+                if form["channel"] not in ("platform", "whatsapp", "both"):
+                    form["channel"] = "platform"
+                people = broadcast_recipients(db, form)
+                ready = [u for u in people if S.wa_number(u["phone"])]
+                missing = [u for u in people if not S.wa_number(u["phone"])]
+                preview = {"people": people, "ready": ready, "missing": missing,
+                           "wa_on": get_setting("whatsapp_enabled", "0", db=db) == "1",
+                           "wa_ready": bool(get_setting("whatsapp_token", "", db=db) and get_setting("whatsapp_phone_id", "", db=db))}
+                if a == "broadcast":
+                    body = form["body"]
+                    if not body:
+                        flash_(tr(g.lang, "Write a message first."), "err")
+                        return redirect(url_for("admin_automation"))
+                    if not people:
+                        flash_(tr(g.lang, "There is nobody in this audience."), "err")
+                        return redirect(url_for("admin_automation"))
+                    ch = form["channel"]
+                    wa_ids = {u["id"] for u in ready} if ch in ("whatsapp", "both") else set()
+                    sent_wa = sent_site = 0
+                    statuses = {}
+                    for u in people:
+                        if ch == "whatsapp" and u["id"] not in wa_ids:
+                            continue
+                        m = S.send_message(db, u["id"], "broadcast", body, link="/notifications",
+                                           wa=u["id"] in wa_ids, inapp=(ch in ("platform", "both")))
+                        if not m:
+                            continue
+                        if ch in ("platform", "both"):
+                            sent_site += 1
+                        if u["id"] in wa_ids:
+                            st = q("SELECT wa_status FROM messages WHERE id=?", (m,), one=True, db=db)
+                            st = (st["wa_status"] if st else "") or "none"
+                            statuses[st] = statuses.get(st, 0) + 1
+                            if st == "sent":
+                                sent_wa += 1
+                    audit(g.user["id"], "broadcast", "%s/%s: %d site, %d whatsapp, %d no number" % (
+                        form["audience"], ch, sent_site, sent_wa, len(missing)))
                     commit()
-                    flash_(tr(g.lang, "Message sent to") + " %d" % len(ids))
-            return redirect(url_for("admin_automation"))
-        msgs = q("SELECT m.*, u.name FROM messages m JOIN users u ON u.id=m.student_id ORDER BY m.id DESC LIMIT 40")
+                    msg = tr(g.lang, "Sent on the platform to %d and on WhatsApp to %d.") % (sent_site, sent_wa)
+                    if ch in ("whatsapp", "both") and missing:
+                        msg += " " + tr(g.lang, "%d had no usable WhatsApp number and got no WhatsApp message.") % len(missing)
+                    if ch in ("whatsapp", "both") and not preview["wa_on"]:
+                        msg += " " + tr(g.lang, "WhatsApp is switched off, so nothing left the site.")
+                    elif statuses.get("no_gateway"):
+                        msg += " " + tr(g.lang, "WhatsApp has no sender connected yet, so nothing left the site.")
+                    elif statuses.get("failed"):
+                        msg += " " + tr(g.lang, "%d WhatsApp messages failed.") % statuses["failed"]
+                    flash_(msg, "err" if (ch != "platform" and not sent_wa and (missing or not preview["wa_on"] or statuses.get("no_gateway"))) else "")
+                    return redirect(url_for("admin_automation"))
+            if a != "preview":
+                return redirect(url_for("admin_automation"))
+        msgs = q("""SELECT m.*, u.name FROM messages m JOIN users u ON u.id=m.student_id
+                    ORDER BY m.id DESC LIMIT 40""")
         stat = q("SELECT COUNT(*) c, SUM(read_at IS NOT NULL) r, SUM(read_at IS NULL) u FROM messages WHERE created_at>=datetime('now','-7 days')", one=True)
-        return render_template("admin/automation.html", msgs=msgs, stat=stat,
+        wa_stat = q("""SELECT SUM(wa_status='sent') sent, SUM(wa_status='failed') failed, SUM(wa_status='no_gateway') nogw,
+                       SUM(wa_status='no_number') nonum FROM messages WHERE created_at>=datetime('now','-7 days')""", one=True)
+        return render_template("admin/automation.html", msgs=msgs, stat=stat, wa_stat=wa_stat, preview=preview, form=form,
+                               wa_on=get_setting("whatsapp_enabled", "0", db=db) == "1",
+                               wa_ready=bool(get_setting("whatsapp_token", "", db=db) and get_setting("whatsapp_phone_id", "", db=db)),
                                groups=q("SELECT id,name FROM groups WHERE status IN ('forming','active') ORDER BY name"),
-                               levels=q("SELECT * FROM levels ORDER BY number"))
+                               students=q("SELECT id,name,phone FROM users WHERE role='student' AND active=1 ORDER BY name"))
+
+    def broadcast_recipients(db, form):
+        """The people a bulk message goes to: everyone active, one student, or the members of one group."""
+        if form["audience"] == "student":
+            sid = to_int(form.get("student_id"), 0)
+            return q("SELECT * FROM users WHERE id=? AND role='student'", (sid,), db=db)
+        if form["audience"] == "group":
+            gid = to_int(form.get("group_id"), 0)
+            return S.members(db, gid) if gid else []
+        return q("""SELECT DISTINCT u.* FROM enrollments e JOIN users u ON u.id=e.student_id
+                    WHERE e.status='active' AND u.active=1 ORDER BY u.name""", db=db)
 
     def placement_paid(uid, db=None):
         """A paid placement test is one approved fee payment with no enrollment behind it."""

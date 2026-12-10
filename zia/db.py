@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 32
+SCHEMA_VERSION = 33
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -293,6 +293,8 @@ def init_schema(db):
         _migrate_29(db)
     if ver < 30:
         _migrate_30(db)
+    if ver < 33:
+        _migrate_33(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -318,6 +320,14 @@ def _create_indexes(db):
     """Indexes for the columns the screens filter and join on. Created after the migrations, because some of the
     tables they cover are added by a migration rather than by the base schema."""
     db.executescript(INDEXES)
+
+
+def _migrate_33(db):
+    """Schema 33: a message records where it went - the platform, WhatsApp, or both."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(messages)")]
+    if "via" not in cols:
+        db.execute("ALTER TABLE messages ADD COLUMN via TEXT NOT NULL DEFAULT 'platform'")
+        db.commit()
 
 
 def _migrate_30(db):

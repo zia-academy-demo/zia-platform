@@ -1450,6 +1450,37 @@ Upload a PDF file. ||| ارفع ملف PDF.
 Read the questions. Check them before saving. ||| اتقرأ. راجع الأسئلة قبل الحفظ.
 Nothing to save yet. ||| مفيش حاجة تتحفظ لسه.
 Questions saved. ||| الأسئلة اتحفظت.
+Bulk message ||| رسالة جماعية
+Channel ||| القناة
+The platform only ||| المنصة بس
+WhatsApp only ||| واتساب بس
+Platform and WhatsApp ||| المنصة وواتساب
+One student ||| طالب واحد
+One group ||| مجموعة واحدة
+Choose a student ||| اختار طالب
+Choose a group ||| اختار مجموعة
+Show me who will get it ||| وريني مين هيوصله
+Before you send ||| قبل ما تبعت
+recipients ||| مستلم
+with a WhatsApp number ||| عندهم رقم واتساب
+without a usable WhatsApp number ||| من غير رقم واتساب صالح
+WhatsApp is switched off, so the WhatsApp part will not go out. ||| واتساب مقفول، فالجزء بتاع واتساب مش هيتبعت.
+No WhatsApp sender is connected yet, so the WhatsApp part will be recorded and not delivered. ||| لسه مفيش مرسل واتساب متوصل، فالجزء بتاع واتساب هيتسجل ومش هيوصل.
+These people have no usable WhatsApp number and will get no WhatsApp message: ||| دول ماعندهمش رقم واتساب صالح ومش هيوصلهم واتساب:
+There is nobody in this audience. ||| مفيش حد في الجمهور ده.
+Send now ||| ابعت دلوقتي
+WhatsApp sent this week ||| واتساب اتبعت الأسبوع ده
+WhatsApp is switched off in the integrations page, so nothing leaves the site. ||| واتساب مقفول في صفحة التكاملات، فمفيش حاجة بتخرج برة الموقع.
+WhatsApp is switched on but no sender is connected yet, so WhatsApp messages are recorded and not delivered. ||| واتساب شغال بس لسه مفيش مرسل متوصل، فالرسائل بتتسجل ومش بتتبعت.
+WhatsApp is connected and messages go out through the academy number. ||| واتساب متوصل والرسائل بتخرج من رقم الأكاديمية.
+Sent on the platform to %d and on WhatsApp to %d. ||| اتبعتت على المنصة لـ %d وعلى واتساب لـ %d.
+%d had no usable WhatsApp number and got no WhatsApp message. ||| %d ماعندهمش رقم واتساب صالح ومش هيوصلهم واتساب.
+WhatsApp is switched off, so nothing left the site. ||| واتساب مقفول، فمفيش حاجة خرجت برة الموقع.
+WhatsApp has no sender connected yet, so nothing left the site. ||| مفيش مرسل واتساب متوصل، فمفيش حاجة خرجت برة الموقع.
+%d WhatsApp messages failed. ||| %d رسالة واتساب فشلت.
+There is nobody in this audience. ||| مفيش حد في الجمهور ده.
+The platform ||| المنصة
+and %d more ||| و%d غيرهم
 """
 
 AR = {}
