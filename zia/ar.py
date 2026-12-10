@@ -1352,6 +1352,8 @@ Only management, admin and operations write and read these notes. ||| النوت
 Write the note first. ||| اكتب النوت الأول.
 No notes yet. ||| مفيش نوت لسه.
 Accountant ||| المحاسب
+Offline groups ||| أوفلاين
+Online groups ||| أونلاين
 """
 
 AR = {}

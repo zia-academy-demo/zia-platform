@@ -746,9 +746,17 @@ def register(app):
         return rows
 
     def instructor_rows():
-        counts = {r["teacher_id"]: r["c"] for r in q("""SELECT teacher_id, COUNT(*) c FROM groups
-                                                       WHERE status IN ('forming','active') GROUP BY teacher_id""")}
-        return [dict(id=t["id"], name=t["name"], groups=counts.get(t["id"], 0))
+        """How many groups each instructor runs, split the way the office reads them: offline at the branch and
+        online. One query for the whole page, grouped by instructor and mode."""
+        counts, splits = {}, {}
+        for r in q("""SELECT teacher_id, mode, COUNT(*) c FROM groups
+                      WHERE status IN ('forming','active') GROUP BY teacher_id, mode"""):
+            tid_ = r["teacher_id"]
+            counts[tid_] = counts.get(tid_, 0) + r["c"]
+            sp = splits.setdefault(tid_, {"offline": 0, "online": 0})
+            sp["online" if r["mode"] == "online" else "offline"] += r["c"]
+        return [dict(id=t["id"], name=t["name"], groups=counts.get(t["id"], 0),
+                     off=splits.get(t["id"], {}).get("offline", 0), on=splits.get(t["id"], {}).get("online", 0))
                 for t in q("SELECT id, name FROM users WHERE role='teacher' AND active=1 ORDER BY name")]
 
     @app.route("/admin")
