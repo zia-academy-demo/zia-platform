@@ -18,7 +18,7 @@
 {% if story %}
 {% if cur_level.stories|length > 1 %}
 <details class="st-pick">
-  <summary><span class="st-pickl">{{ txt.story_of.format(a=story.day, b=cur_level.count) }}</span><b dir="ltr">{{ story.title }}</b>{% if lang == 'ar' %}<span class="st-pickar">{{ story.titleAr }}</span>{% endif %}<span class="st-pickchev" aria-hidden="true">▾</span></summary>
+  <summary><span class="st-pickl">{{ txt.story_of.format(a=story.pos, b=cur_level.count) }}</span><b dir="ltr">{{ story.title }}</b>{% if lang == 'ar' %}<span class="st-pickar">{{ story.titleAr }}</span>{% endif %}<span class="st-pickchev" aria-hidden="true">▾</span></summary>
   <div class="st-picklist">
   {% for s in cur_level.stories %}<a class="st-pickrow{% if s.id == story.id %} on{% endif %}" href="{{ url_for('stories', level=cur_level.code, story=s.id) }}"><i>{{ txt.day.format(n=s.day) }}</i><b dir="ltr">{{ s.title }}</b>{% if lang == 'ar' %}<span>{{ s.titleAr }}</span>{% endif %}</a>{% endfor %}
   </div>

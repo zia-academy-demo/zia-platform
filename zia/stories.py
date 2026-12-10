@@ -74,6 +74,8 @@ STORIES = sorted((_build(s) for s in DATA["stories"]), key=lambda s: (LEVEL_ORDE
 LEVELS = []
 for code in LEVEL_ORDER:
     items = [s for s in STORIES if s["level"] == code]
+    for _i, _s in enumerate(items, 1):
+        _s["pos"] = _i
     LEVELS.append({"code": code, "ar": LEVEL_AR[code], "en": LEVEL_EN[code], "stories": items, "count": len(items)})
 
 TXT = {
