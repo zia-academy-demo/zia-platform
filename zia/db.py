@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 23
+SCHEMA_VERSION = 24
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -258,6 +258,8 @@ def init_schema(db):
         _migrate_22(db)
     if ver < 23:
         _migrate_23(db)
+    if ver < 24:
+        _migrate_24(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -283,6 +285,17 @@ def _create_indexes(db):
     """Indexes for the columns the screens filter and join on. Created after the migrations, because some of the
     tables they cover are added by a migration rather than by the base schema."""
     db.executescript(INDEXES)
+
+
+def _migrate_24(db):
+    """Schema 24: a booking records the run of levels it covers. A student can book three levels from Starter, and
+    the three are not one level: they are Starter, A1 Low and A1 Intermediate in order. Keeping that run on the
+    booking is what later tells the office that a newly booked level was already covered before. Existing bookings
+    are untouched: the column starts empty and the screens read it only when it is set."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(bookings)")]
+    if "level_sequence" not in cols:
+        db.execute("ALTER TABLE bookings ADD COLUMN level_sequence TEXT NOT NULL DEFAULT ''")
+    db.commit()
 
 
 def _migrate_23(db):
@@ -315,7 +328,8 @@ def _migrate_22(db):
       offer_id INTEGER REFERENCES offers(id), offer_label TEXT NOT NULL DEFAULT '',
       amount INTEGER NOT NULL DEFAULT 0, levels INTEGER NOT NULL DEFAULT 1,
       level_id INTEGER REFERENCES levels(id), cs_agent INTEGER REFERENCES users(id),
-      booked_at TEXT NOT NULL DEFAULT '', created_by INTEGER REFERENCES users(id),
+      booked_at TEXT NOT NULL DEFAULT '', level_sequence TEXT NOT NULL DEFAULT '',
+      created_by INTEGER REFERENCES users(id),
       created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
     db.commit()
 

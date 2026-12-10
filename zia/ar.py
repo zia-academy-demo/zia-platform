@@ -1333,6 +1333,10 @@ Role: admin ||| أدمن
 Role: supervisor ||| سوبر فايزر
 Role: ops ||| تشغيل
 Role: management ||| الإدارة
+Edit the booking ||| عدّل الحجز
+The booking was updated. ||| الحجز اتعدل.
+This booking covers ||| الحجز ده بيغطي
+The offer saves the price it was sold at. The level is yours to pick; the offer start level is only a suggestion. ||| العرض بيسجّل سعره وقت الحجز. المستوى بتختاره انت بنفسك، ومستوى بداية العرض مجرد اقتراح.
 """
 
 AR = {}

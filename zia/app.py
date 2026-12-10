@@ -1047,6 +1047,9 @@ def register(app):
         rec = record_for(sid, g.user["role"])
         att = S.placement_attempt_for(db, sid)
         per = json.loads(att["per_step"]) if att else {}
+        bk = q("""SELECT b.*, l.number lnum, u.name cs_name FROM bookings b
+                  LEFT JOIN levels l ON l.id=b.level_id LEFT JOIN users u ON u.id=b.cs_agent
+                  WHERE b.student_id=? ORDER BY b.id DESC LIMIT 1""", (sid,), one=True)
         open_groups = q("""SELECT g.*, l.number lnum, (SELECT COUNT(*) FROM enrollments e WHERE e.group_id=g.id AND e.status='active') used
                            FROM groups g JOIN levels l ON l.id=g.level_id WHERE g.status IN ('forming','active')
                            ORDER BY (g.level_id=?) DESC, (g.course_type=?) DESC, g.start_date""", (u["level_id"], u["course_type"]))
@@ -1060,9 +1063,8 @@ def register(app):
                                credit=S.credit_balance(get_db(), sid),
                                can_note=True, is_admin=True, next_url=request.path, stage_tags=C.STAGE_TAGS,
                                offers=q("SELECT * FROM offers WHERE active=1 ORDER BY label"),
-                               booking=q("""SELECT b.*, l.number lnum, u.name cs_name FROM bookings b
-                                            LEFT JOIN levels l ON l.id=b.level_id LEFT JOIN users u ON u.id=b.cs_agent
-                                            WHERE b.student_id=? ORDER BY b.id DESC LIMIT 1""", (sid,), one=True),
+                               booking=bk,
+                               booking_seq=[int(x) for x in (bk["level_sequence"] or "").split(",") if x.isdigit()] if bk else [],
                                staff_list=q("""SELECT id, name, role FROM users WHERE active=1 AND role IN
                                                ('owner','admin','management','ops','supervisor') ORDER BY name"""),
                                fee=PR.current(get_db(), "placement") or 0,
@@ -1148,7 +1150,9 @@ def register(app):
             if oid and not offer:
                 flash_(tr(g.lang, "The offer is no longer available."), "err")
                 return redirect(url_for("admin_student", sid=sid))
-            if offer and offer["level_number"]:
+            # the offer's start level is a suggestion: it fills in only when the employee picked nothing, and the
+            # level the employee chose always wins, because a returning student can start where the offer does not.
+            if offer and not lv and offer["level_number"]:
                 lrow = q("SELECT id FROM levels WHERE number=?", (offer["level_number"],), one=True)
                 if lrow:
                     lv = lrow["id"]
@@ -1170,12 +1174,34 @@ def register(app):
                 eid = ex("""INSERT INTO enrollments(student_id,level_id,status,package_levels,price,offer_id,created_by)
                             VALUES(?,?,'pending_payment',?,?,?,?)""",
                          (sid, lv, levels, amount, oid, g.user["id"]))
-            ex("""INSERT INTO bookings(student_id,enrollment_id,offer_id,offer_label,amount,levels,level_id,cs_agent,booked_at,created_by)
-                  VALUES(?,?,?,?,?,?,?,?,?,?)""",
-               (sid, eid, oid or None, (offer["label"] if offer else ""), amount, levels, lv, cs or None, when, g.user["id"]))
+            ex("""INSERT INTO bookings(student_id,enrollment_id,offer_id,offer_label,amount,levels,level_id,cs_agent,
+                                     booked_at,level_sequence,created_by)
+                  VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+               (sid, eid, oid or None, (offer["label"] if offer else ""), amount, levels, lv, cs or None, when,
+                ",".join(str(x) for x in level_run(lv, levels)), g.user["id"]))
             audit(g.user["id"], "booking", "%s offer=%s amount=%s level=%s cs=%s" % (sid, oid, amount, lv, cs))
             commit()
             flash_(tr(g.lang, "The booking was saved."))
+        elif a == "booking_edit":
+            if g.user["role"] not in ("admin", "owner"):
+                abort(403)
+            b = q("SELECT * FROM bookings WHERE id=? AND student_id=?", (to_int(f.get("bid")), sid), one=True)
+            if not b:
+                abort(404)
+            lv = to_int(f.get("level_id")) or b["level_id"]
+            levels = to_int(f.get("levels")) or b["levels"]
+            levels = max(1, min(3, levels))
+            if lv and not q("SELECT 1 FROM levels WHERE id=?", (lv,), one=True):
+                lv = b["level_id"]
+            ex("UPDATE bookings SET level_id=?, levels=?, level_sequence=? WHERE id=?",
+               (lv, levels, ",".join(str(x) for x in level_run(lv, levels)), b["id"]))
+            if b["enrollment_id"] and q("SELECT 1 FROM enrollments WHERE id=?", (b["enrollment_id"],), one=True):
+                ex("UPDATE enrollments SET level_id=?, package_levels=? WHERE id=?", (lv, levels, b["enrollment_id"]))
+            if lv:
+                ex("UPDATE students SET level_id=? WHERE user_id=?", (lv, sid))
+            audit(g.user["id"], "booking_edit", "%s booking=%s level=%s levels=%s" % (sid, b["id"], lv, levels))
+            commit()
+            flash_(tr(g.lang, "The booking was updated."))
         elif a == "contract":
             signed = 1 if f.get("signed") == "1" else 0
             ex("UPDATE students SET contract_signed=?, contract_at=?, contract_by=? WHERE user_id=?",
@@ -1756,6 +1782,17 @@ def register(app):
         o2o = q("""SELECT o.*, t.name tname FROM one_to_ones o LEFT JOIN users t ON t.id=o.teacher_id
                    WHERE o.student_id=? ORDER BY o.date, o.slot""", (sid,), db=db)
         return rows, o2o
+
+    def level_run(level_id, count):
+        """The ordered run of levels a booking covers: N levels starting at the one booked, e.g. three from Starter
+        are Starter, A1 Low and A1 Intermediate."""
+        if not level_id:
+            return []
+        row = q("SELECT number FROM levels WHERE id=?", (level_id,), one=True)
+        if not row:
+            return []
+        return [r["number"] for r in q("SELECT number FROM levels WHERE number>=? ORDER BY number LIMIT ?",
+                                       (row["number"], max(1, min(3, int(count or 1)))))]
 
     def student_profile(sid):
         return q("""SELECT u.*, s.level_id, s.status sstatus, s.placement_score, s.course_type, s.mode, s.format, s.stage,

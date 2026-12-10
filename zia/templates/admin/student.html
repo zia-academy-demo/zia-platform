@@ -46,12 +46,17 @@
 <div class="card"><h3>{{ _('The booking') }}</h3>
 {% if booking %}<p class="small"><span class="badge b-active">{{ _('Saved') }}</span>
 {% if booking.offer_label %}<b>{{ booking.offer_label }}</b> · {{ money(booking.amount) }}{% endif %}{% if booking.lnum %}{% if booking.offer_label %} · {% endif %}{{ _('from') }} {{ lvl(booking.lnum) }}{% endif %}
-<span class="muted"> · {{ booking.booked_at or booking.created_at|dt('%Y-%m-%d') }}{% if booking.cs_name %} · {{ _('Booked by') }} {{ booking.cs_name }}{% endif %} · {{ _('Recorded by') }} {{ who(booking.created_by) }}</span></p>{% endif %}
+<span class="muted"> · {{ booking.booked_at or booking.created_at|dt('%Y-%m-%d') }}{% if booking.cs_name %} · {{ _('Booked by') }} {{ booking.cs_name }}{% endif %} · {{ _('Recorded by') }} {{ who(booking.created_by) }}</span></p>
+{% if booking_seq %}<p class="muted small">{{ _('This booking covers') }}: {% for n in booking_seq %}{{ lvl(n) }}{% if not loop.last %}، {% endif %}{% endfor %}</p>{% endif %}
+{% if me.role in ('admin','owner') %}<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="row gap" style="flex-wrap:wrap;align-items:end">{{ m.csrf_in() }}<input type="hidden" name="action" value="booking_edit"><input type="hidden" name="bid" value="{{ booking.id }}">
+<label>{{ _('The level booked') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if booking.level_id==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label>
+<label>{{ _('Package') }}<select name="levels">{% for n in [1,2,3] %}<option value="{{ n }}" {{ 'selected' if n==booking.levels }}>{{ lvcount(n) }}</option>{% endfor %}</select></label>
+<button class="btn small">{{ _('Edit the booking') }}</button></form>{% endif %}{% endif %}
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="booking">
 <div class="grid2">
 <label>{{ _('The offer') }}<select name="offer_id"><option value="">{{ _('No offer') }}</option>{% for o in offers %}<option value="{{ o.id }}" {{ 'selected' if enr and enr[0].offer_id==o.id }}>{{ o.label }} · {{ money(o.amount) }}</option>{% endfor %}</select></label>
 <label>{{ _('The level booked') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if u.level_id==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label></div>
-<p class="muted small">{{ _('Choosing an offer sets the level and the price it was sold at.') }}</p>
+<p class="muted small">{{ _('The offer saves the price it was sold at. The level is yours to pick; the offer start level is only a suggestion.') }}</p>
 <div class="grid2">
 <label>{{ _('Booked by') }}<select name="cs_agent"><option value="">—</option>{% for p in staff_list %}<option value="{{ p.id }}" {{ 'selected' if u.cs_agent==p.id }}>{{ p.name }}</option>{% endfor %}</select></label>
 <label>{{ _('Booked on') }}<input type="date" name="booked_at" value="{{ u.booked_at or '' }}"></label></div>
