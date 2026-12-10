@@ -1324,6 +1324,15 @@ Choosing an offer sets the level and the price it was sold at. ||| اختيار 
 The offer is no longer available. ||| العرض ده مش متاح خلاص.
 Pick the level the booking is for. ||| اختار المستوى اللي الحجز عليه.
 Recorded by ||| سجّله
+Pick who can read it. ||| اختار مين يقدر يقراها.
+Only management sets this. ||| الإدارة بس اللي بتحدد مين يقراها.
+Starts at level ||| بيبدأ من مستوى
+Role: student ||| طالب
+Role: teacher ||| مدرس
+Role: admin ||| أدمن
+Role: supervisor ||| سوبر فايزر
+Role: ops ||| تشغيل
+Role: management ||| الإدارة
 """
 
 AR = {}

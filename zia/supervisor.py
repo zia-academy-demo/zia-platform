@@ -256,6 +256,7 @@ def register_supervisor(app, ns):
     commit = ns.commit
     flash_ = ns.flash_
     to_int = ns.to_int
+    note_visible = ns.note_visible
     GUARD = ("admin", "management", "supervisor")
 
     def guarded(fn):
@@ -294,9 +295,10 @@ def register_supervisor(app, ns):
                       FROM groups g JOIN levels l ON l.id=g.level_id WHERE g.teacher_id=? ORDER BY g.status='completed', g.start_date DESC""", (tid,), db=db)
         ratings = q("""SELECT r.*, u.name sname FROM instructor_ratings r JOIN users u ON u.id=r.student_id
                        WHERE r.teacher_id=? ORDER BY r.created_at DESC LIMIT 30""", (tid,), db=db)
-        notes = q("""SELECT n.*, u.name sname FROM student_notes n JOIN users u ON u.id=n.student_id
+        notes = [n for n in q("""SELECT n.*, u.name sname FROM student_notes n JOIN users u ON u.id=n.student_id
                      JOIN enrollments e ON e.student_id=n.student_id JOIN groups g ON g.id=e.group_id
                      WHERE g.teacher_id=? ORDER BY n.created_at DESC LIMIT 30""", (tid,), db=db)
+                 if note_visible("supervisor", n)]
         return render_template("supervisor/instructor.html", t=t, st=st, sessions=rows, groups=groups, ratings=ratings, notes=notes)
 
     @app.route("/supervisor/group/<int:gid>")
@@ -322,10 +324,11 @@ def register_supervisor(app, ns):
         exam = {(z["session_id"], z["student_id"]): z for z in q(
             """SELECT a.session_id, a.student_id, a.score, a.max_score, a.needs_review FROM exam_attempts a
                JOIN sessions s ON s.id=a.session_id WHERE s.group_id=?""", (gid,), db=db)}
-        notes = q("""SELECT n.*, u.name sname, au.name aname FROM student_notes n JOIN users u ON u.id=n.student_id
+        notes = [n for n in q("""SELECT n.*, u.name sname, au.name aname FROM student_notes n JOIN users u ON u.id=n.student_id
                      LEFT JOIN users au ON au.id=n.author_id
                      JOIN enrollments e ON e.student_id=n.student_id AND e.group_id=?
                      WHERE e.status IN ('active','completed') ORDER BY n.created_at DESC LIMIT 60""", (gid,), db=db)
+                 if note_visible("supervisor", n)]
         names = {st["id"]: st["name"] for st in students}
         # quizzes and tasks, one row per session: who sent it, who did not, what the grades look like
         quiz_rows = []

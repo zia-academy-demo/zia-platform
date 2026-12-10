@@ -1143,7 +1143,7 @@ def register(app):
             oid = to_int(f.get("offer_id"))
             lv = to_int(f.get("level_id"))
             cs = to_int(f.get("cs_agent"))
-            when = clean(f.get("booked_at"), 20)
+            when = clean(f.get("booked_at"), 20) or S.today().isoformat()  # an empty date means today, never blank
             offer = q("SELECT * FROM offers WHERE id=? AND active=1", (oid,), one=True) if oid else None
             if oid and not offer:
                 flash_(tr(g.lang, "The offer is no longer available."), "err")
@@ -1705,20 +1705,54 @@ def register(app):
 
     # ======================= STUDENT RECORD: evaluations, one-to-ones, notes =======================
     NOTE_VIDEO_TYPES = ("mp4", "webm", "mov", "m4v")
+    # who a note can be handed to, in the order the record lists them. "owner" is management: the owner and whoever
+    # runs the academy with him. Only management sets the list; everyone else reads by it.
+    NOTE_ROLES = ("student", "teacher", "admin", "supervisor", "ops", "owner")
+    # their own keys: the record names the roles the way the office says them, apart from other screens' wording
+    NOTE_ROLE_LABEL = {"student": "Role: student", "teacher": "Role: teacher", "admin": "Role: admin",
+                       "supervisor": "Role: supervisor", "ops": "Role: ops", "owner": "Role: management"}
 
-    def note_visible(role, audience):
-        """Admin-only notes never reach the instructor or the student."""
-        if audience == "admin":
-            return role in ("admin", "owner", "management")
-        return role in ("admin", "owner", "teacher", "management", "student")
+    def note_role_set(n):
+        """The roles a note is open to. A note written before this choice existed carries no list and keeps its old
+        meaning: open to everyone, unless it was marked for admins and management only."""
+        raw = (n["audience_roles"] or "") if "audience_roles" in n.keys() else ""
+        got = set(r for r in raw.split(",") if r in NOTE_ROLES)
+        if got:
+            return got
+        return {"admin", "owner"} if n["audience"] == "admin" else set(NOTE_ROLES)
+
+    def note_visible(role, n):
+        """A note reaches a role only when the note's list names it. A student never sees a note whose list leaves
+        "student" out. Management sees every note, because management is what sets the list."""
+        if role in ("owner", "management"):
+            return True
+        return role in note_role_set(n)
+
+    @app.template_global()
+    def note_roles():
+        return NOTE_ROLES
+
+    @app.template_global()
+    def note_role_label(role):
+        return tr(g.lang, NOTE_ROLE_LABEL.get(role, role))
+
+    def note_audience_label(n):
+        got = note_role_set(n)
+        if got >= set(NOTE_ROLES):
+            return tr(g.lang, "Everyone")
+        sep = "، " if g.lang == "ar" else ", "
+        return sep.join(tr(g.lang, NOTE_ROLE_LABEL[r]) for r in NOTE_ROLES if r in got)
 
     def record_for(sid, viewer_role):
         db = get_db()
         rows = []
         for n in q("""SELECT n.*, a.name aname, a.role arole FROM student_notes n LEFT JOIN users a ON a.id=n.author_id
                       WHERE n.student_id=? ORDER BY n.id""", (sid,), db=db):
-            if note_visible(viewer_role, n["audience"]):
-                rows.append(dict(n))
+            if note_visible(viewer_role, n):
+                d = dict(n)
+                d["roles_label"] = note_audience_label(n)
+                d["roles_open"] = "student" in note_role_set(n)
+                rows.append(d)
         o2o = q("""SELECT o.*, t.name tname FROM one_to_ones o LEFT JOIN users t ON t.id=o.teacher_id
                    WHERE o.student_id=? ORDER BY o.date, o.slot""", (sid,), db=db)
         return rows, o2o
@@ -1798,20 +1832,28 @@ def register(app):
         if not body and not video:
             flash_(tr(g.lang, "Write the note or add a video first."), "err")
             return redirect(back)
-        audience = "all"
-        if role in ("admin", "owner"):
-            audience = "admin" if f.get("audience") == "admin" else "all"
+        # who reads it: management picks the roles, everyone else writes a note the way the record has always opened
+        # one, to all of them. A note nobody may read is refused rather than saved invisible.
+        roles = list(NOTE_ROLES)
+        if role == "owner":
+            picked = [r for r in f.getlist("roles") if r in NOTE_ROLES]
+            if not picked:
+                flash_(tr(g.lang, "Pick who can read it."), "err")
+                return redirect(back)
+            roles = [r for r in NOTE_ROLES if r in picked]
         elif role == "management":
-            audience = "admin"
+            roles = ["admin", "owner"]
+        audience = "all" if "student" in roles else "admin"
         meeting = to_int(f.get("meeting_id"))
-        nid = ex("INSERT INTO student_notes(student_id,author_id,audience,kind,body,video) VALUES(?,?,?,?,?,?)",
-                 (sid, g.user["id"], audience, "meeting" if meeting else "evaluation", body, video))
+        nid = ex("""INSERT INTO student_notes(student_id,author_id,audience,audience_roles,kind,body,video)
+                    VALUES(?,?,?,?,?,?,?)""",
+                 (sid, g.user["id"], audience, ",".join(roles), "meeting" if meeting else "evaluation", body, video))
         if meeting:
             ex("UPDATE one_to_ones SET status='done', note=? WHERE id=? AND student_id=?", (body, meeting, sid))
-        if audience == "all":
+        if "student" in roles:
             S.send_message(get_db(), sid, "evaluation", "Your instructor added a new evaluation to your record.",
                            dedupe="note%d" % nid, link="/student/evaluations")
-        audit(g.user["id"], "student_note", "%d:%s" % (sid, audience))
+        audit(g.user["id"], "student_note", "%d:%s" % (sid, ",".join(roles)))
         commit()
         flash_(tr(g.lang, "Saved."))
         return redirect(back)
@@ -1848,9 +1890,11 @@ def register(app):
         if not n or not n["video"]:
             abort(404)
         role = g.user["role"]
-        if role == "student" and (g.user["id"] != sid or n["audience"] != "all"):
+        if not note_visible(role, n):
             abort(403)
-        if role == "teacher" and (not teacher_may_see(sid) or n["audience"] != "all"):
+        if role == "student" and g.user["id"] != sid:
+            abort(403)
+        if role == "teacher" and not teacher_may_see(sid):
             abort(403)
         return send_from_directory(app.config["UPLOAD_DIR"], n["video"])
 
@@ -2220,7 +2264,8 @@ def register(app):
     from . import r3
     r3.register_r3(app, SimpleNamespace(need=need, clean=clean, to_int=to_int, flash_=flash_, commit=commit, save_upload=save_upload))
     from . import supervisor
-    supervisor.register_supervisor(app, SimpleNamespace(need=need, clean=clean, to_int=to_int, flash_=flash_, commit=commit))
+    supervisor.register_supervisor(app, SimpleNamespace(need=need, clean=clean, to_int=to_int, flash_=flash_,
+                                                         commit=commit, note_visible=note_visible))
     from . import export
     export.register_export(app, SimpleNamespace(need=need))
     from . import finance

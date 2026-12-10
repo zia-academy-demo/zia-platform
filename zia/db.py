@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 22
+SCHEMA_VERSION = 23
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -132,6 +132,7 @@ CREATE TABLE IF NOT EXISTS one_to_ones(
 CREATE TABLE IF NOT EXISTS student_notes(
   id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   author_id INTEGER REFERENCES users(id), audience TEXT NOT NULL DEFAULT 'all' CHECK(audience IN ('all','admin')),
+  audience_roles TEXT NOT NULL DEFAULT '',
   kind TEXT NOT NULL DEFAULT 'evaluation', body TEXT NOT NULL DEFAULT '', video TEXT DEFAULT '',
   created_at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS intro_requests(
@@ -255,6 +256,8 @@ def init_schema(db):
         _migrate_21(db)
     if ver < 22:
         _migrate_22(db)
+    if ver < 23:
+        _migrate_23(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -280,6 +283,19 @@ def _create_indexes(db):
     """Indexes for the columns the screens filter and join on. Created after the migrations, because some of the
     tables they cover are added by a migration rather than by the base schema."""
     db.executescript(INDEXES)
+
+
+def _migrate_23(db):
+    """Schema 23: who may read a note is a set of roles, not one of two choices. The record used to offer
+    "instructors and the student" or "admins and management only"; the office needs to hand a note to the student, the
+    instructor, the admin, the supervisor or operations separately, and only the owner sets it. The set lives in
+    audience_roles as a comma separated list of those roles. An empty value keeps the old meaning, so every note
+    written before today reads exactly as it did: the ones marked for admins and management stay there, the rest stay
+    open to everyone. No student data is touched."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(student_notes)")]
+    if "audience_roles" not in cols:
+        db.execute("ALTER TABLE student_notes ADD COLUMN audience_roles TEXT NOT NULL DEFAULT ''")
+    db.commit()
 
 
 def _migrate_22(db):

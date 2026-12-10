@@ -10,6 +10,21 @@ from . import xlsx
 from .db import get_db, q
 
 DAYS_AR = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]
+NOTE_ROLES = ("student", "teacher", "admin", "supervisor", "ops", "owner")
+NOTE_ROLE_AR = {"student": "الطالب", "teacher": "المدرس", "admin": "الأدمن",
+                "supervisor": "السوبر فايزر", "ops": "التشغيل", "owner": "الإدارة"}
+
+
+def note_roles_text(n):
+    """The export shows who a note was opened to, read the same way the record reads it: an empty list on an older
+    note keeps that note's old meaning."""
+    raw = (n["audience_roles"] or "") if "audience_roles" in n.keys() else ""
+    got = set(r for r in raw.split(",") if r in NOTE_ROLES)
+    if not got:
+        got = {"admin", "owner"} if n["audience"] == "admin" else set(NOTE_ROLES)
+    if got >= set(NOTE_ROLES):
+        return "الكل"
+    return "، ".join(NOTE_ROLE_AR[r] for r in NOTE_ROLES if r in got)
 ROLE_AR = {"owner": "مالك", "admin": "أدمن", "management": "إدارة", "supervisor": "مشرف",
            "teacher": "إنستراكتور", "student": "طالب"}
 ATT_AR = {"present": "حاضر", "absent": "غايب", "late": "متأخر", "excused": "بعذر"}
@@ -147,11 +162,11 @@ def sheet_list(db):
     s.append(("الامتحان الشفوي", ["التاريخ", "المجموعة", "رقم المحاضرة", "الطالب", "الدرجة", "ملاحظة", "الوقت"],
               [[r["date"], r["gname"], r["number"], r["sname"], r["score"], r["note"], r["when_text"]] for r in rows]))
 
-    rows = q("""SELECT n.created_at, u.name sname, a.name aname, n.kind, n.audience, n.body, n.video
+    rows = q("""SELECT n.created_at, u.name sname, a.name aname, n.kind, n.audience, n.audience_roles, n.body, n.video
                 FROM student_notes n JOIN users u ON u.id=n.student_id LEFT JOIN users a ON a.id=n.author_id
                 ORDER BY n.created_at DESC""", db=db)
     s.append(("الملاحظات", ["التاريخ", "الطالب", "كاتبها", "النوع", "تظهر لمين", "الملاحظة", "فيديو"],
-              [[_dt(r["created_at"]), r["sname"], r["aname"], r["kind"], "الإدارة بس" if r["audience"] == "admin" else "الكل",
+              [[_dt(r["created_at"]), r["sname"], r["aname"], r["kind"], note_roles_text(r),
                 r["body"], r["video"]] for r in rows]))
 
     rows = q("""SELECT m.created_at, g.name gname, m.session_number, m.title, m.kind, COALESCE(NULLIF(m.url,''), m.filename) src,
