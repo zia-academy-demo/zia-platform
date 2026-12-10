@@ -253,6 +253,26 @@ document.addEventListener('change', function (e) {
     });
   });
 
+  document.querySelectorAll('.st-pick select').forEach(function (sel) {
+    sel.addEventListener('change', function () { if (sel.form) sel.form.submit(); });
+  });
+
+  var wordAudio = new Audio();
+  document.querySelectorAll('.st-say').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var clip = b.getAttribute('data-clip');
+      if (!clip) return;
+      try {
+        wordAudio.pause();
+        wordAudio.currentTime = 0;
+        wordAudio.src = clip;
+        var p = wordAudio.play();
+        if (p && p.catch) p.catch(function () {});
+      } catch (err) {}
+    });
+  });
+
   var pop = document.createElement('div');
   pop.className = 'st-pop hide';
   document.body.appendChild(pop);
@@ -278,6 +298,8 @@ document.addEventListener('change', function (e) {
         pop.style.left = left + 'px';
         pop.style.top = (top + window.pageYOffset) + 'px';
         x.addEventListener('click', function () { pop.classList.add('hide'); });
+        var kc = kw.getAttribute('data-clip');
+        if (kc) { try { wordAudio.pause(); wordAudio.currentTime = 0; wordAudio.src = kc; var kp = wordAudio.play(); if (kp && kp.catch) kp.catch(function () {}); } catch (err) {} }
       }
       return;
     }

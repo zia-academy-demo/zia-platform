@@ -1,47 +1,87 @@
-"""Free story library for the public site: three preview stories, A1, B1 and C1.
+"""The free story library: every story the academy has recorded, read from one JSON file.
 
-Text, glossary and questions were built to match the design reference the owner approved.
-Key words in a passage are written *like this* (or *shown|key* when the form in the sentence differs
-from the glossary entry) and render as buttons that open the word's meaning.
-Nothing here is behind a login: it is the public preview. No prices and no fluency promises.
+Data lives in zia/content/stories.json, keyed by a stable id (a1-d02, b1-d177 ...) and ordered by
+day, so a new batch is a drop-in: add its stories to the JSON, drop its mp3s in
+zia/static/stories/audio/, and nothing in the code changes. The audio field on a story or a word is
+just the filename inside that folder.
+
+Key words are marked in the passage with single asterisks at the form used in the sentence
+(*waters*), and each vocab item carries the dictionary form (water) that the word clip says.
 """
+import json
+import os
 import re
+
 from markupsafe import Markup, escape
 
+AUDIO_DIR = "stories/audio/"
+_JSON = os.path.join(os.path.dirname(__file__), "content", "stories.json")
+
 MARK = re.compile(r"\*([^*]+)\*")
+LEVEL_ORDER = ("A1", "B1", "C1")
 
 
-def render(p):
+def _load():
+    with open(_JSON, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def render(passage, vocab):
+    """One paragraph of the passage as HTML, with each starred word a button that opens its meaning."""
+    by_mark = {}
+    for v in vocab:
+        by_mark.setdefault(v["mark"].lower(), v)
+        by_mark.setdefault(v["word"].lower(), v)
     out, pos = [], 0
-    for m in MARK.finditer(p):
-        out.append(escape(p[pos:m.start()]))
-        disp, _, key = m.group(1).partition('|')
-        key = key or disp
-        out.append(Markup('<button type="button" class="st-kw" data-w="%s">%s</button>') % (escape(key.lower()), escape(disp)))
+    for m in MARK.finditer(passage):
+        out.append(escape(passage[pos:m.start()]))
+        shown = m.group(1)
+        v = by_mark.get(shown.lower())
+        word = v["word"] if v else shown
+        clip = "/static/" + AUDIO_DIR + v["audio"] if v else ""
+        out.append(Markup('<button type="button" class="st-kw" data-w="%s" data-clip="%s">%s</button>')
+                   % (escape(word), escape(clip), escape(shown)))
         pos = m.end()
-    out.append(escape(p[pos:]))
-    return Markup('').join(out)
-
-
-def _dur(words):
-    s = int(round(words / 150.0 * 60))
-    return '%d:%02d' % (s // 60, s % 60)
+    out.append(escape(passage[pos:]))
+    return Markup("").join(out)
 
 
 def _build(s):
     s = dict(s)
-    s.setdefault('dur', _dur(s['words']))
-    s['minutes'] = max(1, int(round(s['words'] / 150.0)))
-    s['paras_html'] = [render(p) for p in s['paras']]
+    s["paras_html"] = [render(p, s["vocab"]) for p in s["passage"].split("\n\n") if p.strip()]
+    s["audio_src"] = AUDIO_DIR + s["audio"]
+    for v in s["vocab"]:
+        v["clip"] = AUDIO_DIR + v["audio"]
+    s["minutes"] = max(1, int(round(s.get("words", 120) / 150.0)))
     return s
 
 
-A1 = {'slug': 'the-six-o-clock-bus', 'level': 'A1', 'level_ar': 'مبتدئ', 'topic_ar': 'الروتين اليومي', 'title_en': "The Six O'Clock Bus", 'title_ar': 'أتوبيس الستة', 'words': 129, 'audio': 'audio/stories/a1-bus.mp3', 'dur': '0:50', 'dur_sec': 50, 'paras': ['Karim works in a bank in the city. His *routine* is always the same.', "He *wakes up|wake up* at six o'clock. He drinks tea and eats bread and cheese for *breakfast*. He leaves his flat at seven and walks to the *bus* stop. The bus is always full. He stands near the door and listens to music.", "He starts work at eight. At one o'clock he has a *break* and eats lunch with his friend Hoda. They talk about football, prices, and food.", 'He finishes at five and goes home. He is *tired*, but he is happy. He cooks dinner and calls his mother. Then he watches one programme on TV and goes to bed at eleven.', '"Every day is the same," he says. "And I like it like that."'], 'glossary': [{'w': 'routine', 'ipa': '/ruːˈtiːn/', 'd': 'the things you do every day, in the same order'}, {'w': 'wake up', 'ipa': '/weɪk ʌp/', 'd': 'to stop sleeping'}, {'w': 'breakfast', 'ipa': '/ˈbrekfəst/', 'd': 'the first meal of the day'}, {'w': 'bus', 'ipa': '/bʌs/', 'd': 'a large vehicle that carries many people around a city'}, {'w': 'break', 'ipa': '/breɪk/', 'd': 'a short stop from work, to rest or eat'}, {'w': 'tired', 'ipa': '/ˈtaɪəd/', 'd': 'needing rest or sleep'}], 'questions': [{'q': 'Where does Karim work?', 'o': ['In a school', 'In a bank', 'In a shop', 'In a hospital'], 'a': 1}, {'q': 'What time does Karim wake up?', 'o': ["At five o'clock", "At six o'clock", "At seven o'clock", "At eight o'clock"], 'a': 1}, {'q': 'What does he eat for breakfast?', 'o': ['Bread and cheese', 'Rice and fish', 'Eggs and fruit', 'Soup'], 'a': 0}, {'q': 'Who does he eat lunch with?', 'o': ['His mother', 'His brother', 'His friend Hoda', 'His manager'], 'a': 2}, {'q': 'In the story, what does "tired" mean?', 'o': ['Very hungry', 'Needing rest', 'Very happy', 'In a hurry'], 'a': 1}]}
+DATA = _load()
+UI = DATA.get("ui", {})
+STORIES = sorted((_build(s) for s in DATA["stories"]), key=lambda s: (LEVEL_ORDER.index(s["level"]) if s["level"] in LEVEL_ORDER else 9, s["day"]))
 
-B1 = {'slug': 'a-room-on-street-nine', 'level': 'B1', 'level_ar': 'متوسط', 'topic_ar': 'الانتقال والاستقرار في مكان جديد', 'title_en': 'A Room on Street Nine', 'title_ar': 'أوضة في شارع 9', 'words': 329, 'audio': 'audio/stories/b1-street-nine.mp3', 'dur': '1:58', 'dur_sec': 118, 'paras': ['Mariam moved to a new city in September with two suitcases and a phone full of addresses that turned out to be wrong.', 'The first month was a series of small defeats. The *landlord* wanted three months of rent in advance and a document she did not have. The bank wanted proof of address, and the electricity company wanted a bank account. Each office sent her to another office, and each queue ended with a stamp she had not known she needed. She learned to carry photocopies of everything and to treat *paperwork* as a second job.', 'Her *neighbourhood* was easier. The man at the corner shop wrote her name in a notebook after her third visit, and the woman who sold vegetables began to put the best tomatoes aside for her. On Fridays the street smelled of onions and bread, and she stood at her window and listened to a language she could not yet follow.', 'She was *homesick* in a way she had not expected. Not for the place, exactly, but for the version of herself who knew where everything was. She called her sister every evening for three weeks, then every other evening, then on Sundays.', 'It took her a season to *get used to* the noise, the buses, and the way people argued about prices as a form of friendship. By winter she had a bank card, a stamp in every document, and a routine: bread on the way to work, the long way home past the river.', '"Do you feel at home?" her sister asked in spring.', 'Mariam thought about it. She did not say yes. She said, "I *settled|settle*." She meant that the city had stopped asking her questions, and she had stopped apologising for being new.', 'Now, three years later, she is the one who tells newcomers which office to go to first. She keeps the photocopies. She *belongs|belong* to that street the way people belong to a place they chose slowly.'], 'glossary': [{'w': 'landlord', 'ipa': '/ˈlændlɔːd/', 'd': 'the person who owns the home you rent'}, {'w': 'paperwork', 'ipa': '/ˈpeɪpəwɜːk/', 'd': 'the official forms and documents you have to deal with'}, {'w': 'neighbourhood', 'ipa': '/ˈneɪbəhʊd/', 'd': 'the area around the place where you live'}, {'w': 'homesick', 'ipa': '/ˈhoʊmsɪk/', 'd': 'sad because you are far from home'}, {'w': 'get used to', 'ipa': '/ɡet juːst tuː/', 'd': 'to stop finding something new or strange'}, {'w': 'settle', 'ipa': '/ˈsetl/', 'd': 'to begin living somewhere and stay there'}, {'w': 'belong', 'ipa': '/bɪˈlɒŋ/', 'd': 'to feel that you are part of a place or group'}], 'questions': [{'q': 'Why was Mariam\'s first month "a series of small defeats"?', 'o': ['She could not find a job', 'Every office asked for a document she did not have', 'Her landlord asked her to leave', 'She lost her phone'], 'a': 1}, {'q': 'What did the man at the corner shop do after her third visit?', 'o': ['He gave her free bread', 'He wrote her name in a notebook', 'He told her about a cheaper flat', 'He asked her to leave'], 'a': 1}, {'q': 'Why was she homesick?', 'o': ['She missed the food', 'She missed the version of herself who knew where everything was', 'She missed her job', 'She missed the weather'], 'a': 1}, {'q': 'What does she mean when she says "I settled"?', 'o': ['She bought a flat', 'The city stopped asking her questions and she stopped apologising for being new', 'She learned the language perfectly', 'She decided to move back home'], 'a': 1}, {'q': 'Someone who is "homesick" is ...', 'o': ['ill at home', 'sad because they are far from home', 'looking for a house to buy', 'tired of travelling'], 'a': 1}]}
+LEVELS = []
+for code in LEVEL_ORDER:
+    items = [s for s in STORIES if s["level"] == code]
+    if items:
+        LEVELS.append({"code": code, "ar": items[0].get("audience", ""), "stories": items, "count": len(items)})
 
-C1 = {'slug': 'the-last-bakery-on-el-geish-street', 'level': 'C1', 'level_ar': 'متقدم', 'topic_ar': 'الاقتصاد', 'title_en': 'The Last Bakery on El-Geish Street', 'title_ar': 'آخر فرن في شارع الجيش', 'words': 663, 'audio': 'audio/stories/c1-bakery.mp3', 'dur': '3:28', 'dur_sec': 208, 'paras': ['Fathy had baked bread on El-Geish Street for twenty-two years, and in that time he had learned to read the price of flour the way other men read the weather.', 'The first sign was never dramatic. The sack that had cost a hundred and ten pounds in March cost a hundred and thirty in June, then a hundred and seventy in August, and the man who delivered it stopped joking about the traffic and started joking about the *devaluation*. By autumn, Fathy was paying for the same sack a number that would have sounded like a rent payment when he first opened the shop.', 'He did what bakers do. He made the loaf smaller before he made it dearer. He cut the yeast by a gram, then by two. He learned which customers counted the bread in the basket and which counted the coins in their hand, and he priced his patience accordingly.', 'His daughter, Nour, had just finished a degree in economics and had opinions about all of it. "*Inflation* is not a number," she told him at the kitchen table. "It is a decision about who pays." She explained *subsidies|subsidy* to him slowly, as though he were a student, though he had been living inside the thing she was describing for two decades. The state kept the price of the baladi loaf low, and the *margin* between what Fathy paid and what he was allowed to charge grew thinner every month. He was *absorbing|absorb* the difference, she said. He called it something else, but he agreed with her arithmetic.', 'The street changed around him. The *affluent* families who had once bought four loaves and a tray of sweets moved out to the new compounds at the edge of the city, where the bakeries had glass fronts and prices written in chalk. What stayed was the *precarious* middle: the teacher who paid on the tenth, the driver who paid on the twentieth, the widow who paid when her son sent money.', 'There was never a *scarcity* of customers. There was a scarcity of the thing that made customers possible.', 'In the winter the government raised the price of the subsidised loaf, and the queue outside his shop doubled in a week. People did not shout. They did arithmetic in the queue, out loud, together, the way people do when a number stops being private.', 'Fathy raised his prices the same week. He expected anger. What he got was worse: understanding. The teacher said, "We knew it was coming," and paid, and Fathy went into the back room and stood with his hands on the cold oven for a while.', 'Nour wanted him to open a second branch, to sell cakes, to build a page on the internet where people could order for the whole week. He listened. He was not against any of it. But he had watched three bakeries on that street close in five years, each of them certain that the next month would be better, and he had come to distrust the word growth in the mouth of a man who had never stood at an oven at four in the morning.', 'So he did the smaller thing. He kept one shop, one oven, one price for the neighbours and another for the new cafés that bought his bread and sold it as sourdough. He hired his nephew. He paid his two workers a little more than the street paid, and he told them why, so that when the month came that he could not, they would know it was the month and not the man.', 'The bakery is still there. The sign is the same, the tiles are the same, and the bread is smaller than it was in the year Fathy opened. He says that is the whole story of the last twenty years, written in a loaf: nothing dramatic, everything a little less, and a man standing at four in the morning deciding, again, to open.'], 'glossary': [{'w': 'devaluation', 'ipa': '/ˌdiːvæljuˈeɪʃn/', 'd': "a fall in the value of a country's currency"}, {'w': 'inflation', 'ipa': '/ɪnˈfleɪʃn/', 'd': 'a general rise in prices over time'}, {'w': 'subsidy', 'ipa': '/ˈsʌbsədi/', 'd': 'money the government pays so a price stays low'}, {'w': 'margin', 'ipa': '/ˈmɑːdʒɪn/', 'd': 'the difference between what something costs you and what you sell it for'}, {'w': 'absorb', 'ipa': '/əbˈzɔːb/', 'd': 'to take a cost yourself instead of passing it to others'}, {'w': 'affluent', 'ipa': '/ˈæfluənt/', 'd': 'having plenty of money'}, {'w': 'precarious', 'ipa': '/prɪˈkeəriəs/', 'd': 'uncertain, and likely to fail or be lost'}, {'w': 'scarcity', 'ipa': '/ˈskeəsəti/', 'd': 'a situation where there is not enough of something'}], 'questions': [{'q': 'What does the rising price of the flour sack show?', 'o': ['The delivery man is dishonest', 'His costs are climbing faster than he can pass on', 'The flour is getting better', 'The shop is doing well'], 'a': 1}, {'q': 'Nour says inflation is "a decision about who pays". What does she mean?', 'o': ['Someone decides who carries the cost', 'Prices change at random', 'The government decides everything', 'Customers decide the prices'], 'a': 0}, {'q': 'Why does Fathy make the loaf smaller before he makes it dearer?', 'o': ['His customers prefer small bread', 'He is trying to protect his margin', 'He has less flour than before', 'His nephew makes mistakes'], 'a': 1}, {'q': 'Who are "the precarious middle" in the story?', 'o': ['The affluent families in the new compounds', 'Customers who pay when they can: a teacher, a driver, a widow', 'The cafés that buy his bread', 'His two workers'], 'a': 1}, {'q': 'What does "absorbing the difference" mean in the passage?', 'o': ['Taking the extra cost himself instead of passing it on', 'Raising his prices slowly', 'Borrowing money from the bank', 'Selling more bread'], 'a': 0}]}
+BY_ID = {s["id"]: s for s in STORIES}
 
 
-STORIES = [_build(x) for x in (A1, B1, C1)]
-BY_LEVEL = {s['level']: s for s in STORIES}
+def level_of(code):
+    for lv in LEVELS:
+        if lv["code"] == code:
+            return lv
+    return LEVELS[0] if LEVELS else None
+
+
+def pick(level_code, story_id):
+    """The level to show, and the story inside it: the asked-for one, else the first of that level."""
+    lv = level_of(level_code)
+    if not lv:
+        return None, None
+    story = BY_ID.get(story_id or "")
+    if not story or story["level"] != lv["code"]:
+        story = lv["stories"][0]
+    return lv, story

@@ -492,9 +492,12 @@ def register(app):
 
     @app.route("/stories")
     def stories():
-        from .stories import STORIES
+        from . import stories as lib
         # the library opens only for a signed-in account; a visitor gets the page that explains it
-        return render_template("public/stories.html", stories=(STORIES if g.user else []))
+        if not g.user:
+            return render_template("public/stories.html", levels=lib.LEVELS, cur_level=None, story=None)
+        lv, story = lib.pick(request.args.get("level"), request.args.get("story"))
+        return render_template("public/stories.html", levels=lib.LEVELS, cur_level=lv, story=story)
 
     @app.route("/lang/<code>")
     def set_lang(code):
