@@ -156,12 +156,6 @@ def sheet_list(db):
               [[_dt(r["submitted_at"]), r["gname"], r["number"], r["sname"], r["score"], r["max_score"],
                 YES(r["needs_review"]), r["manual_score"]] for r in rows]))
 
-    rows = q("""SELECT s.date, g.name gname, s.number, u.name sname, o.score, o.note, o.when_text
-                FROM oral_exams o JOIN sessions s ON s.id=o.session_id JOIN groups g ON g.id=s.group_id
-                JOIN users u ON u.id=o.student_id ORDER BY s.date DESC""", db=db)
-    s.append(("الامتحان الشفوي", ["التاريخ", "المجموعة", "رقم المحاضرة", "الطالب", "الدرجة", "ملاحظة", "الوقت"],
-              [[r["date"], r["gname"], r["number"], r["sname"], r["score"], r["note"], r["when_text"]] for r in rows]))
-
     rows = q("""SELECT n.created_at, u.name sname, a.name aname, n.kind, n.audience, n.audience_roles, n.body, n.video
                 FROM student_notes n JOIN users u ON u.id=n.student_id LEFT JOIN users a ON a.id=n.author_id
                 ORDER BY n.created_at DESC""", db=db)

@@ -12,7 +12,7 @@
 <td>{{ fmt(r.written) if r.written is not none else '—' }}</td>
 <td><input name="presentation{{ r.id }}" value="{{ fmt(r.presentation) }}" inputmode="decimal" style="width:64px"></td>
 <td><b>{{ fmt(r.total) }}</b></td>
-<td>{% if r.complete %}<span class="badge {{ 'b-active' if r.passed else 'b-absent' }}">{{ r.letter }}</span>{% else %}<span class="muted small">{{ _('Not complete') }}</span>{% endif %}</td>
+<td>{% if r.complete %}{% if r.passed %}<span class="badge b-active"><bdi>{{ r.letter }}</bdi></span>{% else %}<span class="pill-fail"><bdi>{{ r.letter }}</bdi> · {{ _('Fail') }}</span>{% endif %}{% else %}<span class="muted small">{{ _('Not complete') }}</span>{% endif %}</td>
 <td class="small">{% for n, z in r.quiz %}#{{ n }}: {{ fmt(z.score) }}/{{ fmt(z.max) }}{% if z.pending %} <span class="badge b-pending">{{ z.pending }} {{ _('to correct') }}</span>{% endif %}{% if not loop.last %}<br>{% endif %}{% else %}—{% endfor %}</td>
 <td class="small">{{ who(r.scored_by) if r.scored_by else '—' }}</td>
 <td>{% if r.passed %}<a class="btn small gold" href="{{ url_for('certificate', uid=r.id, gid=g_.id) }}" target="_blank" rel="noopener">{{ _('Certificate') }}</a>{% endif %}</td></tr>

@@ -380,7 +380,6 @@ Lectures attended ||| المحاضرات اللي حضرتها
 Left ||| سابوا
 Level ||| المستوى
 Final Exam ||| امتحان نهائي
-Level exam with oral ||| امتحان مستوى فيه شفوي
 Level reported by the instructor ||| المستوى اللي قاله المدرس
 Levels ||| المستويات
 Levels & exams ||| المستويات والامتحانات
@@ -470,8 +469,6 @@ Online written exam plus a short oral on Zoom. ||| امتحان كتابي أو�
 Open ||| افتح
 Open groups ||| المجموعات المفتوحة
 Option ||| اختيار
-Oral score ||| درجة الشفوي
-Oral time ||| ميعاد الشفوي
 Overview ||| نظرة عامة
 Owner ||| مالك
 Owner 1 email ||| إيميل المالك الأول
@@ -560,7 +557,6 @@ Role ||| الدور
 Run scheduled checks ||| شغّل الفحص دلوقتي
 Save ||| حفظ
 Save attendance ||| احفظ الحضور
-Save oral results ||| احفظ نتايج الشفوي
 Save the instructor level ||| احفظ مستوى المدرس
 Saved. ||| اتحفظ.
 Saved. The student's level is now the instructor's level. ||| اتحفظ. مستوى الطالب دلوقتي هو المستوى اللي قاله المدرس.

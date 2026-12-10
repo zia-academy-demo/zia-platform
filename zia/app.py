@@ -2543,22 +2543,6 @@ def register(app):
         flash_(tr(g.lang, "Saved."))
         return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
 
-    @app.route("/teacher/session/<int:sid>/oral", methods=["POST"])
-    @need("teacher", "admin")
-    def session_oral(sid):
-        s, gr = my_session(sid)
-        valid = {m["id"] for m in S.members(get_db(), gr["id"])}
-        for stu in valid:
-            sc = request.form.get("score%d" % stu, "")
-            if sc == "" and not request.form.get("note%d" % stu) and not request.form.get("when%d" % stu):
-                continue
-            ex("""INSERT INTO oral_exams(session_id,student_id,score,note,when_text) VALUES(?,?,?,?,?)
-                  ON CONFLICT(session_id,student_id) DO UPDATE SET score=excluded.score, note=excluded.note, when_text=excluded.when_text""",
-               (sid, stu, to_int(sc, 0) if sc != "" else None, clean(request.form.get("note%d" % stu), 300), clean(request.form.get("when%d" % stu), 60)))
-        commit()
-        flash_(tr(g.lang, "Saved."))
-        return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
-
     @app.route("/teacher/schedule")
     @need("teacher")
     def teacher_schedule():
