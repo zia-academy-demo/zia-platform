@@ -19,7 +19,7 @@
 </div>
 
 <div class="st-tabs" role="tablist">
-{% for lv in levels %}<a class="st-tab{% if cur_level and lv.code == cur_level.code %} on{% endif %}" role="tab" aria-selected="{{ 'true' if cur_level and lv.code == cur_level.code else 'false' }}" href="{{ url_for('stories', level=lv.code) }}"><b>{{ lv.code }}</b><i class="st-dot" aria-hidden="true">·</i><span>{{ lv.ar }}</span><i class="st-dot" aria-hidden="true">·</i><span dir="ltr">{{ lv.en }}</span><i class="st-dot" aria-hidden="true">·</i><span class="st-n">{% if lv.count %}{{ lv.count }}{% else %}قريبًا{% endif %}</span></a>{% endfor %}
+{% for lv in levels %}<a class="st-tab{% if not lv.count %} soon{% endif %}{% if cur_level and lv.code == cur_level.code %} on{% endif %}" role="tab" aria-selected="{{ 'true' if cur_level and lv.code == cur_level.code else 'false' }}" href="{{ url_for('stories', level=lv.code) }}"><b>{{ lv.code }}</b>{% if lv.count %}<span class="st-n">{{ lv.count }}</span>{% endif %}</a>{% endfor %}
 </div>
 
 {% if story %}
@@ -38,7 +38,7 @@
     <span class="st-day">يوم {{ story.day }}</span>
     <h2 class="st-title" dir="ltr">{{ story.title }}</h2>
     <p class="st-tar">{{ story.titleAr }}</p>
-    <p class="st-meta"><b class="st-lv">{{ story.level }}</b> <span>{{ story.words }} كلمة · {{ story.minutes }} دقيقة قراية</span></p>
+    <p class="st-meta"><b class="st-lv">{{ story.level }}</b> <span class="st-lven" dir="ltr">{{ cur_level.en }}</span> <span>{{ story.words }} كلمة · {{ story.minutes }} دقيقة قراية</span></p>
     {% if story.canDo %}<p class="st-cando">بعد القصة دي تقدر: {{ story.canDo }}</p>{% endif %}
   </div>
 
