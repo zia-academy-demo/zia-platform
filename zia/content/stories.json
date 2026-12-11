@@ -53,7 +53,8 @@
   "batch-109-c1-d362-365",
   "batch-39-b2-d287-291",
   "batch-40-b2-d292-296",
-  "batch-41-b2-d297-301"
+  "batch-41-b2-d297-301",
+  "batch-42-b2-d302-306"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -38317,6 +38318,556 @@
     }
    ],
    "words": 482
+  },
+  {
+   "id": "b2-d302",
+   "day": 302,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Quiet Power of a Good Accountant",
+   "titleAr": "قوة المحاسب الهادي",
+   "canDo": "تشرح دور المحاسب في القرار.",
+   "audio": "b2-d302-story.mp3",
+   "passage": "The most powerful person in a small company is usually the one who is not in the meeting, and in our company it was a woman called Nadia who had been doing the books for nineteen years.\n\nShe never gave an opinion. That was the trick of it. She gave a *brief*: three pages, every month, with the numbers in the same order and one page of comments at the back. The comments were where the power was, because a *memo* that says the van cost eleven thousand more than last year is not an opinion. It is a fact that has been placed on the table by somebody who knew where to place it.\n\nThe owner used to make decisions in his head and then ask her to check them. After about four years he stopped doing that, and started asking her first, and the change happened so quietly that nobody noticed it, including him. What she had was not authority. It was *compliance*: she knew what the tax office would accept, what the bank would question, and which of his ideas would survive contact with a *filing* deadline.\n\nThe *depreciation* schedule was her favourite weapon. Every machine in that workshop was losing value on a page she kept, and when the owner wanted to buy a new one she would put the old page in front of him and say nothing. He would look at it for a while and then change his mind or not, and either way the decision had been made with the true cost in the room, which is more than most companies manage.\n\nAn *asset* is not just a thing you own. It is a thing that is quietly costing you money every month, and almost nobody wants to know that, and the person who is willing to tell you is worth more than the person who agrees with you.\n\nThere is one more thing she did that I did not understand until I tried to do it myself. She never used the word problem in a memo. She wrote the numbers and let the owner arrive at the word himself, and the arriving took him about four minutes longer and made him the author of the conclusion. A person who tells you your business is in trouble is a messenger. A person who puts the page in front of you and waits is a partner. She understood that at about the age of forty and never explained it to anybody, and the company has not replaced her, and probably will not.\n\nShe retired last year. The company has a new accountant, who is faster, and uses better software, and sends the numbers on the third of the month instead of the seventh. He is good. He does not yet know which sentences change a man's mind, and that took her about a decade to learn, and there is no course for it.",
+   "vocab": [
+    {
+     "word": "brief",
+     "mark": "brief",
+     "ipa": "/briːf/",
+     "def": "a short written or spoken summary",
+     "audio": "b2-d302-w-brief.mp3"
+    },
+    {
+     "word": "memo",
+     "mark": "memo",
+     "ipa": "/ˈmeməʊ/",
+     "def": "a short written note inside a company",
+     "audio": "b2-d302-w-memo.mp3"
+    },
+    {
+     "word": "compliance",
+     "mark": "compliance",
+     "ipa": "/kəmˈplaɪəns/",
+     "def": "following rules and laws exactly",
+     "audio": "b2-d302-w-compliance.mp3"
+    },
+    {
+     "word": "filing",
+     "mark": "filing",
+     "ipa": "/ˈfaɪlɪŋ/",
+     "def": "sending official papers to an office",
+     "audio": "b2-d302-w-filing.mp3"
+    },
+    {
+     "word": "depreciation",
+     "mark": "depreciation",
+     "ipa": "/dɪˌpriːʃiˈeɪʃn/",
+     "def": "the loss of value of something over time",
+     "audio": "b2-d302-w-depreciation.mp3"
+    },
+    {
+     "word": "asset",
+     "mark": "asset",
+     "ipa": "/ˈæset/",
+     "def": "something valuable that a person or company owns",
+     "audio": "b2-d302-w-asset.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long had Nadia been doing the books?",
+     "options": [
+      "Nine years",
+      "Four years",
+      "Nineteen years",
+      "Thirty years"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did she give instead of an opinion?",
+     "options": [
+      "A phone call",
+      "A three-page brief",
+      "A long report",
+      "A meeting"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the owner start doing after four years?",
+     "options": [
+      "Asking her before deciding",
+      "Ignoring her",
+      "Hiring a new accountant",
+      "Buying new machines"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was her favourite weapon?",
+     "options": [
+      "The bank statement",
+      "The tax file",
+      "The payroll",
+      "The depreciation schedule"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"depreciation\" mean?",
+     "options": [
+      "A rise in price",
+      "A monthly payment",
+      "The loss of value over time",
+      "A kind of tax"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 490
+  },
+  {
+   "id": "b2-d303",
+   "day": 303,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "Growth and Its Discontents",
+   "titleAr": "مشاكل النمو",
+   "canDo": "تناقش مشاكل النمو السريع.",
+   "audio": "b2-d303-story.mp3",
+   "passage": "The year the company doubled was the worst year of my working life, and I have never been able to explain that to anybody who was not there.\n\nGrowth is supposed to be the goal, and the arithmetic of it is beautiful: more customers, more money, more people. What the arithmetic leaves out is that everything that worked at ten people was a *scale* that nobody had written down. At ten people, everybody knows everything, and the knowing is the system. At twenty-two, the knowing stops working, and there is no system to replace it, so you get a *bottleneck* that is not a machine. It is the owner's wife, who has been doing the invoices and who now has three hundred a week and no help.\n\n*Hiring* is the obvious answer and it is the slowest one. You interview for six weeks and hire in a week and train for three months, and in those three months the work is still being done by the people who were already tired. *Delegation* sounds like a technique. In practice it is a small act of faith that most founders cannot perform, because the person you delegate to will do it differently, and differently looks wrong, and you take it back, and now you have taught everybody that you take things back.\n\nThe *workload* is not the problem. The problem is that the workload is the only thing that gets measured, so everything that is not a task becomes invisible: the conversation, the checking, the small repair of a relationship. Those are the things that break first.\n\n*Burnout* does not look like exhaustion. It looks like a person who is still working and has stopped caring, and by the time you see it, it is usually five months old. Two of my best people left that year and neither of them said the real reason in the exit conversation, because the real reason was that the place had stopped being the place they joined.\n\nThere is a version of this that I have watched work, and it is unglamorous. A firm that grew from nine to thirty in six years did it by hiring one person every four months and writing down, each time, what the new person would own. Four months is long enough for a system to settle before it is disturbed again. The owner told me the rule was not about money; it was about how many new names he could hold in his head at once. He said a person can carry about seven new relationships a year without getting them wrong, and after that you are guessing, and guessing about people is how good companies become average ones.\n\nI am not against growth. I am against the assumption that growth is free. Every additional person adds a relationship to manage, and every relationship costs attention, and attention is the one thing a company cannot hire more of.",
+   "vocab": [
+    {
+     "word": "scale",
+     "mark": "scale",
+     "ipa": "/skeɪl/",
+     "def": "the size of a business or operation",
+     "audio": "b2-d303-w-scale.mp3"
+    },
+    {
+     "word": "bottleneck",
+     "mark": "bottleneck",
+     "ipa": "/ˈbɒtlnek/",
+     "def": "a point where work slows down",
+     "audio": "b2-d303-w-bottleneck.mp3"
+    },
+    {
+     "word": "hiring",
+     "mark": "hiring",
+     "ipa": "/ˈhaɪərɪŋ/",
+     "def": "giving somebody a job",
+     "audio": "b2-d303-w-hiring.mp3"
+    },
+    {
+     "word": "delegation",
+     "mark": "delegation",
+     "ipa": "/ˌdelɪˈɡeɪʃn/",
+     "def": "giving part of your work to someone else",
+     "audio": "b2-d303-w-delegation.mp3"
+    },
+    {
+     "word": "workload",
+     "mark": "workload",
+     "ipa": "/ˈwɜːkləʊd/",
+     "def": "the amount of work a person has to do",
+     "audio": "b2-d303-w-workload.mp3"
+    },
+    {
+     "word": "burnout",
+     "mark": "burnout",
+     "ipa": "/ˈbɜːnaʊt/",
+     "def": "exhaustion from too much work over a long time",
+     "audio": "b2-d303-w-burnout.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which year was the worst of the writer's working life?",
+     "options": [
+      "The first year",
+      "The year it closed",
+      "The year he was promoted",
+      "The year the company doubled"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What stopped working at twenty-two people?",
+     "options": [
+      "The accounting",
+      "The machines",
+      "Everybody knowing everything",
+      "The products"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Who was the bottleneck?",
+     "options": [
+      "The newest employee",
+      "The owner's wife doing the invoices",
+      "The accountant",
+      "A supplier"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does burnout look like?",
+     "options": [
+      "Someone still working who has stopped caring",
+      "Someone who is absent",
+      "Someone who complains",
+      "Someone who resigns"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"workload\" mean?",
+     "options": [
+      "The number of staff",
+      "The money earned",
+      "The time spent in meetings",
+      "The amount of work a person has"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 491
+  },
+  {
+   "id": "b2-d304",
+   "day": 304,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Family Firm and the Future",
+   "titleAr": "شركة العيلة ومستقبلها",
+   "canDo": "تتكلم عن شركة عيلة ومستقبلها.",
+   "audio": "b2-d304-story.mp3",
+   "passage": "My grandfather's *founder* story is short: a shop, a bicycle, and a debt to a man who trusted him. The firm is now sixty years old, and the question that has been in the room for a decade is *succession*.\n\nFamily firms fail for a reason that has nothing to do with business. They fail because a parent cannot be a manager and a father in the same conversation, and because the children were hired before they were chosen. In our firm there are three *sibling* owners and eleven employees, and every decision takes four times as long as it should, and the reason is never said out loud: nobody wants to be the one who overruled his brother in front of the staff.\n\nThe *inheritance* was split equally, which is fair and unworkable, because equal shares mean nobody has the final word. The *successor* is not chosen, so the firm runs on a truce, and a truce is a form of management that works until it does not.\n\nThere is a *motto* on the wall that my grandfather painted himself: we do not sell what we would not use. It is a good sentence and it is completely useless as a rule, because it does not say who decides what we would use. That is the whole problem with family values in a business. The values are real and they are shared, and sharing is not deciding.\n\nI asked the eldest, once, what would happen in ten years. He said, without any drama, that in ten years there would be one owner and it would be whoever was willing to buy the other two out, and that the buying would be done with money that the firm itself had generated, and that everybody would be hurt and nobody would be robbed. He said it the way a man describes weather.\n\nThere is a fourth possibility that nobody in the family discusses, and it is the one I think is most likely. The firm could stay exactly as it is: eleven employees, one shop, three owners who do not agree, and a truce that holds because all three of them are more afraid of the fight than of the stalemate. That is not a failure. It is a decision made by not deciding, and it is stable, and it will last until one of them has a child who wants something else. Family firms do not usually explode. They slowly become a museum of an argument.\n\nI have thought about that answer a lot. It was the most honest thing anybody in the family has said about the firm, and he said it to me and not to his brothers, which is exactly why the conversation has not happened yet.",
+   "vocab": [
+    {
+     "word": "founder",
+     "mark": "founder",
+     "ipa": "/ˈfaʊndə(r)/",
+     "def": "the person who started a company",
+     "audio": "b2-d304-w-founder.mp3"
+    },
+    {
+     "word": "succession",
+     "mark": "succession",
+     "ipa": "/səkˈseʃn/",
+     "def": "the act of taking over from someone",
+     "audio": "b2-d304-w-succession.mp3"
+    },
+    {
+     "word": "sibling",
+     "mark": "sibling",
+     "ipa": "/ˈsɪblɪŋ/",
+     "def": "a brother or sister",
+     "audio": "b2-d304-w-sibling.mp3"
+    },
+    {
+     "word": "inheritance",
+     "mark": "inheritance",
+     "ipa": "/ɪnˈherɪtəns/",
+     "def": "money or property you receive when someone dies",
+     "audio": "b2-d304-w-inheritance.mp3"
+    },
+    {
+     "word": "successor",
+     "mark": "successor",
+     "ipa": "/səkˈsesə(r)/",
+     "def": "the person who takes over a job or business",
+     "audio": "b2-d304-w-successor.mp3"
+    },
+    {
+     "word": "motto",
+     "mark": "motto",
+     "ipa": "/ˈmɒtəʊ/",
+     "def": "a short sentence that states what a group believes",
+     "audio": "b2-d304-w-motto.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How old is the firm?",
+     "options": [
+      "Sixty years",
+      "Sixteen years",
+      "Forty years",
+      "A hundred years"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why do family firms fail, according to the writer?",
+     "options": [
+      "They have no money",
+      "They hire badly",
+      "They pay too much tax",
+      "A parent cannot be a manager and a father at once"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How many owners are there?",
+     "options": [
+      "Two brothers",
+      "One owner",
+      "Three siblings",
+      "Eleven"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is painted on the wall?",
+     "options": [
+      "The family name",
+      "We do not sell what we would not use",
+      "The year it opened",
+      "A list of rules"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is a \"motto\"?",
+     "options": [
+      "A short sentence stating what a group believes",
+      "A kind of contract",
+      "A company name",
+      "A family photograph"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 460
+  },
+  {
+   "id": "b2-d305",
+   "day": 305,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "What a Contract Cannot Say",
+   "titleAr": "اللي العقد مش قادر يقوله",
+   "canDo": "تشرح اللي العقد مش قادر يقوله.",
+   "audio": "b2-d305-story.mp3",
+   "passage": "A contract is a machine for turning *intention* into words, and it fails at the edges, and the edges are where most of the trouble is.\n\nI have read contracts that were thirty pages long and still left a *loophole* a man could drive a truck through, and I have seen a two-line agreement hold for eleven years. The difference was never the length. It was whether the two people wanted the same thing, and no document can supply that.\n\nThe *ambiguity* is not always an accident. Sometimes it is the price of agreement: two sides who cannot agree on a number agree on a sentence that both can read their own way, and the sentence is signed, and the argument is postponed, and the postponement is *steady* work for lawyers. A *breach* is what happens when one side reads the sentence honestly and the other reads it as a promise it never made.\n\nThere is a thing in every long relationship that the paper cannot hold, and it is the reason people still shake hands. A supplier who calls you at ten at night because a delivery is stuck is not doing what the contract says. He is doing something the contract cannot ask for, and if you write that into a contract you will get a man who does exactly what it says and nothing more.\n\nThe *growth* of a business is mostly made of these unwritten acts. Somebody stays late, somebody covers a mistake, somebody answers a question that was not in his job. None of it is enforceable. All of it is what makes the difference between a company that works and a company that is merely correct.\n\nI have also seen the opposite failure, and it is more common than people admit. Two companies that liked each other so much they never wrote anything down, and then one of them was sold, and the new owner read the file and found a relationship that had no paper under it. He was not hostile. He simply could not see eleven years of favours, because favours do not appear in a file, and the supplier who had been loyal for a decade was replaced in a week by a cheaper one. Nobody broke anything. The paper was absent and the absence did the damage.\n\nSo the contract is not the relationship. It is the floor. It tells you what happens when things go wrong, and if you need it, you have already lost something. The best contract I ever signed was four pages, and both of us knew that the four pages would never be opened, and we were right for six years, and then we were wrong, and the four pages worked exactly as designed.",
+   "vocab": [
+    {
+     "word": "intention",
+     "mark": "intention",
+     "ipa": "/ɪnˈtenʃn/",
+     "def": "what you plan to do",
+     "audio": "b2-d305-w-intention.mp3"
+    },
+    {
+     "word": "loophole",
+     "mark": "loophole",
+     "ipa": "/ˈluːphəʊl/",
+     "def": "a gap in a rule that lets someone avoid it",
+     "audio": "b2-d305-w-loophole.mp3"
+    },
+    {
+     "word": "ambiguity",
+     "mark": "ambiguity",
+     "ipa": "/ˌæmbɪˈɡjuːəti/",
+     "def": "the quality of having more than one meaning",
+     "audio": "b2-d305-w-ambiguity.mp3"
+    },
+    {
+     "word": "steady",
+     "mark": "steady",
+     "ipa": "/ˈstedi/",
+     "def": "regular and not changing",
+     "audio": "b2-d305-w-steady.mp3"
+    },
+    {
+     "word": "breach",
+     "mark": "breach",
+     "ipa": "/briːtʃ/",
+     "def": "the breaking of a law or agreement",
+     "audio": "b2-d305-w-breach.mp3"
+    },
+    {
+     "word": "growth",
+     "mark": "growth",
+     "ipa": "/ɡrəʊθ/",
+     "def": "the process of becoming bigger",
+     "audio": "b2-d305-w-growth.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long were the contracts that still left a loophole?",
+     "options": [
+      "Four pages",
+      "Thirty pages",
+      "Two lines",
+      "A hundred pages"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does ambiguity sometimes do?",
+     "options": [
+      "Let two sides who disagree still sign",
+      "Make the contract illegal",
+      "End the relationship",
+      "Reduce the price"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does a supplier calling at ten at night show?",
+     "options": [
+      "A breach of contract",
+      "Bad planning",
+      "A new agreement",
+      "Something a contract cannot ask for"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the writer call the contract?",
+     "options": [
+      "The ceiling",
+      "The roof",
+      "The floor",
+      "The door"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"breach\" mean?",
+     "options": [
+      "A gap in a rule",
+      "The breaking of an agreement",
+      "A long negotiation",
+      "A signature"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 460
+  },
+  {
+   "id": "b2-d306",
+   "day": 306,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Shop That Refused to Expand",
+   "titleAr": "المحل اللي رفض يكبر",
+   "canDo": "تحلل محل رفض يكبر وليه.",
+   "audio": "b2-d306-story.mp3",
+   "passage": "The bookshop on the corner has been offered three chances to become something bigger, and the owner has said no three times, and the third refusal is the one that made people angry.\n\nThe first offer was the flat next door. He said no because the wall between them was load-bearing and the work would have closed the shop for two months. That was a *modest* decision and everybody understood it. The second was a partner with money, and he said no because he did not want a conversation about every title he ordered. The third was a chain, in 2018, with a number in it that would have let him retire.\n\nHe said no to that one too, and the *ambition* question started being asked in the neighbourhood, in the way it is always asked: what is wrong with him.\n\nWhat is wrong with him, if you ask, is that he has done the arithmetic. His *appetite* for a second shop is zero, because a second shop means a manager he does not trust and a stock he cannot see. The *thrift* of the operation is not a philosophy; it is a *simplicity* that he can maintain with one other person and a boy on Saturdays. He works five and a half days and takes August off, and the August off is the thing he is actually protecting.\n\n*Contentment* is a word that business people find suspicious, and he uses it without embarrassment. He says the shop earns enough, and the enough has a number, and the number has not changed in nine years. When I asked what he would do with more money, he thought for a while and said he would buy the flat he lives in, and then he thought again and said he had already bought it in 2014, so the question was finished.\n\nThe shop has one more rule that I have never seen written anywhere, and it explains the rest. He does not open on the day of a funeral in the street. Not a national holiday; a funeral, of anybody, and the street is small enough that everybody knows. He loses about four days a year to this. I asked whether it costs him money and he said of course it costs him money, and then he said the sentence I have been quoting ever since: a shop that closes for a funeral is a shop that people remember when they need something at nine at night.\n\nI am not romanticising this. A refusal to grow is sometimes fear wearing a nice jacket, and I have seen that too. But there is a difference between a man who cannot grow and a man who has looked at what growth would cost him in mornings and decided the price was wrong, and the second man is rarer and harder to argue with, and the neighbourhood has slowly stopped asking what is wrong with him.",
+   "vocab": [
+    {
+     "word": "modest",
+     "mark": "modest",
+     "ipa": "/ˈmɒdɪst/",
+     "def": "not large or ambitious",
+     "audio": "b2-d306-w-modest.mp3"
+    },
+    {
+     "word": "ambition",
+     "mark": "ambition",
+     "ipa": "/æmˈbɪʃn/",
+     "def": "a strong wish to achieve something",
+     "audio": "b2-d306-w-ambition.mp3"
+    },
+    {
+     "word": "appetite",
+     "mark": "appetite",
+     "ipa": "/ˈæpɪtaɪt/",
+     "def": "a strong wish for something",
+     "audio": "b2-d306-w-appetite.mp3"
+    },
+    {
+     "word": "thrift",
+     "mark": "thrift",
+     "ipa": "/θrɪft/",
+     "def": "careful use of money",
+     "audio": "b2-d306-w-thrift.mp3"
+    },
+    {
+     "word": "simplicity",
+     "mark": "simplicity",
+     "ipa": "/sɪmˈplɪsəti/",
+     "def": "the quality of being plain and not complicated",
+     "audio": "b2-d306-w-simplicity.mp3"
+    },
+    {
+     "word": "contentment",
+     "mark": "contentment",
+     "ipa": "/kənˈtentmənt/",
+     "def": "a quiet feeling that things are good enough",
+     "audio": "b2-d306-w-contentment.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many offers has the owner refused?",
+     "options": [
+      "Two",
+      "One",
+      "Three",
+      "Four"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why did he refuse the flat next door?",
+     "options": [
+      "It was too expensive",
+      "The work would close the shop for two months",
+      "He disliked the owner",
+      "He had no stock"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was the 2018 offer?",
+     "options": [
+      "A chain with enough money for him to retire",
+      "A partner",
+      "A bigger shop",
+      "A loan"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is he actually protecting?",
+     "options": [
+      "His prices",
+      "His stock",
+      "His reputation",
+      "His August off"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"thrift\" mean?",
+     "options": [
+      "A wish to grow",
+      "A kind of shop",
+      "Careful use of money",
+      "A refusal to work"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 490
   }
  ]
 }
