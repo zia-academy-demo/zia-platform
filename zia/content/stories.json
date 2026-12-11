@@ -17,7 +17,8 @@
   "batch-11-a2-d114-123",
   "batch-12-a2-d124-127",
   "batch-13-a2-d128-134",
-  "batch-14-a2-d135-144"
+  "batch-14-a2-d135-144",
+  "batch-15-a2-d145-154"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -16500,6 +16501,1106 @@
     }
    ],
    "words": 197
+  },
+  {
+   "id": "a2-d145",
+   "day": 145,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "My Mother's Voice on the Phone",
+   "titleAr": "صوت أمي في التليفون",
+   "canDo": "تتكلم في التليفون مع أمك وتوصف حالتك.",
+   "audio": "a2-d145-story.mp3",
+   "passage": "My mother calls every Friday at seven, and she can hear everything in my *voice* before I say one word.\n\n\"You are tired,\" she says.\n\n\"I am fine.\"\n\n\"You have a *cough*.\"\n\nI had a cough for two days and I did not tell her. She heard it in three words. This is what mothers do at a distance: they read a *sigh* like a letter.\n\nSo I describe my week. I tell her about the flat, the water, the neighbour who cooks too much. She listens and says, \"You are not eating.\" I am eating. She does not believe me, and she is right about four days out of seven.\n\nSometimes the line is bad and we *whisper* to each other like two people in a library. Sometimes I *top up* the phone twice in one week because we talk for an hour.\n\nI try to *reassure* her. I say the city is good, the work is good, I am sleeping. All of it is true. It is just not the whole truth, and she knows that too, and she lets me keep it.",
+   "vocab": [
+    {
+     "word": "voice",
+     "mark": "voice",
+     "ipa": "/vɔɪs/",
+     "def": "the sound a person makes when they speak",
+     "audio": "a2-d145-w-voice.mp3"
+    },
+    {
+     "word": "cough",
+     "mark": "cough",
+     "ipa": "/kɒf/",
+     "def": "the sudden noise you make when your throat is ill",
+     "audio": "a2-d145-w-cough.mp3"
+    },
+    {
+     "word": "sigh",
+     "mark": "sigh",
+     "ipa": "/saɪ/",
+     "def": "a long breath out that shows how you feel",
+     "audio": "a2-d145-w-sigh.mp3"
+    },
+    {
+     "word": "whisper",
+     "mark": "whisper",
+     "ipa": "/ˈwɪspə(r)/",
+     "def": "to speak very quietly",
+     "audio": "a2-d145-w-whisper.mp3"
+    },
+    {
+     "word": "top up",
+     "mark": "top up",
+     "ipa": "/ˌtɒp ˈʌp/",
+     "def": "to add money to a phone so you can call",
+     "audio": "a2-d145-w-top-up.mp3"
+    },
+    {
+     "word": "reassure",
+     "mark": "reassure",
+     "ipa": "/ˌriːəˈʃʊə(r)/",
+     "def": "to say things that make someone stop worrying",
+     "audio": "a2-d145-w-reassure.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When does his mother call?",
+     "options": [
+      "Every day",
+      "Every Friday at seven",
+      "On Sunday",
+      "Once a month"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does she hear in his voice?",
+     "options": [
+      "That he is tired",
+      "That he is happy",
+      "That he is busy",
+      "That he is late"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does she say he is not doing?",
+     "options": [
+      "Sleeping",
+      "Working",
+      "Calling her",
+      "Eating"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why does he top up twice in a week?",
+     "options": [
+      "The line is bad",
+      "He calls friends",
+      "They talk for an hour",
+      "The phone is new"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"reassure\" mean?",
+     "options": [
+      "To tell a lie",
+      "To make someone stop worrying",
+      "To speak quietly",
+      "To call again"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 185
+  },
+  {
+   "id": "a2-d146",
+   "day": 146,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Furniture I Bought Slowly",
+   "titleAr": "الأثاث اللي اشتريته بالراحة",
+   "canDo": "تشتري أثاث على مراحل وتفاصل في السعر.",
+   "audio": "a2-d146-story.mp3",
+   "passage": "The flat was *bare* for two months. I had a mattress, a lamp, and a chair that came with the flat, and I ate standing up.\n\nThen I bought a table, and after that a *bench* instead of chairs, because a bench is cheaper and my brother could sit on it when he visits. Then *shelves* on the wall, then a real bed.\n\nThe carpenter who made the cupboard became a friend. He did it in three *installments*, which is not usual, because I asked him and he said, \"You are not from here, so you will pay. But I understand.\"\n\nHe put *varnish* on the wood twice, and when I said it was too dark he did it again, lighter, and did not ask for money. In return I gave him my old mattress for his workshop, which he wanted for the floor.\n\nPeople say you should buy everything at once. I do not agree. When you buy slowly, you know what each thing is for, and the flat grows with you instead of standing there finished, like a hotel room that belongs to nobody.",
+   "vocab": [
+    {
+     "word": "bare",
+     "mark": "bare",
+     "ipa": "/beə(r)/",
+     "def": "empty, with nothing in it",
+     "audio": "a2-d146-w-bare.mp3"
+    },
+    {
+     "word": "bench",
+     "mark": "bench",
+     "ipa": "/bentʃ/",
+     "def": "a long seat for more than one person",
+     "audio": "a2-d146-w-bench.mp3"
+    },
+    {
+     "word": "carpenter",
+     "mark": "carpenter",
+     "ipa": "/ˈkɑːpəntə(r)/",
+     "def": "the person who makes and repairs wooden things",
+     "audio": "a2-d146-w-carpenter.mp3"
+    },
+    {
+     "word": "installments",
+     "mark": "installments",
+     "ipa": "/ɪnˈstɔːlmənts/",
+     "def": "payments made in parts over time",
+     "audio": "a2-d146-w-installments.mp3"
+    },
+    {
+     "word": "varnish",
+     "mark": "varnish",
+     "ipa": "/ˈvɑːnɪʃ/",
+     "def": "the liquid you put on wood to protect it",
+     "audio": "a2-d146-w-varnish.mp3"
+    },
+    {
+     "word": "shelves",
+     "mark": "shelves",
+     "ipa": "/ʃelvz/",
+     "def": "flat boards on a wall for keeping things",
+     "audio": "a2-d146-w-shelves.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long was the flat bare?",
+     "options": [
+      "Two weeks",
+      "A year",
+      "Two months",
+      "Three days"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did he buy instead of chairs?",
+     "options": [
+      "A sofa",
+      "A bench",
+      "Two stools",
+      "Nothing"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who made the cupboard?",
+     "options": [
+      "A carpenter",
+      "His brother",
+      "A shop",
+      "He made it"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did he give the carpenter?",
+     "options": [
+      "Money",
+      "A chair",
+      "A lamp",
+      "An old mattress"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what are \"installments\"?",
+     "options": [
+      "Wooden shelves",
+      "Kinds of varnish",
+      "Payments made in parts over time",
+      "Small repairs"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 186
+  },
+  {
+   "id": "a2-d147",
+   "day": 147,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "A Friend from the Same Town",
+   "titleAr": "صاحب من نفس البلد",
+   "canDo": "تعرّف على حد من نفس بلدك.",
+   "audio": "a2-d147-story.mp3",
+   "passage": "I met him at a bus stop, and I knew where he was from in three words, because he said \"good morning\" the way we say it in my *hometown*, with the stress in the wrong place for this city.\n\nIt was an *instant* thing. We talked for forty minutes and missed two buses. He is from a village twenty minutes from my *region*, and his cousin knows my uncle, which is a *coincidence* only to people who are not from there.\n\nWe *recognised* each other without ever meeting: the same school jokes, the same food, the same way of saying \"in a minute\" when we mean an hour. His *childhood* and mine were five kilometres apart, and we had both moved four hundred kilometres to be strangers here.\n\nNow we eat together on Fridays. We do not talk about the city much. We talk about people who are still there, and about the road home, and about how we will both go back one day, which is what everybody says and nobody does.\n\nHe is not my best friend. He is something better in a new place: a witness.",
+   "vocab": [
+    {
+     "word": "hometown",
+     "mark": "hometown",
+     "ipa": "/ˈhəʊmtaʊn/",
+     "def": "the town where you grew up",
+     "audio": "a2-d147-w-hometown.mp3"
+    },
+    {
+     "word": "instant",
+     "mark": "instant",
+     "ipa": "/ˈɪnstənt/",
+     "def": "happening at once",
+     "audio": "a2-d147-w-instant.mp3"
+    },
+    {
+     "word": "region",
+     "mark": "region",
+     "ipa": "/ˈriːdʒən/",
+     "def": "a large area of a country",
+     "audio": "a2-d147-w-region.mp3"
+    },
+    {
+     "word": "coincidence",
+     "mark": "coincidence",
+     "ipa": "/kəʊˈɪnsɪdəns/",
+     "def": "when two things happen together by chance",
+     "audio": "a2-d147-w-coincidence.mp3"
+    },
+    {
+     "word": "recognised",
+     "mark": "recognised",
+     "ipa": "/ˈrekəɡnaɪzd/",
+     "def": "knew someone or something from before",
+     "audio": "a2-d147-w-recognised.mp3"
+    },
+    {
+     "word": "childhood",
+     "mark": "childhood",
+     "ipa": "/ˈtʃaɪldhʊd/",
+     "def": "the time when you were a child",
+     "audio": "a2-d147-w-childhood.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where did they meet?",
+     "options": [
+      "In a café",
+      "At work",
+      "At the market",
+      "At a bus stop"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How did he know where he was from?",
+     "options": [
+      "By his clothes",
+      "By his name",
+      "By the way he said good morning",
+      "By his phone"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How many buses did they miss?",
+     "options": [
+      "One",
+      "Two",
+      "Three",
+      "None"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How far apart were their childhoods?",
+     "options": [
+      "Five kilometres",
+      "Twenty kilometres",
+      "Four hundred kilometres",
+      "One street"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"coincidence\"?",
+     "options": [
+      "A kind of region",
+      "A friend from home",
+      "A missed bus",
+      "Two things happening together by chance"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 190
+  },
+  {
+   "id": "a2-d148",
+   "day": 148,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Day I Stopped Being a Guest",
+   "titleAr": "اليوم اللي بطّلت فيه أكون ضيف",
+   "canDo": "تتكلم عن الفرق بين إنك ضيف وإنك ساكن.",
+   "audio": "a2-d148-story.mp3",
+   "passage": "For three months I was a guest in my own flat. I asked *permission* to put a nail in the wall. I did not move the furniture. I said thank you to the *household* for things they had not done.\n\nThe change came on a Sunday when the sink was blocked and nobody else was going to fix it. I took the pipe apart, cleaned it, and put it back. It took an hour. The kitchen was a small disaster and I was happy.\n\nAfter that I put two nails in the wall and hung a photograph. I bought a plant. I moved the table to the window. I started to *contribute* to the building: I paid for the light in the corridor, I carried a bag for the woman on the second floor.\n\nMy mother noticed on the phone. She said, \"You sound like you *own* the place now.\"\n\nI do not own it. The rent is somebody else's. But there is a difference between *settling in* and being a guest, and the difference is not the *housewarming* or the furniture. It is the day you fix something nobody asked you to fix.",
+   "vocab": [
+    {
+     "word": "permission",
+     "mark": "permission",
+     "ipa": "/pəˈmɪʃn/",
+     "def": "when someone says you may do something",
+     "audio": "a2-d148-w-permission.mp3"
+    },
+    {
+     "word": "household",
+     "mark": "household",
+     "ipa": "/ˈhaʊshəʊld/",
+     "def": "all the people who live in one home",
+     "audio": "a2-d148-w-household.mp3"
+    },
+    {
+     "word": "contribute",
+     "mark": "contribute",
+     "ipa": "/kənˈtrɪbjuːt/",
+     "def": "to give something to help a group",
+     "audio": "a2-d148-w-contribute.mp3"
+    },
+    {
+     "word": "own",
+     "mark": "own",
+     "ipa": "/əʊn/",
+     "def": "to have something as your property",
+     "audio": "a2-d148-w-own.mp3"
+    },
+    {
+     "word": "settling in",
+     "mark": "settling in",
+     "ipa": "/ˌsetlɪŋ ˈɪn/",
+     "def": "getting used to a new place",
+     "audio": "a2-d148-w-settling-in.mp3"
+    },
+    {
+     "word": "housewarming",
+     "mark": "housewarming",
+     "ipa": "/ˈhaʊswɔːmɪŋ/",
+     "def": "a small party when someone moves to a new home",
+     "audio": "a2-d148-w-housewarming.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did he ask permission for?",
+     "options": [
+      "To put a nail in the wall",
+      "To move the table",
+      "To buy a plant",
+      "To pay the rent"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What happened on Sunday?",
+     "options": [
+      "The light broke",
+      "He moved out",
+      "A guest came",
+      "The sink was blocked"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How long did it take to fix?",
+     "options": [
+      "Ten minutes",
+      "A day",
+      "An hour",
+      "He could not fix it"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did his mother notice?",
+     "options": [
+      "He was tired",
+      "He sounded like he owned the place",
+      "He was ill",
+      "He had a cough"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"contribute\" mean?",
+     "options": [
+      "To give something to help a group",
+      "To rent a flat",
+      "To invite guests",
+      "To fix a sink"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 194
+  },
+  {
+   "id": "a2-d149",
+   "day": 149,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "Home Is a Verb",
+   "titleAr": "البيت فعل مش اسم",
+   "canDo": "تعرّف البيت مش بالحجر لكن باللي بتعمله فيه.",
+   "audio": "a2-d149-story.mp3",
+   "passage": "My English teacher said a strange thing once: \"Home is a *verb*, not a *noun*.\" I did not understand her, so I wrote it on a paper and kept it in my wallet for a year.\n\nNow I understand. A noun is the place you rent. A verb is what you do in it.\n\nYou *sweep* the stairs even when they are not yours. You *paint* one wall because the colour was making you sad. You *arrange* the cups so that the chipped one is at the back. You learn which window to open in the morning and which to close at night.\n\nI do these things in a flat that belongs to a woman I have met twice. She would not notice if I stopped. The building would not notice.\n\nBut I notice. On the days when I do nothing, the flat is a room. On the days when I sweep and paint and arrange, it is something else, and I sleep better, and I answer the phone in a different voice.\n\nHome is a verb. My teacher was right, and it only took me a year and one bad winter to understand her.",
+   "vocab": [
+    {
+     "word": "verb",
+     "mark": "verb",
+     "ipa": "/vɜːb/",
+     "def": "a word for an action, like run or build",
+     "audio": "a2-d149-w-verb.mp3"
+    },
+    {
+     "word": "noun",
+     "mark": "noun",
+     "ipa": "/naʊn/",
+     "def": "a word for a thing or a place",
+     "audio": "a2-d149-w-noun.mp3"
+    },
+    {
+     "word": "sweep",
+     "mark": "sweep",
+     "ipa": "/swiːp/",
+     "def": "to clean a floor with a brush",
+     "audio": "a2-d149-w-sweep.mp3"
+    },
+    {
+     "word": "paint",
+     "mark": "paint",
+     "ipa": "/peɪnt/",
+     "def": "to put colour on a wall or a thing",
+     "audio": "a2-d149-w-paint.mp3"
+    },
+    {
+     "word": "arrange",
+     "mark": "arrange",
+     "ipa": "/əˈreɪndʒ/",
+     "def": "to put things in a certain order",
+     "audio": "a2-d149-w-arrange.mp3"
+    },
+    {
+     "word": "chipped",
+     "mark": "chipped",
+     "ipa": "/tʃɪpt/",
+     "def": "with a small piece broken off the edge",
+     "audio": "a2-d149-w-chipped.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Who said home is a verb?",
+     "options": [
+      "His mother",
+      "His English teacher",
+      "His landlord",
+      "A neighbour"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How long did he keep the paper?",
+     "options": [
+      "A year",
+      "A month",
+      "Two years",
+      "A week"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does he do to the stairs?",
+     "options": [
+      "Paints them",
+      "Washes them",
+      "Nothing",
+      "Sweeps them"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Where is the chipped cup?",
+     "options": [
+      "In the front",
+      "In the bin",
+      "At the back",
+      "On the table"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"arrange\" mean?",
+     "options": [
+      "To clean a floor",
+      "To put things in a certain order",
+      "To paint a wall",
+      "To rent a room"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 195
+  },
+  {
+   "id": "a2-d150",
+   "day": 150,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Landlord's List",
+   "titleAr": "قايمة صاحب الشقة",
+   "canDo": "تقرا شروط الإيجار وتسأل عن حاجة مش فاهمها.",
+   "audio": "a2-d150-story.mp3",
+   "passage": "When I left the old flat, the landlord came with a paper and a pen, and we walked from room to room like two men looking at a crime.\n\nHe had a list of *conditions*: the walls, the doors, the windows, the kitchen. Next to each one there was a line for a number.\n\n\"This mark on the wall,\" he said. \"We *deduct* fifty.\"\n\n\"That was there before. I have a photograph.\"\n\nHe looked at the photograph and wrote nothing. Then he found a *damage* on the door that I had not seen, and I said, \"Show me the *clause* about normal use.\"\n\nHe read it. He read it twice. Then he said, \"Fine. No money for the door.\"\n\nAt the end he had to *hand back* the *deposit* minus eighty pounds for cleaning, which was fair and which I paid without an argument. I *inspected* the flat myself before I left, and I took eleven photographs, and I learned that a *void* line on a paper is not a small thing. It is a door somebody left open, and I will read every line twice from now on.",
+   "vocab": [
+    {
+     "word": "conditions",
+     "mark": "conditions",
+     "ipa": "/kənˈdɪʃnz/",
+     "def": "the things written in an agreement that must be true",
+     "audio": "a2-d150-w-conditions.mp3"
+    },
+    {
+     "word": "deduct",
+     "mark": "deduct",
+     "ipa": "/dɪˈdʌkt/",
+     "def": "to take money off an amount",
+     "audio": "a2-d150-w-deduct.mp3"
+    },
+    {
+     "word": "damage",
+     "mark": "damage",
+     "ipa": "/ˈdæmɪdʒ/",
+     "def": "harm done to something",
+     "audio": "a2-d150-w-damage.mp3"
+    },
+    {
+     "word": "clause",
+     "mark": "clause",
+     "ipa": "/klɔːz/",
+     "def": "one part of a written agreement",
+     "audio": "a2-d150-w-clause.mp3"
+    },
+    {
+     "word": "hand back",
+     "mark": "hand back",
+     "ipa": "/ˌhænd ˈbæk/",
+     "def": "to give something back to its owner",
+     "audio": "a2-d150-w-hand-back.mp3"
+    },
+    {
+     "word": "inspected",
+     "mark": "inspected",
+     "ipa": "/ɪnˈspektɪd/",
+     "def": "looked at something carefully to check it",
+     "audio": "a2-d150-w-inspected.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did the landlord bring?",
+     "options": [
+      "A camera",
+      "A bill",
+      "A paper and a pen",
+      "A key"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did he want to deduct for the wall?",
+     "options": [
+      "Eighty",
+      "Fifty",
+      "One hundred",
+      "Nothing"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the writer have?",
+     "options": [
+      "A photograph",
+      "A lawyer",
+      "A witness",
+      "A receipt"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How much was kept for cleaning?",
+     "options": [
+      "Fifty pounds",
+      "Nothing",
+      "Two hundred",
+      "Eighty pounds"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is a \"clause\"?",
+     "options": [
+      "A kind of damage",
+      "The deposit",
+      "One part of a written agreement",
+      "A photograph"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 189
+  },
+  {
+   "id": "a2-d151",
+   "day": 151,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "A Street Where Nobody Knew Me",
+   "titleAr": "شارع مكنش يعرفني",
+   "canDo": "تحكي أول أسبوع في مكان جديد.",
+   "audio": "a2-d151-story.mp3",
+   "passage": "In my first week the street looked at me with *suspicion*. I was the *newcomer*: the man who arrived with two bags and did not say where he was from.\n\nThe *local* shopkeeper served me without one word. The woman opposite watched me through her *curtain* every time I left the building. The boys at the corner stopped talking when I passed, which is the loudest thing a group of boys can do.\n\nI did not *greet* anybody, because I did not know if I should. In my town, you greet everybody. Here, I was afraid of doing it wrong.\n\nThen a man asked me for a light, and I had none, and we both laughed at nothing, and after that he nodded at me every morning. The shopkeeper started saying \"good morning\". The woman at the window opened her curtain wider instead of closing it.\n\nNothing happened. That is the thing about a street. Nobody welcomes you with a speech. They just stop watching you, one *doorway* at a time, and one day you are part of the wall.",
+   "vocab": [
+    {
+     "word": "suspicion",
+     "mark": "suspicion",
+     "ipa": "/səˈspɪʃn/",
+     "def": "the feeling that something is not right about someone",
+     "audio": "a2-d151-w-suspicion.mp3"
+    },
+    {
+     "word": "newcomer",
+     "mark": "newcomer",
+     "ipa": "/ˈnjuːkʌmə(r)/",
+     "def": "a person who has just arrived in a place",
+     "audio": "a2-d151-w-newcomer.mp3"
+    },
+    {
+     "word": "local",
+     "mark": "local",
+     "ipa": "/ˈləʊkl/",
+     "def": "a person who lives in the area",
+     "audio": "a2-d151-w-local.mp3"
+    },
+    {
+     "word": "curtain",
+     "mark": "curtain",
+     "ipa": "/ˈkɜːtn/",
+     "def": "the cloth you pull across a window",
+     "audio": "a2-d151-w-curtain.mp3"
+    },
+    {
+     "word": "greet",
+     "mark": "greet",
+     "ipa": "/ɡriːt/",
+     "def": "to say hello to someone",
+     "audio": "a2-d151-w-greet.mp3"
+    },
+    {
+     "word": "doorway",
+     "mark": "doorway",
+     "ipa": "/ˈdɔːweɪ/",
+     "def": "the open space where a door is",
+     "audio": "a2-d151-w-doorway.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How did the street look at him?",
+     "options": [
+      "With kindness",
+      "With interest",
+      "It did not look",
+      "With suspicion"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Where did the woman watch him from?",
+     "options": [
+      "The shop door",
+      "The corner",
+      "Behind her curtain",
+      "The roof"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why did he not greet anybody?",
+     "options": [
+      "He was rude",
+      "He was afraid of doing it wrong",
+      "He was ill",
+      "Nobody greeted him"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the man ask him for?",
+     "options": [
+      "A light",
+      "The time",
+      "His name",
+      "Directions"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"newcomer\"?",
+     "options": [
+      "A shopkeeper",
+      "A neighbour",
+      "A boy at the corner",
+      "A person who has just arrived"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 180
+  },
+  {
+   "id": "a2-d152",
+   "day": 152,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Bakery That Grew",
+   "titleAr": "الفرن اللي كبر",
+   "canDo": "تحكي إزاي محل صغير كبر.",
+   "audio": "a2-d152-story.mp3",
+   "passage": "Hany's bakery started as one *pastry* counter in his father's shop. Twelve years later it has three *branches*, a *cashier* in each one, and a waiting list for wedding cakes.\n\nIt did not grow because of the bread. The bread was always good. It grew because of one decision: he started opening at five instead of six.\n\n\"The workers pass at five fifteen,\" he says. \"Before, they bought from the man on the corner. Now they buy from me, and they come back at the weekend with their families.\"\n\nHe *hired* his first worker in year three. In year five he borrowed money to *expand* the second branch, and it was the worst year of his life. In year seven the third branch opened with his brother's money, and that one paid for itself in eleven months.\n\n\"People think it is the *loaves*,\" he says. \"The bread is my mother's. The business is the five o'clock.\"\n\nHe still stands at the first counter on Fridays, in an old shirt, because he says a man who stops standing there starts believing his own advertisements.",
+   "vocab": [
+    {
+     "word": "pastry",
+     "mark": "pastry",
+     "ipa": "/ˈpeɪstri/",
+     "def": "small sweet cakes and baked things",
+     "audio": "a2-d152-w-pastry.mp3"
+    },
+    {
+     "word": "branches",
+     "mark": "branches",
+     "ipa": "/ˈbrɑːntʃɪz/",
+     "def": "the different shops of one business",
+     "audio": "a2-d152-w-branches.mp3"
+    },
+    {
+     "word": "cashier",
+     "mark": "cashier",
+     "ipa": "/kæˈʃɪə(r)/",
+     "def": "the person who takes the money in a shop",
+     "audio": "a2-d152-w-cashier.mp3"
+    },
+    {
+     "word": "hired",
+     "mark": "hired",
+     "ipa": "/ˈhaɪəd/",
+     "def": "gave someone a job",
+     "audio": "a2-d152-w-hired.mp3"
+    },
+    {
+     "word": "expand",
+     "mark": "expand",
+     "ipa": "/ɪkˈspænd/",
+     "def": "to make a business bigger",
+     "audio": "a2-d152-w-expand.mp3"
+    },
+    {
+     "word": "loaves",
+     "mark": "loaves",
+     "ipa": "/ləʊvz/",
+     "def": "whole pieces of bread",
+     "audio": "a2-d152-w-loaves.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many branches does the bakery have?",
+     "options": [
+      "Three",
+      "Two",
+      "Four",
+      "One"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What made the bakery grow?",
+     "options": [
+      "A new recipe",
+      "A big advertisement",
+      "A new oven",
+      "Opening at five"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "When did he hire his first worker?",
+     "options": [
+      "Year five",
+      "Year seven",
+      "Year three",
+      "Year one"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Whose money opened the third branch?",
+     "options": [
+      "The bank's",
+      "His brother's",
+      "His father's",
+      "His own"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what are \"branches\"?",
+     "options": [
+      "The different shops of one business",
+      "Parts of a tree",
+      "Kinds of pastry",
+      "The workers"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 183
+  },
+  {
+   "id": "a2-d153",
+   "day": 153,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "A Partner with a Notebook",
+   "titleAr": "شريك معاه نوتة",
+   "canDo": "تتكلم عن شريك بيكتب كل حاجة.",
+   "audio": "a2-d153-story.mp3",
+   "passage": "My partner writes everything in a *notebook*. Every order, every promise, every small *proposal* a customer makes and forgets.\n\nIn the first month I thought it was a habit from school. In the third month I understood: when we *disagree*, he opens the notebook, and there is the date, the words, and who said them.\n\n\"You said we would not take this job.\"\n\n\"I said we would not take it in August. It is September.\"\n\nHe is right, and the notebook is right, and I hate it and I love it. Our *balance* is written down, so nobody can move it in his memory.\n\nWhen we took a third partner, we did not need a lawyer. We wrote three pages: who pays what, who decides what, and how a *quarter* of the profit is counted. Then we each took a copy.\n\nWe *vote* on big things and he writes the result, including the day I lost two to one. He says a business with no notebook is a friendship with a bill at the end, and I have seen one of those end badly.",
+   "vocab": [
+    {
+     "word": "notebook",
+     "mark": "notebook",
+     "ipa": "/ˈnəʊtbʊk/",
+     "def": "a small book for writing notes",
+     "audio": "a2-d153-w-notebook.mp3"
+    },
+    {
+     "word": "proposal",
+     "mark": "proposal",
+     "ipa": "/prəˈpəʊzl/",
+     "def": "a plan that someone suggests",
+     "audio": "a2-d153-w-proposal.mp3"
+    },
+    {
+     "word": "disagree",
+     "mark": "disagree",
+     "ipa": "/ˌdɪsəˈɡriː/",
+     "def": "to think something different from another person",
+     "audio": "a2-d153-w-disagree.mp3"
+    },
+    {
+     "word": "balance",
+     "mark": "balance",
+     "ipa": "/ˈbæləns/",
+     "def": "the state where two sides are equal",
+     "audio": "a2-d153-w-balance.mp3"
+    },
+    {
+     "word": "quarter",
+     "mark": "quarter",
+     "ipa": "/ˈkwɔːtə(r)/",
+     "def": "one of four equal parts",
+     "audio": "a2-d153-w-quarter.mp3"
+    },
+    {
+     "word": "vote",
+     "mark": "vote",
+     "ipa": "/vəʊt/",
+     "def": "to choose by counting the people who agree",
+     "audio": "a2-d153-w-vote.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the partner write in?",
+     "options": [
+      "A phone",
+      "A notebook",
+      "A computer",
+      "A letter"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When does he open the notebook?",
+     "options": [
+      "When they disagree",
+      "Every morning",
+      "At the end of the month",
+      "When a customer comes"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why did they not need a lawyer?",
+     "options": [
+      "They had no money",
+      "They are brothers",
+      "The business is small",
+      "They wrote three pages themselves"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How do they decide big things?",
+     "options": [
+      "The older partner decides",
+      "By chance",
+      "By vote",
+      "The notebook decides"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is a \"proposal\"?",
+     "options": [
+      "A vote",
+      "A plan someone suggests",
+      "A kind of notebook",
+      "Part of the profit"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 184
+  },
+  {
+   "id": "a2-d154",
+   "day": 154,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Shop Window",
+   "titleAr": "واجهة المحل",
+   "canDo": "توصف واجهة محل وتشرح إيه اللي بيجذب الزبون.",
+   "audio": "a2-d154-story.mp3",
+   "passage": "The shop on the corner sells the same things as the shop next to it, at the same prices, and it has three times the customers. The difference is the window.\n\nThe *display* changes every Monday. One *mannequin*, a *poster* with three words, and *lighting* that makes a cheap shirt look like a good shirt. The other shop has a window full of boxes and a paper that says SALE all year.\n\n\"I spend forty minutes on it every week,\" the owner says. \"Forty minutes. People *pass by* and they see one thing, not forty.\"\n\nHe says the window is not for selling. It is for stopping. A *passer-by* stops for two seconds, and in two seconds you can only show one idea.\n\nLast month he put a chair, a lamp and a book in the window, and sold eleven lamps in one week. The lamps had been in the shop for a year. \"Nobody wanted a lamp,\" he says. \"They wanted the evening in the window, and they bought the lamp to get it, which I did not understand at the time.\"",
+   "vocab": [
+    {
+     "word": "display",
+     "mark": "display",
+     "ipa": "/dɪˈspleɪ/",
+     "def": "the things arranged in a shop window",
+     "audio": "a2-d154-w-display.mp3"
+    },
+    {
+     "word": "mannequin",
+     "mark": "mannequin",
+     "ipa": "/ˈmænɪkɪn/",
+     "def": "the model of a body used in shop windows",
+     "audio": "a2-d154-w-mannequin.mp3"
+    },
+    {
+     "word": "poster",
+     "mark": "poster",
+     "ipa": "/ˈpəʊstə(r)/",
+     "def": "a large printed picture on a wall",
+     "audio": "a2-d154-w-poster.mp3"
+    },
+    {
+     "word": "lighting",
+     "mark": "lighting",
+     "ipa": "/ˈlaɪtɪŋ/",
+     "def": "the way a place is lit",
+     "audio": "a2-d154-w-lighting.mp3"
+    },
+    {
+     "word": "passer-by",
+     "mark": "passer-by",
+     "ipa": "/ˌpɑːsə ˈbaɪ/",
+     "def": "a person walking past a place",
+     "audio": "a2-d154-w-passer-by.mp3"
+    },
+    {
+     "word": "pass by",
+     "mark": "pass by",
+     "ipa": "/ˌpɑːs ˈbaɪ/",
+     "def": "to walk past something",
+     "audio": "a2-d154-w-pass-by.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How often does the display change?",
+     "options": [
+      "Every day",
+      "Every month",
+      "Every Monday",
+      "Never"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How long does the owner spend on the window?",
+     "options": [
+      "Two hours",
+      "Forty minutes a week",
+      "Ten minutes",
+      "All day"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the window for, according to him?",
+     "options": [
+      "Stopping people",
+      "Showing everything",
+      "Selling cheaply",
+      "Storing boxes"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How many lamps did he sell in a week?",
+     "options": [
+      "Three",
+      "Forty",
+      "One",
+      "Eleven"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is a \"display\"?",
+     "options": [
+      "A poster",
+      "A kind of lamp",
+      "The things arranged in a shop window",
+      "The price list"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 184
   }
  ]
 }
