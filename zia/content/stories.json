@@ -8,7 +8,8 @@
   "batch-2-a1-d42-51",
   "batch-3-a1-d16-20-d36-40",
   "batch-4-a1-d52-56",
-  "batch-5-a1-d57-61"
+  "batch-5-a1-d57-61",
+  "batch-6-a1-d62-71"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -7691,6 +7692,1106 @@
     }
    ],
    "words": 139
+  },
+  {
+   "id": "a1-d62",
+   "day": 62,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "A Price for the Bread",
+   "titleAr": "سعر العيش",
+   "canDo": "تحدد سعر وتقول الكمية المطلوبة.",
+   "audio": "a1-d62-story.mp3",
+   "passage": "The *baker* on our street puts a small paper on the wall: bread is one pound more from Monday.\n\n\"Why?\" a woman asks.\n\n\"*Flour* is dear this month,\" he says. \"And the *oven* uses gas, and gas is dear too.\"\n\n\"One pound more on every *slice*?\"\n\n\"On every loaf. A loaf is ten slices. So it is not much.\"\n\nShe is not happy, but she buys two loaves. Another man says he will buy from the shop across the road. The baker says nothing. He puts the *scales* on the counter and weighs the next loaf.\n\nOn Tuesday the man comes back.\n\n\"The other bread is cheap,\" he says, \"but it is small. Give me two of yours.\"\n\nThe baker does not say, \"I told you.\" He gives him the bread and a small *raise* of the hand, like a man who has heard this before.",
+   "vocab": [
+    {
+     "word": "baker",
+     "mark": "baker",
+     "ipa": "/ˈbeɪkə(r)/",
+     "def": "the person who makes and sells bread",
+     "audio": "a1-d62-w-baker.mp3"
+    },
+    {
+     "word": "flour",
+     "mark": "flour",
+     "ipa": "/ˈflaʊə(r)/",
+     "def": "the white powder you make bread from",
+     "audio": "a1-d62-w-flour.mp3"
+    },
+    {
+     "word": "oven",
+     "mark": "oven",
+     "ipa": "/ˈʌvn/",
+     "def": "the hot box you bake bread in",
+     "audio": "a1-d62-w-oven.mp3"
+    },
+    {
+     "word": "dear",
+     "mark": "dear",
+     "ipa": "/dɪə(r)/",
+     "def": "expensive",
+     "audio": "a1-d62-w-dear.mp3"
+    },
+    {
+     "word": "scales",
+     "mark": "scales",
+     "ipa": "/skeɪlz/",
+     "def": "the machine that tells you how heavy something is",
+     "audio": "a1-d62-w-scales.mp3"
+    },
+    {
+     "word": "raise",
+     "mark": "raise",
+     "ipa": "/reɪz/",
+     "def": "to move something up, or to make it higher",
+     "audio": "a1-d62-w-raise.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the baker put on the wall?",
+     "options": [
+      "A photo",
+      "A map",
+      "A paper with a new price",
+      "A letter"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why is bread more expensive?",
+     "options": [
+      "The shop is new",
+      "Flour and gas are dear",
+      "There is no water",
+      "The oven is broken"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many slices are in a loaf?",
+     "options": [
+      "Ten",
+      "Five",
+      "Eight",
+      "Twelve"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the man do on Tuesday?",
+     "options": [
+      "He buys from the other shop",
+      "He complains to the baker",
+      "He says nothing",
+      "He comes back and buys two loaves"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is \"flour\"?",
+     "options": [
+      "A kind of oven",
+      "A small loaf",
+      "The white powder for bread",
+      "A price"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 146
+  },
+  {
+   "id": "a1-d63",
+   "day": 63,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Man Who Sells Phones",
+   "titleAr": "الراجل اللي بيبيع موبايلات",
+   "canDo": "تتكلم عن منتج ومميزاته بجمل بسيطة.",
+   "audio": "a1-d63-story.mp3",
+   "passage": "Tarek sells phones in a small shop with no window. He has a table and a box of *chargers*.\n\n\"This one is *second-hand*,\" he says. \"Two thousand. The *screen* is clean, and the *battery* is good for one day.\"\n\n\"And the new one?\"\n\n\"Five thousand. Same phone, new *battery*, and a *warranty* for one year.\\n\\nThere is no *price tag* on anything. He says the price himself, and he wants *cash*, not a card.\n\n\"What does the warranty do?\"\n\n\"If it stops working, I *repair* it free. If I cannot, I give you another one.\"\n\nA boy comes in with a phone and no money. Tarek looks at it and says, \"The screen. Two hundred, and you wait one hour.\"\n\nThree more people come in. Nobody buys. They ask, they look, they go. Tarek is not worried.\n\n\"They come back,\" he says. \"In this street, everybody comes back.\"",
+   "vocab": [
+    {
+     "word": "screen",
+     "mark": "screen",
+     "ipa": "/skriːn/",
+     "def": "the glass part of a phone you look at",
+     "audio": "a1-d63-w-screen.mp3"
+    },
+    {
+     "word": "battery",
+     "mark": "battery",
+     "ipa": "/ˈbætəri/",
+     "def": "the part that holds the power in a phone",
+     "audio": "a1-d63-w-battery.mp3"
+    },
+    {
+     "word": "warranty",
+     "mark": "warranty",
+     "ipa": "/ˈwɒrənti/",
+     "def": "a promise to repair something free for a time",
+     "audio": "a1-d63-w-warranty.mp3"
+    },
+    {
+     "word": "repair",
+     "mark": "repair",
+     "ipa": "/rɪˈpeə(r)/",
+     "def": "to fix something that is broken",
+     "audio": "a1-d63-w-repair.mp3"
+    },
+    {
+     "word": "price tag",
+     "mark": "price tag",
+     "ipa": "/ˈpraɪs tæɡ/",
+     "def": "the small paper that shows how much something costs",
+     "audio": "a1-d63-w-price-tag.mp3"
+    },
+    {
+     "word": "card",
+     "mark": "card",
+     "ipa": "/kɑːd/",
+     "def": "a small plastic thing you pay with",
+     "audio": "a1-d63-w-cash.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much is the second-hand phone?",
+     "options": [
+      "One thousand",
+      "Three thousand",
+      "Five thousand",
+      "Two thousand"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How long is the warranty?",
+     "options": [
+      "One month",
+      "Three months",
+      "One year",
+      "Two years"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is wrong with the boy's phone?",
+     "options": [
+      "The battery",
+      "The screen",
+      "The charger",
+      "Nothing"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why is Tarek not worried when people leave?",
+     "options": [
+      "They come back",
+      "He has many phones",
+      "He is closing",
+      "He sells online"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"warranty\"?",
+     "options": [
+      "A kind of phone",
+      "A price",
+      "A second-hand phone",
+      "A promise to repair free for a time"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 150
+  },
+  {
+   "id": "a1-d64",
+   "day": 64,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "Two Partners and One Desk",
+   "titleAr": "شريكين ومكتب واحد",
+   "canDo": "تتكلم عن الشغل مع شريك أو حد تاني.",
+   "audio": "a1-d64-story.mp3",
+   "passage": "Karim and I use one desk. He sells paper and I print for students. We are *partners* in the room, not in the work.\n\nOn Monday we *argue*. His paper boxes take the table where the printer sits.\n\n\"I pay half the rent,\" he says.\n\n\"And I pay half,\" I say. \"But the machine is mine, and it cannot sit on the floor.\"\n\nWe stop talking for one hour. Then he says, \"Put the boxes on the wall. I will buy three shelves.\"\n\n\"And I will pay for one.\"\n\n\"No,\" he says. \"I *promise* one thing: the shelves are mine, the machine is yours, and the rent is ours.\"\n\nI *trust* him, so I say yes. We put up the shelves that night.\n\nOne year later he opens a shop. He sells me his shelves for one pound. \"A *deal*,\" he says, \"because you never moved my boxes again.\"",
+   "vocab": [
+    {
+     "word": "partner",
+     "mark": "partners",
+     "ipa": "/ˈpɑːtnə(r)/",
+     "def": "a person who works with you in a business",
+     "audio": "a1-d64-w-partner.mp3"
+    },
+    {
+     "word": "desk",
+     "mark": "desk",
+     "ipa": "/desk/",
+     "def": "a table you sit at to work",
+     "audio": "a1-d64-w-shelf.mp3"
+    },
+    {
+     "word": "shelves",
+     "mark": "shelves",
+     "ipa": "/ʃelvz/",
+     "def": "flat boards on a wall for putting things on",
+     "audio": "a1-d64-w-shelves.mp3"
+    },
+    {
+     "word": "rent",
+     "mark": "rent",
+     "ipa": "/rent/",
+     "def": "the money you pay every month to use a place",
+     "audio": "a1-d64-w-rent.mp3"
+    },
+    {
+     "word": "trust",
+     "mark": "trust",
+     "ipa": "/trʌst/",
+     "def": "to believe that someone is good and will not hurt you",
+     "audio": "a1-d64-w-trust.mp3"
+    },
+    {
+     "word": "deal",
+     "mark": "deal",
+     "ipa": "/diːl/",
+     "def": "an agreement between two people",
+     "audio": "a1-d64-w-deal.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does Karim sell?",
+     "options": [
+      "Paper",
+      "Phones",
+      "Bread",
+      "Water"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why do they argue?",
+     "options": [
+      "The rent is late",
+      "The printer is broken",
+      "Karim wants to leave",
+      "His boxes take the table"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does Karim buy?",
+     "options": [
+      "A printer",
+      "A desk",
+      "Three shelves",
+      "A shop"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much does Karim sell the shelves for?",
+     "options": [
+      "Ten pounds",
+      "One pound",
+      "One hundred",
+      "Nothing"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"trust\" mean?",
+     "options": [
+      "To believe someone is good",
+      "To pay for something",
+      "To argue",
+      "To share a desk"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 149
+  },
+  {
+   "id": "a1-d65",
+   "day": 65,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Customer Who Came Back",
+   "titleAr": "الزبون اللي رجع",
+   "canDo": "تتعامل مع زبون بيرجع تاني.",
+   "audio": "a1-d65-story.mp3",
+   "passage": "A woman comes into the shop with a kettle in a bag. It is three days old and the water comes out from under it. It is *faulty*.\n\n\"I want my money back,\" she says.\n\n\"A *refund*?\" the man says. \"Or an *exchange*? I have the same kettle in blue.\"\n\n\"I do not want blue. I want my money.\"\n\nHe looks at the *receipt* and says, \"I can *replace* it with a new one, and I will take the old one to the company. If the company says no, I give you the money.\"\n\nShe thinks. \"How long?\"\n\n\"One week. And I *apologise*. This should not happen.\"\n\nShe takes the new kettle. One week later she comes back, but not for the money. She buys a *loyal* thing: two cups and a teapot, all from him.\n\n\"You said sorry,\" she tells him. \"Nobody says sorry in this market.\"",
+   "vocab": [
+    {
+     "word": "faulty",
+     "mark": "faulty",
+     "ipa": "/ˈfɔːlti/",
+     "def": "broken, not working as it should",
+     "audio": "a1-d65-w-faulty.mp3"
+    },
+    {
+     "word": "refund",
+     "mark": "refund",
+     "ipa": "/ˈriːfʌnd/",
+     "def": "the money you get back for something you return",
+     "audio": "a1-d65-w-refund.mp3"
+    },
+    {
+     "word": "replace",
+     "mark": "replace",
+     "ipa": "/rɪˈpleɪs/",
+     "def": "to put a new thing in place of the old one",
+     "audio": "a1-d65-w-replace.mp3"
+    },
+    {
+     "word": "apologise",
+     "mark": "apologise",
+     "ipa": "/əˈpɒlədʒaɪz/",
+     "def": "to say sorry",
+     "audio": "a1-d65-w-apologise.mp3"
+    },
+    {
+     "word": "loyal",
+     "mark": "loyal",
+     "ipa": "/ˈlɔɪəl/",
+     "def": "always coming back to the same shop or person",
+     "audio": "a1-d65-w-loyal.mp3"
+    },
+    {
+     "word": "teapot",
+     "mark": "teapot",
+     "ipa": "/ˈtiːpɒt/",
+     "def": "the pot you make and pour tea from",
+     "audio": "a1-d65-w-teapot.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is wrong with the kettle?",
+     "options": [
+      "It is the wrong colour",
+      "Water comes out from under it",
+      "It is too small",
+      "It makes a noise"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How old is the kettle?",
+     "options": [
+      "Three days",
+      "One day",
+      "One week",
+      "One month"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the man offer first?",
+     "options": [
+      "A refund",
+      "Nothing",
+      "A repair",
+      "An exchange"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the woman buy one week later?",
+     "options": [
+      "A kettle",
+      "A bag",
+      "Two cups and a teapot",
+      "Nothing"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"faulty\" mean?",
+     "options": [
+      "New",
+      "Broken, not working as it should",
+      "Cheap",
+      "Blue"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 148
+  },
+  {
+   "id": "a1-d66",
+   "day": 66,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "A Letter About Money",
+   "titleAr": "جواب عن فلوس",
+   "canDo": "تكتب أو تفهم رسالة قصيرة عن فلوس.",
+   "audio": "a1-d66-story.mp3",
+   "passage": "A *letter* comes to my uncle's shop. It is from a man who bought sixty boxes of soap in March.\n\nThe letter is short. It says the *amount* is 4,400 pounds, and it was *due* on the first of May.\n\n\"He is late by forty days,\" my uncle says.\n\n\"Will you call him?\"\n\n\"No. I will write. A letter is better. On the phone people say things they do not mean.\"\n\nHe writes four lines. He does not write about police or courts. He writes: \"I know the market is slow. Send half now and half in two weeks, and I will not speak about the *delay* again.\"\n\nHe *signs* it and asks me to take it to the *bank* to send.\n\nFive days later the money comes, all of it, and a small note: \"Thank you for not shouting.\"",
+   "vocab": [
+    {
+     "word": "letter",
+     "mark": "letter",
+     "ipa": "/ˈletə(r)/",
+     "def": "a written message you send to someone",
+     "audio": "a1-d66-w-letter.mp3"
+    },
+    {
+     "word": "due",
+     "mark": "due",
+     "ipa": "/djuː/",
+     "def": "must be paid by a certain day",
+     "audio": "a1-d66-w-due.mp3"
+    },
+    {
+     "word": "bank",
+     "mark": "bank",
+     "ipa": "/bæŋk/",
+     "def": "the place where people keep their money",
+     "audio": "a1-d66-w-bank.mp3"
+    },
+    {
+     "word": "courts",
+     "mark": "courts",
+     "ipa": "/kɔːts/",
+     "def": "the places where a judge decides about law",
+     "audio": "a1-d66-w-courts.mp3"
+    },
+    {
+     "word": "shouting",
+     "mark": "shouting",
+     "ipa": "/ˈʃaʊtɪŋ/",
+     "def": "speaking very loudly because you are angry",
+     "audio": "a1-d66-w-shouting.mp3"
+    },
+    {
+     "word": "soap",
+     "mark": "soap",
+     "ipa": "/səʊp/",
+     "def": "what you wash your hands and clothes with",
+     "audio": "a1-d66-w-soap.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many boxes of soap did the man buy?",
+     "options": [
+      "Sixteen",
+      "Forty",
+      "Sixty",
+      "Four hundred"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much money is the amount?",
+     "options": [
+      "440 pounds",
+      "4,400 pounds",
+      "44,000 pounds",
+      "400 pounds"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How late is he?",
+     "options": [
+      "Forty days",
+      "Four days",
+      "Fourteen days",
+      "Four months"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the uncle ask for?",
+     "options": [
+      "All the money now",
+      "Nothing",
+      "A new order",
+      "Half now and half in two weeks"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"due\" mean?",
+     "options": [
+      "Already paid",
+      "Too much",
+      "Must be paid by a certain day",
+      "A kind of letter"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 139
+  },
+  {
+   "id": "a1-d67",
+   "day": 67,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Worker Who Was Late",
+   "titleAr": "العامل اللي اتأخر",
+   "canDo": "تتكلم عن التأخير والمواعيد في الشغل.",
+   "audio": "a1-d67-story.mp3",
+   "passage": "Sami works in a workshop and comes late three times in one week. The third time, the owner says, \"Give me one good *excuse*.\"\n\n\"My daughter's school is far.\"\n\n\"That is not an excuse. That is a fact. You knew the school was far on Monday too.\"\n\nThe owner does not *fire* him. He *warns* him: \"Next time, I take a *fine* from your *wage*. Twenty pounds. And I write it in the book.\"\n\nSami looks at the *clock* on the wall and says nothing.\n\nOn Thursday he comes at seven, not at eight. He puts his bag down and starts work before anyone.\n\n\"You are early,\" the owner says.\n\n\"The bus at six is empty,\" Sami says. \"I found that out on Wednesday.\"\n\nThe owner laughs and takes the fine out of the book. \"One week,\" he says. \"Show me one week.\"",
+   "vocab": [
+    {
+     "word": "excuse",
+     "mark": "excuse",
+     "ipa": "/ɪkˈskjuːs/",
+     "def": "a reason you give so people are not angry with you",
+     "audio": "a1-d67-w-excuse.mp3"
+    },
+    {
+     "word": "early",
+     "mark": "early",
+     "ipa": "/ˈɜːli/",
+     "def": "before the usual time",
+     "audio": "a1-d67-w-early.mp3"
+    },
+    {
+     "word": "warn",
+     "mark": "warns",
+     "ipa": "/wɔːn/",
+     "def": "to tell someone what will happen if they do it again",
+     "audio": "a1-d67-w-warn.mp3"
+    },
+    {
+     "word": "fine",
+     "mark": "fine",
+     "ipa": "/faɪn/",
+     "def": "money you pay as a punishment",
+     "audio": "a1-d67-w-fine.mp3"
+    },
+    {
+     "word": "wage",
+     "mark": "wage",
+     "ipa": "/weɪdʒ/",
+     "def": "the money you get for your work",
+     "audio": "a1-d67-w-wage.mp3"
+    },
+    {
+     "word": "clock",
+     "mark": "clock",
+     "ipa": "/klɒk/",
+     "def": "the thing on the wall that shows the time",
+     "audio": "a1-d67-w-clock.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many times is Sami late?",
+     "options": [
+      "One",
+      "Two",
+      "Four",
+      "Three"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What is Sami's excuse?",
+     "options": [
+      "The bus is late",
+      "He is ill",
+      "His daughter's school is far",
+      "He has no clock"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does the owner take from the wage?",
+     "options": [
+      "Ten pounds",
+      "Twenty pounds",
+      "Fifty pounds",
+      "Nothing"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When does Sami come on Thursday?",
+     "options": [
+      "At seven",
+      "At six",
+      "At eight",
+      "At nine"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"warn\" mean?",
+     "options": [
+      "To take money",
+      "To be late",
+      "To laugh",
+      "To tell someone what happens if they do it again"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 143
+  },
+  {
+   "id": "a1-d68",
+   "day": 68,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The New Machine",
+   "titleAr": "الماكينة الجديدة",
+   "canDo": "تتكلم عن حاجة جديدة دخلت الشغل.",
+   "audio": "a1-d68-story.mp3",
+   "passage": "My uncle buys a new machine for the shop. It weighs and closes bags of sugar. One *button*, and the bag is closed.\n\nBefore, two women did that work with a small hot iron. Now one woman pushes the button and the other fills the bags.\n\n\"It is *faster*,\" my uncle says. \"Three hundred bags a day, not one hundred.\"\n\nFor two weeks the machine makes a *noise* like a door that needs oil. Then it *breaks down* in the middle of a big order.\n\n\"We need a *spare part*,\" the man from the company says. \"One week.\"\n\nMy uncle looks at the sugar on the floor. Then he calls the two women. \"Take the iron,\" he says. \"One week only. And I pay you the same.\"\n\nThe part comes, and it does not *fit*. He sends it back. The iron stays for another month.",
+   "vocab": [
+    {
+     "word": "company",
+     "mark": "company",
+     "ipa": "/ˈkʌmpəni/",
+     "def": "a business that sells things",
+     "audio": "a1-d68-w-company.mp3"
+    },
+    {
+     "word": "faster",
+     "mark": "faster",
+     "ipa": "/ˈfɑːstə(r)/",
+     "def": "more quick than before",
+     "audio": "a1-d68-w-faster.mp3"
+    },
+    {
+     "word": "oil",
+     "mark": "oil",
+     "ipa": "/ɔɪl/",
+     "def": "the thick liquid that makes machines move easily",
+     "audio": "a1-d68-w-oil.mp3"
+    },
+    {
+     "word": "breaks down",
+     "mark": "breaks down",
+     "ipa": "/ˌbreɪks ˈdaʊn/",
+     "def": "stops working",
+     "audio": "a1-d68-w-breaks-down.mp3"
+    },
+    {
+     "word": "spare part",
+     "mark": "spare part",
+     "ipa": "/ˌspeə ˈpɑːt/",
+     "def": "a new piece you put in a machine to fix it",
+     "audio": "a1-d68-w-spare-part.mp3"
+    },
+    {
+     "word": "fit",
+     "mark": "fit",
+     "ipa": "/fɪt/",
+     "def": "to be the right size for its place",
+     "audio": "a1-d68-w-fit.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the machine do?",
+     "options": [
+      "It weighs and closes bags",
+      "It fills bags",
+      "It cuts sugar",
+      "It cleans the shop"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How many bags a day now?",
+     "options": [
+      "One hundred",
+      "Two hundred",
+      "Three thousand",
+      "Three hundred"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What sound does the machine make?",
+     "options": [
+      "Like a bird",
+      "Like a car",
+      "Like a door that needs oil",
+      "No sound"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What do the two women do for the week?",
+     "options": [
+      "They go home",
+      "They use the iron again",
+      "They sell sugar",
+      "They buy a part"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is a \"spare part\"?",
+     "options": [
+      "A new piece to fix a machine",
+      "A bag of sugar",
+      "A button",
+      "A kind of iron"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 145
+  },
+  {
+   "id": "a1-d69",
+   "day": 69,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "A Meeting at Ten",
+   "titleAr": "اجتماع الساعة عشرة",
+   "canDo": "تحدد ميعاد اجتماع وتأكده.",
+   "audio": "a1-d69-story.mp3",
+   "passage": "The *boss* sends a message: *meeting* at ten, everyone.\n\nAt ten we are five people in a small room. At ten past, he comes in with a paper. It is the *agenda*: three lines, three things.\n\n\"First, the van. It is old. I *suggest* we rent one for two months and decide in June.\"\n\nWe talk for twenty minutes. The man who drives the van says a rented van costs more. He is right.\n\n\"Second, the new worker. He is good, but he is slow.\"\n\n\"He is learning,\" I say.\n\n\"Third,\" the boss says, \"the money we are owed. I want names and numbers by Thursday.\"\n\nI take *notes* with my pen. He does not *decide* about the van. He says, \"June. Not now.\"\n\nThe meeting ends at ten to eleven. Nobody was angry. For this street, that is a good meeting.",
+   "vocab": [
+    {
+     "word": "boss",
+     "mark": "boss",
+     "ipa": "/bɒs/",
+     "def": "the person who tells you what to do at work",
+     "audio": "a1-d69-w-boss.mp3"
+    },
+    {
+     "word": "meeting",
+     "mark": "meeting",
+     "ipa": "/ˈmiːtɪŋ/",
+     "def": "a time when people sit together to talk about work",
+     "audio": "a1-d69-w-meeting.mp3"
+    },
+    {
+     "word": "agenda",
+     "mark": "agenda",
+     "ipa": "/əˈdʒendə/",
+     "def": "the list of things to talk about in a meeting",
+     "audio": "a1-d69-w-agenda.mp3"
+    },
+    {
+     "word": "suggest",
+     "mark": "suggest",
+     "ipa": "/səˈdʒest/",
+     "def": "to say an idea for other people to think about",
+     "audio": "a1-d69-w-suggest.mp3"
+    },
+    {
+     "word": "pen",
+     "mark": "pen",
+     "ipa": "/pen/",
+     "def": "the thing you write with",
+     "audio": "a1-d69-w-pen.mp3"
+    },
+    {
+     "word": "decide",
+     "mark": "decide",
+     "ipa": "/dɪˈsaɪd/",
+     "def": "to choose one thing after thinking",
+     "audio": "a1-d69-w-decide.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What time is the meeting?",
+     "options": [
+      "Nine",
+      "Ten",
+      "Eleven",
+      "Twelve"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many lines are on the agenda?",
+     "options": [
+      "Three",
+      "Two",
+      "Four",
+      "Five"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the boss suggest about the van?",
+     "options": [
+      "To sell it",
+      "To buy a new one now",
+      "To fix it",
+      "To rent one for two months"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does he want by Thursday?",
+     "options": [
+      "A van",
+      "A new worker",
+      "Names and numbers of money owed",
+      "A meeting"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is an \"agenda\"?",
+     "options": [
+      "A small room",
+      "A list of things to talk about",
+      "A message",
+      "A pen"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 142
+  },
+  {
+   "id": "a1-d70",
+   "day": 70,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Bill on the Table",
+   "titleAr": "الفاتورة على الترابيزة",
+   "canDo": "تتكلم عن فاتورة ومين هيدفعها.",
+   "audio": "a1-d70-story.mp3",
+   "passage": "Six of us eat at a fish restaurant. At the end the *waiter* puts the *bill* on the table, and everybody looks at it and says nothing.\n\nThe *total* is 940 pounds. My cousin says, \"Let us *split* it. Six people, that is...\"\n\n\"One hundred and sixty,\" I say. \"But I had no fish. I had soup.\"\n\n\"The *service* is on the bill too,\" the waiter says. \"Twelve per cent.\"\n\nMy uncle, who is the oldest, takes the paper and reads it slowly. Then he puts it down and says, \"I will pay the bill. You pay the *tip*.\"\n\nWe put sixty pounds on the table for the waiter. He smiles and brings tea for everybody, free.\n\nOn the way home my cousin says, \"That was easy.\"\n\n\"It was easy,\" I say, \"because nobody looked at the paper first.\"",
+   "vocab": [
+    {
+     "word": "soup",
+     "mark": "soup",
+     "ipa": "/suːp/",
+     "def": "hot liquid food you eat with a spoon",
+     "audio": "a1-d70-w-soup.mp3"
+    },
+    {
+     "word": "paper",
+     "mark": "paper",
+     "ipa": "/ˈpeɪpə(r)/",
+     "def": "the thin white thing you write on",
+     "audio": "a1-d70-w-paper.mp3"
+    },
+    {
+     "word": "total",
+     "mark": "total",
+     "ipa": "/ˈtəʊtl/",
+     "def": "all the money together",
+     "audio": "a1-d70-w-total.mp3"
+    },
+    {
+     "word": "split",
+     "mark": "split",
+     "ipa": "/splɪt/",
+     "def": "to divide something between people",
+     "audio": "a1-d70-w-split.mp3"
+    },
+    {
+     "word": "service",
+     "mark": "service",
+     "ipa": "/ˈsɜːvɪs/",
+     "def": "the work of bringing food, which you pay for",
+     "audio": "a1-d70-w-service.mp3"
+    },
+    {
+     "word": "cent",
+     "mark": "cent",
+     "ipa": "/sent/",
+     "def": "one part of a hundred, used in prices",
+     "audio": "a1-d70-w-cent.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many people eat?",
+     "options": [
+      "Four",
+      "Five",
+      "Six",
+      "Eight"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much is the total?",
+     "options": [
+      "640 pounds",
+      "940 pounds",
+      "840 pounds",
+      "960 pounds"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the writer eat?",
+     "options": [
+      "Soup",
+      "Fish",
+      "Rice",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How much service is on the bill?",
+     "options": [
+      "Ten per cent",
+      "Fifteen per cent",
+      "None",
+      "Twelve per cent"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is a \"tip\"?",
+     "options": [
+      "The bill",
+      "A kind of soup",
+      "Extra money for the waiter",
+      "The total"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 138
+  },
+  {
+   "id": "a1-d71",
+   "day": 71,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Shop That Closed",
+   "titleAr": "المحل اللي قفل",
+   "canDo": "تتكلم عن سبب قفل شغل.",
+   "audio": "a1-d71-story.mp3",
+   "passage": "The shop next to the bakery *closes* in April. It sold shoes for eleven years.\n\nOn the last day, the owner sits outside on a chair with the *keys* in his hand. The shop is *empty*: only a mark on the wall where the mirror was.\n\n\"Why?\" I ask.\n\n\"*Debt*,\" he says. \"I took shoes from the big market and could not pay. Then I took more shoes to pay the first money. \"\n\n\"And the *notice* on the door?\"\n\n\"For the people who paid me before. I *hand over* their shoes. That is all I can do.\"\n\nHe says the street is full of new shops that sell the same shoes for less, and the young people buy from their phones.\n\n\"Eleven years,\" he says, and puts the keys in his pocket. Then he stands up and asks if I want a chair, because he will not need it.",
+   "vocab": [
+    {
+     "word": "closes",
+     "mark": "closes",
+     "ipa": "/ˈkləʊzɪz/",
+     "def": "stops doing business, for good",
+     "audio": "a1-d71-w-closes.mp3"
+    },
+    {
+     "word": "keys",
+     "mark": "keys",
+     "ipa": "/kiːz/",
+     "def": "the metal things that open doors",
+     "audio": "a1-d71-w-keys.mp3"
+    },
+    {
+     "word": "outside",
+     "mark": "outside",
+     "ipa": "/ˌaʊtˈsaɪd/",
+     "def": "not inside a building",
+     "audio": "a1-d71-w-outside.mp3"
+    },
+    {
+     "word": "debt",
+     "mark": "debt",
+     "ipa": "/det/",
+     "def": "money you took and must pay back",
+     "audio": "a1-d71-w-debt.mp3"
+    },
+    {
+     "word": "pocket",
+     "mark": "pocket",
+     "ipa": "/ˈpɒkɪt/",
+     "def": "the small bag in your clothes for money and keys",
+     "audio": "a1-d71-w-pocket.mp3"
+    },
+    {
+     "word": "hand over",
+     "mark": "hand over",
+     "ipa": "/ˌhænd ˈəʊvə(r)/",
+     "def": "to give something to someone",
+     "audio": "a1-d71-w-hand-over.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did the shop sell?",
+     "options": [
+      "Bread",
+      "Soap",
+      "Phones",
+      "Shoes"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How many years was it open?",
+     "options": [
+      "Seven",
+      "Nine",
+      "Eleven",
+      "Fifteen"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why does the owner close?",
+     "options": [
+      "He is old",
+      "Debt",
+      "The rent is high",
+      "He has no keys"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is on the door?",
+     "options": [
+      "A notice",
+      "A mirror",
+      "A photo",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is \"debt\"?",
+     "options": [
+      "A notice on a door",
+      "An empty shop",
+      "A kind of shoe",
+      "Money you took and must pay back"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 149
   }
  ]
 }
