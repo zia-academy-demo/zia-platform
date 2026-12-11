@@ -27,7 +27,8 @@
   "batch-21-b1-d196-200",
   "batch-22-b1-d201-205",
   "batch-23-b1-d206-210",
-  "batch-24-b1-d211-215"
+  "batch-24-b1-d211-215",
+  "batch-25-b1-d216-220"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -24321,6 +24322,556 @@
     }
    ],
    "words": 310
+  },
+  {
+   "id": "b1-d216",
+   "day": 216,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "A Room on Street Nine",
+   "titleAr": "أوضة في شارع تسعة",
+   "canDo": "تحكي إيجار أوضة في شارع جديد.",
+   "audio": "b1-d216-story.mp3",
+   "passage": "I rented a room on Street Nine for six hundred pounds a month, and I knew it was a mistake when the man showed me the *plaster* on the ceiling and said, \"That is from the roof, but it is old.\"\n\nThe room had *damp* on one wall, a *mould* that had been painted over twice, and *wiring* that had been added to three times by three different people. The *inventory* he gave me was one page and it said: bed, table, chair, cupboard. It did not mention the window that did not close.\n\nI took it anyway, because it was cheap and because I had been looking for two weeks and because I was tired of the *utility bills* of the last place, which arrived like small disasters.\n\nThe first night I heard everything: the neighbours' television, a man arguing with somebody on the stairs, a car that started at four in the morning and never went anywhere. In the morning I found that the window did not close because the frame was *damp* and had grown, which is not a thing I knew a window could do.\n\nI stayed eleven months. That is the strange part. The room was bad in every way a room can be bad, and I was happier there than in the flat with the new kitchen, because Street Nine had a life that came in through the walls, and nobody there asked me what I did for work. When I left, the man kept two hundred of my deposit for the mould. I paid it. The mould was mine as much as his by then. Street Nine taught me that a cheap room is not a small room. It is a room where the city is louder than the walls, and some people pay a lot of money to avoid exactly that, and I am not sure they are right.",
+   "vocab": [
+    {
+     "word": "plaster",
+     "mark": "plaster",
+     "ipa": "/ˈplɑːstə(r)/",
+     "def": "the material that covers walls and ceilings",
+     "audio": "b1-d216-w-plaster.mp3"
+    },
+    {
+     "word": "damp",
+     "mark": "damp",
+     "ipa": "/dæmp/",
+     "def": "slightly wet, usually in a bad way",
+     "audio": "b1-d216-w-damp.mp3"
+    },
+    {
+     "word": "mould",
+     "mark": "mould",
+     "ipa": "/məʊld/",
+     "def": "the grey growth that appears in wet places",
+     "audio": "b1-d216-w-mould.mp3"
+    },
+    {
+     "word": "wiring",
+     "mark": "wiring",
+     "ipa": "/ˈwaɪərɪŋ/",
+     "def": "the system of electric wires in a building",
+     "audio": "b1-d216-w-wiring.mp3"
+    },
+    {
+     "word": "inventory",
+     "mark": "inventory",
+     "ipa": "/ˈɪnvəntri/",
+     "def": "the list of things in a place",
+     "audio": "b1-d216-w-inventory.mp3"
+    },
+    {
+     "word": "utility bills",
+     "mark": "utility bills",
+     "ipa": "/juːˈtɪləti bɪlz/",
+     "def": "the bills for water, gas and electricity",
+     "audio": "b1-d216-w-utility-bills.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much was the rent?",
+     "options": [
+      "Six hundred pounds",
+      "Two hundred",
+      "Six thousand",
+      "A thousand"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the inventory list?",
+     "options": [
+      "Everything in the room",
+      "Only the bed",
+      "Nothing",
+      "Bed, table, chair, cupboard"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why did the window not close?",
+     "options": [
+      "The lock was broken",
+      "It was painted shut",
+      "The frame had grown from damp",
+      "It was the wrong size"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How long did he stay?",
+     "options": [
+      "Six months",
+      "Eleven months",
+      "Two weeks",
+      "A year"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is an \"inventory\"?",
+     "options": [
+      "A list of things in a place",
+      "The rent agreement",
+      "A kind of bill",
+      "The deposit"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 317
+  },
+  {
+   "id": "b1-d217",
+   "day": 217,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Landlord's Rules",
+   "titleAr": "شروط صاحب الشقة",
+   "canDo": "تفهم شروط المالك وتناقشها.",
+   "audio": "b1-d217-story.mp3",
+   "passage": "The landlord had a paper with eleven rules on it, and four of them were *reasonable*, and seven were the kind of thing a man writes when he has been burned before.\n\nNo guests after ten. No washing on the balcony. No drilling on Fridays. No changing the furniture. No keeping a bicycle in the corridor. I could live with most of them, and I said so, and then I asked him about the *restriction* that mattered: no *tenancy* shorter than a year, with two months' notice, in writing.\n\n\"That is normal,\" he said.\n\n\"It is normal,\" I said, \"and it is not what we agreed on the phone. On the phone you said six months.\"\n\nHe looked at me for a moment, and I understood that he had been expecting an argument about the guests, and had prepared for it, and was now in a conversation he had not prepared for. I said, \"I will *negotiate* one thing only. Six months, then a year if we are both happy, and the notice stays two months.\"\n\nHe said yes, and then he said something honest: \"The last man left in three months and I lost the summer.\" That is what the eleven rules were: a *verbal* history of his losses, written down.\n\nI signed. And in eleven months I broke exactly one rule, which was the bicycle, and he never mentioned it, and I have decided that this was his way of saying thank you. He said *forbid* was a strong word and that the rules were more like requests, and then he wrote the word request at the top of the paper, and we both knew it changed nothing except the mood. I have kept a copy of that paper for nine years, and I have shown it to two friends who were about to rent, and both of them signed something worse.",
+   "vocab": [
+    {
+     "word": "reasonable",
+     "mark": "reasonable",
+     "ipa": "/ˈriːznəbl/",
+     "def": "fair and sensible",
+     "audio": "b1-d217-w-reasonable.mp3"
+    },
+    {
+     "word": "restriction",
+     "mark": "restriction",
+     "ipa": "/rɪˈstrɪkʃn/",
+     "def": "a rule that limits what you can do",
+     "audio": "b1-d217-w-restriction.mp3"
+    },
+    {
+     "word": "tenancy",
+     "mark": "tenancy",
+     "ipa": "/ˈtenənsi/",
+     "def": "the period when you rent a place",
+     "audio": "b1-d217-w-tenancy.mp3"
+    },
+    {
+     "word": "negotiate",
+     "mark": "negotiate",
+     "ipa": "/nɪˈɡəʊʃieɪt/",
+     "def": "to discuss something until both sides agree",
+     "audio": "b1-d217-w-negotiate.mp3"
+    },
+    {
+     "word": "forbid",
+     "mark": "forbid",
+     "ipa": "/fəˈbɪd/",
+     "def": "to say officially that something is not allowed",
+     "audio": "b1-d217-w-forbid.mp3"
+    },
+    {
+     "word": "verbal",
+     "mark": "verbal",
+     "ipa": "/ˈvɜːbl/",
+     "def": "spoken, not written",
+     "audio": "b1-d217-w-verbal.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many rules were on the paper?",
+     "options": [
+      "Seven",
+      "Eleven",
+      "Four",
+      "Six"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many did he find reasonable?",
+     "options": [
+      "Four",
+      "Seven",
+      "Eleven",
+      "None"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the landlord say on the phone?",
+     "options": [
+      "A year",
+      "Two months",
+      "Three months",
+      "Six months"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why did the landlord write the rules?",
+     "options": [
+      "He did not like guests",
+      "The building was new",
+      "A previous tenant left in three months",
+      "His wife asked him"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"verbal\" mean?",
+     "options": [
+      "Very strict",
+      "Spoken, not written",
+      "Very polite",
+      "In writing"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 314
+  },
+  {
+   "id": "b1-d218",
+   "day": 218,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "Three Months of Paperwork",
+   "titleAr": "تلات شهور ورق",
+   "canDo": "تتعامل مع 3 شهور ورق وإجراءات.",
+   "audio": "b1-d218-story.mp3",
+   "passage": "It took three months to get one *permit*, and the *bureaucracy* was not cruel. It was simply enormous, and it moved at a speed that had nothing to do with me.\n\nThe first office wanted a *residence* paper. The second office, which gives the residence paper, wanted a paper from the first office. When I explained this, the man behind the glass said, \"That is correct,\" and went back to his screen, and I stood there for a moment understanding that logic and administration are two different countries.\n\nI learned to bring *photocopies* of everything, six of each. I learned to *translate* nothing myself: the office wants a *certified* translation, which costs money and takes a week. I learned that a paper is not a paper until it has a stamp on it, and that the stamp is not the end, because the stamped paper then needs another paper to say the stamp is real.\n\nIn the third month a woman at a window, who had seen me four times, said, \"You are still here?\" and then did something that is not in any rule: she took my file, walked it to another office herself, and came back in nine minutes.\n\nThe permit arrived eleven days later. I framed nothing and celebrated nothing. But I have kept every photocopy in a folder, because I know that in this country a folder is a kind of passport, and because the woman at the window taught me that the system is made of people, and people can walk. I have since done the same journey for other papers, and it takes three months every time, and the folder is thicker every time, and I have stopped being surprised by any of it. Three months, and the permit is now in a drawer, and I could not tell you what it says without reading it.",
+   "vocab": [
+    {
+     "word": "permit",
+     "mark": "permit",
+     "ipa": "/ˈpɜːmɪt/",
+     "def": "an official paper that allows you to do something",
+     "audio": "b1-d218-w-permit.mp3"
+    },
+    {
+     "word": "bureaucracy",
+     "mark": "bureaucracy",
+     "ipa": "/bjʊəˈrɒkrəsi/",
+     "def": "the system of official rules and offices",
+     "audio": "b1-d218-w-bureaucracy.mp3"
+    },
+    {
+     "word": "residence",
+     "mark": "residence",
+     "ipa": "/ˈrezɪdəns/",
+     "def": "the official right to live in a country",
+     "audio": "b1-d218-w-residence.mp3"
+    },
+    {
+     "word": "photocopies",
+     "mark": "photocopies",
+     "ipa": "/ˈfəʊtəʊkɒpiz/",
+     "def": "copies of papers made by a machine",
+     "audio": "b1-d218-w-photocopies.mp3"
+    },
+    {
+     "word": "translate",
+     "mark": "translate",
+     "ipa": "/trænsˈleɪt/",
+     "def": "to change words into another language",
+     "audio": "b1-d218-w-translate.mp3"
+    },
+    {
+     "word": "certified",
+     "mark": "certified",
+     "ipa": "/ˈsɜːtɪfaɪd/",
+     "def": "officially confirmed as true",
+     "audio": "b1-d218-w-certified.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long did the permit take?",
+     "options": [
+      "Three weeks",
+      "A year",
+      "Three months",
+      "Eleven days"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the first office want?",
+     "options": [
+      "A photograph",
+      "A residence paper",
+      "A bank paper",
+      "A translation"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many photocopies did he learn to bring?",
+     "options": [
+      "Six of each",
+      "Two of each",
+      "One",
+      "Ten"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the woman at the window do?",
+     "options": [
+      "Told him to come back",
+      "Refused the papers",
+      "Called her manager",
+      "Walked his file to another office herself"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"certified\" mean?",
+     "options": [
+      "Written by hand",
+      "Translated",
+      "Officially confirmed as true",
+      "Photocopied"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 312
+  },
+  {
+   "id": "b1-d219",
+   "day": 219,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "Learning the Bus Routes",
+   "titleAr": "اتعلمت خطوط الأتوبيس",
+   "canDo": "تسأل عن خطوط المواصلات وتستخدمها.",
+   "audio": "b1-d219-story.mp3",
+   "passage": "The first month I took taxis, because the bus *network* looked like a map of something that was not a city. The second month I learned it, and my life got cheaper and larger at the same time.\n\nThe trick is not the map. The trick is that the routes are *numbered* and the numbers do not follow any logic you can learn from a paper: bus 27 goes to the market, bus 72 does not, and there is no reason for either.\n\nSo I learned by *interchange*, the way you learn a language: one route at a time, from a place I already knew to a place I wanted to know. First the 14 to the main road, then the 14 and the 9, then the 9 alone. In three weeks I could cross the city for four pounds.\n\nThe *off-peak* hours are a different city. At eleven in the morning the bus is half empty and the driver is relaxed and the journey takes twenty minutes. At eight it is a different vehicle with the same number, and the twenty minutes become fifty.\n\nI was checked once by an *inspector*, who got *onboard* at a stop and worked down the bus asking for tickets. I had one. He looked at it, then at me, and said, \"You are the man who gets off at the hospital,\" which was true, and which I found strangely reassuring. In a city of nine million people, an inspector knew my stop. That is not nothing. I still do not know why 27 goes to the market. I asked a driver once. He said, \"It always has,\" which is the answer to most questions in this city. The 14 still comes every twelve minutes, and I still stand at the same place, and I still feel a small stupid pride when it arrives first.",
+   "vocab": [
+    {
+     "word": "network",
+     "mark": "network",
+     "ipa": "/ˈnetwɜːk/",
+     "def": "a system of connected roads or lines",
+     "audio": "b1-d219-w-network.mp3"
+    },
+    {
+     "word": "numbered",
+     "mark": "numbered",
+     "ipa": "/ˈnʌmbəd/",
+     "def": "given a number for identification",
+     "audio": "b1-d219-w-numbered.mp3"
+    },
+    {
+     "word": "interchange",
+     "mark": "interchange",
+     "ipa": "/ˈɪntətʃeɪndʒ/",
+     "def": "the place where you change from one bus to another",
+     "audio": "b1-d219-w-interchange.mp3"
+    },
+    {
+     "word": "off-peak",
+     "mark": "off-peak",
+     "ipa": "/ˌɒf ˈpiːk/",
+     "def": "the time when few people travel",
+     "audio": "b1-d219-w-off-peak.mp3"
+    },
+    {
+     "word": "inspector",
+     "mark": "inspector",
+     "ipa": "/ɪnˈspektə(r)/",
+     "def": "the person who checks tickets on a bus",
+     "audio": "b1-d219-w-inspector.mp3"
+    },
+    {
+     "word": "onboard",
+     "mark": "onboard",
+     "ipa": "/ˌɒnˈbɔːd/",
+     "def": "on the bus or boat itself",
+     "audio": "b1-d219-w-onboard.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why did he take taxis at first?",
+     "options": [
+      "He had no change",
+      "The buses were full",
+      "He did not know the city",
+      "The bus network looked impossible"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How did he learn the routes?",
+     "options": [
+      "From a map",
+      "By asking drivers",
+      "One route at a time",
+      "From a book"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much could he cross the city for?",
+     "options": [
+      "Twenty pounds",
+      "Four pounds",
+      "One pound",
+      "Ten pounds"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the inspector say?",
+     "options": [
+      "You are the man who gets off at the hospital",
+      "Your ticket is wrong",
+      "You must pay a fine",
+      "Get off here"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is an \"interchange\"?",
+     "options": [
+      "A numbered route",
+      "A kind of ticket",
+      "The bus network",
+      "A place where you change buses"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 304
+  },
+  {
+   "id": "b1-d220",
+   "day": 220,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Bakery That Knew My Name",
+   "titleAr": "الفرن اللي عرف اسمي",
+   "canDo": "تتكلم عن محل بقى يعرف اسمك.",
+   "audio": "b1-d220-story.mp3",
+   "passage": "It took four months for the bakery to know my name, and it happened because of a *croissant*.\n\nI went in every morning at seven and bought the same thing, and for four months I was \"the man who takes two\". Then one morning there were no croissants left, because the *yeast* had failed overnight, and the baker's wife said, \"For you, I have one in the back. It is not beautiful.\"\n\nIt was not beautiful. It was flat and slightly burnt. I took it, and I said thank you, and she said, \"What is your name?\", and that was that. The next day she used it, and the day after that the baker used it, and by the end of the week the boy who carries the *trays* used it too.\n\nThere is a *familiarity* that comes from being in the same place at the same time, and it cannot be bought or hurried. My *favourite* thing in that shop was not the bread. It was the small *usual* exchange: \"The usual?\" \"Please.\" Twenty seconds, and I was a person in a street.\n\nI moved flats last year, three streets away, and I still walk back to that bakery. It is eleven minutes. The bread two minutes from my door is fine. But fine is what you get from a shop, and what I get from that bakery is a name, and I have discovered that I will walk eleven minutes for a name. The baker is retiring next year and his son will take the shop, and I have already started buying from the son on Saturdays, so that in two years he will know my name too, and I will not have to begin again. Eleven minutes there and eleven back, and I do it in the rain, and my wife says I am sentimental about a shop, and she is right, and I go anyway.",
+   "vocab": [
+    {
+     "word": "croissant",
+     "mark": "croissant",
+     "ipa": "/ˈkwæsɒ̃/",
+     "def": "a curved bread roll, usually eaten at breakfast",
+     "audio": "b1-d220-w-croissant.mp3"
+    },
+    {
+     "word": "yeast",
+     "mark": "yeast",
+     "ipa": "/jiːst/",
+     "def": "the thing that makes bread rise",
+     "audio": "b1-d220-w-yeast.mp3"
+    },
+    {
+     "word": "trays",
+     "mark": "trays",
+     "ipa": "/treɪz/",
+     "def": "the flat containers used to carry food",
+     "audio": "b1-d220-w-trays.mp3"
+    },
+    {
+     "word": "familiarity",
+     "mark": "familiarity",
+     "ipa": "/fəˌmɪliˈærəti/",
+     "def": "the state of knowing something well",
+     "audio": "b1-d220-w-familiarity.mp3"
+    },
+    {
+     "word": "favourite",
+     "mark": "favourite",
+     "ipa": "/ˈfeɪvərɪt/",
+     "def": "the one you like best",
+     "audio": "b1-d220-w-favourite.mp3"
+    },
+    {
+     "word": "usual",
+     "mark": "usual",
+     "ipa": "/ˈjuːʒuəl/",
+     "def": "the thing that happens most often",
+     "audio": "b1-d220-w-usual.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did he buy every morning?",
+     "options": [
+      "Two croissants",
+      "Bread and tea",
+      "A cake",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why were there no croissants one morning?",
+     "options": [
+      "The baker was ill",
+      "They were sold out",
+      "The oven broke",
+      "The yeast failed"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the baker's wife give him?",
+     "options": [
+      "A free loaf",
+      "Nothing",
+      "One from the back",
+      "A cake"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How far does he walk to the bakery now?",
+     "options": [
+      "Two minutes",
+      "Eleven minutes",
+      "Twenty minutes",
+      "Three streets"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"familiarity\" mean?",
+     "options": [
+      "The state of knowing something well",
+      "A kind of bread",
+      "A polite greeting",
+      "The baker's name"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 319
   }
  ]
 }
