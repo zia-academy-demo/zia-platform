@@ -24,7 +24,8 @@
   "batch-18-a2-d175-185",
   "batch-19-b1-d186-190",
   "batch-20-b1-d191-195",
-  "batch-21-b1-d196-200"
+  "batch-21-b1-d196-200",
+  "batch-22-b1-d201-205"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -22668,6 +22669,556 @@
     }
    ],
    "words": 308
+  },
+  {
+   "id": "b1-d201",
+   "day": 201,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Road to Siwa",
+   "titleAr": "الطريق لسيوة",
+   "canDo": "تحكي رحلة طويلة لصحراء أو واحة.",
+   "audio": "b1-d201-story.mp3",
+   "passage": "The road to the *oasis* is six hundred kilometres of *desert*, and for most of it there is nothing to look at except the *dunes* and the sky.\n\nWe left at four in the morning, which is the only sensible hour. The *road* is new and good, and it is also completely empty, and after two hours you begin to understand why people talk about the desert as a place with a personality. It is not hostile. It is indifferent, which is worse.\n\nAt nine we saw a *mirage*: a lake, with *palm* trees, about two kilometres away, and the driver did not even slow down. \"Everybody sees it,\" he said. \"My cousin drove towards it for forty minutes once.\"\n\nThe *oasis* appears without warning. One moment there is sand, and the next there are palms and water and a town with a market and children who do not look up when a car passes, because cars are not interesting there.\n\nI sat under a palm in the afternoon and did nothing for two hours, and it was not boring, and I have not been able to explain that to anybody since. Something about the size of the place makes your own size less of a problem. In the city I am a man with a schedule. In the desert I was a man with a hat, sitting down.\n\nWe drove back at night, and the stars were so many that the sky looked crowded, and nobody in the car spoke for an hour. That is the road to Siwa: you go for the oasis, and you come back with the sky. I have been to places that were more beautiful and I have never once wanted to go back to them, which tells me something about what a place does to your body rather than your eyes.",
+   "vocab": [
+    {
+     "word": "oasis",
+     "mark": "oasis",
+     "ipa": "/əʊˈeɪsɪs/",
+     "def": "a place with water and plants in a desert",
+     "audio": "b1-d201-w-oasis.mp3"
+    },
+    {
+     "word": "desert",
+     "mark": "desert",
+     "ipa": "/ˈdezət/",
+     "def": "a large dry area of land with sand",
+     "audio": "b1-d201-w-desert.mp3"
+    },
+    {
+     "word": "dunes",
+     "mark": "dunes",
+     "ipa": "/djuːnz/",
+     "def": "hills of sand shaped by the wind",
+     "audio": "b1-d201-w-dunes.mp3"
+    },
+    {
+     "word": "road",
+     "mark": "road",
+     "ipa": "/rəʊd/",
+     "def": "the hard way built for cars",
+     "audio": "b1-d201-w-road.mp3"
+    },
+    {
+     "word": "mirage",
+     "mark": "mirage",
+     "ipa": "/ˈmɪrɑːʒ/",
+     "def": "water you seem to see in the desert that is not there",
+     "audio": "b1-d201-w-mirage.mp3"
+    },
+    {
+     "word": "palm",
+     "mark": "palm",
+     "ipa": "/pɑːm/",
+     "def": "the tall tree that grows dates in hot places",
+     "audio": "b1-d201-w-palm.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long is the road?",
+     "options": [
+      "Two hundred",
+      "Six hundred kilometres",
+      "A thousand",
+      "Sixty"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did they leave at four?",
+     "options": [
+      "It is the only sensible hour",
+      "The road closes later",
+      "The driver was free",
+      "They were late"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the driver do when he saw the mirage?",
+     "options": [
+      "He drove towards it",
+      "He stopped to photograph it",
+      "He asked the way",
+      "Nothing, he did not slow down"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What surprised the writer in the oasis?",
+     "options": [
+      "The market",
+      "The children",
+      "That doing nothing was not boring",
+      "The water"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is a \"mirage\"?",
+     "options": [
+      "A kind of palm tree",
+      "Water you seem to see that is not there",
+      "A hill of sand",
+      "A small town"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 308
+  },
+  {
+   "id": "b1-d202",
+   "day": 202,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "A Ticket Bought in Haste",
+   "titleAr": "تذكرة اتشريت بسرعة",
+   "canDo": "تشرح قرار اتاخد بسرعة ونتيجته.",
+   "audio": "b1-d202-story.mp3",
+   "passage": "I bought the ticket in *haste*, on a phone, in a corridor, because I had seen a message that made me angry and I wanted to be somewhere else by the evening.\n\nIt was an *impulse*, and it cost three times the normal price, and it was not *refundable*, and the *departure* was in four hours.\n\nFor the first hour I felt magnificent. By the second hour I had begun to feel the first small wave of *regret*, and by the third I was doing the arithmetic of what I had just spent on a *one-way* ticket to a city I had no reason to visit.\n\nThe flight was at nine. I sat in the airport with a coffee and thought about the message that had made me angry, and it was, when I read it again calmly, not a very important message. It was a message from a man being careless with somebody else's work, which happens every week, and which does not usually cost me a month's savings.\n\nI went anyway. That part was right. The city was cold and beautiful and I walked for two days, and I came home with a notebook full of things I would not otherwise have written.\n\nBut I have kept the boarding pass in my wallet, and it is there for one reason: to remind me that anger is the most expensive travel agent in the world, and that it never once gives you a refund. My wife still mentions it, not as a mistake, but as evidence, in the way that married people keep evidence. Three hundred pounds for a lesson I could have learned from a walk around the block, but the walk would not have written itself into my wallet, and this one did, and it is still there.",
+   "vocab": [
+    {
+     "word": "haste",
+     "mark": "haste",
+     "ipa": "/heɪst/",
+     "def": "great speed because of hurry",
+     "audio": "b1-d202-w-haste.mp3"
+    },
+    {
+     "word": "impulse",
+     "mark": "impulse",
+     "ipa": "/ˈɪmpʌls/",
+     "def": "a sudden wish to do something without thinking",
+     "audio": "b1-d202-w-impulse.mp3"
+    },
+    {
+     "word": "regret",
+     "mark": "regret",
+     "ipa": "/rɪˈɡret/",
+     "def": "sadness about something you did",
+     "audio": "b1-d202-w-regret.mp3"
+    },
+    {
+     "word": "departure",
+     "mark": "departure",
+     "ipa": "/dɪˈpɑːtʃə(r)/",
+     "def": "the act of leaving on a journey",
+     "audio": "b1-d202-w-departure.mp3"
+    },
+    {
+     "word": "one-way",
+     "mark": "one-way",
+     "ipa": "/ˌwʌn ˈweɪ/",
+     "def": "for travel to a place, not back",
+     "audio": "b1-d202-w-one-way.mp3"
+    },
+    {
+     "word": "refundable",
+     "mark": "refundable",
+     "ipa": "/rɪˈfʌndəbl/",
+     "def": "able to be paid back if you cancel",
+     "audio": "b1-d202-w-refundable.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why did he buy the ticket?",
+     "options": [
+      "He had a meeting",
+      "It was cheap",
+      "He was angry and wanted to leave",
+      "A friend invited him"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much did it cost?",
+     "options": [
+      "The normal price",
+      "Three times the normal price",
+      "Less than usual",
+      "Nothing"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When did he start to feel regret?",
+     "options": [
+      "In the second hour",
+      "Immediately",
+      "After two days",
+      "Never"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did he realise about the message?",
+     "options": [
+      "It was a lie",
+      "It was from a friend",
+      "It was about money",
+      "It was not very important"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"refundable\" mean?",
+     "options": [
+      "Very expensive",
+      "Bought in a hurry",
+      "Able to be paid back if you cancel",
+      "Only for one person"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 302
+  },
+  {
+   "id": "b1-d203",
+   "day": 203,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Man Who Missed the Boat",
+   "titleAr": "الراجل اللي فاته المركب",
+   "canDo": "تحكي موقف حد فاته القطر أو المركب.",
+   "audio": "b1-d203-story.mp3",
+   "passage": "He *missed* the boat by four minutes, and he *swore* he had been there on time, and then he looked at his own watch and stopped talking.\n\nIt was the last *sailing* of the day, and the next one was at six in the morning, and the island he was going to had one hotel and a wedding that started at eight. He stood at the gate with a bag and a face that everybody recognised, because everybody has been that man once.\n\nThe *tide* was the reason, or the excuse. The boat leaves when the water is deep enough, and it does not wait, and the man at the gate said the sentence he has said ten thousand times: \"The sea does not have a timetable, sir. It has a time.\"\n\nThe man sat down on a bench and did the thing that people do in that situation: he phoned somebody and blamed the traffic. Then he phoned again and apologised. Then he sat quietly for twenty minutes, which is the part of the process nobody talks about.\n\nI bought him a tea, because I was waiting for the same boat and I had nothing better to do. He told me it was his daughter's wedding and he had not seen her for three years. He said it *twice*, and the second time his voice was different.\n\nThe *lesson* is not \"arrive early\". He knows that. The lesson is that the sea is the one thing in his life that will not accept an explanation, and he needed a whole night on a bench to find out that it did not have to. At six in the morning the water came back and the boat left on time, and he was first in the queue, and he slept on the island for an hour before the wedding, and he was there when she walked in.",
+   "vocab": [
+    {
+     "word": "missed",
+     "mark": "missed",
+     "ipa": "/mɪst/",
+     "def": "failed to catch a bus, train or boat",
+     "audio": "b1-d203-w-missed.mp3"
+    },
+    {
+     "word": "swore",
+     "mark": "swore",
+     "ipa": "/swɔː(r)/",
+     "def": "said very firmly that something was true",
+     "audio": "b1-d203-w-swore.mp3"
+    },
+    {
+     "word": "sailing",
+     "mark": "sailing",
+     "ipa": "/ˈseɪlɪŋ/",
+     "def": "a journey by boat",
+     "audio": "b1-d203-w-sailing.mp3"
+    },
+    {
+     "word": "tide",
+     "mark": "tide",
+     "ipa": "/taɪd/",
+     "def": "the rise and fall of the sea",
+     "audio": "b1-d203-w-tide.mp3"
+    },
+    {
+     "word": "lesson",
+     "mark": "lesson",
+     "ipa": "/ˈlesn/",
+     "def": "something you learn from an experience",
+     "audio": "b1-d203-w-lesson.mp3"
+    },
+    {
+     "word": "twice",
+     "mark": "twice",
+     "ipa": "/twaɪs/",
+     "def": "two times",
+     "audio": "b1-d203-w-twice.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "By how many minutes did he miss the boat?",
+     "options": [
+      "Ten",
+      "Two",
+      "Twenty",
+      "Four"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "When was the next sailing?",
+     "options": [
+      "At noon",
+      "The same evening",
+      "Six in the morning",
+      "In two days"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why does the boat not wait?",
+     "options": [
+      "The captain is strict",
+      "It leaves when the water is deep enough",
+      "There are too many people",
+      "It is a rule of the company"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why was he travelling?",
+     "options": [
+      "His daughter's wedding",
+      "A holiday",
+      "Work",
+      "A funeral"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is the \"tide\"?",
+     "options": [
+      "The boat timetable",
+      "A strong wind",
+      "The depth of the harbour",
+      "The rise and fall of the sea"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 316
+  },
+  {
+   "id": "b1-d204",
+   "day": 204,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "Seven Hours in a Waiting Room",
+   "titleAr": "سبع ساعات في صالة انتظار",
+   "canDo": "تتكلم عن ساعات انتظار في مكان عام.",
+   "audio": "b1-d204-story.mp3",
+   "passage": "The *waiting* room had forty seats, one *vending machine*, a screen with no sound, and a clock that was eleven minutes fast.\n\nI was there for seven hours, because of *delays* that were announced one hour at a time, which is the cruelest way to delay somebody. The *announcements* came in a calm voice that said \"we apologise for the inconvenience\" so often that the words stopped meaning anything and became a kind of music.\n\nBy the second hour people had started to talk to each other, which is what happens in waiting rooms. By the third hour we knew each other's destinations. By the fourth hour a man had shown us photographs of his grandchildren and a woman had explained, in detail, why she would never fly with that company again.\n\nThe *lounge* became a small society with rules. The seats near the plug were for phones, not for people. The *vending machine* was robbed of everything except two packets of crisps, and those were left because they were a flavour nobody wanted, and by the sixth hour even that flavour looked acceptable.\n\nI learned something about being *restless*: it does not help. The plane comes when it comes, and the seven hours pass either way, and the only difference is whether you spend them being angry at a clock that is eleven minutes fast. I read ninety pages of a book I had been carrying for a year. I would not have read it at home. That is not a defence of delays. It is only what happened. The book was about a man walking across a country, which is a slow thing, and I read it in the slowest room in the airport, and the two slow things suited each other. Seven hours is a long time, and I have had shorter holidays that I remember less.",
+   "vocab": [
+    {
+     "word": "waiting",
+     "mark": "waiting",
+     "ipa": "/ˈweɪtɪŋ/",
+     "def": "staying in a place until something happens",
+     "audio": "b1-d204-w-waiting.mp3"
+    },
+    {
+     "word": "vending machine",
+     "mark": "vending machine",
+     "ipa": "/ˈvendɪŋ məˌʃiːn/",
+     "def": "the machine that sells drinks and snacks",
+     "audio": "b1-d204-w-vending-machine.mp3"
+    },
+    {
+     "word": "delays",
+     "mark": "delays",
+     "ipa": "/dɪˈleɪz/",
+     "def": "times when something comes later than planned",
+     "audio": "b1-d204-w-delays.mp3"
+    },
+    {
+     "word": "announcements",
+     "mark": "announcements",
+     "ipa": "/əˈnaʊnsmənts/",
+     "def": "official messages said to everybody",
+     "audio": "b1-d204-w-announcements.mp3"
+    },
+    {
+     "word": "lounge",
+     "mark": "lounge",
+     "ipa": "/laʊndʒ/",
+     "def": "a comfortable room where people wait",
+     "audio": "b1-d204-w-lounge.mp3"
+    },
+    {
+     "word": "restless",
+     "mark": "restless",
+     "ipa": "/ˈrestləs/",
+     "def": "unable to stay still or calm",
+     "audio": "b1-d204-w-restless.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many seats were in the room?",
+     "options": [
+      "Forty",
+      "Twenty",
+      "Sixty",
+      "Ten"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How long was he there?",
+     "options": [
+      "Two hours",
+      "Four hours",
+      "A day",
+      "Seven hours"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What was wrong with the clock?",
+     "options": [
+      "It had stopped",
+      "It was wrong by an hour",
+      "It was eleven minutes fast",
+      "It was not there"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What was left in the vending machine?",
+     "options": [
+      "Nothing",
+      "Two packets of crisps",
+      "Water",
+      "Chocolate"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"restless\" mean?",
+     "options": [
+      "Unable to stay still or calm",
+      "Very sleepy",
+      "Very hungry",
+      "Very polite"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 310
+  },
+  {
+   "id": "b1-d205",
+   "day": 205,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "A Stranger's Kindness in Beirut",
+   "titleAr": "طيبة غريب في بيروت",
+   "canDo": "تحكي مساعدة من غريب في بلد تاني.",
+   "audio": "b1-d205-story.mp3",
+   "passage": "I was *stranded* in Beirut with a dead phone, no cash, and a hotel address written on a paper that I had already lost.\n\nIt was the kind of evening where every small problem becomes a large one. The bank machine did not accept my card. The taxi drivers wanted dollars. The street names on the corner did not match the ones on the map in my head.\n\nA man of about sixty, in a jacket that had been good ten years ago, asked me if I was lost. I said yes, because it was obvious. He looked at my paper, which I had not lost after all, and said, \"This hotel is not far, but the road is closed for the works. I will walk you.\"\n\nI should have been suspicious. Everybody says that, and in my own city I would have said no thank you and found my own way. But it was eleven at night and I was tired, and I said yes.\n\nHe walked me for twenty minutes, refused money twice, and told me about his brother who had lived in my city for nine years. At the door of the hotel he said one thing that I have never forgotten: \"You will do this for somebody else, in your city, and then we are finished with it.\"\n\nThat is *hospitality* as a system rather than a favour. Not charity, not a performance. A debt that moves between strangers. My *gratitude* was real, and so was the instruction in it: pass it on. I have passed it on twice since, and I am still in credit. I have a *hostel* address in my notebook from that trip and the name of a man I will never see again, and both are *unforgettable* in the way that only small *kindness* is.",
+   "vocab": [
+    {
+     "word": "stranded",
+     "mark": "stranded",
+     "ipa": "/ˈstrændɪd/",
+     "def": "stuck in a place with no way to leave",
+     "audio": "b1-d205-w-stranded.mp3"
+    },
+    {
+     "word": "kindness",
+     "mark": "kindness",
+     "ipa": "/ˈkaɪndnəs/",
+     "def": "the quality of being good and helpful to others",
+     "audio": "b1-d205-w-kindness.mp3"
+    },
+    {
+     "word": "hospitality",
+     "mark": "hospitality",
+     "ipa": "/ˌhɒspɪˈtæləti/",
+     "def": "friendly care given to guests or strangers",
+     "audio": "b1-d205-w-hospitality.mp3"
+    },
+    {
+     "word": "gratitude",
+     "mark": "gratitude",
+     "ipa": "/ˈɡrætɪtjuːd/",
+     "def": "the feeling of being thankful",
+     "audio": "b1-d205-w-gratitude.mp3"
+    },
+    {
+     "word": "hostel",
+     "mark": "hostel",
+     "ipa": "/ˈhɒstl/",
+     "def": "a cheap place where travellers sleep",
+     "audio": "b1-d205-w-hostel.mp3"
+    },
+    {
+     "word": "unforgettable",
+     "mark": "unforgettable",
+     "ipa": "/ˌʌnfəˈɡetəbl/",
+     "def": "impossible to forget",
+     "audio": "b1-d205-w-unforgettable.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What was wrong with his phone?",
+     "options": [
+      "It was stolen",
+      "It was dead",
+      "It had no signal",
+      "It was new"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did the man walk with him?",
+     "options": [
+      "The road to the hotel was closed for works",
+      "He wanted money",
+      "He was going the same way",
+      "He was a guide"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How long did they walk?",
+     "options": [
+      "Five minutes",
+      "An hour",
+      "Two minutes",
+      "Twenty minutes"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the man say at the door?",
+     "options": [
+      "Give me your address",
+      "Come back next year",
+      "Do this for somebody else in your city",
+      "Pay me tomorrow"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"hospitality\" mean?",
+     "options": [
+      "A cheap hotel",
+      "Friendly care given to guests or strangers",
+      "Money given to the poor",
+      "A kind of debt"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 304
   }
  ]
 }
