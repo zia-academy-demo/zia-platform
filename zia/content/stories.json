@@ -39,7 +39,8 @@
   "batch-33-b1-d256-260",
   "batch-34-b2-d264-266",
   "batch-35-b2-d267-271",
-  "batch-101-c1-d321-325"
+  "batch-101-c1-d321-325",
+  "batch-102-c1-d326-330"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -30713,6 +30714,556 @@
     }
    ],
    "words": 642
+  },
+  {
+   "id": "c1-d326",
+   "day": 326,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "Two Lives in One Kitchen",
+   "titleAr": "حياتين في مطبخ واحد",
+   "canDo": "تحكي حياتين في مطبخ واحد.",
+   "audio": "c1-d326-story.mp3",
+   "passage": "My wife and I have been married eleven years and we have never had a serious fight about money, which surprises people, and we have had a *truce* about the kitchen since the third month, which surprises nobody who has ever shared one.\n\nThe truce has rules and none of them were written down. She cooks; I clean. She decides what is for dinner; I decide when we eat it, which sounds like a fair *allocation* of power until you understand that I am the one who has to say the words \"twenty minutes\" at seven o'clock while she is still chopping.\n\nWhat we were actually negotiating, for about a year, was *proximity*. A kitchen is a small room with one good place to stand. Two people who like each other very much can become enemies in that place at half past six, and the argument will be about a lid, and it will not be about a lid.\n\nMy mother ran her kitchen alone for thirty years and did not consider this a hardship. She considered it the last room in the house that was hers. When my father came in to make tea he moved three things and put them back in the wrong places, and she would stand at the sink and say nothing, and the saying nothing was the whole of the marriage at that hour.\n\nI understand it better now. The person who cooks is doing a *chore* that has no ending, because the meal is eaten and then the kitchen is a mess again, and there is no version of the day in which the work stays finished. That is why the small *compensations* matter: the good knife, the radio on the right station, the one drawer nobody else is allowed to reorganise.\n\nThere is also the question of the children, who eat at six and are not part of the adult evening at all. For three years our kitchen produced two dinners, one at six for people who could not chew properly and one at nine for people who could not stop talking about work. The same room, the same pans, two completely different households, and a sink that was full at both ends of the night.\n\nWe solved it in the end by accident. She started listening to a podcast while she cooked, which meant she did not want company, which meant I stopped standing in the doorway asking whether I could help. The kitchen became her room for forty minutes and I got the rest of the evening. Nobody apologised and nobody had a conversation about it. It is the most successful thing we have ever done as a couple, and it was not a decision. It was a habit that turned out to be *palatable* to both of us.\n\nI still think about the lid argument, which was in our second year and lasted four days. It was never about the lid. It was about who gets to be alone in a room with the door shut, and the answer, in a flat with two children and one good window, is nobody, unless somebody quietly arranges it. That is what a marriage is, in the end: two people arranging each other's solitude, badly at first, and then without mentioning it.\n\nWe divide the week now without ever having agreed to. She takes four nights and I take three, and the three are the ones where I am allowed to be bad at it, and nobody comments on the difference between a Tuesday meal and a Friday one. It took us nine years to arrive at something a stranger could have drawn on a napkin in a minute, which is what most of a marriage is: a very slow negotiation that looks, from outside, like a personality.",
+   "vocab": [
+    {
+     "word": "truce",
+     "mark": "truce",
+     "ipa": "/truːs/",
+     "def": "an agreement to stop arguing for a time",
+     "audio": "c1-d326-w-truce.mp3"
+    },
+    {
+     "word": "allocation",
+     "mark": "allocation",
+     "ipa": "/ˌæləˈkeɪʃn/",
+     "def": "the way something is shared out between people",
+     "audio": "c1-d326-w-allocation.mp3"
+    },
+    {
+     "word": "proximity",
+     "mark": "proximity",
+     "ipa": "/prɒkˈsɪməti/",
+     "def": "the state of being very near to something",
+     "audio": "c1-d326-w-proximity.mp3"
+    },
+    {
+     "word": "chore",
+     "mark": "chore",
+     "ipa": "/tʃɔː/",
+     "def": "a small job around the house that must be done",
+     "audio": "c1-d326-w-chore.mp3"
+    },
+    {
+     "word": "compensation",
+     "mark": "compensations",
+     "ipa": "/ˌkɒmpenˈseɪʃn/",
+     "def": "something good that balances a difficulty",
+     "audio": "c1-d326-w-compensation.mp3"
+    },
+    {
+     "word": "palatable",
+     "mark": "palatable",
+     "ipa": "/ˈpælətəbl/",
+     "def": "acceptable or easy to agree with",
+     "audio": "c1-d326-w-palatable.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What have the couple never fought seriously about?",
+     "options": [
+      "The children",
+      "The kitchen",
+      "Money",
+      "Her family"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Who decides when they eat?",
+     "options": [
+      "His wife",
+      "The writer",
+      "Whoever finishes work first",
+      "The children"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did the kitchen become peaceful?",
+     "options": [
+      "She started listening to a podcast while cooking",
+      "They bought a bigger kitchen",
+      "They hired help",
+      "They started eating separately"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How long did the argument about the lid last?",
+     "options": [
+      "One evening",
+      "Two weeks",
+      "It never ended",
+      "Four days"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does the writer say a marriage is in the end?",
+     "options": [
+      "Two people sharing one kitchen",
+      "A long argument about a lid",
+      "Two people arranging each other's solitude",
+      "A fair allocation of money"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 636
+  },
+  {
+   "id": "c1-d327",
+   "day": 327,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "The Man Who Feared Sundays",
+   "titleAr": "الراجل اللي كان بيخاف من الحد",
+   "canDo": "تشرح خوف حد من يوم الإجازة.",
+   "audio": "c1-d327-story.mp3",
+   "passage": "My friend Adel retired at fifty-eight with a good pension and a plan, and the plan lasted three weeks. He had told everybody about the workshop, the wood, the small commissions for people he liked. By the fourth Sunday he was sitting in his car outside his own house at nine in the morning with the engine off, and that is when he called me.\n\nHe described it as *restlessness* and I let him, because it is the word men his age reach for first. It was not restlessness. Restlessness wants something. What Adel had was closer to *agitation*: a body that had been trained for thirty-four years to be somewhere at eight o'clock, standing in a house at nine with nothing that had to be done before lunch.\n\nHe had been a maintenance supervisor in a factory. He was not passionate about machines and he said so. What the job gave him was not meaning, it was *momentum*. There was always a next thing, and the next thing was never his idea, and that turned out to be the point. A man who does not have to choose what to do next is a man who cannot choose wrongly.\n\nSunday was the day the momentum stopped. Monday was never the problem; Monday had a shape. Sunday was the day the week *loomed*, and by Saturday night he could feel the *foreboding* arriving, which sounds dramatic until you have watched a grown man become irritable about lunch on a Saturday because lunch on a Saturday is the last thing before the empty day.\n\nHis wife had been waiting for his retirement for a decade. She had a list of places she wanted to go, and he went to all of them, and he was pleasant in every photograph, and he told me afterwards that he had felt like a guest at somebody else's holiday. That is not ingratitude. It is what happens when a man has no work of his own and is given instead a very good time that somebody else arranged.\n\nI looked it up afterwards, and there is a name for it: *occupational* identity, the way a job quietly becomes the answer to the question of who you are. The men who do best in retirement, according to the studies, are the ones who had a life outside the job before they left it, which is the most useless piece of advice in the world, because the job was the reason they did not have one.\n\nAdel fixed it in a way I did not expect. He did not find a hobby. He took a part-time job in a hardware shop three mornings a week for almost no money, and he is a different man. He says it is about the money, and it is not about the money, and I have stopped correcting him. What he bought for that small wage was a Tuesday that somebody else had already decided the shape of.\n\nI think about him when people say they want freedom. Most of us do not want freedom. We want a week with a few fixed points in it, and enough room between them to feel that we chose the rest. That is a very modest thing to want, and it is worth being honest about, because a man who thinks he wants freedom and gets it will be sitting in his car by nine o'clock, wondering what he did wrong.\n\nThere is a photograph on his phone from that first month, taken by his wife, of him standing in the garden holding a cup of tea and looking at a wall. He shows it to people when he explains what happened to him, and he laughs, and the laugh is not entirely a joke. He says a man needs something to be late for, and that a pension does not provide it.",
+   "vocab": [
+    {
+     "word": "restlessness",
+     "mark": "restlessness",
+     "ipa": "/ˈrestləsnəs/",
+     "def": "the inability to stay still or satisfied",
+     "audio": "c1-d327-w-restlessness.mp3"
+    },
+    {
+     "word": "agitation",
+     "mark": "agitation",
+     "ipa": "/ˌædʒɪˈteɪʃn/",
+     "def": "a feeling of being worried and unable to relax",
+     "audio": "c1-d327-w-agitation.mp3"
+    },
+    {
+     "word": "momentum",
+     "mark": "momentum",
+     "ipa": "/məˈmentəm/",
+     "def": "the force that keeps something moving forward",
+     "audio": "c1-d327-w-momentum.mp3"
+    },
+    {
+     "word": "loom",
+     "mark": "loomed",
+     "ipa": "/luːm/",
+     "def": "to appear as a large, worrying shape ahead",
+     "audio": "c1-d327-w-loom.mp3"
+    },
+    {
+     "word": "foreboding",
+     "mark": "foreboding",
+     "ipa": "/fɔːˈbəʊdɪŋ/",
+     "def": "a feeling that something bad is going to happen",
+     "audio": "c1-d327-w-foreboding.mp3"
+    },
+    {
+     "word": "occupational",
+     "mark": "occupational",
+     "ipa": "/ˌɒkjuˈpeɪʃənl/",
+     "def": "connected with a person's job",
+     "audio": "c1-d327-w-occupational.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long did Adel's retirement plan last?",
+     "options": [
+      "Three months",
+      "A year",
+      "One week",
+      "Three weeks"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Where was Adel on the fourth Sunday morning?",
+     "options": [
+      "In his workshop",
+      "At the factory",
+      "In his car outside his house",
+      "At his brother's house"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did his job actually give him?",
+     "options": [
+      "A deep love of machines",
+      "Momentum: always a next thing that was not his idea",
+      "A large pension",
+      "Friends he kept for life"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did he do to fix the problem?",
+     "options": [
+      "Took a part-time job in a hardware shop",
+      "Moved to another city",
+      "Started travelling every weekend",
+      "Bought a workshop"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does the writer mean by saying the job gave Adel \"momentum\"?",
+     "options": [
+      "It made him physically stronger",
+      "It paid him enough to save",
+      "It taught him to repair machines",
+      "It kept him moving forward without having to choose what came next"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 652
+  },
+  {
+   "id": "c1-d328",
+   "day": 328,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "The Discipline of Small Things",
+   "titleAr": "قوة الحاجات الصغيرة",
+   "canDo": "تناقش قوة العادات الصغيرة.",
+   "audio": "c1-d328-story.mp3",
+   "passage": "Every January I make the same mistake. I decide that this year I will write for an hour every morning, and I do it for nine days, and then I stop, and then I spend a week feeling like a man who cannot keep a promise to himself.\n\nThe mistake is not the stopping. The mistake is the size of the promise. An hour is not a habit; it is a project, and a project needs a reason every single day. Ten minutes is a habit, because ten minutes is small enough to be *negligible*, and a thing that is negligible does not need to be defended. You do not negotiate with ten minutes. You just do it while the kettle boils.\n\nThe effect is *incremental* and it is almost invisible, which is exactly why people give up on it. Ten minutes a day is sixty hours a year, which is a book, or a language, or a workshop full of things you made badly at first. Nobody believes this arithmetic in February, because in February the gain looks like nothing at all.\n\nThere is a second reason the small version works, and it is not about time. A big promise makes every day a test, and a test can be failed. A small one makes every day a fact. I have watched two men learn the same software: one gave up two evenings a week for a year, the other gave it twenty minutes every morning before the shop opened. The second man was competent in four months and could not tell you when it happened.\n\nWhat makes it *compound* is not the time. It is that a small daily action keeps the identity alive. A man who writes for ten minutes a day is a writer on a Tuesday in the rain; a man who writes for an hour once a fortnight is a man with an unfinished document and an opinion about himself. The first man has a *slippage* rate of almost zero. The second man quits in March and blames his job.\n\nI have also learned to distrust *willpower*, which is the most expensive way to change anything. Willpower is a loan, and like all loans it has to be repaid at the worst possible moment, usually on a day when you are tired and somebody needs something from you. A habit is not a loan. It is a small piece of infrastructure that runs without you, which is the only kind of thing that survives a bad week.\n\nThe hardest part is *sustaining* something that nobody notices. There is no applause for ten minutes, no progress bar, no friend saying you look well. This is why the people who keep going usually attach the habit to something they already do without thinking: after the coffee, before the shower, in the car before the engine starts. The trigger does the work that motivation cannot do on a Tuesday.\n\nSo the rule I now give anyone who asks is the boring one. Make it so small that it is slightly embarrassing. Do it on the days you are busy, especially on those days, and if you miss one, miss one and do not miss two. That is the whole method, and it has never once appeared in a motivational video, because there is nothing to film.\n\nI have also stopped telling people about the method. There is something in the telling that spends the energy the doing needed, and I have watched myself describe a good habit to a friend and then skip it that same evening, as if the description had been the work. So the notebook stays in the drawer and the ten minutes happen at the kitchen table before anybody else is awake, and the only evidence is a page of small marks that would look like nothing at all to a stranger.",
+   "vocab": [
+    {
+     "word": "negligible",
+     "mark": "negligible",
+     "ipa": "/ˈneɡlɪdʒəbl/",
+     "def": "so small that it hardly matters",
+     "audio": "c1-d328-w-negligible.mp3"
+    },
+    {
+     "word": "incremental",
+     "mark": "incremental",
+     "ipa": "/ˌɪŋkrəˈmentl/",
+     "def": "growing in small amounts over time",
+     "audio": "c1-d328-w-incremental.mp3"
+    },
+    {
+     "word": "compound",
+     "mark": "compound",
+     "ipa": "/kəmˈpaʊnd/",
+     "def": "to make something increase by adding to it",
+     "audio": "c1-d328-w-compound.mp3"
+    },
+    {
+     "word": "slippage",
+     "mark": "slippage",
+     "ipa": "/ˈslɪpɪdʒ/",
+     "def": "a gradual loss or falling back from a standard",
+     "audio": "c1-d328-w-slippage.mp3"
+    },
+    {
+     "word": "willpower",
+     "mark": "willpower",
+     "ipa": "/ˈwɪlpaʊə/",
+     "def": "the ability to control your own actions",
+     "audio": "c1-d328-w-willpower.mp3"
+    },
+    {
+     "word": "sustain",
+     "mark": "sustaining",
+     "ipa": "/səˈsteɪn/",
+     "def": "to keep something going over a long time",
+     "audio": "c1-d328-w-sustain.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many days did the writer keep his January plan?",
+     "options": [
+      "Nine",
+      "Three",
+      "Twenty",
+      "Two"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why does he say ten minutes is better than an hour?",
+     "options": [
+      "It is easier to measure",
+      "It impresses people less",
+      "It can be done at night",
+      "It is too small to need defending"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does a small daily action keep alive?",
+     "options": [
+      "The memory of January",
+      "The hope of applause",
+      "The identity of being that kind of person",
+      "The habit of planning"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why does he distrust willpower?",
+     "options": [
+      "It cannot be measured",
+      "It is a loan that must be repaid on your worst day",
+      "It works only for young people",
+      "It depends on other people"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"slippage\" mean?",
+     "options": [
+      "Slowly falling back from the standard you set",
+      "The time lost to a busy week",
+      "A mistake in the arithmetic",
+      "The moment you decide to quit"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 649
+  },
+  {
+   "id": "c1-d329",
+   "day": 329,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "An Inventory of Habits",
+   "titleAr": "جرد العادات",
+   "canDo": "تعمل جرد لعاداتك وتحللها.",
+   "audio": "c1-d329-story.mp3",
+   "passage": "For one week in November I wrote down everything I did between waking and leaving the flat, and the exercise was supposed to take five minutes a day. It took forty, because the writing down kept turning into an argument with myself.\n\nThe first thing I noticed was how much of the morning was not chosen. I did not decide to check my phone; the phone was simply in the hand at some point between the bed and the kettle. I made a *catalogue* of it in the end: nineteen small actions, of which I would defend maybe six if a stranger asked me why.\n\nThis is where the honesty gets difficult, because the natural move is to *confess* the bad habits and feel briefly clean. Confession is cheap. It is a performance of self-knowledge that costs nothing and changes nothing, and I have done it for years about the phone. What the list actually showed was worse than a bad habit. It showed a morning that had been designed by other people and then handed to me as if it were mine.\n\nA *candid* look at a habit means asking a question most of us avoid: what is this habit doing for me right now, at this hour? The phone in the morning is not an *indulgence*, whatever the articles say. It is a way of not being alone with a mind that starts the day badly. That is a real service. The problem is the price, which is paid in the afternoon, when nothing feels urgent enough to do.\n\nI also wrote down the time each action took, which sounds obsessive and was in fact the most useful column. Two of my nineteen actions accounted for thirty-one of my forty minutes. One was the phone. The other was a search for a pair of shoes I did not need and did not buy, which I had been doing every morning for months without noticing it once. Neither of them felt like a decision. Both of them were a decision, made on my behalf by a habit I had never agreed to.\n\nThe *reckoning* that follows is not moral. It is arithmetic. If a habit costs you twenty minutes and buys you five, the honest response is not shame, it is a smaller version of the same habit, moved to a time when it costs less. I moved the phone to the kitchen counter, face down, until the coffee is finished. Nothing else changed. The mornings are not beautiful now; they are simply less expensive.\n\nThe last entry in my list was the strangest one. Every morning I stand at the window for about a minute and look at the street, and I could not have told you why, and I nearly left it out because it looked like nothing. It is not nothing. It is *self-deception* to think that the habits worth keeping are the productive ones. The minute at the window is the only part of the morning that is entirely mine, and I have started to protect it in the way I used to protect meetings.\n\nWhat I would pass on to anyone doing this: do not start with the habits you are ashamed of. Start with the ones you cannot explain. Those are the ones that are doing a job, and once you know what the job is, you can decide whether you want to keep paying for it.\n\nThe friend I told about this did the same exercise and came out of it with a list of eleven things he wanted to change, and he changed none of them, and he is still talking about it. I did not tell him what I had learned, which is that the list is not a plan. It is a description, and a description that is accurate is already worth more than a plan that is not.",
+   "vocab": [
+    {
+     "word": "catalogue",
+     "mark": "catalogue",
+     "ipa": "/ˈkætəlɒɡ/",
+     "def": "a complete list of things, usually in order",
+     "audio": "c1-d329-w-catalogue.mp3"
+    },
+    {
+     "word": "confess",
+     "mark": "confess",
+     "ipa": "/kənˈfes/",
+     "def": "to admit something you feel bad about",
+     "audio": "c1-d329-w-confess.mp3"
+    },
+    {
+     "word": "candid",
+     "mark": "candid",
+     "ipa": "/ˈkændɪd/",
+     "def": "honest and direct, even about difficult things",
+     "audio": "c1-d329-w-candid.mp3"
+    },
+    {
+     "word": "indulgence",
+     "mark": "indulgence",
+     "ipa": "/ɪnˈdʌldʒəns/",
+     "def": "something you allow yourself for pleasure",
+     "audio": "c1-d329-w-indulgence.mp3"
+    },
+    {
+     "word": "reckoning",
+     "mark": "reckoning",
+     "ipa": "/ˈrekənɪŋ/",
+     "def": "the moment when you count up and face the truth",
+     "audio": "c1-d329-w-reckoning.mp3"
+    },
+    {
+     "word": "self-deception",
+     "mark": "self-deception",
+     "ipa": "/ˌself dɪˈsepʃn/",
+     "def": "lying to yourself about your own behaviour",
+     "audio": "c1-d329-w-self-deception.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long did the exercise take each day?",
+     "options": [
+      "Five minutes",
+      "About forty minutes",
+      "An hour",
+      "Ten minutes"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many of the nineteen morning actions would he defend?",
+     "options": [
+      "Maybe six",
+      "All of them",
+      "Nineteen",
+      "None"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the phone in the morning actually do for him?",
+     "options": [
+      "It woke him up",
+      "It saved him time",
+      "It helped him plan the day",
+      "It stopped him being alone with a mind that starts badly"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What change did he make?",
+     "options": [
+      "He gave up coffee",
+      "He woke up an hour later",
+      "He moved the phone to the counter until the coffee was finished",
+      "He deleted the apps"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, why does he call it \"self-deception\" to think only productive habits are worth keeping?",
+     "options": [
+      "Because productive habits are impossible",
+      "Because the minute at the window is worth keeping though it produces nothing",
+      "Because he never keeps any habit",
+      "Because the list was written in November"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 653
+  },
+  {
+   "id": "c1-d330",
+   "day": 330,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Distance Between Two Lives",
+   "titleAr": "المسافة بين حياتين",
+   "canDo": "تناقش المسافة بين حياتين.",
+   "audio": "c1-d330-story.mp3",
+   "passage": "My brother has lived in the same city as me for six years and I see him four times a year, and my oldest friend has lived in Canada for eleven years and I speak to him every Sunday. The distance between two lives is not measured in kilometres, and everybody knows this, and everybody keeps using kilometres anyway because the other measurement is harder to explain to relatives.\n\nWhen my friend left, we promised to write. We did write, for about two years, and the *correspondence* was long and serious and full of detail, and then it became a phone call, and then it became a phone call with a football match in the background. I do not think anything was lost in that change. Something was lost in the first two years, when we were still writing letters about our lives as if they were news.\n\nWhat I felt in those years was not missing him. It was something closer to *estrangement*: the discovery that a person can be exactly the same and also completely unknown to you, because the small things that made him himself were now happening in a kitchen you have never stood in. You can know every fact about a man's life and still not know what his Tuesdays are like.\n\nThere is a *yearning* in that which is easy to dress up as romance. Emigrants write poems about the smell of bread; nobody writes poems about the argument with the landlord. And there is a version of this that is genuinely *dutiful*, the weekly call made because it would be shameful not to make it, and I have made those calls too, and my friend has made them back, and we have both pretended they were the same as the good ones.\n\nMy mother handles the distance differently. She asks when he is coming, and I say I do not know, and she says a number of years as if it were a small delay, and then she changes the subject to something practical, usually the price of something. I used to find this cold. Now I think it is the only way she can hold the fact without it getting on top of her, and I have learned to answer the practical question first.\n\nThe thing that actually survived is smaller than either of us expected. We still send each other photographs of doors. Not buildings, doors, usually ugly ones, in streets that mean nothing. It started as a joke in 2016 and it has never stopped, and it is the only *consolation* I have found for the fact that he will never see my street and I will never see his.\n\nI have started to think of the *partition* between two lives as a wall with a small window in it, and the window is the joke, the photograph, the Sunday call at a fixed hour. You cannot live through a window. But you can see that the other room is still there and still lit, and for a man who has moved twice and lost touch with almost everybody, that turns out to be enough to keep the whole thing standing.\n\nThe last time we spoke he was standing in a kitchen I have never seen, and he held the phone out at arm length and showed me a window with snow behind it, and neither of us said anything for a moment, because there is nothing to say about snow to a man in a city where it does not snow. Then he asked about my mother and I told him, and the call went back to being ordinary, which is the highest compliment you can pay a friendship that has survived eleven years of distance.",
+   "vocab": [
+    {
+     "word": "correspondence",
+     "mark": "correspondence",
+     "ipa": "/ˌkɒrəˈspɒndəns/",
+     "def": "letters or messages exchanged between people",
+     "audio": "c1-d330-w-correspondence.mp3"
+    },
+    {
+     "word": "estrangement",
+     "mark": "estrangement",
+     "ipa": "/ɪˈstreɪndʒmənt/",
+     "def": "the state of no longer being close to someone",
+     "audio": "c1-d330-w-estrangement.mp3"
+    },
+    {
+     "word": "yearning",
+     "mark": "yearning",
+     "ipa": "/ˈjɜːnɪŋ/",
+     "def": "a strong sad feeling of wanting something",
+     "audio": "c1-d330-w-yearning.mp3"
+    },
+    {
+     "word": "dutiful",
+     "mark": "dutiful",
+     "ipa": "/ˈdjuːtɪfl/",
+     "def": "doing something because you feel you must",
+     "audio": "c1-d330-w-dutiful.mp3"
+    },
+    {
+     "word": "consolation",
+     "mark": "consolation",
+     "ipa": "/ˌkɒnsəˈleɪʃn/",
+     "def": "something that makes a loss easier to bear",
+     "audio": "c1-d330-w-consolation.mp3"
+    },
+    {
+     "word": "partition",
+     "mark": "partition",
+     "ipa": "/pɑːˈtɪʃn/",
+     "def": "a thin wall or screen that divides a space",
+     "audio": "c1-d330-w-partition.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How often does the writer see his brother?",
+     "options": [
+      "Every Sunday",
+      "Twice a month",
+      "Four times a year",
+      "Once a year"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How did the correspondence with his friend change?",
+     "options": [
+      "It stopped completely",
+      "It became a phone call",
+      "It became shorter letters",
+      "It moved to photographs only"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the writer say you can know about a distant friend?",
+     "options": [
+      "Every fact and still not know what his Tuesdays are like",
+      "Nothing at all",
+      "Only what he writes in letters",
+      "Only what his family tells you"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do the two men still send each other?",
+     "options": [
+      "Long letters",
+      "Football results",
+      "Birthday cards",
+      "Photographs of doors"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does the \"partition\" stand for?",
+     "options": [
+      "A screen in an office",
+      "The border between two countries",
+      "The wall between two lives with a small window in it",
+      "A division of family property"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 626
   }
  ]
 }
