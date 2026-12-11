@@ -394,6 +394,7 @@ section[id]{scroll-margin-top:84px}
 .aphoto{margin:6px 0 16px;border-radius:18px;overflow:hidden;box-shadow:0 14px 30px #7e13371f}
 .aphoto img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
 
+@media(min-width:861px){.cgrid .cinfo{order:1}.cgrid .cform{order:2}}
 @media(max-width:860px){.cgrid{grid-template-columns:1fr}}
 @media(max-width:520px){.stats .in{gap:26px;padding:16px 14px}.stats .st b{font-size:24px}.stats .st span{font-size:14px}.cinfo,.cform{padding:16px 16px}}
 

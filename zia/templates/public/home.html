@@ -87,11 +87,6 @@
 
 <section class="sec white" id="contact"><div class="wrap"><h2>{{ _('Talk to us') }}</h2><p class="sub">{{ _('Leave your name and number and we will answer you on WhatsApp, or come to the branch.') }}</p>
 <div class="cgrid">
-<div class="cinfo">
-<p><b>{{ _('Address') }}</b><a class="addr" href="https://www.google.com/maps?cid=16530678478681637156" target="_blank" rel="noopener noreferrer">{{ _('1 Al-Mostasharin St., behind McDonald\'s, Al-Zafaran, University District, Mansoura, Dakahlia') }}</a></p>
-<p><b>{{ _('Call or WhatsApp') }}</b><a href="tel:{{ prices().contact_phone }}" dir="ltr">{{ prices().contact_phone }}</a></p>
-<p><b>{{ _('Opening hours') }}</b>{{ _('Every day 10 am to 10 pm, closed Friday.') }}</p>
-</div>
 <form class="cform" id="waform" data-wa="201558082392" data-intro="{{ _('Hello Zia Academy, my name is') }}">
 <label>{{ _('Your name') }}<input name="name" type="text" autocomplete="name" required></label>
 <label>{{ _('Your mobile') }}<input name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="(\+?20|0)?1[0125][0-9]{8}" required></label>
@@ -99,6 +94,11 @@
 <button class="btn primary lg" type="submit">{{ _('Send on WhatsApp') }}</button>
 <p class="hint">{{ _('This opens WhatsApp with your message ready to send.') }}</p>
 </form>
+<div class="cinfo">
+<p><b>{{ _('Address') }}</b><a class="addr" href="https://www.google.com/maps?cid=16530678478681637156" target="_blank" rel="noopener noreferrer">{{ _('1 Al-Mostasharin St., behind McDonald\'s, Al-Zafaran, University District, Mansoura, Dakahlia') }}</a></p>
+<p><b>{{ _('Call or WhatsApp') }}</b><a href="tel:{{ prices().contact_phone }}" dir="ltr">{{ prices().contact_phone }}</a></p>
+<p><b>{{ _('Opening hours') }}</b>{{ _('Every day 10 am to 10 pm, closed Friday.') }}</p>
+</div>
 </div></div></section>
 
 <section class="sec white"><div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a></div></section>
