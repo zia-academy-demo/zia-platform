@@ -16521,7 +16521,7 @@
     {
      "q": "What did he do when he was ill?",
      "options": [
-      "The neighbours helped",
+      "The neighbors helped",
       "Nobody knocked",
       "He went to hospital",
       "He called his mother"
@@ -16547,55 +16547,54 @@
    "day": 145,
    "level": "A2",
    "audience": "ما بعد المبتدئ",
-   "theme": "مكان جديد",
    "theme_key": "settling",
    "title": "My Mother's Voice on the Phone",
    "titleAr": "صوت أمي في التليفون",
    "canDo": "تتكلم في التليفون مع أمك وتوصف حالتك.",
-   "audio": "a2-d145-story.mp3",
-   "passage": "My mother calls every Friday at seven, and she can hear everything in my *voice* before I say one word.\n\n\"You are tired,\" she says.\n\n\"I am fine.\"\n\n\"You have a *cough*.\"\n\nI had a cough for two days and I did not tell her. She heard it in three words. This is what mothers do at a distance: they read a *sigh* like a letter.\n\nSo I describe my week. I tell her about the flat, the water, the neighbor who cooks too much. She listens and says, \"You are not eating.\" I am eating. She does not believe me, and she is right about four days out of seven.\n\nSometimes the line is bad and we *whisper* to each other like two people in a library. Sometimes I *top up* the phone twice in one week because we talk for an hour.\n\nI try to *reassure* her. I say the city is good, the work is good, I am sleeping. All of it is true. It is just not the whole truth, and she knows that too, and she lets me keep it.",
+   "audio": "a2-d145-story-rw10-us.mp3",
+   "passage": "My mother calls every Friday at seven, and she can hear everything in my *voice* before I say one word.\n\n\"You are tired,\" she says.\n\n\"I am fine.\"\n\n\"You have a *cough*.\"\n\nI had a cough for two days and I did not tell her. She heard it in three words. This is what mothers do at a distance: they read a *sigh* like a letter.\n\nSo I describe my week. I tell her about the apartment, the water, the neighbor who cooks too much. She listens and says, \"You are not eating.\" I am eating. She does not believe me, and she is right about four days out of seven.\n\nSometimes the line is bad and we *whisper* to each other like two people in a library. Sometimes I *top up* the phone twice in one week because we talk for an hour.\n\nNow I call at the same time every Friday, and I do three things before I dial: I look at a photo of my fridge, I write down one true thing about my week, and I ask her two questions about her day before she asks about mine. I still *reassure* her. But the call stopped being a report about me.",
    "vocab": [
     {
      "word": "voice",
      "mark": "voice",
      "ipa": "/vɔɪs/",
      "def": "the sound a person makes when they speak",
-     "audio": "a2-d145-w-voice.mp3"
+     "audio": "a2-d145-w-voice-rw10-us.mp3"
     },
     {
      "word": "cough",
      "mark": "cough",
      "ipa": "/kɒf/",
      "def": "the sudden noise you make when your throat is ill",
-     "audio": "a2-d145-w-cough.mp3"
+     "audio": "a2-d145-w-cough-rw10-us.mp3"
     },
     {
      "word": "sigh",
      "mark": "sigh",
      "ipa": "/saɪ/",
      "def": "a long breath out that shows how you feel",
-     "audio": "a2-d145-w-sigh.mp3"
+     "audio": "a2-d145-w-sigh-rw10-us.mp3"
     },
     {
      "word": "whisper",
      "mark": "whisper",
      "ipa": "/ˈwɪspə(r)/",
      "def": "to speak very quietly",
-     "audio": "a2-d145-w-whisper.mp3"
+     "audio": "a2-d145-w-whisper-rw10-us.mp3"
     },
     {
      "word": "top up",
      "mark": "top up",
      "ipa": "/ˌtɒp ˈʌp/",
      "def": "to add money to a phone so you can call",
-     "audio": "a2-d145-w-top-up.mp3"
+     "audio": "a2-d145-w-top-up-rw10-us.mp3"
     },
     {
      "word": "reassure",
      "mark": "reassure",
      "ipa": "/ˌriːəˈʃʊə(r)/",
      "def": "to say things that make someone stop worrying",
-     "audio": "a2-d145-w-reassure.mp3"
+     "audio": "a2-d145-w-reassure-rw10-us.mp3"
     }
    ],
    "quiz": [
@@ -16650,62 +16649,62 @@
      "answer": 1
     }
    ],
-   "words": 185
+   "words": 205,
+   "theme": "مكان جديد"
   },
   {
    "id": "a2-d146",
    "day": 146,
    "level": "A2",
    "audience": "ما بعد المبتدئ",
-   "theme": "مكان جديد",
    "theme_key": "settling",
    "title": "The Furniture I Bought Slowly",
    "titleAr": "الأثاث اللي اشتريته بالراحة",
    "canDo": "تشتري أثاث على مراحل وتفاصل في السعر.",
-   "audio": "a2-d146-story.mp3",
-   "passage": "The flat was *bare* for two months. I had a mattress, a *lamp*, and a chair that came with the flat, and I ate standing up.\n\nThen I bought a table, and after that a *bench* instead of chairs, because a bench is cheaper and my brother could sit on it when he visits. Then shelves on the wall, then a real bed.\n\nThe carpenter who made the cupboard became a friend. He did it in three *installments*, which is not usual, because I asked him and he said, \"You are not from here, so you will pay. But I understand.\"\n\nHe put *varnish* on the wood twice, and when I said it was too dark he did it again, lighter, and did not ask for money. In return I gave him my old mattress for his workshop, which he wanted for the floor.\n\nPeople say you should buy everything at once. I do not agree. When you buy slowly, you know what each thing is for, and the flat grows with you instead of standing there finished, like a hotel room that belongs to nobody.",
+   "audio": "a2-d146-story-rw10-us.mp3",
+   "passage": "The apartment was *bare* for two months. I had a mattress, a *lamp*, and a chair that came with the apartment, and I ate standing up.\n\nThen I bought a table, and after that a *bench* instead of chairs, because a bench is cheaper and my brother could sit on it when he visits. Then shelves on the wall, then a real bed.\n\nThe carpenter who made the cupboard became a friend. He did it in three *installments*, which is not usual, because I asked him and he said, \"You are not from here, so you will pay. But I understand.\"\n\nHe put *varnish* on the wood twice, and when I said it was too dark he did it again, lighter, and did not ask for money. In return I gave him my old mattress for his workshop, which he wanted for the floor.\n\nIf you are furnishing a *bare* apartment, this is the order that worked: a bed, a table, two chairs, a *lamp*, then shelves, then the *bench* by the window. Ask the *carpenter* for *installments* in writing, and stand there for the second coat of *varnish*, because the light in the room decides the color and the sample does not. Everything else can wait a year.",
    "vocab": [
     {
      "word": "bare",
      "mark": "bare",
      "ipa": "/beə(r)/",
      "def": "empty, with nothing in it",
-     "audio": "a2-d146-w-bare.mp3"
+     "audio": "a2-d146-w-bare-rw10-us.mp3"
     },
     {
      "word": "bench",
      "mark": "bench",
      "ipa": "/bentʃ/",
      "def": "a long seat for more than one person",
-     "audio": "a2-d146-w-bench.mp3"
+     "audio": "a2-d146-w-bench-rw10-us.mp3"
     },
     {
      "word": "carpenter",
      "mark": "carpenter",
      "ipa": "/ˈkɑːpəntə(r)/",
      "def": "the person who makes and repairs wooden things",
-     "audio": "a2-d146-w-carpenter.mp3"
+     "audio": "a2-d146-w-carpenter-rw10-us.mp3"
     },
     {
      "word": "installments",
      "mark": "installments",
      "ipa": "/ɪnˈstɔːlmənts/",
      "def": "payments made in parts over time",
-     "audio": "a2-d146-w-installments.mp3"
+     "audio": "a2-d146-w-installments-rw10-us.mp3"
     },
     {
      "word": "varnish",
      "mark": "varnish",
      "ipa": "/ˈvɑːnɪʃ/",
      "def": "the liquid you put on wood to protect it",
-     "audio": "a2-d146-w-varnish.mp3"
+     "audio": "a2-d146-w-varnish-rw10-us.mp3"
     },
     {
      "word": "lamp",
      "mark": "lamp",
      "ipa": "/læmp/",
      "def": "a light you put in a room",
-     "audio": "a2-d146-w-lamp.mp3"
+     "audio": "a2-d146-w-lamp-rw10-us.mp3"
     }
    ],
    "quiz": [
@@ -16760,7 +16759,8 @@
      "answer": 2
     }
    ],
-   "words": 186
+   "words": 209,
+   "theme": "مكان جديد"
   },
   {
    "id": "a2-d147",
@@ -16877,55 +16877,54 @@
    "day": 148,
    "level": "A2",
    "audience": "ما بعد المبتدئ",
-   "theme": "مكان جديد",
    "theme_key": "settling",
    "title": "The Day I Stopped Being a Guest",
    "titleAr": "اليوم اللي بطّلت فيه أكون ضيف",
    "canDo": "تتكلم عن الفرق بين إنك ضيف وإنك ساكن.",
-   "audio": "a2-d148-story.mp3",
-   "passage": "For three months I was a guest in my own flat. I asked *permission* to put a nail in the wall. I did not move the furniture. I said thank you to the *household* for things they had not done.\n\nThe change came on a Sunday when the sink was blocked and nobody else was going to fix it. I took the pipe apart, cleaned it, and put it back. It took an hour. The kitchen was a small disaster and I was happy.\n\nAfter that I put two nails in the wall and hung a photograph. I bought a plant. I moved the table to the window. I started to *contribute* to the building: I paid for the light in the corridor, I carried a bag for the woman on the second floor.\n\nMy mother noticed on the phone. She said, \"You sound like you *own* the place now.\"\n\nI do not own it. The rent is somebody else's. But there is a difference between *settling in* and being a guest, and the difference is not the *housewarming* or the furniture. It is the day you fix something nobody asked you to fix.",
+   "audio": "a2-d148-story-rw10-us.mp3",
+   "passage": "For three months I was a guest in my own apartment. I asked *permission* to put a nail in the wall. I did not move the furniture. I said thank you to the *household* for things they had not done.\n\nThe change came on a Sunday when the sink was blocked and nobody else was going to fix it. I took the pipe apart, cleaned it, and put it back. It took an hour. The kitchen was a small disaster and I was happy.\n\nAfter that I put two nails in the wall and hung a photograph. I bought a plant. I moved the table to the window. I started to *contribute* to the building, a little at a time.\n\nMy mother noticed on the phone. She said, \"You sound like you *own* the place now.\"\n\nIf you want to stop being a guest, the list is short. Fix one thing nobody asked you to fix. Put two nails in the wall. Pay for the light in the corridor before anybody asks. Carry a bag upstairs for the woman on the second floor. The truth about *settling in* is that it is not a *housewarming* and not furniture. It is the day you repair something nobody asked about, and stop asking *permission* to live in your own *household*.",
    "vocab": [
     {
      "word": "permission",
      "mark": "permission",
      "ipa": "/pəˈmɪʃn/",
      "def": "when someone says you may do something",
-     "audio": "a2-d148-w-permission.mp3"
+     "audio": "a2-d148-w-permission-rw10-us.mp3"
     },
     {
      "word": "household",
      "mark": "household",
      "ipa": "/ˈhaʊshəʊld/",
      "def": "all the people who live in one home",
-     "audio": "a2-d148-w-household.mp3"
+     "audio": "a2-d148-w-household-rw10-us.mp3"
     },
     {
      "word": "contribute",
      "mark": "contribute",
      "ipa": "/kənˈtrɪbjuːt/",
      "def": "to give something to help a group",
-     "audio": "a2-d148-w-contribute.mp3"
+     "audio": "a2-d148-w-contribute-rw10-us.mp3"
     },
     {
      "word": "own",
      "mark": "own",
      "ipa": "/əʊn/",
      "def": "to have something as your property",
-     "audio": "a2-d148-w-own.mp3"
+     "audio": "a2-d148-w-own-rw10-us.mp3"
     },
     {
      "word": "settling in",
      "mark": "settling in",
      "ipa": "/ˌsetlɪŋ ˈɪn/",
      "def": "getting used to a new place",
-     "audio": "a2-d148-w-settling-in.mp3"
+     "audio": "a2-d148-w-settling-in-rw10-us.mp3"
     },
     {
      "word": "housewarming",
      "mark": "housewarming",
      "ipa": "/ˈhaʊswɔːmɪŋ/",
      "def": "a small party when someone moves to a new home",
-     "audio": "a2-d148-w-housewarming.mp3"
+     "audio": "a2-d148-w-housewarming-rw10-us.mp3"
     }
    ],
    "quiz": [
@@ -16980,7 +16979,8 @@
      "answer": 0
     }
    ],
-   "words": 194
+   "words": 218,
+   "theme": "مكان جديد"
   },
   {
    "id": "a2-d149",
@@ -19279,7 +19279,7 @@
      "answer": 2
     },
     {
-     "q": "In the story, what is \"flavour\"?",
+     "q": "In the story, what is \"flavor\"?",
      "options": [
       "The price of meat",
       "The taste of food",
