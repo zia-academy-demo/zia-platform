@@ -20299,7 +20299,7 @@
      "mark": "ad",
      "ipa": "/æd/",
      "def": "a short notice that a job or a thing is available",
-     "audio": "a2-d179-w-ad-fx6-us.mp3"
+     "audio": "a2-d179-w-ad-fx7-us.mp3"
     },
     {
      "word": "resume",
@@ -37781,8 +37781,8 @@
    "title": "Half Up Front",
    "titleAr": "نص المبلغ قبل الشغل",
    "canDo": "تتفق على دفعة مقدمة وجدول دفعات مع مقاول، وتدفع الأخير بعد ما تفحص الشغل.",
-   "audio": "b2-d297-story-rw5-us.mp3",
-   "passage": "Nadia's kitchen was falling apart. The cabinet door over the sink hung by one hinge, and the leak under the sink had already stained the ceiling of the apartment below. The neighbor who recommended her contractor also warned her about him: \"He is good, but he is always short of money. Do not give him everything at the start.\" She found out what that meant on a Tuesday, when he walked around the kitchen for ten minutes and said, \"Forty-five thousand pounds. I can start Sunday.\"\n\n\"Fine,\" she said. \"What do you need from me?\"\n\n\"Thirty thousand up front. Materials.\"\n\nShe had heard this before. Her brother had paid a carpenter twenty thousand up front two years ago and had spent four months looking at a half-finished wardrobe. So she did not say yes and she did not say no. She asked him to sit down and she took out a notebook.\n\n\"I will pay you a *retainer* of ten thousand today,\" she said. \"That covers your first materials order. After that, we do it in *milestones*. When the old cabinets are out and the new ones are delivered, you get fifteen thousand. When the tiles are done and the plumbing holds, another fifteen. The last five thousand stays with me until I have gone through the kitchen with you and written a *punch list* of everything that is not right.\"\n\nHe looked at her for a moment. \"And if I need more for materials?\"\n\n\"Then you send me an *itemized* invoice. Every item, every price, and the receipt for the big ones. I am not paying a number without lines under it.\"\n\nHe agreed, mostly because she was calm and specific and because the job was worth having. The work took nineteen days. Twice he asked for money early, and twice she opened the notebook and pointed at the schedule. On day seventeen she walked through the kitchen with the same notebook and found nine things: a drawer that stuck, a tile cut badly near the door, a socket that did not work, a handle put on the wrong side. That was the punch list. He fixed seven of them the next morning and argued about the other two until she showed him the tile.\n\nShe paid the last five thousand when the list was empty, and she asked him to write one line on the receipt about *workmanship*: one year, if a joint opens or a cabinet drops, he comes back. He wrote it and signed it, and then he laughed and said she should teach a course.\n\nThe *final payment* is the only thing you have that a contractor wants, she told me later. Spend it slowly.",
+   "audio": "b2-d297-story-fx7-us.mp3",
+   "passage": "Nadia's kitchen was falling apart. The cabinet door over the sink hung by one hinge, and a leak under the sink had already stained the ceiling of the apartment below. The neighbor who recommended her contractor also warned her about him: \"He is good, but he is always short of money. Do not give him everything at the start.\" She found out what that meant on a Tuesday, when he walked around the kitchen for ten minutes and said, \"Forty-five thousand pounds. I can start Sunday.\"\n\n\"Fine,\" she said. \"What do you need from me?\"\n\n\"Thirty thousand up front. Materials.\"\n\nShe had heard this before. Her brother had paid a carpenter twenty thousand up front two years ago and had spent four months looking at a half-finished wardrobe. So she did not say yes and she did not say no. She asked him to sit down and she took out a notebook.\n\n\"I will pay you a *retainer* of ten thousand today,\" she said. \"That covers your first materials order. After that, we do it in *milestones*. When the old cabinets are out and the new ones are delivered, you get fifteen thousand. When the tiles are done and the plumbing holds, another fifteen. The last five thousand stays with me until I have gone through the kitchen with you and written a *punch list* of everything that is not right.\"\n\nHe looked at her for a moment. \"And if I need more for materials?\"\n\n\"Then you send me an *itemized* invoice. Every item, every price, and the receipt for the big ones. I am not paying a number without lines under it.\"\n\nHe agreed, mostly because she was calm and specific and because the job was worth having. The work took nineteen days. Twice he asked for money early, and twice she opened the notebook and pointed at the schedule. On day seventeen she walked through the kitchen with the same notebook and wrote down four things: a drawer that stuck, a tile cut badly near the door, a socket that did not work, a handle put on the wrong side. That was the punch list. He fixed three of them the next morning and argued about the fourth until she showed him the tile.\n\nShe paid the last five thousand when the list was empty, and she asked him to write one line on the receipt about *workmanship*: one year, if a joint opens or a cabinet drops, he comes back. He wrote it and signed it, and then he laughed and said she should teach a course. She also took dated photos of the finished kitchen and kept them with the receipt, because photos are the only punch list that cannot be argued with later.\n\nThe *final payment* is the only thing you have that a contractor wants, she told me later. Spend it slowly.",
    "vocab": [
     {
      "word": "retainer",
@@ -37879,7 +37879,7 @@
      "answer": 0
     }
    ],
-   "words": 450,
+   "words": 478,
    "theme": "الفلوس"
   },
   {
@@ -39097,7 +39097,7 @@
    "day": 309,
    "level": "B2",
    "audience": "متقدم",
-   "theme_key": "offices",
+   "theme_key": "economics",
    "title": "The Bill With Two Numbers",
    "titleAr": "فاتورة فيها رقمين",
    "canDo": "تطلب فاتورة مفصلة من المستشفى وتفهم الفرق بين اللي دفعه التأمين واللي عليك.",
@@ -39200,7 +39200,7 @@
     }
    ],
    "words": 452,
-   "theme": "الحكومة والورق"
+   "theme": "الفلوس"
   },
   {
    "id": "b2-d310",
@@ -39211,16 +39211,9 @@
    "title": "The Form With Nine Boxes",
    "titleAr": "الورقة اللي فيها تسع خانات",
    "canDo": "تجمع أوراق التسجيل في مدرسة جديدة من أول زيارة وتاخد قائمة مكتوبة بدل ما ترجع تاني.",
-   "audio": "b2-d310-story-rw5-us.mp3",
-   "passage": "Hala moved to a new apartment in September, which meant her daughter Lina had to change schools in the middle of the year. Hala went to the school office on a Monday with a folder and came back on Thursday, on Sunday, and again the following Tuesday, because each visit she was told about one more paper she did not have.\n\nThe first visit, the man at the desk said, \"Bring the *enrollment* form and her *transcript* from the old school.\" The second visit, the woman at the same desk said the transcript was fine but the *immunization* record had to be stamped by a doctor, not a photocopy of the card. The third visit, a third person asked for *proof of address*: a lease or a utility bill in the parent's name, dated in the last three months. Hala's lease was in her husband's name, and the electricity bill was still in the landlord's.\n\nThe transcript was its own small story. The old school's office said they would send it sealed, which meant Hala could not carry it herself, and the sealed envelope took eleven days to arrive. She went in person, waited two hours behind a long line of parents with the same problem, and came out with an envelope stamped across the flap. The woman at the counter told her to photograph the envelope before she opened it, in case the school later said the papers never arrived.\n\nThen she went home and did something she should have done on day one. She wrote a message to the school's registration office and asked one question: \"Please send me the complete list of documents for enrollment, in writing, including anything needed from the previous school and anything needed for the address.\"\n\nThe answer came the same evening, and it had nine boxes. A *birth certificate*. Previous school's transcript, sealed. Immunization record, stamped. Proof of address. Two photos. The father's ID and hers. A transfer letter from the old school. And a deposit toward the *tuition*, which was 400 pounds and which nobody had mentioned in three visits.\n\nHala made copies of everything twice, put the nine things in one envelope in the order of the list, and went back on a Wednesday morning. She was out in twenty-five minutes. Lina started the next Sunday and came home happy, which made the four visits feel like a bad dream.\n\nShe told me the lesson in one sentence: ask for the list before you ask for anything else, and ask for it in writing so the list does not grow every time a different person stands behind the desk. She keeps the nine-box list in her phone now, with the date on it, for the next time somebody in the family changes schools.",
+   "audio": "b2-d310-story-fx7-us.mp3",
+   "passage": "Hala moved to a new apartment in September, which meant her daughter Lina had to change schools in the middle of the year. Hala went to the school office on a Monday with a folder and came back on Thursday, on Sunday, and again the following Tuesday, because each visit she was told about one more paper she did not have.\n\nThe first visit, the man at the desk said, \"Bring the enrollment form and her *transcript* from the old school.\" The second visit, the woman at the same desk said the transcript was fine but the *immunization* record had to be stamped by a doctor, not a photocopy of the card. The third visit, a third person asked for *proof of address*: a lease or a utility bill in the parent's name, dated in the last three months. Hala's lease was in her husband's name, and the electricity bill was still in the landlord's.\n\nThe transcript was its own small story. The old school's *registrar* said they would send it sealed, which meant Hala could not carry it herself, and the sealed envelope took eleven days to arrive. She went in person, waited two hours behind a long line of parents with the same problem, and came out with an envelope stamped across the flap. The woman at the counter told her to photograph the envelope before she opened it, in case the school later said the papers never arrived.\n\nThen she went home and did something she should have done on day one. She wrote a message to the school's registration office and asked one question: \"Please send me the complete list of documents for enrollment, in writing, including anything needed from the previous school and anything needed for the address.\"\n\nThe answer came the same evening, and it had nine boxes. The enrollment form, which was the first thing anyone had asked her for. A *birth certificate*. Previous school's transcript, sealed. Immunization record, stamped. Proof of address. Two photos. The father's ID and hers. A transfer letter from the old school. And a deposit toward the *tuition*, which was 400 pounds and which nobody had mentioned in three visits.\n\nHala made copies of everything twice, put the nine things in one envelope in the order of the list, and went back on a Wednesday morning. She was out in twenty-five minutes. Lina started the next Sunday and came home happy, which made the four visits feel like a bad dream.\n\nShe told me the lesson in one sentence: ask for the list before you ask for anything else, and ask for it in writing so the list does not grow every time a different person stands behind the desk. She keeps the nine-box list in her phone now, with the date on it, for the next time somebody in the family changes schools.",
    "vocab": [
-    {
-     "word": "enrollment",
-     "mark": "enrollment",
-     "ipa": "/ɪnˈroʊlmənt/",
-     "def": "the act of joining a school officially",
-     "audio": "b2-d310-w-enrollment-rw5-us.mp3"
-    },
     {
      "word": "transcript",
      "mark": "transcript",
@@ -39232,7 +39225,7 @@
      "word": "immunization",
      "mark": "immunization",
      "ipa": "/ˌɪmjənəˈzeɪʃn/",
-     "def": "a record of the vaccines a person has had",
+     "def": "protecting someone against a disease with a vaccine",
      "audio": "b2-d310-w-immunization-rw5-us.mp3"
     },
     {
@@ -39255,6 +39248,13 @@
      "ipa": "/bɜːrθ sərˈtɪfɪkət/",
      "def": "an official paper recording when and where someone was born",
      "audio": "b2-d310-w-birth-certificate-rw5-us.mp3"
+    },
+    {
+     "word": "registrar",
+     "mark": "registrar",
+     "ipa": "/ˈredʒɪstrɑːr/",
+     "def": "the official who keeps a school's records",
+     "audio": "b2-d310-w-registrar-fx7-us.mp3"
     }
    ],
    "quiz": [
@@ -39309,7 +39309,7 @@
      "answer": 0
     }
    ],
-   "words": 463,
+   "words": 476,
    "theme": "الحكومة والورق"
   },
   {
@@ -39321,8 +39321,8 @@
    "title": "The Box I Sent Back",
    "titleAr": "الكرتونة اللي رجعتها",
    "canDo": "ترجع منتج اشتريته أونلاين صح: تحتفظ بالكرتونة وتصوّر العيب وتستخدم ليبل الإرجاع قبل آخر ميعاد.",
-   "audio": "b2-d311-story-rw5-us.mp3",
-   "passage": "I bought a coffee machine online for 6,400 pounds. It arrived in a big box with the picture of the machine on the front, and inside it was the machine, a plastic scoop, a paper manual in three languages, and a small card with the *order number* printed on it. I put the card in a drawer and threw the outer box in the trash, because the trash truck was coming.\n\nThree weeks later the machine started leaking from the bottom. Not a little. A puddle on the counter every morning, and once on the floor.\n\nI went to the website and found the return page, and this is where I learned three things the hard way.\n\nFirst: the *return window* was thirty days from delivery, and I was on day twenty-two, so I was still inside it, but only just. Second: the item had to come back in its original packaging, and I had thrown the box away. Third: there was a *restocking fee* of fifteen percent if the item came back used, which was 960 pounds, and that fee could be avoided only if the machine was *defective* and I could show it.\n\nSo I did the following. I filmed the leak on my phone, thirty seconds, with the machine running and the puddle growing. I opened the chat on the website and asked the agent to confirm in writing that a defective item could come back without the original box. He wrote one sentence: \"If the item is *damaged*, packaging is not required.\" I took a screenshot of that sentence and kept it, which turned out to be the most useful thing I did all month.\n\nI also learned that the return page had a phone number, and that a person on the phone can approve things the form will not. I called, gave the order number, and the woman on the line opened the return for me while I was talking to her.\n\nI found a box at the supermarket that was almost the right size, and I wrapped the machine in two towels so the trip would not make the damage worse and give them an argument. I printed the *return label* from the website, which was free because the item was defective, and I taped it on. Inside I put a note with the order number, my phone number, and one line: \"Leaking from the base, see video, requesting an *exchange*, not a refund.\"\n\nThe machine reached their warehouse in five days. On day nine I got an email saying the fee was canceled and a new machine was on its way. It arrived and it does not leak.\n\nMy sister bought a blender the same month and kept the box for two months, folded and slid behind the sofa. I used to laugh at her. I do not laugh anymore.",
+   "audio": "b2-d311-story-fx7-us.mp3",
+   "passage": "I bought a coffee machine online for 6,400 pounds. It arrived in a big box with the picture of the machine on the front, and inside it was the machine, a plastic scoop, a paper manual in three languages, and a small card with the *order number* printed on it. I put the card in a drawer and threw the outer box in the trash, because the trash truck was coming.\n\nThree weeks later the machine started leaking from the bottom. Not a little. A puddle on the counter every morning, and once on the floor.\n\nI went to the website and found the return page, and this is where I learned three things the hard way.\n\nFirst: the *return window* was thirty days from delivery, and I was on day twenty-two, so I was still inside it, but only just. Second: the item had to come back in its original packaging, and I had thrown the box away. Third: there was a *restocking fee* of fifteen percent if the item came back used, which was 960 pounds, and that fee could be avoided only if the machine was *defective* and I could show it.\n\nSo I did the following. I filmed the leak on my phone, thirty seconds, with the machine running and the puddle growing. I opened the chat on the website and asked the agent to confirm in writing that a defective item could come back without the original box. He wrote one sentence: \"If the item is *damaged*, packaging is not required.\" I took a screenshot of that sentence and kept it, which turned out to be the most useful thing I did all month.\n\nI also learned that the return page had a phone number, and that a person on the phone can approve things the form will not. I called, gave the order number, and the woman on the line opened the return for me while I was talking to her.\n\nI found a box at the supermarket that was almost the right size, and I wrapped the machine in two towels so the trip would not make the damage worse and give them an argument. I printed the *return label* from the website, which was free because the item was defective, and I taped it on. Inside I put a note with the order number, my phone number, and in one line: \"Leaking from the base, see video, requesting an *exchange*, not a refund.\"\n\nThe machine reached their warehouse in five days. On day nine I got an email saying the fee was canceled and a new machine was on its way. It arrived and it does not leak.\n\nMy sister bought a blender the same month and kept the box for two months, folded and slid behind the sofa. I used to laugh at her. I do not laugh anymore.",
    "vocab": [
     {
      "word": "order number",
@@ -39356,7 +39356,7 @@
      "word": "return label",
      "mark": "return label",
      "ipa": "/rɪˈtɜːrn ˈleɪbl/",
-     "def": "a printed address slip for sending a parcel back",
+     "def": "a printed address slip for sending a package back",
      "audio": "b2-d311-w-return-label-rw5-us.mp3"
     },
     {
@@ -39419,7 +39419,7 @@
      "answer": 0
     }
    ],
-   "words": 477,
+   "words": 478,
    "theme": "الفلوس"
   },
   {
@@ -39431,8 +39431,8 @@
    "title": "Two Offers, One Table",
    "titleAr": "عرضين وجدول واحد",
    "canDo": "تقارن عرضين شغل على ورقة واحدة بالراتب الصافي والبدلات والإجازات بدل ما تختار بالشعور.",
-   "audio": "b2-d312-story-rw5-us.mp3",
-   "passage": "Omar got two job offers in the same week, and for three days he could not sleep. One was from a logistics company in Alexandria, the other from a software firm that let him work from home three days a week. He liked the second one more. He was afraid he was choosing with his feelings.\n\nSo he did what his cousin, an accountant, told him to do: he asked both companies for the same written *breakdown*, and he put it all in one table on a sheet of paper he kept in his wallet.\n\nOffer A, the logistics company: 28,000 pounds a month *gross*, private medical insurance for him and his wife, a company phone, and a *sign-on bonus* of one month's pay after the first three months. Thirteen days of *paid time off*.\n\nOffer B, the software firm: 26,000 gross, medical insurance for him only, a *relocation* allowance of 15,000 because the office was in another city and he would need to visit twice a month, twenty days of paid time off, and a yearly review with a number attached to it.\n\nThe table changed the decision. The insurance for his wife was worth about 9,000 a year, which was more than the 2,000 a month difference in salary. The extra seven days of paid time off were worth something too, but the relocation allowance would mostly go to train tickets. When he wrote the numbers down, the two offers were much closer than they had felt at two in the morning.\n\nHe also asked one question that neither company had answered in the letter: how much the monthly insurance payment would be taken out of his salary, and whether the yearly review had a minimum or only a hope. The logistics company said the review depended on performance. The software firm sent a page with two numbers on it, one for a good year and one for a normal one. That page told him more about the two places than the interviews had.\n\nThen he worked out the *net pay* for both offers, because gross is a nice number that nobody actually receives. After tax and insurance, the difference was 1,400 a month, not 2,000.\n\nThen he did one more thing, which he says was the real lesson. He went back to the software firm and told them the truth: he wanted the job, and he needed the family medical insurance to say yes. He was nervous for two days. They came back with the insurance added, and he took it.\n\nHe told me the numbers did not decide for him. They only showed him where he was free to ask. \"Before the table, I thought I was choosing between 28 and 26,\" he said. \"After it, I was choosing between two packages, and one of them had room in it.\"",
+   "audio": "b2-d312-story-fx7-us.mp3",
+   "passage": "Omar got two job offers in the same week, and for three days he could not sleep. One was from a logistics company in Alexandria, the other from a software firm that let him work from home three days a week. He liked the second one more. He was afraid he was choosing with his feelings.\n\nSo he did what his cousin, an accountant, told him to do: he asked both companies for the same written *breakdown*, and he put it all in one table on a sheet of paper he kept in his wallet.\n\nOffer A, the logistics company: 28,000 pounds a month *gross*, private medical insurance for him and his wife, a company phone, and a *sign-on bonus* of one month's pay after the first three months. Thirteen days of *paid time off*.\n\nOffer B, the software firm: 26,000 gross, medical insurance for him only, a *relocation* allowance of 15,000 because the office was in another city and he would need to visit twice a month, twenty days of paid time off, and a yearly review with a number attached to it.\n\nThe table changed the decision. The insurance for his wife was worth about 18,000 a year, and the salary gap was 2,000 a month, which is 24,000 a year. So the insurance closed most of the gap, but not all of it. The extra seven days of paid time off were worth something too, but the relocation allowance would mostly go to train tickets. When he wrote the numbers down, the two offers were much closer than they had felt at two in the morning.\n\nHe also asked one question that neither company had answered in the letter: how much the monthly insurance payment would be taken out of his salary, and whether the yearly review had a minimum or only a hope. The logistics company said the review depended on performance. The software firm sent a page with two numbers on it, one for a good year and one for a normal one. That page told him more about the two places than the interviews had.\n\nThen he worked out the *net pay* for both offers, because gross is a nice number that nobody actually receives. After tax and insurance, the difference was 1,400 a month, not 2,000.\n\nThen he did one more thing, which he says was the real lesson. He went back to the software firm and told them the truth: he wanted the job, and he needed the family medical insurance to say yes. He was nervous for two days. They came back with the insurance added, and he took it.\n\nHe told me the numbers did not decide for him. They only showed him where he was free to ask. \"Before the table, I thought I was choosing between 28 and 26,\" he said. \"After it, I was choosing between two packages, and one of them had room in it.\"",
    "vocab": [
     {
      "word": "gross",
@@ -39529,7 +39529,7 @@
      "answer": 0
     }
    ],
-   "words": 474,
+   "words": 489,
    "theme": "الشغل"
   },
   {
