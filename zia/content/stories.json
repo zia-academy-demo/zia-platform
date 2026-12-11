@@ -20507,55 +20507,54 @@
    "day": 181,
    "level": "A2",
    "audience": "ما بعد المبتدئ",
-   "theme": "الفلوس",
    "theme_key": "economics",
    "title": "The Value of a Good Name",
    "titleAr": "قيمة الاسم الحلو",
    "canDo": "تشرح قيمة اسم المحل عند الناس.",
-   "audio": "a2-d181-story-us.mp3",
-   "passage": "My uncle's shop has no sign and no advertisement, and people come from three streets away. The *name* is worth more than the paint.\n\nHe says a good name is built from small things. You do not sell old oil. You are *honest* about the weight, even when the customer cannot see the scale. You keep your *word* when the price goes up after you promised it.\n\nOnce a man came back with a bag of rice that had insects in it. It was not my uncle's rice; it was from another shop and the man had forgotten. My uncle gave him a new bag anyway, and said nothing, and the man told twenty people.\n\n\"That cost me forty pounds,\" he says. \"And it *recommended* me to half the neighborhood.\"\n\nHe does not call it marketing. He calls it *honor*, which is an old word for something very practical: when people *refer* you to their family, you do not need a sign. You need only to be the same man every day, for twenty years, in front of everybody. He says a shop is a name, and a name is a thing you carry, not a thing you paint on a wall.",
+   "audio": "a2-d181-story-rw13-us.mp3",
+   "passage": "My uncle's shop has no sign and no advertisement, and people come from three streets away. The *name* is worth more than the paint.\n\nHe says a good name is built from small things. You do not sell old oil. You are *honest* about the weight, even when the customer cannot see the scale. You keep your *word* when the price goes up after you promised it.\n\nOnce a man came back with a bag of rice that had insects in it. It was not my uncle's rice; it was from another shop and the man had forgotten. My uncle gave him a new bag anyway, and said nothing, and the man told twenty people.\n\n\"That cost me forty pounds,\" he says. \"And it *recommended* me to half the neighborhood.\"\n\nAsk him how a name is kept and he gives three rules, and none is a sign. Weigh in front of the customer. Write the price on the bag before the money changes hands. And when a man comes back with a bag that is not yours, give him a new one and say nothing. He calls it *honor*: be the same man every day, in front of everybody, and people will *recommend* you, and *refer* you to their family, for twenty years.",
    "vocab": [
     {
      "word": "name",
      "mark": "name",
      "ipa": "/neɪm/",
      "def": "the word people know a shop or person by",
-     "audio": "a2-d181-w-name-us.mp3"
+     "audio": "a2-d181-w-name-rw13-us.mp3"
     },
     {
      "word": "honest",
      "mark": "honest",
-     "ipa": "/ˈɒnɪst/",
+     "ipa": "/ˈɑːnɪst/",
      "def": "telling the truth, not cheating",
-     "audio": "a2-d181-w-honest-us.mp3"
+     "audio": "a2-d181-w-honest-rw13-us.mp3"
     },
     {
      "word": "word",
      "mark": "word",
-     "ipa": "/wɜːd/",
+     "ipa": "/wɜːrd/",
      "def": "a promise you have given",
-     "audio": "a2-d181-w-word-us.mp3"
+     "audio": "a2-d181-w-word-rw13-us.mp3"
     },
     {
      "word": "recommend",
-     "mark": "recommended",
+     "mark": "recommend",
      "ipa": "/ˌrekəˈmend/",
      "def": "to tell someone that a place or person is good",
-     "audio": "a2-d181-w-recommend-us.mp3"
+     "audio": "a2-d181-w-recommend-rw13-us.mp3"
     },
     {
      "word": "honor",
      "mark": "honor",
-     "ipa": "/ˈɒnə(r)/",
+     "ipa": "/ˈɑːnər/",
      "def": "the quality of doing what is right",
-     "audio": "a2-d181-w-honour-us.mp3"
+     "audio": "a2-d181-w-honor-rw13-us.mp3"
     },
     {
      "word": "refer",
      "mark": "refer",
-     "ipa": "/rɪˈfɜː(r)/",
+     "ipa": "/rɪˈfɜːr/",
      "def": "to send someone to another person for help",
-     "audio": "a2-d181-w-refer-us.mp3"
+     "audio": "a2-d181-w-refer-rw13-us.mp3"
     }
    ],
    "quiz": [
@@ -20610,7 +20609,8 @@
      "answer": 1
     }
    ],
-   "words": 201
+   "words": 213,
+   "theme": "الفلوس"
   },
   {
    "id": "a2-d182",
@@ -20727,55 +20727,54 @@
    "day": 183,
    "level": "A2",
    "audience": "ما بعد المبتدئ",
-   "theme": "الفلوس",
    "theme_key": "economics",
    "title": "The Price of a Cup of Tea",
    "titleAr": "سعر كوباية الشاي",
    "canDo": "تقارن أسعار وتشرح الفرق.",
-   "audio": "a2-d183-story.mp3",
-   "passage": "The same cup of *tea* costs three pounds at the kiosk, eight at the café near the office, and twenty-two in the hotel by the sea.\n\nIt is the same *teabag*. Sometimes it is the same brand. The *spoon* is the same size, and the water is hot in all three places.\n\nSo what are you paying for? At the kiosk you pay for tea. At the café you pay for a chair, a table and a *waitress* who brings it. At the hotel you pay for the sea, the *saucer* and the feeling that you are a person with a *pricey* life.\n\n\"It is the same tea,\" my friend said, angry about the twenty-two.\n\n\"It is not the same tea,\" I said. \"It is the same leaves in a different room.\"\n\nThis is not a trick. It is the whole economy in one cup: the *difference* is not in the thing, it is in the place and the hour. A man who understands that stops feeling *overcharged* everywhere and starts choosing which room he wants to sit in.",
+   "audio": "a2-d183-story-rw13-us.mp3",
+   "passage": "The same cup of *tea* costs three pounds at the kiosk, eight at the café near the office, and twenty-two in the hotel by the sea.\n\nIt is the same *teabag*. Sometimes it is the same brand. The *spoon* is the same size, and the water is hot in all three places.\n\nSo what are you paying for? At the kiosk you pay for tea. At the café you pay for a chair, a table and a *waitress* who brings it. At the hotel you pay for the sea, the *saucer* and the feeling that you are a person with a expensive life.\n\n\"It is the same tea,\" my friend said, angry about the twenty-two.\n\n\"It is not the same tea,\" I said. \"It is the same leaves in a different room.\"\n\nBefore you order, look at the room and ask what you are buying. At the kiosk, buy *tea* and drink it standing. At the café, pay for the chair and the *waitress* and stay an hour. At the hotel, ask for the price of the *saucer* before you sit down, because the sea is expensive and nobody tells you at the door. Same *teabag*, same *spoon*, three rooms. You are not being *overcharged* if you know which room you chose.",
    "vocab": [
     {
      "word": "tea",
      "mark": "tea",
      "ipa": "/tiː/",
      "def": "the hot drink made from leaves",
-     "audio": "a2-d183-w-tea.mp3"
+     "audio": "a2-d183-w-tea-rw13-us.mp3"
     },
     {
      "word": "teabag",
      "mark": "teabag",
      "ipa": "/ˈtiːbæɡ/",
      "def": "the small bag of tea leaves",
-     "audio": "a2-d183-w-teabag.mp3"
+     "audio": "a2-d183-w-teabag-rw13-us.mp3"
     },
     {
      "word": "spoon",
      "mark": "spoon",
      "ipa": "/spuːn/",
      "def": "the small tool for eating and stirring",
-     "audio": "a2-d183-w-spoon.mp3"
+     "audio": "a2-d183-w-spoon-rw13-us.mp3"
     },
     {
      "word": "waitress",
      "mark": "waitress",
      "ipa": "/ˈweɪtrəs/",
      "def": "the woman who brings food and drink to your table",
-     "audio": "a2-d183-w-waitress.mp3"
+     "audio": "a2-d183-w-waitress-rw13-us.mp3"
     },
     {
      "word": "saucer",
      "mark": "saucer",
-     "ipa": "/ˈsɔːsə(r)/",
+     "ipa": "/ˈsɔːsər/",
      "def": "the small plate under a cup",
-     "audio": "a2-d183-w-saucer.mp3"
+     "audio": "a2-d183-w-saucer-rw13-us.mp3"
     },
     {
      "word": "overcharged",
      "mark": "overcharged",
-     "ipa": "/ˌəʊvəˈtʃɑːdʒd/",
+     "ipa": "/ˌoʊvərˈtʃɑːrdʒd/",
      "def": "asked to pay more than is fair",
-     "audio": "a2-d183-w-overcharged.mp3"
+     "audio": "a2-d183-w-overcharged-rw13-us.mp3"
     }
    ],
    "quiz": [
@@ -20830,7 +20829,8 @@
      "answer": 3
     }
    ],
-   "words": 181
+   "words": 212,
+   "theme": "الفلوس"
   },
   {
    "id": "a2-d184",
@@ -20947,55 +20947,54 @@
    "day": 185,
    "level": "A2",
    "audience": "ما بعد المبتدئ",
-   "theme": "الفلوس",
    "theme_key": "economics",
    "title": "The Shop That Sells Everything",
    "titleAr": "المحل اللي بيبيع كل حاجة",
    "canDo": "تفهم ليه السعر بيختلف من مكان لمكان.",
-   "audio": "a2-d185-story-us.mp3",
-   "passage": "The shop at the corner sells *everything*: bread, phone cards, batteries, soap, and cold water from the fridge by the door. It sells what the street needs at seven in the morning and at eleven at night.\n\nIt is not cheap. The *convenience* costs money, and the owner knows it. A packet of biscuits here is two pounds more than in the supermarket, and nobody argues, because the supermarket is a bus ride away.\n\nAt the *checkout*, which is a table with a *barcode* reader that does not work, he types the price by hand. He knows the price of 400 things and he updates them in his head when the *discount* from the wholesaler changes.\n\n\"Why is the water dearer than the shop next door?\" I asked.\n\n\"Because I open at six and I close at midnight,\" he said. \"And because when your child is ill at eleven at night, my door is open and the other one is not.\"\n\nI paid. It is not the cheapest shop in the city. It is the cheapest shop at eleven at night, and those are two different things.",
+   "audio": "a2-d185-story-rw13-us.mp3",
+   "passage": "The shop at the corner sells *everything*: bread, phone cards, batteries. It sells what the street needs at seven in the morning and at eleven at night.\n\nIt is not cheap, and the *convenience* costs money, which he knows. A packet of biscuits here is two pounds more than in the supermarket, and nobody argues, because the supermarket is a bus ride away.\n\nAt the *checkout*, which is a table with a *barcode* reader that does not work, he types the price by hand. He knows the price of 400 things and he updates them in his head when the *discount* from the *wholesaler* changes.\n\n\"Why is the water more expensive than at the shop next door?\" I asked.\n\n\"Because I open at six and I close at midnight,\" he said. \"And because when your child is ill at eleven at night, my door is open and the other one is not.\"\n\nHere is how I use him. The weekly shop is at the supermarket. The corner shop is for what you cannot wait for: milk at seven, a phone card, medicine at eleven at night. I ask the price before he types it: a hand-typed price can be a guess. And I do not argue about the extra pound: a shop open at midnight is worth it.",
    "vocab": [
     {
      "word": "everything",
      "mark": "everything",
      "ipa": "/ˈevriθɪŋ/",
      "def": "all things",
-     "audio": "a2-d185-w-everything-us.mp3"
+     "audio": "a2-d185-w-everything-rw13-us.mp3"
     },
     {
      "word": "convenience",
      "mark": "convenience",
      "ipa": "/kənˈviːniəns/",
      "def": "the quality of being easy and near",
-     "audio": "a2-d185-w-convenience-us.mp3"
+     "audio": "a2-d185-w-convenience-rw13-us.mp3"
     },
     {
      "word": "checkout",
      "mark": "checkout",
      "ipa": "/ˈtʃekaʊt/",
      "def": "the place in a shop where you pay",
-     "audio": "a2-d185-w-checkout-us.mp3"
+     "audio": "a2-d185-w-checkout-rw13-us.mp3"
     },
     {
      "word": "barcode",
      "mark": "barcode",
-     "ipa": "/ˈbɑːkəʊd/",
+     "ipa": "/ˈbɑːrkoʊd/",
      "def": "the black lines on a product that a machine reads",
-     "audio": "a2-d185-w-barcode-us.mp3"
+     "audio": "a2-d185-w-barcode-rw13-us.mp3"
     },
     {
      "word": "discount",
      "mark": "discount",
      "ipa": "/ˈdɪskaʊnt/",
      "def": "a lower price than usual",
-     "audio": "a2-d185-w-discount-us.mp3"
+     "audio": "a2-d185-w-discount-rw13-us.mp3"
     },
     {
      "word": "wholesaler",
      "mark": "wholesaler",
-     "ipa": "/ˈhəʊlseɪlə(r)/",
+     "ipa": "/ˈhoʊlseɪlər/",
      "def": "the business that sells goods to shops",
-     "audio": "a2-d185-w-wholesaler-us.mp3"
+     "audio": "a2-d185-w-wholesaler-rw13-us.mp3"
     }
    ],
    "quiz": [
@@ -21050,7 +21049,8 @@
      "answer": 1
     }
    ],
-   "words": 183
+   "words": 218,
+   "theme": "الفلوس"
   },
   {
    "id": "b1-d186",
