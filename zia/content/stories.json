@@ -49,7 +49,8 @@
   "batch-106-c1-d346-350",
   "batch-107-c1-d351-356",
   "batch-108-c1-d357-361",
-  "batch-38-b2-d282-286"
+  "batch-38-b2-d282-286",
+  "batch-109-c1-d362-365"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -36223,6 +36224,446 @@
     }
    ],
    "words": 481
+  },
+  {
+   "id": "c1-d362",
+   "day": 362,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Shadow Economy",
+   "titleAr": "الاقتصاد الموازي",
+   "canDo": "تشرح الاقتصاد الموازي وحدوده.",
+   "audio": "c1-d362-story.mp3",
+   "passage": "Half the street I grew up in worked in the shadow economy, and none of them would have used that phrase, and every one of them would have understood it immediately.\n\nA shadow economy is not a place. It is a set of arrangements that are real, useful and *unregistered*. The carpenter who does a kitchen for cash, the woman who sells food from her window, the man who fixes cars in a yard behind a building with no sign. They are not criminals in any sense their neighbours would recognise. They are people who have decided that the cost of being official is higher than the benefit.\n\nThat decision is *undeclared* on the tax side and entirely visible on the street side, which is the strange double life of the thing. The state does not know the carpenter exists. The neighbourhood knows exactly what he charges, when he is free, and whether he is any good, and that information travels faster than any register.\n\nThe *evasion* is real and it is not the point. What keeps the shadow economy alive is not greed; it is the arithmetic of formalisation. To become official you need a *licence*, a premises, a set of books, a social insurance payment per employee, and the patience to sit in four offices. A man doing three kitchens a month cannot afford any of that, and the day he can afford it is the day he stops being what his customers liked.\n\nThere is a *bribe* in the system, and it is not always money. It is the afternoon you spend at a window, the paper you have to get stamped, the favour you have to call in. Economists have a word for this and it is not a nice one. On the street it is called knowing somebody, and the man who knows somebody is not considered corrupt, he is considered competent.\n\nThe *kickback* is where the line actually is, and everybody on the street knows where the line is. Taking cash for a kitchen and not declaring it is one thing. Taking a share of a contract that should have gone to somebody else is another thing entirely, and the same neighbourhood that protects the carpenter will talk about the other man for years.\n\nThe *legitimacy* question is the one that keeps officials awake. A shadow economy is a subsidy paid by the state to itself in the form of unpaid tax, and it is also the only thing keeping half the country employed. Every government that has tried to formalise it quickly has discovered that it cannot afford to succeed: the businesses close, the work does not become official, it simply disappears.\n\nWhat I think, having grown up in it, is that the shadow economy is not a failure of the economy. It is the economy, doing what people do when the official version is too expensive to enter. It is a set of solutions. They are bad solutions, and they produce bad outcomes, and the people who use them are not the problem, and any policy that begins by calling them the problem will fail in exactly the way the last four did.\n\nThere is one more thing I should say, because it is the part that people who have never lived in it always get wrong. The shadow economy is not solidaristic. It is cheap and it is fast and it is also completely without protection: the carpenter who does your kitchen for cash has no insurance, no pension, and no way of recovering a debt except by asking, and if he is injured on your stairs he is on his own. The people who defend the informal sector as a kind of freedom have usually never met a man who has spent thirty years in it and has nothing to show except a strong back and a bad knee.",
+   "vocab": [
+    {
+     "word": "unregistered",
+     "mark": "unregistered",
+     "ipa": "/ˌʌnˈredʒɪstəd/",
+     "def": "not officially recorded on a list",
+     "audio": "c1-d362-w-unregistered.mp3"
+    },
+    {
+     "word": "undeclared",
+     "mark": "undeclared",
+     "ipa": "/ˌʌndɪˈkleəd/",
+     "def": "not reported to the authorities",
+     "audio": "c1-d362-w-undeclared.mp3"
+    },
+    {
+     "word": "evasion",
+     "mark": "evasion",
+     "ipa": "/ɪˈveɪʒn/",
+     "def": "the act of avoiding something you should do or pay",
+     "audio": "c1-d362-w-evasion.mp3"
+    },
+    {
+     "word": "bribe",
+     "mark": "bribe",
+     "ipa": "/braɪb/",
+     "def": "money given to get someone to act wrongly",
+     "audio": "c1-d362-w-bribe.mp3"
+    },
+    {
+     "word": "kickback",
+     "mark": "kickback",
+     "ipa": "/ˈkɪkbæk/",
+     "def": "money paid secretly for help with a deal",
+     "audio": "c1-d362-w-kickback.mp3"
+    },
+    {
+     "word": "legitimacy",
+     "mark": "legitimacy",
+     "ipa": "/lɪˈdʒɪtɪməsi/",
+     "def": "the state of being accepted as proper and lawful",
+     "audio": "c1-d362-w-legitimacy.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the writer say the shadow economy is?",
+     "options": [
+      "A place outside the city",
+      "A criminal network",
+      "A set of arrangements that are real, useful and unregistered",
+      "A government programme"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What keeps the shadow economy alive, according to the writer?",
+     "options": [
+      "Greed",
+      "The arithmetic of becoming official",
+      "The lack of customers",
+      "Weak policing"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the bribe in the system that is not money?",
+     "options": [
+      "The afternoon spent at a window and the paper that needs a stamp",
+      "A favour to a cousin",
+      "A gift at a wedding",
+      "A discount for cash"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where does the street draw the line?",
+     "options": [
+      "Between cash and cheques",
+      "Between family and strangers",
+      "Between shops and street sellers",
+      "Between undeclared work and taking a share of someone else's contract"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does the writer say happens when governments try to formalise the shadow economy quickly?",
+     "options": [
+      "It becomes official and grows",
+      "Tax revenue doubles",
+      "The businesses close and the work disappears",
+      "Nothing changes"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 649
+  },
+  {
+   "id": "c1-d363",
+   "day": 363,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Price of Water in a Dry Country",
+   "titleAr": "سعر المياه في بلد جاف",
+   "canDo": "تناقش سعر المياه في بلد جاف.",
+   "audio": "c1-d363-story.mp3",
+   "passage": "The water in my grandmother's village comes from an *aquifer* that was measured, in 1985, as enough for four hundred years, and the last measurement I saw said thirty.\n\nNobody lied. That is the part that takes a while to understand. Each decision was reasonable on its own: the *irrigation* was expanded to grow crops that earned foreign currency, the wells were licensed to farmers who needed them, the pumps were subsidised so that the water could be lifted cheaply. Four reasonable decisions, taken by four reasonable ministries, over thirty years, and the result is an *aquifer* going down by a metre a year.\n\n*Salinity* is the thing the farmers talk about. When you pump too much from a coastal aquifer, the sea comes in and does not leave, and the land that was the best in the village becomes the land that grows nothing. There is a field near the *canal* that my uncle stopped planting in 2011, and he describes it now by its colour rather than its crop.\n\nThe *reservoir* upstream is the other half of the story and it is entirely political. It was built by a government that needed electricity, and it holds the water that used to arrive in the spring, and the arithmetic of who gets how much of it has been argued about by engineers and presidents for sixty years. The farmers at the end of the system do not argue. They wait, and they watch the level, and they plant less.\n\n*metering* is the policy that everybody recommends and nobody wants. If you measure the water, you can charge for it, and if you charge for it, people use less of it. That is correct and it is also, in a village where the water has been free since the Prophet, close to a religious argument. The first minister who tried it was called a thief in a sermon, and he did not try it twice.\n\nThe price of water is the most honest price in any economy, because water is the one thing nobody can refuse to buy. A farmer will negotiate about seed and fertiliser and labour. He will not negotiate about water, because a field without water is not a cheaper field, it is a field. That is why every government in every dry country subsidises it, and why every subsidy of it is a transfer from the future to the present.\n\nWhat I find hardest is that the village knows all of this. My uncle can tell you the depth of the water in 1994 and now, and he can explain salinity, and he can name the year the sea came in. The knowledge is not missing. What is missing is any way for a man with four hectares to act on knowledge that requires the cooperation of everybody else with four hectares.\n\nSo he grows less, and he plants the crops that tolerate salt, and he says a sentence I have heard from farmers in three countries: that the water will run out for his son and not for him, and that this is the only reason anything gets planted at all.\n\nThere is a well behind my uncle's house that his grandfather dug by hand, and it is dry, and he keeps the cover on it. When I asked him why he does not fill it in, he said that a well is not a hole, it is a record, and that his son should be able to see what the water used to be. I have thought about that sentence in a dozen contexts since: how people keep the container of a thing after the thing has gone, and call it memory, and are right to.",
+   "vocab": [
+    {
+     "word": "aquifer",
+     "mark": "aquifer",
+     "ipa": "/ˈækwɪfə/",
+     "def": "a layer of rock that holds underground water",
+     "audio": "c1-d363-w-aquifer.mp3"
+    },
+    {
+     "word": "irrigation",
+     "mark": "irrigation",
+     "ipa": "/ˌɪrɪˈɡeɪʃn/",
+     "def": "supplying water to land so crops can grow",
+     "audio": "c1-d363-w-irrigation.mp3"
+    },
+    {
+     "word": "salinity",
+     "mark": "salinity",
+     "ipa": "/səˈlɪnəti/",
+     "def": "the amount of salt in water or soil",
+     "audio": "c1-d363-w-salinity.mp3"
+    },
+    {
+     "word": "reservoir",
+     "mark": "reservoir",
+     "ipa": "/ˈrezəvwɑː/",
+     "def": "a large artificial lake that stores water",
+     "audio": "c1-d363-w-reservoir.mp3"
+    },
+    {
+     "word": "canal",
+     "mark": "canal",
+     "ipa": "/kəˈnæl/",
+     "def": "a long channel dug to carry water",
+     "audio": "c1-d363-w-canal.mp3"
+    },
+    {
+     "word": "metering",
+     "mark": "metering",
+     "ipa": "/ˈmiːtərɪŋ/",
+     "def": "measuring how much of something is used",
+     "audio": "c1-d363-w-metering.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long was the aquifer said to last in 1985?",
+     "options": [
+      "Thirty years",
+      "A hundred years",
+      "Fifty years",
+      "Four hundred years"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why did the aquifer start going down?",
+     "options": [
+      "One corrupt minister",
+      "A drought",
+      "Four reasonable decisions taken over thirty years",
+      "The reservoir was built badly"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happens when you pump too much from a coastal aquifer?",
+     "options": [
+      "The water becomes sweet",
+      "The sea comes in and the land becomes salty",
+      "The wells fill up again",
+      "The canal dries"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why is metering so difficult to introduce?",
+     "options": [
+      "Water has been free for generations and charging for it feels wrong",
+      "The meters are expensive",
+      "Farmers cannot read them",
+      "There is no law"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does the farmer say is the only reason anything gets planted?",
+     "options": [
+      "That the government pays a subsidy",
+      "That the crops tolerate salt",
+      "That the canal was cleaned",
+      "That the water will run out for his son and not for him"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 619
+  },
+  {
+   "id": "c1-d364",
+   "day": 364,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Debt and the Shape of a Family",
+   "titleAr": "الدين وشكل العيلة",
+   "canDo": "تحلل شكل العيلة تحت الدين.",
+   "audio": "c1-d364-story.mp3",
+   "passage": "When my uncle could not get a bank loan, he did what everybody in that generation did: he asked his brothers, and the money arrived in four days, and nobody signed anything, and the debt changed the shape of the family for eleven years.\n\nThat is not a metaphor. A family with a debt in it is a different organism from a family without one. The man who lent has a permanent seat at the table. The man who borrowed has a permanent obligation to be agreeable. The wives know exactly what has happened and never mention it, and the children learn the whole structure without being told a word.\n\nA bank would have been kinder, and that is the sentence that surprises people. A *lender* with a contract wants the money and nothing else. He does not want your opinion, your loyalty, or your vote on where the family goes for the summer. He wants his instalments, and when he has them, he is finished. The family *surety* wants the instalments and the deference, and the deference is the part that has no end date.\n\nThe *kinship* system is not irrational. It exists because the bank would not lend, and it works because the enforcement is social rather than legal, and it is cheaper and faster than any court. The interest rate is not money; it is the understanding that you will be available when it is their turn. That is a real currency and it holds its value better than most.\n\nWhere it breaks is at scale. A loan of a few thousand is a family matter. A loan for a flat, a shop, a *dowry*, a medical operation, is a different animal, and the social enforcement that works for small sums becomes something closer to *bribery* when the sums are large: people begin to trade their vote in family decisions for relief on the interest, and the family stops being a family and becomes a small parliament with a very bad constitution.\n\nThere is a *fragility* in this that nobody sees from outside. A family with a large internal debt cannot survive a death, a divorce or a disagreement, because every one of those events is also a renegotiation. I have watched a family split over a sum that would not buy a car, and the split was not about the money. It was about who had been made to feel small at the table for nine years.\n\nWhat changed everything, in the end, was the mobile phone. The informal lending apps arrived about six years ago, and they charge rates that would make a *loan shark* blush, and they are used by exactly the people who used to ask their brothers. It is a disaster and it is also a liberation, and the young men I know describe it in precisely those terms: it costs a fortune, and nobody has to be grateful.\n\nI asked my uncle once whether he would do it again. He said he would, and then he was quiet, and then he said the thing that I think is the whole of this subject: that he had paid back every pound, and that he was still paying.\n\nThe weddings in that family are still large, and I have understood that they are not extravagance. They are the visible proof that the family can still carry its obligations, and the proof matters more in a year when three cousins have borrowed than in a year when nobody has. A man who cannot pay for a wedding has to explain himself to people who will not ask, and the explaining is the expensive part.",
+   "vocab": [
+    {
+     "word": "lender",
+     "mark": "lender",
+     "ipa": "/ˈlendə/",
+     "def": "a person or bank that gives money to borrow",
+     "audio": "c1-d364-w-lender.mp3"
+    },
+    {
+     "word": "surety",
+     "mark": "surety",
+     "ipa": "/ˈʃʊərəti/",
+     "def": "a promise to be responsible for someone else's debt",
+     "audio": "c1-d364-w-surety.mp3"
+    },
+    {
+     "word": "kinship",
+     "mark": "kinship",
+     "ipa": "/ˈkɪnʃɪp/",
+     "def": "the relationship between members of a family",
+     "audio": "c1-d364-w-kinship.mp3"
+    },
+    {
+     "word": "dowry",
+     "mark": "dowry",
+     "ipa": "/ˈdaʊri/",
+     "def": "money or goods brought into a marriage",
+     "audio": "c1-d364-w-dowry.mp3"
+    },
+    {
+     "word": "bribery",
+     "mark": "bribery",
+     "ipa": "/ˈbraɪbəri/",
+     "def": "the act of paying someone to act wrongly",
+     "audio": "c1-d364-w-bribery.mp3"
+    },
+    {
+     "word": "fragility",
+     "mark": "fragility",
+     "ipa": "/frəˈdʒɪləti/",
+     "def": "the state of being easily broken or harmed",
+     "audio": "c1-d364-w-fragility.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long did the debt change the shape of the family?",
+     "options": [
+      "Eleven years",
+      "Four days",
+      "Nine years",
+      "Two years"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why does the writer say a bank would have been kinder?",
+     "options": [
+      "Its interest rate is lower",
+      "It gives longer to repay",
+      "It does not ask questions",
+      "It wants only the money, not deference as well"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What is the interest on a family loan, according to the writer?",
+     "options": [
+      "A fixed monthly payment",
+      "A share of the business",
+      "Being available when it is their turn",
+      "Nothing at all"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happened when the sums became large?",
+     "options": [
+      "The family stopped lending",
+      "People traded their vote in family decisions for relief on the interest",
+      "The bank took over",
+      "Everyone signed a contract"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does the uncle mean by saying he paid back every pound and is still paying?",
+     "options": [
+      "The social obligation outlasted the money",
+      "He owes interest",
+      "He borrowed again",
+      "The bank charges fees"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 610
+  },
+  {
+   "id": "c1-d365",
+   "day": 365,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Middle Class and Its Margins",
+   "titleAr": "هوامش الطبقة الوسطى",
+   "canDo": "تتكلم عن هوامش الطبقة الوسطى.",
+   "audio": "c1-d365-story.mp3",
+   "passage": "The middle class is not a level of income. It is a set of expenses that you cannot stop paying without becoming somebody else, and the margin between the two is where most of the anxiety of my generation lives.\n\nA man can earn what his father earned, in real terms, and be far less secure, because the shape of the expenses has changed. His father had a flat with a rent that was fixed by a law, a school that cost nothing, a clinic that cost nothing, and one holiday a year that was a bus to the coast. He has a mortgage, a school fee, a health insurance premium and a phone, and three of those four are contracts he cannot break without a penalty.\n\nThat is what *respectability* costs. It is not vanity. It is a set of *aspirations* that have been converted into fixed monthly outgoings, and once they are fixed they are no longer aspirations, they are obligations with a due date. The private school is not a luxury in a country where the state school is a lottery. The car is not a status symbol in a city with no bus. The insurance is not a *pretence* of security; it is the only thing standing between a family and a hospital bill that could take the flat.\n\nThe *veneer* is the part that people outside the class find funny and people inside it find exhausting. Everything looks fine. The flat is furnished, the children are clean, the car is washed. What is not visible is that the margin is two months wide, and that any of four events, all of them ordinary, would remove it: a job loss, a divorce, a serious illness, a rent increase.\n\nMy father's generation had a word for people who lived like this and it was not a compliment. They called them *genteel*, which meant keeping up appearances on money that did not support them. I used to agree. Now I think that word described a survival strategy in a country where your credit, your marriage prospects and your children's school places are all decided by how you look, and looking right was a form of capital that paid a real return.\n\nThe *emulation* has got worse, and the phone is the reason. Fifty years ago a family compared itself to its street. Now it compares itself to a curated version of the entire country, and the comparison is made every morning before anybody has had breakfast. The aspiration is not the problem. The problem is the *scale* of the reference group, which has gone from forty households to four million.\n\nWhat I notice in my own life is that the anxiety is not about money. It is about the margin, and the margin is a number that nobody can ever quite name. If you ask a man in this class how much he would need to feel safe, he will give you a figure, and if he gets it he will give you a bigger figure within two years, and this is not greed, it is the arithmetic of fixed costs rising faster than the confidence that you can carry them.\n\nI do not have a solution and I distrust anyone selling one. What I have is a piece of advice that has been useful to exactly one person, which is myself: write down the four things that would have to happen for the margin to disappear, and then look at how many of them are already half-happened. Most of us are not one disaster away from the edge. We are one ordinary year away, and knowing which year is the whole of the trick.",
+   "vocab": [
+    {
+     "word": "respectability",
+     "mark": "respectability",
+     "ipa": "/rɪˌspektəˈbɪləti/",
+     "def": "the quality of being seen as proper and decent",
+     "audio": "c1-d365-w-respectability.mp3"
+    },
+    {
+     "word": "aspiration",
+     "mark": "aspirations",
+     "ipa": "/ˌæspəˈreɪʃn/",
+     "def": "a strong hope of achieving something",
+     "audio": "c1-d365-w-aspiration.mp3"
+    },
+    {
+     "word": "pretence",
+     "mark": "pretence",
+     "ipa": "/prɪˈtens/",
+     "def": "a false appearance put on to hide the truth",
+     "audio": "c1-d365-w-pretence.mp3"
+    },
+    {
+     "word": "veneer",
+     "mark": "veneer",
+     "ipa": "/vəˈnɪə/",
+     "def": "a thin surface that hides what is underneath",
+     "audio": "c1-d365-w-veneer.mp3"
+    },
+    {
+     "word": "genteel",
+     "mark": "genteel",
+     "ipa": "/dʒenˈtiːl/",
+     "def": "polite and refined, often pretending to higher status",
+     "audio": "c1-d365-w-genteel.mp3"
+    },
+    {
+     "word": "emulation",
+     "mark": "emulation",
+     "ipa": "/ˌemjuˈleɪʃn/",
+     "def": "the effort to equal or copy others",
+     "audio": "c1-d365-w-emulation.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the writer say the middle class is?",
+     "options": [
+      "A level of income",
+      "A set of expenses you cannot stop paying without becoming somebody else",
+      "A type of education",
+      "A political party"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which of the father's costs was fixed by law?",
+     "options": [
+      "The rent",
+      "The school fee",
+      "The insurance",
+      "The phone"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How wide is the margin for many families?",
+     "options": [
+      "Two years",
+      "Six weeks",
+      "Ten years",
+      "Two months"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What has made emulation worse?",
+     "options": [
+      "The cost of schools",
+      "The rent laws",
+      "The phone and the size of the reference group",
+      "The banks"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does the writer say the anxiety is really about?",
+     "options": [
+      "The mortgage rate",
+      "The margin, not the money",
+      "The school fees",
+      "The neighbours"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 618
   }
  ]
 }
