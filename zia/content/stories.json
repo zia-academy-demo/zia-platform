@@ -16437,55 +16437,54 @@
    "day": 144,
    "level": "A2",
    "audience": "ما بعد المبتدئ",
-   "theme": "مكان جديد",
    "theme_key": "settling",
    "title": "A City That Never Asked My Name",
    "titleAr": "مدينة عمّرت ما سألت عن اسمي",
    "canDo": "تتكلم عن إحساسك في مدينة جديدة.",
-   "audio": "a2-d144-story.mp3",
-   "passage": "I lived in that city for eight months, and in eight months almost nobody asked my name.\n\nAt the bakery I was \"the man with the bread\". At the pharmacy I was \"the one who comes on Thursdays\". At the building I was \"third floor, the *alone* one\". I was *anonymous*, and for the first month it was terrible, and then it was a kind of *freedom*.\n\nNobody knew my father, or my school, or what my family thinks about anything. I could be quiet for a whole day and nobody would ask if something was wrong. In my own city, quiet is a message. Here, quiet is nothing.\n\nBut there is a price. When I was ill for four days, nobody knocked. When I got good news, I told the wall. I was *invisible* in a way that is comfortable in the morning and heavy at night, and I learned to call my mother every two days, which I had never done before.\n\nI do not live there now. I do not miss being *nowhere*. But I miss that year, because it taught me that I can be a person without a story, for a while.",
+   "audio": "a2-d144-story-rw9-us.mp3",
+   "passage": "I lived in that city for eight months, and almost nobody asked my name.\n\nAt the bakery I was \"the man with the bread\", at the pharmacy \"the one who comes on Thursdays\", and at the building \"third floor, the *alone* one\". I was *anonymous*, and for the first month it was terrible, and then it was a kind of *freedom*.\n\nNobody knew my father, my school, or what my family thinks about anything. I could be quiet all day and nobody would ask if something was wrong. In my own city, quiet is a message. Here, quiet is nothing.\n\nBut there is a price. When I was ill for four days, nobody knocked, and when I got good news I told the wall. I learned to call my mother every two days, which I had never done before.\n\nIn a new city now, in the first month, I learn one name in the building, one in the shop, one at work. I put one neighbor's number in my phone and say my name slowly; nobody knocks on a nameless door. The city does not ask, and that is still a *freedom*. But nobody is *invisible* by accident: you become *nowhere* one closed door at a time, and a name is *comfortable* in a way silence is not.",
    "vocab": [
     {
      "word": "alone",
      "mark": "alone",
      "ipa": "/əˈləʊn/",
      "def": "with nobody else",
-     "audio": "a2-d144-w-alone.mp3"
+     "audio": "a2-d144-w-alone-rw9-us.mp3"
     },
     {
      "word": "anonymous",
      "mark": "anonymous",
      "ipa": "/əˈnɒnɪməs/",
      "def": "with no name known by people",
-     "audio": "a2-d144-w-anonymous.mp3"
+     "audio": "a2-d144-w-anonymous-rw9-us.mp3"
     },
     {
      "word": "freedom",
      "mark": "freedom",
      "ipa": "/ˈfriːdəm/",
      "def": "the right to do what you want",
-     "audio": "a2-d144-w-freedom.mp3"
+     "audio": "a2-d144-w-freedom-rw9-us.mp3"
     },
     {
      "word": "invisible",
      "mark": "invisible",
      "ipa": "/ɪnˈvɪzəbl/",
      "def": "not seen or noticed by people",
-     "audio": "a2-d144-w-invisible.mp3"
+     "audio": "a2-d144-w-invisible-rw9-us.mp3"
     },
     {
      "word": "nowhere",
      "mark": "nowhere",
      "ipa": "/ˈnəʊweə(r)/",
      "def": "in no place",
-     "audio": "a2-d144-w-nowhere.mp3"
+     "audio": "a2-d144-w-nowhere-rw9-us.mp3"
     },
     {
      "word": "comfortable",
      "mark": "comfortable",
      "ipa": "/ˈkʌmftəbl/",
      "def": "pleasant and easy, with no problem",
-     "audio": "a2-d144-w-comfortable.mp3"
+     "audio": "a2-d144-w-comfortable-rw9-us.mp3"
     }
    ],
    "quiz": [
@@ -16522,7 +16521,7 @@
     {
      "q": "What did he do when he was ill?",
      "options": [
-      "The neighbors helped",
+      "The neighbours helped",
       "Nobody knocked",
       "He went to hospital",
       "He called his mother"
@@ -16540,7 +16539,8 @@
      "answer": 0
     }
    ],
-   "words": 197
+   "words": 218,
+   "theme": "مكان جديد"
   },
   {
    "id": "a2-d145",
@@ -19187,55 +19187,54 @@
    "day": 169,
    "level": "A2",
    "audience": "ما بعد المبتدئ",
-   "theme": "الفلوس",
    "theme_key": "economics",
    "title": "The Price of a Kilo of Meat",
    "titleAr": "سعر كيلو اللحمة",
    "canDo": "تسأل وتجاوب عن أسعار اللحمة والخضار.",
-   "audio": "a2-d169-story-us.mp3",
-   "passage": "The *butcher* raised the price of *meat* by twenty pounds in one week, and my mother stopped buying it on the same day.\n\n\"Why?\" I asked him.\n\n\"The animal is dearer,\" he said. \"And the *fat* is less this year, so I must cut more away, and what I cut I cannot sell.\"\n\nHe showed me a *bone* on the table and said, \"People want meat with no bone and no fat. But the animal is bone and fat and meat. If I sell only the good part, the rest stays with me.\"\n\nMy mother bought *chicken* instead, which was cheaper, and made a soup with the bones, and told me that her mother did the same in 1992.\n\n\"The price is not the problem,\" she said. \"The problem is that we forget how to cook the cheap parts. Your generation buys the expensive piece and leaves the flavor in the shop.\"\n\nShe is right. The soup was better than the meat. That night I understood that the price of meat is also the price of knowing how to cook. Cheap food is not a shame. It is a skill.",
+   "audio": "a2-d169-story-rw9-us.mp3",
+   "passage": "The *butcher* raised the price of *meat* by twenty pounds in one week, and my mother stopped buying it on the same day.\n\n\"Why?\" I asked him.\n\n\"The animal is dearer,\" he said. \"And the *fat* is less this year, so I must cut more away, and what I cut I cannot sell.\"\n\nHe showed me a *bone* on the table and said, \"People want meat with no bone and no fat. But the animal is bone and fat and meat. If I sell only the good part, the rest stays with me.\"\n\nMy mother bought *chicken* instead, which was cheaper, and made a soup with the bones, and told me that her mother did the same in 1992.\n\n\"The price is not the problem,\" she said. \"The problem is that we forget how to cook the cheap parts. Your generation buys the expensive piece and leaves the flavor in the shop.\"\n\nOn Saturday I asked the *butcher* a different question: not the price of *meat*, but the price of each cut. He wrote four numbers on a paper. The shank was half the fillet, it makes the better soup, and the *flavor* comes from the *bone* he gives away. The same animal has four prices, and nobody offers you the cheap one unless you ask.",
    "vocab": [
     {
      "word": "butcher",
      "mark": "butcher",
      "ipa": "/ˈbʊtʃə(r)/",
      "def": "the person who cuts and sells meat",
-     "audio": "a2-d169-w-butcher-us.mp3"
+     "audio": "a2-d169-w-butcher-rw9-us.mp3"
     },
     {
      "word": "meat",
      "mark": "meat",
      "ipa": "/miːt/",
      "def": "the flesh of an animal used as food",
-     "audio": "a2-d169-w-meat-us.mp3"
+     "audio": "a2-d169-w-meat-rw9-us.mp3"
     },
     {
      "word": "fat",
      "mark": "fat",
      "ipa": "/fæt/",
      "def": "the soft white part of meat",
-     "audio": "a2-d169-w-fat-us.mp3"
+     "audio": "a2-d169-w-fat-rw9-us.mp3"
     },
     {
      "word": "bone",
      "mark": "bone",
      "ipa": "/bəʊn/",
      "def": "the hard white part inside an animal",
-     "audio": "a2-d169-w-bone-us.mp3"
+     "audio": "a2-d169-w-bone-rw9-us.mp3"
     },
     {
      "word": "chicken",
      "mark": "chicken",
      "ipa": "/ˈtʃɪkɪn/",
      "def": "the bird people keep for eggs and meat",
-     "audio": "a2-d169-w-chicken-us.mp3"
+     "audio": "a2-d169-w-chicken-rw9-us.mp3"
     },
     {
      "word": "flavor",
      "mark": "flavor",
      "ipa": "/ˈfleɪvə(r)/",
      "def": "the taste of food",
-     "audio": "a2-d169-w-flavour-us.mp3"
+     "audio": "a2-d169-w-flavor-rw9-us.mp3"
     }
    ],
    "quiz": [
@@ -19280,7 +19279,7 @@
      "answer": 2
     },
     {
-     "q": "In the story, what is \"flavor\"?",
+     "q": "In the story, what is \"flavour\"?",
      "options": [
       "The price of meat",
       "The taste of food",
@@ -19290,7 +19289,8 @@
      "answer": 1
     }
    ],
-   "words": 199
+   "words": 216,
+   "theme": "الفلوس"
   },
   {
    "id": "a2-d170",
@@ -20617,55 +20617,54 @@
    "day": 182,
    "level": "A2",
    "audience": "ما بعد المبتدئ",
-   "theme": "الفلوس",
    "theme_key": "economics",
    "title": "The Year Everything Cost More",
    "titleAr": "السنة اللي كل حاجة غليت فيها",
    "canDo": "تحكي سنة غلي فيها كل حاجة.",
-   "audio": "a2-d182-story.mp3",
-   "passage": "In that year the bread *shrank*, the *packet* of tea got lighter, and the price of both went up. Nobody changed the label. They changed the size.\n\nMy mother *noticed* in March, when the same *packet* made fewer cups. She wrote it on the back of an envelope: 250 grams, then 200, then 180. Same paper, same color, same price.\n\nWe learned to *substitute*. Chicken for meat, lentils for chicken, and the *squeeze* in the middle of the month became a normal part of life. My father took his lunch to work, which he had never done, and my sister stopped the piano lessons.\n\nPeople *cope* in silence. Nobody makes a speech about the packet of tea. They just buy the smaller one and say nothing at the shop, and then at home they say something, and the something is usually a joke.\n\nThat year my mother's envelope became a small book. She still has it. When I say prices are high, she opens it and reads me a number from 2016, and we both laugh, and then we are quiet. In the same year my father learned to cook lentils, and he is still proud of it, and it is the only good thing I can say about that year.",
+   "audio": "a2-d182-story-rw9-us.mp3",
+   "passage": "In that year the bread *shrank*, the *packet* of tea got lighter, and the price of both went up. Nobody changed the label. They changed the size.\n\nMy mother *noticed* in March, when the same *packet* made fewer cups. She wrote it on the back of an envelope: 250 grams, then 200, then 180. Same paper, same color, same price.\n\nWe learned to *substitute*. Chicken for meat, lentils for chicken, and the *squeeze* in the middle of the month became a normal part of life. My father took his lunch to work, which he had never done, and my sister stopped the piano lessons.\n\nPeople *cope* in silence. Nobody makes a speech about the packet of tea. They just buy the smaller one and say nothing at the shop, and then at home they say something, and the something is usually a joke.\n\nThat year my mother stopped buying by the packet and started buying by the weight. She divided the price by the grams, every time, and wrote the number and the date in her book. Some months the big packet was cheaper and some months it was not. That is the whole method: a weight, a price, and a date on the same line.",
    "vocab": [
     {
      "word": "shrank",
      "mark": "shrank",
      "ipa": "/ʃræŋk/",
      "def": "became smaller",
-     "audio": "a2-d182-w-shrank.mp3"
+     "audio": "a2-d182-w-shrank-rw9-us.mp3"
     },
     {
      "word": "packet",
      "mark": "packet",
      "ipa": "/ˈpækɪt/",
      "def": "the small paper or plastic bag goods are sold in",
-     "audio": "a2-d182-w-packet.mp3"
+     "audio": "a2-d182-w-packet-rw9-us.mp3"
     },
     {
      "word": "substitute",
      "mark": "substitute",
      "ipa": "/ˈsʌbstɪtjuːt/",
      "def": "to use one thing instead of another",
-     "audio": "a2-d182-w-substitute.mp3"
+     "audio": "a2-d182-w-substitute-rw9-us.mp3"
     },
     {
      "word": "squeeze",
      "mark": "squeeze",
      "ipa": "/skwiːz/",
      "def": "a time when money is tight",
-     "audio": "a2-d182-w-squeeze.mp3"
+     "audio": "a2-d182-w-squeeze-rw9-us.mp3"
     },
     {
      "word": "cope",
      "mark": "cope",
      "ipa": "/kəʊp/",
      "def": "to manage a difficult situation",
-     "audio": "a2-d182-w-cope.mp3"
+     "audio": "a2-d182-w-cope-rw9-us.mp3"
     },
     {
      "word": "noticed",
      "mark": "noticed",
      "ipa": "/ˈnəʊtɪst/",
      "def": "saw or became aware of",
-     "audio": "a2-d182-w-noticed.mp3"
+     "audio": "a2-d182-w-noticed-rw9-us.mp3"
     }
    ],
    "quiz": [
@@ -20720,7 +20719,8 @@
      "answer": 2
     }
    ],
-   "words": 211
+   "words": 206,
+   "theme": "الفلوس"
   },
   {
    "id": "a2-d183",
