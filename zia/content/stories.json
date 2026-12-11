@@ -30635,15 +30635,15 @@
    "title": "Twenty Minutes Before the Shutter",
    "titleAr": "عشرين دقيقة قبل ما يفتح",
    "canDo": "تعمل روتين بسيط قبل الشغل وبعده عشان تفصل بين البيت والشغل.",
-   "audio": "c1-d325-story-rw23-us.mp3",
-   "passage": "Hassan has opened the workshop at ten to seven for nineteen years, and the first twenty minutes are not work. The kettle goes on. The tools come off the wall one at a time and go back in the same order. He sweeps the floor he swept the night before. Only then does he lift the shutter and let the day in.\n\nHis new *apprentice*, a boy of nineteen called Rami, thought this was a waste of a quarter of an hour and said so. Hassan did not argue. He asked him one question: \"What do you do in the twenty minutes before you go home?\"\n\nRami said he watched something on his phone.\n\n\"And how long does it take you to stop thinking about the car you could not fix?\"\n\nThe boy understood the question, which is not the same as understanding the answer. Hassan explained it anyway. He said the morning *ritual* is not about the workshop; it is a door between the man who sleeps and the man who works, and if there is no door, the two of them arrive together and neither does a good job. The evening one is the same door, used the other way.\n\nThey wrote the morning on a card: kettle, tools, floor, shutter. Four steps, twenty minutes, no phone. Then the evening, which Hassan had never written down: sweep, count the day's money, write what is unfinished on a *note pad* and close the book on it, and say one sentence to whoever is in the workshop, even if it is only the boy.\n\nThe *note pad* turned out to be the important part. Everything unfinished goes on it, and nothing on it is allowed to follow him home. If a customer's car is waiting for a part, the pad says so, and the pad holds it until morning. Hassan says the pad is the cheapest tool in the workshop and the one he would take with him if the place caught fire.\n\nThe *night shift* question came up in the winter, when a hospital fleet asked him to work until eleven. He tried it for three weeks and the ritual fell apart, and he noticed what he lost: not the sleep, but the twenty minutes at each end. He renegotiated the contract to finish at nine and started at eight, which cost him two hours of business a week and gave him back the *wind down*, and he says it was the best trade he ever made.\n\n\"People think a ritual is superstition,\" he told me. \"It is a *guardrail*. It keeps you from driving off the road on the days you are tired, and the tired days are the ones that decide what kind of work you do.\"\n\nOne morning in March the ritual failed. A van was waiting at the shutter at seven with a gearbox job that had to be finished by noon, and Hassan went straight to it, and by eleven he had made two mistakes he would not have made at nine, and by one o'clock he had lost his temper with a customer who had done nothing wrong. He closed the workshop for an hour, did the four steps in the middle of the day, and started again. He told me that hour cost him eighty pounds and saved him a customer of nine years.\n\nRami now has his own card. It has five steps, not four, because he is nineteen and needs one more. Hassan has never asked what the fifth is, and he says that is also part of the teaching.",
+   "audio": "c1-d325-story-rw24-us.mp3",
+   "passage": "Hassan has opened the workshop at ten to seven for nineteen years, and the first twenty minutes are not work. The kettle goes on. The tools come off the wall one at a time and go back in the same order. He sweeps the floor he swept the night before. Only then does he lift the shutter and let the day in.\n\nHis new *apprentice*, a boy of nineteen called Rami, thought this was a waste of a quarter of an hour and said so. Hassan did not argue. He asked him one question: \"What do you do in the twenty minutes before you go home?\"\n\nRami said he watched something on his phone.\n\n\"And how long does it take you to stop thinking about the car you could not fix?\"\n\nThe boy understood the question, which is not the same as understanding the answer. Hassan explained it anyway. He said the morning *ritual* is not about the workshop; it is a door between the man who sleeps and the man who works, and if there is no door, the two of them arrive together and neither does a good job. The evening one is the same door, used the other way.\n\nThey wrote the morning on a card: kettle, tools, floor, shutter. Four steps, twenty minutes, no phone. Then the evening, which Hassan had never written down: sweep, count the day's money, write what is unfinished on a *notepad* and close the book on it, and say one sentence to whoever is in the workshop, even if it is only the boy.\n\nThe *notepad* turned out to be the important part. Everything unfinished goes on it, and nothing on it is allowed to follow him home. If a customer's car is waiting for a part, the pad says so, and the pad holds it until morning. Hassan says the pad is the cheapest tool in the workshop and the one he would take with him if the place caught fire.\n\nThe *night shift* question came up in the winter, when a hospital fleet asked him to work until eleven. He tried it for three weeks and the ritual fell apart, and he noticed what he lost: not the sleep, but the twenty minutes at each end. He renegotiated the contract to finish at nine and started at eight, which cost him two hours of business a week and gave him back the *wind down*, and he says it was the best trade he ever made.\n\n\"People think a ritual is superstition,\" he told me. \"It is a *guardrail*. It keeps you from driving off the road on the days you are tired, and the tired days are the ones that decide what kind of work you do.\"\n\nOne morning in March the ritual failed. A van was waiting at the shutter at seven with a gearbox job that had to be finished by noon, and Hassan went straight to it, and by eleven he had made two mistakes he would not have made at nine, and by one o'clock he had lost his temper with a customer who had done nothing wrong. He closed the workshop for an hour, did the four steps in the middle of the day, and started again. He told me that hour cost him eighty pounds and saved him a customer of nine years.\n\nRami now has his own card. It has five steps, not four, because he is nineteen and needs one more. Hassan has never asked what the fifth is, and he says that is also part of the teaching.",
    "vocab": [
     {
-     "word": "note pad",
-     "mark": "note pad",
-     "ipa": "/noʊt pæd/",
+     "word": "notepad",
+     "mark": "notepad",
+     "ipa": "/ˈnoʊtpæd/",
      "def": "a small book for writing things down",
-     "audio": "c1-d325-w-note-pad-rw23-us.mp3"
+     "audio": "c1-d325-w-notepad-rw24-us.mp3"
     },
     {
      "word": "night shift",
@@ -30733,7 +30733,7 @@
      "answer": 0
     }
    ],
-   "words": 600
+   "words": 598
   },
   {
    "id": "c1-d326",
@@ -34149,111 +34149,111 @@
    "id": "c1-d347",
    "day": 347,
    "level": "C1",
-   "audience": "متقدم",
+   "audience": "متقدم جدًا",
    "theme": "مكان جديد",
    "theme_key": "settling",
    "title": "The Second Country",
    "titleAr": "البلد التاني",
-   "canDo": "تحكي البلد التاني وإحساسك فيه.",
-   "audio": "c1-d347-story.mp3",
-   "passage": "The second country is not the one you move to. It is the one you build inside yourself afterwards, out of the pieces of the first one that turned out to be useful and the pieces of the new one that turned out to be true.\n\nI noticed it first in an argument. I was being told, by a man in an office, that a form would take three weeks, and I heard myself say something that was not in my original *pedigree*: I said that three weeks was fine. In the country I grew up in, three weeks meant six months and you argued now or you waited forever. In the country I live in, three weeks meant three weeks, and arguing would have cost me an afternoon and a reputation for being difficult.\n\nThe *integrity* of that sentence was not obvious to me at the time. I had learned a rule about a place and I was applying it correctly, which is a different thing from believing it. It took another two years before the sentence came out without my noticing that I was saying it.\n\nWhat the second country is made of is mostly small *painstaking* adjustments of this kind. You learn that a complaint is expected and silence is read as agreement. You learn that a deadline is a promise and not a direction. You learn that being twenty minutes early is normal and that the man who arrives exactly on time is being slightly rude.\n\nThere is a *testimonial* element to all of this that nobody mentions. People who have been here longer than you will decide, at some point, whether you are one of them, and the *decency* of that decision has almost nothing to do with your passport. It has to do with whether you keep the noise down, whether your children are polite at the school gate, whether you are the kind of neighbor who takes a parcel in.\n\nWhat I lost, and I am not sentimental about it, is a certain *dawdling* quality of time. At home, a day could be rearranged at eleven o'clock and nobody thought less of you. Here, a day is a set of commitments, and rearranging one is a small event with a cost. I am more reliable now and less available, and I have not decided which of those is the better man.\n\nThe strangest part of the second country is that it has no flag. You cannot describe it to the people at home because it sounds like a list of habits. You cannot describe it to the people here because it sounds like a complaint. It exists in a language that is neither of your two languages, and the only people who speak it are the ones who have also built one.\n\nMy daughter will not have a second country. She will have one, and it will be this one, and she will find my version of it eccentric in the way that children find their parents eccentric. That is the correct order of things, and it is also, if I am honest, the small grief at the middle of this whole enterprise.\n\nI have a friend who never built a second country and went home after nine years, and he is not unhappy, and he is not the same man who left. He says the hardest part of going back was that the country had kept a version of him on file and was expecting that version to walk off the plane. I think about his sentence more than I think about most books. It is why I have stopped advising anybody on whether to stay or to return, because both of those decisions are made by a person who will not exist in five years.",
+   "canDo": "تبني روتين ومعارف صغيرة في مكان جديد بدل ما تستنى البلد ترحب بيك.",
+   "audio": "c1-d347-story-rw24-us.mp3",
+   "passage": "My father has lived in Germany for thirty-one years and he still says \"we\" about a country he left in 1993. He has a German pension, a German passport for his children, and a small room in my apartment that he calls his office and that is really a chair and a shelf. He is not homesick. Homesickness is a word for people who intend to go back.\n\nWhat he has instead is a second country, and it took me years to understand that it is not a place. It is a set of habits he built in the first ten years, out of things he could control: the way he keeps his papers, the way he answers the phone, the two friends he telephones every Friday, the route he walks on Sunday that has nothing in it worth seeing.\n\nI used to find this sad. Then I moved, and I built one myself without noticing, and now I can describe the parts.\n\nThe first part is a *routine* that does not depend on anybody else. Not a social life, a routine: the same bakery on Saturday, the same walk, the same hour for the accounts. When everything else is new, a routine is the only furniture you can put in a room you did not choose.\n\nHe also keeps his papers in a way that used to annoy me and that I now copy. Every document has a place, every place has a label, and once a year, in January, he sits at the kitchen table for an afternoon and throws away what has expired. He says a man who cannot find his own papers is a man who will be treated as if he has none, and he says it as a fact about offices rather than a fact about himself.\n\nThe second part is two or three people who knew you before you became careful. My father's two friends are from his village and they have nothing in common with his life here, and that is the point: they do not need the version of him that works.\n\nThe third part is a place you give something to. He repairs the door of the *association* on the corner, badly, once a year, and they let him, and that is the entire basis of his *belonging* in that neighborhood, and it took him eleven years to be asked.\n\nI asked him once whether he would move back. He said he would not, and then he said something that I have written down: \"A man needs one country to bury him and two to keep him interested.\" He said it in Arabic, with a German word in the middle, and he did not notice.\n\nThere is a fourth part, and it is the one nobody talks about: a language you are allowed to be boring in. My father's German is not good. It is, however, good enough to argue about a bill, and that is the level at which a place stops being a hotel. He says the day the woman at the bank stopped explaining things to him slowly was the day he stopped being a guest, and he is not sentimental about it; he is accurate.\n\nMy own second country is smaller than his. It has a bakery, a woman who cuts my hair and remembers my mother's illness, a football team I watch for reasons I cannot defend, and a *standing order* to a dentist I have seen twice. None of it is deep. All of it is *familiar*, and familiarity is what a second country is made of.\n\nThe mistake people make is waiting for the new place to *welcome* them. It does not. It has no idea who you are. What happens instead is that you give something small, badly, to a place that did not ask, and one day somebody asks you again next year, and that is the whole ceremony.",
    "vocab": [
     {
-     "word": "pedigree",
-     "mark": "pedigree",
-     "ipa": "/ˈpedɪɡriː/",
-     "def": "the background you come from",
-     "audio": "c1-d347-w-pedigree.mp3"
+     "word": "routine",
+     "mark": "routine",
+     "ipa": "/ruːˈtiːn/",
+     "def": "the same set of actions done at the same times",
+     "audio": "c1-d347-w-routine-rw24-us.mp3"
     },
     {
-     "word": "integrity",
-     "mark": "integrity",
-     "ipa": "/ɪnˈteɡrəti/",
-     "def": "the quality of being honest and consistent",
-     "audio": "c1-d347-w-integrity.mp3"
+     "word": "association",
+     "mark": "association",
+     "ipa": "/əˌsoʊsiˈeɪʃn/",
+     "def": "an organized group of people with a shared purpose",
+     "audio": "c1-d347-w-association-rw24-us.mp3"
     },
     {
-     "word": "painstaking",
-     "mark": "painstaking",
-     "ipa": "/ˈpeɪnzteɪkɪŋ/",
-     "def": "done with great care and attention",
-     "audio": "c1-d347-w-painstaking.mp3"
+     "word": "belonging",
+     "mark": "belonging",
+     "ipa": "/bɪˈlɔːŋɪŋ/",
+     "def": "the feeling of being accepted as part of something",
+     "audio": "c1-d347-w-belonging-rw24-us.mp3"
     },
     {
-     "word": "testimonial",
-     "mark": "testimonial",
-     "ipa": "/ˌtestɪˈməʊniəl/",
-     "def": "a statement describing someone's qualities",
-     "audio": "c1-d347-w-testimonial.mp3"
+     "word": "standing order",
+     "mark": "standing order",
+     "ipa": "/ˈstændɪŋ ˈɔːrdər/",
+     "def": "a regular payment your bank makes for you",
+     "audio": "c1-d347-w-standing-order-rw24-us.mp3"
     },
     {
-     "word": "decency",
-     "mark": "decency",
-     "ipa": "/ˈdiːsnsi/",
-     "def": "behavior that is honest and morally good",
-     "audio": "c1-d347-w-decency.mp3"
+     "word": "familiar",
+     "mark": "familiar",
+     "ipa": "/fəˈmɪliər/",
+     "def": "known to you from before, and therefore comfortable",
+     "audio": "c1-d347-w-familiar-rw24-us.mp3"
     },
     {
-     "word": "dawdling",
-     "mark": "dawdling",
-     "ipa": "/ˈdɔːdlɪŋ/",
-     "def": "wasting time by moving or acting slowly",
-     "audio": "c1-d347-w-dawdling.mp3"
+     "word": "welcome",
+     "mark": "welcome",
+     "ipa": "/ˈwelkəm/",
+     "def": "to receive someone kindly when they arrive",
+     "audio": "c1-d347-w-welcome-rw24-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "What is the second country?",
+     "q": "How long has the father lived in Germany?",
      "options": [
-      "The country next to your own",
-      "A holiday home",
-      "Your parents' country",
-      "The one you build inside yourself after you move"
-     ],
-     "answer": 3
-    },
-    {
-     "q": "What did he say in the office argument?",
-     "options": [
-      "That he would complain",
-      "That he would come back tomorrow",
-      "That three weeks was fine",
-      "That the form was wrong"
-     ],
-     "answer": 2
-    },
-    {
-     "q": "What does the writer say a deadline is here?",
-     "options": [
-      "A direction",
-      "A promise",
-      "A suggestion",
-      "A formality"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "What did he lose in the move?",
-     "options": [
-      "The ability to rearrange a day without cost",
-      "His language",
-      "His family's respect",
-      "His profession"
+      "Thirty-one years",
+      "Thirteen years",
+      "Ten years",
+      "His whole life"
      ],
      "answer": 0
     },
     {
-     "q": "In the story, why can't the second country be described to anyone?",
+     "q": "Why does he still say \"we\" about his old country?",
      "options": [
-      "It has no name",
-      "It is a secret",
-      "It is too new",
-      "It sounds like a list of habits at home and a complaint here"
+      "He never intended it to be a place he went back to",
+      "He plans to return",
+      "He has forgotten German",
+      "He dislikes his children's passport"
      ],
-     "answer": 3
+     "answer": 0
+    },
+    {
+     "q": "What is the first part of a second country?",
+     "options": [
+      "A routine that does not depend on other people",
+      "A passport",
+      "A language certificate",
+      "A large circle of friends"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the father do for the association?",
+     "options": [
+      "Repaired their door badly once a year",
+      "Paid their rent",
+      "Ran their meetings",
+      "Cleaned their windows"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"standing order\"?",
+     "options": [
+      "A regular payment your bank makes for you",
+      "An order given by a manager",
+      "A rule in a club",
+      "A queue you stand in"
+     ],
+     "answer": 0
     }
    ],
-   "words": 634
+   "words": 658
   },
   {
    "id": "c1-d348",
@@ -35139,111 +35139,111 @@
    "id": "c1-d357",
    "day": 357,
    "level": "C1",
-   "audience": "متقدم",
+   "audience": "متقدم جدًا",
    "theme": "الفلوس",
    "theme_key": "economics",
-   "title": "The Last Loaf on El-Geish Street",
-   "titleAr": "آخر رغيف في شارع الجيش",
-   "canDo": "تحلل قصة فرن أخير في شارع.",
-   "audio": "c1-d357-story.mp3",
-   "passage": "The oven on El-Geish Street was built in 1968 and it made bread for four hundred families a day, and the day it went cold there was no ceremony, no photograph, and nobody from the ministry.\n\nBread in this country is a *staple*, and that word hides an entire economy. It means a thing that people will buy whatever happens, in whatever quantity, at whatever price the government has decided. That is a guarantee of demand, and a guarantee of demand sounds like the safest business in the world, and it is not, because a guaranteed price is also a capped price, and a capped price does not move when the flour does.\n\nThe owner, Abu Khaled, showed me his numbers in a notebook. He had been on the *breadline* for three years without saying so, which is a phrase I use deliberately, because he was the man keeping four hundred families off it and his own household was quietly sliding towards it.\n\nWhat killed the oven was not one thing. The flour went up twice, the diesel went up once, the rent was renegotiated by a landlord who had inherited the building and had no memory of the arrangement his father had made. And there was *profiteering* on the black market in flour, which is a polite way of saying that a man with a van could make more in an afternoon than Abu Khaled made in a week by selling to people who could not wait.\n\nHe was four months in *arrears* on the rent when he stopped. He did not stop because of the arrears. He stopped because the oven needed a part that came from a factory that had closed, and the man who could have made the part by hand had died, and Abu Khaled stood in the shop and did the arithmetic out loud and then sat down on a sack.\n\nThe *subsistence* arithmetic of a bakery is cruel in a way that a supermarket is not. A supermarket can lose a line; a bakery that loses its oven loses everything, because the whole value of the place is a single machine that must be hot at four in the morning. There is no half a bakery. That is why these places close suddenly, and why the neighborhood always says it came out of nowhere.\n\nWhat followed was not *eviction*, which is what the newspaper would have called it if there had been a newspaper. What followed was quieter: the building was sold, the oven was cut up for scrap, and the street got a phone shop, which is a business with no smell and no four o'clock in the morning and no reason for anybody to stand outside it and talk.\n\nI have thought about the economics of it for a year and the economics is simple and correct: the numbers did not work, and a business that does not work closes. What the numbers cannot hold is that four hundred families now buy bread from a van that comes at seven, and that the man who drove the van is the same man who was profiteering in flour, and that he is doing very well.\n\nAbu Khaled works in the phone shop now. He does not own it; he stands behind the counter eight hours a day and sells chargers and screen protectors, and he is good at it, and he told me that the strangest part is that nobody in the shop has ever asked him what he did before. I asked him whether he missed the oven. He said that he missed knowing, at four in the morning, that four hundred families were going to eat because of something he had done, and then he served a customer and did not come back to the subject.",
+   "title": "The Envelope Marked Month Fourteen",
+   "titleAr": "المظروف المكتوب عليه الشهر الرابع عشر",
+   "canDo": "تقرأ شروط الضمان قبل ما تدفع وتعرف امتى تأمن وامتى تحوش الفلوس بنفسك.",
+   "audio": "c1-d357-story-rw24-us.mp3",
+   "passage": "The machine was a coffee grinder and it cost 4,800 pounds, and the shop offered three years of *extended warranty* for 900 more, and Nour said no, and the man behind the counter looked at her as if she had refused a lift in the rain.\n\nHer husband wanted it. He is not a nervous man; he is a man who has been burned twice by machines that failed in the fourteenth month, and the second time the repair cost more than the machine. So they stood in the shop and argued quietly in front of the salesman, which is the worst place in the world to argue, because the salesman is paid to agree with whoever is losing.\n\nWhat settled it was a question Nour asked the salesman, and it was not a clever question. She asked him to read the *small print* of the extended warranty out loud. He did not want to. She waited. He read it, and in the fourth paragraph it said that the warranty covered mechanical failure but not wear, and that the decision about which one it was would be made by their own technician.\n\n\"So if it stops grinding in year two,\" Nour said, \"your man decides whether that is a *fault* or wear.\"\n\n\"Yes,\" the salesman said. \"But he is very fair.\"\n\nHer husband's second failure had been a washing machine that died in the fourteenth month, and the repair had cost 700 pounds, and the man who repaired it told him, without being asked, that the part had been badly made and that the same part was in half the machines in the building. That is the kind of sentence that turns a man into a warranty buyer for life.\n\nThey bought the machine without the warranty and put the 900 pounds into an envelope marked \"the fourteenth month\", which is what her mother had done with a washing machine in 2004, and which is a *sinking fund* with a domestic name.\n\nThe grinder stopped in month nineteen. The repair was 600 pounds, paid from the envelope, and the machine is still working four years later. The envelope also paid for a *replacement* kettle and half of a fridge, and it has never been empty since, because they put 200 pounds a month into it whether anything is broken or not.\n\nHer husband now does this with everything: the phone, the car, the service contract on the boiler. He asks one question before he signs anything, and it is the question his wife asked in the shop. What exactly does this cover, and who decides whether it is covered?\n\nThey also learned what the envelope does to a conversation. Before it existed, every broken thing was an argument about money in front of a machine. Now it is a withdrawal and a note in pencil, and the argument has moved to the first of the month, where it belongs, and where it takes four minutes and ends with a number.\n\nNour's rule is shorter, and she says it without any pleasure at all. \"Insurance is for things you cannot survive. A grinder is a thing you can survive. Put the money in the envelope and stop talking to the salesman.\"\n\nHer neighbour bought the warranty on the same machine on the same day, and used it once, in month two, for a fault that was covered, and it cost her nothing and she is still pleased. Nour says that is the honest version of the story and she does not pretend otherwise: the warranty is not a trick, it is a bet, and the shop is better at the bet than you are.\n\nThe envelope has a *balance* written on the front in pencil, updated on the first of the month, and it is the only financial document in the house that both of them can read at a glance from across the kitchen.",
    "vocab": [
     {
-     "word": "staple",
-     "mark": "staple",
-     "ipa": "/ˈsteɪpl/",
-     "def": "a basic food that people buy all the time",
-     "audio": "c1-d357-w-staple.mp3"
+     "word": "extended warranty",
+     "mark": "extended warranty",
+     "ipa": "/ɪkˈstendɪd ˈwɔːrənti/",
+     "def": "extra cover you pay for beyond the normal guarantee",
+     "audio": "c1-d357-w-extended-warranty-rw24-us.mp3"
     },
     {
-     "word": "breadline",
-     "mark": "breadline",
-     "ipa": "/ˈbredlaɪn/",
-     "def": "the level of income at which people have almost nothing",
-     "audio": "c1-d357-w-breadline.mp3"
+     "word": "small print",
+     "mark": "small print",
+     "ipa": "/smɔːl prɪnt/",
+     "def": "the details written in tiny letters in a contract",
+     "audio": "c1-d357-w-small-print-rw24-us.mp3"
     },
     {
-     "word": "profiteering",
-     "mark": "profiteering",
-     "ipa": "/ˌprɒfɪˈtɪərɪŋ/",
-     "def": "making unfair profit from other people's need",
-     "audio": "c1-d357-w-profiteering.mp3"
+     "word": "fault",
+     "mark": "fault",
+     "ipa": "/fɔːlt/",
+     "def": "a defect in a machine that was there from the start",
+     "audio": "c1-d357-w-fault-rw24-us.mp3"
     },
     {
-     "word": "arrears",
-     "mark": "arrears",
-     "ipa": "/əˈrɪəz/",
-     "def": "money that should have been paid earlier",
-     "audio": "c1-d357-w-arrears.mp3"
+     "word": "sinking fund",
+     "mark": "sinking fund",
+     "ipa": "/ˈsɪŋkɪŋ fʌnd/",
+     "def": "money you save a little at a time for a future cost",
+     "audio": "c1-d357-w-sinking-fund-rw24-us.mp3"
     },
     {
-     "word": "subsistence",
-     "mark": "subsistence",
-     "ipa": "/səbˈsɪstəns/",
-     "def": "the minimum needed to stay alive",
-     "audio": "c1-d357-w-subsistence.mp3"
+     "word": "replacement",
+     "mark": "replacement",
+     "ipa": "/rɪˈpleɪsmənt/",
+     "def": "a new one given or bought instead of the old",
+     "audio": "c1-d357-w-replacement-rw24-us.mp3"
     },
     {
-     "word": "eviction",
-     "mark": "eviction",
-     "ipa": "/ɪˈvɪkʃn/",
-     "def": "being forced to leave a place you rent",
-     "audio": "c1-d357-w-eviction.mp3"
+     "word": "balance",
+     "mark": "balance",
+     "ipa": "/ˈbæləns/",
+     "def": "the amount of money in an account",
+     "audio": "c1-d357-w-balance-rw24-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "When was the oven built?",
+     "q": "How much was the extended warranty?",
      "options": [
-      "1978",
-      "1968",
-      "1958",
-      "1986"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "What does the writer say a guaranteed price also is?",
-     "options": [
-      "A capped price",
-      "A fair price",
-      "A rising price",
-      "A black market price"
+      "900 pounds",
+      "4,800 pounds",
+      "600 pounds",
+      "200 pounds"
      ],
      "answer": 0
     },
     {
-     "q": "Why did Abu Khaled finally stop?",
+     "q": "Why did the salesman not want to read the small print?",
      "options": [
-      "The landlord evicted him",
-      "He ran out of flour",
-      "His workers left",
-      "The oven needed a part nobody could make"
+      "It said their own technician decides what is covered",
+      "It was too long",
+      "It was in English",
+      "It had no exclusions"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "What is on the street now?",
+     "q": "What did they do with the 900 pounds?",
      "options": [
-      "A supermarket",
-      "A car park",
-      "A phone shop",
-      "Another bakery"
+      "Put it in an envelope for repairs",
+      "Paid for a second machine",
+      "Bought the warranty later",
+      "Gave it to her mother"
      ],
-     "answer": 2
+     "answer": 0
     },
     {
-     "q": "In the story, why does the writer say there is no such thing as half a bakery?",
+     "q": "What happened in month nineteen?",
      "options": [
-      "The bread must be sold the same day",
-      "The whole value is one machine that must be hot at four in the morning",
-      "The rent is too high",
-      "The customers are loyal"
+      "The grinder stopped and cost 600 to repair",
+      "The warranty paid for a new grinder",
+      "The machine was replaced",
+      "Nothing happened"
      ],
-     "answer": 1
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"sinking fund\"?",
+     "options": [
+      "Money saved a little at a time for a future cost",
+      "A loan from a bank",
+      "An insurance policy",
+      "A warranty extension"
+     ],
+     "answer": 0
     }
    ],
-   "words": 636
+   "words": 654
   },
   {
    "id": "c1-d358",
