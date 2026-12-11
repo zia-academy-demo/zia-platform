@@ -19,7 +19,8 @@
   "batch-13-a2-d128-134",
   "batch-14-a2-d135-144",
   "batch-15-a2-d145-154",
-  "batch-16-a2-d155-164"
+  "batch-16-a2-d155-164",
+  "batch-17-a2-d165-174"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -18702,6 +18703,1106 @@
     }
    ],
    "words": 184
+  },
+  {
+   "id": "a2-d165",
+   "day": 165,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Second Branch",
+   "titleAr": "الفرع التاني",
+   "canDo": "تتكلم عن فرع جديد وخطته.",
+   "audio": "a2-d165-story.mp3",
+   "passage": "The new *outlet* opens in March, and we have been planning it since August. It is not a big shop. It is a small *site* near the school, twelve square metres, and it will *renovate* in six weeks.\n\nThe *target* is simple: mothers at two o'clock, when the children come out. That is why we chose the *location*, and it is why the shop will open at one thirty and close at five, which is strange for a shop and normal for this street.\n\nOur *forecast* is modest: 60 percent of the first shop's sales in the first year. If we are wrong, we close it in twelve months and lose the renovation money, which is 40,000 pounds, not the end of the world.\n\nMy partner wants to *supervise* it himself. I said no, and we argued for two days. He is the best seller we have and I cannot lose him from the first shop. So we will train a young man for two months, and my partner will visit on Saturdays, and we will see.\n\nA second shop is not a bigger shop. It is a second set of problems. We have made a list of the things we will not do: no second shop before the first one has a manager who is not me.",
+   "vocab": [
+    {
+     "word": "outlet",
+     "mark": "outlet",
+     "ipa": "/ˈaʊtlet/",
+     "def": "a shop that belongs to a business",
+     "audio": "a2-d165-w-outlet.mp3"
+    },
+    {
+     "word": "site",
+     "mark": "site",
+     "ipa": "/saɪt/",
+     "def": "the place where a building or shop is",
+     "audio": "a2-d165-w-site.mp3"
+    },
+    {
+     "word": "renovate",
+     "mark": "renovate",
+     "ipa": "/ˈrenəveɪt/",
+     "def": "to repair and improve an old place",
+     "audio": "a2-d165-w-renovate.mp3"
+    },
+    {
+     "word": "target",
+     "mark": "target",
+     "ipa": "/ˈtɑːɡɪt/",
+     "def": "the result you are trying to reach",
+     "audio": "a2-d165-w-target.mp3"
+    },
+    {
+     "word": "forecast",
+     "mark": "forecast",
+     "ipa": "/ˈfɔːkɑːst/",
+     "def": "a guess about future numbers",
+     "audio": "a2-d165-w-forecast.mp3"
+    },
+    {
+     "word": "supervise",
+     "mark": "supervise",
+     "ipa": "/ˈsuːpəvaɪz/",
+     "def": "to watch and check people's work",
+     "audio": "a2-d165-w-supervise.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When does the new outlet open?",
+     "options": [
+      "August",
+      "March",
+      "January",
+      "June"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where is it?",
+     "options": [
+      "Near the school",
+      "In the market",
+      "Next to the first shop",
+      "At the station"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the target customer?",
+     "options": [
+      "Workers at dawn",
+      "Students at night",
+      "Tourists",
+      "Mothers at two o'clock"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What is the forecast?",
+     "options": [
+      "The same sales",
+      "Twice the sales",
+      "60 percent of the first shop's sales",
+      "Nothing"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is a \"forecast\"?",
+     "options": [
+      "A kind of shop",
+      "A guess about future numbers",
+      "The renovation cost",
+      "A target customer"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 216
+  },
+  {
+   "id": "a2-d166",
+   "day": 166,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Day the Printer Stopped",
+   "titleAr": "اليوم اللي الطابعة وقفت",
+   "canDo": "تحكي مشكلة في الشغل وازاي اتحلت.",
+   "audio": "a2-d166-story.mp3",
+   "passage": "The *printer* stopped on the busiest day of the month, with forty orders waiting and two customers standing at the counter.\n\nThe screen said one word: JAM. There was no paper jam. I opened every part of it, and I found a small piece of plastic that had melted inside. The *toner* was fine. The paper was fine. The machine was finished.\n\nI called a *technician*. He said, \"Thursday.\" It was Monday.\n\nSo we did the thing we should have done a year earlier: we used the shop on the corner, which prints for everybody, and we paid them for forty pages. Then we *reset* the old printer and used it for nothing but invoices, and we bought a *backup* machine in the same week.\n\nWe lost four hours and 200 pounds. We did not lose one order.\n\nThe technician came on Thursday and looked at the melted plastic and said, \"This happens. You cannot repair it. You buy a new one every four years, like a car.\" I wrote that in the notebook. Now we have a date on the wall: printer, 2028.",
+   "vocab": [
+    {
+     "word": "printer",
+     "mark": "printer",
+     "ipa": "/ˈprɪntə(r)/",
+     "def": "the machine that puts words on paper",
+     "audio": "a2-d166-w-printer.mp3"
+    },
+    {
+     "word": "toner",
+     "mark": "toner",
+     "ipa": "/ˈtəʊnə(r)/",
+     "def": "the black powder a printer uses",
+     "audio": "a2-d166-w-toner.mp3"
+    },
+    {
+     "word": "technician",
+     "mark": "technician",
+     "ipa": "/tekˈnɪʃn/",
+     "def": "a person whose job is to fix machines",
+     "audio": "a2-d166-w-technician.mp3"
+    },
+    {
+     "word": "reset",
+     "mark": "reset",
+     "ipa": "/ˌriːˈset/",
+     "def": "to make a machine start again from the beginning",
+     "audio": "a2-d166-w-reset.mp3"
+    },
+    {
+     "word": "backup",
+     "mark": "backup",
+     "ipa": "/ˈbækʌp/",
+     "def": "a second thing you can use if the first fails",
+     "audio": "a2-d166-w-backup.mp3"
+    },
+    {
+     "word": "melted",
+     "mark": "melted",
+     "ipa": "/ˈmeltɪd/",
+     "def": "became liquid because of heat",
+     "audio": "a2-d166-w-melted.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did the printer screen say?",
+     "options": [
+      "ERROR 4",
+      "NO PAPER",
+      "JAM",
+      "OFF"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did he find inside?",
+     "options": [
+      "A lot of paper",
+      "Melted plastic",
+      "Water",
+      "A broken cable"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When could the technician come?",
+     "options": [
+      "Thursday",
+      "Monday",
+      "The same day",
+      "Never"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did they do that day?",
+     "options": [
+      "Closed the shop",
+      "Bought a printer",
+      "Sent the orders back",
+      "Used the shop on the corner"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is a \"backup\"?",
+     "options": [
+      "A kind of toner",
+      "A repair",
+      "A second thing to use if the first fails",
+      "An invoice"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 182
+  },
+  {
+   "id": "a2-d167",
+   "day": 167,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "A Customer Who Paid Late",
+   "titleAr": "زبون دفع متأخر",
+   "canDo": "تطلب فلوس متأخرة بلطف.",
+   "audio": "a2-d167-story.mp3",
+   "passage": "He owed us 3,200 pounds for six weeks, and he was a good customer, which made it worse.\n\nI did not want to be *gentle* about it. I wanted to be clear. So I wrote one short message: \"The *outstanding* amount is 3,200. Can you pay a *partial* amount this week? I need to pay my own supplier on Sunday.\"\n\nHe answered in one minute: \"I can do 2,000 on Thursday and the rest next week.\"\n\nI said yes and asked him to *remind* me if I forgot to send the receipt. He laughed, and the money came on Thursday.\n\nThe lesson is not about money. It is about giving a man a way to say yes without losing his face. If I had sent a paper with a *deadline* and a *legal* word, he would have found a reason to wait another month, and I would have lost a customer and 3,200 pounds.\n\nI *assure* you, the polite message is not weakness. It is arithmetic. You want the money, not the argument. I have the message on my phone still, and I read it before I write to anybody who owes me money.",
+   "vocab": [
+    {
+     "word": "gentle",
+     "mark": "gentle",
+     "ipa": "/ˈdʒentl/",
+     "def": "kind and soft, not hard",
+     "audio": "a2-d167-w-gentle.mp3"
+    },
+    {
+     "word": "clear",
+     "mark": "clear",
+     "ipa": "/klɪə(r)/",
+     "def": "easy to understand, with no doubt",
+     "audio": "a2-d167-w-clear.mp3"
+    },
+    {
+     "word": "outstanding",
+     "mark": "outstanding",
+     "ipa": "/aʊtˈstændɪŋ/",
+     "def": "still not paid",
+     "audio": "a2-d167-w-outstanding.mp3"
+    },
+    {
+     "word": "partial",
+     "mark": "partial",
+     "ipa": "/ˈpɑːʃl/",
+     "def": "only a part, not the whole",
+     "audio": "a2-d167-w-partial.mp3"
+    },
+    {
+     "word": "remind",
+     "mark": "remind",
+     "ipa": "/rɪˈmaɪnd/",
+     "def": "to make someone remember something",
+     "audio": "a2-d167-w-remind.mp3"
+    },
+    {
+     "word": "assure",
+     "mark": "assure",
+     "ipa": "/əˈʃʊə(r)/",
+     "def": "to tell someone firmly that something is true",
+     "audio": "a2-d167-w-assure.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much did he owe?",
+     "options": [
+      "2,000",
+      "6,000",
+      "320",
+      "3,200"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How long was it late?",
+     "options": [
+      "Two weeks",
+      "Three months",
+      "Six weeks",
+      "A year"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the writer ask for?",
+     "options": [
+      "All the money at once",
+      "A partial payment this week",
+      "A new order",
+      "A meeting"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How much did he pay on Thursday?",
+     "options": [
+      "2,000",
+      "3,200",
+      "1,200",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"outstanding\" mean?",
+     "options": [
+      "Very good",
+      "Too expensive",
+      "Paid early",
+      "Still not paid"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 190
+  },
+  {
+   "id": "a2-d168",
+   "day": 168,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "Two Men and One Calculator",
+   "titleAr": "راجلين وآلة حاسبة",
+   "canDo": "تتفق على شغل مع حد وتقسموا الحساب.",
+   "audio": "a2-d168-story.mp3",
+   "passage": "My friend and I painted flats together for two years, and we never had an *argument* about money. We had a *calculator* instead.\n\nThe rule was simple and it was *equal*: the money for the job goes into an *account* on the same day, and at the end of the month we *settle up*. Materials first, then the *percentage* for the man who found the job, then the rest in two.\n\nWhen one of us worked more days, we counted the days, not the effort. When a customer paid late, we waited together.\n\nOnce I found the job and he did nine days of work. The percentage rule gave me more money than him, and I did not feel good about it. I said, \"Take the same as me this time.\" He said, \"No. Next month I will find the job, and then you will be quiet.\"\n\nHe found the job in October. We are still friends, and we still use the calculator, and the calculator has never once been wrong about us. Money is not the thing that ends a partnership; the silence about money is, and we have never been silent.",
+   "vocab": [
+    {
+     "word": "argument",
+     "mark": "argument",
+     "ipa": "/ˈɑːɡjumənt/",
+     "def": "an angry talk where people do not agree",
+     "audio": "a2-d168-w-argument.mp3"
+    },
+    {
+     "word": "calculator",
+     "mark": "calculator",
+     "ipa": "/ˈkælkjuleɪtə(r)/",
+     "def": "the small machine for doing numbers",
+     "audio": "a2-d168-w-calculator.mp3"
+    },
+    {
+     "word": "equal",
+     "mark": "equal",
+     "ipa": "/ˈiːkwəl/",
+     "def": "the same in size or amount",
+     "audio": "a2-d168-w-equal.mp3"
+    },
+    {
+     "word": "account",
+     "mark": "account",
+     "ipa": "/əˈkaʊnt/",
+     "def": "the record of money in and out",
+     "audio": "a2-d168-w-account.mp3"
+    },
+    {
+     "word": "settle up",
+     "mark": "settle up",
+     "ipa": "/ˌsetl ˈʌp/",
+     "def": "to pay what each person owes at the end",
+     "audio": "a2-d168-w-settle-up.mp3"
+    },
+    {
+     "word": "percentage",
+     "mark": "percentage",
+     "ipa": "/pəˈsentɪdʒ/",
+     "def": "a part of an amount shown as parts of a hundred",
+     "audio": "a2-d168-w-percentage.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did they use instead of arguing?",
+     "options": [
+      "A calculator",
+      "A lawyer",
+      "A notebook",
+      "A partner"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "When did they settle up?",
+     "options": [
+      "Every day",
+      "At the end of the year",
+      "Never",
+      "At the end of the month"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How did they count extra work?",
+     "options": [
+      "By effort",
+      "By hours",
+      "By days",
+      "By jobs"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the friend say when offered equal money?",
+     "options": [
+      "Take it",
+      "Next month I will find the job",
+      "No more work",
+      "Let us stop"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"settle up\" mean?",
+     "options": [
+      "To pay what each person owes",
+      "To argue about money",
+      "To find a job",
+      "To paint a flat"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 193
+  },
+  {
+   "id": "a2-d169",
+   "day": 169,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Price of a Kilo of Meat",
+   "titleAr": "سعر كيلو اللحمة",
+   "canDo": "تسأل وتجاوب عن أسعار اللحمة والخضار.",
+   "audio": "a2-d169-story.mp3",
+   "passage": "The *butcher* raised the price of *meat* by twenty pounds in one week, and my mother stopped buying it on the same day.\n\n\"Why?\" I asked him.\n\n\"The animal is dearer,\" he said. \"And the *fat* is less this year, so I must cut more away, and what I cut I cannot sell.\"\n\nHe showed me a *bone* on the table and said, \"People want meat with no bone and no fat. But the animal is bone and fat and meat. If I sell only the good part, the rest stays with me.\"\n\nMy mother bought *chicken* instead, which was cheaper, and made a soup with the bones, and told me that her mother did the same in 1992.\n\n\"The price is not the problem,\" she said. \"The problem is that we forget how to cook the cheap parts. Your generation buys the expensive piece and leaves the flavour in the shop.\"\n\nShe is right. The soup was better than the meat. That night I understood that the price of meat is also the price of knowing how to cook. Cheap food is not a shame. It is a skill. The calculator has one button, and the button is honesty.",
+   "vocab": [
+    {
+     "word": "butcher",
+     "mark": "butcher",
+     "ipa": "/ˈbʊtʃə(r)/",
+     "def": "the person who cuts and sells meat",
+     "audio": "a2-d169-w-butcher.mp3"
+    },
+    {
+     "word": "meat",
+     "mark": "meat",
+     "ipa": "/miːt/",
+     "def": "the flesh of an animal used as food",
+     "audio": "a2-d169-w-meat.mp3"
+    },
+    {
+     "word": "fat",
+     "mark": "fat",
+     "ipa": "/fæt/",
+     "def": "the soft white part of meat",
+     "audio": "a2-d169-w-fat.mp3"
+    },
+    {
+     "word": "bone",
+     "mark": "bone",
+     "ipa": "/bəʊn/",
+     "def": "the hard white part inside an animal",
+     "audio": "a2-d169-w-bone.mp3"
+    },
+    {
+     "word": "chicken",
+     "mark": "chicken",
+     "ipa": "/ˈtʃɪkɪn/",
+     "def": "the bird people keep for eggs and meat",
+     "audio": "a2-d169-w-chicken.mp3"
+    },
+    {
+     "word": "flavour",
+     "mark": "flavour",
+     "ipa": "/ˈfleɪvə(r)/",
+     "def": "the taste of food",
+     "audio": "a2-d169-w-flavour.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much did the price rise?",
+     "options": [
+      "Ten pounds",
+      "Twenty pounds",
+      "Fifty pounds",
+      "One hundred"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why is the meat dearer?",
+     "options": [
+      "The animal is dearer and there is less fat",
+      "The shop is new",
+      "Nobody buys it",
+      "The market is closed"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the butcher say people want?",
+     "options": [
+      "Cheap meat",
+      "Only bones",
+      "Old meat",
+      "Meat with no bone and no fat"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the mother buy instead?",
+     "options": [
+      "Fish",
+      "Vegetables",
+      "Chicken",
+      "Nothing"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is \"flavour\"?",
+     "options": [
+      "The price of meat",
+      "The taste of food",
+      "A part of the bone",
+      "A kind of soup"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 199
+  },
+  {
+   "id": "a2-d170",
+   "day": 170,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Why the Pound Fell",
+   "titleAr": "ليه الجنيه وقع",
+   "canDo": "تشرح ليه العملة بتنزل بجمل بسيطة.",
+   "audio": "a2-d170-story.mp3",
+   "passage": "My neighbour asked me why the *pound* fell, and I gave him the simple answer: because we buy more than we sell.\n\nWhen a country *import* more than it sends out, it needs *dollar* to pay for the goods. Everybody wants dollars at the same time, so the dollar becomes expensive, and the pound becomes cheap. That is the whole story.\n\n\"And the *fall* is bad?\" he said.\n\n\"For you, yes, because the bread has wheat from outside. For a *tourist*, no, because his money buys more here than last year.\"\n\nHe thought about it and said, \"So somebody wins.\"\n\n\"Always,\" I said. \"The problem is that the winner and the loser are not in the same street.\"\n\nThe *currency* is not a number in the news. It is the price of everything in the shop, and it is the reason my sister stopped buying the imported medicine and asked the pharmacist for the local one. The news said 8 percent. Her kitchen said 20. My neighbour went home and wrote the numbers on a paper, and the next day he bought the local flour.",
+   "vocab": [
+    {
+     "word": "pound",
+     "mark": "pound",
+     "ipa": "/paʊnd/",
+     "def": "the money of Egypt and some other countries",
+     "audio": "a2-d170-w-pound.mp3"
+    },
+    {
+     "word": "import",
+     "mark": "import",
+     "ipa": "/ɪmˈpɔːt/",
+     "def": "to buy goods from another country",
+     "audio": "a2-d170-w-import.mp3"
+    },
+    {
+     "word": "dollar",
+     "mark": "dollar",
+     "ipa": "/ˈdɒlə(r)/",
+     "def": "the money of the United States",
+     "audio": "a2-d170-w-dollar.mp3"
+    },
+    {
+     "word": "fall",
+     "mark": "fall",
+     "ipa": "/fɔːl/",
+     "def": "a drop in price or value",
+     "audio": "a2-d170-w-fall.mp3"
+    },
+    {
+     "word": "tourist",
+     "mark": "tourist",
+     "ipa": "/ˈtʊərɪst/",
+     "def": "a person who visits a country on holiday",
+     "audio": "a2-d170-w-tourist.mp3"
+    },
+    {
+     "word": "currency",
+     "mark": "currency",
+     "ipa": "/ˈkʌrənsi/",
+     "def": "the money used in a country",
+     "audio": "a2-d170-w-currency.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does the pound fall?",
+     "options": [
+      "Because of the weather",
+      "Because tourists stopped coming",
+      "Because the country buys more than it sells",
+      "Because of the shops"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Who benefits when the pound falls?",
+     "options": [
+      "A neighbour",
+      "A tourist",
+      "The pharmacist",
+      "Nobody"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did his sister stop buying?",
+     "options": [
+      "Imported medicine",
+      "Bread",
+      "Meat",
+      "Petrol"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the news say?",
+     "options": [
+      "20 percent",
+      "2 percent",
+      "50 percent",
+      "8 percent"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is \"currency\"?",
+     "options": [
+      "A kind of import",
+      "The price of bread",
+      "The money used in a country",
+      "A news number"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 183
+  },
+  {
+   "id": "a2-d171",
+   "day": 171,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Family Budget",
+   "titleAr": "ميزانية البيت",
+   "canDo": "تعمل ميزانية بيت وتقسّم المصاريف.",
+   "audio": "a2-d171-story.mp3",
+   "passage": "Our *income* is fixed and our *expenses* are not, so every month my wife and I do the same exercise on a paper: we write the numbers and we look at them like two people reading bad news.\n\nThe *priority* is rent, then food, then the school, then the rest. We *cut back* on the rest first, which is why we have no new curtains and a very old television.\n\n\"What is this line?\" I asked the first time.\n\n\"The *leftover*,\" she said. \"The money that is not for anything. If it is zero, we are one accident away from borrowing.\"\n\nWe keep the leftover in an envelope with a *sum* written on it, and we do not touch it for small things. Twice in three years we used it for a real problem: a broken fridge and a hospital night.\n\nPeople think a budget is a prison. It is not. It is a map. When you know where the money goes, you can decide which road to take, and when the month ends with nothing left, at least you know where the nothing went.",
+   "vocab": [
+    {
+     "word": "income",
+     "mark": "income",
+     "ipa": "/ˈɪnkʌm/",
+     "def": "the money you get from work or other places",
+     "audio": "a2-d171-w-income.mp3"
+    },
+    {
+     "word": "expenses",
+     "mark": "expenses",
+     "ipa": "/ɪkˈspensɪz/",
+     "def": "the money you spend on things",
+     "audio": "a2-d171-w-expenses.mp3"
+    },
+    {
+     "word": "priority",
+     "mark": "priority",
+     "ipa": "/praɪˈɒrəti/",
+     "def": "the thing you must do or pay first",
+     "audio": "a2-d171-w-priority.mp3"
+    },
+    {
+     "word": "cut back",
+     "mark": "cut back",
+     "ipa": "/ˌkʌt ˈbæk/",
+     "def": "to spend or use less",
+     "audio": "a2-d171-w-cut-back.mp3"
+    },
+    {
+     "word": "leftover",
+     "mark": "leftover",
+     "ipa": "/ˈleftəʊvə(r)/",
+     "def": "the money or food that remains",
+     "audio": "a2-d171-w-leftover.mp3"
+    },
+    {
+     "word": "sum",
+     "mark": "sum",
+     "ipa": "/sʌm/",
+     "def": "an amount of money",
+     "audio": "a2-d171-w-sum.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is fixed?",
+     "options": [
+      "The expenses",
+      "The food",
+      "The rent",
+      "The income"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What is the first priority?",
+     "options": [
+      "Food",
+      "School",
+      "Rent",
+      "Television"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What do they cut back on first?",
+     "options": [
+      "The rent",
+      "The rest",
+      "The school",
+      "The food"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did they use the leftover for?",
+     "options": [
+      "A broken fridge and a hospital night",
+      "New curtains",
+      "A television",
+      "A holiday"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is \"income\"?",
+     "options": [
+      "The money you spend",
+      "The money you save",
+      "The money you borrow",
+      "The money you get"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 185
+  },
+  {
+   "id": "a2-d172",
+   "day": 172,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Man Who Bought a Machine",
+   "titleAr": "الراجل اللي اشترى ماكينة",
+   "canDo": "تتكلم عن شراء ماكينة وتمنها.",
+   "audio": "a2-d172-story.mp3",
+   "passage": "The machine cost 180,000 pounds, which is more than my cousin earns in four years. He bought it anyway, with a loan, and he could not sleep for a month.\n\nIt is a small printing machine. He does not run it himself. A *mechanic* comes twice a month, and the machine drinks *diesel* for the generator, and the *output* is 900 pages an hour.\n\n\"The *payback* is twenty-eight months,\" he told me. \"That is if it never stops. If it stays *idle* for one week every month, the payback is forty months, and then the loan eats me.\"\n\nSo he did something clever. He found three other shops with the same kind of work and took their orders on the days his own work was slow. The machine is never idle now, and the *grease* on the floor is the sign of a good month.\n\nHe says the machine is not his business. His business is the phone calls he makes every evening, asking people if they have work. The machine only makes the phone calls possible. He says it with grease on his hands, which is the way he says everything important.",
+   "vocab": [
+    {
+     "word": "mechanic",
+     "mark": "mechanic",
+     "ipa": "/məˈkænɪk/",
+     "def": "the person who repairs machines",
+     "audio": "a2-d172-w-mechanic.mp3"
+    },
+    {
+     "word": "diesel",
+     "mark": "diesel",
+     "ipa": "/ˈdiːzl/",
+     "def": "the fuel used in lorries and generators",
+     "audio": "a2-d172-w-diesel.mp3"
+    },
+    {
+     "word": "output",
+     "mark": "output",
+     "ipa": "/ˈaʊtpʊt/",
+     "def": "the amount a machine produces",
+     "audio": "a2-d172-w-output.mp3"
+    },
+    {
+     "word": "payback",
+     "mark": "payback",
+     "ipa": "/ˈpeɪbæk/",
+     "def": "the time it takes to get your money back",
+     "audio": "a2-d172-w-payback.mp3"
+    },
+    {
+     "word": "idle",
+     "mark": "idle",
+     "ipa": "/ˈaɪdl/",
+     "def": "not working or not being used",
+     "audio": "a2-d172-w-idle.mp3"
+    },
+    {
+     "word": "grease",
+     "mark": "grease",
+     "ipa": "/ɡriːs/",
+     "def": "the thick oil that keeps machines working",
+     "audio": "a2-d172-w-grease.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much did the machine cost?",
+     "options": [
+      "180,000",
+      "18,000",
+      "80,000",
+      "280,000"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How many pages an hour?",
+     "options": [
+      "90",
+      "300",
+      "9,000",
+      "900"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What is the payback if it never stops?",
+     "options": [
+      "Forty months",
+      "Twelve months",
+      "Twenty-eight months",
+      "Four years"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did he do to keep it busy?",
+     "options": [
+      "Sold it",
+      "Took orders from other shops",
+      "Hired more workers",
+      "Lowered prices"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"idle\" mean?",
+     "options": [
+      "Not working or not used",
+      "Very fast",
+      "Very expensive",
+      "Broken"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 192
+  },
+  {
+   "id": "a2-d173",
+   "day": 173,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "A Village with One Well",
+   "titleAr": "قرية وبير واحد",
+   "canDo": "تحكي عن قرية بتبني على بئر واحد.",
+   "audio": "a2-d173-story.mp3",
+   "passage": "The village has one *well*, and everything in it depends on that well: the animals, the gardens, the tea, the children's faces in the afternoon.\n\nIn the morning the women *fetch* water with a *bucket* and a rope, and there is a queue that is also a conversation. In the summer, when the *drought* comes, the queue starts at five and the water comes up slowly, and people begin to *ration* it: two buckets for a house, no more.\n\nThe old *spring* near the school dried in 2016. Since then the well is the only water, and the village learned something that cities forget: a *well* is not a thing you own. It is a thing you share, and the sharing is the law.\n\nA man from the city came to put a pump and a tank. It worked for a year and then the pump broke, and nobody could repair it, and the women went back to the bucket and the rope.\n\n\"The rope never breaks,\" my grandmother says. \"And if it does, we make another one.\" In the city I open a tap and do not think about it. In that village, water is a decision.",
+   "vocab": [
+    {
+     "word": "well",
+     "mark": "well",
+     "ipa": "/wel/",
+     "def": "a deep hole in the ground for water",
+     "audio": "a2-d173-w-well.mp3"
+    },
+    {
+     "word": "fetch",
+     "mark": "fetch",
+     "ipa": "/fetʃ/",
+     "def": "to go and bring something back",
+     "audio": "a2-d173-w-fetch.mp3"
+    },
+    {
+     "word": "bucket",
+     "mark": "bucket",
+     "ipa": "/ˈbʌkɪt/",
+     "def": "the open container with a handle for water",
+     "audio": "a2-d173-w-bucket.mp3"
+    },
+    {
+     "word": "drought",
+     "mark": "drought",
+     "ipa": "/draʊt/",
+     "def": "a long time with no rain",
+     "audio": "a2-d173-w-drought.mp3"
+    },
+    {
+     "word": "ration",
+     "mark": "ration",
+     "ipa": "/ˈræʃn/",
+     "def": "to give only a small fixed amount to each person",
+     "audio": "a2-d173-w-ration.mp3"
+    },
+    {
+     "word": "spring",
+     "mark": "spring",
+     "ipa": "/sprɪŋ/",
+     "def": "a place where water comes out of the ground",
+     "audio": "a2-d173-w-spring.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many wells does the village have?",
+     "options": [
+      "Two",
+      "One",
+      "Three",
+      "None"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When does the queue start in summer?",
+     "options": [
+      "At five",
+      "At seven",
+      "At noon",
+      "At night"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What dried in 2016?",
+     "options": [
+      "The well",
+      "The gardens",
+      "The pump",
+      "The spring near the school"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How much water is allowed per house in a drought?",
+     "options": [
+      "One bucket",
+      "Five buckets",
+      "Two buckets",
+      "No limit"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is a \"drought\"?",
+     "options": [
+      "A deep hole",
+      "A long time with no rain",
+      "A kind of pump",
+      "A queue"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 197
+  },
+  {
+   "id": "a2-d174",
+   "day": 174,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Cost of a Wedding",
+   "titleAr": "تكلفة الفرح",
+   "canDo": "تحسب تكلفة فرح وتقول بتتوزع إزاي.",
+   "audio": "a2-d174-story.mp3",
+   "passage": "My cousin's wedding cost 140,000 pounds, and the *hall* was 40,000 of it. The *catering* was 35,000, the *photographer* 8,000, and the *band* 6,000. The rest was clothes, the *seating* and small things nobody counts until the end.\n\nWho paid? Everybody. The *deposit* for the hall came from the father, the food from the two families, the photographer from the bride's brother, and the band from an uncle who wanted everybody to remember him.\n\nAfter the wedding, four people were in debt and nobody said so. The photographs are beautiful. The food was cold by ten o'clock.\n\nMy mother was angry about one thing only: \"They borrowed for the band. The band! Nobody remembers the band. They remember if you did not invite them.\"\n\nHer rule is old and it is not romantic: invite fewer people, cook better food, and keep the money for the first year of the marriage, when the real expenses arrive and no guest brings a *gift*. My cousin is still paying for that night, and the photographs are on the wall of a flat he rents. She says the first year is the expensive one, and the wedding is only the beginning of it.",
+   "vocab": [
+    {
+     "word": "hall",
+     "mark": "hall",
+     "ipa": "/hɔːl/",
+     "def": "a large room for parties and meetings",
+     "audio": "a2-d174-w-hall.mp3"
+    },
+    {
+     "word": "catering",
+     "mark": "catering",
+     "ipa": "/ˈkeɪtərɪŋ/",
+     "def": "the business of providing food for an event",
+     "audio": "a2-d174-w-catering.mp3"
+    },
+    {
+     "word": "photographer",
+     "mark": "photographer",
+     "ipa": "/fəˈtɒɡrəfə(r)/",
+     "def": "the person who takes the photos",
+     "audio": "a2-d174-w-photographer.mp3"
+    },
+    {
+     "word": "band",
+     "mark": "band",
+     "ipa": "/bænd/",
+     "def": "a group of people who play music",
+     "audio": "a2-d174-w-band.mp3"
+    },
+    {
+     "word": "seating",
+     "mark": "seating",
+     "ipa": "/ˈsiːtɪŋ/",
+     "def": "the way the chairs and tables are arranged",
+     "audio": "a2-d174-w-seating.mp3"
+    },
+    {
+     "word": "deposit",
+     "mark": "deposit",
+     "ipa": "/dɪˈpɒzɪt/",
+     "def": "the money you pay first to hold a place",
+     "audio": "a2-d174-w-deposit.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much was the hall?",
+     "options": [
+      "8,000",
+      "35,000",
+      "40,000",
+      "140,000"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much was the catering?",
+     "options": [
+      "40,000",
+      "35,000",
+      "8,000",
+      "6,000"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who paid for the band?",
+     "options": [
+      "An uncle",
+      "The father",
+      "The bride's brother",
+      "The two families"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was the mother angry about?",
+     "options": [
+      "The cold food",
+      "The photographer",
+      "The guest list",
+      "Borrowing for the band"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is \"catering\"?",
+     "options": [
+      "Renting a hall",
+      "Taking photographs",
+      "Providing food for an event",
+      "Playing music"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 194
   }
  ]
 }
