@@ -654,7 +654,22 @@ def register(app):
     @app.route("/password", methods=["GET", "POST"])
     @need()
     def password():
-        if request.method == "POST":
+        if request.method == "POST" and request.form.get("action") == "email":
+            em = clean(request.form.get("email"), 120).lower()
+            em2 = clean(request.form.get("email2"), 120).lower()
+            if em and ("@" not in em or "." not in em.split("@")[-1]):
+                flash_(tr(g.lang, "Enter a valid email."), "err")
+            elif em != em2:
+                flash_(tr(g.lang, "The two emails do not match."), "err")
+            elif em and q("SELECT 1 FROM users WHERE email=? AND id!=?", (em, g.user["id"]), one=True):
+                flash_(tr(g.lang, "This email is already used."), "err")
+            else:
+                ex("UPDATE users SET email=? WHERE id=?", (em or None, g.user["id"]))
+                audit(g.user["id"], "email_changed")
+                commit()
+                flash_(tr(g.lang, "Your email is saved."))
+                return redirect(url_for("password"))
+        elif request.method == "POST":
             if not check_password_hash(g.user["password_hash"], request.form.get("old", "")):
                 flash_(tr(g.lang, "Current password is wrong."), "err")
             elif len(request.form.get("new", "")) < 8:

@@ -81,7 +81,7 @@
     <a class="bell" href="{{ url_for('notifications') }}" aria-label="{{ _('Notifications') }}"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg>{% if unread() %}<b>{{ unread() }}</b>{% endif %}</a>
     <a class="lang" href="{{ url_for('set_lang', code='en' if lang=='ar' else 'ar') }}">{{ 'English' if lang=='ar' else 'العربية' }}</a>
     <details class="acct"><summary>{{ me.name.split()[0] }}</summary><div class="menu">
-      <a href="{{ url_for('password') }}">{{ _('Change password') }}</a>
+      <a href="{{ url_for('password') }}">{{ _('My account') }}</a>
       <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf" value="{{ csrf() }}"><button>{{ _('Sign out') }}</button></form></div></details>
   </header>
   <main class="content">

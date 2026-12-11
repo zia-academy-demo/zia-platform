@@ -43,7 +43,8 @@
   "batch-102-c1-d326-330",
   "batch-103-c1-d331-335",
   "batch-36-b2-d272-276",
-  "batch-104-c1-d336-340"
+  "batch-104-c1-d336-340",
+  "batch-105-c1-d341-345"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -32917,6 +32918,556 @@
     }
    ],
    "words": 613
+  },
+  {
+   "id": "c1-d341",
+   "day": 341,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Accent That Betrays You",
+   "titleAr": "اللهجة اللي بتفضحك",
+   "canDo": "تشرح لهجة بتفضح أصلك.",
+   "audio": "c1-d341-story.mp3",
+   "passage": "I can say the word water in four ways, and three of them tell you where I learned to speak and the fourth tells you where I would like to be thought to have learned.\n\nPeople imagine an accent is a sound. It is closer to a set of small decisions made faster than thought: which *vowel* you flatten, where you put the stress, whether you finish the sentence or let it drop. A man can correct his grammar for twenty years and still be identified by a single *inflection* in the second word of a sentence.\n\nWhen I arrived, I had a *fluency* that was useless. I could read a contract and I could not order lunch, because the words in the contract had been taught to me by books and the words for lunch had been taught to nobody. For a year I spoke like a man reading a statement to a court, and people were kind about it, and the kindness was the worst part.\n\nI learned to *mimic*. That is the honest word for it. I copied the man on the radio, the woman at the till, the way my neighbour said right at the end of a sentence as if it were a small apology. It worked. Within two years people stopped asking where I was from, which I had believed was the goal, and which turned out to be a loss I had not anticipated.\n\nBecause there is a *mockery* in perfect imitation, even when nobody is being mocked. A foreigner who has erased his accent can sound like a man doing an impression of the people around him, and the people around him can hear it, and they are polite about it in the way that people are polite about a bad painting on a wall.\n\nWhat I did not expect was the shame of the other direction. When I go home, my Arabic has a shape that my cousins find funny, and one of them, who loves me, will *belittle* it at dinner, and everybody will laugh, and I will laugh, and for the rest of the evening I will be slightly careful about how I say things.\n\nSo you carry two versions of yourself and neither is entirely welcome. This is not a tragedy; it is a mild, permanent inconvenience that most migrants have and few discuss, because discussing it sounds like complaining about a privilege. I have met people who lost the first version entirely and were proud of it, and I have noticed that their children ask them questions about the old country that they cannot answer.\n\nI have stopped trying to sound like anybody. I say water the way I learned it and I say right the way I copied it, and the result is a voice that belongs to no country and is recognisably mine, which is not the outcome I was working towards and is, I think, the only honest one available.\n\nMy daughter has none of this. She will grow up with one accent and no memory of choosing it, and she will hear her father's voice as simply the way her father speaks, which is the greatest luxury in this story. When she corrects my pronunciation I let her, and I have never told her that the correction costs me something, because it does not cost her anything and one of us should be free of it. That is what the second generation is for, and it is worth the first generation's discomfort.\n\nI have one friend here who arrived at the same time and went the other way: he took elocution lessons, changed his name on his business cards, and speaks now like a man who has never lived anywhere else. He is doing very well. I do not envy him and I cannot explain why not, and when we meet we are both slightly careful, as if one of us had made a decision the other could not forgive.",
+   "vocab": [
+    {
+     "word": "vowel",
+     "mark": "vowel",
+     "ipa": "/ˈvaʊəl/",
+     "def": "one of the open speech sounds such as a or e",
+     "audio": "c1-d341-w-vowel.mp3"
+    },
+    {
+     "word": "inflection",
+     "mark": "inflection",
+     "ipa": "/ɪnˈflekʃn/",
+     "def": "a change in the sound of your voice as you speak",
+     "audio": "c1-d341-w-inflection.mp3"
+    },
+    {
+     "word": "fluency",
+     "mark": "fluency",
+     "ipa": "/ˈfluːənsi/",
+     "def": "the ability to speak easily and without stopping",
+     "audio": "c1-d341-w-fluency.mp3"
+    },
+    {
+     "word": "mimic",
+     "mark": "mimic",
+     "ipa": "/ˈmɪmɪk/",
+     "def": "to copy the way somebody speaks or behaves",
+     "audio": "c1-d341-w-mimic.mp3"
+    },
+    {
+     "word": "mockery",
+     "mark": "mockery",
+     "ipa": "/ˈmɒkəri/",
+     "def": "the act of laughing at something in an unkind way",
+     "audio": "c1-d341-w-mockery.mp3"
+    },
+    {
+     "word": "belittle",
+     "mark": "belittle",
+     "ipa": "/bɪˈlɪtl/",
+     "def": "to make someone or something seem small",
+     "audio": "c1-d341-w-belittle.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many ways can the writer say the word water?",
+     "options": [
+      "Two",
+      "Four",
+      "Three",
+      "Five"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was useless about his fluency?",
+     "options": [
+      "He could read a contract but not order lunch",
+      "He could not read at all",
+      "He spoke too slowly",
+      "He could not write"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did he do to fit in?",
+     "options": [
+      "He took a course",
+      "He stopped speaking in public",
+      "He moved to another city",
+      "He copied the way people around him spoke"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What happened at dinner with his cousins?",
+     "options": [
+      "They asked him to stay",
+      "They refused to speak Arabic",
+      "One of them made fun of his Arabic",
+      "Nobody noticed anything"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, why does he call perfect imitation a kind of \"mockery\"?",
+     "options": [
+      "Because it is illegal",
+      "Because it can sound like an impression of the people around him",
+      "Because it offends the radio",
+      "Because it is a waste of time"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 667
+  },
+  {
+   "id": "c1-d342",
+   "day": 342,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "Strangers Who Become Necessary",
+   "titleAr": "غرباء بقوا ضرورة",
+   "canDo": "تتكلم عن غرباء بقوا ضرورة.",
+   "audio": "c1-d342-story.mp3",
+   "passage": "The man who repairs shoes on the corner knows my name, my size and the fact that I walk badly on my right foot, and I have never asked him anything about his life and he has never asked me anything about mine. He is the most necessary person in my week and I know almost nothing about him.\n\nThis is a strange kind of relationship that cities produce and villages do not: the *patronage* of a small service, repeated so often that it becomes an institution. He does not need to like me. I do not need to like him. We need the transaction to keep going, and the transaction has quietly grown a friendship on top of it that neither of us would call one.\n\nI thought about this after my father died. There were three people at the funeral whom I had never met and who turned out to be the baker, the man at the pharmacy and a neighbour from the third floor. My mother said, without any drama, that these were the people who had kept the week going for eleven years. She was not being modest. She was stating a fact about how a life is actually held up.\n\nThere is a *humility* in this that took me years to accept. I had believed that the important relationships were the ones you chose, the ones with history and difficulty and long conversations. They are important. They are not the ones that hold the structure together on a Tuesday when you are ill and need bread and cannot go out.\n\nWhat is difficult about these relationships is the *condescension* that educated people bring to them. We call them small interactions. We say we are being friendly to the man at the kiosk, and in that sentence there is a whole hierarchy that the man at the kiosk can hear perfectly well. The honest version is that we are being served by somebody whose name we have not learned.\n\nI made an effort once, in the way that people do, and asked the shoe man about his family. He answered briefly and then went back to the stitching, and I understood that I had made him do work that was not the work he was there for. The *imitation* of intimacy can be worse than its absence. He did not want me to be interested in him. He wanted me to bring the shoes.\n\nSo we have a *threshold* we both keep: the weather, the price, the quality of the stitching, and once, when his machine broke, a long silence while he decided what to say. That is the whole of eleven years and it is enough. Some relationships are not for the sharing of feelings. They are for the keeping of the street.\n\nWhen I move, which I will, I will not say goodbye to him. I will bring a pair of shoes that do not need repairing, pay, and shake his hand, and that will be the correct amount of everything, and he will know what it means, and neither of us will say it. What we have is not a friendship to *consign* to a goodbye.\n\nI have thought about what I would do if he died, and the answer is nothing, because I would not hear about it. There would be a closed shutter and a note in a language I read slowly, and then a different man, and I would bring my shoes to the different man and not ask. That is the whole of the risk we both accepted without discussing it, and I find I do not mind, which surprises me more than the fact itself.",
+   "vocab": [
+    {
+     "word": "patronage",
+     "mark": "patronage",
+     "ipa": "/ˈpætrənɪdʒ/",
+     "def": "the regular custom given to a shop or business",
+     "audio": "c1-d342-w-patronage.mp3"
+    },
+    {
+     "word": "humility",
+     "mark": "humility",
+     "ipa": "/hjuːˈmɪləti/",
+     "def": "the quality of not thinking you are important",
+     "audio": "c1-d342-w-humility.mp3"
+    },
+    {
+     "word": "condescension",
+     "mark": "condescension",
+     "ipa": "/ˌkɒndɪˈsenʃn/",
+     "def": "behaving towards others as if you are better than them",
+     "audio": "c1-d342-w-condescension.mp3"
+    },
+    {
+     "word": "imitation",
+     "mark": "imitation",
+     "ipa": "/ˌɪmɪˈteɪʃn/",
+     "def": "a copy of something, or the act of copying",
+     "audio": "c1-d342-w-imitation.mp3"
+    },
+    {
+     "word": "threshold",
+     "mark": "threshold",
+     "ipa": "/ˈθreʃhəʊld/",
+     "def": "the level at which something starts or stops",
+     "audio": "c1-d342-w-threshold.mp3"
+    },
+    {
+     "word": "consign",
+     "mark": "consign",
+     "ipa": "/kənˈsaɪn/",
+     "def": "to put something somewhere and leave it there",
+     "audio": "c1-d342-w-consign.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the shoe repairer know about the writer?",
+     "options": [
+      "His job and his family",
+      "His address",
+      "His name, his size and how he walks",
+      "Nothing at all"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Who came to the father's funeral that the writer had never met?",
+     "options": [
+      "Three cousins",
+      "The baker, the pharmacist and a neighbour",
+      "His old colleagues",
+      "The shoe repairer"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the writer believe important relationships were?",
+     "options": [
+      "The ones you choose, with history and difficulty",
+      "The ones that are useful",
+      "The ones that last longest",
+      "The ones in your own family"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How did the shoe man react when asked about his family?",
+     "options": [
+      "He told a long story",
+      "He was offended and stopped",
+      "He asked about the writer's family",
+      "He answered briefly and went back to work"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does the writer mean by the \"threshold\" they both keep?",
+     "options": [
+      "The door of the shop",
+      "The price of a repair",
+      "The limited things they allow themselves to talk about",
+      "The edge of the pavement"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 617
+  },
+  {
+   "id": "c1-d343",
+   "day": 343,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Price of Being Foreign",
+   "titleAr": "تمن إنك أجنبي",
+   "canDo": "تحلل تمن إنك أجنبي.",
+   "audio": "c1-d343-story.mp3",
+   "passage": "The first price is money and it is the easiest to name. The rent is higher because I had no history, the deposit was three months because I had no guarantor, the bank charged me for an account that a citizen gets free. I paid all of it and I have never once complained, because complaining about the price of being allowed in is not a thing a guest can do.\n\nThe second price is time, and it is not the time in queues. It is the time you spend being *articulate* about yourself in a language that does not flatter you. A man who can explain his own situation well in his own language sounds clever; the same man in his second language sounds simple, and after a few years of sounding simple he begins to believe it.\n\nThe third price is harder to describe and I have watched it break people who could afford the other two. It is the constant small *prejudice* of being assumed to be less: the doctor who speaks slowly to you, the official who explains the form twice, the colleague who is surprised when you make a joke. None of it is *insult* exactly. It is a thousand small corrections to your own estimate of yourself.\n\nWhat helps, and I say this with no pleasure, is status. When I became the man with the good job and the correct car, the *disdain* in the room changed temperature. The same people who had spoken slowly began to ask my opinion. I had not changed. The category I had been put in had changed, and I have never trusted a warm welcome since.\n\nThere is a *blunt* version of this that the honest migrants tell each other and never say publicly: you are tolerated in proportion to what you add. The country is not cruel and it is not generous. It is doing arithmetic, in the way that countries do, and the arithmetic has a place for a man who pays tax and a smaller place for a man who might need something.\n\nThe strangest cost is the one your children pay. My daughter is from here in every way that matters and she will be asked, at some point, where she is really from, and the question will be asked by somebody who means it kindly. I have started to prepare an answer for her and I keep failing, because the honest answer is long and a nine-year-old should not have to give a long answer to a friendly question.\n\nI do not regret coming. That is not the point of any of this. The point is that the ledger has two columns and the second one is never shown to you when you sign, and *sneer* ing at the people who stayed home, as some of us do, is a way of not looking at it.\n\nI pay the price every month, in small instalments, and I have decided that this is not a tragedy but a subscription. What I will not do is pretend it is free, because the pretending is how the price gets passed on to the next man who arrives with a suitcase and a good degree.\n\nThere is one more price and it is the silliest and the most persistent. You become a representative. Any opinion you have about the country you came from will be treated as evidence, and any opinion you have about this one will be treated as ingratitude. I have learned to say almost nothing at dinner tables, which is a strange skill for a man who talks for a living, and I have learned it well enough that people now describe me as a good listener.",
+   "vocab": [
+    {
+     "word": "articulate",
+     "mark": "articulate",
+     "ipa": "/ɑːˈtɪkjələt/",
+     "def": "able to express ideas clearly in words",
+     "audio": "c1-d343-w-articulate.mp3"
+    },
+    {
+     "word": "prejudice",
+     "mark": "prejudice",
+     "ipa": "/ˈpredʒudɪs/",
+     "def": "an unfair opinion formed without knowledge",
+     "audio": "c1-d343-w-prejudice.mp3"
+    },
+    {
+     "word": "insult",
+     "mark": "insult",
+     "ipa": "/ˈɪnsʌlt/",
+     "def": "a remark or action that offends someone",
+     "audio": "c1-d343-w-insult.mp3"
+    },
+    {
+     "word": "disdain",
+     "mark": "disdain",
+     "ipa": "/dɪsˈdeɪn/",
+     "def": "a feeling that someone deserves no respect",
+     "audio": "c1-d343-w-disdain.mp3"
+    },
+    {
+     "word": "blunt",
+     "mark": "blunt",
+     "ipa": "/blʌnt/",
+     "def": "saying something directly, without softening it",
+     "audio": "c1-d343-w-blunt.mp3"
+    },
+    {
+     "word": "sneer",
+     "mark": "sneer",
+     "ipa": "/snɪə/",
+     "def": "to speak or smile in a way that shows contempt",
+     "audio": "c1-d343-w-sneer.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why was the deposit three months?",
+     "options": [
+      "He had a pet",
+      "He was a student",
+      "He paid in cash",
+      "He had no guarantor"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What is the second price?",
+     "options": [
+      "The time spent in queues",
+      "The cost of the visa",
+      "The time spent sounding simple in a second language",
+      "The cost of school fees"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What changed when he became the man with the good job and car?",
+     "options": [
+      "His own personality",
+      "The temperature of the disdain in the room",
+      "The rent",
+      "His language ability"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the writer say a country is doing when it decides who is tolerated?",
+     "options": [
+      "Arithmetic",
+      "Politics",
+      "Charity",
+      "Tradition"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does he mean by calling the price a \"subscription\"?",
+     "options": [
+      "A one-off fee paid on arrival",
+      "A service the state provides",
+      "A gift to his children",
+      "Something he pays in small amounts every month and cannot cancel"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 625
+  },
+  {
+   "id": "c1-d344",
+   "day": 344,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "A Home in Two Languages",
+   "titleAr": "بيت بلغتين",
+   "canDo": "تتكلم عن بيت بلغتين.",
+   "audio": "c1-d344-story.mp3",
+   "passage": "In our flat there are two languages and one rule, and the rule is that nobody has ever written it down, and the two of us break it about ten times a day.\n\nMy wife and I speak Arabic when we are tired and English when we are organising something. This is not a policy. It is what happened. A conversation about a bill will be in English and a conversation about her mother will be in Arabic, and if one of us switches mid-sentence the other switches with them without noticing, which is a small *eloquence* that no language school teaches.\n\nA *bilingual* house has a private vocabulary that is not in either language. There are words in our flat that mean things no dictionary knows: the word for the way her aunt answers the phone, the word for the particular embarrassment of a relative asking about money. Our children use these words without knowing where they come from, and one day they will be told that this is not a language, and they will be surprised.\n\nWhat I did not expect is the *halting* quality of the children's English. They are fluent in everything that matters and they stop dead in front of an abstract noun. They will explain a game with perfect *punctuation* of the rhythm, and then lose a word like decision. Their teacher thinks they are shy. They are not shy. They are translating, in real time, at speed, and they are better at it than I was at their age.\n\nI have seen houses where the parents gave up their own language in order to help the children, and the result is a grandmother who cannot speak to her grandchildren. It is a decision made with the best intentions and it costs a family a generation of intimacy, and nobody mentions the price until it has been paid.\n\nSo we made the other choice, and it has its own cost, which is that I am the only person in the flat who has ever been corrected by a five-year-old for using a formal word at dinner. I have decided to be delighted about it, mostly.\n\nThe *immersive* argument says a child should live inside one language at a time. The argument is reasonable and it describes a family that has options. We do not have options. We have two grandmothers and two sets of news and two ways of saying I love you, and one of them is shorter and one of them is older.\n\nWhat we have built, without deciding to, is a *heritage* that is entirely private. It exists in the kitchen and in the car and in the particular way my son says goodnight, which is Arabic at the start and English at the end. No institution will ever record it. It will not appear in any survey of languages spoken in this city, and it is the most valuable thing we own.\n\nThere is one room in the flat where only Arabic is spoken, and it is the kitchen when my mother is on the phone. The children know that this is the room where they must say hello, and they do, in the wrong dialect, and she does not correct them, and I have understood that she is not listening to the words at all. She is listening to the fact that they are speaking, which is the only thing she wanted and never asked for.\n\nThere will be a day, probably soon, when the children answer me in English and I answer in Arabic and neither of us notices that we are having a conversation in two languages at once. I used to think that would be the day we lost something. Now I think it is the day the house finally worked out its own grammar, and that it is not a loss but a small achievement nobody will ever record.",
+   "vocab": [
+    {
+     "word": "eloquence",
+     "mark": "eloquence",
+     "ipa": "/ˈeləkwəns/",
+     "def": "the ability to express things well and movingly",
+     "audio": "c1-d344-w-eloquence.mp3"
+    },
+    {
+     "word": "bilingual",
+     "mark": "bilingual",
+     "ipa": "/ˌbaɪˈlɪŋɡwəl/",
+     "def": "able to speak two languages well",
+     "audio": "c1-d344-w-bilingual.mp3"
+    },
+    {
+     "word": "halting",
+     "mark": "halting",
+     "ipa": "/ˈhɔːltɪŋ/",
+     "def": "stopping and starting, not smooth",
+     "audio": "c1-d344-w-halting.mp3"
+    },
+    {
+     "word": "punctuation",
+     "mark": "punctuation",
+     "ipa": "/ˌpʌŋktʃuˈeɪʃn/",
+     "def": "the marks used in writing to separate sentences",
+     "audio": "c1-d344-w-punctuation.mp3"
+    },
+    {
+     "word": "immersive",
+     "mark": "immersive",
+     "ipa": "/ɪˈmɜːsɪv/",
+     "def": "surrounding you completely so you are fully involved",
+     "audio": "c1-d344-w-immersive.mp3"
+    },
+    {
+     "word": "heritage",
+     "mark": "heritage",
+     "ipa": "/ˈherɪtɪdʒ/",
+     "def": "the traditions and language passed down to you",
+     "audio": "c1-d344-w-heritage.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When do the couple speak Arabic?",
+     "options": [
+      "When they are tired",
+      "When they organise something",
+      "When guests arrive",
+      "Only at night"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the writer say their private vocabulary is?",
+     "options": [
+      "A dialect of Arabic",
+      "A children's code",
+      "A list of bills",
+      "Words that mean things no dictionary knows"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why does the children's teacher think they are shy?",
+     "options": [
+      "Because they never do homework",
+      "Because they refuse to read",
+      "Because they stop dead in front of abstract nouns",
+      "Because they speak quietly"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happens in houses where the parents give up their own language?",
+     "options": [
+      "The children learn faster",
+      "A grandmother cannot speak to her grandchildren",
+      "The family moves abroad",
+      "The children forget both languages"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, why does the writer call their heritage \"entirely private\"?",
+     "options": [
+      "It exists only at home and no institution will record it",
+      "It is a secret from the neighbours",
+      "It is written down in a notebook",
+      "It belongs to his wife's family only"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 657
+  },
+  {
+   "id": "c1-d345",
+   "day": 345,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Slow Work of Becoming Local",
+   "titleAr": "الشغل البطيء إنك تبقى محلي",
+   "canDo": "تشرح الشغل البطيء إنك تبقى محلي.",
+   "audio": "c1-d345-story.mp3",
+   "passage": "There is no ceremony for becoming local. Nobody hands you anything. One day you realise that you know which of the two bakeries is better and why, and that you have opinions about a bus route, and that the man in the hardware shop has started telling you what he thinks about the council.\n\nThe *accumulation* is so slow that it cannot be felt while it happens. It took me two years to stop translating in my head and five to stop rehearsing sentences before saying them, and neither moment announced itself. I only know they happened because the work I used to do is no longer being done.\n\nWhat I did, in the end, was nothing clever. I went to the same places at the same times. *punctuality* turned out to be a form of honesty here: arriving when you said you would was noticed, and after a few months it was noticed in the way that a reputation is noticed, which is silently and in advance.\n\nI also learned to be wrong in public. In the first year I would not ask a question unless I had prepared it. In the third year I asked badly and let people laugh and let them help me, and that was the year the neighbourhood began to *compensate* for my language, which is the first real sign that you have been accepted: people stop listening to how you say it and start answering what you said.\n\nThere is a small *vindicate* moment that I remember, though I would not tell anyone about it at dinner. A woman at the school gate asked me the way to a street I knew, and I gave her the directions in the local way, with the shop and the tree and the turn by the mosque, and she thanked me and went off, and I stood there feeling an absurd pride that I had been mistaken for somebody who lived here.\n\nThe paperwork was easy compared to this. *citizenship* took four years and a folder. Being treated as a person who belongs here took nine, and no part of it was something I could have demanded. That is the part nobody puts in the brochure, and it is the only part that matters.\n\nI know people who have lived here for fifteen years and have never become local, and they are not lazy. They live in the international part of the city, they work in English, they eat in the same six restaurants, and their lives are comfortable and completely enclosed. I do not judge them. I only notice that their lives here could be moved to another city with almost no change, and that mine could not.\n\nThe last thing I would say is that becoming local is not the same as losing yourself. I am more myself here than I was at home, in the way that a man is more himself in a room where he has had to earn the furniture. I have kept the things that mattered, the habits that came with a *lineage*, and I have let go of the things that were only habit, and I could not have told you which was which before I left.\n\nI have stopped being able to answer the question of where I am from in a single sentence, and I have noticed that people ask it less now, which is its own kind of answer. The other day a man in the shop asked me whether I had been away, and I said I had been home, and neither of us thought anything of it, and I did not realise until the evening what I had said and how easily it had come out.",
+   "vocab": [
+    {
+     "word": "accumulation",
+     "mark": "accumulation",
+     "ipa": "/əˌkjuːmjəˈleɪʃn/",
+     "def": "a slow increase by adding more and more",
+     "audio": "c1-d345-w-accumulation.mp3"
+    },
+    {
+     "word": "punctuality",
+     "mark": "punctuality",
+     "ipa": "/ˌpʌŋktʃuˈæləti/",
+     "def": "the habit of being on time",
+     "audio": "c1-d345-w-punctuality.mp3"
+    },
+    {
+     "word": "compensate",
+     "mark": "compensate",
+     "ipa": "/ˈkɒmpenseɪt/",
+     "def": "to make up for something that is missing",
+     "audio": "c1-d345-w-compensate.mp3"
+    },
+    {
+     "word": "vindicate",
+     "mark": "vindicate",
+     "ipa": "/ˈvɪndɪkeɪt/",
+     "def": "to prove that something was right or justified",
+     "audio": "c1-d345-w-vindicate.mp3"
+    },
+    {
+     "word": "citizenship",
+     "mark": "citizenship",
+     "ipa": "/ˈsɪtɪzənʃɪp/",
+     "def": "the legal status of being a member of a country",
+     "audio": "c1-d345-w-citizenship.mp3"
+    },
+    {
+     "word": "lineage",
+     "mark": "lineage",
+     "ipa": "/ˈlɪniɪdʒ/",
+     "def": "the family line you come from",
+     "audio": "c1-d345-w-lineage.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long did it take to stop translating in his head?",
+     "options": [
+      "Five years",
+      "Two years",
+      "Nine years",
+      "One year"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did he do that was not clever?",
+     "options": [
+      "He went to the same places at the same times",
+      "He read the local newspapers",
+      "He took a language course",
+      "He joined a club"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was the first real sign of being accepted?",
+     "options": [
+      "He got his citizenship",
+      "He bought a flat",
+      "He was invited to a wedding",
+      "People stopped listening to how he said it and answered what he said"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What happened at the school gate?",
+     "options": [
+      "He was asked to leave",
+      "He met his teacher",
+      "A woman asked him for directions and he gave them the local way",
+      "He lost his keys"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does the writer say about becoming local?",
+     "options": [
+      "It happens in four years",
+      "It is not the same as losing yourself",
+      "It is only about papers",
+      "It means speaking like a native"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 623
   }
  ]
 }

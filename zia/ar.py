@@ -1608,6 +1608,12 @@ Enter your Egyptian mobile number, like 01012345678, or your email. ||| اكتب
 Show password ||| إظهار كلمة السر
 Hide password ||| إخفاء كلمة السر
 Required. An Egyptian mobile number, like 01012345678. We use it to contact you. ||| مطلوب. رقم موبايل مصري زي 01012345678. بنستخدمه عشان نكلمك.
+My account ||| حسابى
+Repeat email ||| كرر الإيميل
+Save email ||| احفظ الإيميل
+Optional. Add an email and you can sign in with it as well as your phone. Leave it empty to remove it. ||| اختيارى. ضيف إيميل وتقدر تدخل بيه زي رقم التليفون. سيبها فاضية لو عايز تشيله.
+The two emails do not match. ||| الإيميلين مش زي بعض.
+Your email is saved. ||| الإيميل اتحفظ.
 """
 
 AR = {}
