@@ -28,7 +28,8 @@
   "batch-22-b1-d201-205",
   "batch-23-b1-d206-210",
   "batch-24-b1-d211-215",
-  "batch-25-b1-d216-220"
+  "batch-25-b1-d216-220",
+  "batch-26-b1-d221-225"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -24872,6 +24873,556 @@
     }
    ],
    "words": 319
+  },
+  {
+   "id": "b1-d221",
+   "day": 221,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "Homesick in a Warm City",
+   "titleAr": "الغربة في مدينة دافية",
+   "canDo": "توصف إحساس الغربة في مدينة دافية.",
+   "audio": "b1-d221-story.mp3",
+   "passage": "Nobody warned me that you can be homesick in a warm city with a blue sky and friendly people, and that the sunshine can make it worse.\n\nThe *longing* did not come in the first month, when everything was new and I was busy finding a bank and a bus. It came in the fourth month, on a Sunday, in a park, with a coffee, while a family near me was arguing about a football match in a *dialect* I did not understand.\n\nThat is the thing about *nostalgia*: it is not about a place. It is about being understood without effort. For four months every conversation had been work. Even the easy ones. Even the man in the shop. And on that bench I understood that I had not had a single sentence all week that I did not have to construct.\n\nThe *warmth* of the city was real, and it was not enough, and that felt ungrateful. I called my mother and told her the weather was beautiful, because that is what you say, and she said, \"Then why do you sound like that?\"\n\nThe *distance* is not kilometres. It is the number of people who know what you mean before you finish. In my city that number was forty. Here it was one, and that one was a cousin I did not like very much, and I started calling him on Sundays, and we became friends, which is a whole other story. *Belonging* is not a feeling you can buy a ticket for. It arrives late, and it arrives sideways, usually through somebody you did not choose. My cousin and I are friends now, and I am not sure either of us would have chosen it in a better year, and that is how a city gives you a person: through the gap where the language stops.",
+   "vocab": [
+    {
+     "word": "longing",
+     "mark": "longing",
+     "ipa": "/ˈlɒŋɪŋ/",
+     "def": "a strong sad wish for something you do not have",
+     "audio": "b1-d221-w-longing.mp3"
+    },
+    {
+     "word": "dialect",
+     "mark": "dialect",
+     "ipa": "/ˈdaɪəlekt/",
+     "def": "the form of a language spoken in one area",
+     "audio": "b1-d221-w-dialect.mp3"
+    },
+    {
+     "word": "nostalgia",
+     "mark": "nostalgia",
+     "ipa": "/nɒˈstældʒə/",
+     "def": "a warm sad feeling about the past",
+     "audio": "b1-d221-w-nostalgia.mp3"
+    },
+    {
+     "word": "warmth",
+     "mark": "warmth",
+     "ipa": "/wɔːmθ/",
+     "def": "kindness and friendly feeling",
+     "audio": "b1-d221-w-warmth.mp3"
+    },
+    {
+     "word": "distance",
+     "mark": "distance",
+     "ipa": "/ˈdɪstəns/",
+     "def": "the space between two places",
+     "audio": "b1-d221-w-distance.mp3"
+    },
+    {
+     "word": "belonging",
+     "mark": "Belonging",
+     "ipa": "/bɪˈlɒŋɪŋ/",
+     "def": "the feeling of being accepted in a place",
+     "audio": "b1-d221-w-belonging.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When did the homesickness come?",
+     "options": [
+      "In the first week",
+      "In the fourth month",
+      "After a year",
+      "It never came"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was the family in the park arguing about?",
+     "options": [
+      "A football match",
+      "Money",
+      "A wedding",
+      "The weather"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does he say nostalgia is about?",
+     "options": [
+      "The weather",
+      "Food",
+      "A house",
+      "Being understood without effort"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Who did he start calling on Sundays?",
+     "options": [
+      "His mother",
+      "A friend from work",
+      "A cousin he did not like very much",
+      "The shopkeeper"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is \"longing\"?",
+     "options": [
+      "A kind of dialect",
+      "A strong sad wish for something",
+      "A warm city",
+      "A long journey"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 310
+  },
+  {
+   "id": "b1-d222",
+   "day": 222,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "A Chair by the Window",
+   "titleAr": "كرسي جنب الشباك",
+   "canDo": "تتكلم عن مكان بتحب تقعد فيه في البيت.",
+   "audio": "b1-d222-story.mp3",
+   "passage": "Every flat I have lived in has had one *spot* that was mine, and it has never been the biggest room or the best furniture.\n\nIn this flat it is an old *armchair* by the window, and it is there for two reasons: the *sunlight* comes in from eleven to one, and the window looks at a wall with a *crack* in it that a plant has decided to live in.\n\nI bought a *cushion* for it and my wife laughed, because the armchair was free and the cushion cost more than the chair. She is right, and the cushion is the reason the chair is comfortable, so I consider the economics sound.\n\nI sit there for twenty minutes in the morning with tea and no phone. It is not meditation and I am not going to pretend it is. It is simply the only place in the flat where I am not in front of anything: not a screen, not a list, not a person who needs something.\n\nThe children know this. They come to the chair only if it is important, and they have an internal rule about what important means, which is stricter than mine. My son once stood at the edge of the room for two minutes, waiting, and then said, \"It is not important,\" and went away, and I have thought about that sentence more than he would believe.\n\nWhen we move, the armchair will not come. It is too old, and the legs are finished. But I have already decided that whatever flat we go to, I will find the window with the light, and I will sit under it, and I will be twenty minutes a day of no use to anybody. Twenty minutes a day, and I do not answer the phone in it, and the flat is not mine, and the chair is not mine, and the light is nobody's, and it is the most settled I ever feel.",
+   "vocab": [
+    {
+     "word": "spot",
+     "mark": "spot",
+     "ipa": "/spɒt/",
+     "def": "a particular place",
+     "audio": "b1-d222-w-spot.mp3"
+    },
+    {
+     "word": "armchair",
+     "mark": "armchair",
+     "ipa": "/ˈɑːmtʃeə(r)/",
+     "def": "a soft chair with sides for your arms",
+     "audio": "b1-d222-w-armchair.mp3"
+    },
+    {
+     "word": "sunlight",
+     "mark": "sunlight",
+     "ipa": "/ˈsʌnlaɪt/",
+     "def": "the light that comes from the sun",
+     "audio": "b1-d222-w-sunlight.mp3"
+    },
+    {
+     "word": "crack",
+     "mark": "crack",
+     "ipa": "/kræk/",
+     "def": "a thin line where something is broken",
+     "audio": "b1-d222-w-crack.mp3"
+    },
+    {
+     "word": "cushion",
+     "mark": "cushion",
+     "ipa": "/ˈkʊʃn/",
+     "def": "the soft bag you put on a chair",
+     "audio": "b1-d222-w-cushion.mp3"
+    },
+    {
+     "word": "economics",
+     "mark": "economics",
+     "ipa": "/ˌiːkəˈnɒmɪks/",
+     "def": "the study of money and how it is used",
+     "audio": "b1-d222-w-economics.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the window look at?",
+     "options": [
+      "The street",
+      "A garden",
+      "A wall with a crack and a plant",
+      "Another building"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "When does the sunlight come in?",
+     "options": [
+      "Six to eight",
+      "Eleven to one",
+      "Three to five",
+      "All day"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What cost more than the chair?",
+     "options": [
+      "The cushion",
+      "The plant",
+      "The tea",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did his son say?",
+     "options": [
+      "I need help",
+      "Can I sit",
+      "Where is my phone",
+      "It is not important"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is a \"crack\"?",
+     "options": [
+      "A kind of chair",
+      "A small plant",
+      "A thin line where something is broken",
+      "A window"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 328
+  },
+  {
+   "id": "b1-d223",
+   "day": 223,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Man Downstairs",
+   "titleAr": "الراجل اللي تحت",
+   "canDo": "تتعامل مع جار من تحت وتفهم شكواه.",
+   "audio": "b1-d223-story.mp3",
+   "passage": "The man downstairs knocked on my door at ten at night, and his *complaint* was not the one I expected.\n\nI expected noise. Everybody complains about noise. He said the noise was fine, the children were fine, and the music was fine. What he wanted to talk about was *footsteps*: not the sound, but the *bang* at the end of the corridor, where my son jumps the last two steps every evening at nine.\n\n\"It is one bang,\" he said. \"I know it is one bang. But it comes at the same time every night, and now I wait for it, and I cannot sleep until I have heard it.\"\n\nThat is a different kind of complaint. It was not about sound. It was about a man who had been trained by my son into a small nightly appointment with a bang.\n\nI said I would speak to him. He said, \"Do not tell him off. Just tell him that the man downstairs hears everything, and he will stop by himself.\" He was right. My son stopped, and then he started coming down quietly on purpose, which is worse, because now he arrives at the door looking like a spy.\n\nI bought a thick *rug* for the corridor, which is not *soundproof* and does not pretend to be, and I gave the man a box of sweets at Eid, which is a *neighbourly* thing to do and also a way of saying sorry without a speech. He gave us a bag of oranges in return. We are, I think, friends now, in the way that people in a building are friends: through the ceiling. He is seventy-one and he lives alone and he hears everything, and I have started to think of him as the building's memory, which is a heavy job for a man with a bad knee.",
+   "vocab": [
+    {
+     "word": "complaint",
+     "mark": "complaint",
+     "ipa": "/kəmˈpleɪnt/",
+     "def": "a statement that you are not happy about something",
+     "audio": "b1-d223-w-complaint.mp3"
+    },
+    {
+     "word": "footsteps",
+     "mark": "footsteps",
+     "ipa": "/ˈfʊtsteps/",
+     "def": "the sounds of somebody walking",
+     "audio": "b1-d223-w-footsteps.mp3"
+    },
+    {
+     "word": "bang",
+     "mark": "bang",
+     "ipa": "/bæŋ/",
+     "def": "a sudden loud noise",
+     "audio": "b1-d223-w-bang.mp3"
+    },
+    {
+     "word": "soundproof",
+     "mark": "soundproof",
+     "ipa": "/ˈsaʊndpruːf/",
+     "def": "built so that sound cannot pass through",
+     "audio": "b1-d223-w-soundproof.mp3"
+    },
+    {
+     "word": "rug",
+     "mark": "rug",
+     "ipa": "/rʌɡ/",
+     "def": "a small carpet for one part of a floor",
+     "audio": "b1-d223-w-rug.mp3"
+    },
+    {
+     "word": "neighbourly",
+     "mark": "neighbourly",
+     "ipa": "/ˈneɪbəli/",
+     "def": "friendly and helpful to the people who live near you",
+     "audio": "b1-d223-w-neighbourly.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What was the complaint about?",
+     "options": [
+      "Music",
+      "The children shouting",
+      "The television",
+      "Footsteps and one bang"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "When did the bang happen?",
+     "options": [
+      "In the morning",
+      "At midnight",
+      "Every evening at nine",
+      "On Fridays"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the neighbour ask him not to do?",
+     "options": [
+      "Close the door",
+      "Tell the boy off",
+      "Buy a rug",
+      "Call the landlord"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the writer give him at Eid?",
+     "options": [
+      "A box of sweets",
+      "A rug",
+      "Oranges",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"soundproof\" mean?",
+     "options": [
+      "Very noisy",
+      "Covered with a rug",
+      "Full of footsteps",
+      "Built so sound cannot pass through"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 310
+  },
+  {
+   "id": "b1-d224",
+   "day": 224,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Winter I Learned to Cook",
+   "titleAr": "الشتا اللي اتعلمت فيه أطبخ",
+   "canDo": "تحكي الشتا اللي اتعلمت فيه تطبخ.",
+   "audio": "b1-d224-story.mp3",
+   "passage": "I learned to *cook* in a winter when I could not afford to eat out, and I learned it badly and slowly and with a great deal of smoke.\n\nMy first meal was rice. It was not rice. It was a single solid object that had to be removed from the pot with a knife, and I ate it anyway, with yogurt, because I was twenty-six and hungry and proud.\n\nThe problem was not *ingredients*. There were only four of them and I could buy all four. The problem was that nobody had ever told me the difference between *simmer* and boil, and between a spoon of *seasoning* and a spoon of salt, and between a pan that is hot and a pan that is ready.\n\nI burned three pans in two months. I learned that a *burn* smell stays in a flat for two days and in a person's confidence for longer. I learned to write things down, which is how I discovered that my mother had been telling me the same instructions for years and I had been listening with half an ear.\n\nBy March I could make six dishes. Not well. Adequately. And there is a moment in that process that I have never forgotten: the first time I tasted something I had made and thought, without irony, \"this is good\". It was lentil soup. It cost almost nothing. I have made it four hundred times since, and it has never been as good as that first pot, and I know exactly why, and it has nothing to do with the *ingredients*. The lentil soup was good because I was hungry, and twenty-six, and alone, and it was the first thing in that winter that I had made with my own hands and could offer to somebody else.",
+   "vocab": [
+    {
+     "word": "cook",
+     "mark": "cook",
+     "ipa": "/kʊk/",
+     "def": "to prepare food using heat",
+     "audio": "b1-d224-w-cook.mp3"
+    },
+    {
+     "word": "ingredients",
+     "mark": "ingredients",
+     "ipa": "/ɪnˈɡriːdiənts/",
+     "def": "the foods you use to make a dish",
+     "audio": "b1-d224-w-ingredients.mp3"
+    },
+    {
+     "word": "simmer",
+     "mark": "simmer",
+     "ipa": "/ˈsɪmə(r)/",
+     "def": "to cook gently with small bubbles",
+     "audio": "b1-d224-w-simmer.mp3"
+    },
+    {
+     "word": "seasoning",
+     "mark": "seasoning",
+     "ipa": "/ˈsiːzənɪŋ/",
+     "def": "salt, pepper and spices added to food",
+     "audio": "b1-d224-w-seasoning.mp3"
+    },
+    {
+     "word": "burn",
+     "mark": "burn",
+     "ipa": "/bɜːn/",
+     "def": "to damage food with too much heat",
+     "audio": "b1-d224-w-burn.mp3"
+    },
+    {
+     "word": "tasted",
+     "mark": "tasted",
+     "ipa": "/ˈteɪstɪd/",
+     "def": "put food in your mouth to check its flavour",
+     "audio": "b1-d224-w-tasted.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why did he learn to cook?",
+     "options": [
+      "He could not afford to eat out",
+      "He was ill",
+      "His wife asked him",
+      "He took a class"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was his first meal?",
+     "options": [
+      "Lentil soup",
+      "Chicken",
+      "Bread",
+      "Rice"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How many pans did he burn?",
+     "options": [
+      "One",
+      "Six",
+      "Three",
+      "Ten"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What could he make by March?",
+     "options": [
+      "Twenty dishes",
+      "Six dishes",
+      "One dish",
+      "Nothing"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"simmer\" mean?",
+     "options": [
+      "To cook gently with small bubbles",
+      "To boil very fast",
+      "To fry in oil",
+      "To burn slightly"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 303
+  },
+  {
+   "id": "b1-d225",
+   "day": 225,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "A Language I Borrowed",
+   "titleAr": "لغة استعرتها",
+   "canDo": "تتكلم عن لغة استعرتها من مكان جديد.",
+   "audio": "b1-d225-story.mp3",
+   "passage": "I speak the language of that city like a *borrowed* coat: it fits, more or less, and everybody can see it is not mine.\n\nMy *vocabulary* is strange. It is the vocabulary of a man who learned from shopkeepers and bus drivers, so I can argue about the price of tomatoes and I cannot discuss politics. My *grammar* is a museum of small errors that have become habits. I have one *phrase* that I use for everything, and people laugh at me for it, kindly, and I keep using it.\n\nFor two years I was afraid of the telephone, because on the telephone you cannot point. Then a woman at work told me that my accent was not the problem. \"You are *fluent* enough,\" she said. \"You just do not believe it.\"\n\nShe was right, and that is the strangest part of learning a language as an adult. The *mistake* is not in the mouth. It is in the pause before the mouth opens. I stopped pausing. I started making mistakes faster, and people understood me better, because a man who speaks badly and quickly is more useful than a man who speaks well and never starts.\n\nI still have the borrowed coat. I will never sound like them, and I have stopped wanting to. What I wanted, in the end, was to be understood by the man who sells me bread, and to make him laugh once. I did both. The coat is mine now, in the way that a borrowed coat becomes yours: by wearing it in the rain. The coat is a little worn at the elbows now, and I have stopped noticing that it was not made for me, and that is what fluency is, in the end: forgetting what you are wearing, and wearing it in the rain anyway, and not thinking about the sleeves.",
+   "vocab": [
+    {
+     "word": "borrowed",
+     "mark": "borrowed",
+     "ipa": "/ˈbɒrəʊd/",
+     "def": "taken and used for a time, then returned",
+     "audio": "b1-d225-w-borrowed.mp3"
+    },
+    {
+     "word": "vocabulary",
+     "mark": "vocabulary",
+     "ipa": "/vəˈkæbjələri/",
+     "def": "all the words a person knows",
+     "audio": "b1-d225-w-vocabulary.mp3"
+    },
+    {
+     "word": "grammar",
+     "mark": "grammar",
+     "ipa": "/ˈɡræmə(r)/",
+     "def": "the rules for putting words together",
+     "audio": "b1-d225-w-grammar.mp3"
+    },
+    {
+     "word": "phrase",
+     "mark": "phrase",
+     "ipa": "/freɪz/",
+     "def": "a small group of words used together",
+     "audio": "b1-d225-w-phrase.mp3"
+    },
+    {
+     "word": "fluent",
+     "mark": "fluent",
+     "ipa": "/ˈfluːənt/",
+     "def": "able to speak a language easily",
+     "audio": "b1-d225-w-fluent.mp3"
+    },
+    {
+     "word": "mistake",
+     "mark": "mistake",
+     "ipa": "/mɪˈsteɪk/",
+     "def": "something done in the wrong way",
+     "audio": "b1-d225-w-mistake.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How does he describe his language?",
+     "options": [
+      "Like a second home",
+      "Like a borrowed coat",
+      "Like a wall",
+      "Like a book"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why is his vocabulary strange?",
+     "options": [
+      "He learned from shopkeepers and bus drivers",
+      "He studied it at school",
+      "He read only books",
+      "He learned it from television"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was he afraid of?",
+     "options": [
+      "The market",
+      "His colleagues",
+      "Writing",
+      "The telephone"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the woman at work say?",
+     "options": [
+      "He needs more grammar",
+      "He should take a course",
+      "He is fluent enough but does not believe it",
+      "He should speak slower"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"fluent\" mean?",
+     "options": [
+      "Speaking very fast",
+      "Able to speak a language easily",
+      "Making no mistakes",
+      "Speaking with an accent"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 310
   }
  ]
 }
