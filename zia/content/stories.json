@@ -25,7 +25,8 @@
   "batch-19-b1-d186-190",
   "batch-20-b1-d191-195",
   "batch-21-b1-d196-200",
-  "batch-22-b1-d201-205"
+  "batch-22-b1-d201-205",
+  "batch-23-b1-d206-210"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -23219,6 +23220,556 @@
     }
    ],
    "words": 304
+  },
+  {
+   "id": "b1-d206",
+   "day": 206,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Map That Was Wrong",
+   "titleAr": "الخريطة اللي كانت غلط",
+   "canDo": "تشرح إزاي خريطة غلط ضيّعتك.",
+   "audio": "b1-d206-story.mp3",
+   "passage": "The *map* I bought at the station was *outdated* by about four years, and in four years a town can lose a road and gain a ring road, which is exactly what had happened.\n\nThe shop sold it without a word, which I now understand was a kind of honesty. It was a nice map. It had a *legend* in three languages and a small *compass* in the corner, and the paper was good, and none of that helps when the street it shows you is now a building site.\n\nFor an hour I followed it. The map was not *misleading* in an obvious way; it was *misleading* in a quiet way, like a man who is wrong about one detail and confident about everything else. I walked a *grid* of streets that existed, and then I arrived at a place where the map said there should be a square, and there was a wall.\n\nI asked a boy. He looked at the map, laughed, and turned it upside down, and then he pointed. The square was behind me, two hundred metres, *unmarked* on the paper because it was new.\n\nWhat I learned is not \"buy a new map\". What I learned is that a map is an opinion about a town, written by somebody who was there once. The town has no obligation to agree with it. Since then I ask one person before I open the map, and the person has never once been wrong. I have kept that map, folded in a book, and I do not use it. It is a reminder that confidence is not the same as accuracy, and that a confident wrong map is worse than no map at all, because it takes away the one thing you need: the decision to ask.",
+   "vocab": [
+    {
+     "word": "outdated",
+     "mark": "outdated",
+     "ipa": "/ˌaʊtˈdeɪtɪd/",
+     "def": "old and no longer correct",
+     "audio": "b1-d206-w-outdated.mp3"
+    },
+    {
+     "word": "legend",
+     "mark": "legend",
+     "ipa": "/ˈledʒənd/",
+     "def": "the list on a map that explains the symbols",
+     "audio": "b1-d206-w-legend.mp3"
+    },
+    {
+     "word": "compass",
+     "mark": "compass",
+     "ipa": "/ˈkʌmpəs/",
+     "def": "the small instrument that shows north",
+     "audio": "b1-d206-w-compass.mp3"
+    },
+    {
+     "word": "misleading",
+     "mark": "misleading",
+     "ipa": "/ˌmɪsˈliːdɪŋ/",
+     "def": "giving a wrong idea without saying a lie",
+     "audio": "b1-d206-w-misleading.mp3"
+    },
+    {
+     "word": "grid",
+     "mark": "grid",
+     "ipa": "/ɡrɪd/",
+     "def": "a pattern of straight lines crossing each other",
+     "audio": "b1-d206-w-grid.mp3"
+    },
+    {
+     "word": "unmarked",
+     "mark": "unmarked",
+     "ipa": "/ˌʌnˈmɑːkt/",
+     "def": "not shown or not labelled",
+     "audio": "b1-d206-w-unmarked.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How old was the map?",
+     "options": [
+      "Ten years",
+      "One year",
+      "About four years",
+      "Twenty years"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What was good about the map?",
+     "options": [
+      "Its price",
+      "Its paper and its legend",
+      "Its size",
+      "Its date"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was in the place where the map showed a square?",
+     "options": [
+      "A wall",
+      "A market",
+      "A station",
+      "A park"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the boy do?",
+     "options": [
+      "Sold him a new map",
+      "Walked with him",
+      "Said he did not know",
+      "Turned the map upside down and pointed"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"misleading\" mean?",
+     "options": [
+      "Completely false",
+      "Very old",
+      "Giving a wrong idea without telling a lie",
+      "Very detailed"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 300
+  },
+  {
+   "id": "b1-d207",
+   "day": 207,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "Winter in a Coastal Town",
+   "titleAr": "الشتا في مدينة على البحر",
+   "canDo": "توصف مدينة ساحلية في الشتا.",
+   "audio": "b1-d207-story.mp3",
+   "passage": "In summer the *coastal* town has a population of forty thousand. In winter it has four thousand, and the difference is not only people. It is the *volume* of everything.\n\nThe *seafront* is a long line of closed cafés with chairs stacked inside the windows. The *promenade* is where the town walks in July; in January it belongs to three dogs and a man with a metal detector.\n\nWhen the *fog* comes in, which is often, you cannot see the water at all, and the town becomes a place with no sea, only the sound of it. People still say \"the sea is loud today\" and look at a white wall.\n\nA *gale* in February can close the road for two days. The waves come over the wall and leave stones on the pavement, and men from the municipality come with a small machine to put the stones back, and the sea takes them again in March. This is not a crisis. It is a *bleak* kind of maintenance, and the town has been doing it for a hundred years.\n\nThe strangest thing is that the people who stay are happy. They know each other. The baker knows what you want before you say it, and in winter the *storm* is a social event: everybody stands at the window of the café that stays open, watching the water and saying the same things.\n\nI asked a woman if she did not find it sad, all those empty chairs. She said, \"In summer I cannot hear myself think. In winter I have the town back.\" Then she went out into the wind, and the door slammed, and she did not look back, which is how people walk here in January. I have thought about her sentence for years. Most of us spend our lives looking for a place with more people in it. She had found a place where she could hear herself, and she was not going to apologise for it.",
+   "vocab": [
+    {
+     "word": "coastal",
+     "mark": "coastal",
+     "ipa": "/ˈkəʊstl/",
+     "def": "on or near the sea",
+     "audio": "b1-d207-w-coastal.mp3"
+    },
+    {
+     "word": "seafront",
+     "mark": "seafront",
+     "ipa": "/ˈsiːfrʌnt/",
+     "def": "the part of a town facing the sea",
+     "audio": "b1-d207-w-seafront.mp3"
+    },
+    {
+     "word": "promenade",
+     "mark": "promenade",
+     "ipa": "/ˌprɒməˈnɑːd/",
+     "def": "the wide path where people walk beside the sea",
+     "audio": "b1-d207-w-promenade.mp3"
+    },
+    {
+     "word": "fog",
+     "mark": "fog",
+     "ipa": "/fɒɡ/",
+     "def": "thick cloud near the ground that hides things",
+     "audio": "b1-d207-w-fog.mp3"
+    },
+    {
+     "word": "gale",
+     "mark": "gale",
+     "ipa": "/ɡeɪl/",
+     "def": "a very strong wind",
+     "audio": "b1-d207-w-gale.mp3"
+    },
+    {
+     "word": "bleak",
+     "mark": "bleak",
+     "ipa": "/bliːk/",
+     "def": "cold, empty and without hope",
+     "audio": "b1-d207-w-bleak.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the summer population?",
+     "options": [
+      "Four thousand",
+      "Fourteen thousand",
+      "A hundred thousand",
+      "Forty thousand"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the fog hide?",
+     "options": [
+      "The cafés",
+      "The road",
+      "The water",
+      "The people"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does the municipality do after a gale?",
+     "options": [
+      "Closes the road for a month",
+      "Puts the stones back",
+      "Builds a new wall",
+      "Nothing"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the woman say about winter?",
+     "options": [
+      "She has the town back",
+      "It is too cold",
+      "It is dangerous",
+      "She prefers summer"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"gale\"?",
+     "options": [
+      "A thick fog",
+      "A high wave",
+      "A kind of path",
+      "A very strong wind"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 332
+  },
+  {
+   "id": "b1-d208",
+   "day": 208,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Bus Driver's Playlist",
+   "titleAr": "بلاي ليست سواق الأتوبيس",
+   "canDo": "تتكلم عن موسيقى وذوق من رحلة.",
+   "audio": "b1-d208-story.mp3",
+   "passage": "The bus was old, the road was long, and the driver had a *playlist* that he had clearly been building for twenty years.\n\nIt began with a song everybody knew, at a *volume* that was slightly too high but not unpleasant, and the bus, which had been silent, became a bus. Two women in front of me started to sing the *lyrics* quietly. A boy put his phone down.\n\nThen the driver changed *genre*, without warning, to something from the seventies, and half the bus groaned and half the bus came alive. He watched us in the mirror and smiled, which is when I understood that the playlist was not background. It was a conversation he was having with forty people at once, and he had been having it for years.\n\nAt a small stop a man got on and asked for a *request*, and the driver said, \"Later, after the mountains,\" and the man nodded, as if that were a proper answer, which it was.\n\nThe *melody* of the next song was so simple that everybody could hum it, and everybody did, badly, and the bus went over the mountains with a sound that had nothing to do with the engine.\n\nMy *taste* in music is not his taste. I would not have chosen one song on that list. But I got off that bus in a better mood than I got on, which is more than I can say for any flight I have ever taken, and the driver said, \"Next time, bring your own.\" I have his playlist in my head now, which is the only way music ever really travels: not on a phone, but in somebody who heard it in a bus and cannot get it out. I have tried to make a playlist for a car since then, and it is not the same. A bus is a room with strangers in it, and strangers make a song better.",
+   "vocab": [
+    {
+     "word": "playlist",
+     "mark": "playlist",
+     "ipa": "/ˈpleɪlɪst/",
+     "def": "a list of songs chosen to play one after another",
+     "audio": "b1-d208-w-playlist.mp3"
+    },
+    {
+     "word": "volume",
+     "mark": "volume",
+     "ipa": "/ˈvɒljuːm/",
+     "def": "how loud a sound is",
+     "audio": "b1-d208-w-volume.mp3"
+    },
+    {
+     "word": "lyrics",
+     "mark": "lyrics",
+     "ipa": "/ˈlɪrɪks/",
+     "def": "the words of a song",
+     "audio": "b1-d208-w-lyrics.mp3"
+    },
+    {
+     "word": "genre",
+     "mark": "genre",
+     "ipa": "/ˈʒɒnrə/",
+     "def": "a type of music, film or book",
+     "audio": "b1-d208-w-genre.mp3"
+    },
+    {
+     "word": "request",
+     "mark": "request",
+     "ipa": "/rɪˈkwest/",
+     "def": "a polite ask for something",
+     "audio": "b1-d208-w-request.mp3"
+    },
+    {
+     "word": "melody",
+     "mark": "melody",
+     "ipa": "/ˈmelədi/",
+     "def": "the tune of a song",
+     "audio": "b1-d208-w-melody.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long had the driver been building the playlist?",
+     "options": [
+      "Twenty years",
+      "Two years",
+      "A month",
+      "Ten years"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How did the passengers react to the change of genre?",
+     "options": [
+      "Everybody loved it",
+      "Everybody complained",
+      "Nobody noticed",
+      "Half groaned and half came alive"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the driver say to the man who asked for a request?",
+     "options": [
+      "No",
+      "Choose another",
+      "Later, after the mountains",
+      "It is not allowed"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How did the writer feel getting off the bus?",
+     "options": [
+      "Tired",
+      "In a better mood than when he got on",
+      "Angry",
+      "The same"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what are \"lyrics\"?",
+     "options": [
+      "The words of a song",
+      "The tune",
+      "The volume",
+      "A kind of request"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 325
+  },
+  {
+   "id": "b1-d209",
+   "day": 209,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "Two Suitcases and a Promise",
+   "titleAr": "شنطتين ووعد",
+   "audio": "b1-d209-story.mp3",
+   "canDo": "تحكي وعد مرتبط بشنطة سفر.",
+   "passage": "My grandmother left her town in 1968 with two suitcases and a *vow*: she would come back when her father was buried there, and not before.\n\nThe suitcases were not large. One held clothes and *belongings*, and the other held things that had no use at all: a *photograph* of a house, a key to a door that no longer existed, and a small *sealed* envelope that she never opened in front of anybody.\n\nShe kept that vow for forty-one years. She did not go back for weddings, or for her brother's funeral, or for the house when it was sold. When we asked why, she said the same sentence every time: \"I said I would not.\"\n\nShe went back in 2009, at eighty-two, with one small bag, because a *guardian* of the family land had died and somebody had to sign a paper. She stayed four days. She came home and said the town was smaller than the key.\n\nThat is the thing about a *duty* kept for forty years: it does not become lighter, and it does not become heavier either. It becomes the shape of a person. My grandmother was not a woman with a promise. She was a woman made by one, and when the promise was finished, she was a little quieter for a year, as if a room in her house had been emptied.\n\nThe envelope is with my mother now. It is still sealed. Nobody has opened it, and I have decided that nobody will, because some things are not information. They are just a kept word, in a suitcase, in a cupboard, in a country that is not the one they came from. My mother says the key is still in the envelope. I do not know if that is true. It is a good thing to believe about a woman who kept a promise for forty-one years.",
+   "vocab": [
+    {
+     "word": "vow",
+     "mark": "vow",
+     "ipa": "/vaʊ/",
+     "def": "a very serious promise",
+     "audio": "b1-d209-w-vow.mp3"
+    },
+    {
+     "word": "belongings",
+     "mark": "belongings",
+     "ipa": "/bɪˈlɒŋɪŋz/",
+     "def": "the things you own",
+     "audio": "b1-d209-w-belongings.mp3"
+    },
+    {
+     "word": "photograph",
+     "mark": "photograph",
+     "ipa": "/ˈfəʊtəɡrɑːf/",
+     "def": "a picture taken with a camera",
+     "audio": "b1-d209-w-photograph.mp3"
+    },
+    {
+     "word": "sealed",
+     "mark": "sealed",
+     "ipa": "/siːld/",
+     "def": "closed and stuck so it cannot be opened quietly",
+     "audio": "b1-d209-w-sealed.mp3"
+    },
+    {
+     "word": "guardian",
+     "mark": "guardian",
+     "ipa": "/ˈɡɑːdiən/",
+     "def": "a person who protects or is responsible for something",
+     "audio": "b1-d209-w-guardian.mp3"
+    },
+    {
+     "word": "duty",
+     "mark": "duty",
+     "ipa": "/ˈdjuːti/",
+     "def": "something you must do because it is right",
+     "audio": "b1-d209-w-duty.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When did the grandmother leave her town?",
+     "options": [
+      "1978",
+      "1968",
+      "2009",
+      "1958"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was in the second suitcase?",
+     "options": [
+      "Things with no use",
+      "Clothes",
+      "Money",
+      "Food"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How long did she keep the vow?",
+     "options": [
+      "Twenty years",
+      "Ten years",
+      "Four years",
+      "Forty-one years"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why did she go back in 2009?",
+     "options": [
+      "For a wedding",
+      "For her brother's funeral",
+      "To sign a paper after a guardian died",
+      "To sell the house"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is a \"vow\"?",
+     "options": [
+      "A kind of suitcase",
+      "A very serious promise",
+      "A sealed envelope",
+      "A legal paper"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 317
+  },
+  {
+   "id": "b1-d210",
+   "day": 210,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The City That Smelled of Rain",
+   "titleAr": "المدينة اللي ريحتها مطر",
+   "canDo": "توصف مدينة من ريحتها.",
+   "audio": "b1-d210-story.mp3",
+   "passage": "There is a city I remember by its smell, and the smell is *rain* on hot *asphalt* in the late afternoon.\n\nI was there for nine days in a month when it *showers* for twenty minutes every day and then stops, and the whole city becomes *humid* and bright and slightly unreal. The pavement dries in patches. The *drain* at the corner makes a noise for an hour afterwards. Everybody walks a little faster and nobody opens an umbrella.\n\nThe first time it happened I was standing outside a shop with a bag of fruit, and I stopped, and a man behind me said, \"Every day at four,\" as if it were a law.\n\nAfter four days I could tell the time by it. After seven days I could tell where I was: the smell was different in the old town, where the rain hit stone, and near the river, where it hit *wet* earth and something green.\n\nI have never been back. I have been in cities that are more beautiful, and cities that are more interesting, and cities where I was happier. But when it rains here, in my own dry street, for one second I am there, and I can hear the drain, and I am standing outside a shop with a bag of fruit, and I am not in a hurry at all.\n\nThat is what a place leaves you: not a photograph and not a story. A *shower*, twenty minutes long, in a city you cannot name in one sentence. The rain here is different. It comes with dust and it smells of nothing, and for twenty minutes every year I stand at the window and wait for a city that is not going to arrive. Nine days, and I can still smell it. That is not memory. That is weather, stored somewhere in the body, waiting for the right afternoon.",
+   "vocab": [
+    {
+     "word": "rain",
+     "mark": "rain",
+     "ipa": "/reɪn/",
+     "def": "water falling from the sky",
+     "audio": "b1-d210-w-rain.mp3"
+    },
+    {
+     "word": "asphalt",
+     "mark": "asphalt",
+     "ipa": "/ˈæsfælt/",
+     "def": "the hard black surface of a road",
+     "audio": "b1-d210-w-asphalt.mp3"
+    },
+    {
+     "word": "showers",
+     "mark": "showers",
+     "ipa": "/ˈʃaʊəz/",
+     "def": "short periods of rain",
+     "audio": "b1-d210-w-showers.mp3"
+    },
+    {
+     "word": "humid",
+     "mark": "humid",
+     "ipa": "/ˈhjuːmɪd/",
+     "def": "with a lot of water in the air",
+     "audio": "b1-d210-w-humid.mp3"
+    },
+    {
+     "word": "drain",
+     "mark": "drain",
+     "ipa": "/dreɪn/",
+     "def": "the hole or pipe that carries water away",
+     "audio": "b1-d210-w-drain.mp3"
+    },
+    {
+     "word": "wet",
+     "mark": "wet",
+     "ipa": "/wet/",
+     "def": "covered with water",
+     "audio": "b1-d210-w-wet.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long was he in the city?",
+     "options": [
+      "Four days",
+      "Seven days",
+      "Nine days",
+      "A month"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How long does the rain last?",
+     "options": [
+      "An hour",
+      "Twenty minutes",
+      "All afternoon",
+      "Five minutes"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the man behind him say?",
+     "options": [
+      "Every day at four",
+      "It never rains here",
+      "You need an umbrella",
+      "The shop is closed"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does he remember most clearly?",
+     "options": [
+      "The food",
+      "The people",
+      "The hotel",
+      "The smell of rain on asphalt"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"humid\" mean?",
+     "options": [
+      "Very cold",
+      "Very dry",
+      "With a lot of water in the air",
+      "Very windy"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 316
   }
  ]
 }
