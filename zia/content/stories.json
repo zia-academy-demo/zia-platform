@@ -45,7 +45,8 @@
   "batch-36-b2-d272-276",
   "batch-104-c1-d336-340",
   "batch-105-c1-d341-345",
-  "batch-37-b2-d277-281"
+  "batch-37-b2-d277-281",
+  "batch-106-c1-d346-350"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -34019,6 +34020,556 @@
     }
    ],
    "words": 455
+  },
+  {
+   "id": "c1-d346",
+   "day": 346,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "What a Neighbourhood Owes a Stranger",
+   "titleAr": "حق الحي على الغريب",
+   "canDo": "تناقش حق الحي على الغريب.",
+   "audio": "c1-d346-story.mp3",
+   "passage": "The first month I lived in this building, nobody spoke to me. In the second month, the woman opposite began to say good morning in the lift, and by the fourth month she had told me which bin day was which and that the man on the third floor played music until one in the morning and that nobody had ever complained.\n\nThat is the whole of what a neighbourhood owes a stranger, and it is more than it sounds. It is not friendship, it is not welcome, and it is certainly not kindness. It is *civility*: the low, cheap, essential currency of a street where people have to keep passing each other in a small space.\n\nWhat I had to learn, and I learned it badly, was *deference*. There are rules in a building and none of them are written and most of them are about noise. I played music at a reasonable hour on a Thursday and the man below knocked, politely, and explained that his wife worked nights. I could have argued. I had the law on my side, which is exactly why arguing would have been the wrong move.\n\nThere is a *reciprocity* in this that takes about a year to understand. You keep the noise down, and in exchange the building keeps an eye on your door when you are away, and takes in a parcel, and tells you when the water will be off. Nobody negotiates this. It is simply the arrangement that emerges in any place where people cannot easily leave.\n\nThe *tact* is the difficult part. When the man on the third floor started playing music again in the winter, I had to decide whether to knock. I asked the woman opposite, and she said, in the way that people here do, that it was not her business, which was a way of telling me that it was mine and that she would prefer not to be named in it. I knocked. He turned it down. We have been on good terms since, which is not the same as being friends.\n\nMy *upbringing* had prepared me for the opposite of this. In the street I grew up in, a neighbour was entitled to your opinion about your children, your car and your marriage, and there was no such thing as privacy, only the appearance of it. I have come to prefer the colder version, and I say that with some *scruple*, because the colder version also means that when somebody is in real trouble, the building may not find out for three days.\n\nThat is the honest trade. A street that leaves you alone will leave you alone in the bad week as well as the good one, and the people who praise the anonymity of cities are usually people who have never needed to be found.\n\nSo I do my part of the bargain, and I do it without enthusiasm. I say good morning. I take the parcels in. I do not complain about the music until it is genuinely a problem, and when I complain I do it at the door and not on a group chat. It is not much. It is the entire infrastructure of a place where a thousand strangers agree, without saying so, to make each other's days slightly easier.\n\nI have lived in four buildings and this is the first where I know the name of the man who fixes the boiler. That sounds like a small thing to be pleased about at my age, and it is a small thing, and it is also the difference between a building and a place where you live. The boiler man knows my door now. He knocked on it last winter to tell me it was going to be cold.",
+   "vocab": [
+    {
+     "word": "civility",
+     "mark": "civility",
+     "ipa": "/səˈvɪləti/",
+     "def": "polite behaviour towards other people",
+     "audio": "c1-d346-w-civility.mp3"
+    },
+    {
+     "word": "deference",
+     "mark": "deference",
+     "ipa": "/ˈdefərəns/",
+     "def": "polite respect for someone else's wishes",
+     "audio": "c1-d346-w-deference.mp3"
+    },
+    {
+     "word": "reciprocity",
+     "mark": "reciprocity",
+     "ipa": "/ˌresɪˈprɒsəti/",
+     "def": "the practice of giving back what you receive",
+     "audio": "c1-d346-w-reciprocity.mp3"
+    },
+    {
+     "word": "tact",
+     "mark": "tact",
+     "ipa": "/tækt/",
+     "def": "the ability to say difficult things without offence",
+     "audio": "c1-d346-w-tact.mp3"
+    },
+    {
+     "word": "upbringing",
+     "mark": "upbringing",
+     "ipa": "/ˈʌpbrɪŋɪŋ/",
+     "def": "the way you were raised as a child",
+     "audio": "c1-d346-w-upbringing.mp3"
+    },
+    {
+     "word": "scruple",
+     "mark": "scruple",
+     "ipa": "/ˈskruːpl/",
+     "def": "a moral doubt about whether something is right",
+     "audio": "c1-d346-w-scruple.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did the woman opposite tell him about in the fourth month?",
+     "options": [
+      "The rent and the landlord",
+      "The best bakery nearby",
+      "Bin day and the man on the third floor",
+      "The building committee"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why did arguing about the music not make sense?",
+     "options": [
+      "Because the man was dangerous",
+      "Because he had the law on his side but would have lost the arrangement",
+      "Because the police would not come",
+      "Because the woman opposite asked him not to"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the building do for you in return?",
+     "options": [
+      "Takes in parcels and warns you when the water is off",
+      "Pays part of your rent",
+      "Cleans your stairs",
+      "Fixes the lift"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What happened when he knocked about the music?",
+     "options": [
+      "The man refused to open the door",
+      "They stopped speaking",
+      "The woman opposite complained instead",
+      "The man turned it down and they stayed on good terms"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does the writer say is the honest trade of a city street?",
+     "options": [
+      "It offers friendship to everyone",
+      "It is cheaper than a village",
+      "It leaves you alone in the bad week as well as the good",
+      "It never changes"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 633
+  },
+  {
+   "id": "c1-d347",
+   "day": 347,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Second Country",
+   "titleAr": "البلد التاني",
+   "canDo": "تحكي البلد التاني وإحساسك فيه.",
+   "audio": "c1-d347-story.mp3",
+   "passage": "The second country is not the one you move to. It is the one you build inside yourself afterwards, out of the pieces of the first one that turned out to be useful and the pieces of the new one that turned out to be true.\n\nI noticed it first in an argument. I was being told, by a man in an office, that a form would take three weeks, and I heard myself say something that was not in my original *pedigree*: I said that three weeks was fine. In the country I grew up in, three weeks meant six months and you argued now or you waited forever. In the country I live in, three weeks meant three weeks, and arguing would have cost me an afternoon and a reputation for being difficult.\n\nThe *integrity* of that sentence was not obvious to me at the time. I had learned a rule about a place and I was applying it correctly, which is a different thing from believing it. It took another two years before the sentence came out without my noticing that I was saying it.\n\nWhat the second country is made of is mostly small *painstaking* adjustments of this kind. You learn that a complaint is expected and silence is read as agreement. You learn that a deadline is a promise and not a direction. You learn that being twenty minutes early is normal and that the man who arrives exactly on time is being slightly rude.\n\nThere is a *testimonial* element to all of this that nobody mentions. People who have been here longer than you will decide, at some point, whether you are one of them, and the *decency* of that decision has almost nothing to do with your passport. It has to do with whether you keep the noise down, whether your children are polite at the school gate, whether you are the kind of neighbour who takes a parcel in.\n\nWhat I lost, and I am not sentimental about it, is a certain *dawdling* quality of time. At home, a day could be rearranged at eleven o'clock and nobody thought less of you. Here, a day is a set of commitments, and rearranging one is a small event with a cost. I am more reliable now and less available, and I have not decided which of those is the better man.\n\nThe strangest part of the second country is that it has no flag. You cannot describe it to the people at home because it sounds like a list of habits. You cannot describe it to the people here because it sounds like a complaint. It exists in a language that is neither of your two languages, and the only people who speak it are the ones who have also built one.\n\nMy daughter will not have a second country. She will have one, and it will be this one, and she will find my version of it eccentric in the way that children find their parents eccentric. That is the correct order of things, and it is also, if I am honest, the small grief at the middle of this whole enterprise.\n\nI have a friend who never built a second country and went home after nine years, and he is not unhappy, and he is not the same man who left. He says the hardest part of going back was that the country had kept a version of him on file and was expecting that version to walk off the plane. I think about his sentence more than I think about most books. It is why I have stopped advising anybody on whether to stay or to return, because both of those decisions are made by a person who will not exist in five years.",
+   "vocab": [
+    {
+     "word": "pedigree",
+     "mark": "pedigree",
+     "ipa": "/ˈpedɪɡriː/",
+     "def": "the background you come from",
+     "audio": "c1-d347-w-pedigree.mp3"
+    },
+    {
+     "word": "integrity",
+     "mark": "integrity",
+     "ipa": "/ɪnˈteɡrəti/",
+     "def": "the quality of being honest and consistent",
+     "audio": "c1-d347-w-integrity.mp3"
+    },
+    {
+     "word": "painstaking",
+     "mark": "painstaking",
+     "ipa": "/ˈpeɪnzteɪkɪŋ/",
+     "def": "done with great care and attention",
+     "audio": "c1-d347-w-painstaking.mp3"
+    },
+    {
+     "word": "testimonial",
+     "mark": "testimonial",
+     "ipa": "/ˌtestɪˈməʊniəl/",
+     "def": "a statement describing someone's qualities",
+     "audio": "c1-d347-w-testimonial.mp3"
+    },
+    {
+     "word": "decency",
+     "mark": "decency",
+     "ipa": "/ˈdiːsnsi/",
+     "def": "behaviour that is honest and morally good",
+     "audio": "c1-d347-w-decency.mp3"
+    },
+    {
+     "word": "dawdling",
+     "mark": "dawdling",
+     "ipa": "/ˈdɔːdlɪŋ/",
+     "def": "wasting time by moving or acting slowly",
+     "audio": "c1-d347-w-dawdling.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the second country?",
+     "options": [
+      "The country next to your own",
+      "A holiday home",
+      "Your parents' country",
+      "The one you build inside yourself after you move"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did he say in the office argument?",
+     "options": [
+      "That he would complain",
+      "That he would come back tomorrow",
+      "That three weeks was fine",
+      "That the form was wrong"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does the writer say a deadline is here?",
+     "options": [
+      "A direction",
+      "A promise",
+      "A suggestion",
+      "A formality"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did he lose in the move?",
+     "options": [
+      "The ability to rearrange a day without cost",
+      "His language",
+      "His family's respect",
+      "His profession"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, why can't the second country be described to anyone?",
+     "options": [
+      "It has no name",
+      "It is a secret",
+      "It is too new",
+      "It sounds like a list of habits at home and a complaint here"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 634
+  },
+  {
+   "id": "c1-d348",
+   "day": 348,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Man Who Valued Everything",
+   "titleAr": "الراجل اللي بيحسب قيمة كل حاجة",
+   "canDo": "تحلل حد بيحسب قيمة كل حاجة.",
+   "audio": "c1-d348-story.mp3",
+   "passage": "Uncle Rashad could tell you what anything was worth in about four seconds, and he was almost never wrong, and by the end of his life he had no friends.\n\nHe ran a shop that bought and sold almost anything: furniture, gold, machines, a car once. His *valuation* was famous in the trade. He would look at a piece, turn it over, and name a number, and the number was always the number you could actually get, which is a much rarer skill than knowing what something cost.\n\nThe *haggling* was where he lived. He did not enjoy it and he did not hate it; he was simply at home in it, the way a swimmer is at home in water. He told me once that a price is not a fact, it is an agreement, and that the whole art is to find out what the other man needs without telling him what you need.\n\nWhat he could not do was value anything that had no market. He had a *pledge* from his father, a watch that did not work, and when I asked him what it was worth he said the weight of the gold, which was the correct answer and was not the answer to my question. He knew this. I saw him know it.\n\nThe *principal* in his business was the stock, and he treated the stock with more care than he treated his health. Every item had a paper, every paper had a number, and the numbers were checked on Sundays when the shop was closed. He had a *debtor* list and a creditor list and he could recite both, and I do not think he ever understood why that impressed nobody at dinner.\n\nThe *solvency* of the shop was his religion. He would rather lose a sale than carry a risk, and he said this was not caution but arithmetic: a man who cannot pay on Tuesday has no business being open on Monday. He was right, and he was also, in a way he never examined, frightened.\n\nThe last years were not good. He sold the shop and did not know what to do with the hours, and he began to value things out loud in company, which is a habit that people find unbearable. He told his daughter-in-law what her furniture was worth. He told a neighbour what his car would fetch. Every one of the numbers was accurate and every one of them was an insult.\n\nWhen he died, the family argued about the watch for two months. Nobody wanted it for the gold. They wanted it because he had refused to tell them what it was worth, and the refusal was the only thing he had ever left them that was not a number.\n\nThere is a photograph of him at the counter, taken by a customer, and he is holding a piece of brass and looking at it with an expression that I would describe, if I did not know him, as love. He did not love the brass. He loved the fact that the brass had a number, and the number could be checked, and in a world where almost nothing could be checked he had found one thing that could. I have known three men like him and all of them were difficult and all of them were, in a narrow way, honest.\n\nHe had a rule about the shop that he never wrote down and never explained: nothing was to be sold on a Friday afternoon. I asked him about it once and he said that a man who buys on a Friday afternoon is a man who has been thinking about it too long, and a man who has been thinking too long will pay too little and blame you afterwards. I have used that rule in three different jobs and it has never once been wrong.",
+   "vocab": [
+    {
+     "word": "valuation",
+     "mark": "valuation",
+     "ipa": "/ˌvæljuˈeɪʃn/",
+     "def": "an opinion of how much something is worth",
+     "audio": "c1-d348-w-valuation.mp3"
+    },
+    {
+     "word": "haggling",
+     "mark": "haggling",
+     "ipa": "/ˈhæɡlɪŋ/",
+     "def": "arguing about a price until both agree",
+     "audio": "c1-d348-w-haggling.mp3"
+    },
+    {
+     "word": "pledge",
+     "mark": "pledge",
+     "ipa": "/pledʒ/",
+     "def": "a serious promise, or something given as security",
+     "audio": "c1-d348-w-pledge.mp3"
+    },
+    {
+     "word": "principal",
+     "mark": "principal",
+     "ipa": "/ˈprɪnsəpl/",
+     "def": "the main sum of money or the main thing involved",
+     "audio": "c1-d348-w-principal.mp3"
+    },
+    {
+     "word": "debtor",
+     "mark": "debtor",
+     "ipa": "/ˈdetə/",
+     "def": "a person who owes money",
+     "audio": "c1-d348-w-debtor.mp3"
+    },
+    {
+     "word": "solvency",
+     "mark": "solvency",
+     "ipa": "/ˈsɒlvənsi/",
+     "def": "the ability to pay what you owe",
+     "audio": "c1-d348-w-solvency.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What could Uncle Rashad do in four seconds?",
+     "options": [
+      "Tell you what anything was worth",
+      "Repair any machine",
+      "Recite the whole market",
+      "Find a buyer for anything"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did he say a price is?",
+     "options": [
+      "A fact, not an opinion",
+      "A secret",
+      "A kindness",
+      "An agreement, not a fact"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did he say about his father's watch?",
+     "options": [
+      "That it was priceless",
+      "That it was a fake",
+      "The weight of the gold",
+      "That it was worth nothing"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did he do in the last years that upset people?",
+     "options": [
+      "He stopped speaking",
+      "He valued their possessions out loud",
+      "He sold everything he owned",
+      "He refused to leave the shop"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, why did the family argue about the watch?",
+     "options": [
+      "Because he had refused to put a value on it",
+      "Because it was made of gold",
+      "Because he had sold it",
+      "Because it did not work"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 654
+  },
+  {
+   "id": "c1-d349",
+   "day": 349,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "A Partnership and Its Ledger",
+   "titleAr": "شراكة ودفترها",
+   "canDo": "تشرح شراكة من خلال دفترها.",
+   "audio": "c1-d349-story.mp3",
+   "passage": "The ledger was a hard-backed exercise book, blue, with a line ruled down the middle of every page, and it was the only honest document in a business that lasted nineteen years.\n\nMy father and his partner kept it together, in the shop, in the same handwriting, which was neither of theirs by the end because they had copied each other's letters for so long. On the left they wrote what came in. On the right they wrote what went out. There was no column for what each of them was owed, and that absence is the whole story.\n\nThe *equity* in that business was never calculated. There was no share certificate, no lawyer, no *covenant* about what would happen if one of them died. There was an agreement made in 1981 in a café, and there was the ledger, and there was a habit of doing the same thing every Thursday for two decades.\n\nWhat they did have, and it was more useful than a contract, was a *memorandum* of small decisions. When the shop needed a new machine, the amount was written in the margin with the date and the word agreed, and the word was written by the other one, in his own hand. Nineteen years of margins. I have the book now and I have read all of it.\n\nThe *cumulative* effect of that is not financial. It is evidentiary. When they argued in year fourteen about who had paid for the roof, they went to the book, and the book said, in my father's hand, that the roof had been paid by the partner, and my father looked at his own handwriting and said nothing and never raised it again.\n\nThere was no *shareholder* meeting, no vote, no minutes, and nobody ever had to *lobby* anybody for anything, which is the part I envy most. There was a Thursday. Any decision that could not wait for Thursday was made by whoever was in the shop, and the other one found out the next morning, and the only real rule was that you did not do anything on a Friday that the other man would have to explain on a Saturday.\n\nThey did not like each other, by the end. That is worth saying plainly, because the story of a partnership is always told as if affection is the glue, and the glue here was arithmetic and habit. Each of them could see, on any given day, exactly what the other had put in, and it was written in a book that neither of them would ever be able to hide.\n\nWhen they closed the shop, they divided the stock in two days and did not argue once. Then they divided the ledger. My father took the pages up to 1994 and the partner took the rest, which means that somewhere in this city there is a man with half a book, and that between us we have the whole record of a business that neither of us could have run alone.\n\nThe last page is the only one that has no numbers on it. It is a list in my father's hand of things the shop needed, written in 1998, and next to each item there is a small tick. Fourteen items, thirteen ticks. I have never found out which one was never bought and neither of them ever mentioned it, and I have decided not to ask the partner, because the missing tick is the only mystery in nineteen years of a book that was otherwise entirely honest.\n\nMy father kept his half in the drawer of his desk and did not look at it again for years. When I found it after he died, the pages had gone soft at the corners from being opened, which tells you that he did look at it, and that he did not want to be seen doing it. I have not been able to decide whether that is sentiment or evidence, and I suspect that in a family like mine those two things have always been kept in the same drawer.",
+   "vocab": [
+    {
+     "word": "equity",
+     "mark": "equity",
+     "ipa": "/ˈekwəti/",
+     "def": "the value of a share in a business",
+     "audio": "c1-d349-w-equity.mp3"
+    },
+    {
+     "word": "covenant",
+     "mark": "covenant",
+     "ipa": "/ˈkʌvənənt/",
+     "def": "a formal written promise in an agreement",
+     "audio": "c1-d349-w-covenant.mp3"
+    },
+    {
+     "word": "memorandum",
+     "mark": "memorandum",
+     "ipa": "/ˌmeməˈrændəm/",
+     "def": "a short written record of an agreement",
+     "audio": "c1-d349-w-memorandum.mp3"
+    },
+    {
+     "word": "cumulative",
+     "mark": "cumulative",
+     "ipa": "/ˈkjuːmjələtɪv/",
+     "def": "increasing as more is added over time",
+     "audio": "c1-d349-w-cumulative.mp3"
+    },
+    {
+     "word": "shareholder",
+     "mark": "shareholder",
+     "ipa": "/ˈʃeəhəʊldə/",
+     "def": "a person who owns part of a company",
+     "audio": "c1-d349-w-shareholder.mp3"
+    },
+    {
+     "word": "lobby",
+     "mark": "lobby",
+     "ipa": "/ˈlɒbi/",
+     "def": "to try to persuade people in power",
+     "audio": "c1-d349-w-lobby.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did the left side of the ledger record?",
+     "options": [
+      "What went out",
+      "What came in",
+      "What each partner was owed",
+      "The dates of meetings"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was agreed in 1981?",
+     "options": [
+      "The partnership, in a cafe",
+      "The price of the shop",
+      "The division of the stock",
+      "The rent"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the word agreed in the margin mean?",
+     "options": [
+      "The bank approved a loan",
+      "The shop was sold",
+      "The machine was broken",
+      "The other partner accepted the decision"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How did they settle the argument about the roof?",
+     "options": [
+      "They asked a lawyer",
+      "They divided the cost",
+      "They looked in the book and the book was right",
+      "They never spoke of it again"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does the writer say was the glue of the partnership?",
+     "options": [
+      "Friendship",
+      "Arithmetic and habit",
+      "Family ties",
+      "A written contract"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 683
+  },
+  {
+   "id": "c1-d350",
+   "day": 350,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Price of a Good Name",
+   "titleAr": "تمن الاسم الحسن",
+   "canDo": "تناقش تمن الاسم الحسن.",
+   "audio": "c1-d350-story.mp3",
+   "passage": "There is a man in my city whose name is worth about forty thousand pounds, and he has never been able to spend it, and he would not sell it for a hundred.\n\nHe is a builder, and he has been in business for thirty-one years, and his *credibility* rests on a single sentence that people say about him: if he says Tuesday, it will be Tuesday. That is all. No advertising, no website, no logo on a van. He has a name that works, and the name was built slowly out of small *probity* nobody was watching.\n\nI asked him once what it had cost him, and he misunderstood the question and gave me a list of years. When I asked again, he said, \"Two jobs.\" He had walked away from two contracts in thirty-one years because the client wanted something he would not do. Both were large. One of them he could still describe in detail, and I noticed that he described the client with *candour* rather than bitterness, which is rarer than either.\n\nWhat he does not have is *decorum*. He swears, he is rude about other builders, and he has no interest in the small performances that business people use to signal seriousness. I once watched him refuse to shake a man's hand in front of six people, and the reason was fifteen years old, and everyone in the room knew the reason, and nobody thought less of him for it.\n\nThe *propriety* that matters in his trade is not manners. It is the timing of the money. He pays his men on Thursday and he has never once been late, and that single fact buys him a workforce that other builders cannot hire at any price. He told me that the worst year of his life was 2009, when he paid them from his own house, and he told it as a fact about a decision and not as a virtue.\n\nHis *uprightness* has a limit, and he knows where it is. He will not lie about materials and he will lie cheerfully about deadlines, because a deadline in this trade is a negotiation and a wall is not. I asked him whether that troubled him, and he said no, and then he said something better: \"A name is not what you say. It is what people can check.\"\n\nWhat worries him now is succession. His son is a good man and a poor builder, and the name will pass to him and the name will not survive the passing, because the name is not a brand, it is a habit of thirty-one years. He knows this. He has started bringing the son to the small jobs, the ones that pay nothing, where the name is actually made.\n\nHe told me that if he sold the business tomorrow he would get a good price for the vans and the tools and almost nothing for the name, and that this is the correct price, because a name that can be sold is not the kind of name he spent thirty-one years building.\n\nHe showed me the vans once, and they are old and clean and there is no name on the side of any of them. I asked him why, and he said that the name does not need to travel, because in this trade the name travels in the mouths of the men who have been in his houses. I wrote that down in the car before I drove away, and I have read it a number of times since, and it is still the best piece of business advice I have ever been given, and I have never once managed to act on it.",
+   "vocab": [
+    {
+     "word": "credibility",
+     "mark": "credibility",
+     "ipa": "/ˌkredəˈbɪləti/",
+     "def": "the quality of being believed and trusted",
+     "audio": "c1-d350-w-credibility.mp3"
+    },
+    {
+     "word": "probity",
+     "mark": "probity",
+     "ipa": "/ˈprəʊbəti/",
+     "def": "complete honesty in the way you deal with people",
+     "audio": "c1-d350-w-probity.mp3"
+    },
+    {
+     "word": "candour",
+     "mark": "candour",
+     "ipa": "/ˈkændə/",
+     "def": "the honest expression of what you really think",
+     "audio": "c1-d350-w-candour.mp3"
+    },
+    {
+     "word": "decorum",
+     "mark": "decorum",
+     "ipa": "/dɪˈkɔːrəm/",
+     "def": "behaviour that follows accepted social rules",
+     "audio": "c1-d350-w-decorum.mp3"
+    },
+    {
+     "word": "propriety",
+     "mark": "propriety",
+     "ipa": "/prəˈpraɪəti/",
+     "def": "correctness of behaviour in a situation",
+     "audio": "c1-d350-w-propriety.mp3"
+    },
+    {
+     "word": "uprightness",
+     "mark": "uprightness",
+     "ipa": "/ˈʌpraɪtnəs/",
+     "def": "the quality of being morally honest",
+     "audio": "c1-d350-w-uprightness.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the builder's credibility rest on?",
+     "options": [
+      "His advertising",
+      "The size of his company",
+      "People saying that if he says Tuesday, it will be Tuesday",
+      "His family name"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did he say his name had cost him?",
+     "options": [
+      "Thirty-one years",
+      "Two jobs he walked away from",
+      "A house",
+      "Two vans"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did he refuse to do in front of six people?",
+     "options": [
+      "Shake a man's hand",
+      "Sign a contract",
+      "Pay his men",
+      "Answer a question"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does he lie about, cheerfully?",
+     "options": [
+      "Materials",
+      "Prices",
+      "The number of his men",
+      "Deadlines"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does he mean by saying a name is what people can check?",
+     "options": [
+      "He keeps a list of references",
+      "He writes everything down",
+      "Its value comes from things others can verify, not from what you claim",
+      "He asks clients to sign forms"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 623
   }
  ]
 }
