@@ -16767,55 +16767,54 @@
    "day": 147,
    "level": "A2",
    "audience": "ما بعد المبتدئ",
-   "theme": "مكان جديد",
    "theme_key": "settling",
    "title": "A Friend from the Same Town",
    "titleAr": "صاحب من نفس البلد",
    "canDo": "تعرّف على حد من نفس بلدك.",
-   "audio": "a2-d147-story.mp3",
-   "passage": "I met him at a bus stop, and I knew where he was from in three words, because he said \"good morning\" the way we say it in my *hometown*, with the stress in the wrong place for this city.\n\nIt was an *instant* thing. We talked for forty minutes and missed two buses. He is from a village twenty minutes from my *region*, and his cousin knows my uncle, which is a *coincidence* only to people who are not from there.\n\nWe *recognized* each other without ever meeting: the same school jokes, the same food, the same way of saying \"in a minute\" when we mean an hour. His *childhood* and mine were five kilometers apart, and we had both moved four hundred kilometers to be strangers here.\n\nNow we eat together on Fridays. We do not talk about the city much. We talk about people who are still there, and about the road home, and about how we will both go back one day, which is what everybody says and nobody does.\n\nHe is not my best friend. He is something better in a new place: a witness.",
+   "audio": "a2-d147-story-rw12-us.mp3",
+   "passage": "I met him at a bus stop, and I knew where he was from in three words, because he said \"good morning\" the way we say it in my *hometown*, with the stress in the wrong place for this city.\n\nIt was an *instant* thing. He is from a village twenty minutes from my *region*, and his cousin knows my uncle, which is a *coincidence* only to people who are not from there.\n\nWe *recognized* each other without ever meeting: the same school jokes, the same food, the same way of saying \"in a minute\" when we mean an hour. His *childhood* and mine were five kilometers apart, and we had both moved four hundred kilometers to be strangers here.\n\nNow we eat together on Fridays. We do not talk about the city much. We talk about people who are still there, and about the road home, and about the road home, and how we will both go back one day.\n\nIf you move to a new city, do this in the first month. Say your town's greeting at a bus stop, to a stranger from your *region*. Ask one question about the road home, take his number, and call it. We eat on Fridays now. A *witness* is worth more than a friend.",
    "vocab": [
     {
      "word": "hometown",
      "mark": "hometown",
-     "ipa": "/ˈhəʊmtaʊn/",
+     "ipa": "/ˈhoʊmtaʊn/",
      "def": "the town where you grew up",
-     "audio": "a2-d147-w-hometown.mp3"
+     "audio": "a2-d147-w-hometown-rw12-us.mp3"
     },
     {
      "word": "instant",
      "mark": "instant",
      "ipa": "/ˈɪnstənt/",
      "def": "happening at once",
-     "audio": "a2-d147-w-instant.mp3"
+     "audio": "a2-d147-w-instant-rw12-us.mp3"
     },
     {
      "word": "region",
      "mark": "region",
      "ipa": "/ˈriːdʒən/",
      "def": "a large area of a country",
-     "audio": "a2-d147-w-region.mp3"
+     "audio": "a2-d147-w-region-rw12-us.mp3"
     },
     {
      "word": "coincidence",
      "mark": "coincidence",
-     "ipa": "/kəʊˈɪnsɪdəns/",
+     "ipa": "/koʊˈɪnsɪdəns/",
      "def": "when two things happen together by chance",
-     "audio": "a2-d147-w-coincidence.mp3"
+     "audio": "a2-d147-w-coincidence-rw12-us.mp3"
     },
     {
      "word": "recognized",
      "mark": "recognized",
      "ipa": "/ˈrekəɡnaɪzd/",
      "def": "knew someone or something from before",
-     "audio": "a2-d147-w-recognised.mp3"
+     "audio": "a2-d147-w-recognized-rw12-us.mp3"
     },
     {
      "word": "childhood",
      "mark": "childhood",
      "ipa": "/ˈtʃaɪldhʊd/",
      "def": "the time when you were a child",
-     "audio": "a2-d147-w-childhood.mp3"
+     "audio": "a2-d147-w-childhood-rw12-us.mp3"
     }
    ],
    "quiz": [
@@ -16870,7 +16869,8 @@
      "answer": 3
     }
    ],
-   "words": 190
+   "words": 214,
+   "theme": "مكان جديد"
   },
   {
    "id": "a2-d148",
@@ -17207,55 +17207,54 @@
    "day": 151,
    "level": "A2",
    "audience": "ما بعد المبتدئ",
-   "theme": "مكان جديد",
    "theme_key": "settling",
    "title": "A Street Where Nobody Knew Me",
    "titleAr": "شارع مكنش يعرفني",
    "canDo": "تحكي أول أسبوع في مكان جديد.",
-   "audio": "a2-d151-story.mp3",
-   "passage": "In my first week the street looked at me with *suspicion*. I was the *newcomer*: the man who arrived with two bags and did not say where he was from.\n\nThe *local* shopkeeper served me without one word. The woman opposite watched me through her *curtain* every time I left the building. The boys at the corner stopped talking when I passed, which is the loudest thing a group of boys can do.\n\nI did not *greet* anybody, because I did not know if I should. In my town, you greet everybody. Here, I was afraid of doing it wrong.\n\nThen a man asked me for a light, and I had none, and we both laughed at nothing, and after that he nodded at me every morning. The shopkeeper started saying \"good morning\". The woman at the window opened her curtain wider instead of closing it.\n\nNothing happened. That is the thing about a street. Nobody welcomes you with a speech. They just stop watching you, one *doorway* at a time, and one day you are part of the wall.",
+   "audio": "a2-d151-story-rw12-us.mp3",
+   "passage": "In my first week the street looked at me with *suspicion*. I was the *newcomer*: the man who arrived with two bags and did not say where he was from.\n\nThe *local* shopkeeper served me without one word. The woman opposite watched me through her *curtain* every time I left the building. The boys at the corner stopped talking when I passed, which is the loudest thing a group of boys can do.\n\nI did not *greet* anybody, because I did not know if I should. In my town, you greet everybody. Here, I was afraid of doing it wrong.\n\nThen a man asked me for a light, and I had none, and we both laughed at nothing, and after that he nodded at me every morning. The shopkeeper started saying \"good morning\". The woman at the window opened her curtain wider instead of closing it.\n\nHere is what I do now, in any new street. I *greet* first, in the morning, even when nobody answers. I learn two names, the shopkeeper and the man at the corner, and I use them. I ask for a light or the time, because a small question is cheaper than a speech. The *suspicion* ends on its own, one *doorway* at a time.",
    "vocab": [
     {
      "word": "suspicion",
      "mark": "suspicion",
      "ipa": "/səˈspɪʃn/",
      "def": "the feeling that something is not right about someone",
-     "audio": "a2-d151-w-suspicion.mp3"
+     "audio": "a2-d151-w-suspicion-rw12-us.mp3"
     },
     {
      "word": "newcomer",
      "mark": "newcomer",
-     "ipa": "/ˈnjuːkʌmə(r)/",
+     "ipa": "/ˈnuːkʌmər/",
      "def": "a person who has just arrived in a place",
-     "audio": "a2-d151-w-newcomer.mp3"
+     "audio": "a2-d151-w-newcomer-rw12-us.mp3"
     },
     {
      "word": "local",
      "mark": "local",
-     "ipa": "/ˈləʊkl/",
+     "ipa": "/ˈloʊkl/",
      "def": "a person who lives in the area",
-     "audio": "a2-d151-w-local.mp3"
+     "audio": "a2-d151-w-local-rw12-us.mp3"
     },
     {
      "word": "curtain",
      "mark": "curtain",
-     "ipa": "/ˈkɜːtn/",
+     "ipa": "/ˈkɜːrtn/",
      "def": "the cloth you pull across a window",
-     "audio": "a2-d151-w-curtain.mp3"
+     "audio": "a2-d151-w-curtain-rw12-us.mp3"
     },
     {
      "word": "greet",
      "mark": "greet",
      "ipa": "/ɡriːt/",
      "def": "to say hello to someone",
-     "audio": "a2-d151-w-greet.mp3"
+     "audio": "a2-d151-w-greet-rw12-us.mp3"
     },
     {
      "word": "doorway",
      "mark": "doorway",
-     "ipa": "/ˈdɔːweɪ/",
+     "ipa": "/ˈdɔːrweɪ/",
      "def": "the open space where a door is",
-     "audio": "a2-d151-w-doorway.mp3"
+     "audio": "a2-d151-w-doorway-rw12-us.mp3"
     }
    ],
    "quiz": [
@@ -17310,7 +17309,8 @@
      "answer": 3
     }
    ],
-   "words": 180
+   "words": 210,
+   "theme": "مكان جديد"
   },
   {
    "id": "a2-d152",
@@ -19517,55 +19517,54 @@
    "day": 172,
    "level": "A2",
    "audience": "ما بعد المبتدئ",
-   "theme": "الفلوس",
    "theme_key": "economics",
    "title": "The Man Who Bought a Machine",
    "titleAr": "الراجل اللي اشترى ماكينة",
    "canDo": "تتكلم عن شراء ماكينة وتمنها.",
-   "audio": "a2-d172-story.mp3",
-   "passage": "The machine cost 180,000 pounds, which is more than my cousin earns in four years. He bought it anyway, with a loan, and he could not sleep for a month.\n\nIt is a small printing machine. He does not run it himself. A *mechanic* comes twice a month, and the machine drinks *diesel* for the generator, and the *output* is 900 pages an hour.\n\n\"The *payback* is twenty-eight months,\" he told me. \"That is if it never stops. If it stays *idle* for one week every month, the payback is forty months, and then the loan eats me.\"\n\nSo he did something clever. He found three other shops with the same kind of work and took their orders on the days his own work was slow. The machine is never idle now, and the *grease* on the floor is the sign of a good month.\n\nHe says the machine is not his business. His business is the phone calls he makes every evening, asking people if they have work. The machine only makes the phone calls possible. He says it with grease on his hands, which is the way he says everything important.",
+   "audio": "a2-d172-story-rw12-us.mp3",
+   "passage": "The machine cost 180,000 pounds, which is more than my cousin earns in four years. He bought it anyway, with a loan, and he could not sleep for a month.\n\nIt is a small printing machine. He does not run it himself. A *mechanic* comes twice a month, and the machine drinks *diesel* for the generator, and the *output* is 900 pages an hour.\n\n\"The *payback* is twenty-eight months,\" he told me. \"That is if it never stops. If it stays *idle* for one week every month, the payback is forty months, and then the loan eats me.\"\n\nSo he did something clever. He found three other shops with the same kind of work and took their orders on the days his own work was slow. The machine is never idle now, and the *grease* on the floor is the sign of a good month.\n\nBefore you sign for a machine, he says, write three numbers on one paper: the monthly payment on the loan, the weeks in the year you expect it to stand *idle*, and the orders you already have, not the orders you hope for. If the *payback* at those numbers is longer than the loan, do not sign. The *output* of a machine is not the money. The phone calls are the money.",
    "vocab": [
     {
      "word": "mechanic",
      "mark": "mechanic",
      "ipa": "/məˈkænɪk/",
      "def": "the person who repairs machines",
-     "audio": "a2-d172-w-mechanic.mp3"
+     "audio": "a2-d172-w-mechanic-rw12-us.mp3"
     },
     {
      "word": "diesel",
      "mark": "diesel",
      "ipa": "/ˈdiːzl/",
      "def": "the fuel used in lorries and generators",
-     "audio": "a2-d172-w-diesel.mp3"
+     "audio": "a2-d172-w-diesel-rw12-us.mp3"
     },
     {
      "word": "output",
      "mark": "output",
      "ipa": "/ˈaʊtpʊt/",
      "def": "the amount a machine produces",
-     "audio": "a2-d172-w-output.mp3"
+     "audio": "a2-d172-w-output-rw12-us.mp3"
     },
     {
      "word": "payback",
      "mark": "payback",
      "ipa": "/ˈpeɪbæk/",
      "def": "the time it takes to get your money back",
-     "audio": "a2-d172-w-payback.mp3"
+     "audio": "a2-d172-w-payback-rw12-us.mp3"
     },
     {
      "word": "idle",
      "mark": "idle",
      "ipa": "/ˈaɪdl/",
      "def": "not working or not being used",
-     "audio": "a2-d172-w-idle.mp3"
+     "audio": "a2-d172-w-idle-rw12-us.mp3"
     },
     {
      "word": "grease",
      "mark": "grease",
      "ipa": "/ɡriːs/",
      "def": "the thick oil that keeps machines working",
-     "audio": "a2-d172-w-grease.mp3"
+     "audio": "a2-d172-w-grease-rw12-us.mp3"
     }
    ],
    "quiz": [
@@ -19620,62 +19619,62 @@
      "answer": 0
     }
    ],
-   "words": 192
+   "words": 217,
+   "theme": "الفلوس"
   },
   {
    "id": "a2-d173",
    "day": 173,
    "level": "A2",
    "audience": "ما بعد المبتدئ",
-   "theme": "الفلوس",
    "theme_key": "economics",
    "title": "A Village with One Well",
    "titleAr": "قرية وبير واحد",
    "canDo": "تحكي عن قرية بتبني على بئر واحد.",
-   "audio": "a2-d173-story.mp3",
-   "passage": "The village has one *well*, and everything in it depends on that well: the animals, the gardens, the tea, the children's faces in the afternoon.\n\nIn the morning the women *fetch* water with a *bucket* and a rope, and there is a queue that is also a conversation. In the summer, when the *drought* comes, the queue starts at five and the water comes up slowly, and people begin to *ration* it: two buckets for a house, no more.\n\nThe old *spring* near the school dried in 2016. Since then the well is the only water, and the village learned something that cities forget: a *well* is not a thing you own. It is a thing you share, and the sharing is the law.\n\nA man from the city came to put a pump and a tank. It worked for a year and then the pump broke, and nobody could repair it, and the women went back to the bucket and the rope.\n\n\"The rope never breaks,\" my grandmother says. \"And if it does, we make another one.\" In the city I open a tap and do not think about it. In that village, water is a decision.",
+   "audio": "a2-d173-story-rw12-us.mp3",
+   "passage": "The village has one *well*, and everything depends on it: the animals, the gardens, the tea, the children's faces in the afternoon.\n\nIn the morning the women *fetch* water with a *bucket* and a rope, and there is a line that is also a conversation. In the summer, when the *drought* comes, the line starts at five and the water comes up slowly, and people begin to *ration* it: two buckets for a house, no more.\n\nThe old *spring* near the school dried in 2016. Since then the well is the only water, and the village learned something that cities forget: a *well* is not a thing you own. It is a thing you share, and the sharing is the law.\n\nA man from the city came to put a pump and a tank. It worked for a year and then the pump broke, and nobody could repair it, and the women went back to the bucket and the rope.\n\nMy grandmother's rule is three lines. Keep the rope dry, because a rope that breaks at the *well* costs a morning. Keep the *bucket* covered: water in the sun is water you throw away. And when the *drought* comes, agree the *ration* at a meeting, not in the line, because a rule made in the line is a fight.",
    "vocab": [
     {
      "word": "well",
      "mark": "well",
      "ipa": "/wel/",
      "def": "a deep hole in the ground for water",
-     "audio": "a2-d173-w-well.mp3"
+     "audio": "a2-d173-w-well-rw12-us.mp3"
     },
     {
      "word": "fetch",
      "mark": "fetch",
      "ipa": "/fetʃ/",
      "def": "to go and bring something back",
-     "audio": "a2-d173-w-fetch.mp3"
+     "audio": "a2-d173-w-fetch-rw12-us.mp3"
     },
     {
      "word": "bucket",
      "mark": "bucket",
      "ipa": "/ˈbʌkɪt/",
      "def": "the open container with a handle for water",
-     "audio": "a2-d173-w-bucket.mp3"
+     "audio": "a2-d173-w-bucket-rw12-us.mp3"
     },
     {
      "word": "drought",
      "mark": "drought",
      "ipa": "/draʊt/",
      "def": "a long time with no rain",
-     "audio": "a2-d173-w-drought.mp3"
+     "audio": "a2-d173-w-drought-rw12-us.mp3"
     },
     {
      "word": "ration",
      "mark": "ration",
      "ipa": "/ˈræʃn/",
      "def": "to give only a small fixed amount to each person",
-     "audio": "a2-d173-w-ration.mp3"
+     "audio": "a2-d173-w-ration-rw12-us.mp3"
     },
     {
      "word": "spring",
      "mark": "spring",
      "ipa": "/sprɪŋ/",
      "def": "a place where water comes out of the ground",
-     "audio": "a2-d173-w-spring.mp3"
+     "audio": "a2-d173-w-spring-rw12-us.mp3"
     }
    ],
    "quiz": [
@@ -19730,7 +19729,8 @@
      "answer": 1
     }
    ],
-   "words": 197
+   "words": 219,
+   "theme": "الفلوس"
   },
   {
    "id": "a2-d174",
@@ -20397,55 +20397,54 @@
    "day": 180,
    "level": "A2",
    "audience": "ما بعد المبتدئ",
-   "theme": "الفلوس",
    "theme_key": "economics",
    "title": "A Market That Moves at Dawn",
    "titleAr": "سوق بيقوم الفجر",
    "canDo": "توصف سوق بيقوم الفجر.",
-   "audio": "a2-d180-story.mp3",
-   "passage": "The market starts at four, when the *produce* comes in from the farms on three lorries, and it is finished by nine, when the shops open and the ordinary people arrive.\n\nThe *porters* are the kings of the morning. They carry boxes on their shoulders and they shout one word to clear the way, and everybody moves, because a *trolley* full of tomatoes does not stop for anybody.\n\nThe *auction* begins at five. A man stands on a box and calls the price of a crate, and the *buyers* answer with a hand, not a voice. It is *brisk* and quiet at the same time, and it is over in forty minutes.\n\nAfter six the prices fall. Whatever is left must go before the sun, so a crate that cost 300 at five costs 180 at seven. The men who come at seven are not poor. They are patient.\n\nI bought two kilos of everything and paid almost nothing, and I understood something about markets: the price is not the value. The price is the hour. I go back every few months, at five, and I buy nothing. I just like to watch the price of a crate fall.",
+   "audio": "a2-d180-story-rw12-us.mp3",
+   "passage": "The market starts at four, when the *produce* comes in from the farms on three trucks, and it is finished by nine, when the shops open and the ordinary people arrive.\n\nThe *porters* are the kings of the morning. They carry boxes on their shoulders and they shout one word to clear the way, and everybody moves, because a *cart* full of tomatoes does not stop for anybody.\n\nThe *auction* begins at five. A man stands on a box and calls the price of a crate, and the *buyers* answer with a hand, not a voice. It is *brisk* and quiet at the same time, and it is over in forty minutes.\n\nAfter six the prices fall. Whatever is left must go before the sun, so a crate that cost 300 at five costs 180 at seven. The men who come at seven are not poor. They are patient.\n\nIf you want the cheap price, come at seven, not at five, and bring cash. Ask one *porter* which crate is left over, because he knows before the *buyers* do. Check the bottom of the crate, not the top. And do not argue about the price at seven, when the *auction* is over and the man wants to go home. The price is not the value. The price is the hour.",
    "vocab": [
     {
      "word": "produce",
      "mark": "produce",
-     "ipa": "/ˈprɒdjuːs/",
+     "ipa": "/ˈproʊduːs/",
      "def": "fruit and vegetables grown for sale",
-     "audio": "a2-d180-w-produce.mp3"
+     "audio": "a2-d180-w-produce-rw12-us.mp3"
     },
     {
      "word": "porters",
      "mark": "porters",
-     "ipa": "/ˈpɔːtəz/",
+     "ipa": "/ˈpɔːrtərz/",
      "def": "the people who carry goods for others",
-     "audio": "a2-d180-w-porters.mp3"
+     "audio": "a2-d180-w-porters-rw12-us.mp3"
     },
     {
-     "word": "trolley",
-     "mark": "trolley",
-     "ipa": "/ˈtrɒli/",
+     "word": "cart",
+     "mark": "cart",
+     "ipa": "/kɑːrt/",
      "def": "the small cart with wheels for moving goods",
-     "audio": "a2-d180-w-trolley.mp3"
+     "audio": "a2-d180-w-cart-rw12-us.mp3"
     },
     {
      "word": "auction",
      "mark": "auction",
-     "ipa": "/ˈɔːkʃn/",
+     "ipa": "/ˈɑːkʃn/",
      "def": "a sale where people offer higher and higher prices",
-     "audio": "a2-d180-w-auction.mp3"
+     "audio": "a2-d180-w-auction-rw12-us.mp3"
     },
     {
      "word": "buyers",
      "mark": "buyers",
-     "ipa": "/ˈbaɪəz/",
+     "ipa": "/ˈbaɪərz/",
      "def": "the people who buy goods to sell again",
-     "audio": "a2-d180-w-buyers.mp3"
+     "audio": "a2-d180-w-buyers-rw12-us.mp3"
     },
     {
      "word": "brisk",
      "mark": "brisk",
      "ipa": "/brɪsk/",
      "def": "quick and full of energy",
-     "audio": "a2-d180-w-brisk.mp3"
+     "audio": "a2-d180-w-brisk-rw12-us.mp3"
     }
    ],
    "quiz": [
@@ -20500,7 +20499,8 @@
      "answer": 0
     }
    ],
-   "words": 197
+   "words": 220,
+   "theme": "الفلوس"
   },
   {
    "id": "a2-d181",
