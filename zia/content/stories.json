@@ -7,7 +7,8 @@
   "batch-1-renumber",
   "batch-2-a1-d42-51",
   "batch-3-a1-d16-20-d36-40",
-  "batch-4-a1-d52-56"
+  "batch-4-a1-d52-56",
+  "batch-5-a1-d57-61"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -7137,6 +7138,556 @@
       "A bill"
      ],
      "answer": 0
+    }
+   ],
+   "words": 139
+  },
+  {
+   "id": "a1-d57",
+   "day": 57,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "A Number on the Door",
+   "titleAr": "رقم على الباب",
+   "canDo": "تسأل جارك عن حاجة محتاجها وتشكره.",
+   "audio": "a1-d57-story.mp3",
+   "passage": "On Thursday night, the light in my kitchen dies. I have no *bulb* and no *torch*, and the shop downstairs is closed.\n\nI knock at number four. Abu Khaled opens the door.\n\n\"Do you have a bulb?\" I ask. \"I can *lend* it back tomorrow.\"\n\n\"A bulb, no,\" he says. \"But I have a torch, and I have a *note* with the shop man's number. He opens for anybody.\"\n\nHe gives me both. I fix the light in ten minutes and write the number on a piece of paper for my kitchen wall.\n\nIn the morning I take the torch back and give him a bag of oranges.\n\n\"You do not *owe* me anything,\" he says.\n\n\"I know,\" I say. \"But you did me a *favour*, and in this street, that is not nothing.\"\n\nHe smiles. \"Now you are from here.\"",
+   "vocab": [
+    {
+     "word": "bulb",
+     "mark": "bulb",
+     "ipa": "/bʌlb/",
+     "def": "the glass part of a light that gives the light",
+     "audio": "a1-d57-w-bulb.mp3"
+    },
+    {
+     "word": "torch",
+     "mark": "torch",
+     "ipa": "/tɔːtʃ/",
+     "def": "a small light you carry in your hand",
+     "audio": "a1-d57-w-torch.mp3"
+    },
+    {
+     "word": "lend",
+     "mark": "lend",
+     "ipa": "/lend/",
+     "def": "to give something to someone for a short time",
+     "audio": "a1-d57-w-lend.mp3"
+    },
+    {
+     "word": "note",
+     "mark": "note",
+     "ipa": "/nəʊt/",
+     "def": "a small piece of paper with writing on it",
+     "audio": "a1-d57-w-note.mp3"
+    },
+    {
+     "word": "owe",
+     "mark": "owe",
+     "ipa": "/əʊ/",
+     "def": "to have to give something back to someone",
+     "audio": "a1-d57-w-owe.mp3"
+    },
+    {
+     "word": "favour",
+     "mark": "favour",
+     "ipa": "/ˈfeɪvə(r)/",
+     "def": "a kind thing you do to help someone",
+     "audio": "a1-d57-w-favour.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What dies in the kitchen?",
+     "options": [
+      "The water",
+      "The light",
+      "The gas",
+      "The door"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does Abu Khaled give him?",
+     "options": [
+      "A torch and a note",
+      "A bulb",
+      "A candle",
+      "A key"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How long does it take to fix the light?",
+     "options": [
+      "Two minutes",
+      "One hour",
+      "All night",
+      "Ten minutes"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the writer give Abu Khaled in the morning?",
+     "options": [
+      "Money",
+      "A note",
+      "A bag of oranges",
+      "A torch"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"favour\" mean?",
+     "options": [
+      "A small light",
+      "A kind thing you do to help",
+      "A kind of shop",
+      "A bill"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 141
+  },
+  {
+   "id": "a1-d58",
+   "day": 58,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The School Around the Corner",
+   "titleAr": "المدرسة اللي على الناصية",
+   "canDo": "تسأل عن مدرسة قريبة وتسجل بيانات.",
+   "audio": "a1-d58-story.mp3",
+   "passage": "My son will come to live with me in September, so I need a school. There is one around the corner, and I go in on Monday.\n\nA woman in the office asks me to sit. \"Which *term*?\" she says.\n\n\"September. He is eight.\"\n\n\"We have one place in that class. The *fee* is three thousand a term, and the *uniform* is extra. You must bring *documents*: his birth paper, your address and two photos.\"\n\n\"Is there anything else?\"\n\n\"You *register* him at the office, then the *head teacher* sees him for ten minutes. Only to talk. Do not worry.\"\n\nI go home and put all the papers in one envelope. My neighbour sees me in the street and says, \"You are putting him in the school here?\"\n\n\"Yes.\"\n\n\"Good,\" she says. \"Then you are staying.\"\n\nI had not thought about it like that. But she is right.",
+   "vocab": [
+    {
+     "word": "term",
+     "mark": "term",
+     "ipa": "/tɜːm/",
+     "def": "one of the periods of the school year",
+     "audio": "a1-d58-w-term.mp3"
+    },
+    {
+     "word": "fee",
+     "mark": "fee",
+     "ipa": "/fiː/",
+     "def": "the money you pay for a school or a service",
+     "audio": "a1-d58-w-fee.mp3"
+    },
+    {
+     "word": "uniform",
+     "mark": "uniform",
+     "ipa": "/ˈjuːnɪfɔːm/",
+     "def": "the special clothes children wear at school",
+     "audio": "a1-d58-w-uniform.mp3"
+    },
+    {
+     "word": "documents",
+     "mark": "documents",
+     "ipa": "/ˈdɒkjumənts/",
+     "def": "official papers that prove something",
+     "audio": "a1-d58-w-documents.mp3"
+    },
+    {
+     "word": "register",
+     "mark": "register",
+     "ipa": "/ˈredʒɪstə(r)/",
+     "def": "to put a name on an official list",
+     "audio": "a1-d58-w-register.mp3"
+    },
+    {
+     "word": "head teacher",
+     "mark": "head teacher",
+     "ipa": "/ˌhed ˈtiːtʃə(r)/",
+     "def": "the person in charge of a school",
+     "audio": "a1-d58-w-head-teacher.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which term does he want?",
+     "options": [
+      "January",
+      "May",
+      "September",
+      "June"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How old is his son?",
+     "options": [
+      "Six",
+      "Eight",
+      "Seven",
+      "Ten"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How much is the fee?",
+     "options": [
+      "Three thousand",
+      "One thousand",
+      "Two thousand",
+      "Four thousand"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who sees the boy for ten minutes?",
+     "options": [
+      "The doctor",
+      "The neighbour",
+      "The office woman",
+      "The head teacher"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is a \"fee\"?",
+     "options": [
+      "A school paper",
+      "A uniform",
+      "Money you pay for a school",
+      "A term"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 148
+  },
+  {
+   "id": "a1-d59",
+   "day": 59,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Water Cut",
+   "titleAr": "المية قطعت",
+   "canDo": "تعرف إن في مشكلة في البيت وتسأل عنها.",
+   "audio": "a1-d59-story.mp3",
+   "passage": "On Saturday, the water is *cut off* for the whole building. At first nobody worries. Then the morning passes, and people come out to the corridor with buckets.\n\n\"It is the *tank* on the roof,\" Abu Khaled says. \"It is empty, or there is a *leak*.\"\n\nWe go up together. The tank is half full, but there is water on the roof, and one pipe is broken.\n\n\"We need a *plumber*,\" I say.\n\n\"A plumber on Saturday?\" He laughs. \"Call and *complain*, and maybe he comes tomorrow.\"\n\nI call the owner, then the plumber. The owner does not answer. The plumber says, \"Two hours.\"\n\nHe comes in four. He looks at the pipe and says, \"The *pressure* is too high. That is why it breaks every year.\"\n\nWe pay for the pipe together, nine of us, and by night the water is back.",
+   "vocab": [
+    {
+     "word": "cut off",
+     "mark": "cut off",
+     "ipa": "/kʌt ˈɒf/",
+     "def": "stopped, no longer coming",
+     "audio": "a1-d59-w-cut-off.mp3"
+    },
+    {
+     "word": "tank",
+     "mark": "tank",
+     "ipa": "/tæŋk/",
+     "def": "a big container that holds water",
+     "audio": "a1-d59-w-tank.mp3"
+    },
+    {
+     "word": "leak",
+     "mark": "leak",
+     "ipa": "/liːk/",
+     "def": "a hole where water comes out slowly",
+     "audio": "a1-d59-w-leak.mp3"
+    },
+    {
+     "word": "plumber",
+     "mark": "plumber",
+     "ipa": "/ˈplʌmə(r)/",
+     "def": "the man who fixes water pipes",
+     "audio": "a1-d59-w-plumber.mp3"
+    },
+    {
+     "word": "complain",
+     "mark": "complain",
+     "ipa": "/kəmˈpleɪn/",
+     "def": "to say you are not happy about something",
+     "audio": "a1-d59-w-complain.mp3"
+    },
+    {
+     "word": "pressure",
+     "mark": "pressure",
+     "ipa": "/ˈpreʃə(r)/",
+     "def": "the force of water or air in a pipe",
+     "audio": "a1-d59-w-pressure.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What happens on Saturday?",
+     "options": [
+      "The gas finishes",
+      "The light dies",
+      "The lift breaks",
+      "The water is cut off"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What is wrong on the roof?",
+     "options": [
+      "The tank is empty",
+      "The door is open",
+      "A pipe is broken",
+      "There is no roof"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How long does the plumber say?",
+     "options": [
+      "One hour",
+      "Two hours",
+      "Four hours",
+      "Tomorrow"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How long does the plumber actually take?",
+     "options": [
+      "Four hours",
+      "Two hours",
+      "Three hours",
+      "One day"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"leak\"?",
+     "options": [
+      "A big tank",
+      "A kind of pipe",
+      "A bill",
+      "A hole where water comes out"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 143
+  },
+  {
+   "id": "a1-d60",
+   "day": 60,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "Two Chairs and a Table",
+   "titleAr": "كرسيين وترابيزة",
+   "canDo": "تشتري حاجة للبيت وتتفق على التوصيل.",
+   "audio": "a1-d60-story.mp3",
+   "passage": "My flat still needs two chairs and a table. I find them in a shop near the market: *wood*, dark, and not expensive.\n\n\"Eight hundred for the three pieces,\" the man says.\n\n\"Seven hundred, and you *deliver* them.\"\n\n\"Seven fifty, and the *delivery* is tomorrow.\"\n\nWe *agree*. He writes the *receipt* by hand and says, \"You must *assemble* the table. It comes in pieces.\"\n\n\"I do not have tools.\"\n\n\"I will give you the *screws* and a small key. It is easy. Two people, twenty minutes.\"\n\nOn Sunday the van comes, and Abu Khaled helps me carry everything up. We put the table together on the floor of the living room. It takes forty minutes, not twenty, and we use a spoon at one point.\n\nThen we sit on the new chairs and drink tea at the new table. He says it looks like a home.",
+   "vocab": [
+    {
+     "word": "wood",
+     "mark": "wood",
+     "ipa": "/wʊd/",
+     "def": "the hard material trees are made of",
+     "audio": "a1-d60-w-wood.mp3"
+    },
+    {
+     "word": "screws",
+     "mark": "screws",
+     "ipa": "/skruːz/",
+     "def": "small metal pieces you turn to hold wood together",
+     "audio": "a1-d60-w-screws.mp3"
+    },
+    {
+     "word": "delivery",
+     "mark": "delivery",
+     "ipa": "/dɪˈlɪvəri/",
+     "def": "the act of bringing something to your home",
+     "audio": "a1-d60-w-delivery.mp3"
+    },
+    {
+     "word": "agree",
+     "mark": "agree",
+     "ipa": "/əˈɡriː/",
+     "def": "to say yes to the same thing as another person",
+     "audio": "a1-d60-w-agree.mp3"
+    },
+    {
+     "word": "receipt",
+     "mark": "receipt",
+     "ipa": "/rɪˈsiːt/",
+     "def": "the paper that proves you paid",
+     "audio": "a1-d60-w-receipt.mp3"
+    },
+    {
+     "word": "assemble",
+     "mark": "assemble",
+     "ipa": "/əˈsembl/",
+     "def": "to put the parts of something together",
+     "audio": "a1-d60-w-assemble.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the writer need?",
+     "options": [
+      "Two chairs and a table",
+      "A bed and a cupboard",
+      "A sofa",
+      "A lamp"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What price do they agree?",
+     "options": [
+      "Seven hundred",
+      "Eight hundred",
+      "Eight fifty",
+      "Seven fifty"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "When is the delivery?",
+     "options": [
+      "Today",
+      "Sunday",
+      "Tomorrow",
+      "Next week"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How long does it take to put the table together?",
+     "options": [
+      "Ten minutes",
+      "Forty minutes",
+      "Twenty minutes",
+      "Two hours"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"assemble\" mean?",
+     "options": [
+      "To put the parts together",
+      "To buy something",
+      "To carry something",
+      "To pay"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 146
+  },
+  {
+   "id": "a1-d61",
+   "day": 61,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Small Shop",
+   "titleAr": "الدكان الصغير",
+   "canDo": "توصف شغل حد وتقول بيبيع إيه.",
+   "audio": "a1-d61-story.mp3",
+   "passage": "My uncle has a small shop in the market. He sells rice, sugar, oil and soap, and he sells by the *kilo*.\n\nHis *trade* is simple: he buys *wholesale* from the big market in the morning, brings it in a taxi, and sells it in small amounts all day. The *profit* on one kilo of rice is two pounds.\n\n\"Two pounds?\" I say. \"That is nothing.\"\n\n\"Two pounds times two hundred kilos,\" he says. \"And I *count* every day.\"\n\nHis *stock* is small, because he has no space. If a customer wants ten kilos, he says, \"Come back at four,\" and buys it from the shop next door.\n\nHe writes everything in one notebook: what he bought, what he sold, what people still owe him.\n\n\"You know everything,\" I say.\n\n\"I know my street,\" he says. \"That is enough.\"",
+   "vocab": [
+    {
+     "word": "kilo",
+     "mark": "kilo",
+     "ipa": "/ˈkiːləʊ/",
+     "def": "one thousand grams",
+     "audio": "a1-d61-w-kilo.mp3"
+    },
+    {
+     "word": "trade",
+     "mark": "trade",
+     "ipa": "/treɪd/",
+     "def": "the work of buying and selling things",
+     "audio": "a1-d61-w-trade.mp3"
+    },
+    {
+     "word": "wholesale",
+     "mark": "wholesale",
+     "ipa": "/ˈhəʊlseɪl/",
+     "def": "buying many things at once at a lower price",
+     "audio": "a1-d61-w-wholesale.mp3"
+    },
+    {
+     "word": "profit",
+     "mark": "profit",
+     "ipa": "/ˈprɒfɪt/",
+     "def": "the money you keep after you pay for the goods",
+     "audio": "a1-d61-w-profit.mp3"
+    },
+    {
+     "word": "count",
+     "mark": "count",
+     "ipa": "/kaʊnt/",
+     "def": "to say numbers to find how many there are",
+     "audio": "a1-d61-w-count.mp3"
+    },
+    {
+     "word": "stock",
+     "mark": "stock",
+     "ipa": "/stɒk/",
+     "def": "the goods a shop has to sell",
+     "audio": "a1-d61-w-stock.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the uncle sell?",
+     "options": [
+      "Bread and cheese",
+      "Rice, sugar, oil and soap",
+      "Vegetables",
+      "Phones"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How much profit on one kilo of rice?",
+     "options": [
+      "Two pounds",
+      "One pound",
+      "Five pounds",
+      "Ten pounds"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why is his stock small?",
+     "options": [
+      "He has no money",
+      "He sells nothing",
+      "The market is closed",
+      "He has no space"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does he write in his notebook?",
+     "options": [
+      "Only prices",
+      "Names of customers",
+      "What he bought, sold and what people owe",
+      "The weather"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"profit\" mean?",
+     "options": [
+      "The price of one kilo",
+      "Money you keep after paying for the goods",
+      "A kind of notebook",
+      "Money you owe"
+     ],
+     "answer": 1
     }
    ],
    "words": 139
