@@ -30,7 +30,8 @@
   "batch-24-b1-d211-215",
   "batch-25-b1-d216-220",
   "batch-26-b1-d221-225",
-  "batch-27-b1-d226-230"
+  "batch-27-b1-d226-230",
+  "batch-28-b1-d231-235"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -25974,6 +25975,556 @@
     }
    ],
    "words": 328
+  },
+  {
+   "id": "b1-d231",
+   "day": 231,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Man Who Opened at Dawn",
+   "titleAr": "الراجل اللي بيفتح الفجر",
+   "canDo": "تحكي عن محل بيفتح الفجر وليه.",
+   "audio": "b1-d231-story.mp3",
+   "passage": "Hassan opens his bakery at four in the morning, and for the first two hours he does not sell to people. He sells to other businesses.\n\nThe first *batch* of bread is for the three cafés on the main road, who need it by six. The second batch is for the *premises* of a small hotel, which buys forty loaves a day and pays at the end of the month. Only the third batch is for us, the people who come with our money in our hands.\n\nI asked him why he does not simply open at seven like everybody else. He said three things, and he said them in the order of their importance to him.\n\nFirst, the *equipment* pays for itself only if it is hot all day. An oven that starts at seven has cost him the same money and produced less. Second, the *insurance* and the *licence* are the same whether he opens at four or at seven, so the early hours are the cheapest hours he will ever buy. Third, and this is the one he said quietly: \"At four in the morning I am the only bakery. At nine I am one of six.\"\n\nHe wears *gloves* in winter and does not wear them in summer, and he has a chair by the door that he sits on for exactly one cup of tea at five. I have been there at five. The street is dark and the shop is bright and there are three boys waiting for the first tray, and it is, honestly, the best-run business I have ever stood inside. He says the four o'clock hour is the only hour of the day when nobody telephones him, and that a man who owns an oven should be awake when it is hot.",
+   "vocab": [
+    {
+     "word": "batch",
+     "mark": "batch",
+     "ipa": "/bætʃ/",
+     "def": "a group of things made at the same time",
+     "audio": "b1-d231-w-batch.mp3"
+    },
+    {
+     "word": "premises",
+     "mark": "premises",
+     "ipa": "/ˈpremɪsɪz/",
+     "def": "the building and land a business uses",
+     "audio": "b1-d231-w-premises.mp3"
+    },
+    {
+     "word": "equipment",
+     "mark": "equipment",
+     "ipa": "/ɪˈkwɪpmənt/",
+     "def": "the machines and tools you need for a job",
+     "audio": "b1-d231-w-equipment.mp3"
+    },
+    {
+     "word": "insurance",
+     "mark": "insurance",
+     "ipa": "/ɪnˈʃʊərəns/",
+     "def": "money paid to protect against loss",
+     "audio": "b1-d231-w-insurance.mp3"
+    },
+    {
+     "word": "licence",
+     "mark": "licence",
+     "ipa": "/ˈlaɪsns/",
+     "def": "the official paper that allows you to trade",
+     "audio": "b1-d231-w-licence.mp3"
+    },
+    {
+     "word": "gloves",
+     "mark": "gloves",
+     "ipa": "/ɡlʌvz/",
+     "def": "the things you wear on your hands",
+     "audio": "b1-d231-w-gloves.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When does Hassan open?",
+     "options": [
+      "Six",
+      "Seven",
+      "Nine",
+      "Four in the morning"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Who buys the first batch?",
+     "options": [
+      "A hotel",
+      "The neighbours",
+      "Three cafés",
+      "Nobody"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How many loaves does the hotel buy a day?",
+     "options": [
+      "Four",
+      "Forty",
+      "Fourteen",
+      "A hundred"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why does he say the early hours are cheap?",
+     "options": [
+      "Insurance and licence cost the same",
+      "The workers are cheaper",
+      "The bread is cheaper",
+      "The street is dark"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what are \"premises\"?",
+     "options": [
+      "The first batch of bread",
+      "A kind of licence",
+      "The equipment in a shop",
+      "The building a business uses"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 303
+  },
+  {
+   "id": "b1-d232",
+   "day": 232,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "A Partnership in Trouble",
+   "titleAr": "شراكة في مشكلة",
+   "canDo": "تشرح مشكلة شراكة وإزاي اتحلت.",
+   "audio": "b1-d232-story.mp3",
+   "passage": "The *partnership* had been fine for six years and then it was not, and the reason was not money.\n\nKarim wanted to open a second shop. Hany wanted to spend the same money on a bigger van. Both arguments were good. Both men were tired. After three meetings they reached a *deadlock*, and after five they stopped meeting, and for two months the business ran on habit.\n\nWhat saved it was not a *mediator* and it was not a lawyer. It was a piece of paper that Hany brought to the sixth meeting, on which he had written what he actually wanted, which was not a van. He wanted fewer nights on the road, because his son was ill and he had not told anybody.\n\nKarim read it and said nothing for a while. Then he said, \"You should have said that in the first meeting.\" Hany said, \"I did not know it in the first meeting.\"\n\nThat is the whole of it. They did not *dissolve* anything. They agreed to a *negotiation* with a rule: each man writes what he wants and why, and the other one reads it before speaking. The van came, second-hand. The second shop waited a year, and opened, and Hany did not work nights for eighteen months, and then he did again, because his son got better and because he wanted to.\n\nThe only *buyout* anybody ever discussed was of the coffee machine. Karim paid for it, and it has been his ever since, and this is now a joke between them that they tell to strangers. They still argue. Last month it was about the sign. But they argue with paper now, and paper has changed the temperature of the room, which is all anybody can ask for. I asked Hany what he would have done if Karim had said no. He said, \"I would have stayed, and I would have been angry for a year, and the business would have survived, and I would not have.\"",
+   "vocab": [
+    {
+     "word": "partnership",
+     "mark": "partnership",
+     "ipa": "/ˈpɑːtnəʃɪp/",
+     "def": "a business owned by two or more people",
+     "audio": "b1-d232-w-partnership.mp3"
+    },
+    {
+     "word": "deadlock",
+     "mark": "deadlock",
+     "ipa": "/ˈdedlɒk/",
+     "def": "a point where no agreement is possible",
+     "audio": "b1-d232-w-deadlock.mp3"
+    },
+    {
+     "word": "mediator",
+     "mark": "mediator",
+     "ipa": "/ˈmiːdieɪtə(r)/",
+     "def": "a person who helps two sides agree",
+     "audio": "b1-d232-w-mediator.mp3"
+    },
+    {
+     "word": "dissolve",
+     "mark": "dissolve",
+     "ipa": "/dɪˈzɒlv/",
+     "def": "to end a partnership officially",
+     "audio": "b1-d232-w-dissolve.mp3"
+    },
+    {
+     "word": "negotiation",
+     "mark": "negotiation",
+     "ipa": "/nɪˌɡəʊʃiˈeɪʃn/",
+     "def": "a discussion to reach an agreement",
+     "audio": "b1-d232-w-negotiation.mp3"
+    },
+    {
+     "word": "buyout",
+     "mark": "buyout",
+     "ipa": "/ˈbaɪaʊt/",
+     "def": "buying all of somebody's share of a business",
+     "audio": "b1-d232-w-buyout.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did Karim want?",
+     "options": [
+      "A second shop",
+      "A bigger van",
+      "Fewer nights",
+      "A new partner"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Hany want?",
+     "options": [
+      "A second shop",
+      "To leave",
+      "A lawyer",
+      "A bigger van"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What was really the problem?",
+     "options": [
+      "There was no money",
+      "They did not like each other",
+      "Hany's son was ill",
+      "The shop was losing customers"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What rule did they agree?",
+     "options": [
+      "They vote",
+      "Each writes what he wants and why",
+      "A mediator decides",
+      "They do not meet"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is a \"deadlock\"?",
+     "options": [
+      "A point where no agreement is possible",
+      "A kind of contract",
+      "A second shop",
+      "A business debt"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 335
+  },
+  {
+   "id": "b1-d233",
+   "day": 233,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Cost of a Good Employee",
+   "titleAr": "تمن موظف شاطر",
+   "canDo": "تحسب تمن موظف شاطر.",
+   "audio": "b1-d233-story.mp3",
+   "passage": "A good *employee* costs more than his salary, and a bad one costs far more than that, and most small businesses learn this in the most expensive way possible.\n\nLet me do the arithmetic that my uncle did on the back of a paper. He had a man who had worked for him for nine years. He paid him 6,000. Then a *competitor* offered the man 8,000, and my uncle said no, and the man left.\n\nThe *recruit* who came next cost 5,500 and was cheap in the way that a cheap thing is cheap. He made three mistakes in the first month that my uncle had to fix himself, which is to say that my uncle paid 5,500 for a man and did the work himself. Then a customer left. Then a *supplier* was paid late, twice, because the new man did not understand the system.\n\nBy the fifth month my uncle had spent more than the extra 2,000 a month, and he had lost something that does not appear on any paper: the customers who used to ask for the man by name.\n\nHe tried to *retain* the next one properly. He gave him a written list of what he was responsible for, and a small *retention* payment at the end of the year, and one hour a week where the man could tell him what was wrong. *Turnover* in the shop is now zero for two years. It is the cheapest thing my uncle has ever bought, and it looks like generosity, and it is arithmetic. Two thousand pounds a month is a lot of money and it is not a lot of money, and the difference is whether the man who takes it makes your day shorter or longer. The arithmetic is simple and it is the same in every shop: a good man is expensive, and a bad man is more expensive, and a man who leaves is the most expensive of the three.",
+   "vocab": [
+    {
+     "word": "employee",
+     "mark": "employee",
+     "ipa": "/ɪmˈplɔɪiː/",
+     "def": "a person who is paid to work for a business",
+     "audio": "b1-d233-w-employee.mp3"
+    },
+    {
+     "word": "competitor",
+     "mark": "competitor",
+     "ipa": "/kəmˈpetɪtə(r)/",
+     "def": "another business trying to win the same customers",
+     "audio": "b1-d233-w-competitor.mp3"
+    },
+    {
+     "word": "recruit",
+     "mark": "recruit",
+     "ipa": "/rɪˈkruːt/",
+     "def": "to find and take on a new worker",
+     "audio": "b1-d233-w-recruit.mp3"
+    },
+    {
+     "word": "supplier",
+     "mark": "supplier",
+     "ipa": "/səˈplaɪə(r)/",
+     "def": "the business that provides your goods",
+     "audio": "b1-d233-w-supplier.mp3"
+    },
+    {
+     "word": "retain",
+     "mark": "retain",
+     "ipa": "/rɪˈteɪn/",
+     "def": "to keep a worker in your business",
+     "audio": "b1-d233-w-retain.mp3"
+    },
+    {
+     "word": "turnover",
+     "mark": "Turnover",
+     "ipa": "/ˈtɜːnəʊvə(r)/",
+     "def": "the rate at which workers leave and are replaced",
+     "audio": "b1-d233-w-turnover.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much did my uncle pay the good man?",
+     "options": [
+      "8,000",
+      "6,000",
+      "5,500",
+      "2,000"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the competitor offer?",
+     "options": [
+      "8,000",
+      "6,000",
+      "5,500",
+      "9,000"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How many mistakes did the new man make in the first month?",
+     "options": [
+      "One",
+      "Five",
+      "None",
+      "Three"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the uncle lose that is not on paper?",
+     "options": [
+      "His van",
+      "The shop",
+      "Customers who asked for the man by name",
+      "His licence"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"retain\" mean?",
+     "options": [
+      "To pay a worker less",
+      "To keep a worker in your business",
+      "To hire a new worker",
+      "To train a worker"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 324
+  },
+  {
+   "id": "b1-d234",
+   "day": 234,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "Selling Bread to Cafes",
+   "titleAr": "بيع عيش للكافيهات",
+   "canDo": "تتكلم عن بيع بالجملة لكافيهات.",
+   "audio": "b1-d234-story.mp3",
+   "passage": "Selling bread to cafés is a different business from selling bread to people, and the difference is that a café does not care how nice you are.\n\nThe first thing they ask is not the price. It is whether you can deliver at six, every day, including the days when your van is broken and your cousin is getting married. The second thing they ask is what happens when a *batch* is *stale*. The third thing is the price.\n\nWe learned this the hard way. Our first café took twenty loaves a day on *trial*, and we were late on the fourth day because of traffic, and that was the end of the trial. No argument, no second chance. The owner said one sentence that I have repeated to everybody since: \"A café without bread at six is not a café. It is a room.\"\n\nSo we built the system around that sentence. We made the delivery earlier than necessary, not on time. We gave every café *samples* on Fridays so the staff could try a new loaf without a conversation. We put the *invoice* in a plastic folder, because the man who pays is not always the man who takes the bread, and paper gets lost in a kitchen.\n\nBread is *perishable*, and that is the whole business. You cannot keep it and sell it tomorrow, and you cannot argue with it. Our *supplier* of flour says we are the most nervous customers he has. He is right. Nervous is the correct feeling when your product dies in twelve hours. We have eleven cafés now. One of them has been with us for three years and has never once asked for a discount, and we have never once been late, and neither of us has ever mentioned it.",
+   "vocab": [
+    {
+     "word": "stale",
+     "mark": "stale",
+     "ipa": "/steɪl/",
+     "def": "old and no longer fresh",
+     "audio": "b1-d234-w-stale.mp3"
+    },
+    {
+     "word": "trial",
+     "mark": "trial",
+     "ipa": "/ˈtraɪəl/",
+     "def": "a short period to test something",
+     "audio": "b1-d234-w-trial.mp3"
+    },
+    {
+     "word": "samples",
+     "mark": "samples",
+     "ipa": "/ˈsɑːmplz/",
+     "def": "small amounts given so people can try",
+     "audio": "b1-d234-w-samples.mp3"
+    },
+    {
+     "word": "invoice",
+     "mark": "invoice",
+     "ipa": "/ˈɪnvɔɪs/",
+     "def": "the paper that asks for payment for goods",
+     "audio": "b1-d234-w-invoice.mp3"
+    },
+    {
+     "word": "perishable",
+     "mark": "perishable",
+     "ipa": "/ˈperɪʃəbl/",
+     "def": "goes bad quickly and cannot be kept",
+     "audio": "b1-d234-w-perishable.mp3"
+    },
+    {
+     "word": "supplier",
+     "mark": "supplier",
+     "ipa": "/səˈplaɪə(r)/",
+     "def": "the business that provides your goods",
+     "audio": "b1-d234-w-supplier.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What do cafés ask first?",
+     "options": [
+      "The price",
+      "The brand",
+      "Whether you can deliver at six",
+      "The size"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How many loaves did the first café take on trial?",
+     "options": [
+      "Forty",
+      "Twenty",
+      "Ten",
+      "Five"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did the trial end?",
+     "options": [
+      "They were late on the fourth day",
+      "The bread was stale",
+      "The price was too high",
+      "The café closed"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why do they put the invoice in a plastic folder?",
+     "options": [
+      "It looks professional",
+      "The café asked for it",
+      "To keep it dry",
+      "Paper gets lost in a kitchen"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"perishable\" mean?",
+     "options": [
+      "Very expensive",
+      "Sold by weight",
+      "Goes bad quickly",
+      "Delivered daily"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 301
+  },
+  {
+   "id": "b1-d235",
+   "day": 235,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Meeting That Changed the Price",
+   "titleAr": "الاجتماع اللي غيّر السعر",
+   "canDo": "تحكي اجتماع غيّر السعر.",
+   "audio": "b1-d235-story.mp3",
+   "passage": "We went into the meeting asking for 12 pounds a unit, and we came out with 10.50, and it was the best deal I have ever made.\n\nThe buyer was a chain, and a chain does not *negotiate* like a person. He had a paper with numbers on it, and he said, \"Your competitor is at nine.\" I said, \"Then buy from him.\" He smiled, because he had heard that sentence a thousand times, and he said, \"I am buying from him. I am asking why I should buy from you as well.\"\n\nThat is when we stopped talking about price. We talked about *bulk*: how many units, how often, how much notice. We talked about the *concession* we could make that cost us nothing: delivery on Tuesdays instead of Monday, which was easier for us and better for him.\n\nAt the end he offered 10.50 for a volume that was three times our current one, and I *concluded* the meeting in nine minutes, which surprised him. He asked why I was not going to call him tomorrow with a better number. I said, \"Because I am not going to *walk away* from a good deal to look strong.\"\n\nMy partner said later that I had given up our *leverage* too early. He may be right. But we are still with that chain four years later, and the counter-offer I did not make is the reason. A price is a number. A relationship is a road, and you can only drive on it if both of you agree where it goes. The buyer sent us a card at Eid. It is on the wall of the office, next to the first invoice we ever sent, and I do not know which of the two I look at more. I have the buyer's paper in a drawer. The numbers are in his handwriting, and the last line is not a number. It says, \"Good. Tuesday.\"",
+   "vocab": [
+    {
+     "word": "negotiate",
+     "mark": "negotiate",
+     "ipa": "/nɪˈɡəʊʃieɪt/",
+     "def": "to discuss until both sides agree",
+     "audio": "b1-d235-w-negotiate.mp3"
+    },
+    {
+     "word": "bulk",
+     "mark": "bulk",
+     "ipa": "/bʌlk/",
+     "def": "a large amount bought at one time",
+     "audio": "b1-d235-w-bulk.mp3"
+    },
+    {
+     "word": "concession",
+     "mark": "concession",
+     "ipa": "/kənˈseʃn/",
+     "def": "something you give up to reach agreement",
+     "audio": "b1-d235-w-concession.mp3"
+    },
+    {
+     "word": "concluded",
+     "mark": "concluded",
+     "ipa": "/kənˈkluːdɪd/",
+     "def": "ended a meeting or discussion",
+     "audio": "b1-d235-w-concluded.mp3"
+    },
+    {
+     "word": "walk away",
+     "mark": "walk away",
+     "ipa": "/ˌwɔːk əˈweɪ/",
+     "def": "to refuse a deal and leave",
+     "audio": "b1-d235-w-walk-away.mp3"
+    },
+    {
+     "word": "leverage",
+     "mark": "leverage",
+     "ipa": "/ˈliːvərɪdʒ/",
+     "def": "the power you have in a negotiation",
+     "audio": "b1-d235-w-leverage.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What price did they ask for?",
+     "options": [
+      "10.50",
+      "9 pounds",
+      "Three times more",
+      "12 pounds"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What price did they agree?",
+     "options": [
+      "12",
+      "9",
+      "10.50",
+      "11"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What concession did they make?",
+     "options": [
+      "A lower price",
+      "Delivery on Tuesdays",
+      "Free samples",
+      "Longer credit"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did he conclude the meeting quickly?",
+     "options": [
+      "He did not want to look strong by walking away",
+      "He was late",
+      "His partner told him to",
+      "The buyer asked him"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is \"leverage\"?",
+     "options": [
+      "A kind of discount",
+      "The number of units",
+      "A delivery day",
+      "The power you have in a negotiation"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 322
   }
  ]
 }
