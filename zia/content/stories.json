@@ -99,8 +99,8 @@
    "titleAr": "أتوبيس الستة",
    "canDo": "تحكي عن يومك: تصحى إمتى، بتفطر إيه، وبتروح الشغل إزاي.",
    "words": 129,
-   "audio": "a1-d01-story.mp3",
-   "passage": "Karim works in a bank in the city. His *routine* is always the same.\n\nHe *wakes up* at six o'clock. He drinks tea and eats bread and cheese for *breakfast*. He leaves his flat at seven and walks to the *bus* stop. The bus is always full. He stands near the door and listens to music.\n\nHe starts work at eight. At one o'clock he has a *break* and eats lunch with his friend Hoda. They talk about football, prices, and food.\n\nHe finishes at five and goes home. He is *tired*, but he is happy. He cooks dinner and calls his mother. Then he watches one program on TV and goes to bed at eleven.\n\n\"Every day is the same,\" he says. \"And I like it like that.\"",
+   "audio": "a1-d01-story-rw33-us.mp3",
+   "passage": "Karim works in a bank in the city. His *routine* is always the same.\n\nHe *wakes up* at six o'clock. He drinks tea and eats bread and cheese for *breakfast*. He leaves his apartment at seven and walks to the *bus* stop. The bus is always full. He stands near the door and listens to music.\n\nHe starts work at eight. At one o'clock he has a *break* and eats lunch with his friend Hoda. They talk about soccer, prices, and food.\n\nHe finishes at five and goes home. He is *tired*, but he is happy. He cooks dinner and calls his mother. Then he watches one program on TV and goes to bed at eleven.\n\n\"Every day is the same,\" he says. \"And I like it like that.\"",
    "vocab": [
     {
      "word": "routine",
@@ -208,7 +208,7 @@
    "title": "A Cup of Tea Before Work",
    "titleAr": "كوباية شاي قبل الشغل",
    "canDo": "تطلب مشروب في كافيه وتقول عايز إيه بالظبط.",
-   "passage": "Samir leaves home at seven every morning. Before work, he stops at a small café near the bus stop. He goes there every day, so the man behind the counter knows him.\n\n\"Morning, Samir. The same?\" the man asks.\n\n\"Yes, please. One tea, no *sugar*, with a little *milk*.\"\n\nSamir *orders* the same drink every day. It costs ten pounds. Today he has a *takeaway* cup because the bus is early. He pays with a twenty and gets his *change*. Then he stands outside and drinks it slowly.\n\nA woman with a big bag asks, \"Is this *seat* free?\"\n\n\"Yes, sit down,\" Samir says. \"The tea here is good.\"\n\nHe finishes his cup at seven fifteen, says goodbye, and runs for the bus. The tea is the best five minutes of his day.",
+   "passage": "Samir leaves home at seven every morning. Before work, he stops at a small café near the bus stop. He goes there every day, so the man behind the counter knows him.\n\n\"Morning, Samir. The same?\" the man asks.\n\n\"Yes, please. One tea, no *sugar*, with a little *milk*.\"\n\nSamir *orders* the same drink every day. It costs ten pounds. Today the bus is early, so he asks for *takeout*. He pays with a twenty and gets his *change*. Then he stands outside and drinks it slowly.\n\nA woman with a big bag asks, \"Is this *seat* free?\"\n\n\"Yes, sit down,\" Samir says. \"The tea here is good.\"\n\nHe finishes his cup at seven fifteen, says goodbye, and runs for the bus. The tea is the best five minutes of his day.",
    "vocab": [
     {
      "word": "order",
@@ -232,11 +232,11 @@
      "audio": "a1-d02-w-milk.mp3"
     },
     {
-     "word": "takeaway",
-     "mark": "takeaway",
-     "ipa": "/ˈteɪkəweɪ/",
-     "def": "food or drink you take with you, not eat in the café",
-     "audio": "a1-d02-w-takeaway.mp3"
+     "word": "takeout",
+     "mark": "takeout",
+     "ipa": "/ˈteɪkaʊt/",
+     "def": "food or drink you take with you to eat somewhere else",
+     "audio": "a1-d02-w-takeout-rw33-us.mp3"
     },
     {
      "word": "change",
@@ -275,7 +275,7 @@
      "answer": 1
     },
     {
-     "q": "Why does he take a takeaway cup today?",
+     "q": "Why does he ask for takeout today?",
      "options": [
       "The bus is early",
       "He is late",
@@ -305,8 +305,8 @@
      "answer": 2
     }
    ],
-   "audio": "a1-d02-story.mp3",
-   "words": 133
+   "audio": "a1-d02-story-rw33-us.mp3",
+   "words": 132
   },
   {
    "id": "a1-d03",
@@ -318,7 +318,7 @@
    "title": "My Mother's Kitchen",
    "titleAr": "مطبخ أمي",
    "canDo": "تسمّي الأكل وأدوات المطبخ وتقول بتعمل إيه.",
-   "passage": "My mother cooks every day. Her kitchen is small, but she knows where everything is. Two *pots* are on the cooker, and a black *pan* is on the table.\n\nOn Friday she makes rice and chicken. First she puts water in a pot and *boils* it. Then she cuts one *onion* and some garlic. She *chops* them fast, and her hands never stop.\n\n\"Come and *taste* it,\" she says. \"Is the salt OK?\"\n\nI taste the soup. \"A little more salt, Mama.\"\n\nShe smiles and gives me a spoon. \"You know good food.\"\n\nMy sister puts the plates on the table. My father brings bread. We eat together at two o'clock, and nobody talks for the first five minutes. The food is hot and very good.",
+   "passage": "My mother cooks every day. Her kitchen is small, but she knows where everything is. Two *pots* are on the stove, and a black *pan* is on the table.\n\nOn Friday she makes rice and chicken. First she puts water in a pot and *boils* it. Then she cuts one *onion* and some garlic. She *chops* them fast, and her hands never stop.\n\n\"Come and *taste* it,\" she says. \"Is the salt OK?\"\n\nI taste the soup. \"A little more salt, Mama.\"\n\nShe smiles and gives me a spoon. \"You know good food.\"\n\nMy sister puts the plates on the table. My father brings bread. We eat together at two o'clock, and nobody talks for the first five minutes. The food is hot and very good.",
    "vocab": [
     {
      "word": "pot",
@@ -415,7 +415,7 @@
      "answer": 3
     }
    ],
-   "audio": "a1-d03-story-us.mp3",
+   "audio": "a1-d03-story-rw33-us.mp3",
    "words": 126
   },
   {
@@ -538,7 +538,7 @@
    "title": "Fourteen Stairs",
    "titleAr": "أربعتاشر درجة",
    "canDo": "توصف بيتك: الدور، الأوض، والسلم.",
-   "passage": "I live on the third *floor* of an old building. There is no *lift*, so I walk up every day. Fourteen *stairs* from the door to my flat. I count them, always.\n\nMy flat has two rooms, a kitchen and a bathroom. The small room has a *balcony* with two chairs. In summer I sit there at night and watch the street.\n\nMy neighbor upstairs is an old woman. She cannot walk well, so her son carries her shopping *upstairs* every Friday.\n\n\"You are lucky,\" she tells me. \"Fourteen stairs. For me, it is forty.\"\n\nI always say hello to her. Sometimes I carry her water. My *key* is on a red string, and I keep it in my pocket. When I come home tired, I look up at my window, and I am happy to be there.",
+   "passage": "I live on the third *floor* of an old building. There is no *elevator*, so I walk up every day. Fourteen *stairs* from the door to my apartment. I count them, always.\n\nMy apartment has two rooms, a kitchen and a bathroom. The small room has a *balcony* with two chairs. In summer I sit there at night and watch the street.\n\nMy neighbor upstairs is an old woman. She cannot walk well, so her son carries her shopping *upstairs* every Friday.\n\n\"You are lucky,\" she tells me. \"Fourteen stairs. For me, it is forty.\"\n\nI always say hello to her. Sometimes I carry her water. My *key* is on a red string, and I keep it in my pocket. When I come home tired, I look up at my window, and I am happy to be there.",
    "vocab": [
     {
      "word": "floor",
@@ -548,11 +548,11 @@
      "audio": "a1-d05-w-floor.mp3"
     },
     {
-     "word": "lift",
-     "mark": "lift",
-     "ipa": "/lɪft/",
-     "def": "a small box that carries people up and down in a building",
-     "audio": "a1-d05-w-lift.mp3"
+     "word": "elevator",
+     "mark": "elevator",
+     "ipa": "/ˈeləveɪtər/",
+     "def": "a small room that carries people up and down in a building",
+     "audio": "a1-d05-w-elevator-rw33-us.mp3"
     },
     {
      "word": "stairs",
@@ -597,7 +597,7 @@
     {
      "q": "Why does he walk up every day?",
      "options": [
-      "There is no lift",
+      "There is no elevator",
       "The lift is broken",
       "He likes sport",
       "The stairs are new"
@@ -635,7 +635,7 @@
      "answer": 1
     }
    ],
-   "audio": "a1-d05-story.mp3",
+   "audio": "a1-d05-story-rw33-us.mp3",
    "words": 138
   },
   {
@@ -654,7 +654,7 @@
      "word": "neighbor",
      "mark": "neighbor",
      "ipa": "/ˈneɪbər/",
-     "def": "a person who lives in the next flat or house",
+     "def": "a person who lives in the next apartment or house",
      "audio": "a1-d06-w-neighbour.mp3"
     },
     {
@@ -758,7 +758,7 @@
    "title": "Friday Lunch",
    "titleAr": "غدا الجمعة",
    "canDo": "تعزم حد وتقبل العزومة وتتكلم عن يوم الإجازة.",
-   "passage": "Friday is my *day off*. I do not work, and I sleep until nine. Then I clean the flat and cook something big.\n\nThis week I *invite* my friend Hany for *lunch*. I call him on Thursday night.\n\n\"Are you *free* tomorrow at two?\" I ask.\n\n\"Yes, I am free,\" he says. \"I would love to *join* you.\"\n\n\"Good. Come at two. And *bring* your sister's children if you want. I have food for everybody.\"\n\nHany comes at two with his two nephews. I make rice, chicken and salad. The children eat a lot and then watch TV. We sit on the balcony and drink tea.\n\n\"Friday is the only good day,\" Hany says.\n\n\"No,\" I say. \"Friday is the day we remember why we work.\"",
+   "passage": "Friday is my *day off*. I do not work, and I sleep until nine. Then I clean the apartment and cook something big.\n\nThis week I *invite* my friend Hany for *lunch*. I call him on Thursday night.\n\n\"Are you *free* tomorrow at two?\" I ask.\n\n\"Yes, I am free,\" he says. \"I would love to *join* you.\"\n\n\"Good. Come at two. And *bring* your sister's children if you want. I have food for everybody.\"\n\nHany comes at two with his two nephews. I make rice, chicken and salad. The children eat a lot and then watch TV. We sit on the balcony and drink tea.\n\n\"Friday is the only good day,\" Hany says.\n\n\"No,\" I say. \"Friday is the day we remember why we work.\"",
    "vocab": [
     {
      "word": "day off",
@@ -855,7 +855,7 @@
      "answer": 3
     }
    ],
-   "audio": "a1-d07-story.mp3",
+   "audio": "a1-d07-story-rw33-us.mp3",
    "words": 126
   },
   {
@@ -1638,7 +1638,7 @@
    "title": "The Key Under the Mat",
    "titleAr": "المفتاح تحت السجادة",
    "canDo": "تتكلم عن عادات البيت وفين بتتحفظ الحاجات.",
-   "passage": "In my family, we *hide* things in the same places for years. My mother keeps money in a tea box. My father keeps his papers in a drawer near the door. And there is a *spare* key under the *mat* outside our flat.\n\nThis is an old *habit* in Egypt. Everybody knows it, and nobody says it. The key is there for family, for the man who fixes the water, and for the day you *forget* your own key.\n\nLast month I forgot my key at work. I came home at midnight and found the key under the mat. I opened the door and laughed at myself.\n\n\"The mat saved you,\" my mother said in the morning.\n\n\"The mat is *safe*,\" I said. \"Nobody looks under a mat.\"\n\nShe looked at me. \"Everybody looks under a mat.\"\n\nSo now the key is in a better place. I will not tell you where.",
+   "passage": "In my family, we *hide* things in the same places for years. My mother keeps money in a tea box. My father keeps his papers in a drawer near the door. And there is a *spare* key under the *mat* outside our apartment.\n\nThis is an old *habit* in Egypt. Everybody knows it, and nobody says it. The key is there for family, for the man who fixes the water, and for the day you *forget* your own key.\n\nLast month I forgot my key at work. I came home at midnight and found the key under the mat. I opened the door and laughed at myself.\n\n\"The mat saved you,\" my mother said in the morning.\n\n\"The mat is *safe*,\" I said. \"Nobody looks under a mat.\"\n\nShe looked at me. \"Everybody looks under a mat.\"\n\nSo now the key is in a better place. I will not tell you where.",
    "vocab": [
     {
      "word": "hide",
@@ -1735,7 +1735,7 @@
      "answer": 3
     }
    ],
-   "audio": "a1-d15-story.mp3",
+   "audio": "a1-d15-story-rw33-us.mp3",
    "words": 152
   },
   {
@@ -2692,7 +2692,7 @@
    "title": "A Ticket to Alexandria",
    "titleAr": "تذكرة للإسكندرية",
    "canDo": "تشتري تذكرة وتسأل عن السعر والميعاد.",
-   "passage": "I want to visit my uncle in Alexandria. On Thursday I go to the station to buy a *ticket*.\n\n\"One *ticket* to Alexandria, please,\" I say.\n\n\"*Single* or *return*?\" the man asks.\n\n\"Return. I come back on Sunday.\"\n\n\"The return is two hundred pounds. The train leaves at three and arrives at five thirty.\"\n\n\"Is there a train at four?\"\n\n\"Yes, but it is full. You must *book* early.\"\n\nI pay in *cash* and take my ticket. The *queue* behind me is long, so I move away quickly. On the ticket I read: seat 42, carriage 3.\n\nAt home my mother says, \"Call your uncle and tell him the time.\"\n\n\"I will,\" I say. And I put the ticket in my wallet, next to my bus card.",
+   "passage": "I want to visit my uncle in Alexandria. On Thursday I go to the station to buy a *ticket*.\n\n\"One *ticket* to Alexandria, please,\" I say.\n\n\"*One way* or *round trip*?\" the man asks.\n\n\"Round trip. I come back on Sunday.\"\n\n\"The round trip is two hundred pounds. The train leaves at three and arrives at five thirty.\"\n\n\"Is there a train at four?\"\n\n\"Yes, but it is full. You must *book* early.\"\n\nI pay in *cash* and take my ticket. The *line* behind me is long, so I move away quickly. On the ticket I read: seat 42, car 3.\n\nAt home my mother says, \"Call your uncle and tell him the time.\"\n\n\"I will,\" I say. And I put the ticket in my wallet, next to my bus card.",
    "vocab": [
     {
      "word": "ticket",
@@ -2702,18 +2702,18 @@
      "audio": "a1-d21-w-ticket-us.mp3"
     },
     {
-     "word": "return",
-     "mark": "return",
-     "ipa": "/rɪˈtɜːrn/",
+     "word": "round trip",
+     "mark": "round trip",
+     "ipa": "/ˈraʊnd trɪp/",
      "def": "a ticket that takes you there and back again",
-     "audio": "a1-d21-w-return-us.mp3"
+     "audio": "a1-d21-w-round-trip-rw33-us.mp3"
     },
     {
-     "word": "single",
-     "mark": "Single",
-     "ipa": "/ˈsɪŋɡl/",
-     "def": "a ticket for one way only",
-     "audio": "a1-d21-w-single-us.mp3"
+     "word": "one way",
+     "mark": "one way",
+     "ipa": "/ˌwʌn ˈweɪ/",
+     "def": "a ticket for one direction only",
+     "audio": "a1-d21-w-one-way-rw33-us.mp3"
     },
     {
      "word": "book",
@@ -2730,11 +2730,11 @@
      "audio": "a1-d21-w-cash-us.mp3"
     },
     {
-     "word": "queue",
-     "mark": "queue",
-     "ipa": "/kjuː/",
-     "def": "a line of people waiting for something",
-     "audio": "a1-d21-w-queue-us.mp3"
+     "word": "line",
+     "mark": "line",
+     "ipa": "/laɪn/",
+     "def": "people standing one behind the other, waiting for something",
+     "audio": "a1-d21-w-line-rw33-us.mp3"
     }
    ],
    "quiz": [
@@ -2751,15 +2751,15 @@
     {
      "q": "What kind of ticket does he buy?",
      "options": [
-      "Single",
+      "One way",
       "A bus ticket",
-      "Two singles",
-      "Return"
+      "Two one-ways",
+      "Round trip"
      ],
      "answer": 3
     },
     {
-     "q": "How much is the return ticket?",
+     "q": "How much is the round-trip ticket?",
      "options": [
       "One hundred pounds",
       "Three hundred pounds",
@@ -2779,9 +2779,9 @@
      "answer": 1
     },
     {
-     "q": "In the story, what is a \"queue\"?",
+     "q": "In the story, what is a \"line\"?",
      "options": [
-      "A line of people waiting",
+      "People waiting one behind the other",
       "A kind of ticket",
       "A seat on the train",
       "A small shop"
@@ -2789,8 +2789,8 @@
      "answer": 0
     }
    ],
-   "audio": "a1-d21-story-us.mp3",
-   "words": 127
+   "audio": "a1-d21-story-rw33-us.mp3",
+   "words": 131
   },
   {
    "id": "a1-d22",
@@ -2802,14 +2802,14 @@
    "title": "The Train at Seven",
    "titleAr": "قطر السبعة",
    "canDo": "تلاقي رصيفك وتعرف القطر رايح فين.",
-   "passage": "The station in the morning is full of people. I look at the *timetable* on the wall. My train *leaves* at seven and *arrives* at nine forty.\n\nA man in a uniform stands near the *platform*. \"Which platform for Aswan?\" I ask.\n\n\"Platform four,\" he says. \"But it leaves from platform six today. The *carriage* numbers are on your ticket.\"\n\nI walk to platform six and wait. A woman with three children asks me, \"Is this the train to Aswan?\"\n\n\"I think so,\" I say. Then I ask the *guard*, \"Excuse me, is this Aswan?\"\n\n\"Yes. Carriage three is at the front.\"\n\nI find my seat and put my bag up. At seven exactly, the train moves. The city goes past the window slowly, then faster.\n\nI like trains because you can see the country. A plane gives you nothing but clouds.",
+   "passage": "The station in the morning is full of people. I look at the *schedule* on the wall. My train *leaves* at seven and *arrives* at nine forty.\n\nA man in a uniform stands near the *platform*. \"Which platform for Aswan?\" I ask.\n\n\"Platform four,\" he says. \"But it leaves from platform six today. The *car* numbers are on your ticket.\"\n\nI walk to platform six and wait. A woman with three children asks me, \"Is this the train to Aswan?\"\n\n\"I think so,\" I say. Then I ask the *conductor*, \"Excuse me, is this Aswan?\"\n\n\"Yes. Car three is at the front.\"\n\nI find my seat and put my bag up. At seven exactly, the train moves. The city goes past the window slowly, then faster.\n\nI like trains because you can see the country. A plane gives you nothing but clouds.",
    "vocab": [
     {
-     "word": "timetable",
-     "mark": "timetable",
-     "ipa": "/ˈtaɪmteɪbl/",
+     "word": "schedule",
+     "mark": "schedule",
+     "ipa": "/ˈskedʒuːl/",
      "def": "a list of the times trains or buses leave and arrive",
-     "audio": "a1-d22-w-timetable.mp3"
+     "audio": "a1-d22-w-schedule-rw33-us.mp3"
     },
     {
      "word": "leave",
@@ -2833,18 +2833,18 @@
      "audio": "a1-d22-w-platform.mp3"
     },
     {
-     "word": "carriage",
-     "mark": "carriage",
-     "ipa": "/ˈkærɪdʒ/",
+     "word": "car",
+     "mark": "car",
+     "ipa": "/kɑːr/",
      "def": "one part of a train where people sit",
-     "audio": "a1-d22-w-carriage.mp3"
+     "audio": "a1-d22-w-car-rw33-us.mp3"
     },
     {
-     "word": "guard",
-     "mark": "guard",
-     "ipa": "/ˈɡɑːrd/",
-     "def": "the man who checks tickets and helps on the train",
-     "audio": "a1-d22-w-guard.mp3"
+     "word": "conductor",
+     "mark": "conductor",
+     "ipa": "/kənˈdʌktər/",
+     "def": "the person who checks tickets and helps you on the train",
+     "audio": "a1-d22-w-conductor-rw33-us.mp3"
     }
    ],
    "quiz": [
@@ -2869,7 +2869,7 @@
      "answer": 0
     },
     {
-     "q": "Where is carriage three?",
+     "q": "Where is car three?",
      "options": [
       "At the back",
       "On platform four",
@@ -2899,7 +2899,7 @@
      "answer": 1
     }
    ],
-   "audio": "a1-d22-story.mp3",
+   "audio": "a1-d22-story-rw33-us.mp3",
    "words": 142
   },
   {
@@ -3462,7 +3462,7 @@
    "title": "A Taxi Driver Named Said",
    "titleAr": "سواق تاكسي اسمه سعيد",
    "canDo": "تقول للسواق يوديك فين وتتفق على الأجرة.",
-   "passage": "I stand in the street and put my hand up. A *taxi* stops, and the *driver* opens the window.\n\n\"Where to?\" he says.\n\n\"The train station, please. How much is the *fare*?\"\n\n\"Fifty pounds.\"\n\n\"Fifty? The *meter* says thirty.\"\n\nHe laughs. \"The meter is old. Forty, and I take the fast road.\"\n\n\"Forty, but you *drop* me at the door.\"\n\n\"Deal.\"\n\nHis name is Said. He has driven a taxi for twenty years. The *traffic* is bad, so we talk about football and the price of petrol. He tells me his son is in the army and his daughter is a doctor.\n\nAt the station, I give him forty-five. \"Five for you,\" I say.\n\n\"You are a good man,\" he says. \"Next time, call me. I know every street.\"",
+   "passage": "I stand in the street and put my hand up. A *taxi* stops, and the *driver* opens the window.\n\n\"Where to?\" he says.\n\n\"The train station, please. How much is the *fare*?\"\n\n\"Fifty pounds.\"\n\n\"Fifty? The *meter* says thirty.\"\n\nHe laughs. \"The meter is old. Forty, and I take the fast road.\"\n\n\"Forty, but you *drop* me at the door.\"\n\n\"Deal.\"\n\nHis name is Said. He has driven a taxi for twenty years. The *traffic* is bad, so we talk about soccer and the price of gas. He tells me his son is in the army and his daughter is a doctor.\n\nAt the station, I give him forty-five. \"Five for you,\" I say.\n\n\"You are a good man,\" he says. \"Next time, call me. I know every street.\"",
    "vocab": [
     {
      "word": "taxi",
@@ -3559,7 +3559,7 @@
      "answer": 3
     }
    ],
-   "audio": "a1-d28-story.mp3",
+   "audio": "a1-d28-story-rw33-us.mp3",
    "words": 129
   },
   {
@@ -3902,7 +3902,7 @@
    "title": "A Room with One Window",
    "titleAr": "أوضة بشباك واحد",
    "canDo": "توصف أوضة: الحجم، السرير، النور.",
-   "passage": "My room in the hotel is *narrow*. There is a bed, a small table and a *wardrobe* for my clothes. The *wall* is white and empty.\n\nIt has one window. In the morning the sun comes in, and the room is very *bright*. I do not need a light. But there are no *curtains*, so I wake up at six every day.\n\nThe bed has one thin *blanket*. The first night is cold, so I sleep in my jacket. The second night I ask the man at reception for a second blanket. He gives me two.\n\n\"Why no curtains?\" I ask.\n\n\"The last man took them,\" he says. \"He liked them very much.\"\n\nI laugh. In this small room, with the sun and the white wall, I sleep better than in my big room at home.",
+   "passage": "My room in the hotel is *narrow*. There is a bed, a small table and a *closet* for my clothes. The *wall* is white and empty.\n\nIt has one window. In the morning the sun comes in, and the room is very *bright*. I do not need a light. But there are no *curtains*, so I wake up at six every day.\n\nThe bed has one thin *blanket*. The first night is cold, so I sleep in my jacket. The second night I ask the man at reception for a second blanket. He gives me two.\n\n\"Why no curtains?\" I ask.\n\n\"The last man took them,\" he says. \"He liked them very much.\"\n\nI laugh. In this small room, with the sun and the white wall, I sleep better than in my big room at home.",
    "vocab": [
     {
      "word": "narrow",
@@ -3912,11 +3912,11 @@
      "audio": "a1-d32-w-narrow.mp3"
     },
     {
-     "word": "wardrobe",
-     "mark": "wardrobe",
-     "ipa": "/ˈwɔːrdroʊb/",
-     "def": "the big cupboard where you keep your clothes",
-     "audio": "a1-d32-w-wardrobe.mp3"
+     "word": "closet",
+     "mark": "closet",
+     "ipa": "/ˈklɑːzət/",
+     "def": "the space in a wall or a small room where you hang your clothes",
+     "audio": "a1-d32-w-closet-rw33-us.mp3"
     },
     {
      "word": "wall",
@@ -3999,7 +3999,7 @@
      "answer": 3
     }
    ],
-   "audio": "a1-d32-story.mp3",
+   "audio": "a1-d32-story-rw33-us.mp3",
    "words": 136
   },
   {
