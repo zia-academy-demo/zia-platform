@@ -38,7 +38,8 @@
   "batch-32-b1-d251-255",
   "batch-33-b1-d256-260",
   "batch-34-b2-d264-266",
-  "batch-35-b2-d267-271"
+  "batch-35-b2-d267-271",
+  "batch-101-c1-d321-325"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -30162,6 +30163,556 @@
     }
    ],
    "words": 480
+  },
+  {
+   "id": "c1-d321",
+   "day": 321,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "The Clockmaker's Thursday",
+   "titleAr": "خميس صانع الساعات",
+   "canDo": "تحكي يوم في ورشة ساعات بدقة التفاصيل.",
+   "audio": "c1-d321-story.mp3",
+   "passage": "My uncle Kamal repaired clocks in a room above a shoe shop, and he worked four days a week. Saturday, Sunday and Monday he kept for the clocks that paid the rent. Thursday he kept for the others: the ones that arrived wrapped in a scarf, with no name on them and no money attached.\n\nI asked him once why he gave his best day to the clocks that would never pay him. He said, \"On the other days I am *meticulous* for money, and money makes a man hurry.\" Then he went back to the movement in front of him, and I stood there feeling like a boy who had asked a stupid question and been answered honestly.\n\nThe room had one window and a smell of brass and oil. There were forty clocks in it and only six of them worked. He would open a case the way other men open a letter from the tax office, which is to say slowly, with a certain *reverence* for bad news. He had a habit of putting the parts on a piece of green cloth in the order he had taken them out, and if you moved one he would notice within the minute.\n\nPeople think repetition is what kills a man. He thought the opposite, and he said it plainly: *monotony* was the only teacher he had ever trusted. A clock teaches you the same lesson four hundred times and you fail it four hundred times, and then one Thursday you do not fail it, and you cannot explain what changed. That, he said, is the whole of education. The rest is talk.\n\nUmm Sayed came up the stairs every few months with a wall clock under her arm and an apology instead of money. He would take the clock, write her name on a paper bag, and put it on the shelf behind him. Some of those clocks stayed there for a year. I once accused him of *dawdling* over them, and he looked at me the way you look at a man who has confused two different words. \"Dawdling is when you do nothing,\" he said. \"I am doing something very slowly. Those are not the same thing, and you will need to know the difference before you are thirty.\"\n\nHe was *unhurried* in a way that made other people calm and made me nervous. I was nineteen and I wanted a career, and a career in his room looked like a shelf of other people's broken property. It took me fifteen years to understand what he was actually doing on those Thursdays. He was not being generous. He was protecting the part of the work that money had not yet learned to price.\n\nHe died in the spring, and the family argued about the shop for two months. I kept one clock, a small brass one that has never kept good time. It gains four minutes a week, and I have never had it fixed. What he left me was not the clock. It was the *steadiness* of a man who knew exactly which day of the week belonged to him, and who never once gave it away.\n\nThere is a clock in the window of the shop below his old room that has said ten past four for twenty years. The shoe man winds it on Sundays and it stops again by Wednesday, and he has never had it repaired, and he cannot explain why. I asked him once and he said, \"It is the only thing in this street that is not in a hurry.\" I do not know whether he was talking about the clock or about the man who used to live above him, and I have decided not to ask again.",
+   "vocab": [
+    {
+     "word": "meticulous",
+     "mark": "meticulous",
+     "ipa": "/məˈtɪkjələs/",
+     "def": "very careful about small details",
+     "audio": "c1-d321-w-meticulous.mp3"
+    },
+    {
+     "word": "reverence",
+     "mark": "reverence",
+     "ipa": "/ˈrevərəns/",
+     "def": "deep respect for something",
+     "audio": "c1-d321-w-reverence.mp3"
+    },
+    {
+     "word": "monotony",
+     "mark": "monotony",
+     "ipa": "/məˈnɒtəni/",
+     "def": "the boring sameness of something that repeats",
+     "audio": "c1-d321-w-monotony.mp3"
+    },
+    {
+     "word": "dawdle",
+     "mark": "dawdling",
+     "ipa": "/ˈdɔːdl/",
+     "def": "to waste time by going too slowly",
+     "audio": "c1-d321-w-dawdle.mp3"
+    },
+    {
+     "word": "unhurried",
+     "mark": "unhurried",
+     "ipa": "/ʌnˈhʌrid/",
+     "def": "slow and calm, not rushed",
+     "audio": "c1-d321-w-unhurried.mp3"
+    },
+    {
+     "word": "steadiness",
+     "mark": "steadiness",
+     "ipa": "/ˈstedinəs/",
+     "def": "the quality of staying calm and constant",
+     "audio": "c1-d321-w-steadiness.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many days a week did Kamal work?",
+     "options": [
+      "Five",
+      "Four",
+      "Six",
+      "Seven"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did he keep Thursday for?",
+     "options": [
+      "Clocks that paid nothing",
+      "The shop accounts",
+      "New customers only",
+      "Repairs for the government"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why did he put the parts on green cloth in order?",
+     "options": [
+      "Because the cloth was a gift",
+      "To photograph them",
+      "To sell them separately",
+      "So he would notice if one moved"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did he mean by dawdling?",
+     "options": [
+      "Working slowly on purpose",
+      "Working for free",
+      "Doing nothing at all",
+      "Finishing too early"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"steadiness\" describe?",
+     "options": [
+      "The clock that never kept good time",
+      "Knowing which day belonged to him and keeping it",
+      "The family arguing about the shop",
+      "The forty clocks in the room"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 630
+  },
+  {
+   "id": "c1-d322",
+   "day": 322,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "A Life in the Habit of Waiting",
+   "titleAr": "حياة اتعودت تستنى",
+   "canDo": "تحلل الانتظار كعادة بتشكل حياة.",
+   "audio": "c1-d322-story.mp3",
+   "passage": "There is a bench outside the passport office in my city, and I have come to think of it as a school. I sat on it for eleven hours across four visits last winter, and in that time I learned more about my country than in any argument about it.\n\nWaiting is not an empty *interlude* between two real events. It is a *compulsion* with its own grammar. You arrive at seven for an office that opens at nine, because you have been told that arriving at nine means you will not be seen at all. You are right, and the person who told you was right, and the fact that everybody is right is exactly what makes the queue permanent. Nobody is lying. The system is simply built out of everyone's correct decisions.\n\nThe first two hours have a shape. There is a *lull* at about half past eight when the arguing stops and people settle into their own paperwork, checking the same three documents for the fourth time. A woman next to me had her file wrapped in a plastic bag against the rain, and she opened it eleven times, and each time she closed it she pressed the seal down as if it were a wound.\n\nBy ten o'clock the *inertia* sets in. This is the dangerous part. A man who has been sitting for three hours will accept almost any *indignity* rather than lose his place, and he will begin to defend the queue that is holding him. I heard a retired teacher explain to a young man that the system was fair, that it only looked slow, that patience was a virtue we had lost. He was not wrong and he was not right. He was *reassurance* in a chair, and he had been sitting in it long enough to need the chair to mean something.\n\nAt noon a clerk came out and said the computers were down. There was no anger in the room, which was the most frightening thing I saw all winter. There was a small collective adjustment, the sound of thirty people rearranging their afternoon, and then a man near the window laughed once and said, \"Thursday, then,\" and everyone nodded as if he had said something wise.\n\nI got my paper at four. I have it in a drawer and I do not need it. What I needed was to understand the *threshold* I had crossed somewhere around eleven o'clock, when I stopped wanting the paper and started wanting to be a person who had waited properly. That is the trap, and it is beautifully made. A queue that can make you proud of your own patience has solved its own staffing problem forever.\n\nMy father waited like this for thirty years at a job that paid him badly, and he called it loyalty, and I used to think he was being cheated. Now I am less sure who was doing the cheating. He was not waiting for the job to change. He was waiting for the waiting to mean something, and by the end it did, because he had put his whole life into it and a life is very hard to declare pointless once you have spent it.\n\nA boy sold tea from a tin box on a strap and he did not wait in the queue, because he was fourteen and had already worked out that a queue is a market like any other. He made more in those eleven hours than the clerk behind the window, and he was polite to every single person, and he remembered who had sugar. I have never been able to decide whether that was the saddest thing I saw that winter or the only hopeful one, and I suspect it was both, which is the usual answer in that building.",
+   "vocab": [
+    {
+     "word": "interlude",
+     "mark": "interlude",
+     "ipa": "/ˈɪntəluːd/",
+     "def": "a short period between two longer events",
+     "audio": "c1-d322-w-interlude.mp3"
+    },
+    {
+     "word": "compulsion",
+     "mark": "compulsion",
+     "ipa": "/kəmˈpʌlʃn/",
+     "def": "a strong urge you cannot easily resist",
+     "audio": "c1-d322-w-compulsion.mp3"
+    },
+    {
+     "word": "lull",
+     "mark": "lull",
+     "ipa": "/lʌl/",
+     "def": "a quiet pause in activity",
+     "audio": "c1-d322-w-lull.mp3"
+    },
+    {
+     "word": "inertia",
+     "mark": "inertia",
+     "ipa": "/ɪˈnɜːʃə/",
+     "def": "the state of staying still and not wanting to move",
+     "audio": "c1-d322-w-inertia.mp3"
+    },
+    {
+     "word": "indignity",
+     "mark": "indignity",
+     "ipa": "/ɪnˈdɪɡnəti/",
+     "def": "treatment that makes you feel ashamed or small",
+     "audio": "c1-d322-w-indignity.mp3"
+    },
+    {
+     "word": "reassurance",
+     "mark": "reassurance",
+     "ipa": "/ˌriːəˈʃʊərəns/",
+     "def": "words that make someone feel less worried",
+     "audio": "c1-d322-w-reassurance.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does the writer arrive at seven?",
+     "options": [
+      "The office opens at seven",
+      "He likes the morning air",
+      "Arriving at nine means not being seen",
+      "A friend works there"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happens at about half past eight?",
+     "options": [
+      "The office closes",
+      "The arguing stops for a while",
+      "The computers go down",
+      "The clerk calls his name"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the writer call the dangerous part?",
+     "options": [
+      "The moment people stop wanting to move",
+      "The rain on the plastic bag",
+      "The retired teacher's speech",
+      "The clerk's announcement"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How did the room react when the computers went down?",
+     "options": [
+      "With shouting",
+      "With a petition",
+      "Everyone left at once",
+      "With a calm collective adjustment"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does the writer mean by a \"threshold\"?",
+     "options": [
+      "The door of the passport office",
+      "The place where he stood in the queue",
+      "The point where he stopped wanting the paper and wanted to have waited properly",
+      "The day the paper was issued"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 640
+  },
+  {
+   "id": "c1-d323",
+   "day": 323,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "The Museum of Ordinary Days",
+   "titleAr": "متحف الأيام العادية",
+   "canDo": "توصف متحف للحاجات العادية وتشرح فكرته.",
+   "audio": "c1-d323-story.mp3",
+   "passage": "The museum is on the second floor of a building with no lift, and the *curator* is a woman of seventy who was once a school inspector. There is no ticket desk. There is a box for donations and a note asking you not to touch, written in the apologetic handwriting of someone who knows you will touch.\n\nThe rooms hold nothing that a real museum would want. A shoe repairer's last, worn smooth on one side. Three hundred *unremarkable* shopping lists, donated by families who found them in coat pockets. A kitchen table with the varnish gone in one corner, where a man did the accounts of a shop for thirty-one years. A single plastic comb.\n\nWhat makes it work is the *placards*. Each object has two lines: what it is, and what it was for. \"Receipt spike, used in a pharmacy in 1971. Every paper in the shop passed through this spike, and the owner could tell you which month any of them was from.\" Nothing is described as beautiful. Nothing is described as important. The second line does all the work, and it does it by being completely plain.\n\nI went on a Tuesday afternoon and was the only visitor. The curator followed me at a distance, and when I stopped in front of the table she said, \"He was my father. He never sat at that end. That end was for my mother's sewing and she was left-handed, which is why the light is on that side.\" Then she went back to her chair by the window, having done the only thing a *curator* of this kind can do, which is to attach a life to a piece of furniture without raising her voice.\n\nIt would be easy to be *mundane* about this and say the museum celebrates ordinary people. It does not, and I think it would be insulted by the idea. It celebrates the fact that ordinary things are where the evidence lives. A family photograph is a performance; a shopping list is a confession. One shows you what people wanted you to see and the other shows you that they had run out of soap and were worried about their mother.\n\nThe most affecting room is the last one, which is full of *heirlooms* that nobody wanted. A set of glasses. A wall clock. A suitcase with a label from a ship that stopped sailing in 1964. All of them were left in flats after a death, and the families brought them here because throwing them away felt like a verdict. The museum does not judge the families. It simply gives the objects a *unglamorous* second life as evidence, which is more than most of us will get.\n\nI asked her what happens when she dies. She said she had written it all down, that the building was rented, that the collection would be dispersed and that this was fine. \"A museum that lasts forever is a warehouse,\" she said. \"I only need it to last until people stop needing it, and then it should close and somebody should use the rooms for something else.\" She said it the way you would describe the weather, and I have thought about it every week since.\n\nThere is a visitor book by the door and I read it, which I do not think she expected. Most entries say beautiful or moving or thank you. One says, \"I came for my mother's glasses.\" Under it, in a different pen, somebody has written: \"I hope you found them.\" Two strangers, one book, no names, and the whole argument of the museum in three lines. I did not write anything. There was nothing I could add that would survive being read by the next person.",
+   "vocab": [
+    {
+     "word": "curator",
+     "mark": "curator",
+     "ipa": "/kjʊˈreɪtə/",
+     "def": "a person who looks after a collection or exhibition",
+     "audio": "c1-d323-w-curator.mp3"
+    },
+    {
+     "word": "unremarkable",
+     "mark": "unremarkable",
+     "ipa": "/ˌʌnrɪˈmɑːkəbl/",
+     "def": "ordinary, with nothing special about it",
+     "audio": "c1-d323-w-unremarkable.mp3"
+    },
+    {
+     "word": "placard",
+     "mark": "placards",
+     "ipa": "/ˈplækɑːd/",
+     "def": "a small sign with writing on it",
+     "audio": "c1-d323-w-placard.mp3"
+    },
+    {
+     "word": "mundane",
+     "mark": "mundane",
+     "ipa": "/mʌnˈdeɪn/",
+     "def": "dull and ordinary, part of daily life",
+     "audio": "c1-d323-w-mundane.mp3"
+    },
+    {
+     "word": "heirloom",
+     "mark": "heirlooms",
+     "ipa": "/ˈeəluːm/",
+     "def": "an object kept in a family for many years",
+     "audio": "c1-d323-w-heirloom.mp3"
+    },
+    {
+     "word": "unglamorous",
+     "mark": "unglamorous",
+     "ipa": "/ʌnˈɡlæmərəs/",
+     "def": "not attractive or exciting",
+     "audio": "c1-d323-w-unglamorous.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where is the museum?",
+     "options": [
+      "In a converted station",
+      "On the ground floor of a school",
+      "Inside the city museum",
+      "On the second floor with no lift"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does each placard contain?",
+     "options": [
+      "The price it was bought for",
+      "The name of a famous owner",
+      "What the object is and what it was for",
+      "A photograph of the object"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why is the light on the left side of the table?",
+     "options": [
+      "Because the window was replaced",
+      "Because the mother was left-handed",
+      "Because the father moved it",
+      "Because the curator chose it"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What happens to the museum when the curator dies?",
+     "options": [
+      "The collection will be dispersed",
+      "Her son will run it",
+      "The city will take it over",
+      "It will move to a larger building"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the writer mean by calling the museum's second life for objects \"unglamorous\"?",
+     "options": [
+      "They are hidden from visitors",
+      "They are stored in a basement",
+      "They are cleaned too often",
+      "They are kept as plain evidence rather than treated as treasures"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 627
+  },
+  {
+   "id": "c1-d324",
+   "day": 324,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "What the Body Remembers at Six",
+   "titleAr": "الجسم بيفتكر الساعة ٦",
+   "canDo": "تتكلم عن إحساس الجسم بالوقت.",
+   "audio": "c1-d324-story.mp3",
+   "passage": "I have not worked a six o'clock shift for nine years, and my body still wakes at ten to six. Not every day. Enough days. It happens in hotels, in other people's flats, on the one morning a year I allow myself to sleep in, and the feeling is always the same: a small alertness, a sense that something is due.\n\nFor the first year of that job I was *sluggish* for the whole of the morning and blamed the work. What I did not notice was that my body had begun to keep the time for me, the way a dog knows when a car turns into the street. By the second winter I could tell the hour without looking, and I was wrong about it by no more than a few minutes, which is a strange thing to be proud of and I was proud of it.\n\nThis is not memory in the way a photograph is a memory. There is no picture attached. It is more like *sediment*: the years of that routine settled at the bottom of me in layers, and now and then something stirs them up and the whole morning rises. The smell of diesel does it. So does the sound of a metal shutter going up in a street that is otherwise quiet.\n\nMy mother had the same thing with Friday lunch. She could tell you the time on a Friday by the smell of the building, and she was never wrong, and she was not pleased about it. She called it a *superstition* because she did not have a better word, and I let her call it that, although it was the opposite of a superstition: it was the most reliable piece of knowledge in the house.\n\nThe *countdown* is what I remember most clearly from those years, and I did not know I remembered it until I heard it again. Forty minutes before the shift ended there was a silence that was not silence, a collective attention, the sound of twenty people deciding not to start anything new. Nobody had taught us that. It arrived at the same time every night, like weather.\n\nThe body is a poor historian and a very good clerk. It does not tell you why the sixth of March mattered; it simply files the hour and sends you a reminder for the rest of your life. There is a *sanctuary* in that, if you choose to see it that way. A man can lose his job, his city, his language, and still have this: an internal clock set by a routine that no longer exists, ticking in a room that has been demolished.\n\nI am not sentimental about that job. It was hard and it paid badly and I left for good reasons. But I have stopped arguing with the ten to six. It is not a *dread* of the old shift coming back, which is what I assumed for years. It is closer to a small, unwanted tribute. Some part of me is still standing in that yard, waiting to be told the work is finished, and it will still be standing there long after I have forgotten what the work was.\n\nLast year I met a man I had worked with in that yard, and I asked him whether he still woke at ten to six. He said he did, every morning, and then he said something I have not stopped turning over: \"The trouble is not that I wake up. The trouble is that I am disappointed when nothing is waiting for me.\" We stood in the street and did not say anything else for a while, two men in their forties being told the time by a building that was knocked down nine years ago.",
+   "vocab": [
+    {
+     "word": "sluggish",
+     "mark": "sluggish",
+     "ipa": "/ˈslʌɡɪʃ/",
+     "def": "slow and without energy",
+     "audio": "c1-d324-w-sluggish.mp3"
+    },
+    {
+     "word": "sediment",
+     "mark": "sediment",
+     "ipa": "/ˈsedɪmənt/",
+     "def": "material that settles at the bottom of liquid",
+     "audio": "c1-d324-w-sediment.mp3"
+    },
+    {
+     "word": "superstition",
+     "mark": "superstition",
+     "ipa": "/ˌsuːpəˈstɪʃn/",
+     "def": "a belief that has no reasonable basis",
+     "audio": "c1-d324-w-superstition.mp3"
+    },
+    {
+     "word": "countdown",
+     "mark": "countdown",
+     "ipa": "/ˈkaʊntdaʊn/",
+     "def": "the counting of time until something happens",
+     "audio": "c1-d324-w-countdown.mp3"
+    },
+    {
+     "word": "sanctuary",
+     "mark": "sanctuary",
+     "ipa": "/ˈsæŋktʃuəri/",
+     "def": "a safe place where you feel protected",
+     "audio": "c1-d324-w-sanctuary.mp3"
+    },
+    {
+     "word": "dread",
+     "mark": "dread",
+     "ipa": "/dred/",
+     "def": "a strong fear of something that is coming",
+     "audio": "c1-d324-w-dread.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What time does the writer's body still wake him?",
+     "options": [
+      "Ten to six",
+      "Six o'clock exactly",
+      "Half past five",
+      "Seven o'clock"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How accurate was he at telling the hour by feel?",
+     "options": [
+      "Within an hour",
+      "Only roughly, by the light",
+      "He could not do it at all",
+      "Within a few minutes"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What brings the old morning back to him now?",
+     "options": [
+      "A photograph of the yard",
+      "The sound of his mother's voice",
+      "The smell of diesel and a metal shutter",
+      "A clock on the wall"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happened forty minutes before the shift ended?",
+     "options": [
+      "Everyone started a new task",
+      "A collective silence and attention",
+      "The supervisor gave a speech",
+      "The machines were switched on"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does the writer mean by calling the ten to six a \"tribute\"?",
+     "options": [
+      "An unwanted sign of respect from a part of him that still waits",
+      "A payment he owes the old company",
+      "A gift he gives his former colleagues",
+      "A story he tells at parties"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 633
+  },
+  {
+   "id": "c1-d325",
+   "day": 325,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "The Ritual of a Working Life",
+   "titleAr": "طقس الشغل",
+   "canDo": "تحلل طقس الشغل ومعناه.",
+   "audio": "c1-d325-story.mp3",
+   "passage": "Every trade has a ritual that has nothing to do with the work and everything to do with the person doing it. A carpenter sweeps before he starts, even when the floor is clean. A surgeon washes her hands for longer than the rules require. A teacher arrives twenty minutes early and rearranges the desks, and if you ask him why he will tell you it is about the students, and it is not about the students.\n\nI used to think this was *triviality* dressed up as professionalism. Then I spent a year in a warehouse where the supervisor, a man called Fathy, opened the shutters himself every morning and would not let anyone else do it. There was no rule about it. The shutters opened automatically if you pressed a button. He pressed the button, and then he stood in the doorway for about ninety seconds and looked at the street.\n\nWhen I asked him about it he was embarrassed, which is how I knew it mattered. He said, \"It's just to see what the day is doing.\" That was not the reason. The reason was that the ninety seconds were the only part of the day that belonged to him, and if he had said that out loud in front of the men he would have had to give them up.\n\nThe word for this in English is ritual, and the word has a bad reputation among practical people, because it sounds like *devotion* without purpose. But watch a man who has done the same job for twenty years and you will see that his rituals are the *tedium* made survivable. They are the small handles on a large and heavy day. Take them away and the work does not get faster. It gets *drudgery*, and drudgery is what you get when a task has been stripped of everything except its function.\n\nThe managers who understand this are rare and they are quietly valuable. They do not ask why the boxes are stacked with the labels facing the same way. They do not time the ninety seconds at the doorway. They know that a man who has been allowed to *dignify* his own work will do it better than a man who has been told exactly how to do it, and they know this without being able to prove it, which is why they rarely get promoted.\n\nThe rest of us make the mistake of thinking ritual belongs to religion and to weddings. It does not. It is what a person does to make an ordinary day *linger* in a shape they can recognise. My grandmother folded her washing in a particular order for sixty years and would not let anyone help, and we called it a habit. It was not a habit. It was the part of the day she had designed herself, in a life where almost nothing else was hers to design.\n\nI do the same thing now, and I catch myself doing it, and I have decided not to stop. I arrive early and I walk around the empty office and I look out of the window at a street that is doing nothing in particular. I could describe it as preparation. It is not preparation. It is the ninety seconds at the doorway, and it is the reason the rest of the day is possible.\n\nI once watched a new manager put a sign on the wall of a bakery kitchen that said NO PHONES, NO CHAIRS, NO SITTING. He was gone in eight months. The bakers stayed. The chairs came back within a week of his leaving and nobody had to organise it, and the bread was exactly as good as it had been before he arrived, which is to say very good, and which tells you what the sign had actually been for.",
+   "vocab": [
+    {
+     "word": "triviality",
+     "mark": "triviality",
+     "ipa": "/ˌtrɪviˈæləti/",
+     "def": "something of very little importance",
+     "audio": "c1-d325-w-triviality.mp3"
+    },
+    {
+     "word": "devotion",
+     "mark": "devotion",
+     "ipa": "/dɪˈvəʊʃn/",
+     "def": "great love and loyalty given to something",
+     "audio": "c1-d325-w-devotion.mp3"
+    },
+    {
+     "word": "tedium",
+     "mark": "tedium",
+     "ipa": "/ˈtiːdiəm/",
+     "def": "the state of being long and boring",
+     "audio": "c1-d325-w-tedium.mp3"
+    },
+    {
+     "word": "drudgery",
+     "mark": "drudgery",
+     "ipa": "/ˈdrʌdʒəri/",
+     "def": "hard, dull work that never seems to end",
+     "audio": "c1-d325-w-drudgery.mp3"
+    },
+    {
+     "word": "dignify",
+     "mark": "dignify",
+     "ipa": "/ˈdɪɡnɪfaɪ/",
+     "def": "to make something seem worthy of respect",
+     "audio": "c1-d325-w-dignify.mp3"
+    },
+    {
+     "word": "linger",
+     "mark": "linger",
+     "ipa": "/ˈlɪŋɡə/",
+     "def": "to stay somewhere longer than expected",
+     "audio": "c1-d325-w-linger.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did Fathy insist on doing himself?",
+     "options": [
+      "Signing the delivery papers",
+      "Opening the shutters",
+      "Counting the boxes",
+      "Locking the office"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How long did he stand in the doorway?",
+     "options": [
+      "About ninety seconds",
+      "About ten minutes",
+      "Half an hour",
+      "Until the first truck came"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why was he embarrassed when asked about it?",
+     "options": [
+      "He had broken a company rule",
+      "He did not like the writer",
+      "He had forgotten why he did it",
+      "He knew the real reason would cost him the habit"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What happens to work when its rituals are removed?",
+     "options": [
+      "It gets faster and cleaner",
+      "It becomes more professional",
+      "It turns into drudgery",
+      "It attracts better managers"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"dignify\" mean for a worker?",
+     "options": [
+      "To be given a better job title",
+      "To give his own work a shape worth respecting",
+      "To earn more for the same task",
+      "To be praised in front of others"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 642
   }
  ]
 }
