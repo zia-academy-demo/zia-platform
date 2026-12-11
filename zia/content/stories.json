@@ -140,7 +140,7 @@
     {
      "word": "tired",
      "mark": "tired",
-     "ipa": "/ˈtaɪəd/",
+     "ipa": "/ˈtaɪərd/",
      "def": "needing rest or sleep",
      "audio": "a1-d01-w-tired.mp3"
     }
@@ -213,7 +213,7 @@
     {
      "word": "order",
      "mark": "orders",
-     "ipa": "/ˈɔːdə(r)/",
+     "ipa": "/ˈɔːrdər/",
      "def": "to ask for food or drink in a café or restaurant",
      "audio": "a1-d02-w-order.mp3"
     },
@@ -323,7 +323,7 @@
     {
      "word": "pot",
      "mark": "pots",
-     "ipa": "/pɒt/",
+     "ipa": "/ˈpɑːt/",
      "def": "a deep round thing you cook food in",
      "audio": "a1-d03-w-pot-us.mp3"
     },
@@ -351,7 +351,7 @@
     {
      "word": "chop",
      "mark": "chops",
-     "ipa": "/tʃɒp/",
+     "ipa": "/ˈtʃɑːp/",
      "def": "to cut food into small pieces with a knife",
      "audio": "a1-d03-w-chop-us.mp3"
     },
@@ -433,7 +433,7 @@
     {
      "word": "close",
      "mark": "closes",
-     "ipa": "/kləʊz/",
+     "ipa": "/kloʊz/",
      "def": "to stop being open for the day",
      "audio": "a1-d04-w-close.mp3"
     },
@@ -543,7 +543,7 @@
     {
      "word": "floor",
      "mark": "floor",
-     "ipa": "/flɔː(r)/",
+     "ipa": "/ˈflɔːr/",
      "def": "one level of a building, like the first or the third",
      "audio": "a1-d05-w-floor.mp3"
     },
@@ -557,7 +557,7 @@
     {
      "word": "stairs",
      "mark": "stairs",
-     "ipa": "/steəz/",
+     "ipa": "/ˈsterz/",
      "def": "the steps you walk up inside a building",
      "audio": "a1-d05-w-stairs.mp3"
     },
@@ -571,7 +571,7 @@
     {
      "word": "upstairs",
      "mark": "upstairs",
-     "ipa": "/ˌʌpˈsteəz/",
+     "ipa": "/əpsˈterz/",
      "def": "on the floor above you",
      "audio": "a1-d05-w-upstairs.mp3"
     },
@@ -660,21 +660,21 @@
     {
      "word": "retire",
      "mark": "retired",
-     "ipa": "/rɪˈtaɪə(r)/",
+     "ipa": "/rɪˈtaɪr/",
      "def": "to stop working because you are old",
      "audio": "a1-d06-w-retire.mp3"
     },
     {
      "word": "garden",
      "mark": "garden",
-     "ipa": "/ˈɡɑːdn/",
+     "ipa": "/ˈɡɑːrdən/",
      "def": "a small piece of land with plants or flowers",
      "audio": "a1-d06-w-garden.mp3"
     },
     {
      "word": "water",
      "mark": "waters",
-     "ipa": "/ˈwɔːtə(r)/",
+     "ipa": "/ˈwɔːtər/",
      "def": "to give water to plants",
      "audio": "a1-d06-w-water.mp3"
     },
@@ -688,7 +688,7 @@
     {
      "word": "plants",
      "mark": "plants",
-     "ipa": "/plɑːnts/",
+     "ipa": "/ˈplænts/",
      "def": "living things that grow in the ground",
      "audio": "a1-d06-w-plants.mp3"
     }
@@ -763,7 +763,7 @@
     {
      "word": "day off",
      "mark": "day off",
-     "ipa": "/ˌdeɪ ˈɒf/",
+     "ipa": "/ˌdeɪ ˈɔːf/",
      "def": "a day when you do not go to work",
      "audio": "a1-d07-w-day-off.mp3"
     },
@@ -880,28 +880,28 @@
     {
      "word": "turn",
      "mark": "turn",
-     "ipa": "/tɜːn/",
+     "ipa": "/ˈtɜːrn/",
      "def": "to go left or right when you walk or drive",
      "audio": "a1-d08-w-turn.mp3"
     },
     {
      "word": "near",
      "mark": "near",
-     "ipa": "/nɪə(r)/",
+     "ipa": "/ˈnɪr/",
      "def": "not far, a short distance away",
      "audio": "a1-d08-w-near.mp3"
     },
     {
      "word": "far",
      "mark": "far",
-     "ipa": "/fɑː(r)/",
+     "ipa": "/ˈfɑːr/",
      "def": "a long distance away",
      "audio": "a1-d08-w-far.mp3"
     },
     {
      "word": "cross",
      "mark": "cross",
-     "ipa": "/krɒs/",
+     "ipa": "/ˈkrɔːs/",
      "def": "to go from one side of a street to the other",
      "audio": "a1-d08-w-cross.mp3"
     },
@@ -1107,14 +1107,14 @@
     {
      "word": "bottle",
      "mark": "bottle",
-     "ipa": "/ˈbɒtl/",
+     "ipa": "/ˈbɑːtəl/",
      "def": "a glass or plastic container for water or milk",
      "audio": "a1-d10-w-bottle.mp3"
     },
     {
      "word": "half",
      "mark": "half",
-     "ipa": "/hɑːf/",
+     "ipa": "/ˈhæf/",
      "def": "one of two equal parts of something",
      "audio": "a1-d10-w-half.mp3"
     },
@@ -1210,7 +1210,7 @@
     {
      "word": "start",
      "mark": "starts",
-     "ipa": "/stɑːt/",
+     "ipa": "/ˈstɑːrt/",
      "def": "to begin",
      "audio": "a1-d11-w-start.mp3"
     },
@@ -1224,14 +1224,14 @@
     {
      "word": "hour",
      "mark": "hours",
-     "ipa": "/ˈaʊə(r)/",
+     "ipa": "/ˈaʊər/",
      "def": "sixty minutes",
      "audio": "a1-d11-w-hour.mp3"
     },
     {
      "word": "dark",
      "mark": "dark",
-     "ipa": "/dɑːk/",
+     "ipa": "/ˈdɑːrk/",
      "def": "with no light, like night",
      "audio": "a1-d11-w-dark.mp3"
     },
@@ -1320,7 +1320,7 @@
     {
      "word": "answer",
      "mark": "answer",
-     "ipa": "/ˈɑːnsə(r)/",
+     "ipa": "/ˈænsər/",
      "def": "to pick up the phone when it rings",
      "audio": "a1-d12-w-answer.mp3"
     },
@@ -1334,14 +1334,14 @@
     {
      "word": "hold on",
      "mark": "Hold on",
-     "ipa": "/ˌhəʊld ˈɒn/",
+     "ipa": "/ˌhoʊld ˈɑːn/",
      "def": "wait a short time",
      "audio": "a1-d12-w-hold-on.mp3"
     },
     {
      "word": "wrong number",
      "mark": "Wrong number",
-     "ipa": "/ˌrɒŋ ˈnʌmbə(r)/",
+     "ipa": "/ˌrɔːŋ ˈnʌmbər/",
      "def": "when someone calls a phone that is not the one they wanted",
      "audio": "a1-d12-w-wrong-number.mp3"
     },
@@ -1430,14 +1430,14 @@
     {
      "word": "dirty",
      "mark": "dirty",
-     "ipa": "/ˈdɜːti/",
+     "ipa": "/ˈdɜːrti/",
      "def": "not clean",
      "audio": "a1-d13-w-dirty.mp3"
     },
     {
      "word": "wash",
      "mark": "wash",
-     "ipa": "/wɒʃ/",
+     "ipa": "/ˈwɑːʃ/",
      "def": "to clean clothes or dishes with water",
      "audio": "a1-d13-w-wash.mp3"
     },
@@ -1458,7 +1458,7 @@
     {
      "word": "iron",
      "mark": "iron",
-     "ipa": "/ˈaɪən/",
+     "ipa": "/ˈaɪərn/",
      "def": "to make clothes flat and smooth with a hot thing",
      "audio": "a1-d13-w-iron.mp3"
     }
@@ -1533,7 +1533,7 @@
     {
      "word": "calm",
      "mark": "calm",
-     "ipa": "/kɑːm/",
+     "ipa": "/ˈkɑːm/",
      "def": "not angry and not excited, peaceful",
      "audio": "a1-d14-w-calm.mp3"
     },
@@ -1568,7 +1568,7 @@
     {
      "word": "laugh",
      "mark": "laughs",
-     "ipa": "/lɑːf/",
+     "ipa": "/ˈlæf/",
      "def": "to make sounds with your mouth because something is funny",
      "audio": "a1-d14-w-laugh.mp3"
     }
@@ -1650,7 +1650,7 @@
     {
      "word": "spare",
      "mark": "spare",
-     "ipa": "/speə(r)/",
+     "ipa": "/ˈsper/",
      "def": "an extra one you keep in case you need it",
      "audio": "a1-d15-w-spare.mp3"
     },
@@ -1894,14 +1894,14 @@
     {
      "word": "margin",
      "mark": "margin",
-     "ipa": "/ˈmɑːdʒɪn/",
+     "ipa": "/ˈmɑːrdʒən/",
      "def": "the difference between what something costs you and what you sell it for",
      "audio": "c1-d352-w-margin.mp3"
     },
     {
      "word": "absorb",
      "mark": "absorbing",
-     "ipa": "/əbˈzɔːb/",
+     "ipa": "/əbˈzɔːrb/",
      "def": "to take a cost yourself instead of passing it to others",
      "audio": "c1-d352-w-absorb.mp3"
     },
@@ -1915,14 +1915,14 @@
     {
      "word": "precarious",
      "mark": "precarious",
-     "ipa": "/prɪˈkeəriəs/",
+     "ipa": "/priˈkeriəs/",
      "def": "uncertain, and likely to fail or be lost",
      "audio": "c1-d352-w-precarious.mp3"
     },
     {
      "word": "scarcity",
      "mark": "scarcity",
-     "ipa": "/ˈskeəsəti/",
+     "ipa": "/ˈskersɪti/",
      "def": "a situation where there is not enough of something",
      "audio": "c1-d352-w-scarcity.mp3"
     }
@@ -2010,28 +2010,28 @@
     {
      "word": "argue",
      "mark": "argue",
-     "ipa": "/ˈɑːɡjuː/",
+     "ipa": "/ˈɑːrɡju/",
      "def": "to talk angrily with someone who disagrees with you",
      "audio": "a2-d101-w-argue.mp3"
     },
     {
      "word": "by heart",
      "mark": "by heart",
-     "ipa": "/baɪ ˈhɑːt/",
+     "ipa": "/ˌbaɪ ˈhɑːrt/",
      "def": "from memory, without reading",
      "audio": "a2-d101-w-by-heart.mp3"
     },
     {
      "word": "notice",
      "mark": "notice",
-     "ipa": "/ˈnəʊtɪs/",
+     "ipa": "/ˈnoʊtəs/",
      "def": "to see or understand something",
      "audio": "a2-d101-w-notice.mp3"
     },
     {
      "word": "carry on",
      "mark": "carried on",
-     "ipa": "/ˌkæri ˈɒn/",
+     "ipa": "/ˌkæri ˈɑːn/",
      "def": "to continue doing something",
      "audio": "a2-d101-w-carry-on.mp3"
     }
@@ -2106,21 +2106,21 @@
     {
      "word": "on duty",
      "mark": "on duty",
-     "ipa": "/ɒn ˈdjuːti/",
+     "ipa": "/ˌɑːn ˈduːti/",
      "def": "working at that time",
      "audio": "a2-d102-w-on-duty.mp3"
     },
     {
      "word": "in a row",
      "mark": "in a row",
-     "ipa": "/ɪn ə ˈrəʊ/",
+     "ipa": "/ɪn ə ˈroʊ/",
      "def": "one after another, with no break",
      "audio": "a2-d102-w-in-a-row.mp3"
     },
     {
      "word": "turn on",
      "mark": "turn on",
-     "ipa": "/tɜːn ˈɒn/",
+     "ipa": "/ˌtɜːrn ˈɑːn/",
      "def": "to start a machine or a radio",
      "audio": "a2-d102-w-turn-on.mp3"
     },
@@ -2244,7 +2244,7 @@
     {
      "word": "grown-up",
      "mark": "grown-up",
-     "ipa": "/ˈɡrəʊnʌp/",
+     "ipa": "/ˌɡroʊn ˈʌp/",
      "def": "an adult, not a child",
      "audio": "a2-d103-w-grown-up.mp3"
     },
@@ -2333,14 +2333,14 @@
     {
      "word": "by default",
      "mark": "by default",
-     "ipa": "/baɪ dɪˈfɔːlt/",
+     "ipa": "/ˌbaɪ dɪˈfɔːlt/",
      "def": "because nothing else was decided, not because you chose it",
      "audio": "b2-d261-w-by-default.mp3"
     },
     {
      "word": "on autopilot",
      "mark": "on autopilot",
-     "ipa": "/ɒn ˈɔːtəpaɪlət/",
+     "ipa": "/ˌɑːn ˈɔːtoʊpaɪlət/",
      "def": "doing things without thinking about them",
      "audio": "b2-d261-w-on-autopilot.mp3"
     },
@@ -2368,14 +2368,14 @@
     {
      "word": "cut down on",
      "mark": "cut down on",
-     "ipa": "/kʌt ˈdaʊn ɒn/",
+     "ipa": "/ˌkʌt ˌdaʊn ˈɑːn/",
      "def": "to do or use less of something",
      "audio": "b2-d261-w-cut-down-on.mp3"
     },
     {
      "word": "trade-off",
      "mark": "trade-off",
-     "ipa": "/ˈtreɪdɒf/",
+     "ipa": "/ˌtreɪd ˈɔːf/",
      "def": "a situation where you accept one bad thing to get a good one",
      "audio": "b2-d261-w-trade-off.mp3"
     }
@@ -2457,14 +2457,14 @@
     {
      "word": "pass down",
      "mark": "pass down",
-     "ipa": "/pɑːs ˈdaʊn/",
+     "ipa": "/ˌpæs ˈdaʊn/",
      "def": "to give something to the next generation",
      "audio": "b2-d262-w-pass-down.mp3"
     },
     {
      "word": "unspoken",
      "mark": "unspoken",
-     "ipa": "/ʌnˈspəʊkən/",
+     "ipa": "/ənsˈpoʊkən/",
      "def": "known but never said out loud",
      "audio": "b2-d262-w-unspoken.mp3"
     },
@@ -2492,14 +2492,14 @@
     {
      "word": "let go",
      "mark": "let go",
-     "ipa": "/let ˈɡəʊ/",
+     "ipa": "/ˌlet ˈɡoʊ/",
      "def": "to stop keeping or doing something",
      "audio": "b2-d262-w-let-go.mp3"
     },
     {
      "word": "carry over",
      "mark": "carried over",
-     "ipa": "/ˌkæri ˈəʊvə/",
+     "ipa": "/ˌkæri ˈoʊvər/",
      "def": "to move from one situation into another",
      "audio": "b2-d262-w-carry-over.mp3"
     }
@@ -2581,7 +2581,7 @@
     {
      "word": "variety",
      "mark": "variety",
-     "ipa": "/vəˈraɪəti/",
+     "ipa": "/vərˈaɪəti/",
      "def": "many different kinds of things",
      "audio": "b2-d263-w-variety.mp3"
     },
@@ -2602,7 +2602,7 @@
     {
      "word": "look down on",
      "mark": "look down on",
-     "ipa": "/lʊk ˈdaʊn ɒn/",
+     "ipa": "/ˌlʊk ˌdaʊn ˈɑːn/",
      "def": "to think someone is less good or less important than you",
      "audio": "b2-d263-w-look-down-on.mp3"
     },
@@ -2704,7 +2704,7 @@
     {
      "word": "return",
      "mark": "return",
-     "ipa": "/rɪˈtɜːn/",
+     "ipa": "/rɪˈtɜːrn/",
      "def": "a ticket that takes you there and back again",
      "audio": "a1-d21-w-return-us.mp3"
     },
@@ -2828,7 +2828,7 @@
     {
      "word": "platform",
      "mark": "platform",
-     "ipa": "/ˈplætfɔːm/",
+     "ipa": "/ˈplætfɔːrm/",
      "def": "the place in a station where you get on the train",
      "audio": "a1-d22-w-platform.mp3"
     },
@@ -2842,7 +2842,7 @@
     {
      "word": "guard",
      "mark": "guard",
-     "ipa": "/ɡɑːd/",
+     "ipa": "/ˈɡɑːrd/",
      "def": "the man who checks tickets and helps on the train",
      "audio": "a1-d22-w-guard.mp3"
     }
@@ -2952,7 +2952,7 @@
     {
      "word": "charger",
      "mark": "charger",
-     "ipa": "/ˈtʃɑːdʒə(r)/",
+     "ipa": "/ˈtʃɑːrdʒər/",
      "def": "the thing you use to put power in your phone",
      "audio": "a1-d23-w-charger.mp3"
     }
@@ -3144,7 +3144,7 @@
     {
      "word": "opposite",
      "mark": "opposite",
-     "ipa": "/ˈɒpəzɪt/",
+     "ipa": "/ˈɑːpəzət/",
      "def": "on the other side of the street from something",
      "audio": "a1-d25-w-opposite.mp3"
     },
@@ -3172,7 +3172,7 @@
     {
      "word": "block",
      "mark": "blocks",
-     "ipa": "/blɒk/",
+     "ipa": "/ˈblɑːk/",
      "def": "the distance from one street to the next in a city",
      "audio": "a1-d25-w-block.mp3"
     }
@@ -3254,21 +3254,21 @@
     {
      "word": "airport",
      "mark": "airport",
-     "ipa": "/ˈeəpɔːt/",
+     "ipa": "/ˈerpɔːrt/",
      "def": "the place where planes take off and land",
      "audio": "a1-d26-w-airport-us.mp3"
     },
     {
      "word": "passport",
      "mark": "passport",
-     "ipa": "/ˈpɑːspɔːt/",
+     "ipa": "/ˈpæspɔːrt/",
      "def": "the small book with your photo that you need to travel to another country",
      "audio": "a1-d26-w-passport-us.mp3"
     },
     {
      "word": "boarding pass",
      "mark": "boarding pass",
-     "ipa": "/ˈbɔːdɪŋ pɑːs/",
+     "ipa": "/ˌbɔːrdɪŋ ˈpæs/",
      "def": "the paper that lets you get on the plane",
      "audio": "a1-d26-w-boarding-pass-us.mp3"
     },
@@ -3357,14 +3357,14 @@
     {
      "word": "lost",
      "mark": "lost",
-     "ipa": "/lɒst/",
+     "ipa": "/ˈlɔːst/",
      "def": "not knowing where you are",
      "audio": "a1-d27-w-lost.mp3"
     },
     {
      "word": "ask",
      "mark": "ask",
-     "ipa": "/ɑːsk/",
+     "ipa": "/ˈæsk/",
      "def": "to say a question to someone",
      "audio": "a1-d27-w-ask.mp3"
     },
@@ -3378,7 +3378,7 @@
     {
      "word": "follow",
      "mark": "Follow",
-     "ipa": "/ˈfɒləʊ/",
+     "ipa": "/ˈfɑːloʊ/",
      "def": "to walk behind someone",
      "audio": "a1-d27-w-follow.mp3"
     },
@@ -3481,7 +3481,7 @@
     {
      "word": "fare",
      "mark": "fare",
-     "ipa": "/feə(r)/",
+     "ipa": "/ˈfer/",
      "def": "the money you pay for a taxi, bus or train",
      "audio": "a1-d28-w-fare.mp3"
     },
@@ -3502,7 +3502,7 @@
     {
      "word": "drop",
      "mark": "drop",
-     "ipa": "/drɒp/",
+     "ipa": "/ˈdrɑːp/",
      "def": "to take someone in a car and leave them at a place",
      "audio": "a1-d28-w-drop.mp3"
     }
@@ -3612,7 +3612,7 @@
     {
      "word": "warm",
      "mark": "warm",
-     "ipa": "/wɔːm/",
+     "ipa": "/ˈwɔːrm/",
      "def": "a little hot, comfortable",
      "audio": "a1-d29-w-warm.mp3"
     }
@@ -3701,14 +3701,14 @@
     {
      "word": "cold",
      "mark": "cold",
-     "ipa": "/kəʊld/",
+     "ipa": "/ˈkoʊld/",
      "def": "not hot, low temperature",
      "audio": "a1-d30-w-cold.mp3"
     },
     {
      "word": "fire",
      "mark": "fire",
-     "ipa": "/ˈfaɪə(r)/",
+     "ipa": "/ˈfaɪər/",
      "def": "the hot orange thing that burns and gives light",
      "audio": "a1-d30-w-fire.mp3"
     },
@@ -3804,7 +3804,7 @@
     {
      "word": "sorry",
      "mark": "sorry",
-     "ipa": "/ˈsɒri/",
+     "ipa": "/ˈsɑːri/",
      "def": "a word you say when you did something wrong",
      "audio": "a1-d31-w-sorry.mp3"
     },
@@ -3832,7 +3832,7 @@
     {
      "word": "on time",
      "mark": "on time",
-     "ipa": "/ɒn ˈtaɪm/",
+     "ipa": "/ˌɑːn ˈtaɪm/",
      "def": "not late, at the right time",
      "audio": "a1-d31-w-on-time.mp3"
     }
@@ -3907,21 +3907,21 @@
     {
      "word": "narrow",
      "mark": "narrow",
-     "ipa": "/ˈnærəʊ/",
+     "ipa": "/ˈneroʊ/",
      "def": "not wide, small from side to side",
      "audio": "a1-d32-w-narrow.mp3"
     },
     {
      "word": "wardrobe",
      "mark": "wardrobe",
-     "ipa": "/ˈwɔːdrəʊb/",
+     "ipa": "/ˈwɔːrdroʊb/",
      "def": "the big cupboard where you keep your clothes",
      "audio": "a1-d32-w-wardrobe.mp3"
     },
     {
      "word": "wall",
      "mark": "wall",
-     "ipa": "/wɔːl/",
+     "ipa": "/ˈwɔːl/",
      "def": "the side of a room",
      "audio": "a1-d32-w-wall.mp3"
     },
@@ -3935,7 +3935,7 @@
     {
      "word": "curtains",
      "mark": "curtains",
-     "ipa": "/ˈkɜːtnz/",
+     "ipa": "/ˈkɜːrtənz/",
      "def": "the cloth you put over a window",
      "audio": "a1-d32-w-curtains.mp3"
     },
@@ -4017,7 +4017,7 @@
     {
      "word": "photo",
      "mark": "photo",
-     "ipa": "/ˈfəʊtəʊ/",
+     "ipa": "/ˈfoʊtoʊ/",
      "def": "a picture you take with a camera or phone",
      "audio": "a1-d33-w-photo.mp3"
     },
@@ -4127,7 +4127,7 @@
     {
      "word": "journey",
      "mark": "journey",
-     "ipa": "/ˈdʒɜːni/",
+     "ipa": "/ˈdʒɜːrni/",
      "def": "a trip from one place to another",
      "audio": "a1-d34-w-journey.mp3"
     },
@@ -4237,14 +4237,14 @@
     {
      "word": "throw away",
      "mark": "throw away",
-     "ipa": "/ˌθrəʊ əˈweɪ/",
+     "ipa": "/ˌθroʊ əˈweɪ/",
      "def": "to put something in the bin because you do not want it",
      "audio": "a1-d35-w-throw-away.mp3"
     },
     {
      "word": "box",
      "mark": "box",
-     "ipa": "/bɒks/",
+     "ipa": "/ˈbɑːks/",
      "def": "a container with straight sides, often for small things",
      "audio": "a1-d35-w-box.mp3"
     },
@@ -4361,7 +4361,7 @@
     {
      "word": "area",
      "mark": "area",
-     "ipa": "/ˈeəriə/",
+     "ipa": "/ˈeriə/",
      "def": "a part of a city or town",
      "audio": "a1-d41-w-area.mp3"
     },
@@ -4375,7 +4375,7 @@
     {
      "word": "landmark",
      "mark": "landmark",
-     "ipa": "/ˈlændmɑːk/",
+     "ipa": "/ˈlændmɑːrk/",
      "def": "a place people know, which helps you explain where something is",
      "audio": "a1-d41-w-landmark.mp3"
     },
@@ -4472,7 +4472,7 @@
     {
      "word": "window",
      "mark": "window",
-     "ipa": "/ˈwɪndəʊ/",
+     "ipa": "/ˈwɪndoʊ/",
      "def": "the glass part of a wall that lets in light and air",
      "audio": "a1-d42-w-window.mp3"
     },
@@ -4486,7 +4486,7 @@
     {
      "word": "borrow",
      "mark": "borrow",
-     "ipa": "/ˈbɒrəʊ/",
+     "ipa": "/ˈbɑːroʊ/",
      "def": "to take something from someone and give it back later",
      "audio": "a1-d42-w-borrow.mp3"
     },
@@ -4567,7 +4567,7 @@
     {
      "word": "corner",
      "mark": "corner",
-     "ipa": "/ˈkɔːnə(r)/",
+     "ipa": "/ˈkɔːrnər/",
      "def": "the place where two streets meet",
      "audio": "a1-d43-w-corner.mp3"
     },
@@ -4581,7 +4581,7 @@
     {
      "word": "open",
      "mark": "open",
-     "ipa": "/ˈəʊpən/",
+     "ipa": "/ˈoʊpən/",
      "def": "not closed, ready for customers",
      "audio": "a1-d43-w-open.mp3"
     },
@@ -4602,7 +4602,7 @@
     {
      "word": "loaf",
      "mark": "loaf",
-     "ipa": "/ləʊf/",
+     "ipa": "/ˈloʊf/",
      "def": "one whole bread, before you cut it",
      "audio": "a1-d43-w-loaf.mp3"
     }
@@ -4677,7 +4677,7 @@
     {
      "word": "lock",
      "mark": "lock",
-     "ipa": "/lɒk/",
+     "ipa": "/ˈlɑːk/",
      "def": "the metal part of a door that keeps it closed",
      "audio": "a1-d44-w-lock.mp3"
     },
@@ -4712,7 +4712,7 @@
     {
      "word": "promise",
      "mark": "promises",
-     "ipa": "/ˈprɒmɪs/",
+     "ipa": "/ˈprɑːməs/",
      "def": "to say you will do something for sure",
      "audio": "a1-d44-w-promise.mp3"
     }
@@ -4787,7 +4787,7 @@
     {
      "word": "introduce",
      "mark": "introduce",
-     "ipa": "/ˌɪntrəˈdjuːs/",
+     "ipa": "/ˌɪntrəˈduːs/",
      "def": "to tell someone your name or another person's name",
      "audio": "a1-d45-w-introduce.mp3"
     },
@@ -4822,7 +4822,7 @@
     {
      "word": "knock",
      "mark": "knock",
-     "ipa": "/nɒk/",
+     "ipa": "/ˈnɑːk/",
      "def": "to hit a door with your hand so someone opens it",
      "audio": "a1-d45-w-knock.mp3"
     }
@@ -4897,7 +4897,7 @@
     {
      "word": "post office",
      "mark": "post office",
-     "ipa": "/ˈpəʊst ɒfɪs/",
+     "ipa": "/ˌpoʊst ˈɔːfɪs/",
      "def": "the place where you send letters and parcels",
      "audio": "a1-d46-w-post-office.mp3"
     },
@@ -4918,21 +4918,21 @@
     {
      "word": "main road",
      "mark": "main road",
-     "ipa": "/ˌmeɪn ˈrəʊd/",
+     "ipa": "/ˌmeɪn ˈroʊd/",
      "def": "the biggest road in an area",
      "audio": "a1-d46-w-main-road.mp3"
     },
     {
      "word": "across",
      "mark": "across",
-     "ipa": "/əˈkrɒs/",
+     "ipa": "/əkˈrɔːs/",
      "def": "from one side to the other side",
      "audio": "a1-d46-w-across.mp3"
     },
     {
      "word": "square",
      "mark": "square",
-     "ipa": "/skweə(r)/",
+     "ipa": "/ˈskwer/",
      "def": "an open place in a city where streets meet",
      "audio": "a1-d46-w-square.mp3"
     }
@@ -5028,14 +5028,14 @@
     {
      "word": "form",
      "mark": "form",
-     "ipa": "/fɔːm/",
+     "ipa": "/ˈfɔːrm/",
      "def": "a paper with spaces you must fill with your details",
      "audio": "a1-d47-w-form.mp3"
     },
     {
      "word": "copy",
      "mark": "copy",
-     "ipa": "/ˈkɒpi/",
+     "ipa": "/ˈkɑːpi/",
      "def": "a second paper that is the same as the first",
      "audio": "a1-d47-w-copy.mp3"
     },
@@ -5124,7 +5124,7 @@
     {
      "word": "furniture",
      "mark": "furniture",
-     "ipa": "/ˈfɜːnɪtʃə(r)/",
+     "ipa": "/ˈfɜːrnɪtʃər/",
      "def": "beds, tables, chairs and cupboards",
      "audio": "a1-d48-w-furniture.mp3"
     },
@@ -5241,28 +5241,28 @@
     {
      "word": "hold",
      "mark": "hold",
-     "ipa": "/həʊld/",
+     "ipa": "/ˈhoʊld/",
      "def": "to keep something in your hand or keep a door open",
      "audio": "a1-d49-w-hold.mp3"
     },
     {
      "word": "door",
      "mark": "door",
-     "ipa": "/dɔː(r)/",
+     "ipa": "/ˈdɔːr/",
      "def": "the thing you open to go into a room",
      "audio": "a1-d49-w-door.mp3"
     },
     {
      "word": "nod",
      "mark": "nods",
-     "ipa": "/nɒd/",
+     "ipa": "/ˈnɑːd/",
      "def": "to move your head down and up to say yes",
      "audio": "a1-d49-w-nod.mp3"
     },
     {
      "word": "small talk",
      "mark": "small talk",
-     "ipa": "/ˈsmɔːl tɔːk/",
+     "ipa": "/ˌsmɔːl ˈtɔːk/",
      "def": "short, friendly conversation about easy things",
      "audio": "a1-d49-w-small-talk.mp3"
     }
@@ -5344,21 +5344,21 @@
     {
      "word": "coffee",
      "mark": "coffee",
-     "ipa": "/ˈkɒfi/",
+     "ipa": "/ˈkɑːfi/",
      "def": "a hot brown drink made from beans",
      "audio": "a1-d50-w-coffee.mp3"
     },
     {
      "word": "share",
      "mark": "share",
-     "ipa": "/ʃeə(r)/",
+     "ipa": "/ˈʃer/",
      "def": "to give part of something to other people",
      "audio": "a1-d50-w-share.mp3"
     },
     {
      "word": "hobby",
      "mark": "hobby",
-     "ipa": "/ˈhɒbi/",
+     "ipa": "/ˈhɑːbi/",
      "def": "something you do for fun in your free time",
      "audio": "a1-d50-w-hobby.mp3"
     },
@@ -5447,14 +5447,14 @@
     {
      "word": "all night",
      "mark": "all night",
-     "ipa": "/ɔːl naɪt/",
+     "ipa": "/ˌɔːl ˈnaɪt/",
      "def": "from evening until morning",
      "audio": "a1-d51-w-all-night.mp3"
     },
     {
      "word": "owner",
      "mark": "owner",
-     "ipa": "/ˈəʊnə(r)/",
+     "ipa": "/ˈoʊnər/",
      "def": "the person a shop or building belongs to",
      "audio": "a1-d51-w-owner.mp3"
     },
@@ -5558,7 +5558,7 @@
     {
      "word": "barber",
      "mark": "barber",
-     "ipa": "/ˈbɑːbə(r)/",
+     "ipa": "/ˈbɑːrbər/",
      "def": "the man who cuts men's hair",
      "audio": "a1-d16-w-barber.mp3"
     },
@@ -5572,14 +5572,14 @@
     {
      "word": "haircut",
      "mark": "haircut",
-     "ipa": "/ˈheəkʌt/",
+     "ipa": "/ˈherkʌt/",
      "def": "the act of cutting your hair",
      "audio": "a1-d16-w-haircut.mp3"
     },
     {
      "word": "beard",
      "mark": "beard",
-     "ipa": "/bɪəd/",
+     "ipa": "/ˈbɪrd/",
      "def": "the hair on a man's face",
      "audio": "a1-d16-w-beard.mp3"
     },
@@ -5668,7 +5668,7 @@
     {
      "word": "sore throat",
      "mark": "sore throat",
-     "ipa": "/ˌsɔː ˈθrəʊt/",
+     "ipa": "/ˌsɔːr ˈθroʊt/",
      "def": "a throat that hurts when you speak or swallow",
      "audio": "a1-d17-w-sore-throat.mp3"
     },
@@ -5703,7 +5703,7 @@
     {
      "word": "pharmacy",
      "mark": "pharmacy",
-     "ipa": "/ˈfɑːməsi/",
+     "ipa": "/ˈfɑːrməsi/",
      "def": "the shop where you buy medicine",
      "audio": "a1-d17-w-pharmacy.mp3"
     }
@@ -5813,7 +5813,7 @@
     {
      "word": "dance",
      "mark": "dance",
-     "ipa": "/dɑːns/",
+     "ipa": "/ˈdæns/",
      "def": "to move your body to music",
      "audio": "a1-d18-w-dance.mp3"
     }
@@ -5888,14 +5888,14 @@
     {
      "word": "cart",
      "mark": "cart",
-     "ipa": "/kɑːt/",
+     "ipa": "/ˈkɑːrt/",
      "def": "a small vehicle with wheels that you push or pull",
      "audio": "a1-d19-w-cart.mp3"
     },
     {
      "word": "glass",
      "mark": "glass",
-     "ipa": "/ɡlɑːs/",
+     "ipa": "/ˈɡlæs/",
      "def": "a small cup made of glass",
      "audio": "a1-d19-w-glass.mp3"
     },
@@ -5916,7 +5916,7 @@
     {
      "word": "stirs",
      "mark": "stirs",
-     "ipa": "/stɜːz/",
+     "ipa": "/ˈstɜːrz/",
      "def": "moves a spoon around in a drink",
      "audio": "a1-d19-w-stir.mp3"
     },
@@ -5998,14 +5998,14 @@
     {
      "word": "switch off",
      "mark": "switch off",
-     "ipa": "/swɪtʃ ˈɒf/",
+     "ipa": "/ˌswɪtʃ ˈɔːf/",
      "def": "to turn off a light or machine",
      "audio": "a1-d20-w-switch-off.mp3"
     },
     {
      "word": "phone",
      "mark": "phone",
-     "ipa": "/fəʊn/",
+     "ipa": "/ˈfoʊn/",
      "def": "the small machine you call and message people on",
      "audio": "a1-d20-w-phone.mp3"
     },
@@ -6026,7 +6026,7 @@
     {
      "word": "alarm",
      "mark": "alarm",
-     "ipa": "/əˈlɑːm/",
+     "ipa": "/əˈlɑːrm/",
      "def": "the sound that wakes you in the morning",
      "audio": "a1-d20-w-alarm.mp3"
     },
@@ -6115,14 +6115,14 @@
     {
      "word": "harbor",
      "mark": "harbor",
-     "ipa": "/ˈhɑːbə(r)/",
+     "ipa": "/ˈhɑːrbər/",
      "def": "the place where boats stop and wait",
      "audio": "a1-d36-w-harbour.mp3"
     },
     {
      "word": "ticket office",
      "mark": "ticket office",
-     "ipa": "/ˈtɪkɪt ˌɒfɪs/",
+     "ipa": "/ˌtɪkət ˈɔːfɪs/",
      "def": "the small place where you buy travel tickets",
      "audio": "a1-d36-w-ticket-office.mp3"
     },
@@ -6136,7 +6136,7 @@
     {
      "word": "crossing",
      "mark": "crossing",
-     "ipa": "/ˈkrɒsɪŋ/",
+     "ipa": "/ˈkrɔːsɪŋ/",
      "def": "a journey across water",
      "audio": "a1-d36-w-crossing.mp3"
     },
@@ -6225,14 +6225,14 @@
     {
      "word": "downstairs",
      "mark": "Downstairs",
-     "ipa": "/ˌdaʊnˈsteəz/",
+     "ipa": "/ˈdaʊnsˈterz/",
      "def": "on the floor below you",
      "audio": "a1-d37-w-downstairs.mp3"
     },
     {
      "word": "corridor",
      "mark": "corridor",
-     "ipa": "/ˈkɒrɪdɔː(r)/",
+     "ipa": "/ˈkɔːrədər/",
      "def": "a long narrow passage inside a building",
      "audio": "a1-d37-w-corridor.mp3"
     },
@@ -6363,7 +6363,7 @@
     {
      "word": "notes",
      "mark": "notes",
-     "ipa": "/nəʊts/",
+     "ipa": "/ˈnoʊts/",
      "def": "paper money",
      "audio": "a1-d38-w-notes.mp3"
     }
@@ -6438,14 +6438,14 @@
     {
      "word": "stop",
      "mark": "stop",
-     "ipa": "/stɒp/",
+     "ipa": "/ˈstɑːp/",
      "def": "the place where a bus picks up people",
      "audio": "a1-d39-w-stop.mp3"
     },
     {
      "word": "get on",
      "mark": "get on",
-     "ipa": "/ɡet ˈɒn/",
+     "ipa": "/ˌɡet ˈɑːn/",
      "def": "to go into a bus, train or plane",
      "audio": "a1-d39-w-get-on.mp3"
     },
@@ -6466,7 +6466,7 @@
     {
      "word": "get off",
      "mark": "get off",
-     "ipa": "/ɡet ˈɒf/",
+     "ipa": "/ˌɡet ˈɔːf/",
      "def": "to leave a bus, train or plane",
      "audio": "a1-d39-w-get-off.mp3"
     },
@@ -6583,7 +6583,7 @@
     {
      "word": "host",
      "mark": "host",
-     "ipa": "/həʊst/",
+     "ipa": "/ˈhoʊst/",
      "def": "the person who has guests in their home",
      "audio": "a1-d40-w-host.mp3"
     }
@@ -6679,14 +6679,14 @@
     {
      "word": "cloth",
      "mark": "cloth",
-     "ipa": "/klɒθ/",
+     "ipa": "/ˈklɔːθ/",
      "def": "material used for making curtains or clothes",
      "audio": "a1-d52-w-cloth.mp3"
     },
     {
      "word": "charge",
      "mark": "charge",
-     "ipa": "/tʃɑːdʒ/",
+     "ipa": "/ˈtʃɑːrdʒ/",
      "def": "to ask a price for work you do",
      "audio": "a1-d52-w-charge.mp3"
     },
@@ -6768,7 +6768,7 @@
     {
      "word": "nearest",
      "mark": "nearest",
-     "ipa": "/ˈnɪərɪst/",
+     "ipa": "/ˈnɪrəst/",
      "def": "the shortest distance away",
      "audio": "a1-d53-w-nearest.mp3"
     },
@@ -6782,7 +6782,7 @@
     {
      "word": "shortcut",
      "mark": "shortcut",
-     "ipa": "/ˈʃɔːtkʌt/",
+     "ipa": "/ˈʃɔːrtkʌt/",
      "def": "a shorter way to a place",
      "audio": "a1-d53-w-shortcut.mp3"
     },
@@ -6899,7 +6899,7 @@
     {
      "word": "grows",
      "mark": "grows",
-     "ipa": "/ɡrəʊz/",
+     "ipa": "/ˈɡroʊz/",
      "def": "becomes bigger over time",
      "audio": "a1-d54-w-grow.mp3"
     },
@@ -6913,7 +6913,7 @@
     {
      "word": "care",
      "mark": "care",
-     "ipa": "/keə(r)/",
+     "ipa": "/ˈker/",
      "def": "the work you do to keep something healthy",
      "audio": "a1-d54-w-care.mp3"
     }
@@ -7009,21 +7009,21 @@
     {
      "word": "confident",
      "mark": "confident",
-     "ipa": "/ˈkɒnfɪdənt/",
+     "ipa": "/ˈkɑːnfədənt/",
      "def": "feeling sure about yourself",
      "audio": "a1-d55-w-confident.mp3"
     },
     {
      "word": "progress",
      "mark": "progress",
-     "ipa": "/ˈprəʊɡres/",
+     "ipa": "/ˈprɑːɡres/",
      "def": "movement forward, becoming better",
      "audio": "a1-d55-w-progress.mp3"
     },
     {
      "word": "lonely",
      "mark": "lonely",
-     "ipa": "/ˈləʊnli/",
+     "ipa": "/ˈloʊnli/",
      "def": "sad because you are alone",
      "audio": "a1-d55-w-lonely.mp3"
     }
@@ -7215,7 +7215,7 @@
     {
      "word": "torch",
      "mark": "torch",
-     "ipa": "/tɔːtʃ/",
+     "ipa": "/ˈtɔːrtʃ/",
      "def": "a small light you carry in your hand",
      "audio": "a1-d57-w-torch-us.mp3"
     },
@@ -7229,14 +7229,14 @@
     {
      "word": "note",
      "mark": "note",
-     "ipa": "/nəʊt/",
+     "ipa": "/ˈnoʊt/",
      "def": "a small piece of paper with writing on it",
      "audio": "a1-d57-w-note-us.mp3"
     },
     {
      "word": "owe",
      "mark": "owe",
-     "ipa": "/əʊ/",
+     "ipa": "/ˈoʊ/",
      "def": "to have to give something back to someone",
      "audio": "a1-d57-w-owe-us.mp3"
     },
@@ -7318,7 +7318,7 @@
     {
      "word": "term",
      "mark": "term",
-     "ipa": "/tɜːm/",
+     "ipa": "/ˈtɜːrm/",
      "def": "one of the periods of the school year",
      "audio": "a1-d58-w-term-us.mp3"
     },
@@ -7332,14 +7332,14 @@
     {
      "word": "uniform",
      "mark": "uniform",
-     "ipa": "/ˈjuːnɪfɔːm/",
+     "ipa": "/ˈjuːnəfɔːrm/",
      "def": "the special clothes children wear at school",
      "audio": "a1-d58-w-uniform-us.mp3"
     },
     {
      "word": "documents",
      "mark": "documents",
-     "ipa": "/ˈdɒkjumənts/",
+     "ipa": "/ˈdɑːkjəmənts/",
      "def": "official papers that prove something",
      "audio": "a1-d58-w-documents-us.mp3"
     },
@@ -7428,7 +7428,7 @@
     {
      "word": "cut off",
      "mark": "cut off",
-     "ipa": "/kʌt ˈɒf/",
+     "ipa": "/ˌkʌt ˈɔːf/",
      "def": "stopped, no longer coming",
      "audio": "a1-d59-w-cut-off.mp3"
     },
@@ -7648,7 +7648,7 @@
     {
      "word": "kilo",
      "mark": "kilo",
-     "ipa": "/ˈkiːləʊ/",
+     "ipa": "/ˈkɪloʊ/",
      "def": "one thousand grams",
      "audio": "a1-d61-w-kilo.mp3"
     },
@@ -7662,14 +7662,14 @@
     {
      "word": "wholesale",
      "mark": "wholesale",
-     "ipa": "/ˈhəʊlseɪl/",
+     "ipa": "/ˈhoʊlseɪl/",
      "def": "buying many things at once at a lower price",
      "audio": "a1-d61-w-wholesale.mp3"
     },
     {
      "word": "profit",
      "mark": "profit",
-     "ipa": "/ˈprɒfɪt/",
+     "ipa": "/ˈprɑːfət/",
      "def": "the money you keep after you pay for the goods",
      "audio": "a1-d61-w-profit.mp3"
     },
@@ -7683,7 +7683,7 @@
     {
      "word": "stock",
      "mark": "stock",
-     "ipa": "/stɒk/",
+     "ipa": "/ˈstɑːk/",
      "def": "the goods a shop has to sell",
      "audio": "a1-d61-w-stock.mp3"
     }
@@ -7765,7 +7765,7 @@
     {
      "word": "flour",
      "mark": "flour",
-     "ipa": "/ˈflaʊə(r)/",
+     "ipa": "/ˈflaʊər/",
      "def": "the white powder you make bread from",
      "audio": "a1-d62-w-flour.mp3"
     },
@@ -7779,7 +7779,7 @@
     {
      "word": "dear",
      "mark": "dear",
-     "ipa": "/dɪə(r)/",
+     "ipa": "/ˈdɪr/",
      "def": "expensive",
      "audio": "a1-d62-w-dear.mp3"
     },
@@ -7882,14 +7882,14 @@
     {
      "word": "warranty",
      "mark": "warranty",
-     "ipa": "/ˈwɒrənti/",
+     "ipa": "/ˈwɔːrənti/",
      "def": "a promise to repair something free for a time",
      "audio": "a1-d63-w-warranty-us.mp3"
     },
     {
      "word": "repair",
      "mark": "repair",
-     "ipa": "/rɪˈpeə(r)/",
+     "ipa": "/rɪˈper/",
      "def": "to fix something that is broken",
      "audio": "a1-d63-w-repair-us.mp3"
     },
@@ -7903,7 +7903,7 @@
     {
      "word": "card",
      "mark": "card",
-     "ipa": "/kɑːd/",
+     "ipa": "/ˈkɑːrd/",
      "def": "a small plastic thing you pay with",
      "audio": "a1-d63-w-cash-us.mp3"
     }
@@ -7978,7 +7978,7 @@
     {
      "word": "partner",
      "mark": "partners",
-     "ipa": "/ˈpɑːtnə(r)/",
+     "ipa": "/ˈpɑːrtnər/",
      "def": "a person who works with you in a business",
      "audio": "a1-d64-w-partner.mp3"
     },
@@ -8109,7 +8109,7 @@
     {
      "word": "apologize",
      "mark": "apologize",
-     "ipa": "/əˈpɒlədʒaɪz/",
+     "ipa": "/əˈpɑːlədʒaɪz/",
      "def": "to say sorry",
      "audio": "a1-d65-w-apologise-us.mp3"
     },
@@ -8123,7 +8123,7 @@
     {
      "word": "teapot",
      "mark": "teapot",
-     "ipa": "/ˈtiːpɒt/",
+     "ipa": "/ˈtiːpɑːt/",
      "def": "the pot you make and pour tea from",
      "audio": "a1-d65-w-teapot-us.mp3"
     }
@@ -8205,7 +8205,7 @@
     {
      "word": "due",
      "mark": "due",
-     "ipa": "/djuː/",
+     "ipa": "/duː/",
      "def": "must be paid by a certain day",
      "audio": "a1-d66-w-due.mp3"
     },
@@ -8219,7 +8219,7 @@
     {
      "word": "courts",
      "mark": "courts",
-     "ipa": "/kɔːts/",
+     "ipa": "/ˈkɔːrts/",
      "def": "the places where a judge decides about law",
      "audio": "a1-d66-w-courts.mp3"
     },
@@ -8233,7 +8233,7 @@
     {
      "word": "soap",
      "mark": "soap",
-     "ipa": "/səʊp/",
+     "ipa": "/ˈsoʊp/",
      "def": "what you wash your hands and clothes with",
      "audio": "a1-d66-w-soap.mp3"
     }
@@ -8315,14 +8315,14 @@
     {
      "word": "early",
      "mark": "early",
-     "ipa": "/ˈɜːli/",
+     "ipa": "/ˈɜːrli/",
      "def": "before the usual time",
      "audio": "a1-d67-w-early.mp3"
     },
     {
      "word": "warn",
      "mark": "warns",
-     "ipa": "/wɔːn/",
+     "ipa": "/ˈwɔːrn/",
      "def": "to tell someone what will happen if they do it again",
      "audio": "a1-d67-w-warn.mp3"
     },
@@ -8343,7 +8343,7 @@
     {
      "word": "clock",
      "mark": "clock",
-     "ipa": "/klɒk/",
+     "ipa": "/ˈklɑːk/",
      "def": "the thing on the wall that shows the time",
      "audio": "a1-d67-w-clock.mp3"
     }
@@ -8425,7 +8425,7 @@
     {
      "word": "faster",
      "mark": "faster",
-     "ipa": "/ˈfɑːstə(r)/",
+     "ipa": "/ˈfæstər/",
      "def": "more quick than before",
      "audio": "a1-d68-w-faster.mp3"
     },
@@ -8446,7 +8446,7 @@
     {
      "word": "spare part",
      "mark": "spare part",
-     "ipa": "/ˌspeə ˈpɑːt/",
+     "ipa": "/ˌsper ˈpɑːrt/",
      "def": "a new piece you put in a machine to fix it",
      "audio": "a1-d68-w-spare-part.mp3"
     },
@@ -8528,7 +8528,7 @@
     {
      "word": "boss",
      "mark": "boss",
-     "ipa": "/bɒs/",
+     "ipa": "/ˈbɑːs/",
      "def": "the person who tells you what to do at work",
      "audio": "a1-d69-w-boss.mp3"
     },
@@ -8652,7 +8652,7 @@
     {
      "word": "total",
      "mark": "total",
-     "ipa": "/ˈtəʊtl/",
+     "ipa": "/ˈtoʊtəl/",
      "def": "all the money together",
      "audio": "a1-d70-w-total.mp3"
     },
@@ -8666,7 +8666,7 @@
     {
      "word": "service",
      "mark": "service",
-     "ipa": "/ˈsɜːvɪs/",
+     "ipa": "/ˈsɜːrvəs/",
      "def": "the work of bringing food, which you pay for",
      "audio": "a1-d70-w-service.mp3"
     },
@@ -8748,7 +8748,7 @@
     {
      "word": "closes",
      "mark": "closes",
-     "ipa": "/ˈkləʊzɪz/",
+     "ipa": "/ˈkloʊzɪz/",
      "def": "stops doing business, for good",
      "audio": "a1-d71-w-closes-us.mp3"
     },
@@ -8776,14 +8776,14 @@
     {
      "word": "pocket",
      "mark": "pocket",
-     "ipa": "/ˈpɒkɪt/",
+     "ipa": "/ˈpɑːkət/",
      "def": "the small bag in your clothes for money and keys",
      "audio": "a1-d71-w-pocket-us.mp3"
     },
     {
      "word": "hand over",
      "mark": "hand over",
-     "ipa": "/ˌhænd ˈəʊvə(r)/",
+     "ipa": "/ˌhænd ˈoʊvər/",
      "def": "to give something to someone",
      "audio": "a1-d71-w-hand-over-us.mp3"
     }
@@ -8865,7 +8865,7 @@
     {
      "word": "record",
      "mark": "record",
-     "ipa": "/ˈrekɔːd/",
+     "ipa": "/ˈrekərd/",
      "def": "the best result so far",
      "audio": "a1-d72-w-record.mp3"
     },
@@ -8886,14 +8886,14 @@
     {
      "word": "compare",
      "mark": "compares",
-     "ipa": "/kəmˈpeə(r)/",
+     "ipa": "/kəmˈper/",
      "def": "to look at two things to see the difference",
      "audio": "a1-d72-w-compare.mp3"
     },
     {
      "word": "sold",
      "mark": "sold",
-     "ipa": "/səʊld/",
+     "ipa": "/ˈsoʊld/",
      "def": "gave something to someone for money, in the past",
      "audio": "a1-d72-w-sold.mp3"
     }
@@ -8968,14 +8968,14 @@
     {
      "word": "warehouse",
      "mark": "warehouse",
-     "ipa": "/ˈweəhaʊs/",
+     "ipa": "/ˈwerhaʊs/",
      "def": "a big building where goods are kept",
      "audio": "a1-d73-w-warehouse.mp3"
     },
     {
      "word": "lorry",
      "mark": "lorry",
-     "ipa": "/ˈlɒri/",
+     "ipa": "/ˈlɔːri/",
      "def": "a big vehicle that carries goods",
      "audio": "a1-d73-w-lorry.mp3"
     },
@@ -8989,7 +8989,7 @@
     {
      "word": "clipboard",
      "mark": "clipboard",
-     "ipa": "/ˈklɪpbɔːd/",
+     "ipa": "/ˈklɪpbɔːrd/",
      "def": "a board with paper that you write on while you work",
      "audio": "a1-d73-w-clipboard.mp3"
     },
@@ -9003,7 +9003,7 @@
     {
      "word": "load",
      "mark": "load",
-     "ipa": "/ləʊd/",
+     "ipa": "/ˈloʊd/",
      "def": "the goods a vehicle carries at one time",
      "audio": "a1-d73-w-load.mp3"
     }
@@ -9078,28 +9078,28 @@
     {
      "word": "stall",
      "mark": "stall",
-     "ipa": "/stɔːl/",
+     "ipa": "/ˈstɔːl/",
      "def": "a small table in the street where you sell things",
      "audio": "a1-d74-w-stall-us.mp3"
     },
     {
      "word": "nervous",
      "mark": "nervous",
-     "ipa": "/ˈnɜːvəs/",
+     "ipa": "/ˈnɜːrvəs/",
      "def": "worried and not calm",
      "audio": "a1-d74-w-nervous-us.mp3"
     },
     {
      "word": "bargain",
      "mark": "bargain",
-     "ipa": "/ˈbɑːɡɪn/",
+     "ipa": "/ˈbɑːrɡən/",
      "def": "an agreement on a price after talking about it",
      "audio": "a1-d74-w-bargain-us.mp3"
     },
     {
      "word": "wallet",
      "mark": "wallet",
-     "ipa": "/ˈwɒlɪt/",
+     "ipa": "/ˈwɔːlət/",
      "def": "a small flat thing you keep money in",
      "audio": "a1-d74-w-wallet-us.mp3"
     },
@@ -9209,7 +9209,7 @@
     {
      "word": "slope",
      "mark": "slope",
-     "ipa": "/sləʊp/",
+     "ipa": "/ˈsloʊp/",
      "def": "a road that goes up or down",
      "audio": "a1-d75-w-slope.mp3"
     },
@@ -9298,7 +9298,7 @@
     {
      "word": "shopkeeper",
      "mark": "shopkeeper",
-     "ipa": "/ˈʃɒpkiːpə(r)/",
+     "ipa": "/ˈʃɑːpkiːpər/",
      "def": "the person who owns or runs a small shop",
      "audio": "a1-d76-w-shopkeeper.mp3"
     },
@@ -9312,7 +9312,7 @@
     {
      "word": "served",
      "mark": "served",
-     "ipa": "/sɜːvd/",
+     "ipa": "/ˈsɜːrvd/",
      "def": "given what you asked for in a shop",
      "audio": "a1-d76-w-served.mp3"
     },
@@ -9429,7 +9429,7 @@
     {
      "word": "column",
      "mark": "column",
-     "ipa": "/ˈkɒləm/",
+     "ipa": "/ˈkɑːləm/",
      "def": "a line of writing that goes down the page",
      "audio": "a1-d77-w-column.mp3"
     },
@@ -9443,7 +9443,7 @@
     {
      "word": "crossed out",
      "mark": "crossed out",
-     "ipa": "/ˌkrɒst ˈaʊt/",
+     "ipa": "/ˌkrɔːst ˈaʊt/",
      "def": "with a line through it because it is wrong",
      "audio": "a1-d77-w-crossed-out.mp3"
     }
@@ -9518,7 +9518,7 @@
     {
      "word": "ringtone",
      "mark": "ringtone",
-     "ipa": "/ˈrɪŋtəʊn/",
+     "ipa": "/ˈrɪŋtoʊn/",
      "def": "the sound a phone makes when someone calls",
      "audio": "a1-d78-w-ringtone.mp3"
     },
@@ -9649,7 +9649,7 @@
     {
      "word": "stares",
      "mark": "stares",
-     "ipa": "/steəz/",
+     "ipa": "/ˈsterz/",
      "def": "looks at something for a long time",
      "audio": "a1-d79-w-stares.mp3"
     },
@@ -9745,7 +9745,7 @@
     {
      "word": "shoulder",
      "mark": "shoulder",
-     "ipa": "/ˈʃəʊldə(r)/",
+     "ipa": "/ˈʃoʊldər/",
      "def": "the part of your body under your neck, at the top of your arm",
      "audio": "a1-d80-w-shoulder.mp3"
     },
@@ -9759,21 +9759,21 @@
     {
      "word": "careful",
      "mark": "careful",
-     "ipa": "/ˈkeəfl/",
+     "ipa": "/ˈkerfəl/",
      "def": "thinking about what you do so nothing goes wrong",
      "audio": "a1-d80-w-careful.mp3"
     },
     {
      "word": "reliable",
      "mark": "reliable",
-     "ipa": "/rɪˈlaɪəbl/",
+     "ipa": "/rɪˈlaɪəbəl/",
      "def": "always doing what you said you would do",
      "audio": "a1-d80-w-reliable.mp3"
     },
     {
      "word": "earn",
      "mark": "earn",
-     "ipa": "/ɜːn/",
+     "ipa": "/ˈɜːrn/",
      "def": "to get money by working",
      "audio": "a1-d80-w-earn.mp3"
     }
@@ -9862,14 +9862,14 @@
     {
      "word": "market",
      "mark": "market",
-     "ipa": "/ˈmɑːkɪt/",
+     "ipa": "/ˈmɑːrkət/",
      "def": "the place where people buy food from stalls",
      "audio": "a1-d81-w-market.mp3"
     },
     {
      "word": "cost",
      "mark": "cost",
-     "ipa": "/kɒst/",
+     "ipa": "/ˈkɑːst/",
      "def": "the money you must pay for something",
      "audio": "a1-d81-w-cost.mp3"
     },
@@ -9972,7 +9972,7 @@
     {
      "word": "shortage",
      "mark": "shortage",
-     "ipa": "/ˈʃɔːtɪdʒ/",
+     "ipa": "/ˈʃɔːrtədʒ/",
      "def": "when there is not enough of something",
      "audio": "a1-d82-w-shortage.mp3"
     },
@@ -9993,7 +9993,7 @@
     {
      "word": "news",
      "mark": "news",
-     "ipa": "/njuːz/",
+     "ipa": "/nuːz/",
      "def": "what happened today, on TV or in the paper",
      "audio": "a1-d82-w-news.mp3"
     }
@@ -10068,7 +10068,7 @@
     {
      "word": "jar",
      "mark": "jar",
-     "ipa": "/dʒɑː(r)/",
+     "ipa": "/ˈdʒɑːr/",
      "def": "a glass pot with a wide top",
      "audio": "a1-d83-w-jar.mp3"
     },
@@ -10096,7 +10096,7 @@
     {
      "word": "goal",
      "mark": "goal",
-     "ipa": "/ɡəʊl/",
+     "ipa": "/ˈɡoʊl/",
      "def": "something you want to reach",
      "audio": "a1-d83-w-goal.mp3"
     },
@@ -10199,7 +10199,7 @@
     {
      "word": "dough",
      "mark": "dough",
-     "ipa": "/dəʊ/",
+     "ipa": "/ˈdoʊ/",
      "def": "the soft mix of flour and water before baking",
      "audio": "a1-d84-w-dough.mp3"
     },
@@ -10316,7 +10316,7 @@
     {
      "word": "basket",
      "mark": "basket",
-     "ipa": "/ˈbɑːskɪt/",
+     "ipa": "/ˈbæskət/",
      "def": "a container with a handle for carrying things",
      "audio": "a1-d85-w-basket.mp3"
     },
@@ -10508,7 +10508,7 @@
     {
      "word": "workers",
      "mark": "workers",
-     "ipa": "/ˈwɜːkəz/",
+     "ipa": "/ˈwɜːrkərz/",
      "def": "the people who work in a place",
      "audio": "a1-d87-w-workers.mp3"
     },
@@ -10543,7 +10543,7 @@
     {
      "word": "smoke",
      "mark": "smoke",
-     "ipa": "/sməʊk/",
+     "ipa": "/ˈsmoʊk/",
      "def": "the gray air that comes from fire",
      "audio": "a1-d87-w-smoke.mp3"
     }
@@ -10653,7 +10653,7 @@
     {
      "word": "quality",
      "mark": "Quality",
-     "ipa": "/ˈkwɒləti/",
+     "ipa": "/ˈkwɑːləti/",
      "def": "how good or bad something is",
      "audio": "a1-d88-w-quality.mp3"
     }
@@ -10742,7 +10742,7 @@
     {
      "word": "gold",
      "mark": "gold",
-     "ipa": "/ɡəʊld/",
+     "ipa": "/ˈɡoʊld/",
      "def": "the yellow metal people keep money in",
      "audio": "a1-d89-w-gold-us.mp3"
     },
@@ -10763,7 +10763,7 @@
     {
      "word": "pure",
      "mark": "pure",
-     "ipa": "/pjʊə(r)/",
+     "ipa": "/ˈpjʊr/",
      "def": "with nothing else mixed in",
      "audio": "a1-d89-w-pure-us.mp3"
     }
@@ -10838,7 +10838,7 @@
     {
      "word": "loan",
      "mark": "loan",
-     "ipa": "/ləʊn/",
+     "ipa": "/ˈloʊn/",
      "def": "money you take and must pay back",
      "audio": "a1-d90-w-loan.mp3"
     },
@@ -10873,7 +10873,7 @@
     {
      "word": "fair",
      "mark": "fair",
-     "ipa": "/feə(r)/",
+     "ipa": "/ˈfer/",
      "def": "right and equal for everybody",
      "audio": "a1-d90-w-fair.mp3"
     }
@@ -10948,42 +10948,42 @@
     {
      "word": "closed",
      "mark": "closed",
-     "ipa": "/kləʊzd/",
+     "ipa": "/ˈkloʊzd/",
      "def": "not open for business",
      "audio": "a1-d91-w-closed.mp3"
     },
     {
      "word": "loss",
      "mark": "loss",
-     "ipa": "/lɒs/",
+     "ipa": "/ˈlɔːs/",
      "def": "money you lose in business",
      "audio": "a1-d91-w-loss.mp3"
     },
     {
      "word": "staff",
      "mark": "staff",
-     "ipa": "/stɑːf/",
+     "ipa": "/ˈstæf/",
      "def": "the people who work for a business",
      "audio": "a1-d91-w-staff.mp3"
     },
     {
      "word": "reopen",
      "mark": "reopen",
-     "ipa": "/ˌriːˈəʊpən/",
+     "ipa": "/riˈoʊpən/",
      "def": "to open again after being closed",
      "audio": "a1-d91-w-reopen.mp3"
     },
     {
      "word": "holiday",
      "mark": "holiday",
-     "ipa": "/ˈhɒlədeɪ/",
+     "ipa": "/ˈhɑːlədeɪ/",
      "def": "a day or week when you do not work",
      "audio": "a1-d91-w-holiday.mp3"
     },
     {
      "word": "board",
      "mark": "board",
-     "ipa": "/bɔːd/",
+     "ipa": "/ˈbɔːrd/",
      "def": "a flat piece of wood or metal",
      "audio": "a1-d91-w-board.mp3"
     }
@@ -11065,7 +11065,7 @@
     {
      "word": "contract",
      "mark": "contract",
-     "ipa": "/ˈkɒntrækt/",
+     "ipa": "/ˈkɑːntrækt/",
      "def": "the written agreement for a job",
      "audio": "a1-d92-w-contract.mp3"
     },
@@ -11086,14 +11086,14 @@
     {
      "word": "overtime",
      "mark": "Overtime",
-     "ipa": "/ˈəʊvətaɪm/",
+     "ipa": "/ˈoʊvərtaɪm/",
      "def": "hours you work after the normal day",
      "audio": "a1-d92-w-overtime.mp3"
     },
     {
      "word": "bonus",
      "mark": "bonus",
-     "ipa": "/ˈbəʊnəs/",
+     "ipa": "/ˈboʊnəs/",
      "def": "extra money you get for good work",
      "audio": "a1-d92-w-bonus.mp3"
     }
@@ -11175,7 +11175,7 @@
     {
      "word": "grass",
      "mark": "grass",
-     "ipa": "/ɡrɑːs/",
+     "ipa": "/ˈɡræs/",
      "def": "the short green plants that cover the ground",
      "audio": "a1-d93-w-grass.mp3"
     },
@@ -11395,7 +11395,7 @@
     {
      "word": "short",
      "mark": "short",
-     "ipa": "/ʃɔːt/",
+     "ipa": "/ˈʃɔːrt/",
      "def": "small in length or in amount",
      "audio": "a1-d95-w-short.mp3"
     },
@@ -11409,7 +11409,7 @@
     {
      "word": "sold out",
      "mark": "sold out",
-     "ipa": "/ˌsəʊld ˈaʊt/",
+     "ipa": "/ˌsoʊld ˈaʊt/",
      "def": "all finished, nothing left to sell",
      "audio": "a1-d95-w-sold-out.mp3"
     },
@@ -11423,7 +11423,7 @@
     {
      "word": "loaves",
      "mark": "loaves",
-     "ipa": "/ləʊvz/",
+     "ipa": "/ˈloʊvz/",
      "def": "whole pieces of bread, more than one",
      "audio": "a1-d95-w-loaves.mp3"
     }
@@ -11498,14 +11498,14 @@
     {
      "word": "want",
      "mark": "want",
-     "ipa": "/wɒnt/",
+     "ipa": "/ˈwɑːnt/",
      "def": "to wish to have something",
      "audio": "a1-d96-w-want.mp3"
     },
     {
      "word": "afford",
      "mark": "afford",
-     "ipa": "/əˈfɔːd/",
+     "ipa": "/əˈfɔːrd/",
      "def": "to have enough money for something",
      "audio": "a1-d96-w-afford.mp3"
     },
@@ -11519,14 +11519,14 @@
     {
      "word": "pocket money",
      "mark": "pocket money",
-     "ipa": "/ˈpɒkɪt ˌmʌni/",
+     "ipa": "/ˌpɑːkət ˈmʌni/",
      "def": "a small amount of money for small things",
      "audio": "a1-d96-w-pocket-money.mp3"
     },
     {
      "word": "worth",
      "mark": "worth",
-     "ipa": "/wɜːθ/",
+     "ipa": "/ˈwɜːrθ/",
      "def": "good enough for the money it costs",
      "audio": "a1-d96-w-worth.mp3"
     },
@@ -11608,7 +11608,7 @@
     {
      "word": "cobbler",
      "mark": "cobbler",
-     "ipa": "/ˈkɒblə(r)/",
+     "ipa": "/ˈkɑːblər/",
      "def": "the person who repairs shoes",
      "audio": "a1-d97-w-cobbler.mp3"
     },
@@ -11636,14 +11636,14 @@
     {
      "word": "sole",
      "mark": "sole",
-     "ipa": "/səʊl/",
+     "ipa": "/ˈsoʊl/",
      "def": "the flat bottom part of a shoe",
      "audio": "a1-d97-w-sole.mp3"
     },
     {
      "word": "polish",
      "mark": "polish",
-     "ipa": "/ˈpɒlɪʃ/",
+     "ipa": "/ˈpɑːlɪʃ/",
      "def": "what you put on shoes to make them shine",
      "audio": "a1-d97-w-polish.mp3"
     }
@@ -11725,28 +11725,28 @@
     {
      "word": "go up",
      "mark": "go up",
-     "ipa": "/ˌɡəʊ ˈʌp/",
+     "ipa": "/ˌɡoʊ ˈʌp/",
      "def": "to become more expensive",
      "audio": "a1-d98-w-go-up.mp3"
     },
     {
      "word": "harvest",
      "mark": "harvest",
-     "ipa": "/ˈhɑːvɪst/",
+     "ipa": "/ˈhɑːrvəst/",
      "def": "the time when farmers pick their crops",
      "audio": "a1-d98-w-harvest.mp3"
     },
     {
      "word": "rot",
      "mark": "rot",
-     "ipa": "/rɒt/",
+     "ipa": "/ˈrɑːt/",
      "def": "to go bad and soft, too old to eat",
      "audio": "a1-d98-w-rot.mp3"
     },
     {
      "word": "stock up",
      "mark": "stock up",
-     "ipa": "/ˌstɒk ˈʌp/",
+     "ipa": "/ˌstɑːk ˈʌp/",
      "def": "to buy a lot and keep it for later",
      "audio": "a1-d98-w-stock-up.mp3"
     },
@@ -11952,7 +11952,7 @@
     {
      "word": "honked",
      "mark": "honked",
-     "ipa": "/hɒŋkt/",
+     "ipa": "/ˈhɑːŋk/",
      "def": "made a loud noise with the car horn",
      "audio": "a1-d100-w-honked.mp3"
     },
@@ -11966,7 +11966,7 @@
     {
      "word": "detour",
      "mark": "detour",
-     "ipa": "/ˈdiːtʊə(r)/",
+     "ipa": "/dɪˈtʊr/",
      "def": "a longer way because the road is closed",
      "audio": "a1-d100-w-detour.mp3"
     },
@@ -12062,7 +12062,7 @@
     {
      "word": "comb",
      "mark": "comb",
-     "ipa": "/kəʊm/",
+     "ipa": "/ˈkoʊm/",
      "def": "the thing with teeth for arranging hair",
      "audio": "a2-d104-w-comb.mp3"
     },
@@ -12158,7 +12158,7 @@
     {
      "word": "oversleep",
      "mark": "oversleep",
-     "ipa": "/ˌəʊvəˈsliːp/",
+     "ipa": "/oʊvərsˈliːp/",
      "def": "to sleep longer than you planned",
      "audio": "a2-d105-w-oversleep.mp3"
     },
@@ -12172,7 +12172,7 @@
     {
      "word": "rush hour",
      "mark": "rush hour",
-     "ipa": "/ˈrʌʃ aʊə(r)/",
+     "ipa": "/ˌrʌʃ ˈaʊər/",
      "def": "the time when everybody travels to work",
      "audio": "a2-d105-w-rush-hour.mp3"
     },
@@ -12193,7 +12193,7 @@
     {
      "word": "clocks in",
      "mark": "clocks in",
-     "ipa": "/ˌklɒks ˈɪn/",
+     "ipa": "/ˈklɑːks ɪn/",
      "def": "records the time you arrive at work",
      "audio": "a2-d105-w-clocks-in.mp3"
     }
@@ -12268,7 +12268,7 @@
     {
      "word": "clerk",
      "mark": "clerk",
-     "ipa": "/klɑːk/",
+     "ipa": "/ˈklɜːrk/",
      "def": "the person who works at a desk in an office",
      "audio": "a2-d106-w-clerk.mp3"
     },
@@ -12282,14 +12282,14 @@
     {
      "word": "photocopy",
      "mark": "photocopy",
-     "ipa": "/ˈfəʊtəʊkɒpi/",
+     "ipa": "/ˈfoʊtoʊkɑːpi/",
      "def": "a copy of a paper made by a machine",
      "audio": "a2-d106-w-photocopy.mp3"
     },
     {
      "word": "folder",
      "mark": "folder",
-     "ipa": "/ˈfəʊldə(r)/",
+     "ipa": "/ˈfoʊldər/",
      "def": "a cover that holds papers together",
      "audio": "a2-d106-w-folder.mp3"
     },
@@ -12378,7 +12378,7 @@
     {
      "word": "doorman",
      "mark": "doorman",
-     "ipa": "/ˈdɔːmən/",
+     "ipa": "/ˈdɔːrmæn/",
      "def": "the man who sits at the door of a building",
      "audio": "a2-d107-w-doorman.mp3"
     },
@@ -12392,14 +12392,14 @@
     {
      "word": "courtyard",
      "mark": "courtyard",
-     "ipa": "/ˈkɔːtjɑːd/",
+     "ipa": "/ˈkɔːrtjɑːrd/",
      "def": "an open space inside a group of buildings",
      "audio": "a2-d107-w-courtyard.mp3"
     },
     {
      "word": "rooftop",
      "mark": "rooftop",
-     "ipa": "/ˈruːftɒp/",
+     "ipa": "/ˈruːftɑːp/",
      "def": "the flat top of a building",
      "audio": "a2-d107-w-rooftop.mp3"
     },
@@ -12509,14 +12509,14 @@
     {
      "word": "logbook",
      "mark": "logbook",
-     "ipa": "/ˈlɒɡbʊk/",
+     "ipa": "/ˈlɔːɡbʊk/",
      "def": "the book where you write times and events at work",
      "audio": "a2-d108-w-logbook.mp3"
     },
     {
      "word": "radio",
      "mark": "radio",
-     "ipa": "/ˈreɪdiəʊ/",
+     "ipa": "/ˈreɪdioʊ/",
      "def": "the machine that plays music and news",
      "audio": "a2-d108-w-radio.mp3"
     },
@@ -12598,7 +12598,7 @@
     {
      "word": "pharmacist",
      "mark": "pharmacist",
-     "ipa": "/ˈfɑːməsɪst/",
+     "ipa": "/ˈfɑːrməsɪst/",
      "def": "the person who prepares and sells medicine",
      "audio": "a2-d109-w-pharmacist-us.mp3"
     },
@@ -12612,7 +12612,7 @@
     {
      "word": "dose",
      "mark": "dose",
-     "ipa": "/dəʊs/",
+     "ipa": "/ˈdoʊs/",
      "def": "the amount of medicine you take at one time",
      "audio": "a2-d109-w-dose-us.mp3"
     },
@@ -12633,7 +12633,7 @@
     {
      "word": "expired",
      "mark": "expired",
-     "ipa": "/ɪkˈspaɪəd/",
+     "ipa": "/ɪksˈpaɪrd/",
      "def": "too old to be used safely",
      "audio": "a2-d109-w-expired-us.mp3"
     }
@@ -12708,14 +12708,14 @@
     {
      "word": "morning",
      "mark": "morning",
-     "ipa": "/ˈmɔːnɪŋ/",
+     "ipa": "/ˈmɔːrnɪŋ/",
      "def": "the early part of the day, before noon",
      "audio": "a2-d110-w-morning.mp3"
     },
     {
      "word": "joke",
      "mark": "joke",
-     "ipa": "/dʒəʊk/",
+     "ipa": "/ˈdʒoʊk/",
      "def": "something you say to make people laugh",
      "audio": "a2-d110-w-joke.mp3"
     },
@@ -12818,7 +12818,7 @@
     {
      "word": "park",
      "mark": "park",
-     "ipa": "/pɑːk/",
+     "ipa": "/ˈpɑːrk/",
      "def": "a public area with grass and trees",
      "audio": "a2-d111-w-park.mp3"
     },
@@ -12839,7 +12839,7 @@
     {
      "word": "afternoon",
      "mark": "afternoon",
-     "ipa": "/ˌɑːftəˈnuːn/",
+     "ipa": "/æftərˈnuːn/",
      "def": "the time between noon and evening",
      "audio": "a2-d111-w-afternoon.mp3"
     },
@@ -12928,21 +12928,21 @@
     {
      "word": "apartment",
      "mark": "apartment",
-     "ipa": "/əˈpɑːtmənt/",
+     "ipa": "/əˈpɑːrtmənt/",
      "def": "a set of rooms where someone lives in a building",
      "audio": "a2-d112-w-apartment.mp3"
     },
     {
      "word": "doorbell",
      "mark": "doorbell",
-     "ipa": "/ˈdɔːbel/",
+     "ipa": "/ˈdɔːrbel/",
      "def": "the button outside a door that makes a sound inside",
      "audio": "a2-d112-w-doorbell.mp3"
     },
     {
      "word": "bottles",
      "mark": "bottles",
-     "ipa": "/ˈbɒtlz/",
+     "ipa": "/ˈbɑːtəlz/",
      "def": "containers for liquid",
      "audio": "a2-d112-w-bottles.mp3"
     },
@@ -12963,7 +12963,7 @@
     {
      "word": "thirsty",
      "mark": "thirsty",
-     "ipa": "/ˈθɜːsti/",
+     "ipa": "/ˈθɜːrsti/",
      "def": "needing to drink",
      "audio": "a2-d112-w-thirsty.mp3"
     }
@@ -13059,7 +13059,7 @@
     {
      "word": "dessert",
      "mark": "dessert",
-     "ipa": "/dɪˈzɜːt/",
+     "ipa": "/dɪˈzɜːrt/",
      "def": "sweet food eaten after the main meal",
      "audio": "a2-d113-w-dessert-us.mp3"
     },
@@ -13155,14 +13155,14 @@
     {
      "word": "awkward",
      "mark": "awkward",
-     "ipa": "/ˈɔːkwəd/",
+     "ipa": "/ˈɑːkwərd/",
      "def": "uncomfortable and difficult to change",
      "audio": "a2-d114-w-awkward.mp3"
     },
     {
      "word": "conversation",
      "mark": "conversation",
-     "ipa": "/ˌkɒnvəˈseɪʃn/",
+     "ipa": "/kɑːnvərˈseɪʃən/",
      "def": "a talk between people",
      "audio": "a2-d114-w-conversation.mp3"
     },
@@ -13176,7 +13176,7 @@
     {
      "word": "glance",
      "mark": "glance",
-     "ipa": "/ɡlɑːns/",
+     "ipa": "/ˈɡlæns/",
      "def": "a quick look at something",
      "audio": "a2-d114-w-glance.mp3"
     },
@@ -13265,7 +13265,7 @@
     {
      "word": "earlier",
      "mark": "earlier",
-     "ipa": "/ˈɜːliə(r)/",
+     "ipa": "/ˈɜːrliər/",
      "def": "before the usual or expected time",
      "audio": "a2-d115-w-earlier.mp3"
     },
@@ -13368,14 +13368,14 @@
     {
      "word": "slow",
      "mark": "slow",
-     "ipa": "/sləʊ/",
+     "ipa": "/ˈsloʊ/",
      "def": "not fast",
      "audio": "a2-d116-w-slow.mp3"
     },
     {
      "word": "strolls",
      "mark": "strolls",
-     "ipa": "/strəʊlz/",
+     "ipa": "/ˈstroʊlz/",
      "def": "walks in a relaxed way",
      "audio": "a2-d116-w-strolls.mp3"
     },
@@ -13478,14 +13478,14 @@
     {
      "word": "shirts",
      "mark": "shirts",
-     "ipa": "/ʃɜːts/",
+     "ipa": "/ˈʃɜːrts/",
      "def": "the clothes you wear on the top half, with a collar",
      "audio": "a2-d117-w-shirts.mp3"
     },
     {
      "word": "fold",
      "mark": "fold",
-     "ipa": "/fəʊld/",
+     "ipa": "/ˈfoʊld/",
      "def": "to bend cloth so it is flat and small",
      "audio": "a2-d117-w-fold.mp3"
     },
@@ -13499,7 +13499,7 @@
     {
      "word": "collar",
      "mark": "collar",
-     "ipa": "/ˈkɒlə(r)/",
+     "ipa": "/ˈkɑːlər/",
      "def": "the part of a shirt around your neck",
      "audio": "a2-d117-w-collar.mp3"
     },
@@ -13595,7 +13595,7 @@
     {
      "word": "departs",
      "mark": "departs",
-     "ipa": "/dɪˈpɑːts/",
+     "ipa": "/dɪˈpɑːrts/",
      "def": "leaves, starts a journey",
      "audio": "a2-d118-w-departs.mp3"
     },
@@ -13705,7 +13705,7 @@
     {
      "word": "renew",
      "mark": "renew",
-     "ipa": "/rɪˈnjuː/",
+     "ipa": "/rɪˈnuː/",
      "def": "to make a document usable for longer",
      "audio": "a2-d119-w-renew.mp3"
     },
@@ -13808,7 +13808,7 @@
     {
      "word": "abroad",
      "mark": "abroad",
-     "ipa": "/əˈbrɔːd/",
+     "ipa": "/əbˈrɔːd/",
      "def": "in or to another country",
      "audio": "a2-d120-w-abroad.mp3"
     },
@@ -13822,7 +13822,7 @@
     {
      "word": "curious",
      "mark": "curious",
-     "ipa": "/ˈkjʊəriəs/",
+     "ipa": "/ˈkjʊriəs/",
      "def": "wanting to know more",
      "audio": "a2-d120-w-curious.mp3"
     },
@@ -13836,7 +13836,7 @@
     {
      "word": "swapped",
      "mark": "swapped",
-     "ipa": "/swɒpt/",
+     "ipa": "/ˈswɑːpt/",
      "def": "gave each other something",
      "audio": "a2-d120-w-swapped.mp3"
     },
@@ -13918,21 +13918,21 @@
     {
      "word": "mosque",
      "mark": "mosque",
-     "ipa": "/mɒsk/",
+     "ipa": "/ˈmɑːsk/",
      "def": "the building where Muslims pray",
      "audio": "a2-d121-w-mosque.mp3"
     },
     {
      "word": "carpet",
      "mark": "carpet",
-     "ipa": "/ˈkɑːpɪt/",
+     "ipa": "/ˈkɑːrpət/",
      "def": "the thick cloth that covers a floor",
      "audio": "a2-d121-w-carpet.mp3"
     },
     {
      "word": "bazaar",
      "mark": "bazaar",
-     "ipa": "/bəˈzɑː(r)/",
+     "ipa": "/bəˈzɑːr/",
      "def": "a market with many small shops in streets",
      "audio": "a2-d121-w-bazaar.mp3"
     },
@@ -13946,7 +13946,7 @@
     {
      "word": "souvenir",
      "mark": "souvenir",
-     "ipa": "/ˌsuːvəˈnɪə(r)/",
+     "ipa": "/suːvəˈnɪr/",
      "def": "a small thing you buy to remember a place",
      "audio": "a2-d121-w-souvenir.mp3"
     },
@@ -14049,14 +14049,14 @@
     {
      "word": "confirm",
      "mark": "confirm",
-     "ipa": "/kənˈfɜːm/",
+     "ipa": "/kənˈfɜːrm/",
      "def": "to say officially that something is true or fixed",
      "audio": "a2-d122-w-confirm.mp3"
     },
     {
      "word": "alternative",
      "mark": "alternative",
-     "ipa": "/ɔːlˈtɜːnətɪv/",
+     "ipa": "/ɔːlˈtɜːrnətɪv/",
      "def": "another choice instead of the first one",
      "audio": "a2-d122-w-alternative.mp3"
     },
@@ -14138,14 +14138,14 @@
     {
      "word": "signpost",
      "mark": "signpost",
-     "ipa": "/ˈsaɪnpəʊsts/",
+     "ipa": "/ˈsaɪnpoʊst/",
      "def": "the posts beside a road that show the way",
      "audio": "a2-d123-w-signpost-cf18-us.mp3"
     },
     {
      "word": "roadside",
      "mark": "roadside",
-     "ipa": "/ˈrəʊdsaɪd/",
+     "ipa": "/ˈroʊdsaɪd/",
      "def": "the land at the edge of a road",
      "audio": "a2-d123-w-roadside-us.mp3"
     },
@@ -14159,7 +14159,7 @@
     {
      "word": "fork",
      "mark": "fork",
-     "ipa": "/fɔːk/",
+     "ipa": "/ˈfɔːrk/",
      "def": "the place where one road divides into two",
      "audio": "a2-d123-w-fork-us.mp3"
     },
@@ -14173,7 +14173,7 @@
     {
      "word": "tower",
      "mark": "tower",
-     "ipa": "/ˈtaʊə(r)/",
+     "ipa": "/ˈtaʊər/",
      "def": "a tall narrow building or structure",
      "audio": "a2-d123-w-tower-us.mp3"
     }
@@ -14248,28 +14248,28 @@
     {
      "word": "port",
      "mark": "port",
-     "ipa": "/pɔːt/",
+     "ipa": "/ˈpɔːrt/",
      "def": "the place where boats come and go",
      "audio": "a2-d124-w-port.mp3"
     },
     {
      "word": "boarding",
      "mark": "boarding",
-     "ipa": "/ˈbɔːdɪŋ/",
+     "ipa": "/ˈbɔːrdɪŋ/",
      "def": "getting onto a boat, bus or plane",
      "audio": "a2-d124-w-boarding.mp3"
     },
     {
      "word": "pier",
      "mark": "pier",
-     "ipa": "/pɪə(r)/",
+     "ipa": "/ˈpɪr/",
      "def": "a long structure you walk on beside the water",
      "audio": "a2-d124-w-pier.mp3"
     },
     {
      "word": "rope",
      "mark": "rope",
-     "ipa": "/rəʊp/",
+     "ipa": "/ˈroʊp/",
      "def": "a thick strong line for pulling or tying",
      "audio": "a2-d124-w-rope.mp3"
     },
@@ -14365,7 +14365,7 @@
     {
      "word": "armrest",
      "mark": "armrest",
-     "ipa": "/ˈɑːmrest/",
+     "ipa": "/ˈɑːrmrest/",
      "def": "the part of a seat you rest your arm on",
      "audio": "a2-d125-w-armrest.mp3"
     },
@@ -14379,7 +14379,7 @@
     {
      "word": "took off",
      "mark": "took off",
-     "ipa": "/ˌtʊk ˈɒf/",
+     "ipa": "/ˌtʊk ˈɔːf/",
      "def": "left the ground, for a plane",
      "audio": "a2-d125-w-took-off.mp3"
     },
@@ -14468,14 +14468,14 @@
     {
      "word": "outskirts",
      "mark": "outskirts",
-     "ipa": "/ˈaʊtskɜːts/",
+     "ipa": "/ˈaʊtskɜːrts/",
      "def": "the areas at the edge of a city",
      "audio": "a2-d126-w-outskirts.mp3"
     },
     {
      "word": "billboard",
      "mark": "billboard",
-     "ipa": "/ˈbɪlbɔːd/",
+     "ipa": "/ˈbɪlbɔːrd/",
      "def": "a very large board for advertising beside a road",
      "audio": "a2-d126-w-billboard.mp3"
     },
@@ -14585,7 +14585,7 @@
     {
      "word": "tour",
      "mark": "tour",
-     "ipa": "/tʊə(r)/",
+     "ipa": "/ˈtʊr/",
      "def": "a journey to visit a place with a guide",
      "audio": "a2-d127-w-tour.mp3"
     },
@@ -14606,7 +14606,7 @@
     {
      "word": "carvings",
      "mark": "carvings",
-     "ipa": "/ˈkɑːvɪŋz/",
+     "ipa": "/ˈkɑːrvɪŋz/",
      "def": "shapes cut into stone or wood",
      "audio": "a2-d127-w-carvings.mp3"
     },
@@ -14688,7 +14688,7 @@
     {
      "word": "downpour",
      "mark": "downpour",
-     "ipa": "/ˈdaʊnpɔː(r)/",
+     "ipa": "/ˈdaʊnpɔːr/",
      "def": "a time of very heavy rain",
      "audio": "a2-d128-w-downpour.mp3"
     },
@@ -14723,7 +14723,7 @@
     {
      "word": "soaked",
      "mark": "soaked",
-     "ipa": "/səʊkt/",
+     "ipa": "/ˈsoʊkt/",
      "def": "completely wet",
      "audio": "a2-d128-w-soaked.mp3"
     }
@@ -14805,7 +14805,7 @@
     {
      "word": "lost property",
      "mark": "lost property",
-     "ipa": "/ˌlɒst ˈprɒpəti/",
+     "ipa": "/ˌlɔːst ˈprɑːpərti/",
      "def": "the office where things people lost are kept",
      "audio": "a2-d129-w-lost-property-us.mp3"
     },
@@ -14826,7 +14826,7 @@
     {
      "word": "report",
      "mark": "Report",
-     "ipa": "/rɪˈpɔːt/",
+     "ipa": "/riˈpɔːrt/",
      "def": "to tell an office officially that something happened",
      "audio": "a2-d129-w-report-us.mp3"
     },
@@ -14915,7 +14915,7 @@
     {
      "word": "roll",
      "mark": "roll",
-     "ipa": "/rəʊl/",
+     "ipa": "/ˈroʊl/",
      "def": "to make something into a tube shape",
      "audio": "a2-d130-w-roll.mp3"
     },
@@ -14929,14 +14929,14 @@
     {
      "word": "layers",
      "mark": "layers",
-     "ipa": "/ˈleɪəz/",
+     "ipa": "/ˈleɪərz/",
      "def": "clothes worn one over another",
      "audio": "a2-d130-w-layers.mp3"
     },
     {
      "word": "socks",
      "mark": "socks",
-     "ipa": "/sɒks/",
+     "ipa": "/ˈsɑːks/",
      "def": "the soft things you wear on your feet inside shoes",
      "audio": "a2-d130-w-socks.mp3"
     },
@@ -15018,7 +15018,7 @@
     {
      "word": "border",
      "mark": "border",
-     "ipa": "/ˈbɔːdə(r)/",
+     "ipa": "/ˈbɔːrdər/",
      "def": "the line between two countries",
      "audio": "a2-d131-w-border-us.mp3"
     },
@@ -15032,7 +15032,7 @@
     {
      "word": "officer",
      "mark": "officer",
-     "ipa": "/ˈɒfɪsə(r)/",
+     "ipa": "/ˈɔːfəsər/",
      "def": "a person with official power, such as police or customs",
      "audio": "a2-d131-w-officer-us.mp3"
     },
@@ -15135,7 +15135,7 @@
     {
      "word": "coach",
      "mark": "coach",
-     "ipa": "/kəʊtʃ/",
+     "ipa": "/ˈkoʊtʃ/",
      "def": "one part of a train where people sit",
      "audio": "a2-d132-w-coach.mp3"
     },
@@ -15149,7 +15149,7 @@
     {
      "word": "turned out",
      "mark": "turned out",
-     "ipa": "/ˌtɜːnd ˈaʊt/",
+     "ipa": "/ˌtɜːrnd ˈaʊt/",
      "def": "was discovered to be, in the end",
      "audio": "a2-d132-w-turned-out.mp3"
     },
@@ -15252,7 +15252,7 @@
     {
      "word": "reserved",
      "mark": "reserved",
-     "ipa": "/rɪˈzɜːvd/",
+     "ipa": "/rɪˈzɜːrvd/",
      "def": "kept for you and nobody else",
      "audio": "a2-d133-w-reserved.mp3"
     },
@@ -15465,7 +15465,7 @@
     {
      "word": "mouldy",
      "mark": "mouldy",
-     "ipa": "/ˈməʊldi/",
+     "ipa": "/ˈmoʊldi/",
      "def": "covered with the gray growth that comes from wet",
      "audio": "a2-d135-w-mouldy.mp3"
     },
@@ -15596,7 +15596,7 @@
     {
      "word": "lawyer",
      "mark": "lawyer",
-     "ipa": "/ˈlɔːjə(r)/",
+     "ipa": "/ˈlɔːjər/",
      "def": "the person who knows the law and works with papers",
      "audio": "a2-d136-w-lawyer.mp3"
     },
@@ -15699,14 +15699,14 @@
     {
      "word": "washer",
      "mark": "washer",
-     "ipa": "/ˈwɒʃə(r)/",
+     "ipa": "/ˈwɑːʃər/",
      "def": "the small ring that stops water coming out",
      "audio": "a2-d137-w-washer.mp3"
     },
     {
      "word": "estimate",
      "mark": "estimate",
-     "ipa": "/ˈestɪmeɪt/",
+     "ipa": "/ˈestɪmət/",
      "def": "the price a worker says before starting",
      "audio": "a2-d137-w-estimate.mp3"
     },
@@ -15898,7 +15898,7 @@
     {
      "word": "draft",
      "mark": "draft",
-     "ipa": "/drɑːft/",
+     "ipa": "/ˈdræft/",
      "def": "cold air that comes in through a gap",
      "audio": "a2-d139-w-draught.mp3"
     },
@@ -15933,7 +15933,7 @@
     {
      "word": "scarf",
      "mark": "scarf",
-     "ipa": "/skɑːf/",
+     "ipa": "/ˈskɑːrf/",
      "def": "the cloth you wear around your neck",
      "audio": "a2-d139-w-scarf.mp3"
     }
@@ -16015,7 +16015,7 @@
     {
      "word": "bar",
      "mark": "bar",
-     "ipa": "/bɑː(r)/",
+     "ipa": "/ˈbɑːr/",
      "def": "the long table in a café where people sit to drink",
      "audio": "a2-d140-w-bar.mp3"
     },
@@ -16036,7 +16036,7 @@
     {
      "word": "portion",
      "mark": "portion",
-     "ipa": "/ˈpɔːʃn/",
+     "ipa": "/ˈpɔːrʃən/",
      "def": "the amount of food for one person",
      "audio": "a2-d140-w-portion.mp3"
     },
@@ -16118,14 +16118,14 @@
     {
      "word": "saucepan",
      "mark": "saucepan",
-     "ipa": "/ˈsɔːspən/",
+     "ipa": "/ˈsɔːspæn/",
      "def": "the deep metal pot for cooking on a stove",
      "audio": "a2-d141-w-saucepan.mp3"
     },
     {
      "word": "stove",
      "mark": "stove",
-     "ipa": "/stəʊv/",
+     "ipa": "/ˈstoʊv/",
      "def": "the machine you cook on",
      "audio": "a2-d141-w-stove.mp3"
     },
@@ -16235,35 +16235,35 @@
     {
      "word": "past",
      "mark": "past",
-     "ipa": "/pɑːst/",
+     "ipa": "/ˈpæst/",
      "def": "beyond something, after it",
      "audio": "a2-d142-w-past-us.mp3"
     },
     {
      "word": "avenue",
      "mark": "avenue",
-     "ipa": "/ˈævənjuː/",
+     "ipa": "/ˈævənuː/",
      "def": "a wide street in a city",
      "audio": "a2-d142-w-avenue-us.mp3"
     },
     {
      "word": "crossroads",
      "mark": "crossroads",
-     "ipa": "/ˈkrɒsrəʊdz/",
+     "ipa": "/ˈkrɔːsroʊdz/",
      "def": "the place where two roads cross",
      "audio": "a2-d142-w-crossroads-us.mp3"
     },
     {
      "word": "further",
      "mark": "further",
-     "ipa": "/ˈfɜːðə(r)/",
+     "ipa": "/ˈfɜːrðər/",
      "def": "at a greater distance",
      "audio": "a2-d142-w-further-us.mp3"
     },
     {
      "word": "nearby",
      "mark": "nearby",
-     "ipa": "/ˌnɪəˈbaɪ/",
+     "ipa": "/ˈnɪrˈbaɪ/",
      "def": "close to here",
      "audio": "a2-d142-w-nearby-us.mp3"
     }
@@ -16338,28 +16338,28 @@
     {
      "word": "office",
      "mark": "office",
-     "ipa": "/ˈɒfɪs/",
+     "ipa": "/ˈɔːfɪs/",
      "def": "the room or building where people work at desks",
      "audio": "a2-d143-w-office.mp3"
     },
     {
      "word": "pass",
      "mark": "pass",
-     "ipa": "/pɑːs/",
+     "ipa": "/ˈpæs/",
      "def": "the small paper that lets you enter a building",
      "audio": "a2-d143-w-pass.mp3"
     },
     {
      "word": "photocopier",
      "mark": "photocopier",
-     "ipa": "/ˈfəʊtəʊkɒpiə(r)/",
+     "ipa": "/ˈfoʊtoʊkɑːpiər/",
      "def": "the machine that copies papers",
      "audio": "a2-d143-w-photocopier.mp3"
     },
     {
      "word": "colleague",
      "mark": "colleague",
-     "ipa": "/ˈkɒliːɡ/",
+     "ipa": "/ˈkɑːliɡ/",
      "def": "a person you work with",
      "audio": "a2-d143-w-colleague.mp3"
     },
@@ -16454,7 +16454,7 @@
     {
      "word": "anonymous",
      "mark": "anonymous",
-     "ipa": "/əˈnɑːnɪməs/",
+     "ipa": "/əˈnɑːnəməs/",
      "def": "with no name known by people",
      "audio": "a2-d144-w-anonymous-rw11-us.mp3"
     },
@@ -16564,7 +16564,7 @@
     {
      "word": "cough",
      "mark": "cough",
-     "ipa": "/kɔːf/",
+     "ipa": "/ˈkɑːf/",
      "def": "the sudden noise you make when your throat is ill",
      "audio": "a2-d145-w-cough-rw11-us.mp3"
     },
@@ -16585,7 +16585,7 @@
     {
      "word": "recharge",
      "mark": "recharge",
-     "ipa": "/ˌriːˈtʃɑːrdʒ/",
+     "ipa": "/riˈtʃɑːrdʒ/",
      "def": "to add credit or minutes to a phone",
      "audio": "a2-d145-w-recharge-rw11-us.mp3"
     },
@@ -16688,7 +16688,7 @@
     {
      "word": "installments",
      "mark": "installments",
-     "ipa": "/ɪnˈstɔːlmənts/",
+     "ipa": "/ɪnsˈtɔːlmənts/",
      "def": "payments made in parts over time",
      "audio": "a2-d146-w-installments-rw11-us.mp3"
     },
@@ -16922,7 +16922,7 @@
     {
      "word": "housewarming",
      "mark": "housewarming",
-     "ipa": "/ˈhaʊswɔːrmɪŋ/",
+     "ipa": "/ˈhaʊswɑːmɪŋ/",
      "def": "a small party when someone moves to a new home",
      "audio": "a2-d148-w-housewarming-rw11-us.mp3"
     }
@@ -17115,7 +17115,7 @@
     {
      "word": "walls",
      "mark": "walls",
-     "ipa": "/wɔːlz/",
+     "ipa": "/ˈwɔːlz/",
      "def": "the sides of a room",
      "audio": "a2-d150-w-walls-us.mp3"
     },
@@ -17129,7 +17129,7 @@
     {
      "word": "clause",
      "mark": "clause",
-     "ipa": "/klɔːz/",
+     "ipa": "/ˈklɔːz/",
      "def": "one part of a written agreement",
      "audio": "a2-d150-w-clause-us.mp3"
     },
@@ -17238,7 +17238,7 @@
     {
      "word": "curtain",
      "mark": "curtain",
-     "ipa": "/ˈkɜːrtn/",
+     "ipa": "/ˈkɜːrtən/",
      "def": "the cloth you pull across a window",
      "audio": "a2-d151-w-curtain-rw12-us.mp3"
     },
@@ -17335,21 +17335,21 @@
     {
      "word": "branches",
      "mark": "branches",
-     "ipa": "/ˈbrɑːntʃɪz/",
+     "ipa": "/ˈbræntʃəz/",
      "def": "the different shops of one business",
      "audio": "a2-d152-w-branches.mp3"
     },
     {
      "word": "cashier",
      "mark": "cashier",
-     "ipa": "/kæˈʃɪə(r)/",
+     "ipa": "/kæˈʃɪr/",
      "def": "the person who takes the money in a shop",
      "audio": "a2-d152-w-cashier.mp3"
     },
     {
      "word": "hired",
      "mark": "hired",
-     "ipa": "/ˈhaɪəd/",
+     "ipa": "/ˈhaɪərd/",
      "def": "gave someone a job",
      "audio": "a2-d152-w-hired.mp3"
     },
@@ -17438,14 +17438,14 @@
     {
      "word": "notebook",
      "mark": "notebook",
-     "ipa": "/ˈnəʊtbʊk/",
+     "ipa": "/ˈnoʊtbʊk/",
      "def": "a small book for writing notes",
      "audio": "a2-d153-w-notebook.mp3"
     },
     {
      "word": "proposal",
      "mark": "proposal",
-     "ipa": "/prəˈpəʊzl/",
+     "ipa": "/prəˈpoʊzəl/",
      "def": "a plan that someone suggests",
      "audio": "a2-d153-w-proposal.mp3"
     },
@@ -17466,14 +17466,14 @@
     {
      "word": "quarter",
      "mark": "quarter",
-     "ipa": "/ˈkwɔːtə(r)/",
+     "ipa": "/ˈkwɔːrtər/",
      "def": "one of four equal parts",
      "audio": "a2-d153-w-quarter.mp3"
     },
     {
      "word": "vote",
      "mark": "vote",
-     "ipa": "/vəʊt/",
+     "ipa": "/ˈvoʊt/",
      "def": "to choose by counting the people who agree",
      "audio": "a2-d153-w-vote.mp3"
     }
@@ -17562,7 +17562,7 @@
     {
      "word": "poster",
      "mark": "poster",
-     "ipa": "/ˈpəʊstə(r)/",
+     "ipa": "/ˈpoʊstər/",
      "def": "a large printed picture on a wall",
      "audio": "a2-d154-w-poster.mp3"
     },
@@ -17576,14 +17576,14 @@
     {
      "word": "passer-by",
      "mark": "passer-by",
-     "ipa": "/ˌpɑːsə ˈbaɪ/",
+     "ipa": "/ˌpæsər ˈbaɪ/",
      "def": "a person walking past a place",
      "audio": "a2-d154-w-passer-by.mp3"
     },
     {
      "word": "pass by",
      "mark": "pass by",
-     "ipa": "/ˌpɑːs ˈbaɪ/",
+     "ipa": "/ˌpæs ˈbaɪ/",
      "def": "to walk past something",
      "audio": "a2-d154-w-pass-by.mp3"
     }
@@ -17658,14 +17658,14 @@
     {
      "word": "requirement",
      "mark": "requirement",
-     "ipa": "/rɪˈkwaɪəmənt/",
+     "ipa": "/rɪkˈwaɪrmənt/",
      "def": "something that is needed",
      "audio": "a2-d155-w-requirement.mp3"
     },
     {
      "word": "assumed",
      "mark": "assumed",
-     "ipa": "/əˈsjuːmd/",
+     "ipa": "/əˈsuːmd/",
      "def": "thought something was true without checking",
      "audio": "a2-d155-w-assumed.mp3"
     },
@@ -17693,7 +17693,7 @@
     {
      "word": "chair",
      "mark": "chair",
-     "ipa": "/tʃeə(r)/",
+     "ipa": "/ˈtʃer/",
      "def": "a seat for one person",
      "audio": "a2-d155-w-chair.mp3"
     }
@@ -17768,7 +17768,7 @@
     {
      "word": "overdue",
      "mark": "overdue",
-     "ipa": "/ˌəʊvəˈdjuː/",
+     "ipa": "/ˈoʊvərˈduː/",
      "def": "later than the date it should have been paid",
      "audio": "a2-d156-w-overdue.mp3"
     },
@@ -17892,7 +17892,7 @@
     {
      "word": "argument",
      "mark": "argument",
-     "ipa": "/ˈɑːɡjumənt/",
+     "ipa": "/ˈɑːrɡjəmənt/",
      "def": "a talk where people do not agree",
      "audio": "a2-d157-w-argument.mp3"
     },
@@ -17906,7 +17906,7 @@
     {
      "word": "handover",
      "mark": "handover",
-     "ipa": "/ˈhændəʊvə(r)/",
+     "ipa": "/ˈhændoʊvər/",
      "def": "the act of passing work to another person",
      "audio": "a2-d157-w-handover.mp3"
     },
@@ -18098,14 +18098,14 @@
     {
      "word": "opening",
      "mark": "opening",
-     "ipa": "/ˈəʊpnɪŋ/",
+     "ipa": "/ˈoʊpənɪŋ/",
      "def": "the time when a shop starts its day",
      "audio": "a2-d159-w-opening.mp3"
     },
     {
      "word": "dawn",
      "mark": "dawn",
-     "ipa": "/dɔːn/",
+     "ipa": "/ˈdɔːn/",
      "def": "the time when the sun comes up",
      "audio": "a2-d159-w-dawn.mp3"
     },
@@ -18119,14 +18119,14 @@
     {
      "word": "advantage",
      "mark": "advantage",
-     "ipa": "/ədˈvɑːntɪdʒ/",
+     "ipa": "/ædˈvæntɪdʒ/",
      "def": "something that helps you do better than others",
      "audio": "a2-d159-w-advantage.mp3"
     },
     {
      "word": "location",
      "mark": "location",
-     "ipa": "/ləʊˈkeɪʃn/",
+     "ipa": "/loʊˈkeɪʃən/",
      "def": "the place where something is",
      "audio": "a2-d159-w-location.mp3"
     },
@@ -18215,7 +18215,7 @@
     {
      "word": "versions",
      "mark": "versions",
-     "ipa": "/ˈvɜːʃnz/",
+     "ipa": "/ˈvɜːrʒənz/",
      "def": "the different forms of the same document",
      "audio": "a2-d160-w-versions.mp3"
     },
@@ -18236,7 +18236,7 @@
     {
      "word": "wording",
      "mark": "wording",
-     "ipa": "/ˈwɜːdɪŋ/",
+     "ipa": "/ˈwɜːrdɪŋ/",
      "def": "the exact words used",
      "audio": "a2-d160-w-wording.mp3"
     },
@@ -18318,7 +18318,7 @@
     {
      "word": "promotion",
      "mark": "promotion",
-     "ipa": "/prəˈməʊʃn/",
+     "ipa": "/prəˈmoʊʃən/",
      "def": "a move to a more important job",
      "audio": "a2-d161-w-promotion.mp3"
     },
@@ -18339,7 +18339,7 @@
     {
      "word": "responsibility",
      "mark": "responsibility",
-     "ipa": "/rɪˌspɒnsəˈbɪləti/",
+     "ipa": "/rispɑːnsəˈbɪləti/",
      "def": "a duty you must take care of",
      "audio": "a2-d161-w-responsibility.mp3"
     },
@@ -18353,7 +18353,7 @@
     {
      "word": "confidence",
      "mark": "confidence",
-     "ipa": "/ˈkɒnfɪdəns/",
+     "ipa": "/ˈkɑːnfədəns/",
      "def": "the feeling that you or others can do something",
      "audio": "a2-d161-w-confidence.mp3"
     }
@@ -18552,14 +18552,14 @@
     {
      "word": "compensated",
      "mark": "compensated",
-     "ipa": "/ˈkɒmpenseɪtɪd/",
+     "ipa": "/ˈkɑːmpənseɪtəd/",
      "def": "gave something to make up for a loss",
      "audio": "a2-d163-w-compensated.mp3"
     },
     {
      "word": "urgent",
      "mark": "urgent",
-     "ipa": "/ˈɜːdʒənt/",
+     "ipa": "/ˈɜːrdʒənt/",
      "def": "needing action at once",
      "audio": "a2-d163-w-urgent.mp3"
     },
@@ -18573,7 +18573,7 @@
     {
      "word": "install",
      "mark": "install",
-     "ipa": "/ɪnˈstɔːl/",
+     "ipa": "/ɪnsˈtɔːl/",
      "def": "to put equipment in its place and make it work",
      "audio": "a2-d163-w-install.mp3"
     }
@@ -18662,14 +18662,14 @@
     {
      "word": "noticeboard",
      "mark": "noticeboard",
-     "ipa": "/ˈnəʊtɪsbɔːd/",
+     "ipa": "/ˈnoʊtɪsbɔːrd/",
      "def": "the board on a wall where papers are put",
      "audio": "a2-d164-w-noticeboard.mp3"
     },
     {
      "word": "closure",
      "mark": "closure",
-     "ipa": "/ˈkləʊʒə(r)/",
+     "ipa": "/ˈkloʊʒər/",
      "def": "the time when a business is closed",
      "audio": "a2-d164-w-closure.mp3"
     },
@@ -18779,14 +18779,14 @@
     {
      "word": "target",
      "mark": "target",
-     "ipa": "/ˈtɑːɡɪt/",
+     "ipa": "/ˈtɑːrɡət/",
      "def": "the result you are trying to reach",
      "audio": "a2-d165-w-target-us.mp3"
     },
     {
      "word": "forecast",
      "mark": "forecast",
-     "ipa": "/ˈfɔːkɑːst/",
+     "ipa": "/ˈfɔːrkæst/",
      "def": "a guess about future numbers",
      "audio": "a2-d165-w-forecast-us.mp3"
     },
@@ -18875,7 +18875,7 @@
     {
      "word": "toner",
      "mark": "toner",
-     "ipa": "/ˈtəʊnə(r)/",
+     "ipa": "/ˈtoʊnər/",
      "def": "the black powder a printer uses",
      "audio": "a2-d166-w-toner.mp3"
     },
@@ -18985,7 +18985,7 @@
     {
      "word": "clear",
      "mark": "clear",
-     "ipa": "/klɪə(r)/",
+     "ipa": "/ˈklɪr/",
      "def": "easy to understand, with no doubt",
      "audio": "a2-d167-w-clear-us.mp3"
     },
@@ -18999,7 +18999,7 @@
     {
      "word": "partial",
      "mark": "partial",
-     "ipa": "/ˈpɑːʃl/",
+     "ipa": "/ˈpɑːrʃəl/",
      "def": "only a part, not the whole",
      "audio": "a2-d167-w-partial-us.mp3"
     },
@@ -19013,7 +19013,7 @@
     {
      "word": "assure",
      "mark": "assure",
-     "ipa": "/əˈʃʊə(r)/",
+     "ipa": "/əˈʃʊr/",
      "def": "to tell someone firmly that something is true",
      "audio": "a2-d167-w-assure-us.mp3"
     }
@@ -19322,14 +19322,14 @@
     {
      "word": "auto-renewal",
      "mark": "auto-renewal",
-     "ipa": "/ˌɔːtoʊ rɪˈnjuːəl/",
+     "ipa": "/ˌɔːtoʊ rɪˈnuːəl/",
      "def": "a service that pays itself again without asking you",
      "audio": "a2-d170-w-auto-renewal-rw3-us.mp3"
     },
     {
      "word": "overcharge",
      "mark": "overcharge",
-     "ipa": "/ˌoʊvərˈtʃɑːrdʒ/",
+     "ipa": "/ˈoʊvərtʃɑːrdʒ/",
      "def": "to make you pay more than you should",
      "audio": "a2-d170-w-overcharge-rw3-us.mp3"
     },
@@ -19432,7 +19432,7 @@
     {
      "word": "priority",
      "mark": "priority",
-     "ipa": "/praɪˈɒrəti/",
+     "ipa": "/praɪˈɔːrəti/",
      "def": "the thing you must do or pay first",
      "audio": "a2-d171-w-priority.mp3"
     },
@@ -19446,7 +19446,7 @@
     {
      "word": "leftover",
      "mark": "leftover",
-     "ipa": "/ˈleftəʊvə(r)/",
+     "ipa": "/ˈleftoʊvər/",
      "def": "the money or food that remains",
      "audio": "a2-d171-w-leftover.mp3"
     },
@@ -19748,7 +19748,7 @@
     {
      "word": "hall",
      "mark": "hall",
-     "ipa": "/hɔːl/",
+     "ipa": "/ˈhɔːl/",
      "def": "a large room for parties and meetings",
      "audio": "a2-d174-w-hall.mp3"
     },
@@ -19762,7 +19762,7 @@
     {
      "word": "photographer",
      "mark": "photographer",
-     "ipa": "/fəˈtɒɡrəfə(r)/",
+     "ipa": "/fəˈtɑːɡrəfər/",
      "def": "the person who takes the photos",
      "audio": "a2-d174-w-photographer.mp3"
     },
@@ -19783,7 +19783,7 @@
     {
      "word": "deposit",
      "mark": "deposit",
-     "ipa": "/dɪˈpɒzɪt/",
+     "ipa": "/dəˈpɑːzɪt/",
      "def": "the money you pay first to hold a place",
      "audio": "a2-d174-w-deposit.mp3"
     }
@@ -19858,7 +19858,7 @@
     {
      "word": "lodger",
      "mark": "lodger",
-     "ipa": "/ˈlɒdʒə(r)/",
+     "ipa": "/ˈlɑːdʒər/",
      "def": "a person who rents a room in someone's home",
      "audio": "a2-d175-w-lodger.mp3"
     },
@@ -19872,14 +19872,14 @@
     {
      "word": "furnished",
      "mark": "furnished",
-     "ipa": "/ˈfɜːnɪʃt/",
+     "ipa": "/ˈfɜːrnɪʃt/",
      "def": "with furniture already in it",
      "audio": "a2-d175-w-furnished.mp3"
     },
     {
      "word": "shared",
      "mark": "shared",
-     "ipa": "/ʃeəd/",
+     "ipa": "/ˈʃerd/",
      "def": "used by more than one person",
      "audio": "a2-d175-w-shared.mp3"
     },
@@ -19893,7 +19893,7 @@
     {
      "word": "advance",
      "mark": "advance",
-     "ipa": "/ədˈvɑːns/",
+     "ipa": "/ədˈvæns/",
      "def": "money paid before you use the place",
      "audio": "a2-d175-w-advance.mp3"
     }
@@ -19968,21 +19968,21 @@
     {
      "word": "owing",
      "mark": "owing",
-     "ipa": "/ˈəʊɪŋ/",
+     "ipa": "/ˈoʊɪŋ/",
      "def": "having not yet paid money you should pay",
      "audio": "a2-d176-w-owing-us.mp3"
     },
     {
      "word": "chalk",
      "mark": "chalk",
-     "ipa": "/tʃɔːk/",
+     "ipa": "/ˈtʃɑːk/",
      "def": "the white stick you write with on a board",
      "audio": "a2-d176-w-chalk-us.mp3"
     },
     {
      "word": "customer",
      "mark": "customer",
-     "ipa": "/ˈbɒrəʊə(r)/",
+     "ipa": "/ˈkʌstəmər/",
      "def": "the person who takes money and must pay it back",
      "audio": "a2-d176-w-borrower-us.mp3"
     },
@@ -20092,7 +20092,7 @@
     {
      "word": "freelance",
      "mark": "freelance",
-     "ipa": "/ˈfriːlɑːns/",
+     "ipa": "/ˈfriːlæns/",
      "def": "working for yourself, job by job",
      "audio": "a2-d177-w-freelance-us.mp3"
     },
@@ -20106,14 +20106,14 @@
     {
      "word": "support",
      "mark": "support",
-     "ipa": "/səˈpɔːt/",
+     "ipa": "/səˈpɔːrt/",
      "def": "help you give to another person",
      "audio": "a2-d177-w-support-us.mp3"
     },
     {
      "word": "determined",
      "mark": "determined",
-     "ipa": "/dɪˌtɜːmɪˈneɪʃn/",
+     "ipa": "/dɪˈtɜːrmənd/",
      "def": "the strong will to keep going",
      "audio": "a2-d177-w-determination-us.mp3"
     }
@@ -20421,14 +20421,14 @@
     {
      "word": "cart",
      "mark": "cart",
-     "ipa": "/kɑːrt/",
+     "ipa": "/ˈkɑːrt/",
      "def": "a small vehicle with wheels for moving goods",
      "audio": "a2-d180-w-cart-rw22-us.mp3"
     },
     {
      "word": "auction",
      "mark": "auction",
-     "ipa": "/ˈɑːkʃn/",
+     "ipa": "/ˈɑːkʃən/",
      "def": "a sale where people offer higher and higher prices",
      "audio": "a2-d180-w-auction-rw22-us.mp3"
     },
@@ -20524,14 +20524,14 @@
     {
      "word": "honest",
      "mark": "honest",
-     "ipa": "/ˈɑːnɪst/",
+     "ipa": "/ˈɑːnəst/",
      "def": "telling the truth, not cheating",
      "audio": "a2-d181-w-honest-rw13-us.mp3"
     },
     {
      "word": "word",
      "mark": "word",
-     "ipa": "/wɜːrd/",
+     "ipa": "/ˈwɜːrd/",
      "def": "a promise you have given",
      "audio": "a2-d181-w-word-rw13-us.mp3"
     },
@@ -20552,7 +20552,7 @@
     {
      "word": "refer",
      "mark": "refer",
-     "ipa": "/rɪˈfɜːr/",
+     "ipa": "/rəˈfɜːr/",
      "def": "to send someone to another person for help",
      "audio": "a2-d181-w-refer-rw13-us.mp3"
     }
@@ -20641,7 +20641,7 @@
     {
      "word": "substitute",
      "mark": "substitute",
-     "ipa": "/ˈsʌbstɪtjuːt/",
+     "ipa": "/ˈsʌbstətuːt/",
      "def": "to use one thing instead of another",
      "audio": "a2-d182-w-substitute-rw9-us.mp3"
     },
@@ -20772,7 +20772,7 @@
     {
      "word": "overcharged",
      "mark": "overcharged",
-     "ipa": "/ˌoʊvərˈtʃɑːrdʒd/",
+     "ipa": "/ˈoʊvərˈtʃɑːrdʒd/",
      "def": "asked to pay more than is fair",
      "audio": "a2-d183-w-overcharged-rw13-us.mp3"
     }
@@ -20848,28 +20848,28 @@
     {
      "word": "envelopes",
      "mark": "envelopes",
-     "ipa": "/ˈenvələʊps/",
+     "ipa": "/ˈenvəloʊps/",
      "def": "paper covers for letters",
      "audio": "a2-d184-w-envelopes-us.mp3"
     },
     {
      "word": "withdraw",
      "mark": "withdraw",
-     "ipa": "/wɪðˈdrɔː/",
+     "ipa": "/wɪðdˈrɔː/",
      "def": "to take money out of a bank",
      "audio": "a2-d184-w-withdraw-us.mp3"
     },
     {
      "word": "transfer",
      "mark": "transfer",
-     "ipa": "/ˈtrænsfɜː(r)/",
+     "ipa": "/trænsˈfɜːr/",
      "def": "to move money from one account to another",
      "audio": "a2-d184-w-transfer-us.mp3"
     },
     {
      "word": "envelope",
      "mark": "envelope",
-     "ipa": "/ˈenvələʊp/",
+     "ipa": "/ˈenvəloʊp/",
      "def": "the paper cover you put money or letters in",
      "audio": "a2-d184-w-envelope-us.mp3"
     },
@@ -21068,7 +21068,7 @@
     {
      "word": "pedometer",
      "mark": "pedometer",
-     "ipa": "/pɪˈdɒmɪtə(r)/",
+     "ipa": "/pɪˈdɑːmɪtər/",
      "def": "a small machine that counts your steps",
      "audio": "b1-d186-w-pedometer.mp3"
     },
@@ -21178,7 +21178,7 @@
     {
      "word": "productivity",
      "mark": "productivity",
-     "ipa": "/ˌprɒdʌkˈtɪvəti/",
+     "ipa": "/proʊdəkˈtɪvəti/",
      "def": "the amount of useful work you do",
      "audio": "b1-d187-w-productivity.mp3"
     },
@@ -21199,7 +21199,7 @@
     {
      "word": "alert",
      "mark": "alert",
-     "ipa": "/əˈlɜːt/",
+     "ipa": "/əˈlɜːrt/",
      "def": "awake and quick to notice things",
      "audio": "b1-d187-w-alert.mp3"
     },
@@ -21213,7 +21213,7 @@
     {
      "word": "solitude",
      "mark": "solitude",
-     "ipa": "/ˈsɒlɪtjuːd/",
+     "ipa": "/ˈsɑːlətuːd/",
      "def": "the state of being alone, often pleasantly",
      "audio": "b1-d187-w-solitude.mp3"
     }
@@ -21295,7 +21295,7 @@
     {
      "word": "curb",
      "mark": "curb",
-     "ipa": "/kɜːb/",
+     "ipa": "/ˈkɜːrb/",
      "def": "the raised edge between the road and the pavement",
      "audio": "b1-d188-w-kerb-us.mp3"
     },
@@ -21405,7 +21405,7 @@
     {
      "word": "quarrel",
      "mark": "quarrel",
-     "ipa": "/ˈkwɒrəl/",
+     "ipa": "/ˈkwɔːrəl/",
      "def": "an angry argument between people who know each other",
      "audio": "b1-d189-w-quarrel.mp3"
     },
@@ -21522,14 +21522,14 @@
     {
      "word": "threshold",
      "mark": "threshold",
-     "ipa": "/ˈθreʃhəʊldz/",
+     "ipa": "/ˈθreʃoʊld/",
      "def": "the entrances to places, or points of change",
      "audio": "b1-d190-w-threshold-cf18-us.mp3"
     },
     {
      "word": "pause",
      "mark": "pause",
-     "ipa": "/pɔːz/",
+     "ipa": "/ˈpɔːz/",
      "def": "a short stop before continuing",
      "audio": "b1-d190-w-pause.mp3"
     },
@@ -21625,7 +21625,7 @@
     {
      "word": "archive",
      "mark": "archive",
-     "ipa": "/ˈɑːkaɪv/",
+     "ipa": "/ˈɑːrkaɪv/",
      "def": "a collection of old records kept for the future",
      "audio": "b1-d191-w-archive.mp3"
     },
@@ -21653,7 +21653,7 @@
     {
      "word": "yellowed",
      "mark": "yellowed",
-     "ipa": "/ˈjeləʊd/",
+     "ipa": "/ˈjeloʊ/",
      "def": "turned yellow with age",
      "audio": "b1-d191-w-yellowed.mp3"
     }
@@ -21728,14 +21728,14 @@
     {
      "word": "nurse",
      "mark": "nurse",
-     "ipa": "/nɜːs/",
+     "ipa": "/ˈnɜːrs/",
      "def": "the person who cares for sick people",
      "audio": "b1-d192-w-nurse.mp3"
     },
     {
      "word": "ward",
      "mark": "ward",
-     "ipa": "/wɔːd/",
+     "ipa": "/ˈwɔːrd/",
      "def": "the large room in a hospital with beds",
      "audio": "b1-d192-w-ward.mp3"
     },
@@ -21749,7 +21749,7 @@
     {
      "word": "rota",
      "mark": "rota",
-     "ipa": "/ˈrəʊtə/",
+     "ipa": "/ˈroʊtə/",
      "def": "the list of who works when",
      "audio": "b1-d192-w-rota.mp3"
     },
@@ -21763,7 +21763,7 @@
     {
      "word": "monitor",
      "mark": "monitor",
-     "ipa": "/ˈmɒnɪtə(r)/",
+     "ipa": "/ˈmɑːnətər/",
      "def": "to watch something carefully over time",
      "audio": "b1-d192-w-monitor.mp3"
     }
@@ -21838,21 +21838,21 @@
     {
      "word": "father",
      "mark": "father",
-     "ipa": "/ˈfɑːðə(r)/",
+     "ipa": "/ˈfɑːðər/",
      "def": "a male parent",
      "audio": "b1-d193-w-father.mp3"
     },
     {
      "word": "workshop",
      "mark": "workshop",
-     "ipa": "/ˈwɜːkʃɒp/",
+     "ipa": "/ˈwɜːrkʃɑːp/",
      "def": "a place where things are made or repaired",
      "audio": "b1-d193-w-workshop.mp3"
     },
     {
      "word": "toolbox",
      "mark": "toolbox",
-     "ipa": "/ˈtuːlbɒks/",
+     "ipa": "/ˈtuːlbɔːks/",
      "def": "the box where tools are kept",
      "audio": "b1-d193-w-toolbox.mp3"
     },
@@ -22058,14 +22058,14 @@
     {
      "word": "withdrawn",
      "mark": "withdrawn",
-     "ipa": "/wɪðˈdrɔːn/",
+     "ipa": "/wɪθdˈrɔːn/",
      "def": "quiet and not wanting to join other people",
      "audio": "b1-d195-w-withdrawn.mp3"
     },
     {
      "word": "observer",
      "mark": "observer",
-     "ipa": "/əbˈzɜːvə(r)/",
+     "ipa": "/əbˈzɜːrvər/",
      "def": "a person who watches others carefully",
      "audio": "b1-d195-w-observer.mp3"
     },
@@ -22182,14 +22182,14 @@
     {
      "word": "chaos",
      "mark": "chaos",
-     "ipa": "/ˈkeɪɒs/",
+     "ipa": "/ˈkeɪɑːs/",
      "def": "a state of complete disorder",
      "audio": "b1-d196-w-chaos-us.mp3"
     },
     {
      "word": "spontaneous",
      "mark": "spontaneous",
-     "ipa": "/spɒnˈteɪniəs/",
+     "ipa": "/spɑːnˈteɪniəs/",
      "def": "done suddenly, without planning",
      "audio": "b1-d196-w-spontaneous-us.mp3"
     },
@@ -22299,7 +22299,7 @@
     {
      "word": "stir",
      "mark": "stir",
-     "ipa": "/stɜː(r)/",
+     "ipa": "/ˈstɜːr/",
      "def": "to move a spoon round in a drink",
      "audio": "b1-d197-w-stir.mp3"
     },
@@ -22416,7 +22416,7 @@
     {
      "word": "recall",
      "mark": "recall",
-     "ipa": "/rɪˈkɔːl/",
+     "ipa": "/ˈriːkɔːl/",
      "def": "to remember something",
      "audio": "b1-d198-w-recall-us.mp3"
     },
@@ -22505,21 +22505,21 @@
     {
      "word": "urge",
      "mark": "urge",
-     "ipa": "/ɜːdʒ/",
+     "ipa": "/ˈɜːrdʒ/",
      "def": "a strong wish to do something",
      "audio": "b1-d199-w-urge.mp3"
     },
     {
      "word": "boredom",
      "mark": "boredom",
-     "ipa": "/ˈbɔːdəm/",
+     "ipa": "/ˈbɔːrdəm/",
      "def": "the feeling of having nothing interesting to do",
      "audio": "b1-d199-w-boredom.mp3"
     },
     {
      "word": "board game",
      "mark": "board game",
-     "ipa": "/ˈbɔːd ɡeɪm/",
+     "ipa": "/ˌbɔːrd ˈɡeɪm/",
      "def": "a game played on a flat board with pieces",
      "audio": "b1-d199-w-board-game.mp3"
     },
@@ -22608,7 +22608,7 @@
     {
      "word": "ordinary",
      "mark": "ordinary",
-     "ipa": "/ˈɔːdnri/",
+     "ipa": "/ˈɔːrdəneri/",
      "def": "normal and not special",
      "audio": "b1-d200-w-ordinary.mp3"
     },
@@ -22718,7 +22718,7 @@
     {
      "word": "oasis",
      "mark": "oasis",
-     "ipa": "/əʊˈeɪsɪs/",
+     "ipa": "/oʊˈeɪsɪs/",
      "def": "a place with water and plants in a desert",
      "audio": "b1-d201-w-oasis.mp3"
     },
@@ -22732,28 +22732,28 @@
     {
      "word": "dunes",
      "mark": "dunes",
-     "ipa": "/djuːnz/",
+     "ipa": "/duːnz/",
      "def": "hills of sand shaped by the wind",
      "audio": "b1-d201-w-dunes.mp3"
     },
     {
      "word": "road",
      "mark": "road",
-     "ipa": "/rəʊd/",
+     "ipa": "/ˈroʊd/",
      "def": "the hard way built for cars",
      "audio": "b1-d201-w-road.mp3"
     },
     {
      "word": "mirage",
      "mark": "mirage",
-     "ipa": "/ˈmɪrɑːʒ/",
+     "ipa": "/mərˈɑːʒ/",
      "def": "water you seem to see in the desert that is not there",
      "audio": "b1-d201-w-mirage.mp3"
     },
     {
      "word": "palm",
      "mark": "palm",
-     "ipa": "/pɑːm/",
+     "ipa": "/ˈpɑːm/",
      "def": "the tall tree that grows dates in hot places",
      "audio": "b1-d201-w-palm.mp3"
     }
@@ -22849,7 +22849,7 @@
     {
      "word": "departure",
      "mark": "departure",
-     "ipa": "/dɪˈpɑːtʃə(r)/",
+     "ipa": "/dɪˈpɑːrtʃər/",
      "def": "the act of leaving on a journey",
      "audio": "b1-d202-w-departure.mp3"
     },
@@ -22945,7 +22945,7 @@
     {
      "word": "swore",
      "mark": "swore",
-     "ipa": "/swɔː(r)/",
+     "ipa": "/ˈswɔːr/",
      "def": "said very firmly that something was true",
      "audio": "b1-d203-w-swore.mp3"
     },
@@ -23172,21 +23172,21 @@
     {
      "word": "hospitality",
      "mark": "hospitality",
-     "ipa": "/ˌhɒspɪˈtæləti/",
+     "ipa": "/hɑːspəˈtæləti/",
      "def": "friendly care given to guests or strangers",
      "audio": "b1-d205-w-hospitality.mp3"
     },
     {
      "word": "gratitude",
      "mark": "gratitude",
-     "ipa": "/ˈɡrætɪtjuːd/",
+     "ipa": "/ˈɡrætətuːd/",
      "def": "the feeling of being thankful",
      "audio": "b1-d205-w-gratitude.mp3"
     },
     {
      "word": "hostel",
      "mark": "hostel",
-     "ipa": "/ˈhɒstl/",
+     "ipa": "/ˈhɑːstəl/",
      "def": "a cheap place where travelers sleep",
      "audio": "b1-d205-w-hostel.mp3"
     },
@@ -23303,7 +23303,7 @@
     {
      "word": "unmarked",
      "mark": "unmarked",
-     "ipa": "/ˌʌnˈmɑːkt/",
+     "ipa": "/ənˈmɑːrkt/",
      "def": "not shown or not labeled",
      "audio": "b1-d206-w-unmarked.mp3"
     }
@@ -23378,7 +23378,7 @@
     {
      "word": "coastal",
      "mark": "coastal",
-     "ipa": "/ˈkəʊstl/",
+     "ipa": "/ˈkoʊstəl/",
      "def": "on or near the sea",
      "audio": "b1-d207-w-coastal.mp3"
     },
@@ -23392,14 +23392,14 @@
     {
      "word": "promenade",
      "mark": "promenade",
-     "ipa": "/ˌprɒməˈnɑːd/",
+     "ipa": "/prɑːməˈneɪd/",
      "def": "the wide path where people walk beside the sea",
      "audio": "b1-d207-w-promenade.mp3"
     },
     {
      "word": "fog",
      "mark": "fog",
-     "ipa": "/fɒɡ/",
+     "ipa": "/ˈfɑːɡ/",
      "def": "thick cloud near the ground that hides things",
      "audio": "b1-d207-w-fog.mp3"
     },
@@ -23495,7 +23495,7 @@
     {
      "word": "volume",
      "mark": "volume",
-     "ipa": "/ˈvɒljuːm/",
+     "ipa": "/ˈvɑːljum/",
      "def": "how loud a sound is",
      "audio": "b1-d208-w-volume.mp3"
     },
@@ -23509,7 +23509,7 @@
     {
      "word": "genre",
      "mark": "genre",
-     "ipa": "/ˈʒɒnrə/",
+     "ipa": "/ˈʒɑːnrə/",
      "def": "a type of music, film or book",
      "audio": "b1-d208-w-genre.mp3"
     },
@@ -23605,14 +23605,14 @@
     {
      "word": "belongings",
      "mark": "belongings",
-     "ipa": "/bɪˈlɒŋɪŋz/",
+     "ipa": "/bɪˈlɔːŋɪŋz/",
      "def": "the things you own",
      "audio": "b1-d209-w-belongings.mp3"
     },
     {
      "word": "photograph",
      "mark": "photograph",
-     "ipa": "/ˈfəʊtəɡrɑːf/",
+     "ipa": "/ˈfoʊtəɡræf/",
      "def": "a picture taken with a camera",
      "audio": "b1-d209-w-photograph.mp3"
     },
@@ -23626,14 +23626,14 @@
     {
      "word": "guardian",
      "mark": "guardian",
-     "ipa": "/ˈɡɑːdiən/",
+     "ipa": "/ˈɡɑːrdiən/",
      "def": "a person who protects or is responsible for something",
      "audio": "b1-d209-w-guardian.mp3"
     },
     {
      "word": "duty",
      "mark": "duty",
-     "ipa": "/ˈdjuːti/",
+     "ipa": "/ˈduːti/",
      "def": "something you must do because it is right",
      "audio": "b1-d209-w-duty.mp3"
     }
@@ -23722,7 +23722,7 @@
     {
      "word": "shower",
      "mark": "shower",
-     "ipa": "/ˈʃaʊəz/",
+     "ipa": "/ˈʃaʊər/",
      "def": "short periods of rain",
      "audio": "b1-d210-w-shower-cf18-us.mp3"
     },
@@ -23832,7 +23832,7 @@
     {
      "word": "versatile",
      "mark": "versatile",
-     "ipa": "/ˈvɜːsətaɪl/",
+     "ipa": "/ˈvɜːrsətəl/",
      "def": "useful in many different situations",
      "audio": "b1-d211-w-versatile.mp3"
     },
@@ -23935,7 +23935,7 @@
     {
      "word": "closing",
      "mark": "closing",
-     "ipa": "/ˈkləʊzɪŋ/",
+     "ipa": "/ˈkloʊzɪŋ/",
      "def": "the time when something stops for the year",
      "audio": "b1-d212-w-closing-us.mp3"
     },
@@ -23956,7 +23956,7 @@
     {
      "word": "off-season",
      "mark": "off-season",
-     "ipa": "/ˌɒf ˈsiːzn/",
+     "ipa": "/ˌɔːf ˈsiːzən/",
      "def": "the time of year when few people travel",
      "audio": "b1-d212-w-off-season-us.mp3"
     },
@@ -24052,7 +24052,7 @@
     {
      "word": "coastline",
      "mark": "coastline",
-     "ipa": "/ˈkəʊstlaɪn/",
+     "ipa": "/ˈkoʊstlaɪn/",
      "def": "the shape of the land along the sea",
      "audio": "b1-d213-w-coastline.mp3"
     },
@@ -24148,14 +24148,14 @@
     {
      "word": "homeward",
      "mark": "homeward",
-     "ipa": "/ˈhəʊmwəd/",
+     "ipa": "/ˈhoʊmwərd/",
      "def": "traveling towards home",
      "audio": "b1-d214-w-homeward.mp3"
     },
     {
      "word": "reverse",
      "mark": "reverse",
-     "ipa": "/rɪˈvɜːs/",
+     "ipa": "/rɪˈvɜːrs/",
      "def": "the opposite direction or order",
      "audio": "b1-d214-w-reverse.mp3"
     },
@@ -24258,42 +24258,42 @@
     {
      "word": "airports",
      "mark": "airports",
-     "ipa": "/ˈeəpɔːts/",
+     "ipa": "/ˈerpɔːrts/",
      "def": "the places where planes take off and land",
      "audio": "b1-d215-w-airports.mp3"
     },
     {
      "word": "terminal",
      "mark": "terminal",
-     "ipa": "/ˈtɜːmɪnl/",
+     "ipa": "/ˈtɜːrmənəl/",
      "def": "one of the buildings at an airport",
      "audio": "b1-d215-w-terminal.mp3"
     },
     {
      "word": "turbulence",
      "mark": "turbulence",
-     "ipa": "/ˈtɜːbjələns/",
+     "ipa": "/ˈtɜːrbjələns/",
      "def": "rough air that shakes a plane",
      "audio": "b1-d215-w-turbulence.mp3"
     },
     {
      "word": "layover",
      "mark": "layover",
-     "ipa": "/ˈleɪəʊvə(r)/",
+     "ipa": "/ˈleɪoʊvər/",
      "def": "the wait between two flights",
      "audio": "b1-d215-w-layover.mp3"
     },
     {
      "word": "security",
      "mark": "security",
-     "ipa": "/sɪˈkjʊərəti/",
+     "ipa": "/sɪkˈjʊrəti/",
      "def": "the checks that keep travel safe",
      "audio": "b1-d215-w-security.mp3"
     },
     {
      "word": "duty-free",
      "mark": "duty-free",
-     "ipa": "/ˌdjuːti ˈfriː/",
+     "ipa": "/ˌduːti ˈfriː/",
      "def": "goods sold without the usual tax",
      "audio": "b1-d215-w-duty-free.mp3"
     }
@@ -24368,7 +24368,7 @@
     {
      "word": "plaster",
      "mark": "plaster",
-     "ipa": "/ˈplɑːstə(r)/",
+     "ipa": "/ˈplæstər/",
      "def": "the material that covers walls and ceilings",
      "audio": "b1-d216-w-plaster.mp3"
     },
@@ -24382,14 +24382,14 @@
     {
      "word": "mould",
      "mark": "mould",
-     "ipa": "/məʊld/",
+     "ipa": "/ˈmoʊld/",
      "def": "the gray growth that appears in wet places",
      "audio": "b1-d216-w-mould.mp3"
     },
     {
      "word": "wiring",
      "mark": "wiring",
-     "ipa": "/ˈwaɪərɪŋ/",
+     "ipa": "/ˈwaɪrɪŋ/",
      "def": "the system of electric wires in a building",
      "audio": "b1-d216-w-wiring.mp3"
     },
@@ -24499,7 +24499,7 @@
     {
      "word": "negotiate",
      "mark": "negotiate",
-     "ipa": "/nɪˈɡəʊʃieɪt/",
+     "ipa": "/nəˈɡoʊʃieɪt/",
      "def": "to discuss something until both sides agree",
      "audio": "b1-d217-w-negotiate-us.mp3"
     },
@@ -24513,7 +24513,7 @@
     {
      "word": "verbal",
      "mark": "verbal",
-     "ipa": "/ˈvɜːbl/",
+     "ipa": "/ˈvɜːrbəl/",
      "def": "spoken, not written",
      "audio": "b1-d217-w-verbal-us.mp3"
     }
@@ -24588,14 +24588,14 @@
     {
      "word": "permit",
      "mark": "permit",
-     "ipa": "/ˈpɜːmɪt/",
+     "ipa": "/ˈpɜːrmɪt/",
      "def": "an official paper that allows you to do something",
      "audio": "b1-d218-w-permit.mp3"
     },
     {
      "word": "bureaucracy",
      "mark": "bureaucracy",
-     "ipa": "/bjʊəˈrɒkrəsi/",
+     "ipa": "/bjʊˈrɑːkrəsi/",
      "def": "the system of official rules and offices",
      "audio": "b1-d218-w-bureaucracy.mp3"
     },
@@ -24609,7 +24609,7 @@
     {
      "word": "photocopies",
      "mark": "photocopies",
-     "ipa": "/ˈfəʊtəʊkɒpiz/",
+     "ipa": "/ˈfoʊtoʊkɑːpiz/",
      "def": "copies of papers made by a machine",
      "audio": "b1-d218-w-photocopies.mp3"
     },
@@ -24623,7 +24623,7 @@
     {
      "word": "certified",
      "mark": "certified",
-     "ipa": "/ˈsɜːtɪfaɪd/",
+     "ipa": "/ˈsɜːrtəfaɪd/",
      "def": "officially confirmed as true",
      "audio": "b1-d218-w-certified.mp3"
     }
@@ -24698,7 +24698,7 @@
     {
      "word": "network",
      "mark": "network",
-     "ipa": "/ˈnetwɜːk/",
+     "ipa": "/ˈnetwɜːrk/",
      "def": "a system of connected roads or lines",
      "audio": "b1-d219-w-network.mp3"
     },
@@ -24719,7 +24719,7 @@
     {
      "word": "off-peak",
      "mark": "off-peak",
-     "ipa": "/ˌɒf ˈpiːk/",
+     "ipa": "/ˌɔːf ˈpiːk/",
      "def": "the time when few people travel",
      "audio": "b1-d219-w-off-peak.mp3"
     },
@@ -24733,7 +24733,7 @@
     {
      "word": "onboard",
      "mark": "onboard",
-     "ipa": "/ˌɒnˈbɔːd/",
+     "ipa": "/ˈɑːnbɔːrd/",
      "def": "on the bus or boat itself",
      "audio": "b1-d219-w-onboard.mp3"
     }
@@ -24808,7 +24808,7 @@
     {
      "word": "croissant",
      "mark": "croissant",
-     "ipa": "/ˈkwæsɒ̃/",
+     "ipa": "/krwɑːˈsɑːnt/",
      "def": "a curved bread roll, usually eaten at breakfast",
      "audio": "b1-d220-w-croissant.mp3"
     },
@@ -24918,7 +24918,7 @@
     {
      "word": "longing",
      "mark": "longing",
-     "ipa": "/ˈlɒŋɪŋ/",
+     "ipa": "/ˈlɔːŋɪŋ/",
      "def": "a strong sad wish for something you do not have",
      "audio": "b1-d221-w-longing.mp3"
     },
@@ -24932,14 +24932,14 @@
     {
      "word": "nostalgia",
      "mark": "nostalgia",
-     "ipa": "/nɒˈstældʒə/",
+     "ipa": "/nɔːsˈtældʒə/",
      "def": "a warm sad feeling about the past",
      "audio": "b1-d221-w-nostalgia.mp3"
     },
     {
      "word": "warmth",
      "mark": "warmth",
-     "ipa": "/wɔːmθ/",
+     "ipa": "/ˈwɔːrmθ/",
      "def": "kindness and friendly feeling",
      "audio": "b1-d221-w-warmth.mp3"
     },
@@ -24953,7 +24953,7 @@
     {
      "word": "belonging",
      "mark": "Belonging",
-     "ipa": "/bɪˈlɒŋɪŋ/",
+     "ipa": "/bɪˈlɔːŋɪŋ/",
      "def": "the feeling of being accepted in a place",
      "audio": "b1-d221-w-belonging.mp3"
     }
@@ -25028,14 +25028,14 @@
     {
      "word": "spot",
      "mark": "spot",
-     "ipa": "/spɒt/",
+     "ipa": "/ˈspɑːt/",
      "def": "a particular place",
      "audio": "b1-d222-w-spot.mp3"
     },
     {
      "word": "armchair",
      "mark": "armchair",
-     "ipa": "/ˈɑːmtʃeə(r)/",
+     "ipa": "/ˈɑːrmtʃer/",
      "def": "a soft chair with sides for your arms",
      "audio": "b1-d222-w-armchair.mp3"
     },
@@ -25063,7 +25063,7 @@
     {
      "word": "economics",
      "mark": "economics",
-     "ipa": "/ˌiːkəˈnɒmɪks/",
+     "ipa": "/ekəˈnɑːmɪks/",
      "def": "the study of money and how it is used",
      "audio": "b1-d222-w-economics.mp3"
     }
@@ -25276,7 +25276,7 @@
     {
      "word": "burn",
      "mark": "burn",
-     "ipa": "/bɜːn/",
+     "ipa": "/ˈbɜːrn/",
      "def": "to damage food with too much heat",
      "audio": "b1-d224-w-burn.mp3"
     },
@@ -25358,7 +25358,7 @@
     {
      "word": "borrowed",
      "mark": "borrowed",
-     "ipa": "/ˈbɒrəʊd/",
+     "ipa": "/ˈbɑːroʊd/",
      "def": "taken and used for a time, then returned",
      "audio": "b1-d225-w-borrowed.mp3"
     },
@@ -25475,7 +25475,7 @@
     {
      "word": "adopted",
      "mark": "adopted",
-     "ipa": "/əˈdɒptɪd/",
+     "ipa": "/əˈdɑːptɪd/",
      "def": "taken in and treated as one of the group",
      "audio": "b1-d226-w-adopted.mp3"
     },
@@ -25503,7 +25503,7 @@
     {
      "word": "foreigner",
      "mark": "foreigner",
-     "ipa": "/ˈfɒrənə(r)/",
+     "ipa": "/ˈfɔːrənər/",
      "def": "a person from another country",
      "audio": "b1-d226-w-foreigner.mp3"
     }
@@ -25592,7 +25592,7 @@
     {
      "word": "renewal",
      "mark": "renewal",
-     "ipa": "/rɪˈnjuːəl/",
+     "ipa": "/rɪˈnuːəl/",
      "def": "the act of making an agreement continue",
      "audio": "b1-d227-w-renewal.mp3"
     },
@@ -25606,7 +25606,7 @@
     {
      "word": "permanent",
      "mark": "permanent",
-     "ipa": "/ˈpɜːmənənt/",
+     "ipa": "/ˈpɜːrmənənt/",
      "def": "lasting for ever or a very long time",
      "audio": "b1-d227-w-permanent.mp3"
     },
@@ -25695,7 +25695,7 @@
     {
      "word": "compliment",
      "mark": "compliment",
-     "ipa": "/ˈkɒmplɪmənt/",
+     "ipa": "/ˈkɑːmpləment/",
      "def": "a nice thing said about somebody",
      "audio": "b1-d228-w-compliment.mp3"
     },
@@ -25819,7 +25819,7 @@
     {
      "word": "plaque",
      "mark": "plaque",
-     "ipa": "/plɑːk/",
+     "ipa": "/ˈplæk/",
      "def": "the flat metal or stone sign on a wall",
      "audio": "b1-d229-w-plaque.mp3"
     },
@@ -25833,7 +25833,7 @@
     {
      "word": "historic",
      "mark": "historic",
-     "ipa": "/hɪˈstɒrɪk/",
+     "ipa": "/hɪsˈtɔːrɪk/",
      "def": "important in history",
      "audio": "b1-d229-w-historic.mp3"
     }
@@ -26039,7 +26039,7 @@
     {
      "word": "insurance",
      "mark": "insurance",
-     "ipa": "/ɪnˈʃʊərəns/",
+     "ipa": "/ɪnˈʃʊrəns/",
      "def": "money paid to protect against loss",
      "audio": "b1-d231-w-insurance-us.mp3"
     },
@@ -26128,14 +26128,14 @@
     {
      "word": "partnership",
      "mark": "partnership",
-     "ipa": "/ˈpɑːtnəʃɪp/",
+     "ipa": "/ˈpɑːrtnərʃɪp/",
      "def": "a business owned by two or more people",
      "audio": "b1-d232-w-partnership.mp3"
     },
     {
      "word": "deadlock",
      "mark": "deadlock",
-     "ipa": "/ˈdedlɒk/",
+     "ipa": "/ˈdedlɑːk/",
      "def": "a point where no agreement is possible",
      "audio": "b1-d232-w-deadlock.mp3"
     },
@@ -26149,14 +26149,14 @@
     {
      "word": "dissolve",
      "mark": "dissolve",
-     "ipa": "/dɪˈzɒlv/",
+     "ipa": "/dɪˈzɑːlv/",
      "def": "to end a partnership officially",
      "audio": "b1-d232-w-dissolve.mp3"
     },
     {
      "word": "negotiation",
      "mark": "negotiation",
-     "ipa": "/nɪˌɡəʊʃiˈeɪʃn/",
+     "ipa": "/nɪɡoʊʃiˈeɪʃən/",
      "def": "a discussion to reach an agreement",
      "audio": "b1-d232-w-negotiation.mp3"
     },
@@ -26260,7 +26260,7 @@
     {
      "word": "supplier",
      "mark": "supplier",
-     "ipa": "/səˈplaɪər/",
+     "ipa": "/səpˈlaɪər/",
      "def": "the business that provides your goods",
      "audio": "b1-d233-w-supplier-rw17-us.mp3"
     },
@@ -26363,7 +26363,7 @@
     {
      "word": "samples",
      "mark": "samples",
-     "ipa": "/ˈsɑːmplz/",
+     "ipa": "/ˈsæmpəlz/",
      "def": "small amounts given so people can try",
      "audio": "b1-d234-w-samples.mp3"
     },
@@ -26459,7 +26459,7 @@
     {
      "word": "buyer",
      "mark": "buyer",
-     "ipa": "/ˈbaɪə(r)/",
+     "ipa": "/ˈbaɪər/",
      "def": "the person who buys",
      "audio": "b1-d235-w-buyer.mp3"
     },
@@ -26569,14 +26569,14 @@
     {
      "word": "signboard",
      "mark": "signboard",
-     "ipa": "/ˈsaɪnbɔːd/",
+     "ipa": "/ˈsaɪnbɔːrd/",
      "def": "the board above a shop that shows its name",
      "audio": "b1-d236-w-signboard.mp3"
     },
     {
      "word": "awning",
      "mark": "awning",
-     "ipa": "/ˈɔːnɪŋ/",
+     "ipa": "/ˈɑːnɪŋ/",
      "def": "the cover above a shop door that keeps off sun and rain",
      "audio": "b1-d236-w-awning.mp3"
     },
@@ -26590,7 +26590,7 @@
     {
      "word": "word of mouth",
      "mark": "word of mouth",
-     "ipa": "/ˌwɜːd əv ˈmaʊθ/",
+     "ipa": "/ˌwɜːrd ˌʌv ˈmaʊθ/",
      "def": "information passed from person to person by talking",
      "audio": "b1-d236-w-word-of-mouth.mp3"
     },
@@ -26714,7 +26714,7 @@
     {
      "word": "morale",
      "mark": "Morale",
-     "ipa": "/məˈrɑːl/",
+     "ipa": "/mərˈæl/",
      "def": "how hopeful and positive a group feels",
      "audio": "b1-d237-w-morale.mp3"
     }
@@ -26817,14 +26817,14 @@
     {
      "word": "terms",
      "mark": "terms",
-     "ipa": "/tɜːmz/",
+     "ipa": "/ˈtɜːrmz/",
      "def": "the conditions of an agreement",
      "audio": "b1-d238-w-terms.mp3"
     },
     {
      "word": "enforce",
      "mark": "enforce",
-     "ipa": "/ɪnˈfɔːs/",
+     "ipa": "/enˈfɔːrs/",
      "def": "to make people obey a rule or agreement",
      "audio": "b1-d238-w-enforce.mp3"
     }
@@ -26906,7 +26906,7 @@
     {
      "word": "homemade",
      "mark": "homemade",
-     "ipa": "/ˌhəʊmˈmeɪd/",
+     "ipa": "/ˈhoʊmˈmeɪd/",
      "def": "made at home, not in a factory",
      "audio": "b1-d239-w-homemade.mp3"
     },
@@ -27133,7 +27133,7 @@
     {
      "word": "cash flow",
      "mark": "cash flow",
-     "ipa": "/ˈkæʃ fləʊ/",
+     "ipa": "/ˌkæʃ ˈfloʊ/",
      "def": "the movement of money in and out of a business",
      "audio": "b1-d241-w-cash-flow.mp3"
     },
@@ -27154,7 +27154,7 @@
     {
      "word": "overdraft",
      "mark": "overdraft",
-     "ipa": "/ˈəʊvədrɑːft/",
+     "ipa": "/ˈoʊvərdræft/",
      "def": "money you borrow from your bank without asking each time",
      "audio": "b1-d241-w-overdraft.mp3"
     }
@@ -27250,7 +27250,7 @@
     {
      "word": "overheads",
      "mark": "overheads",
-     "ipa": "/ˈəʊvəhedz/",
+     "ipa": "/ˈoʊvərhedz/",
      "def": "the regular costs of running a business",
      "audio": "b1-d242-w-overheads.mp3"
     },
@@ -27339,7 +27339,7 @@
     {
      "word": "benchmark",
      "mark": "benchmark",
-     "ipa": "/ˈbentʃmɑːk/",
+     "ipa": "/ˈbentʃmɑːrk/",
      "def": "a standard used for comparison",
      "audio": "b1-d243-w-benchmark.mp3"
     },
@@ -27353,14 +27353,14 @@
     {
      "word": "relocate",
      "mark": "relocate",
-     "ipa": "/ˌriːləʊˈkeɪt/",
+     "ipa": "/riːˈloʊkeɪt/",
      "def": "to move a business to another place",
      "audio": "b1-d243-w-relocate.mp3"
     },
     {
      "word": "shop",
      "mark": "shop",
-     "ipa": "/ʃɒp/",
+     "ipa": "/ˈʃɑːp/",
      "def": "a place where things are sold",
      "audio": "b1-d243-w-shop.mp3"
     },
@@ -27463,7 +27463,7 @@
     {
      "word": "tiredness",
      "mark": "tiredness",
-     "ipa": "/ˈtaɪərdnəs/",
+     "ipa": "/ˈtaɪərdnɪs/",
      "def": "the state of being tired",
      "audio": "b1-d244-w-tiredness-rw17-us.mp3"
     },
@@ -27559,7 +27559,7 @@
     {
      "word": "telephone",
      "mark": "telephone",
-     "ipa": "/ˈtelɪfəʊn/",
+     "ipa": "/ˈteləfoʊn/",
      "def": "a device for talking to someone far away",
      "audio": "b1-d245-w-telephone.mp3"
     },
@@ -27573,7 +27573,7 @@
     {
      "word": "liability",
      "mark": "liability",
-     "ipa": "/ˌlaɪəˈbɪləti/",
+     "ipa": "/laɪəˈbɪlɪti/",
      "def": "legal responsibility for a loss",
      "audio": "b1-d245-w-liability.mp3"
     },
@@ -27800,7 +27800,7 @@
     {
      "word": "parcel",
      "mark": "parcel",
-     "ipa": "/ˈpɑːrsl/",
+     "ipa": "/ˈpɑːrsəl/",
      "def": "a package wrapped for sending",
      "audio": "b1-d247-w-parcel-rw3-us.mp3"
     },
@@ -27814,7 +27814,7 @@
     {
      "word": "withdrawal",
      "mark": "withdrawal",
-     "ipa": "/wɪðˈdrɔːəl/",
+     "ipa": "/wɪðdˈrɔːəl/",
      "def": "money you take out of your bank account",
      "audio": "b1-d247-w-withdrawal-rw3-us.mp3"
     }
@@ -27889,7 +27889,7 @@
     {
      "word": "diagnostic",
      "mark": "diagnostic",
-     "ipa": "/ˌdaɪəɡˈnɑːstɪk/",
+     "ipa": "/daɪəɡˈnɑːstɪk/",
      "def": "a check that finds what is wrong with a machine",
      "audio": "b1-d248-w-diagnostic-rw4-us.mp3"
     },
@@ -28012,7 +28012,7 @@
     {
      "word": "documented",
      "mark": "documented",
-     "ipa": "/ˈdɑːkjumentɪd/",
+     "ipa": "/ˈdɑːkjəmentəd/",
      "def": "written down with proof",
      "audio": "b1-d249-w-documented-rw4-us.mp3"
     },
@@ -28121,7 +28121,7 @@
     {
      "word": "processing time",
      "mark": "processing time",
-     "ipa": "/ˈprɑːsesɪŋ taɪm/",
+     "ipa": "/ˌprɑːsesɪŋ ˈtaɪm/",
      "def": "how long an office takes to finish your paper",
      "audio": "b1-d250-w-processing-time-rw4-us.mp3"
     },
@@ -28247,14 +28247,14 @@
     {
      "word": "bargaining",
      "mark": "bargaining",
-     "ipa": "/ˈbɑːrɡənɪŋ/",
+     "ipa": "/ˈbɑːrɡɪnɪŋ/",
      "def": "arguing about a price until you agree",
      "audio": "b1-d251-w-bargaining-rw17-us.mp3"
     },
     {
      "word": "herbs",
      "mark": "herbs",
-     "ipa": "/ɜːrbz/",
+     "ipa": "/ˈɜːrbz/",
      "def": "plants used to give food more taste",
      "audio": "b1-d251-w-herbs-rw17-us.mp3"
     }
@@ -28327,14 +28327,14 @@
     {
      "word": "service history",
      "mark": "service history",
-     "ipa": "/ˈsɜːrvɪs ˈhɪstri/",
+     "ipa": "/ˌsɜːrvəs ˈhɪstəri/",
      "def": "the record of every repair the car has had",
      "audio": "b1-d252-w-service-history-rw4-us.mp3"
     },
     {
      "word": "odometer",
      "mark": "odometer",
-     "ipa": "/oʊˈdɑːmɪtər/",
+     "ipa": "/oʊˈdɑːmətər/",
      "def": "the meter that shows how far a car has traveled",
      "audio": "b1-d252-w-odometer-rw4-us.mp3"
     },
@@ -28446,14 +28446,14 @@
     {
      "word": "guarantor",
      "mark": "guarantor",
-     "ipa": "/ˌɡerənˈtɔːr/",
+     "ipa": "/ɡerənˈtɔːr/",
      "def": "a person who promises to pay another person's debt",
      "audio": "b1-d253-w-guarantor-rw15-us.mp3"
     },
     {
      "word": "installment",
      "mark": "installment",
-     "ipa": "/ɪnˈstɔːlmənt/",
+     "ipa": "/ɪnsˈtɔːlmənt/",
      "def": "one of several regular payments",
      "audio": "b1-d253-w-installment-rw15-us.mp3"
     },
@@ -28474,7 +28474,7 @@
     {
      "word": "obligation",
      "mark": "obligation",
-     "ipa": "/ˌɑːblɪˈɡeɪʃn/",
+     "ipa": "/ɑːbləˈɡeɪʃən/",
      "def": "something you must do because you promised",
      "audio": "b1-d253-w-obligation-rw15-us.mp3"
     }
@@ -28556,7 +28556,7 @@
     {
      "word": "quotation",
      "mark": "quotation",
-     "ipa": "/kwəʊˈteɪʃn/",
+     "ipa": "/kwoʊˈteɪʃən/",
      "def": "a written price for a job",
      "audio": "b1-d254-w-quotation.mp3"
     },
@@ -28577,14 +28577,14 @@
     {
      "word": "surcharge",
      "mark": "surcharge",
-     "ipa": "/ˈsɜːtʃɑːdʒ/",
+     "ipa": "/sərˈtʃɑːrdʒ/",
      "def": "an extra amount added to a price",
      "audio": "b1-d254-w-surcharge.mp3"
     },
     {
      "word": "overlap",
      "mark": "overlap",
-     "ipa": "/ˈəʊvəlæp/",
+     "ipa": "/ˈoʊvərlæp/",
      "def": "a period when two things happen at the same time",
      "audio": "b1-d254-w-overlap.mp3"
     }
@@ -28657,7 +28657,7 @@
     {
      "word": "log",
      "mark": "log",
-     "ipa": "/lɔːɡ/",
+     "ipa": "/ˈlɔːɡ/",
      "def": "a written record of what happened and when",
      "audio": "b1-d255-w-log-rw4-us.mp3"
     },
@@ -28678,7 +28678,7 @@
     {
      "word": "quiet hours",
      "mark": "quiet hours",
-     "ipa": "/ˈkwaɪət ˈaʊərz/",
+     "ipa": "/ˌkwaɪət ˈaʊərz/",
      "def": "times when a building must stay silent",
      "audio": "b1-d255-w-quiet-hours-rw4-us.mp3"
     },
@@ -28769,21 +28769,21 @@
     {
      "word": "downturn",
      "mark": "downturn",
-     "ipa": "/ˈdaʊntɜːn/",
+     "ipa": "/ˈdaʊntɜːrn/",
      "def": "a period when business gets worse",
      "audio": "b1-d256-w-downturn-us.mp3"
     },
     {
      "word": "cashflow",
      "mark": "cashflow",
-     "ipa": "/ˈkæʃfləʊ/",
+     "ipa": "/ˈkæʃfloʊ/",
      "def": "the money coming in and going out of a business",
      "audio": "b1-d256-w-cashflow-us.mp3"
     },
     {
      "word": "orders",
      "mark": "orders",
-     "ipa": "/ˈɔːdəz/",
+     "ipa": "/ˈɔːrdərz/",
      "def": "requests from customers to buy goods",
      "audio": "b1-d256-w-orders-us.mp3"
     },
@@ -28797,7 +28797,7 @@
     {
      "word": "reserve",
      "mark": "reserve",
-     "ipa": "/rɪˈzɜːv/",
+     "ipa": "/rɪˈzɜːrv/",
      "def": "money kept for a difficult time",
      "audio": "b1-d256-w-reserve-us.mp3"
     },
@@ -28996,7 +28996,7 @@
     {
      "word": "employer",
      "mark": "employer",
-     "ipa": "/ɪmˈplɔɪə(r)/",
+     "ipa": "/empˈlɔɪər/",
      "def": "the person or company that pays you to work",
      "audio": "b1-d258-w-employer.mp3"
     },
@@ -29010,14 +29010,14 @@
     {
      "word": "groceries",
      "mark": "groceries",
-     "ipa": "/ˈɡrəʊsəriz/",
+     "ipa": "/ˈɡroʊsəriz/",
      "def": "food and small things bought for the home",
      "audio": "b1-d258-w-groceries.mp3"
     },
     {
      "word": "transport",
      "mark": "transport",
-     "ipa": "/ˈtrænspɔːt/",
+     "ipa": "/trænsˈpɔːrt/",
      "def": "the way people travel from place to place",
      "audio": "b1-d258-w-transport.mp3"
     },
@@ -29099,7 +29099,7 @@
     {
      "word": "coupon",
      "mark": "coupon",
-     "ipa": "/ˈkuːpɒn/",
+     "ipa": "/ˈkuːpɔːn/",
      "def": "a paper that lets you buy something at a fixed price",
      "audio": "b1-d259-w-coupon.mp3"
     },
@@ -29113,7 +29113,7 @@
     {
      "word": "hoarded",
      "mark": "hoarded",
-     "ipa": "/ˈhɔːdɪd/",
+     "ipa": "/ˈhɔːrdɪd/",
      "def": "kept a large supply hidden for later",
      "audio": "b1-d259-w-hoarded.mp3"
     },
@@ -29216,7 +29216,7 @@
     {
      "word": "costs",
      "mark": "costs",
-     "ipa": "/kɔːsts/",
+     "ipa": "/ˈkɑːsts/",
      "def": "to have a price of",
      "audio": "b1-d260-w-costs-rw22-us.mp3",
      "def_": "to have a price of"
@@ -29246,7 +29246,7 @@
     {
      "word": "parts",
      "mark": "parts",
-     "ipa": "/pɑːrts/",
+     "ipa": "/ˈpɑːrts/",
      "def": "pieces used to repair a machine",
      "audio": "b1-d260-w-parts-rw22-us.mp3"
     }
@@ -29335,7 +29335,7 @@
     {
      "word": "autopilot",
      "mark": "autopilot",
-     "ipa": "/ˈɔːtəpaɪlət/",
+     "ipa": "/ˈɔːtoʊpaɪlət/",
      "def": "doing something without thinking about it",
      "audio": "b2-d264-w-autopilot.mp3"
     },
@@ -29438,7 +29438,7 @@
     {
      "word": "monotonous",
      "mark": "monotonous",
-     "ipa": "/məˈnɒtənəs/",
+     "ipa": "/məˈnɑːtənəs/",
      "def": "boring because it never changes",
      "audio": "b2-d265-w-monotonous.mp3"
     },
@@ -29459,14 +29459,14 @@
     {
      "word": "spontaneity",
      "mark": "spontaneity",
-     "ipa": "/ˌspɒntəˈneɪəti/",
+     "ipa": "/spɑːntəˈniːəti/",
      "def": "doing things suddenly, without planning",
      "audio": "b2-d265-w-spontaneity.mp3"
     },
     {
      "word": "chores",
      "mark": "chores",
-     "ipa": "/tʃɔːz/",
+     "ipa": "/ˈtʃɔːrz/",
      "def": "small regular jobs around the house",
      "audio": "b2-d265-w-chores.mp3"
     }
@@ -29541,7 +29541,7 @@
     {
      "word": "aunt",
      "mark": "aunt",
-     "ipa": "/ɑːnt/",
+     "ipa": "/ˈænt/",
      "def": "the sister of your father or mother",
      "audio": "b2-d266-w-aunt.mp3"
     },
@@ -29569,7 +29569,7 @@
     {
      "word": "optional",
      "mark": "optional",
-     "ipa": "/ˈɒpʃənl/",
+     "ipa": "/ˈɑːpʃənəl/",
      "def": "not required",
      "audio": "b2-d266-w-optional.mp3"
     },
@@ -29658,7 +29658,7 @@
     {
      "word": "mastery",
      "mark": "mastery",
-     "ipa": "/ˈmɑːstəri/",
+     "ipa": "/ˈmæstəri/",
      "def": "great skill in something",
      "audio": "b2-d267-w-mastery.mp3"
     },
@@ -29679,14 +29679,14 @@
     {
      "word": "rehearsal",
      "mark": "rehearsal",
-     "ipa": "/rɪˈhɜːsl/",
+     "ipa": "/rɪˈhɜːrsəl/",
      "def": "a practice before a real performance",
      "audio": "b2-d267-w-rehearsal.mp3"
     },
     {
      "word": "automatic",
      "mark": "automatic",
-     "ipa": "/ˌɔːtəˈmætɪk/",
+     "ipa": "/ɔːtəˈmætɪk/",
      "def": "done without thinking",
      "audio": "b2-d267-w-automatic.mp3"
     }
@@ -29775,14 +29775,14 @@
     {
      "word": "retirement",
      "mark": "retirement",
-     "ipa": "/rɪˈtaɪəmənt/",
+     "ipa": "/riˈtaɪərmənt/",
      "def": "the time when you stop working for good",
      "audio": "b2-d268-w-retirement.mp3"
     },
     {
      "word": "farewell",
      "mark": "farewell",
-     "ipa": "/ˌfeəˈwel/",
+     "ipa": "/ferˈwel/",
      "def": "an occasion of saying goodbye",
      "audio": "b2-d268-w-farewell.mp3"
     },
@@ -29871,7 +29871,7 @@
     {
      "word": "watch",
      "mark": "watch",
-     "ipa": "/wɒtʃ/",
+     "ipa": "/ˈwɑːtʃ/",
      "def": "a small clock worn on the wrist",
      "audio": "b2-d269-w-watch.mp3"
     },
@@ -29892,7 +29892,7 @@
     {
      "word": "wander",
      "mark": "wandering",
-     "ipa": "/ˈwɒndə(r)/",
+     "ipa": "/ˈwɑːndər/",
      "def": "to move around with no clear direction",
      "audio": "b2-d269-w-wander.mp3"
     },
@@ -29906,7 +29906,7 @@
     {
      "word": "hours",
      "mark": "hours",
-     "ipa": "/ˈaʊəz/",
+     "ipa": "/ˈaʊərz/",
      "def": "periods of sixty minutes",
      "audio": "b2-d269-w-hours.mp3"
     }
@@ -29981,7 +29981,7 @@
     {
      "word": "newspaper",
      "mark": "newspaper",
-     "ipa": "/ˈnjuːzpeɪpə(r)/",
+     "ipa": "/ˈnuːzpeɪpər/",
      "def": "printed sheets with news, sold daily",
      "audio": "b2-d270-w-newspaper.mp3"
     },
@@ -29995,21 +29995,21 @@
     {
      "word": "doorstep",
      "mark": "doorstep",
-     "ipa": "/ˈdɔːstep/",
+     "ipa": "/ˈdɔːrstep/",
      "def": "the step in front of the door of a house",
      "audio": "b2-d270-w-doorstep.mp3"
     },
     {
      "word": "crossword",
      "mark": "crossword",
-     "ipa": "/ˈkrɒswɜːd/",
+     "ipa": "/ˈkrɔːswɜːrd/",
      "def": "a word puzzle printed in a newspaper",
      "audio": "b2-d270-w-crossword.mp3"
     },
     {
      "word": "editorial",
      "mark": "editorial",
-     "ipa": "/ˌedɪˈtɔːriəl/",
+     "ipa": "/edəˈtɔːriəl/",
      "def": "the page where the paper gives its opinion",
      "audio": "b2-d270-w-editorial.mp3"
     },
@@ -30098,14 +30098,14 @@
     {
      "word": "property",
      "mark": "property",
-     "ipa": "/ˈprɒpəti/",
+     "ipa": "/ˈprɑːpərti/",
      "def": "the things you own, such as a flat or land",
      "audio": "b2-d271-w-property.mp3"
     },
     {
      "word": "tolerance",
      "mark": "tolerance",
-     "ipa": "/ˈtɒlərəns/",
+     "ipa": "/ˈtɑːlərəns/",
      "def": "the ability to accept something you dislike",
      "audio": "b2-d271-w-tolerance.mp3"
     },
@@ -30126,7 +30126,7 @@
     {
      "word": "stairwell",
      "mark": "stairwell",
-     "ipa": "/ˈsteəwel/",
+     "ipa": "/ˈsterwel/",
      "def": "the space in a building where the stairs are",
      "audio": "b2-d271-w-stairwell.mp3"
     }
@@ -30215,14 +30215,14 @@
     {
      "word": "monotony",
      "mark": "monotony",
-     "ipa": "/məˈnɒtəni/",
+     "ipa": "/məˈnɑːtəni/",
      "def": "the boring sameness of something that repeats",
      "audio": "c1-d321-w-monotony-us.mp3"
     },
     {
      "word": "dawdle",
      "mark": "dawdling",
-     "ipa": "/ˈdɔːdl/",
+     "ipa": "/ˈdɔːdəl/",
      "def": "to waste time by going too slowly",
      "audio": "c1-d321-w-dawdle-us.mp3"
     },
@@ -30332,7 +30332,7 @@
     {
      "word": "inertia",
      "mark": "inertia",
-     "ipa": "/ɪˈnɜːʃə/",
+     "ipa": "/ɪˈnɜːrʃə/",
      "def": "the state of staying still and not wanting to move",
      "audio": "c1-d322-w-inertia-us.mp3"
     },
@@ -30346,7 +30346,7 @@
     {
      "word": "reassurance",
      "mark": "reassurance",
-     "ipa": "/ˌriːəˈʃʊərəns/",
+     "ipa": "/riːəˈʃʊrəns/",
      "def": "words that make someone feel less worried",
      "audio": "c1-d322-w-reassurance-us.mp3"
     }
@@ -30428,14 +30428,14 @@
     {
      "word": "unremarkable",
      "mark": "unremarkable",
-     "ipa": "/ˌʌnrɪˈmɑːkəbl/",
+     "ipa": "/ənrɪˈmɑːrkəbəl/",
      "def": "ordinary, with nothing special about it",
      "audio": "c1-d323-w-unremarkable-us.mp3"
     },
     {
      "word": "placard",
      "mark": "placards",
-     "ipa": "/ˈplækɑːd/",
+     "ipa": "/ˈplækərd/",
      "def": "a small sign with writing on it",
      "audio": "c1-d323-w-placard-us.mp3"
     },
@@ -30449,7 +30449,7 @@
     {
      "word": "heirloom",
      "mark": "heirlooms",
-     "ipa": "/ˈeəluːm/",
+     "ipa": "/ˈerluːm/",
      "def": "an object kept in a family for many years",
      "audio": "c1-d323-w-heirloom-us.mp3"
     },
@@ -30765,21 +30765,21 @@
     {
      "word": "proximity",
      "mark": "proximity",
-     "ipa": "/prɒkˈsɪməti/",
+     "ipa": "/prɑːkˈsɪməti/",
      "def": "the state of being very near to something",
      "audio": "c1-d326-w-proximity-us.mp3"
     },
     {
      "word": "chore",
      "mark": "chore",
-     "ipa": "/tʃɔː/",
+     "ipa": "/ˈtʃɔːr/",
      "def": "a small job around the house that must be done",
      "audio": "c1-d326-w-chore-us.mp3"
     },
     {
      "word": "compensation",
      "mark": "compensations",
-     "ipa": "/ˌkɒmpenˈseɪʃn/",
+     "ipa": "/kɑːmpənˈseɪʃən/",
      "def": "something good that balances a difficulty",
      "audio": "c1-d326-w-compensation-us.mp3"
     },
@@ -30889,14 +30889,14 @@
     {
      "word": "foreboding",
      "mark": "foreboding",
-     "ipa": "/fɔːˈbəʊdɪŋ/",
+     "ipa": "/fɔːrˈboʊdɪŋ/",
      "def": "a feeling that something bad is going to happen",
      "audio": "c1-d327-w-foreboding-us.mp3"
     },
     {
      "word": "occupational",
      "mark": "occupational",
-     "ipa": "/ˌɒkjuˈpeɪʃənl/",
+     "ipa": "/ɑːkjəˈpeɪʃənəl/",
      "def": "connected with a person's job",
      "audio": "c1-d327-w-occupational-us.mp3"
     }
@@ -30985,7 +30985,7 @@
     {
      "word": "compound",
      "mark": "compound",
-     "ipa": "/kəmˈpaʊnd/",
+     "ipa": "/ˈkɑːmpaʊnd/",
      "def": "to make something increase by adding to it",
      "audio": "c1-d328-w-compound-us.mp3"
     },
@@ -30999,7 +30999,7 @@
     {
      "word": "willpower",
      "mark": "willpower",
-     "ipa": "/ˈwɪlpaʊə/",
+     "ipa": "/ˈwɪlpaʊər/",
      "def": "the ability to control your own actions",
      "audio": "c1-d328-w-willpower-us.mp3"
     },
@@ -31102,7 +31102,7 @@
     {
      "word": "swap",
      "mark": "swap",
-     "ipa": "/swɑːp/",
+     "ipa": "/ˈswɑːp/",
      "def": "an exchange of one thing for another",
      "audio": "c1-d329-w-swap-rw25-us.mp3"
     },
@@ -31191,7 +31191,7 @@
     {
      "word": "correspondence",
      "mark": "correspondence",
-     "ipa": "/ˌkɒrəˈspɒndəns/",
+     "ipa": "/kɔːrəsˈpɑːndəns/",
      "def": "letters or messages exchanged between people",
      "audio": "c1-d330-w-correspondence-us.mp3"
     },
@@ -31205,28 +31205,28 @@
     {
      "word": "yearning",
      "mark": "yearning",
-     "ipa": "/ˈjɜːnɪŋ/",
+     "ipa": "/ˈjɜːrnɪŋ/",
      "def": "a strong sad feeling of wanting something",
      "audio": "c1-d330-w-yearning-us.mp3"
     },
     {
      "word": "dutiful",
      "mark": "dutiful",
-     "ipa": "/ˈdjuːtɪfl/",
+     "ipa": "/ˈduːtəfəl/",
      "def": "doing something because you feel you must",
      "audio": "c1-d330-w-dutiful-us.mp3"
     },
     {
      "word": "consolation",
      "mark": "consolation",
-     "ipa": "/ˌkɒnsəˈleɪʃn/",
+     "ipa": "/kɑːnsəˈleɪʃən/",
      "def": "something that makes a loss easier to bear",
      "audio": "c1-d330-w-consolation-us.mp3"
     },
     {
      "word": "partition",
      "mark": "partition",
-     "ipa": "/pɑːˈtɪʃn/",
+     "ipa": "/pɑːrˈtɪʃən/",
      "def": "a thin wall or screen that divides a space",
      "audio": "c1-d330-w-partition-us.mp3"
     }
@@ -31301,7 +31301,7 @@
     {
      "word": "compartment",
      "mark": "compartment",
-     "ipa": "/kəmˈpɑːtmənt/",
+     "ipa": "/kəmˈpɑːrtmənt/",
      "def": "a separate room or section in a train",
      "audio": "c1-d331-w-compartment-us.mp3"
     },
@@ -31315,21 +31315,21 @@
     {
      "word": "slowness",
      "mark": "slowness",
-     "ipa": "/ˈsləʊnəs/",
+     "ipa": "/ˈsloʊnəs/",
      "def": "the quality of moving or happening without speed",
      "audio": "c1-d331-w-slowness-us.mp3"
     },
     {
      "word": "remote",
      "mark": "remote",
-     "ipa": "/rɪˈməʊt/",
+     "ipa": "/rɪˈmoʊt/",
      "def": "far away from towns and other people",
      "audio": "c1-d331-w-remote-us.mp3"
     },
     {
      "word": "marginal",
      "mark": "marginal",
-     "ipa": "/ˈmɑːdʒɪnl/",
+     "ipa": "/ˈmɑːrdʒənəl/",
      "def": "small and not central or important",
      "audio": "c1-d331-w-marginal-us.mp3"
     },
@@ -31411,7 +31411,7 @@
     {
      "word": "generosity",
      "mark": "generosity",
-     "ipa": "/ˌdʒenəˈrɒsəti/",
+     "ipa": "/dʒenərˈɑːsəti/",
      "def": "the quality of giving freely to others",
      "audio": "c1-d332-w-generosity-us.mp3"
     },
@@ -31446,7 +31446,7 @@
     {
      "word": "conscience",
      "mark": "conscience",
-     "ipa": "/ˈkɒnʃəns/",
+     "ipa": "/ˈkɑːnʃəns/",
      "def": "the sense inside you of right and wrong",
      "audio": "c1-d332-w-conscience-us.mp3"
     }
@@ -31631,14 +31631,14 @@
     {
      "word": "outpost",
      "mark": "outpost",
-     "ipa": "/ˈaʊtpəʊst/",
+     "ipa": "/ˈaʊtpoʊst/",
      "def": "a small settlement far from any town",
      "audio": "c1-d334-w-outpost-us.mp3"
     },
     {
      "word": "tarmac",
      "mark": "tarmac",
-     "ipa": "/ˈtɑːmæk/",
+     "ipa": "/ˈtɑːrmæk/",
      "def": "the hard surface of a road",
      "audio": "c1-d334-w-tarmac-us.mp3"
     },
@@ -31652,7 +31652,7 @@
     {
      "word": "nomad",
      "mark": "nomad",
-     "ipa": "/ˈnəʊmæd/",
+     "ipa": "/ˈnoʊmæd/",
      "def": "a person who moves from place to place",
      "audio": "c1-d334-w-nomad-us.mp3"
     },
@@ -31748,7 +31748,7 @@
     {
      "word": "transplant",
      "mark": "transplant",
-     "ipa": "/ˈtrænsplɑːnt/",
+     "ipa": "/trænspˈlænt/",
      "def": "a thing moved from one place to another",
      "audio": "c1-d335-w-transplant-us.mp3"
     },
@@ -31858,7 +31858,7 @@
     {
      "word": "reassurance",
      "mark": "reassurance",
-     "ipa": "/ˌriːəˈʃʊərəns/",
+     "ipa": "/riːəˈʃʊrəns/",
      "def": "something that makes you feel less worried",
      "audio": "b2-d272-w-reassurance.mp3"
     },
@@ -31872,7 +31872,7 @@
     {
      "word": "certainty",
      "mark": "certainty",
-     "ipa": "/ˈsɜːtnti/",
+     "ipa": "/ˈsɜːrtənti/",
      "def": "the state of being completely sure",
      "audio": "b2-d272-w-certainty.mp3"
     },
@@ -31961,7 +31961,7 @@
     {
      "word": "tourism",
      "mark": "tourism",
-     "ipa": "/ˈtʊərɪzəm/",
+     "ipa": "/ˈtʊrɪzəm/",
      "def": "the business of holidays and visiting places",
      "audio": "b2-d273-w-tourism.mp3"
     },
@@ -31982,7 +31982,7 @@
     {
      "word": "authentic",
      "mark": "authentic",
-     "ipa": "/ɔːˈθentɪk/",
+     "ipa": "/əˈθentɪk/",
      "def": "real and true, not copied",
      "audio": "b2-d273-w-authentic.mp3"
     },
@@ -31996,7 +31996,7 @@
     {
      "word": "curiosity",
      "mark": "curiosity",
-     "ipa": "/ˌkjʊəriˈɒsəti/",
+     "ipa": "/kjʊriˈɑːsəti/",
      "def": "the wish to know about something",
      "audio": "b2-d273-w-curiosity.mp3"
     }
@@ -32078,7 +32078,7 @@
     {
      "word": "darkness",
      "mark": "darkness",
-     "ipa": "/ˈdɑːknəs/",
+     "ipa": "/ˈdɑːrknəs/",
      "def": "the state of having no light",
      "audio": "b2-d274-w-darkness.mp3"
     },
@@ -32099,14 +32099,14 @@
     {
      "word": "search",
      "mark": "search",
-     "ipa": "/sɜːtʃ/",
+     "ipa": "/ˈsɜːrtʃ/",
      "def": "looking carefully for something",
      "audio": "b2-d274-w-search.mp3"
     },
     {
      "word": "patrol",
      "mark": "patrol",
-     "ipa": "/pəˈtrəʊl/",
+     "ipa": "/pətˈroʊl/",
      "def": "a group that watches an area to keep order",
      "audio": "b2-d274-w-patrol.mp3"
     }
@@ -32181,7 +32181,7 @@
     {
      "word": "foreign",
      "mark": "foreign",
-     "ipa": "/ˈfɒrən/",
+     "ipa": "/ˈfɔːrən/",
      "def": "from or in another country",
      "audio": "b2-d275-w-foreign.mp3"
     },
@@ -32291,7 +32291,7 @@
     {
      "word": "romance",
      "mark": "romance",
-     "ipa": "/rəʊˈmæns/",
+     "ipa": "/roʊˈmæns/",
      "def": "a feeling of excitement and mystery",
      "audio": "b2-d276-w-romance.mp3"
     },
@@ -32319,14 +32319,14 @@
     {
      "word": "romantic",
      "mark": "romantic",
-     "ipa": "/rəʊˈmæntɪk/",
+     "ipa": "/roʊˈmæntɪk/",
      "def": "making something seem better than it is",
      "audio": "b2-d276-w-romantic.mp3"
     },
     {
      "word": "curfew",
      "mark": "curfew",
-     "ipa": "/ˈkɜːfjuː/",
+     "ipa": "/ˈkɜːrfju/",
      "def": "a rule about when you must stay indoors",
      "audio": "b2-d276-w-curfew.mp3"
     }
@@ -32401,7 +32401,7 @@
     {
      "word": "frontier",
      "mark": "frontier",
-     "ipa": "/ˈfrʌntɪə/",
+     "ipa": "/frənˈtɪr/",
      "def": "the border between two countries",
      "audio": "c1-d336-w-frontier-us.mp3"
     },
@@ -32511,14 +32511,14 @@
     {
      "word": "keycard",
      "mark": "keycard",
-     "ipa": "/ˈkiːkɑːd/",
+     "ipa": "/ˈkiːkɑːrd/",
      "def": "a plastic card that opens a hotel door",
      "audio": "c1-d337-w-keycard-us.mp3"
     },
     {
      "word": "windowless",
      "mark": "windowless",
-     "ipa": "/ˈwɪndəʊləs/",
+     "ipa": "/ˈwɪndoʊləs/",
      "def": "having no window",
      "audio": "c1-d337-w-windowless-us.mp3"
     },
@@ -32532,14 +32532,14 @@
     {
      "word": "impersonal",
      "mark": "impersonal",
-     "ipa": "/ɪmˈpɜːsənl/",
+     "ipa": "/ɪmˈpɜːrsənəl/",
      "def": "without any human warmth or personal touch",
      "audio": "c1-d337-w-impersonal-us.mp3"
     },
     {
      "word": "residue",
      "mark": "residue",
-     "ipa": "/ˈrezɪdjuː/",
+     "ipa": "/ˈrezɪduː/",
      "def": "the small amount that is left behind",
      "audio": "c1-d337-w-residue-us.mp3"
     },
@@ -32642,7 +32642,7 @@
     {
      "word": "echo",
      "mark": "echo",
-     "ipa": "/ˈekəʊ/",
+     "ipa": "/ˈekoʊ/",
      "def": "a sound that comes back, or a repeated idea",
      "audio": "c1-d338-w-echo-us.mp3"
     },
@@ -32656,7 +32656,7 @@
     {
      "word": "hollow",
      "mark": "hollow",
-     "ipa": "/ˈhɒləʊ/",
+     "ipa": "/ˈhɑːloʊ/",
      "def": "empty inside, without substance",
      "audio": "c1-d338-w-hollow-us.mp3"
     }
@@ -32731,14 +32731,14 @@
     {
      "word": "dossier",
      "mark": "dossier",
-     "ipa": "/ˈdɒsieɪ/",
+     "ipa": "/dɔːsˈjeɪ/",
      "def": "a set of papers about one person or case",
      "audio": "c1-d339-w-dossier-us.mp3"
     },
     {
      "word": "duplicate",
      "mark": "duplicate",
-     "ipa": "/ˈdjuːplɪkət/",
+     "ipa": "/ˈduːplɪkət/",
      "def": "an exact copy of something",
      "audio": "c1-d339-w-duplicate-us.mp3"
     },
@@ -32752,14 +32752,14 @@
     {
      "word": "expiry",
      "mark": "expiry",
-     "ipa": "/ɪkˈspaɪəri/",
+     "ipa": "/eksˈpaɪri/",
      "def": "the date when a document stops being valid",
      "audio": "c1-d339-w-expiry-us.mp3"
     },
     {
      "word": "consulate",
      "mark": "consulate",
-     "ipa": "/ˈkɒnsjələt/",
+     "ipa": "/ˈkɑːnsələt/",
      "def": "the office of a country inside another country",
      "audio": "c1-d339-w-consulate-us.mp3"
     },
@@ -32841,7 +32841,7 @@
     {
      "word": "forged",
      "mark": "forged",
-     "ipa": "/fɔːdʒd/",
+     "ipa": "/ˈfɔːrdʒd/",
      "def": "copied falsely in order to cheat",
      "audio": "c1-d340-w-forged-us.mp3"
     },
@@ -32979,7 +32979,7 @@
     {
      "word": "mockery",
      "mark": "mockery",
-     "ipa": "/ˈmɒkəri/",
+     "ipa": "/ˈmɑːkəri/",
      "def": "the act of laughing at something in an unkind way",
      "audio": "c1-d341-w-mockery.mp3"
     },
@@ -33075,7 +33075,7 @@
     {
      "word": "condescension",
      "mark": "condescension",
-     "ipa": "/ˌkɒndɪˈsenʃn/",
+     "ipa": "/kɑːndəˈsenʃən/",
      "def": "behaving towards others as if you are better than them",
      "audio": "c1-d342-w-condescension.mp3"
     },
@@ -33089,7 +33089,7 @@
     {
      "word": "threshold",
      "mark": "threshold",
-     "ipa": "/ˈθreʃhəʊld/",
+     "ipa": "/ˈθreʃoʊld/",
      "def": "the level at which something starts or stops",
      "audio": "c1-d342-w-threshold.mp3"
     },
@@ -33178,7 +33178,7 @@
     {
      "word": "guarantor",
      "mark": "guarantor",
-     "ipa": "/ˌɡerənˈtɔːr/",
+     "ipa": "/ɡerənˈtɔːr/",
      "def": "a person who promises to pay if you cannot",
      "audio": "c1-d343-w-guarantor-rw23-us.mp3"
     },
@@ -33309,7 +33309,7 @@
     {
      "word": "immersive",
      "mark": "immersive",
-     "ipa": "/ɪˈmɜːsɪv/",
+     "ipa": "/ɪˈmɜːrsɪv/",
      "def": "surrounding you completely so you are fully involved",
      "audio": "c1-d344-w-immersive.mp3"
     },
@@ -33405,7 +33405,7 @@
     {
      "word": "compensate",
      "mark": "compensate",
-     "ipa": "/ˈkɒmpenseɪt/",
+     "ipa": "/ˈkɑːmpənseɪt/",
      "def": "to make up for something that is missing",
      "audio": "c1-d345-w-compensate.mp3"
     },
@@ -33529,14 +33529,14 @@
     {
      "word": "token",
      "mark": "token",
-     "ipa": "/ˈtəʊkən/",
+     "ipa": "/ˈtoʊkən/",
      "def": "a small object that represents something else",
      "audio": "b2-d277-w-token.mp3"
     },
     {
      "word": "burden",
      "mark": "burden",
-     "ipa": "/ˈbɜːdn/",
+     "ipa": "/ˈbɜːrdən/",
      "def": "a heavy load you have to carry",
      "audio": "b2-d277-w-burden.mp3"
     }
@@ -33639,7 +33639,7 @@
     {
      "word": "overcrowded",
      "mark": "overcrowded",
-     "ipa": "/ˌəʊvəˈkraʊdɪd/",
+     "ipa": "/ˈoʊvərkraʊdɪd/",
      "def": "filled with too many people",
      "audio": "b2-d278-w-overcrowded.mp3"
     },
@@ -33721,7 +33721,7 @@
     {
      "word": "kiosk",
      "mark": "kiosk",
-     "ipa": "/ˈkiːɒsk/",
+     "ipa": "/ˈkiːɔːsk/",
      "def": "a small shop in a public place",
      "audio": "b2-d279-w-kiosk.mp3"
     },
@@ -33742,7 +33742,7 @@
     {
      "word": "emergency",
      "mark": "emergency",
-     "ipa": "/ɪˈmɜːdʒənsi/",
+     "ipa": "/ɪˈmɜːrdʒənsi/",
      "def": "a sudden dangerous situation needing fast action",
      "audio": "b2-d279-w-emergency.mp3"
     },
@@ -33859,14 +33859,14 @@
     {
      "word": "apology",
      "mark": "apology",
-     "ipa": "/əˈpɒlədʒi/",
+     "ipa": "/əˈpɑːlədʒiː/",
      "def": "words saying you are sorry",
      "audio": "b2-d280-w-apology.mp3"
     },
     {
      "word": "harmony",
      "mark": "harmony",
-     "ipa": "/ˈhɑːməni/",
+     "ipa": "/ˈhɑːrməni/",
      "def": "a peaceful situation with no disagreement",
      "audio": "b2-d280-w-harmony.mp3"
     }
@@ -33955,7 +33955,7 @@
     {
      "word": "postcards",
      "mark": "postcards",
-     "ipa": "/ˈpəʊstkɑːdz/",
+     "ipa": "/ˈpoʊstkɑːrdz/",
      "def": "cards with a picture, sent by post",
      "audio": "b2-d281-w-postcards.mp3"
     },
@@ -33969,7 +33969,7 @@
     {
      "word": "homesickness",
      "mark": "homesickness",
-     "ipa": "/ˈhəʊmsɪknəs/",
+     "ipa": "/ˈhoʊmsɪknəs/",
      "def": "the feeling of missing home",
      "audio": "b2-d281-w-homesickness.mp3"
     },
@@ -34065,7 +34065,7 @@
     {
      "word": "reciprocity",
      "mark": "reciprocity",
-     "ipa": "/ˌresɪˈprɒsəti/",
+     "ipa": "/resɪpˈrɑːsɪti/",
      "def": "the practice of giving back what you receive",
      "audio": "c1-d346-w-reciprocity.mp3"
     },
@@ -34182,7 +34182,7 @@
     {
      "word": "automatic payment",
      "mark": "automatic payment",
-     "ipa": "/ˌɔːtəˈmætɪk ˈpeɪmənt/",
+     "ipa": "/ɔːtəˌmætɪk ˈpeɪmənt/",
      "def": "a payment your bank makes for you on the same date each month",
      "audio": "c1-d347-w-automatic-payment-rw26-us.mp3"
     },
@@ -34306,7 +34306,7 @@
     {
      "word": "solvency",
      "mark": "solvency",
-     "ipa": "/ˈsɒlvənsi/",
+     "ipa": "/ˈsɔːlvənsi/",
      "def": "the ability to pay what you owe",
      "audio": "c1-d348-w-solvency.mp3"
     }
@@ -34409,14 +34409,14 @@
     {
      "word": "shareholder",
      "mark": "shareholder",
-     "ipa": "/ˈʃeəhəʊldə/",
+     "ipa": "/ˈʃerhoʊldər/",
      "def": "a person who owns part of a company",
      "audio": "c1-d349-w-shareholder.mp3"
     },
     {
      "word": "lobby",
      "mark": "lobby",
-     "ipa": "/ˈlɒbi/",
+     "ipa": "/ˈlɑːbi/",
      "def": "to try to persuade people in power",
      "audio": "c1-d349-w-lobby.mp3"
     }
@@ -34498,7 +34498,7 @@
     {
      "word": "probity",
      "mark": "probity",
-     "ipa": "/ˈprəʊbəti/",
+     "ipa": "/ˈproʊbəti/",
      "def": "complete honesty in the way you deal with people",
      "audio": "c1-d350-w-probity.mp3"
     },
@@ -34519,7 +34519,7 @@
     {
      "word": "propriety",
      "mark": "propriety",
-     "ipa": "/prəˈpraɪəti/",
+     "ipa": "/prəpˈraɪəti/",
      "def": "correctness of behavior in a situation",
      "audio": "c1-d350-w-propriety.mp3"
     },
@@ -34615,7 +34615,7 @@
     {
      "word": "assurance",
      "mark": "assurance",
-     "ipa": "/əˈʃʊərəns/",
+     "ipa": "/əˈʃʊrəns/",
      "def": "a confident promise that something is true",
      "audio": "c1-d351-w-assurance.mp3"
     },
@@ -34629,7 +34629,7 @@
     {
      "word": "discernment",
      "mark": "discernment",
-     "ipa": "/dɪˈsɜːnmənt/",
+     "ipa": "/dɪˈsɜːrnmənt/",
      "def": "the ability to judge things well",
      "audio": "c1-d351-w-discernment.mp3"
     },
@@ -34711,14 +34711,14 @@
     {
      "word": "impartiality",
      "mark": "impartiality",
-     "ipa": "/ˌɪmˌpɑːʃiˈæləti/",
+     "ipa": "/ɪmpɑːrʃiˈælɪti/",
      "def": "treating all sides equally, without favour",
      "audio": "c1-d353-w-impartiality.mp3"
     },
     {
      "word": "partiality",
      "mark": "partiality",
-     "ipa": "/ˌpɑːʃiˈæləti/",
+     "ipa": "/pɑːrʃiˈæləti/",
      "def": "unfair support for one person or side",
      "audio": "c1-d353-w-partiality.mp3"
     },
@@ -34739,7 +34739,7 @@
     {
      "word": "arbitration",
      "mark": "arbitration",
-     "ipa": "/ˌɑːbɪˈtreɪʃn/",
+     "ipa": "/ɑːrbɪtˈreɪʃən/",
      "def": "settling a dispute using a neutral person",
      "audio": "c1-d353-w-arbitration.mp3"
     },
@@ -34828,7 +34828,7 @@
     {
      "word": "observation",
      "mark": "observation",
-     "ipa": "/ˌɒbzəˈveɪʃn/",
+     "ipa": "/ɑːbzərˈveɪʃən/",
      "def": "the act of watching something carefully",
      "audio": "c1-d354-w-observation.mp3"
     },
@@ -34945,7 +34945,7 @@
     {
      "word": "overreach",
      "mark": "overreach",
-     "ipa": "/ˌəʊvəˈriːtʃ/",
+     "ipa": "/ˈoʊvəriːtʃ/",
      "def": "to try to do more than you are able to",
      "audio": "c1-d355-w-overreach.mp3"
     },
@@ -35041,7 +35041,7 @@
     {
      "word": "enforceability",
      "mark": "enforceability",
-     "ipa": "/ɪnˌfɔːsəˈbɪləti/",
+     "ipa": "/enfɔːrsəˈbɪlɪti/",
      "def": "the quality of being able to be made to happen by law",
      "audio": "c1-d356-w-enforceability.mp3"
     },
@@ -35055,7 +35055,7 @@
     {
      "word": "notarised",
      "mark": "notarised",
-     "ipa": "/ˈnəʊtəraɪzd/",
+     "ipa": "/ˈnoʊtəraɪzd/",
      "def": "officially confirmed by a legal officer",
      "audio": "c1-d356-w-notarised.mp3"
     },
@@ -35069,7 +35069,7 @@
     {
      "word": "warrant",
      "mark": "warrant",
-     "ipa": "/ˈwɒrənt/",
+     "ipa": "/ˈwɔːrənt/",
      "def": "a good reason for doing something",
      "audio": "c1-d356-w-warrant.mp3"
     },
@@ -35151,7 +35151,7 @@
     {
      "word": "extended warranty",
      "mark": "extended warranty",
-     "ipa": "/ɪkˈstendɪd ˈwɔːrənti/",
+     "ipa": "/ɪksˌtendəd ˈwɔːrənti/",
      "def": "extra cover you pay for beyond the normal guarantee",
      "audio": "c1-d357-w-extended-warranty-rw25-us.mp3"
     },
@@ -35165,7 +35165,7 @@
     {
      "word": "fault",
      "mark": "fault",
-     "ipa": "/fɔːlt/",
+     "ipa": "/ˈfɔːlt/",
      "def": "a defect in a machine that was there from the start",
      "audio": "c1-d357-w-fault-rw25-us.mp3"
     },
@@ -35281,7 +35281,7 @@
     {
      "word": "food parcel",
      "mark": "food parcel",
-     "ipa": "/fuːd ˈpɑːrsl/",
+     "ipa": "/ˌfuːd ˈpɑːrsəl/",
      "def": "a box of basic food given to a family that needs it",
      "audio": "c1-d358-w-food-parcel-rw23-us.mp3"
     },
@@ -35370,7 +35370,7 @@
     {
      "word": "cost price",
      "mark": "cost price",
-     "ipa": "/kɔːst praɪs/",
+     "ipa": "/ˌkɑːst ˈpraɪs/",
      "def": "what the shop pays for the goods",
      "audio": "c1-d359-w-cost-price-rw22-us.mp3"
     },
@@ -35391,7 +35391,7 @@
     {
      "word": "profit margin",
      "mark": "profit margin",
-     "ipa": "/ˈprɑːfɪt ˈmɑːrdʒɪn/",
+     "ipa": "/ˌprɑːfət ˈmɑːrdʒən/",
      "def": "the part of the price that is left after costs",
      "audio": "c1-d359-w-profit-margin-rw22-us.mp3"
     },
@@ -35488,7 +35488,7 @@
     {
      "word": "dole",
      "mark": "dole",
-     "ipa": "/dəʊl/",
+     "ipa": "/ˈdoʊl/",
      "def": "money paid by the state to people without work",
      "audio": "c1-d360-w-dole.mp3"
     },
@@ -35502,7 +35502,7 @@
     {
      "word": "honesty",
      "mark": "honesty",
-     "ipa": "/ˈɒnəsti/",
+     "ipa": "/ˈɑːnəsti/",
      "def": "the quality of being truthful",
      "audio": "c1-d360-w-honesty.mp3"
     },
@@ -35516,7 +35516,7 @@
     {
      "word": "erode",
      "mark": "erodes",
-     "ipa": "/ɪˈrəʊd/",
+     "ipa": "/ɪˈroʊd/",
      "def": "to wear away slowly over time",
      "audio": "c1-d360-w-erode.mp3"
     }
@@ -35597,14 +35597,14 @@
     {
      "word": "cost of living",
      "mark": "cost of living",
-     "ipa": "/kɔːst əv ˈlɪvɪŋ/",
+     "ipa": "/ˌkɑːst ˌʌv ˈlɪvɪŋ/",
      "def": "how much people must spend to live normally",
      "audio": "c1-d361-w-cost-of-living-rw22-us.mp3"
     },
     {
      "word": "store brand",
      "mark": "store brand",
-     "ipa": "/stɔːr brænd/",
+     "ipa": "/ˌstɔːr ˈbrænd/",
      "def": "a product sold under the shop's own name",
      "audio": "c1-d361-w-store-brand-rw22-us.mp3"
     },
@@ -35722,7 +35722,7 @@
     {
      "word": "shore",
      "mark": "shore",
-     "ipa": "/ʃɔː(r)/",
+     "ipa": "/ˈʃɔːr/",
      "def": "the land along the edge of the sea",
      "audio": "b2-d282-w-shore.mp3"
     },
@@ -35736,7 +35736,7 @@
     {
      "word": "metaphor",
      "mark": "metaphor",
-     "ipa": "/ˈmetəfɔː(r)/",
+     "ipa": "/ˈmetəfɔːr/",
      "def": "a word used to describe something as another thing",
      "audio": "b2-d282-w-metaphor.mp3"
     }
@@ -35928,14 +35928,14 @@
     {
      "word": "document",
      "mark": "document",
-     "ipa": "/ˈdɒkjumənt/",
+     "ipa": "/ˈdɑːkjəment/",
      "def": "an official paper that gives information or proof",
      "audio": "b2-d284-w-document.mp3"
     },
     {
      "word": "oath",
      "mark": "oath",
-     "ipa": "/əʊθ/",
+     "ipa": "/ˈoʊθ/",
      "def": "a serious formal promise",
      "audio": "b2-d284-w-oath.mp3"
     },
@@ -35949,7 +35949,7 @@
     {
      "word": "sponsor",
      "mark": "sponsor",
-     "ipa": "/ˈspɒnsə(r)/",
+     "ipa": "/ˈspɑːnsər/",
      "def": "a person who takes responsibility for another person",
      "audio": "b2-d284-w-sponsor.mp3"
     },
@@ -36141,7 +36141,7 @@
     {
      "word": "permanence",
      "mark": "permanence",
-     "ipa": "/ˈpɜːmənəns/",
+     "ipa": "/ˈpɜːrmənəns/",
      "def": "the state of lasting for a long time",
      "audio": "b2-d286-w-permanence.mp3"
     },
@@ -36155,28 +36155,28 @@
     {
      "word": "ownership",
      "mark": "ownership",
-     "ipa": "/ˈəʊnəʃɪp/",
+     "ipa": "/ˈoʊnərʃɪp/",
      "def": "the state of legally having something",
      "audio": "b2-d286-w-ownership.mp3"
     },
     {
      "word": "mortgage",
      "mark": "mortgage",
-     "ipa": "/ˈmɔːɡɪdʒ/",
+     "ipa": "/ˈmɔːrɡədʒ/",
      "def": "a long loan used to buy a home",
      "audio": "b2-d286-w-mortgage.mp3"
     },
     {
      "word": "storage",
      "mark": "storage",
-     "ipa": "/ˈstɔːrɪdʒ/",
+     "ipa": "/ˈstɔːrədʒ/",
      "def": "the keeping of things in a place until needed",
      "audio": "b2-d286-w-storage.mp3"
     },
     {
      "word": "compromise",
      "mark": "compromise",
-     "ipa": "/ˈkɒmprəmaɪz/",
+     "ipa": "/ˈkɑːmprəmaɪz/",
      "def": "an agreement where each side gives up something",
      "audio": "b2-d286-w-compromise.mp3"
     }
@@ -36258,7 +36258,7 @@
     {
      "word": "tax return",
      "mark": "tax return",
-     "ipa": "/tæks rɪˈtɜːrn/",
+     "ipa": "/ˌtæks rɪˈtɜːrn/",
      "def": "the yearly form where you report what you earned",
      "audio": "c1-d362-w-tax-return-rw26-us.mp3"
     },
@@ -36272,7 +36272,7 @@
     {
      "word": "shadow economy",
      "mark": "shadow economy",
-     "ipa": "/ˈʃædoʊ ɪˈkɑːnəmi/",
+     "ipa": "/ˌʃædoʊ ɪˈkɑːnəmi/",
      "def": "work and trade that happens outside official records",
      "audio": "c1-d362-w-shadow-economy-rw26-us.mp3"
     },
@@ -36478,7 +36478,7 @@
     {
      "word": "surety",
      "mark": "surety",
-     "ipa": "/ˈʃʊərəti/",
+     "ipa": "/ˈʃʊrəti/",
      "def": "a promise to be responsible for someone else's debt",
      "audio": "c1-d364-w-surety.mp3"
     },
@@ -36588,7 +36588,7 @@
     {
      "word": "car loan",
      "mark": "car loan",
-     "ipa": "/kɑːr loʊn/",
+     "ipa": "/ˌkɑːr ˈloʊn/",
      "def": "money borrowed to buy a car, paid back monthly",
      "audio": "c1-d365-w-car-loan-rw26-us.mp3"
     },
@@ -36726,7 +36726,7 @@
     {
      "word": "gossip",
      "mark": "gossip",
-     "ipa": "/ˈɡɒsɪp/",
+     "ipa": "/ˈɡɑːsəp/",
      "def": "talk about other people's private lives",
      "audio": "b2-d287-w-gossip.mp3"
     }
@@ -36801,7 +36801,7 @@
     {
      "word": "permits",
      "mark": "permits",
-     "ipa": "/ˈpɜːmɪts/",
+     "ipa": "/ˈpɜːrmɪts/",
      "def": "official papers allowing you to do something",
      "audio": "b2-d288-w-permits.mp3"
     },
@@ -36911,14 +36911,14 @@
     {
      "word": "dual",
      "mark": "dual",
-     "ipa": "/ˈdjuːəl/",
+     "ipa": "/ˈduːəl/",
      "def": "having two parts or two of something",
      "audio": "b2-d289-w-dual.mp3"
     },
     {
      "word": "torn",
      "mark": "torn",
-     "ipa": "/tɔːn/",
+     "ipa": "/ˈtɔːrn/",
      "def": "pulled in two directions at once",
      "audio": "b2-d289-w-torn.mp3"
     },
@@ -37021,7 +37021,7 @@
     {
      "word": "hospital",
      "mark": "hospital",
-     "ipa": "/ˈhɒspɪtl/",
+     "ipa": "/ˈhɑːspɪtəl/",
      "def": "a place where ill people are treated",
      "audio": "b2-d290-w-hospital.mp3"
     },
@@ -37035,7 +37035,7 @@
     {
      "word": "grocer",
      "mark": "grocer",
-     "ipa": "/ˈɡrəʊsə(r)/",
+     "ipa": "/ˈɡroʊsər/",
      "def": "a shopkeeper who sells food and household goods",
      "audio": "b2-d290-w-grocer.mp3"
     },
@@ -37049,7 +37049,7 @@
     {
      "word": "condolence",
      "mark": "condolence",
-     "ipa": "/kənˈdəʊləns/",
+     "ipa": "/kənˈdoʊləns/",
      "def": "words or visits expressing sympathy for a death",
      "audio": "b2-d290-w-condolence.mp3"
     },
@@ -37131,14 +37131,14 @@
     {
      "word": "shopfront",
      "mark": "shopfront",
-     "ipa": "/ˈʃɒpfrʌnt/",
+     "ipa": "/ˈʃɑːpfrʌnt/",
      "def": "the front of a shop facing the street",
      "audio": "b2-d291-w-shopfront.mp3"
     },
     {
      "word": "choir",
      "mark": "choir",
-     "ipa": "/ˈkwaɪə(r)/",
+     "ipa": "/ˈkwaɪər/",
      "def": "a group of people who sing together",
      "audio": "b2-d291-w-choir.mp3"
     },
@@ -37166,7 +37166,7 @@
     {
      "word": "mourning",
      "mark": "mourning",
-     "ipa": "/ˈmɔːnɪŋ/",
+     "ipa": "/ˈmɔːrnɪŋ/",
      "def": "the period of sadness after a death",
      "audio": "b2-d291-w-mourning.mp3"
     }
@@ -37255,7 +37255,7 @@
     {
      "word": "soften",
      "mark": "soften",
-     "ipa": "/ˈsɒfn/",
+     "ipa": "/ˈsɑːfən/",
      "def": "to make something less hard or less strong",
      "audio": "b2-d292-w-soften.mp3"
     },
@@ -37386,7 +37386,7 @@
     {
      "word": "cosmopolitan",
      "mark": "cosmopolitan",
-     "ipa": "/ˌkɒzməˈpɒlɪtən/",
+     "ipa": "/kɑːzməˈpɑːlətən/",
      "def": "full of people and ideas from many countries",
      "audio": "b2-d293-w-cosmopolitan.mp3"
     }
@@ -37482,21 +37482,21 @@
     {
      "word": "enrollment",
      "mark": "enrollment",
-     "ipa": "/ɪnˈrəʊlmənt/",
+     "ipa": "/enˈroʊlmənt/",
      "def": "the act of officially joining a school or course",
      "audio": "b2-d294-w-enrolment.mp3"
     },
     {
      "word": "parents",
      "mark": "parents",
-     "ipa": "/ˈpeərənts/",
+     "ipa": "/ˈperənts/",
      "def": "a child's mother and father",
      "audio": "b2-d294-w-parents.mp3"
     },
     {
      "word": "homework",
      "mark": "homework",
-     "ipa": "/ˈhəʊmwɜːk/",
+     "ipa": "/ˈhoʊmwɜːrk/",
      "def": "school work done at home",
      "audio": "b2-d294-w-homework.mp3"
     }
@@ -37592,21 +37592,21 @@
     {
      "word": "expiry",
      "mark": "expiry",
-     "ipa": "/ɪkˈspaɪəri/",
+     "ipa": "/eksˈpaɪri/",
      "def": "the date when something stops being usable",
      "audio": "b2-d295-w-expiry.mp3"
     },
     {
      "word": "notary",
      "mark": "notary",
-     "ipa": "/ˈnəʊtəri/",
+     "ipa": "/ˈnoʊtəri/",
      "def": "an official who confirms that signatures are real",
      "audio": "b2-d295-w-notary.mp3"
     },
     {
      "word": "consulate",
      "mark": "consulate",
-     "ipa": "/ˈkɒnsjələt/",
+     "ipa": "/ˈkɑːnsələt/",
      "def": "the office of one country inside another",
      "audio": "b2-d295-w-consulate.mp3"
     }
@@ -37695,7 +37695,7 @@
     {
      "word": "proverb",
      "mark": "proverb",
-     "ipa": "/ˈprɑːvɜːrb/",
+     "ipa": "/ˈprɑːvərb/",
      "def": "a short well-known saying",
      "audio": "b2-d296-w-proverb-rw16-us.mp3"
     },
@@ -37908,7 +37908,7 @@
     {
      "word": "branch",
      "mark": "branch",
-     "ipa": "/brɑːntʃ/",
+     "ipa": "/ˈbræntʃ/",
      "def": "one of the shops of the same business",
      "audio": "b2-d298-w-branch.mp3"
     },
@@ -37929,7 +37929,7 @@
     {
      "word": "trademark",
      "mark": "trademark",
-     "ipa": "/ˈtreɪdmɑːk/",
+     "ipa": "/ˈtreɪdmɑːrk/",
      "def": "the name or sign that belongs to one business",
      "audio": "b2-d298-w-trademark.mp3"
     },
@@ -38025,7 +38025,7 @@
     {
      "word": "shareholder",
      "mark": "shareholder",
-     "ipa": "/ˈʃeəhəʊldə(r)/",
+     "ipa": "/ˈʃerhoʊldər/",
      "def": "a person who owns part of a company",
      "audio": "b2-d299-w-shareholder.mp3"
     },
@@ -38039,7 +38039,7 @@
     {
      "word": "arbitration",
      "mark": "arbitration",
-     "ipa": "/ˌɑːbɪˈtreɪʃn/",
+     "ipa": "/ɑːrbɪtˈreɪʃən/",
      "def": "settling a disagreement using a neutral person",
      "audio": "b2-d299-w-arbitration.mp3"
     },
@@ -38156,7 +38156,7 @@
     {
      "word": "endorsement",
      "mark": "endorsement",
-     "ipa": "/ɪnˈdɔːrsmənt/",
+     "ipa": "/enˈdɔːrsmənt/",
      "def": "a public statement that you support something",
      "audio": "b2-d300-w-endorsement-rw16-us.mp3"
     }
@@ -38231,14 +38231,14 @@
     {
      "word": "authority",
      "mark": "authority",
-     "ipa": "/ɔːˈθɒrəti/",
+     "ipa": "/əˈθɔːrəti/",
      "def": "the power to give orders and make decisions",
      "audio": "b2-d301-w-authority.mp3"
     },
     {
      "word": "seniority",
      "mark": "seniority",
-     "ipa": "/ˌsiːniˈɒrəti/",
+     "ipa": "/sinˈjɔːrɪti/",
      "def": "the state of having worked somewhere longest",
      "audio": "b2-d301-w-seniority.mp3"
     },
@@ -38259,14 +38259,14 @@
     {
      "word": "fairness",
      "mark": "fairness",
-     "ipa": "/ˈfeənəs/",
+     "ipa": "/ˈfernəs/",
      "def": "treating everybody by the same rules",
      "audio": "b2-d301-w-fairness.mp3"
     },
     {
      "word": "negotiated",
      "mark": "negotiated",
-     "ipa": "/nɪˈɡəʊʃieɪtɪd/",
+     "ipa": "/nəˈɡoʊʃieɪtəd/",
      "def": "discussed until both sides agreed",
      "audio": "b2-d301-w-negotiated.mp3"
     }
@@ -38355,7 +38355,7 @@
     {
      "word": "compliance",
      "mark": "compliance",
-     "ipa": "/kəmˈplaɪəns/",
+     "ipa": "/kəmpˈlaɪəns/",
      "def": "following rules and laws exactly",
      "audio": "b2-d302-w-compliance-rw16-us.mp3"
     },
@@ -38458,14 +38458,14 @@
     {
      "word": "bottleneck",
      "mark": "bottleneck",
-     "ipa": "/ˈbɑːtlnek/",
+     "ipa": "/ˈbɑːtəlnek/",
      "def": "a point where work slows down",
      "audio": "b2-d303-w-bottleneck-rw16-us.mp3"
     },
     {
      "word": "hiring",
      "mark": "hiring",
-     "ipa": "/ˈhaɪərɪŋ/",
+     "ipa": "/ˈhaɪrɪŋ/",
      "def": "giving somebody a job",
      "audio": "b2-d303-w-hiring-rw16-us.mp3"
     },
@@ -38781,7 +38781,7 @@
     {
      "word": "modest",
      "mark": "modest",
-     "ipa": "/ˈmɒdɪst/",
+     "ipa": "/ˈmɑːdəst/",
      "def": "not large or ambitious",
      "audio": "b2-d306-w-modest.mp3"
     },
@@ -38919,7 +38919,7 @@
     {
      "word": "copycat",
      "mark": "copycat",
-     "ipa": "/ˈkɒpikæt/",
+     "ipa": "/ˈkɑːpikæt/",
      "def": "someone who copies what another person does",
      "audio": "b2-d307-w-copycat.mp3"
     },
@@ -39008,14 +39008,14 @@
     {
      "word": "materials",
      "mark": "materials",
-     "ipa": "/məˈtɪəriəlz/",
+     "ipa": "/məˈtɪriəlz/",
      "def": "the things used to build or make something",
      "audio": "b2-d308-w-materials.mp3"
     },
     {
      "word": "shoddy",
      "mark": "shoddy",
-     "ipa": "/ˈʃɒdi/",
+     "ipa": "/ˈʃɑːdi/",
      "def": "badly made and not solid",
      "audio": "b2-d308-w-shoddy.mp3"
     },
@@ -39110,7 +39110,7 @@
     {
      "word": "out-of-pocket",
      "mark": "out-of-pocket",
-     "ipa": "/ˌaʊt əv ˈpɑːkɪt/",
+     "ipa": "/ˌaʊt ˌʌv ˈpɑːkət/",
      "def": "money you pay yourself, not the insurance company",
      "audio": "b2-d309-w-out-of-pocket-rw5-us.mp3"
     },
@@ -39131,21 +39131,21 @@
     {
      "word": "in-network",
      "mark": "in-network",
-     "ipa": "/ˌɪn ˈnetwɜːrk/",
+     "ipa": "/ɪn ˈnetwɜːrk/",
      "def": "working with your insurance company at agreed prices",
      "audio": "b2-d309-w-in-network-rw5-us.mp3"
     },
     {
      "word": "prior authorization",
      "mark": "prior authorization",
-     "ipa": "/ˈpraɪər ˌɔːθərəˈzeɪʃn/",
+     "ipa": "/ˌpraɪər ɔːθərəˈzeɪʃən/",
      "def": "permission from insurance before a treatment happens",
      "audio": "b2-d309-w-prior-authorization-rw5-us.mp3"
     },
     {
      "word": "reimbursement",
      "mark": "reimbursement",
-     "ipa": "/ˌriːɪmˈbɜːrsmənt/",
+     "ipa": "/riːɪmˈbɜːrsmənt/",
      "def": "money paid back to you for something you paid for",
      "audio": "b2-d309-w-reimbursement-rw5-us.mp3"
     }
@@ -39248,7 +39248,7 @@
     {
      "word": "birth certificate",
      "mark": "birth certificate",
-     "ipa": "/bɜːrθ sərˈtɪfɪkət/",
+     "ipa": "/ˌbɜːrθ sərˈtɪfɪkət/",
      "def": "an official paper recording when and where someone was born",
      "audio": "b2-d310-w-birth-certificate-rw5-us.mp3"
     },
@@ -39330,21 +39330,21 @@
     {
      "word": "order number",
      "mark": "order number",
-     "ipa": "/ˈɔːrdər ˈnʌmbər/",
+     "ipa": "/ˌɔːrdər ˈnʌmbər/",
      "def": "the reference code for something you bought",
      "audio": "b2-d311-w-order-number-rw5-us.mp3"
     },
     {
      "word": "return window",
      "mark": "return window",
-     "ipa": "/rɪˈtɜːrn ˈwɪndoʊ/",
+     "ipa": "/rɪˌtɜːrn ˈwɪndoʊ/",
      "def": "the period when you are allowed to send something back",
      "audio": "b2-d311-w-return-window-rw5-us.mp3"
     },
     {
      "word": "restocking fee",
      "mark": "restocking fee",
-     "ipa": "/ˌriːˈstɑːkɪŋ fiː/",
+     "ipa": "/risˌtɑːkɪŋ ˈfiː/",
      "def": "a charge kept when you return an item",
      "audio": "b2-d311-w-restocking-fee-rw5-us.mp3"
     },
@@ -39358,7 +39358,7 @@
     {
      "word": "return label",
      "mark": "return label",
-     "ipa": "/rɪˈtɜːrn ˈleɪbl/",
+     "ipa": "/rɪˌtɜːrn ˈleɪbəl/",
      "def": "a printed address slip for sending a package back",
      "audio": "b2-d311-w-return-label-rw5-us.mp3"
     },
@@ -39447,14 +39447,14 @@
     {
      "word": "sign-on bonus",
      "mark": "sign-on bonus",
-     "ipa": "/ˈsaɪn ɑːn ˈboʊnəs/",
+     "ipa": "/ˌsaɪn ˌɑːn ˈboʊnəs/",
      "def": "extra money paid for accepting a job",
      "audio": "b2-d312-w-sign-on-bonus-rw5-us.mp3"
     },
     {
      "word": "paid time off",
      "mark": "paid time off",
-     "ipa": "/peɪd taɪm ɔːf/",
+     "ipa": "/ˌpeɪd ˌtaɪm ˈɔːf/",
      "def": "days you can be away from work and still be paid",
      "audio": "b2-d312-w-paid-time-off-rw5-us.mp3"
     },
@@ -39551,7 +39551,7 @@
     {
      "word": "installment",
      "mark": "installment",
-     "ipa": "/ɪnˈstɔːlmənt/",
+     "ipa": "/ɪnsˈtɔːlmənt/",
      "def": "one of several regular payments",
      "audio": "b2-d313-w-installment-rw20-us.mp3"
     },
@@ -39579,7 +39579,7 @@
     {
      "word": "pawn",
      "mark": "pawn",
-     "ipa": "/pɔːn/",
+     "ipa": "/ˈpɔːn/",
      "def": "to leave something valuable for money and buy it back later",
      "audio": "b2-d313-w-pawn-rw20-us.mp3"
     },
@@ -39660,7 +39660,7 @@
     {
      "word": "water pressure",
      "mark": "water pressure",
-     "ipa": "/ˈwɔːtər ˈpreʃər/",
+     "ipa": "/ˌwɔːtər ˈpreʃər/",
      "def": "how strongly water comes out of the faucet",
      "audio": "b2-d314-w-water-pressure-rw11-us.mp3"
     },
@@ -39681,7 +39681,7 @@
     {
      "word": "standing charge",
      "mark": "standing charge",
-     "ipa": "/ˈstændɪŋ tʃɑːrdʒ/",
+     "ipa": "/ˌstændɪŋ ˈtʃɑːrdʒ/",
      "def": "a fixed amount you pay whatever you use",
      "audio": "b2-d314-w-standing-charge-rw11-us.mp3"
     },
@@ -39798,14 +39798,14 @@
     {
      "word": "contract term",
      "mark": "contract term",
-     "ipa": "/ˈkɑːntrækt tɜːrm/",
+     "ipa": "/ˌkɑːntrækt ˈtɜːrm/",
      "def": "the period the agreement covers",
      "audio": "b2-d315-w-contract-term-rw8-us.mp3"
     },
     {
      "word": "pay it off",
      "mark": "pay it off",
-     "ipa": "/peɪ ɪt ɔːf/",
+     "ipa": "/ˌpeɪ ˌɪt ˈɔːf/",
      "def": "to finish paying all the money you owe",
      "audio": "b2-d315-w-pay-it-off-rw8-us.mp3"
     }
@@ -39894,28 +39894,28 @@
     {
      "word": "lease term",
      "mark": "lease term",
-     "ipa": "/liːs tɜːrm/",
+     "ipa": "/ˌliːs ˈtɜːrm/",
      "def": "how long the rental agreement lasts",
      "audio": "b2-d316-w-lease-term-rw8-us.mp3"
     },
     {
      "word": "market rate",
      "mark": "market rate",
-     "ipa": "/ˈmɑːrkɪt reɪt/",
+     "ipa": "/ˌmɑːrkət ˈreɪt/",
      "def": "the usual price others pay for the same thing",
      "audio": "b2-d316-w-market-rate-rw8-us.mp3"
     },
     {
      "word": "early termination",
      "mark": "early termination",
-     "ipa": "/ˌɜːrli ˌtɜːrmɪˈneɪʃn/",
+     "ipa": "/ˌɜːrli tərməˈneɪʃən/",
      "def": "ending an agreement before its end date",
      "audio": "b2-d316-w-early-termination-rw8-us.mp3"
     },
     {
      "word": "break clause",
      "mark": "break clause",
-     "ipa": "/breɪk klɔːz/",
+     "ipa": "/ˌbreɪk ˈklɔːz/",
      "def": "a rule that lets either side end the agreement early",
      "audio": "b2-d316-w-break-clause-rw8-us.mp3"
     }
@@ -40011,14 +40011,14 @@
     {
      "word": "cancellation policy",
      "mark": "cancellation policy",
-     "ipa": "/ˌkænsəˈleɪʃn ˈpɑːləsi/",
+     "ipa": "/kænsəˌleɪʃən ˈpɑːləsi/",
      "def": "the rules about what happens if you cancel",
      "audio": "b2-d317-w-cancellation-policy-rw19-us.mp3"
     },
     {
      "word": "non-refundable",
      "mark": "non-refundable",
-     "ipa": "/ˌnɑːn rɪˈfʌndəbl/",
+     "ipa": "/ˌnɑːn rɪˈfʌndəbəl/",
      "def": "not given back if you change your mind",
      "audio": "b2-d317-w-non-refundable-rw19-us.mp3"
     },
@@ -40100,7 +40100,7 @@
     {
      "word": "making charge",
      "mark": "making charge",
-     "ipa": "/ˈmeɪkɪŋ tʃɑːrdʒ/",
+     "ipa": "/ˌmeɪkɪŋ ˈtʃɑːrdʒ/",
      "def": "the part of the price paid for the work, not the metal",
      "audio": "b2-d318-w-making-charge-rw11-us.mp3"
     },
@@ -40128,7 +40128,7 @@
     {
      "word": "hallmark",
      "mark": "hallmark",
-     "ipa": "/ˈhɔːlmɑːrk/",
+     "ipa": "/ˈhɑːlmɑːrk/",
      "def": "an official stamp showing the gold is genuine",
      "audio": "b2-d318-w-hallmark-rw11-us.mp3"
     },
@@ -40224,7 +40224,7 @@
     {
      "word": "stockpile",
      "mark": "stockpile",
-     "ipa": "/ˈstɑːkpaɪlɪŋ/",
+     "ipa": "/ˈstɑːkpaɪl/",
      "def": "buying and keeping large amounts for later",
      "audio": "b2-d319-w-stockpile-cf18-us.mp3"
     },
@@ -40238,7 +40238,7 @@
     {
      "word": "black market",
      "mark": "black market",
-     "ipa": "/ˌblæk ˈmɑːrkɪt/",
+     "ipa": "/ˌblæk ˈmɑːrkət/",
      "def": "buying and selling outside the law",
      "audio": "b2-d319-w-black-market-rw11-us.mp3"
     },
