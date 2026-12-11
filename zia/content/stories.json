@@ -35,7 +35,8 @@
   "batch-29-b1-d236-240",
   "batch-30-b1-d241-245",
   "batch-31-b1-d246-250",
-  "batch-32-b1-d251-255"
+  "batch-32-b1-d251-255",
+  "batch-33-b1-d256-260"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -28729,6 +28730,556 @@
     }
    ],
    "words": 316
+  },
+  {
+   "id": "b1-d256",
+   "day": 256,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Business That Survived",
+   "titleAr": "الشركة اللي عدّت الأزمة",
+   "canDo": "تحكي شركة عدّت أزمة.",
+   "audio": "b1-d256-story.mp3",
+   "passage": "The workshop makes kitchen doors, and in 2017 it had fourteen employees and one customer who paid for everything.\n\nWhen the *downturn* came, that customer stopped paying in March, and by June the workshop had a *cashflow* problem that had nothing to do with profit. There was work. There were *orders* on the desk. The money for them was going to arrive in October, and the salaries were due on the first of every month, and the bank would not lend against a promise. He had a workshop full of half-finished doors and nothing in the drawer.\n\nThe owner did three things, and he did them in this order, which is the part I find interesting.\n\nFirst he cut his own salary to nothing, in front of everybody, and told them so. Second, he asked the staff to take half a wage for four months and to take the rest in January, and he wrote it on paper and signed it, and eleven of the fourteen stayed. He did not like the word *redundancy*, which is a polite way of saying that a man is sent home, so he gave them the truth instead and let them choose for themselves.\n\nThird, he went to the smallest customers, the ones he had never had time for, and took the small jobs at a lower margin. That is where the *reserve* came from: not from a bank, but from forty kitchens and a hundred cupboard doors.\n\nThe *lean* years taught him something he would not have learned in a good year, which is that a business with one big customer is not a business, it is a job with extra risk. When the big customer came back in 2019, he took the order and kept the small ones, and he is still there, and the fourteen are now nineteen.",
+   "vocab": [
+    {
+     "word": "downturn",
+     "mark": "downturn",
+     "ipa": "/ˈdaʊntɜːn/",
+     "def": "a period when business gets worse",
+     "audio": "b1-d256-w-downturn.mp3"
+    },
+    {
+     "word": "cashflow",
+     "mark": "cashflow",
+     "ipa": "/ˈkæʃfləʊ/",
+     "def": "the money coming in and going out of a business",
+     "audio": "b1-d256-w-cashflow.mp3"
+    },
+    {
+     "word": "orders",
+     "mark": "orders",
+     "ipa": "/ˈɔːdəz/",
+     "def": "requests from customers to buy goods",
+     "audio": "b1-d256-w-orders.mp3"
+    },
+    {
+     "word": "redundancy",
+     "mark": "redundancy",
+     "ipa": "/rɪˈdʌndənsi/",
+     "def": "losing a job because the work is no longer needed",
+     "audio": "b1-d256-w-redundancy.mp3"
+    },
+    {
+     "word": "reserve",
+     "mark": "reserve",
+     "ipa": "/rɪˈzɜːv/",
+     "def": "money kept for a difficult time",
+     "audio": "b1-d256-w-reserve.mp3"
+    },
+    {
+     "word": "lean",
+     "mark": "lean",
+     "ipa": "/liːn/",
+     "def": "using as little money as possible",
+     "audio": "b1-d256-w-lean.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the workshop make?",
+     "options": [
+      "Kitchen doors",
+      "Cars",
+      "Shoes",
+      "Bread"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was the real problem in June?",
+     "options": [
+      "Too few orders",
+      "Bad quality",
+      "High rent",
+      "Cashflow, not profit"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the owner do first?",
+     "options": [
+      "Closed the workshop",
+      "Sold the machines",
+      "Cut his own salary to nothing",
+      "Borrowed from the bank"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Where did the reserve come from?",
+     "options": [
+      "A bank loan",
+      "Small jobs for small customers",
+      "The big customer",
+      "The government"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is a \"downturn\"?",
+     "options": [
+      "A period when business gets worse",
+      "A kind of order",
+      "A lower salary",
+      "A new customer"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 306
+  },
+  {
+   "id": "b1-d257",
+   "day": 257,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Rich and the Reliable",
+   "titleAr": "الغني واللي بيتعتمد عليه",
+   "canDo": "تتكلم عن الفرق بين الغني واللي بيعتمد عليه.",
+   "audio": "b1-d257-story.mp3",
+   "passage": "There is a man in our street who is not rich, and everybody borrows from him.\n\nHe is a *dependable* man. If he says nine o'clock, he is there at five to nine. If he says he will bring the van on Thursday, the van is there on Thursday, and if it is not, he telephones on Wednesday to say why. That is the whole of his *wealth*, as far as the street is concerned, and it is worth more than money, because money can be counted and this cannot.\n\nHis brother is the rich one. He has a shop and a car and a *standing* in the neighbourhood that he mentions in every conversation. He is *generous* when he is in a good mood, and the street knows it, and the street is careful with him. Nobody asks him for a loan on a bad day. Nobody asks him for anything that has to be repaid on time.\n\nThe man who is *stingy* with his time is trusted with everything. The man who is generous with his money is trusted with nothing important.\n\nI used to think this was unfair. Then I understood that what people are really measuring is not kindness, it is *predictability*, and predictability is a form of insurance. A person who is always late is expensive, even when he is charming. A person who is exactly on time can be planned around, and anything you can plan around can be used, and anything you can use becomes valuable.\n\nMy grandmother gave each of her grandchildren a small monthly *allowance* when we were students, and she gave it on the first Friday, always, for four years. I remember the amount exactly, and I remember that none of us ever worried about it. That is what a reliable person does: he removes worry, and worry has a price, and the price is usually higher than the money.",
+   "vocab": [
+    {
+     "word": "dependable",
+     "mark": "dependable",
+     "ipa": "/dɪˈpendəbl/",
+     "def": "able to be trusted to do what is promised",
+     "audio": "b1-d257-w-dependable.mp3"
+    },
+    {
+     "word": "wealth",
+     "mark": "wealth",
+     "ipa": "/welθ/",
+     "def": "a large amount of money or valuable things",
+     "audio": "b1-d257-w-wealth.mp3"
+    },
+    {
+     "word": "standing",
+     "mark": "standing",
+     "ipa": "/ˈstændɪŋ/",
+     "def": "the respect people have for you",
+     "audio": "b1-d257-w-standing.mp3"
+    },
+    {
+     "word": "generous",
+     "mark": "generous",
+     "ipa": "/ˈdʒenərəs/",
+     "def": "happy to give money or help",
+     "audio": "b1-d257-w-generous.mp3"
+    },
+    {
+     "word": "stingy",
+     "mark": "stingy",
+     "ipa": "/ˈstɪndʒi/",
+     "def": "not willing to give or spend",
+     "audio": "b1-d257-w-stingy.mp3"
+    },
+    {
+     "word": "allowance",
+     "mark": "allowance",
+     "ipa": "/əˈlaʊəns/",
+     "def": "a small regular amount of money given to somebody",
+     "audio": "b1-d257-w-allowance.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Who does everybody borrow from?",
+     "options": [
+      "The rich brother",
+      "The man who is dependable",
+      "The shopkeeper",
+      "The grandmother"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What happens if the dependable man cannot come?",
+     "options": [
+      "He telephones the day before",
+      "He says nothing",
+      "He sends his brother",
+      "He pays a fine"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why is the street careful with the rich brother?",
+     "options": [
+      "He charges interest",
+      "He is never at home",
+      "He is stingy",
+      "He is only generous in a good mood"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What are people really measuring?",
+     "options": [
+      "Kindness",
+      "Money",
+      "Predictability",
+      "Family"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"stingy\" mean?",
+     "options": [
+      "Very rich",
+      "Not willing to give or spend",
+      "Always late",
+      "Very kind"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 320
+  },
+  {
+   "id": "b1-d258",
+   "day": 258,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "A Wage and Its Value",
+   "titleAr": "الأجر وقيمته",
+   "canDo": "تشرح العلاقة بين الأجر والأسعار.",
+   "audio": "b1-d258-story.mp3",
+   "passage": "A *wage* is a number, and a number tells you nothing until you ask what it buys.\n\nMy first salary was two thousand pounds, and I thought I was comfortable. My *employer* thought so too, and he said so every time I asked for more. Then I moved to a flat of my own, and I discovered that the *gap* between a salary and a life is not the rent. It is the *groceries*, and the *transport*, and the small things that arrive without a bill.\n\nSo I did what my mother told me to do, which is to write down what a month costs and compare it to what a month pays. I wrote it on paper, and I did not enjoy it. The number that came out was not the number I expected.\n\nThe strange part is that the wage did not change for three years, and every year it bought less. Nobody stole anything. The employer was not cruel; he was also paying more for the flour in his own kitchen. The only people who did well in those three years were the *thrifty* ones, and I do not mean the ones who never spent. I mean the ones who knew, to the pound, what they were spending, and could move a hundred pounds from one line to another without a crisis.\n\nNow I understand the sentence that older people say and young people hate: it is not how much you earn, it is how much is left. That is not a moral lesson about saving. It is a description of what a wage actually is: a *value* that changes every month while the number stays the same, and you are the only person in the room who can see both numbers at once, the one on the contract and the one in the kitchen.",
+   "vocab": [
+    {
+     "word": "wage",
+     "mark": "wage",
+     "ipa": "/weɪdʒ/",
+     "def": "the money paid for work, usually weekly",
+     "audio": "b1-d258-w-wage.mp3"
+    },
+    {
+     "word": "employer",
+     "mark": "employer",
+     "ipa": "/ɪmˈplɔɪə(r)/",
+     "def": "the person or company that pays you to work",
+     "audio": "b1-d258-w-employer.mp3"
+    },
+    {
+     "word": "gap",
+     "mark": "gap",
+     "ipa": "/ɡæp/",
+     "def": "the space or difference between two things",
+     "audio": "b1-d258-w-gap.mp3"
+    },
+    {
+     "word": "groceries",
+     "mark": "groceries",
+     "ipa": "/ˈɡrəʊsəriz/",
+     "def": "food and small things bought for the home",
+     "audio": "b1-d258-w-groceries.mp3"
+    },
+    {
+     "word": "transport",
+     "mark": "transport",
+     "ipa": "/ˈtrænspɔːt/",
+     "def": "the way people travel from place to place",
+     "audio": "b1-d258-w-transport.mp3"
+    },
+    {
+     "word": "thrifty",
+     "mark": "thrifty",
+     "ipa": "/ˈθrɪfti/",
+     "def": "careful with money",
+     "audio": "b1-d258-w-thrifty.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What was the writer's first salary?",
+     "options": [
+      "Twenty thousand",
+      "Five hundred",
+      "Two thousand pounds",
+      "Four thousand"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is the real gap between salary and life?",
+     "options": [
+      "The rent",
+      "Groceries and small things",
+      "The taxes",
+      "The transport card"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did the employer refuse more money?",
+     "options": [
+      "He also had rising costs",
+      "He disliked the writer",
+      "The company was closed",
+      "The law did not allow it"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who did well in those three years?",
+     "options": [
+      "The ones who earned most",
+      "The ones who moved flat",
+      "The employer",
+      "The thrifty ones"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"thrifty\" mean?",
+     "options": [
+      "Rich",
+      "Never spending anything",
+      "Careful with money",
+      "Generous"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 308
+  },
+  {
+   "id": "b1-d259",
+   "day": 259,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Year of Two Prices",
+   "titleAr": "سنة السعرين",
+   "canDo": "تحكي سنة بقى فيها سعرين لنفس الحاجة.",
+   "audio": "b1-d259-story.mp3",
+   "passage": "In 1992 there were two prices for sugar in this country, and everybody knew it, and everybody used the wrong word for the right thing.\n\nThe first price was the official one, printed on a paper and fixed by the ministry. You could buy at that price if you had a *coupon*, and the coupon was issued to the family, and the family was registered at a shop, and the shop had a book, and the book had your name in it.\n\nThe second price was the one on the street, and it was higher, and it was honest. It was higher because the sugar had been *smuggled* across a border or bought from a man who had *hoarded* it in a dry room since the summer, and the man with the dry room had taken a risk that the ministry had not.\n\nFor a few months there were two systems running side by side, *parallel* to each other, and every family lived in both. You used your coupon for what the coupon covered, and you bought the rest at the higher price, and you did not discuss it with anybody official.\n\nThe word people used was corruption. The word I would use now is that a fixed price with too little supply is not a price, it is a queue, and the queue always grows a second queue beside it. When the state let the price rise in the autumn, the two prices became one within a month, and the *hidden* cost that families had been paying for a year became a *tag* that everybody could read, and there was a great deal of complaining, and the sugar was on the shelf.\n\nI am not saying the second price was good. It was expensive and it was unfair to people with less. I am saying that a price that nobody is allowed to change does not disappear. It goes somewhere else, and it takes a year to find it.",
+   "vocab": [
+    {
+     "word": "coupon",
+     "mark": "coupon",
+     "ipa": "/ˈkuːpɒn/",
+     "def": "a paper that lets you buy something at a fixed price",
+     "audio": "b1-d259-w-coupon.mp3"
+    },
+    {
+     "word": "smuggled",
+     "mark": "smuggled",
+     "ipa": "/ˈsmʌɡld/",
+     "def": "brought into a country secretly and illegally",
+     "audio": "b1-d259-w-smuggled.mp3"
+    },
+    {
+     "word": "hoarded",
+     "mark": "hoarded",
+     "ipa": "/ˈhɔːdɪd/",
+     "def": "kept a large supply hidden for later",
+     "audio": "b1-d259-w-hoarded.mp3"
+    },
+    {
+     "word": "parallel",
+     "mark": "parallel",
+     "ipa": "/ˈpærəlel/",
+     "def": "happening at the same time as another system",
+     "audio": "b1-d259-w-parallel.mp3"
+    },
+    {
+     "word": "hidden",
+     "mark": "hidden",
+     "ipa": "/ˈhɪdn/",
+     "def": "not able to be seen or known",
+     "audio": "b1-d259-w-hidden.mp3"
+    },
+    {
+     "word": "tag",
+     "mark": "tag",
+     "ipa": "/tæɡ/",
+     "def": "a small label showing the price",
+     "audio": "b1-d259-w-tag.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many prices for sugar were there in 1992?",
+     "options": [
+      "One",
+      "Three",
+      "None",
+      "Two"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did you need to buy at the official price?",
+     "options": [
+      "A passport",
+      "A licence",
+      "A coupon",
+      "A bank card"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why was the street price higher?",
+     "options": [
+      "The sugar was better",
+      "The man with the stock had taken a risk",
+      "The shop was far",
+      "The ministry added a fee"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What happened when the state let the price rise?",
+     "options": [
+      "The two prices became one",
+      "Sugar disappeared",
+      "The coupons doubled",
+      "Nothing changed"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"hoarded\" mean?",
+     "options": [
+      "Sold cheaply",
+      "Given away",
+      "Bought from a shop",
+      "Kept a large supply hidden for later"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 329
+  },
+  {
+   "id": "b1-d260",
+   "day": 260,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Village That Shared One Tractor",
+   "titleAr": "القرية اللي اتشاركت تراكتور",
+   "canDo": "تحلل تكلفة مشتركة وتشرح فايدتها.",
+   "audio": "b1-d260-story.mp3",
+   "passage": "A *tractor* costs more than any single family in the village can pay, and every family needs one for about eleven days a year.\n\nThat sentence is the whole problem, and the solution took them four years to agree on. Eleven days a year is not enough to justify a machine. Forty families times eleven days is four hundred and forty days, which is more than a year, which means one machine is not enough either, and two machines would be idle for half the season.\n\nThe first attempt was a rich man's tractor, *hired* by the day. It worked, and it was expensive, and the man who owned it decided the order of the days, and the order of the days decided whose crop was late.\n\nThe second attempt was a *committee* of seven men and a schedule on the wall of the mosque. The *schedule* was fair. It was also wrong within a week, because the weather does not read schedules, and a field that is ready on Tuesday cannot wait until Friday.\n\nThe third attempt is the one that lasted. The families bought the machine together, and they hired one man to drive it, and they paid him a fixed wage rather than a fee per field, so that he had no reason to prefer one family over another. Then they made one rule that sounds small and is not: if the machine *breaks down*, the repair is paid from a shared box before anybody is paid anything, and the *parts* are ordered by the driver, not by the committee.\n\nThe lesson is not that sharing is beautiful. The lesson is that a shared thing needs a rule for the bad day, not only for the good day, because the good day takes care of itself. Every *breakdown* they survived made the arrangement stronger, and the arrangement is now twelve years old, and the tractor is the third one.",
+   "vocab": [
+    {
+     "word": "tractor",
+     "mark": "tractor",
+     "ipa": "/ˈtræktə(r)/",
+     "def": "a farm machine that pulls heavy equipment",
+     "audio": "b1-d260-w-tractor.mp3"
+    },
+    {
+     "word": "hired",
+     "mark": "hired",
+     "ipa": "/ˈhaɪəd/",
+     "def": "paid to be used for a short time",
+     "audio": "b1-d260-w-hired.mp3"
+    },
+    {
+     "word": "committee",
+     "mark": "committee",
+     "ipa": "/kəˈmɪti/",
+     "def": "a small group chosen to decide something",
+     "audio": "b1-d260-w-committee.mp3"
+    },
+    {
+     "word": "schedule",
+     "mark": "schedule",
+     "ipa": "/ˈʃedjuːl/",
+     "def": "a plan of times for doing things",
+     "audio": "b1-d260-w-schedule.mp3"
+    },
+    {
+     "word": "breaks down",
+     "mark": "breaks down",
+     "ipa": "/ˌbreɪks ˈdaʊn/",
+     "def": "stops working because of a fault",
+     "audio": "b1-d260-w-breaks-down.mp3"
+    },
+    {
+     "word": "parts",
+     "mark": "parts",
+     "ipa": "/pɑːts/",
+     "def": "pieces used to repair a machine",
+     "audio": "b1-d260-w-parts.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many days a year does a family need a tractor?",
+     "options": [
+      "About eleven",
+      "About forty",
+      "About two",
+      "Every day"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was wrong with the rich man's tractor?",
+     "options": [
+      "It was too small",
+      "It was too old",
+      "He refused to hire it",
+      "He decided the order of the days"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why did the schedule fail?",
+     "options": [
+      "The committee argued",
+      "The driver was late",
+      "The weather does not read schedules",
+      "The mosque closed"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Which rule made the arrangement last?",
+     "options": [
+      "Each family pays per field",
+      "Repairs are paid from a shared box first",
+      "The committee orders the parts",
+      "The driver is paid per day"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"hired\" mean?",
+     "options": [
+      "Paid to be used for a short time",
+      "Bought completely",
+      "Borrowed for free",
+      "Given as a gift"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 322
   }
  ]
 }
