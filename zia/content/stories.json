@@ -20287,20 +20287,19 @@
    "day": 179,
    "level": "A2",
    "audience": "ما قبل المتوسط",
-   "theme": "الشغل",
    "theme_key": "business",
    "title": "The Interview at the Warehouse",
    "titleAr": "المقابلة في المخزن",
-   "audio": "a2-d179-story-rw3-us.mp3",
+   "audio": "a2-d179-story-fx6-us.mp3",
    "canDo": "تحضر لمقابلة شغل وتجاوب على الأسئلة الصعبة.",
-   "passage": "The factory closed in 2011. Samir worked there nine years. After that he drove a truck, and then he did not.\n\nIn 2019 he saw an *advert* for a warehouse job on a wall near the market. He called the number. They asked him to come on Sunday with his *resume*.\n\nSamir did not have a resume. His cousin helped him write one page: where he worked, what he drove, what he could carry. He also put his old manager's name as a *reference*.\n\nOn Sunday there were nine *candidates*. Most were twenty-five. Samir was forty-six.\n\nThe manager asked, \"Why should I hire you and not one of them?\"\n\nSamir did not say he was a hard worker. Everybody says that. He said, \"I drove for seven years and I never had an accident. I can load a truck so nothing breaks. And I have a forklift certificate in my bag.\"\n\nThe manager asked a harder question. \"You are older. Can you work nights?\"\n\n\"I worked nights for nine years at the factory,\" Samir said. \"I can start on Sunday.\"\n\nThe manager put him on the *shortlist* that afternoon. The job had a three-month *probation*. Samir passed it in two.\n\nHe told me the interview was not about being the best. It was about having proof in his bag.",
+   "passage": "The factory closed in 2011. Samir worked there nine years. After that he drove a truck, and then he did not.\n\nIn 2019 he saw an *ad* for a warehouse job on a wall near the market. He called the number. They asked him to come on Sunday with his *resume*.\n\nSamir did not have a resume. His cousin helped him write one page: where he worked, what he drove, what he could carry. He also put his old manager's name as a *reference*.\n\nOn Sunday there were nine *candidates*. Most were twenty-five. Samir was forty-six.\n\nThe manager asked, \"Why should I hire you and not one of them?\"\n\nSamir did not say he was a hard worker. Everybody says that. He said, \"I drove for seven years and I never had an accident. I can load a truck so nothing breaks. And I have a forklift certificate in my bag.\"\n\nThe manager asked a harder question. \"You are older. Can you work nights?\"\n\n\"I worked nights for nine years at the factory,\" Samir said. \"I can start on Sunday.\"\n\nThe manager put him on the *shortlist* that afternoon. The job had a three-month *probation*. Samir passed it in two.\n\nHe told me the interview was not about being the best. It was about having proof in his bag.",
    "vocab": [
     {
-     "word": "advert",
-     "mark": "advert",
-     "ipa": "/ˈædvɜːrt/",
+     "word": "ad",
+     "mark": "ad",
+     "ipa": "/æd/",
      "def": "a short notice that a job or a thing is available",
-     "audio": "a2-d179-w-advert-rw3-us.mp3"
+     "audio": "a2-d179-w-ad-fx6-us.mp3"
     },
     {
      "word": "resume",
@@ -20340,7 +20339,7 @@
    ],
    "quiz": [
     {
-     "q": "Where did Samir see the advert?",
+     "q": "Where did Samir see the ad?",
      "options": [
       "On a wall near the market",
       "In a newspaper",
@@ -20390,7 +20389,8 @@
      "answer": 0
     }
    ],
-   "words": 219
+   "words": 219,
+   "theme": "الشغل"
   },
   {
    "id": "a2-d180",
@@ -27657,13 +27657,12 @@
    "day": 246,
    "level": "B1",
    "audience": "متوسط",
-   "theme": "الفلوس",
    "theme_key": "economics",
    "title": "Two Columns on a Sheet of Paper",
    "titleAr": "عمودين على ورقة",
    "canDo": "تعمل ميزانية شهرية على ورقة وتقرر إيه اللي يتقص.",
-   "audio": "b1-d246-story-rw3-us.mp3",
-   "passage": "When the prices started to climb, Doaa and her husband did what most people do: they worried in the kitchen, at night, in low voices. Worrying is free and it changes nothing.\n\nIn February she put a sheet of paper on the table and drew a line down the middle. On the left she wrote what comes in. On the right she wrote what goes out, and she wrote every line, not just the big ones.\n\nWhen she finished, the right column was bigger than the left by about four hundred pounds. That is the *shortfall*, and it is the number most families never write down, because writing it down makes it real.\n\nHer husband did not believe it. They did it again together, out loud, line by line, and it came out the same.\n\nThen came the part that is harder than arithmetic: they had to *allocate*. Not cut everything, because a budget that makes life miserable is a budget you *abandon* in three weeks. They *split* the month into three groups: bills that cannot move, food and transport, and everything else. The last group is what banks call *discretionary* spending, and that is where the saving is hiding.\n\nThey kept three things exactly as they were, and they found eleven small things to change. One of them was a *refund* they had never claimed on the internet bill. Another was a subscription nobody used. The eleven changes saved about five hundred pounds a month, which is more than the shortfall.\n\nThen they did the thing no app does. They agreed to put one goal first, not ten. The goal was a used car, and the money for it went into a separate envelope on payday, before anything else was paid.\n\nBy April they had a *surplus* for the first time in two years, and they put it in the envelope with the car money.\n\nDoaa still has the paper. She says the number was not the lesson. The lesson was that a budget is a list of what you decided to protect.",
+   "audio": "b1-d246-story-fx6-us.mp3",
+   "passage": "When the prices started to climb, Doaa and her husband did what most people do: they worried in the kitchen, at night, in low voices. Worrying is free and it changes nothing.\n\nIn February she put a sheet of paper on the table and drew a line down the middle. On the left she wrote what comes in. On the right she wrote every line that goes out, not just the big ones.\n\nWhen she finished, the right column was bigger than the left by about four hundred pounds. That is the *shortfall*, the number most families never write down, because writing it down makes it real.\n\nHer husband did not believe it. They did it again together and it came out the same.\n\nThen came the part that is harder than arithmetic: they had to *allocate*. Not cut everything, because a budget that makes life miserable is a budget you *abandon* in three weeks. They *categorized* the month into three groups: bills that cannot move, food and transport, and everything else. The last group is what banks call *discretionary* spending, and that is where the saving is hiding.\n\nThey kept three things as they were and found eleven small things to change. One of them was a *refund* they had never claimed on the internet bill. Another was a subscription nobody used. The eleven changes saved about three hundred pounds a month, which still left a hundred missing. That hundred is why they kept going: in March they cut the internet plan one level and bought bread from the bakery, worth a hundred and twenty between them.\n\nThen they agreed to put one goal first, not ten. The goal was a used car, and its money went into a separate envelope on payday, before anything else was paid.\n\nBy April they had a *surplus* for the first time in two years, and it went into the car envelope.\n\nDoaa still has the paper. She says the number was not the lesson. The lesson was that a budget is a list of what you decided to protect.",
    "vocab": [
     {
      "word": "shortfall",
@@ -27694,11 +27693,11 @@
      "audio": "b1-d246-w-surplus-rw3-us.mp3"
     },
     {
-     "word": "split",
-     "mark": "split",
-     "ipa": "/splɪt/",
-     "def": "to divide something into parts",
-     "audio": "b1-d246-w-split-rw3-rw3-us.mp3"
+     "word": "categorize",
+     "mark": "categorized",
+     "ipa": "/ˈkætəɡəraɪz/",
+     "def": "to put things into groups by type",
+     "audio": "b1-d246-w-categorize-fx6-us.mp3"
     },
     {
      "word": "abandon",
@@ -27732,7 +27731,7 @@
     {
      "q": "What was one of the eleven changes?",
      "options": [
-      "Claiming a rebate on the internet bill",
+      "Claiming a refund they had never asked for",
       "Selling the car",
       "Stopping the school bus",
       "Moving house"
@@ -27740,11 +27739,11 @@
      "answer": 0
     },
     {
-     "q": "What did they prioritize?",
+     "q": "What did they agree to put first?",
      "options": [
       "One goal: a used car",
       "Ten different goals",
-      "A holiday",
+      "A vacation",
       "Nothing"
      ],
      "answer": 0
@@ -27755,12 +27754,13 @@
       "The amount by which money is less than you need",
       "The money left at the end",
       "A bill you forgot",
-      "A kind of rebate"
+      "An extra payment"
      ],
      "answer": 0
     }
    ],
-   "words": 344
+   "words": 347,
+   "theme": "الفلوس"
   },
   {
    "id": "b1-d247",
@@ -27987,13 +27987,12 @@
    "day": 249,
    "level": "B1",
    "audience": "متوسط",
-   "theme": "الشغل",
    "theme_key": "business",
    "title": "The Raise She Asked For",
    "titleAr": "الزيادة اللي طلبتها",
-   "audio": "b1-d249-story-rw4-us.mp3",
+   "audio": "b1-d249-story-fx6-us.mp3",
    "canDo": "تطلب زيادة في المرتب بورق وأرقام في مراجعة الأداء.",
-   "passage": "In her *appraisal* meeting, Hala's manager said the same sentence he said every year: \"You are doing well, keep going.\"\n\nLast year she had said thank you and left. This year she had a folder.\n\nShe did not start with money. She started with *merit*. \"In the last twelve months I closed three of the four biggest accounts in the region. I trained two new people. And I took over the reports when Ahmed left, for four months, with no extra pay.\"\n\nThen she put a page on the table. It was *documented*: dates, numbers, and one line for each *achievement*, in order. Nothing emotional. Nothing about her rent.\n\n\"I looked at the *pay grade* for this role,\" she said. \"I am at the bottom of it. I would like to be moved to the middle, and I would like a date for that.\"\n\nHer manager looked at the page for a long time. Then he said something honest. \"I cannot do it this month. I can do it in April, and I can put it in writing today.\"\n\nHala said yes, and asked him to write the date in the notes of the meeting.\n\nTwo weeks later he offered less than they had agreed. She did not argue about fairness. She sent one email with the sentence from the meeting and asked a simple question: \"Is this a change of plan?\"\n\nThe money came in April.\n\nShe also kept a copy of the page. The next year, when the same manager said \"you are doing well, keep going,\" she opened the folder and added four lines to it before the meeting started. She says the page is now two pages, and it does the talking for her.\n\nShe told me the *counteroffer* was not the hard part. \"The hard part,\" she said, \"was writing down what I did. When you see it on one page, you stop feeling like you are asking for a favor.\"",
+   "passage": "In her *appraisal* meeting, Hala's manager said the same sentence he said every year: \"You are doing well, keep going.\"\n\nLast year she had said thank you and left. This year she had a folder.\n\nShe did not start with money. She started with *merit*. \"In the last twelve months I closed three of the four biggest accounts in the region. I trained two new people. And I took over the reports when Ahmed left and did his work for four months with no extra pay.\"\n\nThen she put a page on the table. It was *documented*: dates, numbers, and one line for each *achievement*, in order. Nothing emotional. Nothing about her rent.\n\n\"I looked at the *pay grade* for this role,\" she said. \"I am at the bottom of it. I would like to be moved to the middle, and I would like a date for that.\"\n\nHer manager looked at the page for a long time. Then he said something honest. \"I cannot do it this month. I can do it in April, and I can put it in writing today.\"\n\nHala said yes, and asked him to write the date in the notes of the meeting.\n\nTwo weeks later he offered less than they had agreed. She did not argue about fairness. She sent one email with the sentence from the meeting and asked a simple question: \"Is this a change of plan?\"\n\nThe money came in April.\n\nShe also kept a copy of the page. The next year, when the same manager said \"you are doing well, keep going,\" she opened the folder and added four lines to it before the meeting started. She says the page is now two pages, and it does the talking for her.\n\nShe told me the *counteroffer* was not the hard part. \"The hard part,\" she said, \"was writing down what I did. When you see it on one page, you stop feeling like you are asking for a favor.\"",
    "vocab": [
     {
      "word": "appraisal",
@@ -28055,7 +28054,7 @@
       "To move to the middle of the pay grade",
       "The top of the pay grade",
       "A new job",
-      "More holiday"
+      "More vacation"
      ],
      "answer": 0
     },
@@ -28090,27 +28089,20 @@
      "answer": 0
     }
    ],
-   "words": 326
+   "words": 330,
+   "theme": "الشغل"
   },
   {
    "id": "b1-d250",
    "day": 250,
    "level": "B1",
    "audience": "متوسط",
-   "theme": "الحكومة والورق",
    "theme_key": "offices",
    "title": "The Office That Wanted One More Paper",
    "titleAr": "المكتب اللي عايز ورقة كمان",
-   "audio": "b1-d250-story-rw4-us.mp3",
-   "passage": "Fathy went to the licensing office to renew a permit. He had been there twice already, and twice he had been sent home for a different reason.\n\nThe first time, he did not have a *duplicate* of his ID. The second time, the man behind the glass said his *eligibility* had to be confirmed by another office, and the other office was closed on Wednesdays.\n\nThe third time, Fathy came prepared. He had a folder with everything, and on the front page he had written a list of what he was giving them, in order, with the number of copies.\n\n\"You need a *notarized* copy of the lease,\" the man said.\n\n\"It is here,\" Fathy said. \"Page four. Notarized on the ninth.\"\n\nThe man looked. Then he said the *processing time* was now twenty days, not ten, because of the system.\n\n\"Can you write that on the receipt?\" Fathy asked. \"The date you received it and the date it will be ready.\"\n\nThe man did not want to. Fathy did not move. \"If it is twenty days,\" he said, \"I need it in writing, so that nobody asks me why I am late.\"\n\nHe got the paper. He came back on the twentieth day, and the permit was there.\n\nHe also learned to arrive at nine, not at eleven. \"At nine the office is empty and the man behind the glass is still patient,\" he said. \"At eleven there are forty people and nobody is patient.\" He brings a book and a bottle of water, and he does not leave the house without checking the folder twice.\n\nLater he helped his brother do the same thing. He told him one rule: \"Never *resubmit* a paper without a receipt. And if they say no, ask them to *uphold* it in writing. Half the time, the writing changes the answer.\"",
+   "audio": "b1-d250-story-fx6-us.mp3",
+   "passage": "Fathy went to the licensing office to renew a permit that would *expire* at the end of the month. He had been there twice already, and twice he had been sent home for a different reason.\n\nThe first time, he did not have a second copy of his ID. The second time, the man behind the glass said his *eligibility* had to be confirmed by another office, and the other office was closed on Wednesdays.\n\nThe third time, Fathy came prepared. He had a folder with everything, and on the front page he had written a list of what he was giving them, in order, with the number of copies.\n\n\"You need a *notarized* copy of the lease,\" the man said.\n\n\"It is here,\" Fathy said. \"Page four. Notarized on the ninth.\"\n\nThe man looked. Then he said the *processing time* was now twenty days, not ten, because of the system.\n\n\"Can you write that on the receipt?\" Fathy asked. \"The date you received it and the date it will be ready.\"\n\nThe man did not want to. Fathy did not move. \"If it is twenty days,\" he said, \"I need it in writing, so that nobody asks me why I am late.\"\n\nHe got the paper. He came back on the twentieth day, and the permit was there.\n\nHe also learned to arrive at nine, not at eleven. \"At nine the office is empty and the man behind the glass is still patient,\" he said. \"At eleven there are forty people and nobody is patient.\" He brings a book and a bottle of water, and he does not leave the house without checking the folder twice.\n\nLater he helped his brother do the same thing. He told him one rule: \"Never *resubmit* a paper without a receipt. And if they say no, ask the *supervisor* to put the refusal in writing. Half the time, the writing changes the answer.\"",
    "vocab": [
-    {
-     "word": "duplicate",
-     "mark": "duplicate",
-     "ipa": "/ˈduːplɪkət/",
-     "def": "an exact copy of a document",
-     "audio": "b1-d250-w-duplicate-rw4-us.mp3"
-    },
     {
      "word": "eligibility",
      "mark": "eligibility",
@@ -28140,11 +28132,18 @@
      "audio": "b1-d250-w-resubmit-rw4-us.mp3"
     },
     {
-     "word": "uphold",
-     "mark": "uphold",
-     "ipa": "/ʌpˈhoʊld/",
-     "def": "to officially agree that a decision stands",
-     "audio": "b1-d250-w-uphold-rw4-us.mp3"
+     "word": "expire",
+     "mark": "expire",
+     "ipa": "/ɪkˈspaɪr/",
+     "def": "to reach the end of the time when it can be used",
+     "audio": "b1-d250-w-expire-fx6-us.mp3"
+    },
+    {
+     "word": "supervisor",
+     "mark": "supervisor",
+     "ipa": "/ˈsuːpərvaɪzər/",
+     "def": "the person in charge of the other staff",
+     "audio": "b1-d250-w-supervisor-fx6-us.mp3"
     }
    ],
    "quiz": [
@@ -28199,7 +28198,9 @@
      "answer": 0
     }
    ],
-   "words": 308
+   "canDo": "تروح مكتب حكومي ومعاك كل الورق المطلوب، وتاخد إيصال مكتوب فيه ميعاد الاستلام.",
+   "words": 320,
+   "theme": "الحكومة والورق"
   },
   {
    "id": "b1-d251",
@@ -28316,12 +28317,11 @@
    "day": 252,
    "level": "B1",
    "audience": "متوسط",
-   "theme": "الفلوس",
    "theme_key": "economics",
    "title": "The Used Car with Two Owners",
    "titleAr": "عربية مستعملة بمالكين",
-   "audio": "b1-d252-story-rw4-us.mp3",
-   "passage": "The car looked perfect. It was clean, it started on the first try, and the man wanted four hundred thousand pounds, which was eighty thousand less than the same model at the dealer.\n\nMona almost paid. Then she remembered the advice her uncle gave her: \"Never buy a car in the evening, and never buy the first one you see.\"\n\nShe came back in the morning with her cousin. They asked for the *service history*. The man said he did not have it, that the previous owner was a friend, and that the car had been \"looked after.\"\n\nSo they did three things.\n\nFirst, they looked at the *odometer* and compared it with the yearly inspection papers in the glove box. The *mileage* on the papers was 40,000 higher than the number on the dashboard.\n\nSecond, they took it for a *test drive* on a hill, with the windows down, and the cousin heard a sound from the front wheel.\n\nThird, they paid a mechanic four hundred pounds to look under it. He found a repaired frame and a leaking pump, and he said the car had been sold *as-is* twice, which is why the seller wanted cash and no paperwork.\n\nMona walked away. The man called her two days later and offered to take three hundred thousand. She said no.\n\nShe found another car three weeks later for four hundred and fifty thousand, with the full service history and a dealer who offered a *trade-in* on her old one.\n\nShe also learned to ask one question before the test drive: \"Why are you selling it?\" The answer is usually a story, and the story tells you what to check. The man with the four hundred thousand car said he was leaving the country. His papers said he had bought the car eight months earlier, from a dealer, for six.\n\nShe told me the four hundred thousand car would have cost her seven hundred thousand. \"The cheap car,\" she said, \"is the one you have not finished paying for.\"",
+   "audio": "b1-d252-story-fx6-us.mp3",
+   "passage": "The car looked perfect. It was clean, it started on the first try, and the man wanted four hundred thousand pounds, which was eighty thousand less than the same model at the dealer.\n\nMona almost paid. Then she remembered the advice her uncle gave her: \"Never buy a car in the evening, and never buy the first one you see.\"\n\nShe came back in the morning with her cousin. They asked for the *service history*. The man said he did not have it, that the previous owner was a friend, and that the car had been \"looked after.\"\n\nSo they did three things.\n\nFirst, they looked at the *odometer* and compared it with the yearly inspection papers in the glove box. The *mileage* on the papers was 40,000 higher than the number on the dashboard.\n\nSecond, they took it for a *test drive* on a hill, with the windows down, and the cousin heard a sound from the front wheel.\n\nThird, they paid a mechanic four hundred pounds to look under it. He found a repaired frame and a leaking pump, and he said the car had been sold *as-is* twice, which is why the seller wanted cash and no paperwork.\n\nMona walked away. The man called her two days later and offered to take three hundred thousand. She said no.\n\nShe found another car three weeks later for four hundred and fifty thousand, with the full service history and a dealer who offered a *trade-in* on her old one.\n\nShe also learned to ask one question before the test drive: \"Why are you selling it?\" The answer is usually a story, and the story tells you what to check. The man with the four hundred thousand car said he was leaving the country. His papers said he had bought the car eight months earlier, from a dealer, for six hundred thousand.\n\nShe told me the four hundred thousand car would have cost her seven hundred thousand. \"The cheap car,\" she said, \"is the one you have not finished paying for.\"",
    "vocab": [
     {
      "word": "service history",
@@ -28418,7 +28418,9 @@
      "answer": 0
     }
    ],
-   "words": 339
+   "canDo": "تفحص عربية مستعملة قبل ما تدفع: تاريخ الصيانة والعداد وفحص ميكانيكي.",
+   "words": 341,
+   "theme": "الفلوس"
   },
   {
    "id": "b1-d253",
@@ -28645,7 +28647,6 @@
    "day": 255,
    "level": "B1",
    "audience": "متوسط",
-   "theme": "السكن والجيران",
    "theme_key": "home",
    "title": "The Neighbor and the Noise",
    "titleAr": "الجار والصوت",
@@ -28683,9 +28684,9 @@
     {
      "word": "escalate",
      "mark": "escalated",
-     "ipa": "/ˈeskəleɪtɪd/",
-     "def": "made a problem bigger by involving authorities",
-     "audio": "b1-d255-w-escalate-rw4-us.mp3"
+     "ipa": "/ˈeskəleɪt/",
+     "def": "to make a problem bigger by involving authorities",
+     "audio": "b1-d255-w-escalate-fx6-us.mp3"
     },
     {
      "word": "mediation",
@@ -28747,7 +28748,9 @@
      "answer": 0
     }
    ],
-   "words": 333
+   "canDo": "تسجّل مواعيد الصوت وتشتكي لمشرف العمارة وتوصل لحل في اجتماع.",
+   "words": 333,
+   "theme": "السكن والجيران"
   },
   {
    "id": "b1-d256",
