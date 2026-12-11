@@ -54,7 +54,8 @@
   "batch-39-b2-d287-291",
   "batch-40-b2-d292-296",
   "batch-41-b2-d297-301",
-  "batch-42-b2-d302-306"
+  "batch-42-b2-d302-306",
+  "batch-43-b2-d307-311"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -38868,6 +38869,556 @@
     }
    ],
    "words": 490
+  },
+  {
+   "id": "b2-d307",
+   "day": 307,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "Competition on the Same Street",
+   "titleAr": "منافسة في نفس الشارع",
+   "canDo": "تناقش المنافسة في نفس الشارع.",
+   "audio": "b2-d307-story.mp3",
+   "passage": "When the second pharmacy opened forty metres from the first, everybody in the street had an opinion, and the opinions were mostly about the first one, which had been there for twenty-two years and was now, suddenly, in a fight.\n\nThe new shop opened with a *branding* campaign that cost more than the stock: green lights, a smiling girl at the door, and prices *undercut* by about fifteen percent on everything a family buys every week. That is a classic move and it works, and the first shop lost about a third of its traveller trade in four months.\n\nWhat the first shop did next is the interesting part. It did not lower its prices. It could not; its costs were higher and its owner was sixty-one and had no intention of working for nothing for two years to win a price war. Instead it did three things that had nothing to do with price.\n\nIt started delivering. Not by app, by telephone, to the buildings on the street, and the boy who delivered knew which floor the old woman lived on. It began keeping the medicines that people actually need at night. And it put a chair by the counter, which sounds like nothing and is the reason half the street still goes there.\n\n*Differentiate* is a word from a textbook, and the textbook version is about features. The real version is about the small thing your *rival* cannot copy without looking silly. A chair by the counter is not a feature. It is a relationship, and a chain cannot put a chair in a shop without writing a policy about the chair.\n\nThe *copycat* arrived within a year: the new shop put out two plastic chairs. It did not work, because the chairs were a decision, not a habit, and everybody could feel the difference.\n\nThere is a second thing the price war did, and it was not visible for a year. It made both shops worse. The first one stopped stocking the slow items because the cash was tied up in the things that sold, and the second one, having won the price argument, discovered that fifteen percent off everything is a business model that only works at three times the volume. By the second year the green lights were still on and the smiling girl had been replaced by a man who also ran the till, and the street had two pharmacies and fewer medicines than it had with one.\n\n*Advertising* buys attention and nothing else. What the first shop had was twenty-two years of people knowing what would happen when they walked in, and that is not for sale, and it is the only *undercut* that cannot be matched by somebody with more money.",
+   "vocab": [
+    {
+     "word": "branding",
+     "mark": "branding",
+     "ipa": "/ˈbrændɪŋ/",
+     "def": "the way a business presents its name and image",
+     "audio": "b2-d307-w-branding.mp3"
+    },
+    {
+     "word": "undercut",
+     "mark": "undercut",
+     "ipa": "/ˌʌndəˈkʌt/",
+     "def": "to sell more cheaply than a competitor",
+     "audio": "b2-d307-w-undercut.mp3"
+    },
+    {
+     "word": "differentiate",
+     "mark": "differentiate",
+     "ipa": "/ˌdɪfəˈrenʃieɪt/",
+     "def": "to make your product clearly different",
+     "audio": "b2-d307-w-differentiate.mp3"
+    },
+    {
+     "word": "rival",
+     "mark": "rival",
+     "ipa": "/ˈraɪvl/",
+     "def": "a person or business competing with you",
+     "audio": "b2-d307-w-rival.mp3"
+    },
+    {
+     "word": "copycat",
+     "mark": "copycat",
+     "ipa": "/ˈkɒpikæt/",
+     "def": "someone who copies what another person does",
+     "audio": "b2-d307-w-copycat.mp3"
+    },
+    {
+     "word": "advertising",
+     "mark": "advertising",
+     "ipa": "/ˈædvətaɪzɪŋ/",
+     "def": "paid public messages to sell something",
+     "audio": "b2-d307-w-advertising.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How far away did the second pharmacy open?",
+     "options": [
+      "Four hundred metres",
+      "Two streets",
+      "Next door",
+      "Forty metres"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "By how much did the new shop undercut prices?",
+     "options": [
+      "About half",
+      "About five percent",
+      "About fifteen percent",
+      "Nothing"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the first shop refuse to do?",
+     "options": [
+      "Deliver",
+      "Lower its prices",
+      "Open at night",
+      "Keep medicines"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did the plastic chairs not work for the new shop?",
+     "options": [
+      "The chairs were a decision, not a habit",
+      "They were the wrong colour",
+      "They were outside",
+      "They were too few"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"undercut\" mean?",
+     "options": [
+      "To raise prices",
+      "To copy a shop",
+      "To advertise heavily",
+      "To sell more cheaply than a competitor"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 462
+  },
+  {
+   "id": "b2-d308",
+   "day": 308,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Cost of Cutting Corners",
+   "titleAr": "تمن الاستسهال",
+   "canDo": "تحسب تمن الاستسهال والتوفير الغلط.",
+   "audio": "b2-d308-story.mp3",
+   "passage": "The builder saved four thousand pounds on *plumbing* and cost the family forty thousand, and it took three years for the bill to arrive.\n\nIt started as a sensible decision. The contract had a number for the pipes and a cheaper number for a different kind of pipe, and the cheaper one was not obviously wrong. It was thinner. It met a standard, and the standard was the old one, and the old one had been written for a different kind of *materials* and a different water pressure. Nobody lied. Somebody chose the cheaper number and moved on.\n\nThe leak began as a stain on a ceiling in the second winter. *Shoddy* work is rarely dramatic. It is a small thing that fails slowly, and the failing is invisible until it becomes structural, and by then you are not repairing a pipe, you are opening a wall.\n\n*Negligence* is the legal word, and it is a hard word to prove and an easy word to feel. The builder did not intend harm. He intended to win the job at a price the family would accept, and every trade he hired was told to work to the number, and the number was the problem. There is no villain in this story, which is exactly why it happens so often.\n\nThe *standards* exist because somebody, at some point, was cheated by exactly this, and the standard is the scar of an old argument. That is the part people forget when they call regulations stupid. A regulation is expensive because the failure it prevents is more expensive, and the failure is invisible in the year the regulation is written.\n\nThere is a second bill that nobody puts in the file, and it is the family's own time. Two years of telephone calls, three meetings with a lawyer, a court date that was postponed twice, and a mother who could not sleep in the room with the stain. All of that is real and none of it is claimable. The builder's four thousand pounds of saving was paid for by people who had already paid for the house, and the payment came out of evenings and weekends and a marriage that had a bad eighteen months.\n\nThe family spent two years arguing about who should pay. The builder had gone bankrupt in the meantime, which is the usual end of this story, because a man who wins work by being cheapest is always one bad month from closing. The *defect* was eventually fixed by a plumber who looked at the wall for twenty minutes and said the sentence that should be printed on every contract: you can pay me now, or you can pay me twice later, and later is always more.",
+   "vocab": [
+    {
+     "word": "plumbing",
+     "mark": "plumbing",
+     "ipa": "/ˈplʌmɪŋ/",
+     "def": "the pipes that carry water in a building",
+     "audio": "b2-d308-w-plumbing.mp3"
+    },
+    {
+     "word": "materials",
+     "mark": "materials",
+     "ipa": "/məˈtɪəriəlz/",
+     "def": "the things used to build or make something",
+     "audio": "b2-d308-w-materials.mp3"
+    },
+    {
+     "word": "shoddy",
+     "mark": "shoddy",
+     "ipa": "/ˈʃɒdi/",
+     "def": "badly made and not solid",
+     "audio": "b2-d308-w-shoddy.mp3"
+    },
+    {
+     "word": "negligence",
+     "mark": "negligence",
+     "ipa": "/ˈneɡlɪdʒəns/",
+     "def": "failure to take proper care",
+     "audio": "b2-d308-w-negligence.mp3"
+    },
+    {
+     "word": "standards",
+     "mark": "standards",
+     "ipa": "/ˈstændədz/",
+     "def": "official levels of quality that must be met",
+     "audio": "b2-d308-w-standards.mp3"
+    },
+    {
+     "word": "defect",
+     "mark": "defect",
+     "ipa": "/ˈdiːfekt/",
+     "def": "a fault in something made",
+     "audio": "b2-d308-w-defect.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much did the builder save on plumbing?",
+     "options": [
+      "Four thousand",
+      "Forty thousand",
+      "Four hundred",
+      "Ten thousand"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why was the cheaper pipe not obviously wrong?",
+     "options": [
+      "It was the same colour",
+      "It was thicker",
+      "It had a warranty",
+      "It met the old standard"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "When did the leak appear?",
+     "options": [
+      "Immediately",
+      "In the first summer",
+      "In the second winter",
+      "After ten years"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happened to the builder?",
+     "options": [
+      "He paid for everything",
+      "He went bankrupt",
+      "He moved abroad",
+      "He was arrested"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"defect\" mean?",
+     "options": [
+      "A fault in something made",
+      "A kind of pipe",
+      "A legal standard",
+      "A repair bill"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 458
+  },
+  {
+   "id": "b2-d309",
+   "day": 309,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Anatomy of Inflation",
+   "titleAr": "تشريح التضخم",
+   "canDo": "تشرح مكونات التضخم خطوة بخطوة.",
+   "audio": "b2-d309-story.mp3",
+   "passage": "Inflation is not one thing happening. It is four things happening at once, and they feed each other, and that is why it is so hard to stop.\n\nThe first is a *shock* to something people cannot avoid. Fuel, or bread, or the price of the *staple* that every kitchen in the country buys. When that price rises, it rises for everybody on the same day, and there is nothing anybody can do except pay.\n\nThe second is the *spiral* that starts when workers ask for more and employers give it and pass the cost on. This is not greed on either side. It is two people in the same building trying not to be the one who loses, and the losing happens in the middle, in the price of the thing they both buy.\n\nThe third is expectation, and it is the strangest of the four. If everybody believes prices will rise, everybody buys now, and the buying now pushes prices up, and the belief is proven true. That is why a central bank will say a sentence about the future and the sentence does real work. It is not a prediction. It is a small attempt to change what people will do next month.\n\nThe fourth is *core* inflation, which is a word economists use to sound calm. It means inflation with food and energy taken out, and it exists because those two things jump around and hide the trend. The trouble is that food and energy are the only two things a poor family actually spends money on, so the calm number and the family's number are not the same number, and the family knows it.\n\n*Purchasing* power is the thing that is really being measured. A wage that stays the same while prices rise by twenty percent is a wage cut of twenty percent, and nobody had to sign anything for it to happen, and nobody apologised. *Affordability* is not a percentage. It is a specific woman standing in a shop doing arithmetic and putting something back.\n\nThere is one more part of the anatomy that nobody explains, and it is the part that decides how long it lasts. Inflation ends when people stop expecting it, and people stop expecting it when they see a month that is the same as the last month. That is why the first good month matters more than the tenth. A government that announces success in the first good month and is wrong in the second has done more damage than one that says nothing, because the announcement is now part of the expectation, and expectation was the thing being managed.\n\nThe word overpriced is what people say, and it is not accurate. The bread is not overpriced. The money is worth less. That distinction matters, because a shopkeeper who is accused of greed is a man with his own flour bill, and a country that blames shopkeepers for inflation will spend a year being angry at the wrong people.",
+   "vocab": [
+    {
+     "word": "shock",
+     "mark": "shock",
+     "ipa": "/ʃɒk/",
+     "def": "a sudden event that has a strong effect",
+     "audio": "b2-d309-w-shock.mp3"
+    },
+    {
+     "word": "staple",
+     "mark": "staple",
+     "ipa": "/ˈsteɪpl/",
+     "def": "a basic food that people buy regularly",
+     "audio": "b2-d309-w-staple.mp3"
+    },
+    {
+     "word": "spiral",
+     "mark": "spiral",
+     "ipa": "/ˈspaɪrəl/",
+     "def": "a situation that keeps getting worse by itself",
+     "audio": "b2-d309-w-spiral.mp3"
+    },
+    {
+     "word": "core",
+     "mark": "core",
+     "ipa": "/kɔː(r)/",
+     "def": "the central part with the changeable parts removed",
+     "audio": "b2-d309-w-core.mp3"
+    },
+    {
+     "word": "purchasing",
+     "mark": "purchasing",
+     "ipa": "/ˈpɜːtʃəsɪŋ/",
+     "def": "buying something",
+     "audio": "b2-d309-w-purchasing.mp3"
+    },
+    {
+     "word": "affordability",
+     "mark": "affordability",
+     "ipa": "/əˌfɔːdəˈbɪləti/",
+     "def": "how easy something is for people to pay for",
+     "audio": "b2-d309-w-affordability.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many things does the writer say are happening at once?",
+     "options": [
+      "Two",
+      "Four",
+      "Three",
+      "Six"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What starts the spiral?",
+     "options": [
+      "Workers asking for more and employers passing on the cost",
+      "Shops raising prices",
+      "The government printing money",
+      "Farmers"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why does expectation matter?",
+     "options": [
+      "It changes the weather",
+      "It affects only the rich",
+      "It is not real",
+      "Belief makes people buy now, which raises prices"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What is core inflation?",
+     "options": [
+      "The lowest inflation of the year",
+      "Inflation in the capital city",
+      "Inflation with food and energy removed",
+      "The average of all prices"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"staple\" mean?",
+     "options": [
+      "A kind of shop",
+      "A basic food people buy regularly",
+      "A tax on food",
+      "A price index"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 500
+  },
+  {
+   "id": "b2-d310",
+   "day": 310,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Who Pays When the Currency Falls",
+   "titleAr": "مين بيتحمل تمن نزول العملة",
+   "canDo": "تحلل مين بيتحمل تمن نزول العملة.",
+   "audio": "b2-d310-story.mp3",
+   "passage": "When the currency falls, the newspaper says the country has become more competitive, and the man on the bus says nothing, because he is doing the arithmetic in his head.\n\nThe *importer* pays first. Everything he sells arrived on a ship and was paid for in another currency, and the price he paid last month is not the price he will pay next month, and he has a shop full of goods bought at the old rate and a decision to make about whether to sell them at the old price or the new one. Most of them choose something in between and feel dishonest about it, and they are not dishonest; they are translating.\n\nThe *exporter* is supposed to win, and sometimes does, and the winning takes a year. In the first months his costs are local and his revenue is foreign, so the arithmetic is in his favour. But his machines are imported, his *materials* are imported, and by the second year the advantage has been eaten by exactly the thing that created it.\n\nThe *pensioner* pays in a way nobody writes about. A pension fixed in local money, in a country where the medicine is imported, loses value quietly every month, and the loss never appears as a decision by anybody. There is no announcement. There is a woman at a pharmacy counter counting coins.\n\nA *remittance* is the other side of it. The man working abroad sends money home, and the same amount of foreign currency now becomes more local money, and for one year his family is better off, and the neighbourhood notices, and two more young men leave. That is the trap: the fall makes leaving more attractive at exactly the moment the country needs people to stay.\n\nThe *shock* is not the number in the newspaper. The shock is the month when a shop changes its price twice, and the *traveller* who comes back from abroad finds that the country he left is cheaper than the one he arrived in, and the two facts sit in the same sentence and do not fit.\n\nThere is one more group, and they are the ones who cannot move anything. A man with a small business and a loan in foreign currency watches the number every morning in a way that is not financial. He is not calculating profit. He is calculating how many months he has. The loan was taken in a currency he does not earn, and the gap between the two is now the whole of his life, and no newspaper will interview him, because he is not an economist and his story has no number in it that anybody can use.\n\nWhat I have learned is that a currency is not a scoreboard. It is a distribution: somebody gains, somebody loses, and the losing is usually quiet and the gaining is usually loud. A government that only listens to the loud part will be surprised in about eighteen months.",
+   "vocab": [
+    {
+     "word": "importer",
+     "mark": "importer",
+     "ipa": "/ɪmˈpɔːtə(r)/",
+     "def": "a person or company that buys goods from abroad",
+     "audio": "b2-d310-w-importer.mp3"
+    },
+    {
+     "word": "exporter",
+     "mark": "exporter",
+     "ipa": "/ɪkˈspɔːtə(r)/",
+     "def": "a person or company that sells goods abroad",
+     "audio": "b2-d310-w-exporter.mp3"
+    },
+    {
+     "word": "materials",
+     "mark": "materials",
+     "ipa": "/məˈtɪəriəlz/",
+     "def": "the things used to make goods",
+     "audio": "b2-d310-w-materials.mp3"
+    },
+    {
+     "word": "pensioner",
+     "mark": "pensioner",
+     "ipa": "/ˈpenʃənə(r)/",
+     "def": "a person who receives a pension",
+     "audio": "b2-d310-w-pensioner.mp3"
+    },
+    {
+     "word": "remittance",
+     "mark": "remittance",
+     "ipa": "/rɪˈmɪtns/",
+     "def": "money sent home by someone working abroad",
+     "audio": "b2-d310-w-remittance.mp3"
+    },
+    {
+     "word": "shock",
+     "mark": "shock",
+     "ipa": "/ʃɒk/",
+     "def": "a sudden event with a strong effect",
+     "audio": "b2-d310-w-shock.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Who pays first when the currency falls?",
+     "options": [
+      "The exporter",
+      "The pensioner",
+      "The importer",
+      "The government"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How long does the exporter's advantage last?",
+     "options": [
+      "Five years",
+      "About a year",
+      "A month",
+      "Forever"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How does the pensioner lose?",
+     "options": [
+      "Quietly, month by month",
+      "In one announcement",
+      "Through a tax rise",
+      "By losing savings"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the trap of remittances?",
+     "options": [
+      "The money is taxed",
+      "Banks refuse them",
+      "Families spend it",
+      "Leaving becomes more attractive"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is a \"remittance\"?",
+     "options": [
+      "A bank fee",
+      "A kind of pension",
+      "Money sent home by someone working abroad",
+      "A tax on imports"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 497
+  },
+  {
+   "id": "b2-d311",
+   "day": 311,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Subsidies and Their Shadows",
+   "titleAr": "الدعم وظلاله",
+   "canDo": "تناقش الدعم وآثاره الجانبية.",
+   "audio": "b2-d311-story.mp3",
+   "passage": "Every subsidy has a *shadow*, and the shadow is the thing that grows in the place where the price is not allowed to tell the truth.\n\nThe argument for a subsidy is simple and, in a poor country, unanswerable: bread must be cheap because people must eat. Nobody who has stood in that queue argues with the principle. The fiscal cost is real but it is also a choice a country can make, and many do, for decades.\n\nThe shadow is what happens next. When a price is fixed below the cost, somebody must decide who gets the difference, and that decision is made by a *rationing* system, and every rationing system is a set of rules that a determined person can bend. The bending is not always *corruption* in the way people mean. Often it is a *profiteer* with a lorry and a cousin, and often it is a shopkeeper who sells the good flour to a bakery at the market price because otherwise he cannot pay his own rent.\n\nThe *dependency* is the part that takes twenty years to see. A farmer who can sell wheat at a guaranteed price has no reason to improve the yield, and a baker who is paid the same for the same loaf has no reason to bake a better one, and after a generation you have a system where everybody is protected and nobody is good at anything.\n\nThe *deficit* arrives last and it arrives suddenly, because the number is small per family and enormous per country, and it grows with the population, and every government that has tried to touch it has discovered the same thing: the subsidy is not an economic instrument any more. It is a promise, and promises have their own budget.\n\nThere is a version that works, and it is boring and it is expensive. Give the money to the family and let the price float. It costs more in the first two years, it is harder to explain on television, and it does not create a class of people whose living depends on the bending. The countries that did this spent a decade being criticised and ended up with shops that had flour on the shelf and farmers who could name their own price. The countries that did not are still having the same argument, in the same month, every year, with the same sentences.\n\nWhat I would say to somebody designing one is not to abolish it. It is to design the exit at the same time as the entrance. A subsidy without a plan for the day it ends is not a policy. It is a loan from the future, taken out by people who will not be in the room when it is repaid, and the repayment is always made by the poorest, because they are the ones who cannot buy their way around a broken system.",
+   "vocab": [
+    {
+     "word": "shadow",
+     "mark": "shadow",
+     "ipa": "/ˈʃædəʊ/",
+     "def": "a dark area made by something blocking light",
+     "audio": "b2-d311-w-shadow.mp3"
+    },
+    {
+     "word": "rationing",
+     "mark": "rationing",
+     "ipa": "/ˈræʃənɪŋ/",
+     "def": "limiting how much each person can buy",
+     "audio": "b2-d311-w-rationing.mp3"
+    },
+    {
+     "word": "corruption",
+     "mark": "corruption",
+     "ipa": "/kəˈrʌpʃn/",
+     "def": "dishonest use of power for money",
+     "audio": "b2-d311-w-corruption.mp3"
+    },
+    {
+     "word": "profiteer",
+     "mark": "profiteer",
+     "ipa": "/ˌprɒfɪˈtɪə(r)/",
+     "def": "someone who makes unfair profit from a shortage",
+     "audio": "b2-d311-w-profiteer.mp3"
+    },
+    {
+     "word": "dependency",
+     "mark": "dependency",
+     "ipa": "/dɪˈpendənsi/",
+     "def": "the state of needing something in order to continue",
+     "audio": "b2-d311-w-dependency.mp3"
+    },
+    {
+     "word": "deficit",
+     "mark": "deficit",
+     "ipa": "/ˈdefɪsɪt/",
+     "def": "the amount by which spending is more than income",
+     "audio": "b2-d311-w-deficit.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the shadow of a subsidy?",
+     "options": [
+      "The tax that pays for it",
+      "The queue at the shop",
+      "The cost of bread",
+      "What grows where the price cannot tell the truth"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does a fixed price below cost require?",
+     "options": [
+      "A new tax",
+      "A foreign loan",
+      "A rationing system",
+      "A bigger harvest"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why does dependency take twenty years to see?",
+     "options": [
+      "The rules change slowly",
+      "Nobody has a reason to improve",
+      "People forget",
+      "Prices rise"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who pays when the deficit is repaid?",
+     "options": [
+      "The poorest",
+      "The government",
+      "The farmers",
+      "The importers"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"deficit\" mean?",
+     "options": [
+      "A kind of subsidy",
+      "A limit on buying",
+      "A promise to farmers",
+      "Spending more than income"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 485
   }
  ]
 }
