@@ -4232,13 +4232,13 @@
    "title": "The Suitcase Under the Bed",
    "titleAr": "الشنطة اللي تحت السرير",
    "canDo": "تتكلم عن حاجات محفوظة عندك وذكرياتها.",
-   "passage": "There is an old suitcase under my bed. I never use it, and I never *throw away* old things.\n\nInside there is a small wooden *box*. In the box: three *letters* from my grandfather, a bus ticket from 1998, and a *gift* from my first job, a cheap watch that does not work.\n\nEvery *memory* needs an object. The ticket is a journey to my uncle's village. The letters are my grandfather's handwriting, which I cannot copy. The watch is the first thing I bought with my own money.\n\nI *keep* these things because I am afraid to lose the days.\n\nMy wife says, \"This is rubbish. Throw it away.\"\n\n\"It is not rubbish,\" I say. \"It is my life in a box.\"\n\nShe looks at the watch. \"Does it work?\"\n\n\"No. But I do.\"",
+   "passage": "There is an old suitcase under my bed. I never use it, and I never *throw away* old things.\n\nInside there is a small wooden *box*. In the box: three *letters* from my grandfather, a bus ticket from 1998, and a *gift* from my first job, a cheap watch that does not work.\n\nEvery *memory* needs an object. The ticket is a journey to my uncle's village. The letters are my grandfather's handwriting, which I cannot copy. The watch is the first thing I bought with my own money.\n\nI *keep* these things because I am afraid to lose the days.\n\nMy wife says, \"This is trash. Throw it away.\"\n\n\"It is not trash,\" I say. \"It is my life in a box.\"\n\nShe looks at the watch. \"Does it work?\"\n\n\"No. But I do.\"",
    "vocab": [
     {
      "word": "throw away",
      "mark": "throw away",
      "ipa": "/ˌθroʊ əˈweɪ/",
-     "def": "to put something in the bin because you do not want it",
+     "def": "to put something in the trash because you do not want it",
      "audio": "a1-d35-w-throw-away.mp3"
     },
     {
@@ -4281,7 +4281,7 @@
     {
      "q": "Where is the suitcase?",
      "options": [
-      "In the wardrobe",
+      "In the closet",
       "On the balcony",
       "Under the bed",
       "At his mother's house"
@@ -4329,7 +4329,7 @@
      "answer": 2
     }
    ],
-   "audio": "a1-d35-story.mp3",
+   "audio": "a1-d35-story-rw36-us.mp3",
    "words": 135
   },
   {
@@ -4342,7 +4342,7 @@
    "title": "A New Address",
    "titleAr": "عنوان جديد",
    "canDo": "تقول عنوانك ورقم بيتك ودورك.",
-   "passage": "Last month I *moved* to a new flat. My *address* is number 14, Street 9, in the Roushdy *area* of Alexandria.\n\nThe *building* is yellow and it has five floors. I live on the third floor, flat 12. There is a pharmacy downstairs, so everybody knows the building.\n\n\"Where do you live now?\" my friend asks on the phone.\n\n\"Near the big mosque. Behind the pharmacy on Street 9. Number 14, third floor.\"\n\n\"Give me a *landmark*,\" he says. \"Numbers are no good in this city.\"\n\n\"OK. Next to the bakery with the green door.\"\n\n\"Now I know it,\" he says.\n\nAnd it is true. In this city, a *street* name is not enough. You need the bakery, the mosque, the tree on the corner. Then people find you.",
+   "passage": "Last month I *moved* to a new apartment. My *address* is number 14, Street 9, in the Roushdy *area* of Alexandria.\n\nThe *building* is yellow and it has five floors. I live on the third floor, apartment 12. There is a pharmacy downstairs, so everybody knows the building.\n\n\"Where do you live now?\" my friend asks on the phone.\n\n\"Near the big mosque. Behind the pharmacy on Street 9. Number 14, third floor.\"\n\n\"Give me a *landmark*,\" he says. \"Numbers are no good in this city.\"\n\n\"OK. Next to the bakery with the green door.\"\n\n\"Now I know it,\" he says.\n\nAnd it is true. In this city, a *street* name is not enough. You need the bakery, the mosque, the tree on the corner. Then people find you.",
    "vocab": [
     {
      "word": "move",
@@ -4369,7 +4369,7 @@
      "word": "building",
      "mark": "building",
      "ipa": "/ˈbɪldɪŋ/",
-     "def": "a place with walls and a roof, like a house or block of flats",
+     "def": "a place with walls and a roof, like a house or an apartment building",
      "audio": "a1-d41-w-building.mp3"
     },
     {
@@ -4389,7 +4389,7 @@
    ],
    "quiz": [
     {
-     "q": "What is the flat number?",
+     "q": "What is the apartment number?",
      "options": [
       "14",
       "9",
@@ -4439,7 +4439,7 @@
      "answer": 3
     }
    ],
-   "audio": "a1-d41-story.mp3",
+   "audio": "a1-d41-story-rw36-us.mp3",
    "words": 129
   },
   {
@@ -4449,11 +4449,11 @@
    "audience": "مبتدئ",
    "theme": "مكان جديد",
    "theme_key": "settling",
-   "title": "The First Night in the Flat",
+   "title": "The First Night in the Apartment",
    "titleAr": "أول ليلة في الشقة",
    "canDo": "تتكلم عن أول ليلة في مكان جديد.",
-   "audio": "a1-d42-story.mp3",
-   "passage": "The flat is *clean*, but it is empty. There is one *mattress* on the floor, a chair, and a *window* with no curtains. My bags are in the corner.\n\nOn the first night, the *noise* is different. In my old street, cars stopped at eleven. Here, a shop stays open, and somebody talks outside until two in the morning. I open the window and listen. I cannot sleep.\n\nAt three, the water stops. I try the tap twice. Nothing. I do not know who to call.\n\nIn the morning, the neighbor knocks. \"You are new,\" she says. \"The water comes at six. It is like this here.\"\n\n\"Can I *borrow* a bucket?\" I ask.\n\n\"Take two,\" she says. \"And tonight, close the window. The street is loud, but the window makes it worse.\"\n\nI *fix* the window with a small piece of wood. Then I sleep for ten hours.",
+   "audio": "a1-d42-story-rw36-us.mp3",
+   "passage": "The apartment is *clean*, but it is empty. There is one *mattress* on the floor, a chair, and a *window* with no curtains. My bags are in the corner.\n\nOn the first night, the *noise* is different. In my old street, cars stopped at eleven. Here, a shop stays open, and somebody talks outside until two in the morning. I open the window and listen. I cannot sleep.\n\nAt three, the water stops. I try the faucet twice. Nothing. I do not know who to call.\n\nIn the morning, the neighbor knocks. \"You are new,\" she says. \"The water comes at six. It is like this here.\"\n\n\"Can I *borrow* a bucket?\" I ask.\n\n\"Take two,\" she says. \"And tonight, close the window. The street is loud, but the window makes it worse.\"\n\nI *fix* the window with a small piece of wood. Then I sleep for ten hours.",
    "vocab": [
     {
      "word": "clean",
@@ -4500,7 +4500,7 @@
    ],
    "quiz": [
     {
-     "q": "What is in the flat on the first night?",
+     "q": "What is in the apartment on the first night?",
      "options": [
       "A bed and a sofa",
       "Nothing at all",
@@ -4562,7 +4562,7 @@
    "title": "Where Do I Buy Bread?",
    "titleAr": "أجيب العيش منين؟",
    "canDo": "تسأل وين تلاقي حاجة محتاجها.",
-   "passage": "On my second morning, I need bread. I stop a man near the *corner*.\n\n\"Excuse me. Where can I buy bread?\"\n\n\"There is a *bakery* on this street,\" he says. \"It is *open* from five in the morning. The bread is *fresh* and hot.\"\n\n\"And milk?\"\n\n\"The small shop next to it *sells* milk, eggs and cheese. It opens at seven.\"\n\nI find the bakery. A man with white flour on his hands gives me a *loaf* still warm. It costs five pounds. I buy two.\n\n\"You are new,\" he says. \"Where are you from?\"\n\n\"From Mansoura. I work near here now.\"\n\n\"Then come at five,\" he says. \"At five, the bread is better. At nine, everybody comes and you wait.\"\n\nI go home with warm bread and cold milk. The flat does not feel so empty.",
+   "passage": "On my second morning, I need bread. I stop a man near the *corner*.\n\n\"Excuse me. Where can I buy bread?\"\n\n\"There is a *bakery* on this street,\" he says. \"It is *open* from five in the morning. The bread is *fresh* and hot.\"\n\n\"And milk?\"\n\n\"The small shop next to it *sells* milk, eggs and cheese. It opens at seven.\"\n\nI find the bakery. A man with white flour on his hands gives me a *loaf* still warm. It costs five pounds. I buy two.\n\n\"You are new,\" he says. \"Where are you from?\"\n\n\"From Mansoura. I work near here now.\"\n\n\"Then come at five,\" he says. \"At five, the bread is better. At nine, everybody comes and you wait.\"\n\nI go home with warm bread and cold milk. The apartment does not feel so empty.",
    "vocab": [
     {
      "word": "corner",
@@ -4659,7 +4659,7 @@
      "answer": 3
     }
    ],
-   "audio": "a1-d43-story.mp3",
+   "audio": "a1-d43-story-rw36-us.mp3",
    "words": 137
   },
   {
@@ -4782,7 +4782,7 @@
    "title": "A Neighbor Says Hello",
    "titleAr": "الجار بيقول صباح الخير",
    "canDo": "تعرّف بنفسك لجارك وترد على التحية.",
-   "passage": "On Friday, the man from the flat next to mine knocks at my door. He carries a small plate of food.\n\n\"*Welcome*,\" he says. \"I am Abu Khaled. My wife made this for you.\"\n\nI take the plate and *introduce* myself. \"I am Sameh. I moved in last week.\"\n\n\"We know,\" he says, and he *waves* at the corridor. \"The whole floor knows. It is good. Nobody here is alone.\"\n\nHe asks about my work and my *family*. He is *polite* and not too curious, and when I say my wife is still in Mansoura, he nods and says nothing more.\n\n\"If you need anything, *knock*,\" he says. \"Number four. Any time, but not after ten. My wife sleeps early.\"\n\nI eat it that night: rice and meat. It is the best meal of my first week. In the morning I wash the plate and take it back.",
+   "passage": "On Friday, the man from the apartment next to mine knocks at my door. He carries a small plate of food.\n\n\"*Welcome*,\" he says. \"I am Abu Khaled. My wife made this for you.\"\n\nI take the plate and *introduce* myself. \"I am Sameh. I moved in last week.\"\n\n\"We know,\" he says, and he *waves* at the corridor. \"The whole floor knows. It is good. Nobody here is alone.\"\n\nHe asks about my work and my *family*. He is *polite* and not too curious, and when I say my wife is still in Mansoura, he nods and says nothing more.\n\n\"If you need anything, *knock*,\" he says. \"Number four. Any time, but not after ten. My wife sleeps early.\"\n\nI eat it that night: rice and meat. It is the best meal of my first week. In the morning I wash the plate and take it back.",
    "vocab": [
     {
      "word": "introduce",
@@ -4832,7 +4832,7 @@
      "q": "Who knocks at the door?",
      "options": [
       "The owner",
-      "A man from the next flat",
+      "A man from the next apartment",
       "The baker",
       "The police"
      ],
@@ -4852,8 +4852,8 @@
      "q": "Where is Sameh's wife?",
      "options": [
       "At work",
-      "In hospital",
-      "In the flat",
+      "In the hospital",
+      "In the apartment",
       "In Mansoura"
      ],
      "answer": 3
@@ -4879,7 +4879,7 @@
      "answer": 1
     }
    ],
-   "audio": "a1-d45-story.mp3",
+   "audio": "a1-d45-story-rw36-us.mp3",
    "words": 148
   },
   {
@@ -5332,7 +5332,7 @@
    "title": "My First Friend Here",
    "titleAr": "أول صاحب ليا هنا",
    "canDo": "تعرّف على حد جديد وتسأله عن نفسه.",
-   "passage": "I *meet* Tarek at the bakery. He is waiting for bread, and he sees my phone case with a football team on it.\n\n\"You like them?\" he asks.\n\n\"Since I was ten.\"\n\n\"Me too.\" He smiles. \"Where do you watch the matches?\"\n\n\"At home. Alone.\"\n\n\"That is sad,\" he says. \"Come on Friday. I have *coffee* and a good screen.\"\n\nOn Friday I go. He lives with his mother and his sister, and the flat is loud and warm. We watch the match, and we *share* a plate of seeds. He tells me his *hobby* is fishing, and that he goes to the sea every *weekend* with his uncle.\n\n\"Come with us,\" he says. \"You do not need a rod. You can sit and watch.\"\n\nHe is *kind* without being soft. By the end of the match I know the names of his family, his job, and his favorite player.",
+   "passage": "I *meet* Tarek at the bakery. He is waiting for bread, and he sees my phone case with a soccer team on it.\n\n\"You like them?\" he asks.\n\n\"Since I was ten.\"\n\n\"Me too.\" He smiles. \"Where do you watch the matches?\"\n\n\"At home. Alone.\"\n\n\"That is sad,\" he says. \"Come on Friday. I have *coffee* and a good screen.\"\n\nOn Friday I go. He lives with his mother and his sister, and the apartment is loud and warm. We watch the match, and we *share* a plate of seeds. He tells me his *hobby* is fishing, and that he goes to the sea every *weekend* with his uncle.\n\n\"Come with us,\" he says. \"You do not need a rod. You can sit and watch.\"\n\nHe is *kind* without being soft. By the end of the match I know the names of his family, his job, and his favorite player.",
    "vocab": [
     {
      "word": "meet",
@@ -5381,7 +5381,7 @@
     {
      "q": "Where do they meet?",
      "options": [
-      "In the lift",
+      "In the elevator",
       "At work",
       "At the bakery",
       "At the station"
@@ -5392,7 +5392,7 @@
      "q": "What do they have in common?",
      "options": [
       "The same job",
-      "They like the same football team",
+      "They like the same soccer team",
       "They are from the same street",
       "They both fish"
      ],
@@ -5404,7 +5404,7 @@
       "Watch the match on Friday",
       "Eat lunch",
       "Go to the sea",
-      "Play football"
+      "Play soccer"
      ],
      "answer": 0
     },
@@ -5413,7 +5413,7 @@
      "options": [
       "Reading",
       "Cooking",
-      "Football",
+      "Soccer",
       "Fishing"
      ],
      "answer": 3
@@ -5429,7 +5429,7 @@
      "answer": 2
     }
    ],
-   "audio": "a1-d50-story.mp3",
+   "audio": "a1-d50-story-rw36-us.mp3",
    "words": 150
   },
   {
@@ -6102,8 +6102,8 @@
    "title": "The Ferry to the Other Side",
    "titleAr": "المعدية للبر التاني",
    "canDo": "تسأل عن ميعاد المركب وتشتري تذكرة.",
-   "audio": "a1-d36-story.mp3",
-   "passage": "I want to visit the other side of the water. The *ferry* leaves from a small *harbor* behind the market.\n\nAt the *ticket office*, a boy is asleep on a chair. I knock on the glass and he wakes up.\n\n\"Two tickets, please. One way.\"\n\n\"Ten pounds. The boat *sails* at eleven and at one.\"\n\n\"Is the *crossing* long?\"\n\n\"Twenty minutes. Sit on the *deck*. Inside, it smells of fish.\"\n\nI sit on the deck with the wind in my face. A woman next to me gives her child a biscuit, and an old man sleeps with his hat over his eyes. Halfway across, the water gets rough and my stomach turns.\n\n\"Are you sick?\" the woman asks.\n\n\"A little.\"\n\n\"Look at the land, not the water,\" she says. I do, and it helps. Twenty minutes later, we arrive, and I am fine.",
+   "audio": "a1-d36-story-rw36-us.mp3",
+   "passage": "I want to visit the other side of the water. The *ferry* leaves from a small *harbor* behind the market.\n\nAt the *ticket office*, a boy is asleep on a chair. I knock on the glass and he wakes up.\n\n\"Two tickets, please. One way.\"\n\n\"Ten pounds. The boat *sails* at eleven and at one.\"\n\n\"Is the *crossing* long?\"\n\n\"Twenty minutes. Sit on the *deck*. Inside, it smells like fish.\"\n\nI sit on the deck with the wind in my face. A woman next to me gives her child a cookie, and an old man sleeps with his hat over his eyes. Halfway across, the water gets rough and my stomach turns.\n\n\"Are you sick?\" the woman asks.\n\n\"A little.\"\n\n\"Look at the land, not the water,\" she says. I do, and it helps. Twenty minutes later, we arrive, and I am fine.",
    "vocab": [
     {
      "word": "ferry",
@@ -6225,7 +6225,7 @@
     {
      "word": "downstairs",
      "mark": "Downstairs",
-     "ipa": "/ˈdaʊnsˈterz/",
+     "ipa": "/ˌdaʊnˈsterz/",
      "def": "on the floor below you",
      "audio": "a1-d37-w-downstairs.mp3"
     },
@@ -6804,7 +6804,7 @@
      "word": "bridge",
      "mark": "bridge",
      "ipa": "/brɪdʒ/",
-     "def": "a road built over a river or a railway",
+     "def": "a road built over a river or a railroad",
      "audio": "a1-d53-w-bridge.mp3"
     }
    ],
@@ -16263,7 +16263,7 @@
     {
      "word": "nearby",
      "mark": "nearby",
-     "ipa": "/ˈnɪrˈbaɪ/",
+     "ipa": "/ˌnɪrˈbaɪ/",
      "def": "close to here",
      "audio": "a2-d142-w-nearby-us.mp3"
     }
@@ -17768,7 +17768,7 @@
     {
      "word": "overdue",
      "mark": "overdue",
-     "ipa": "/ˈoʊvərˈduː/",
+     "ipa": "/ˌoʊvərˈduː/",
      "def": "later than the date it should have been paid",
      "audio": "a2-d156-w-overdue.mp3"
     },
@@ -20772,7 +20772,7 @@
     {
      "word": "overcharged",
      "mark": "overcharged",
-     "ipa": "/ˈoʊvərˈtʃɑːrdʒd/",
+     "ipa": "/ˌoʊvərˈtʃɑːrdʒd/",
      "def": "asked to pay more than is fair",
      "audio": "a2-d183-w-overcharged-rw13-us.mp3"
     }
@@ -26906,7 +26906,7 @@
     {
      "word": "homemade",
      "mark": "homemade",
-     "ipa": "/ˈhoʊmˈmeɪd/",
+     "ipa": "/ˌhoʊmˈmeɪd/",
      "def": "made at home, not in a factory",
      "audio": "b1-d239-w-homemade.mp3"
     },
