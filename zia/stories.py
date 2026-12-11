@@ -70,7 +70,10 @@ def _build(s):
 
 DATA = _load()
 UI = DATA.get("ui", {})
-STORIES = sorted((_build(s) for s in DATA["stories"]), key=lambda s: (LEVEL_ORDER.index(s["level"]) if s["level"] in LEVEL_ORDER else 9, s["day"]))
+# A story carrying "hidden": true stays in the JSON but is left out of the library, so it can be
+# restored later by removing the flag. Nothing is deleted.
+VISIBLE = [s for s in DATA["stories"] if not s.get("hidden")]
+STORIES = sorted((_build(s) for s in VISIBLE), key=lambda s: (LEVEL_ORDER.index(s["level"]) if s["level"] in LEVEL_ORDER else 9, s["day"]))
 
 LEVELS = []
 for code in LEVEL_ORDER:
