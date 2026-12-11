@@ -41,7 +41,8 @@
   "batch-35-b2-d267-271",
   "batch-101-c1-d321-325",
   "batch-102-c1-d326-330",
-  "batch-103-c1-d331-335"
+  "batch-103-c1-d331-335",
+  "batch-36-b2-d272-276"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -31815,6 +31816,556 @@
     }
    ],
    "words": 627
+  },
+  {
+   "id": "b2-d272",
+   "day": 272,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الروتين",
+   "theme_key": "routine",
+   "title": "The Comfort of Predictable Things",
+   "titleAr": "راحة الحاجات المتوقعة",
+   "canDo": "تشرح ليه الحاجات المتوقعة مريحة.",
+   "audio": "b2-d272-story.mp3",
+   "passage": "There is a shop near my mother's flat that has not changed in twenty-two years, and I go into it for no reason at all.\n\nThe shelves are the same height. The man behind them is older and thinner and says the same three sentences. Nothing in the shop is good. The bread is not the best bread in the street and the cheese is not the best cheese, and I have never once gone there because I wanted the best of anything. I go because of the *sameness*, and I have finally understood what that word is doing in my life.\n\nThe *reassurance* is not about the shop. It is about me. A place that has not changed is a small proof that something in the world is *stable*, and a person who has moved flats three times in five years and changed jobs twice will pay for that proof in a way he will not admit.\n\nThe same is true of a hotel breakfast in a chain that has hotels in forty countries. The eggs are the same, the coffee is the same, and a man in a suit will tell you this is a failure of imagination. It is not. It is a promise that the morning will not surprise you, and after eleven hours on a plane that promise is worth more than any local dish.\n\n*certainty* is expensive and nobody sells it, so we make it out of small things. The same walk to work. The same cup. The same three sentences from a man who does not remember your name but remembers your order. None of this is *uneventful* in the way that people mean when they say a life is boring. An uneventful morning is a machine that is working.\n\nThe *steadiness* has a cost, and I want to be honest about it. The shop is not a museum; it is a business, and it survives because the street is old and the people in it are old. When the man retires, the shop will become a phone shop, because that is what shops become now, and the street will lose one of the four or five places where nothing is expected of you. Nobody will protest. There will be no meeting. It will simply stop being possible to walk in and say nothing and be given a paper bag.\n\nThe dependability of ordinary things is the part of a life that nobody photographs and everybody misses. I know this because my grandmother's street had a bench at the corner, and when they removed it for a pavement repair, three old men stopped meeting each other. Nobody had planned the meetings. The bench had planned them.",
+   "vocab": [
+    {
+     "word": "sameness",
+     "mark": "sameness",
+     "ipa": "/ˈseɪmnəs/",
+     "def": "the quality of being always the same",
+     "audio": "b2-d272-w-sameness.mp3"
+    },
+    {
+     "word": "reassurance",
+     "mark": "reassurance",
+     "ipa": "/ˌriːəˈʃʊərəns/",
+     "def": "something that makes you feel less worried",
+     "audio": "b2-d272-w-reassurance.mp3"
+    },
+    {
+     "word": "stable",
+     "mark": "stable",
+     "ipa": "/ˈsteɪbl/",
+     "def": "not likely to change or move",
+     "audio": "b2-d272-w-stable.mp3"
+    },
+    {
+     "word": "certainty",
+     "mark": "certainty",
+     "ipa": "/ˈsɜːtnti/",
+     "def": "the state of being completely sure",
+     "audio": "b2-d272-w-certainty.mp3"
+    },
+    {
+     "word": "uneventful",
+     "mark": "uneventful",
+     "ipa": "/ˌʌnɪˈventfl/",
+     "def": "quiet, with nothing unusual happening",
+     "audio": "b2-d272-w-uneventful.mp3"
+    },
+    {
+     "word": "steadiness",
+     "mark": "steadiness",
+     "ipa": "/ˈstedinəs/",
+     "def": "the quality of not changing or shaking",
+     "audio": "b2-d272-w-steadiness.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long has the shop not changed?",
+     "options": [
+      "Twenty-two years",
+      "Twelve years",
+      "Five years",
+      "Forty years"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why does the writer go there?",
+     "options": [
+      "Because the bread is best",
+      "Because it is cheap",
+      "Because the man is a friend",
+      "Because of the sameness"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the writer say the reassurance is really about?",
+     "options": [
+      "The shop",
+      "The bread",
+      "Himself",
+      "The street"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happened when the bench was removed?",
+     "options": [
+      "People complained",
+      "Three old men stopped meeting",
+      "It was replaced",
+      "The street got quieter"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"uneventful\" mean?",
+     "options": [
+      "Quiet, with nothing unusual happening",
+      "Boring and sad",
+      "Full of surprises",
+      "Very short"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 454
+  },
+  {
+   "id": "b2-d273",
+   "day": 273,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Ethics of Being a Tourist",
+   "titleAr": "أخلاق السائح",
+   "canDo": "تناقش أخلاق السياحة وتأثيرها.",
+   "audio": "b2-d273-story.mp3",
+   "passage": "I have been a tourist in eleven countries, and the honest thing to say about it is that I have taken more than I have given, and I have rarely thought about it while I was taking.\n\nThe word *tourism* describes an industry that sells a place to people who do not live in it. That is not a crime; it is a description. But once you say it that way, a few questions arrive, and they do not go away.\n\nThe first is about respect. A man in a village near Aswan told me that he does not mind being photographed, and he does mind being photographed while he is eating. He said it politely, in that way that means it has happened many times and he is tired of saying it. That is the whole of *ethics* in one sentence: it is not about the big decisions, it is about whether you ask.\n\nThe second is about *privilege*, and this is the one that people avoid. My passport lets me enter most countries with a stamp and a smile. A man from the same street as my father cannot get a visa to visit his own brother in Europe. We both like travelling. Only one of us can. When I walk through a border and he cannot, I am not a bad person, but I am a lucky one, and luck that is not named becomes an opinion about other people.\n\nThe third is about *authentic* things. There is nothing wrong with a *staged* performance for visitors; people need to earn a living, and a *performance* of a wedding dance for a bus of Germans is honest work. The dishonesty is when the visitor believes he has seen the real thing and goes home and tells people so. The village has a wedding in the spring that nobody is invited to, and that one is the real thing, and you will not see it, and that is correct.\n\nA guide in another city told me the thing I have repeated most since. He said the best visitors ask about his children and the worst ask about his salary, and both of them think they are being friendly. I have thought about that for years, because I have asked both questions and I would have said I was interested, not rude. The difference between those two questions is not information. It is whether the person is a subject or a subject of study.\n\nI still travel. I am not writing this to stop. I am writing it because I noticed, at some point, that I had a *curiosity* about other people's lives that was a little too comfortable, and that being comfortable is exactly the thing that makes a visitor *intrusive* without meaning to be.",
+   "vocab": [
+    {
+     "word": "tourism",
+     "mark": "tourism",
+     "ipa": "/ˈtʊərɪzəm/",
+     "def": "the business of holidays and visiting places",
+     "audio": "b2-d273-w-tourism.mp3"
+    },
+    {
+     "word": "ethics",
+     "mark": "ethics",
+     "ipa": "/ˈeθɪks/",
+     "def": "ideas about what is right and wrong",
+     "audio": "b2-d273-w-ethics.mp3"
+    },
+    {
+     "word": "privilege",
+     "mark": "privilege",
+     "ipa": "/ˈprɪvəlɪdʒ/",
+     "def": "an advantage that only some people have",
+     "audio": "b2-d273-w-privilege.mp3"
+    },
+    {
+     "word": "authentic",
+     "mark": "authentic",
+     "ipa": "/ɔːˈθentɪk/",
+     "def": "real and true, not copied",
+     "audio": "b2-d273-w-authentic.mp3"
+    },
+    {
+     "word": "staged",
+     "mark": "staged",
+     "ipa": "/steɪdʒd/",
+     "def": "performed for an audience rather than natural",
+     "audio": "b2-d273-w-staged.mp3"
+    },
+    {
+     "word": "curiosity",
+     "mark": "curiosity",
+     "ipa": "/ˌkjʊəriˈɒsəti/",
+     "def": "the wish to know about something",
+     "audio": "b2-d273-w-curiosity.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many countries has the writer visited as a tourist?",
+     "options": [
+      "Seven",
+      "Eleven",
+      "Twenty",
+      "Three"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the man near Aswan mind?",
+     "options": [
+      "Being photographed while eating",
+      "Being photographed at all",
+      "Tourists asking questions",
+      "Being filmed"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the writer call the advantage of his passport?",
+     "options": [
+      "Ethics",
+      "Luck of birth",
+      "Freedom",
+      "Privilege"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does he say about staged performances?",
+     "options": [
+      "They should be banned",
+      "They are the real thing",
+      "They are honest work",
+      "They are dishonest"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"authentic\" mean?",
+     "options": [
+      "Old and famous",
+      "Real and true, not copied",
+      "Expensive",
+      "Foreign"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 466
+  },
+  {
+   "id": "b2-d274",
+   "day": 274,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "Crossing Borders at Night",
+   "titleAr": "عبور الحدود بالليل",
+   "canDo": "تحكي عبور حدود بالليل وإجراءاته.",
+   "audio": "b2-d274-story.mp3",
+   "passage": "The bus stopped at *midnight*, in the *darkness* between two towns, and a man with a torch got on and asked for papers.\n\nThis is the part of travel that nobody puts in the story when they come home. The *customs* post was three rooms and a metal barrier, and the light was one long tube that flickered, and there were eleven of us on the bus and two men in uniform and a table.\n\nEverything about the process was designed to be slow. I do not think anybody designed it; it is what happens when a *border* is staffed by tired people at an hour when nobody should be working. We stood in a line that did not move. A baby woke up and was not happy. The man in front of me had a folder with forty papers in it, and the officer looked at every one, and I understood that the folder was not evidence of anything. It was a performance of *respect* for the process, and the process wanted to be respected.\n\nWhen my turn came the officer asked four questions and did not look at my face for any of them. He asked where I was going, why, for how long, and where I would sleep. The answers did not matter much. What mattered was that I had answers, in order, without hesitating. A hesitation is a kind of *search* that a man in uniform can hear.\n\nNobody in the line spoke. That is the other thing about a border at night: the queue is the quietest place in the country. Eleven strangers who had been laughing on the bus twenty minutes earlier stood in a line and looked at the floor, and each of us was doing the same private arithmetic about our papers, and none of us wanted to be the one who was asked a fifth question. The officer called a name that was not mine, and a woman went forward with a plastic bag and a sleeping child on her shoulder.\n\nThere is a *patrol* on the road after the post, and the patrol stopped us again twenty kilometres later for no stated reason, and everybody on the bus woke up and showed papers again, and nobody complained, because complaining at a border is a way of asking for a longer conversation.\n\nI got to my hotel at four in the morning. In the morning it looked like nothing: a street, a shop, a man washing a car. The whole drama of the night had left no mark on the place. That is what a border is, in the end. It is enormous for the person crossing it and completely invisible to everybody standing on either side.",
+   "vocab": [
+    {
+     "word": "midnight",
+     "mark": "midnight",
+     "ipa": "/ˈmɪdnaɪt/",
+     "def": "twelve o'clock at night",
+     "audio": "b2-d274-w-midnight.mp3"
+    },
+    {
+     "word": "darkness",
+     "mark": "darkness",
+     "ipa": "/ˈdɑːknəs/",
+     "def": "the state of having no light",
+     "audio": "b2-d274-w-darkness.mp3"
+    },
+    {
+     "word": "customs",
+     "mark": "customs",
+     "ipa": "/ˈkʌstəmz/",
+     "def": "the office where goods and people are checked at a border",
+     "audio": "b2-d274-w-customs.mp3"
+    },
+    {
+     "word": "border",
+     "mark": "border",
+     "ipa": "/ˈbɔːdə(r)/",
+     "def": "the line between two countries",
+     "audio": "b2-d274-w-border.mp3"
+    },
+    {
+     "word": "search",
+     "mark": "search",
+     "ipa": "/sɜːtʃ/",
+     "def": "looking carefully for something",
+     "audio": "b2-d274-w-search.mp3"
+    },
+    {
+     "word": "patrol",
+     "mark": "patrol",
+     "ipa": "/pəˈtrəʊl/",
+     "def": "a group that watches an area to keep order",
+     "audio": "b2-d274-w-patrol.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When did the bus stop?",
+     "options": [
+      "At dawn",
+      "At four",
+      "At midnight",
+      "At ten"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the man in front of the writer carry?",
+     "options": [
+      "A baby",
+      "A folder with forty papers",
+      "A large bag",
+      "A torch"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many questions did the officer ask?",
+     "options": [
+      "Four",
+      "Two",
+      "Ten",
+      "None"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why did nobody complain at the patrol?",
+     "options": [
+      "The patrol was polite",
+      "They were asleep",
+      "It was the law",
+      "Complaining asks for a longer conversation"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"patrol\" mean?",
+     "options": [
+      "A kind of bus",
+      "A border office",
+      "A group that watches an area to keep order",
+      "A search of bags"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 456
+  },
+  {
+   "id": "b2-d275",
+   "day": 275,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "A Stranger's Country",
+   "titleAr": "بلد غريب",
+   "canDo": "تتكلم عن بلد غريب وإحساسك فيه.",
+   "audio": "b2-d275-story.mp3",
+   "passage": "The first two days in a *foreign* country are the only days when you see it, and you spend them being tired.\n\nEverything is legible and nothing is readable. The signs are in a language you half know. The bread is the wrong shape. The traffic moves in a way that seems to have no rule until you notice, on the third day, that the rule is a kind of *courtesy* nobody has written down. By then it is too late; you have already stopped seeing it.\n\nI spent a week in a city where the shops closed between two and four, and for the first two days I found this charming, and on the third day I found it inconvenient, and by the fifth day I was planning my mornings around it without thinking. That is what a place does to you. It rewrites your small *itinerary* and you do not notice the rewriting.\n\nThe *curiosity* of the first days is a strange kind of attention. You look at a woman buying fish and you think about her life, and you are wrong about almost all of it, and the wrongness is part of the pleasure. Later, when you have a routine in the new place, the looking stops, and you become a person who lives there, which is better for your comfort and worse for your eyes.\n\nThere is a *sunset* on the fourth evening that I remember better than anything else from that trip, and I remember it because I was lost. I had taken the wrong bus and got off in a street with no name I could pronounce, and the light was going, and a man on a balcony told me which way to walk, in a language we both half spoke. Nothing happened. That is the whole memory. A street, a light, and a *ruin* of a wall at the end of it that somebody had built four hundred years ago and nobody had thought worth mentioning.\n\nI made a mistake in that city that I am still embarrassed about. I asked for a coffee in a shop and used a word that, in that language, means something close to a small beer, and the man behind the counter laughed for a long time and then gave me the coffee anyway. I did not learn the language. I learned that being wrong in public is survivable, which is a lesson you cannot get at home, because at home you are never wrong in front of strangers; you are only ever wrong in front of people who already know you.\n\nPeople say travel changes you. I do not think it changes you. I think it makes you briefly visible to yourself, because everything you normally lean on has been taken away, and what is left standing is what you actually are.",
+   "vocab": [
+    {
+     "word": "foreign",
+     "mark": "foreign",
+     "ipa": "/ˈfɒrən/",
+     "def": "from or in another country",
+     "audio": "b2-d275-w-foreign.mp3"
+    },
+    {
+     "word": "courtesy",
+     "mark": "courtesy",
+     "ipa": "/ˈkɜːtəsi/",
+     "def": "polite behaviour towards other people",
+     "audio": "b2-d275-w-courtesy.mp3"
+    },
+    {
+     "word": "itinerary",
+     "mark": "itinerary",
+     "ipa": "/aɪˈtɪnərəri/",
+     "def": "a plan of a journey and the places on it",
+     "audio": "b2-d275-w-itinerary.mp3"
+    },
+    {
+     "word": "curiosity",
+     "mark": "curiosity",
+     "ipa": "/ˌkjʊəriˈɒsəti/",
+     "def": "the wish to know about something",
+     "audio": "b2-d275-w-curiosity.mp3"
+    },
+    {
+     "word": "sunset",
+     "mark": "sunset",
+     "ipa": "/ˈsʌnset/",
+     "def": "the time when the sun goes down",
+     "audio": "b2-d275-w-sunset.mp3"
+    },
+    {
+     "word": "ruin",
+     "mark": "ruin",
+     "ipa": "/ˈruːɪn/",
+     "def": "a building that has been destroyed by time",
+     "audio": "b2-d275-w-ruin.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which days does the writer say you really see a country?",
+     "options": [
+      "The last two",
+      "The fourth and fifth",
+      "Every day",
+      "The first two"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "When did the traffic rule become clear?",
+     "options": [
+      "Immediately",
+      "Never",
+      "On the third day",
+      "On the last day"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happened to the shops closing between two and four?",
+     "options": [
+      "He complained",
+      "He planned his mornings around it",
+      "He stopped shopping",
+      "He left the city"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why does he remember the sunset?",
+     "options": [
+      "He was lost",
+      "It was photographed",
+      "He was with friends",
+      "It was his birthday"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"itinerary\" mean?",
+     "options": [
+      "A kind of ticket",
+      "A foreign street",
+      "A bus route",
+      "A plan of a journey"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 476
+  },
+  {
+   "id": "b2-d276",
+   "day": 276,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Romance of Departure",
+   "titleAr": "رومانسية الرحيل",
+   "canDo": "تحلل فكرة الرحيل ورومانسيته.",
+   "audio": "b2-d276-story.mp3",
+   "passage": "There is a *romance* about leaving that has almost nothing to do with the place you are going to.\n\nYou can feel it in a station at six in the morning, when the lights are on and the coffee is bad and everybody is carrying too much. The *thrill* is not about arrival. It is about the moment when your ordinary life becomes somebody else's problem for a few days, and your desk, your neighbours, your unfinished argument, all continue without you, and the world does not fall over.\n\nThat is the honest content of the feeling, and it is why *departure* scenes in films work so well and arrivals are usually boring. Nothing has happened yet on a platform. Everything is still possible. The transit is the only part of a journey where you are nobody in particular.\n\nI have a friend who loves the planning more than the trip. She makes an *itinerary* for a week that would take a month, and she has never once followed one. I used to think this was a waste. Now I think the itinerary is the product and the trip is the delivery: she is buying the feeling of a week in which she is organised, competent and free, and she is buying it for the price of a bus ticket.\n\nThe *romantic* version has a cost that people discover later. A person who is always leaving is a person who is never there when the difficult thing happens. The same freedom that makes a departure exciting is the freedom that makes a friendship thin, and you cannot have the first without a little of the second.\n\nThe return is where the romance dies, and it dies honestly. Nobody writes about the arrival back, the flat that smells of nothing, the fridge with one lemon in it, the two days of tiredness that are not a holiday. I have come back from a good trip and felt worse than I felt before it, and the reason is simple: for a week I was a person with no obligations, and obligations are heavy in proportion to how long you have been without them. I have learned to leave one empty day at the end of a trip, and it has never once been enough.\n\nI still like the station at six. I am not going to pretend otherwise. But I have noticed that the feeling is strongest when the thing I am leaving is going badly, and that is worth knowing about myself. A *curfew* at home is a small prison; a curfew you invent in another city is a story. The difference is not the curfew. The difference is who wrote it.",
+   "vocab": [
+    {
+     "word": "romance",
+     "mark": "romance",
+     "ipa": "/rəʊˈmæns/",
+     "def": "a feeling of excitement and mystery",
+     "audio": "b2-d276-w-romance.mp3"
+    },
+    {
+     "word": "thrill",
+     "mark": "thrill",
+     "ipa": "/θrɪl/",
+     "def": "a sudden strong feeling of excitement",
+     "audio": "b2-d276-w-thrill.mp3"
+    },
+    {
+     "word": "departure",
+     "mark": "departure",
+     "ipa": "/dɪˈpɑːtʃə(r)/",
+     "def": "the act of leaving a place",
+     "audio": "b2-d276-w-departure.mp3"
+    },
+    {
+     "word": "itinerary",
+     "mark": "itinerary",
+     "ipa": "/aɪˈtɪnərəri/",
+     "def": "a plan of a journey and the places on it",
+     "audio": "b2-d276-w-itinerary.mp3"
+    },
+    {
+     "word": "romantic",
+     "mark": "romantic",
+     "ipa": "/rəʊˈmæntɪk/",
+     "def": "making something seem better than it is",
+     "audio": "b2-d276-w-romantic.mp3"
+    },
+    {
+     "word": "curfew",
+     "mark": "curfew",
+     "ipa": "/ˈkɜːfjuː/",
+     "def": "a rule about when you must stay indoors",
+     "audio": "b2-d276-w-curfew.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where can you feel the romance of leaving?",
+     "options": [
+      "In a station at six in the morning",
+      "At the airport gate",
+      "On the last day",
+      "At home"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the thrill really about?",
+     "options": [
+      "The place you are going",
+      "The ticket price",
+      "The luggage",
+      "Your ordinary life continuing without you"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the friend love most?",
+     "options": [
+      "The trip",
+      "The arrival",
+      "The planning",
+      "The photographs"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is the cost of always leaving?",
+     "options": [
+      "It is expensive",
+      "You are never there when things go wrong",
+      "You lose your luggage",
+      "You forget your home"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"transit\" mean?",
+     "options": [
+      "Moving from one place to another",
+      "A kind of ticket",
+      "A short holiday",
+      "A station building"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 451
   }
  ]
 }
