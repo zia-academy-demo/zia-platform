@@ -56,7 +56,8 @@
   "batch-41-b2-d297-301",
   "batch-42-b2-d302-306",
   "batch-43-b2-d307-311",
-  "batch-44-b2-d312-316"
+  "batch-44-b2-d312-316",
+  "batch-45-b2-d317-320"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -39970,6 +39971,446 @@
     }
    ],
    "words": 470
+  },
+  {
+   "id": "b2-d317",
+   "day": 317,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Economics of a Wedding",
+   "titleAr": "اقتصاديات الفرح",
+   "canDo": "تحسب اقتصاديات فرح مصري.",
+   "audio": "b2-d317-story.mp3",
+   "passage": "A wedding in this country is a financial instrument disguised as a party, and everybody involved knows it and nobody says it out loud.\n\nThe *engagement* is the first transaction. There is a *dowry* discussion, which is really a negotiation about what the two families can afford to be seen spending, and the number is not the price of a woman; it is the price of a reputation, paid by people who will talk about it for twenty years. Families that cannot afford it borrow, because the alternative is a smaller party and a sentence that follows the bride for a decade.\n\nThe *banquet* is where the money disappears in a way that is almost beautiful. A *ceremony* that lasts four hours costs more than a year of rent, and the cost is per head, and the head count is a political decision. Nobody dares cut the list, because every name on it is a relationship that will be tested later.\n\n*Jewellery* is the only part of the spending that survives, and it survives as an asset rather than a decoration. It is bought at a premium and sold at a discount, and every family knows the discount, and they buy it anyway, because gold is the one form of savings that can be shown to guests.\n\nThe *luxury* is not the point and it is not a mistake either. It is a language. A family that spends quietly is read as a family that has something to hide, and a family that spends loudly is read as a family that has arrived. Both readings are wrong and both readings are real, and the party is where the reading happens.\n\nThere is one more cost that nobody puts on a list, and it is the year that follows. A wedding is followed by a flat that must be furnished, and the furnishing is paid for by the same two families who have just finished paying for the party, and the money is borrowed again, and the borrowing is the beginning of the marriage. I have watched two couples start their life together with a debt that neither of them chose and both of them inherited, and the debt was not the fault of either of them; it was the receipt for a party that their mothers are still proud of.\n\nWhat makes the whole thing work is that it is a transfer, not a loss. The guests bring cash, and the cash roughly pays for the food, and the food is the reason the guests came. It is a system of mutual insurance dressed as celebration, and it functions as long as everybody plays. When one family decides to be sensible and hold a small wedding, they discover that the system does not have a category for them, and the money they saved is spent, over ten years, in explanations.",
+   "vocab": [
+    {
+     "word": "engagement",
+     "mark": "engagement",
+     "ipa": "/ɪnˈɡeɪdʒmənt/",
+     "def": "a formal agreement to marry",
+     "audio": "b2-d317-w-engagement.mp3"
+    },
+    {
+     "word": "dowry",
+     "mark": "dowry",
+     "ipa": "/ˈdaʊəri/",
+     "def": "money or goods given with a bride",
+     "audio": "b2-d317-w-dowry.mp3"
+    },
+    {
+     "word": "banquet",
+     "mark": "banquet",
+     "ipa": "/ˈbæŋkwɪt/",
+     "def": "a large formal meal for many guests",
+     "audio": "b2-d317-w-banquet.mp3"
+    },
+    {
+     "word": "ceremony",
+     "mark": "ceremony",
+     "ipa": "/ˈserəməni/",
+     "def": "a formal event with a set order",
+     "audio": "b2-d317-w-ceremony.mp3"
+    },
+    {
+     "word": "jewellery",
+     "mark": "jewellery",
+     "ipa": "/ˈdʒuːəlri/",
+     "def": "rings, necklaces and other ornaments",
+     "audio": "b2-d317-w-jewellery.mp3"
+    },
+    {
+     "word": "luxury",
+     "mark": "luxury",
+     "ipa": "/ˈlʌkʃəri/",
+     "def": "something expensive that is not necessary",
+     "audio": "b2-d317-w-luxury.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the writer call a wedding?",
+     "options": [
+      "A family duty",
+      "A financial instrument disguised as a party",
+      "A religious ceremony",
+      "A waste of money"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the dowry discussion really about?",
+     "options": [
+      "What the families can afford to be seen spending",
+      "The price of a woman",
+      "The size of the flat",
+      "The guest list"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which spending survives as an asset?",
+     "options": [
+      "The banquet",
+      "The dress",
+      "The band",
+      "The jewellery"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What happens to a family that holds a small wedding?",
+     "options": [
+      "They save a lot of money",
+      "They are admired",
+      "They spend the savings on explanations for ten years",
+      "They are invited less"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"banquet\" mean?",
+     "options": [
+      "A wedding dress",
+      "A large formal meal for many guests",
+      "A cash gift",
+      "A dance"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 480
+  },
+  {
+   "id": "b2-d318",
+   "day": 318,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "What a Market Knows",
+   "titleAr": "السوق بيعرف إيه",
+   "canDo": "تشرح إيه اللي السوق بيعرفه.",
+   "audio": "b2-d318-story.mp3",
+   "passage": "A market is a machine for collecting information that no single person has, and it does this without anybody being in charge.\n\nThe price is the message. When the price of tomatoes rises in the morning, it is not because somebody decided. It is because forty *traders* arrived with less than they expected, and the ones who arrived with more held back, and the *bid* went up, and the whole street learned in ten minutes what it would have taken a ministry three weeks to publish.\n\nThis is the strongest argument for markets and it is not about efficiency. It is about knowledge. A planner would have to ask every farmer what he harvested, and every farmer has a reason to lie, and the price does not require anybody to tell the truth. It requires only that they act on what they know.\n\n*Insider* information is the exception that proves the rule, and it is illegal for exactly this reason. A man who knows that a company will announce bad news tomorrow can sell today, and he is not producing information, he is stealing it from the future. The market is supposed to discover what people know, not to reward the ones who were told.\n\n*Speculation* is the part people hate, and it is also the part that makes the machine run. A man who buys grain in October because he thinks the price will rise in March is taking a risk that the farmer did not want. Sometimes he is right and makes money. Sometimes he is wrong and loses everything. The trouble is that speculation can also become a *bubble*: when everybody buys because everybody is buying, the price stops being a message and becomes a mood.\n\n*Arbitrage* is the dullest and most useful of the three. A man who buys in one market and sells in another, forty kilometres away, is not adding anything to the product. He is moving the information, and the effect of his moving it is that the two prices come closer, and the farmer in the village gets a price that reflects the city.\n\nThere is a fourth thing the market does that nobody thanks it for, and it is the discovery of what people are willing to pay. A shopkeeper who tries a new price is running an experiment, and the experiment costs him a week of customers, and what he learns is worth more than the week. That is why prices in a market move in small steps and prices in a ministry move in large ones: the shopkeeper is allowed to be wrong for a day, and the ministry is not allowed to be wrong at all, so it waits, and the waiting is its own kind of error.\n\nA market knows a great deal and understands nothing. It knows the price of bread and it does not know that a family is going hungry. That gap is not a failure of economics. It is the reason politics exists, and a country that asks the market to close the gap is asking a calculator to feel sorry for somebody.",
+   "vocab": [
+    {
+     "word": "traders",
+     "mark": "traders",
+     "ipa": "/ˈtreɪdəz/",
+     "def": "people who buy and sell goods",
+     "audio": "b2-d318-w-traders.mp3"
+    },
+    {
+     "word": "bid",
+     "mark": "bid",
+     "ipa": "/bɪd/",
+     "def": "an offer of a price for something",
+     "audio": "b2-d318-w-bid.mp3"
+    },
+    {
+     "word": "insider",
+     "mark": "insider",
+     "ipa": "/ɪnˈsaɪdə(r)/",
+     "def": "someone with information not available to everyone",
+     "audio": "b2-d318-w-insider.mp3"
+    },
+    {
+     "word": "speculation",
+     "mark": "speculation",
+     "ipa": "/ˌspekjuˈleɪʃn/",
+     "def": "buying something hoping its price will rise",
+     "audio": "b2-d318-w-speculation.mp3"
+    },
+    {
+     "word": "bubble",
+     "mark": "bubble",
+     "ipa": "/ˈbʌbl/",
+     "def": "prices rising far above real value",
+     "audio": "b2-d318-w-bubble.mp3"
+    },
+    {
+     "word": "arbitrage",
+     "mark": "arbitrage",
+     "ipa": "/ˈɑːbɪtrɑːʒ/",
+     "def": "buying in one market and selling in another",
+     "audio": "b2-d318-w-arbitrage.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the price described as?",
+     "options": [
+      "The machine",
+      "The risk",
+      "The message",
+      "The product"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why is insider information illegal?",
+     "options": [
+      "It is unfair to farmers",
+      "It steals information from the future",
+      "It raises prices",
+      "It is hard to prove"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When does speculation become a bubble?",
+     "options": [
+      "When everybody buys because everybody is buying",
+      "When the price falls",
+      "When the government intervenes",
+      "When farmers sell early"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does arbitrage actually move?",
+     "options": [
+      "Goods only",
+      "Money only",
+      "Nothing",
+      "Information"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"bid\" mean?",
+     "options": [
+      "A kind of market",
+      "A sale",
+      "An offer of a price",
+      "A tax"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 520
+  },
+  {
+   "id": "b2-d319",
+   "day": 319,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Scarcity and Its Stories",
+   "titleAr": "الندرة والحكايات",
+   "canDo": "تناقش الندرة والحكايات اللي بتتقال عنها.",
+   "audio": "b2-d319-story.mp3",
+   "passage": "Scarcity is a fact. The story people tell about scarcity is a choice, and the two get confused every time there is a shortage.\n\nThe fact is simple: there is less of something than people want. The story is what follows: who is to blame, who is hoarding, whether the shortage is real, and whether the price should be allowed to say so. A country can have a genuine shortage of bread and a completely false story about why, and the false story lasts longer than the shortage, because the shortage ends when a ship arrives and the story does not end at all.\n\nThe most common story is that somebody is hiding it. Sometimes somebody is. But a shortage almost always produces the story automatically, because a *narrative* of hidden stock is more satisfying than a *narrative* of bad weather, and because the man who says it is the weather sounds like he is making excuses.\n\nThe second story is the *boom* and *crash* story, and it is the one markets tell about themselves. Prices rise, everybody rushes in, prices fall, everybody is surprised. The *bubble* is not a mystery; it is what happens when a *generosity* of credit meets a shortage of memory.\n\nThere is a fourth story, and it is the one that people tell after the shortage is over. It says that the shortage was never real, that the shops were full all along, and that somebody panicked. Sometimes this is true. Usually it is not, and it does not matter, because the story's job is not to be accurate. Its job is to make the next shortage easier to deny, and a country that denies its shortages spends a decade being surprised by the same one.\n\nThe third story is the one about *abundance*, and it is the most dangerous because it is the most flattering. It says that we are a rich country, that there is enough, and that anybody who says otherwise is ungrateful. A country can believe this for a decade while its water table drops and its farms get smaller, and the belief is not a lie; it is a memory of a time when it was true.\n\nWhat I have learned is that scarcity is manageable and the story is not. A government can import wheat. It cannot import an explanation that people will accept, and the explanation is what decides whether the queue is calm or ugly. The countries that handle shortages well are not the ones with the most stock. They are the ones where the announcement is believed, and belief is built in the years when there is nothing to announce, by people who are believed about small things first.",
+   "vocab": [
+    {
+     "word": "narrative",
+     "mark": "narrative",
+     "ipa": "/ˈnærətɪv/",
+     "def": "a story that explains events",
+     "audio": "b2-d319-w-narrative.mp3"
+    },
+    {
+     "word": "boom",
+     "mark": "boom",
+     "ipa": "/buːm/",
+     "def": "a period when business is very good",
+     "audio": "b2-d319-w-boom.mp3"
+    },
+    {
+     "word": "crash",
+     "mark": "crash",
+     "ipa": "/kræʃ/",
+     "def": "a sudden serious fall in prices",
+     "audio": "b2-d319-w-crash.mp3"
+    },
+    {
+     "word": "bubble",
+     "mark": "bubble",
+     "ipa": "/ˈbʌbl/",
+     "def": "prices far above what something is worth",
+     "audio": "b2-d319-w-bubble.mp3"
+    },
+    {
+     "word": "generosity",
+     "mark": "generosity",
+     "ipa": "/ˌdʒenəˈrɒsəti/",
+     "def": "the quality of giving freely",
+     "audio": "b2-d319-w-generosity.mp3"
+    },
+    {
+     "word": "abundance",
+     "mark": "abundance",
+     "ipa": "/əˈbʌndəns/",
+     "def": "a large quantity of something",
+     "audio": "b2-d319-w-abundance.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is a fact and what is a choice?",
+     "options": [
+      "Both are facts",
+      "Both are choices",
+      "The story is a fact",
+      "Scarcity is a fact, the story is a choice"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Which story appears automatically in a shortage?",
+     "options": [
+      "That the weather was bad",
+      "That prices are too low",
+      "That somebody is hiding the stock",
+      "That imports are late"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is a bubble, according to the writer?",
+     "options": [
+      "A government mistake",
+      "A generosity of credit meeting a shortage of memory",
+      "A kind of shortage",
+      "A rise in imports"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why is the abundance story dangerous?",
+     "options": [
+      "It flatters and hides a slow decline",
+      "It is always false",
+      "It raises prices",
+      "It stops imports"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"narrative\" mean?",
+     "options": [
+      "A price",
+      "A kind of shortage",
+      "An official report",
+      "A story that explains events"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 453
+  },
+  {
+   "id": "b2-d320",
+   "day": 320,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Long Shadow of a Loan",
+   "titleAr": "ظل القرض الطويل",
+   "canDo": "تحلل أثر قرض طويل على عيلة.",
+   "audio": "b2-d320-story.mp3",
+   "passage": "A loan of five years changes your month. A loan of twenty changes your *decades*, and the change happens so slowly that nobody notices it happening to them.\n\nThe first year is fine. The payment is small and the thing you bought is new, and the *lender* is polite, and the arrangement feels like a piece of good sense. By the third year the payment is no longer small, because your income did not rise as much as the price of everything else, and the *trap* has closed without a sound.\n\nThe trap is not the interest. It is the *extravagant* version of your own life that you bought in year one and are now obliged to maintain. The flat is the flat you could afford when you signed. The car is the car you could afford when you signed. Nothing has gone wrong. The arithmetic has simply moved, and you are standing where it used to be.\n\nWhat a long loan really does is sell your future decisions. A man with fifteen years left on a loan cannot take the job in another city, cannot stop working for six months to study, cannot say no to a bad manager. He is not unfree in a dramatic way. He is unfree in the way that matters: every option he has is priced against a monthly number that must be paid.\n\n*Overspend* is the moral everybody tells, and it is not quite right. Most families who take these loans are not *miserly* people who lost control. They are careful people making one large decision in a system that offers them no other way to have a home. The problem is not their character. It is that the only instrument available for the biggest purchase of their life is a twenty-year promise made at the age of twenty-nine by a person who has never been forty-five.\n\nThe second family is not a cautionary tale about greed, and I want to be careful about that. They are kind people with a nice flat and a daughter at a good school, and if you asked them whether they regret it they would say no. The point is not that they were wrong. The point is that the decision was made once, in an afternoon, by two people who could not see fifteen years ahead, and it is now being paid for by a man of forty-four who can see perfectly well and cannot change anything.\n\nI have one rule now, and it came from watching two families in the same building. Both borrowed. One borrowed for the smallest flat that would work and paid it in eleven years. The other borrowed for the best flat the bank would allow. Fifteen years later the first family has a flat, no payment, and a father who changed jobs twice. The second has a better flat, nine years left, and a father who has not been able to change anything. Same street. Same decade. The difference was one number, chosen in an afternoon, by two people who were twenty-eight.",
+   "vocab": [
+    {
+     "word": "decades",
+     "mark": "decades",
+     "ipa": "/ˈdekeɪdz/",
+     "def": "periods of ten years",
+     "audio": "b2-d320-w-decades.mp3"
+    },
+    {
+     "word": "lender",
+     "mark": "lender",
+     "ipa": "/ˈlendə(r)/",
+     "def": "a person or bank that lends money",
+     "audio": "b2-d320-w-lender.mp3"
+    },
+    {
+     "word": "trap",
+     "mark": "trap",
+     "ipa": "/træp/",
+     "def": "a situation you cannot easily escape",
+     "audio": "b2-d320-w-trap.mp3"
+    },
+    {
+     "word": "extravagant",
+     "mark": "extravagant",
+     "ipa": "/ɪkˈstrævəɡənt/",
+     "def": "spending much more than is necessary",
+     "audio": "b2-d320-w-extravagant.mp3"
+    },
+    {
+     "word": "overspend",
+     "mark": "overspend",
+     "ipa": "/ˌəʊvəˈspend/",
+     "def": "to spend more than you can afford",
+     "audio": "b2-d320-w-overspend.mp3"
+    },
+    {
+     "word": "miserly",
+     "mark": "miserly",
+     "ipa": "/ˈmaɪzəli/",
+     "def": "extremely unwilling to spend money",
+     "audio": "b2-d320-w-miserly.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does a twenty-year loan change?",
+     "options": [
+      "Your decades",
+      "Your month",
+      "Your week",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "When does the payment stop feeling small?",
+     "options": [
+      "In the first year",
+      "After ten years",
+      "Never",
+      "By the third year"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does a long loan really sell?",
+     "options": [
+      "Your flat",
+      "Your savings",
+      "Your future decisions",
+      "Your time at work"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What was the difference between the two families?",
+     "options": [
+      "Their incomes",
+      "One number chosen in an afternoon",
+      "Their jobs",
+      "Their luck"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"overspend\" mean?",
+     "options": [
+      "To spend more than you can afford",
+      "To lend too much",
+      "To save too little",
+      "To pay late"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 517
   }
  ]
 }
