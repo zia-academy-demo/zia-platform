@@ -47,7 +47,8 @@
   "batch-105-c1-d341-345",
   "batch-37-b2-d277-281",
   "batch-106-c1-d346-350",
-  "batch-107-c1-d351-356"
+  "batch-107-c1-d351-356",
+  "batch-108-c1-d357-361"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -35121,6 +35122,556 @@
     }
    ],
    "words": 643
+  },
+  {
+   "id": "c1-d357",
+   "day": 357,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Last Loaf on El-Geish Street",
+   "titleAr": "آخر رغيف في شارع الجيش",
+   "canDo": "تحلل قصة فرن أخير في شارع.",
+   "audio": "c1-d357-story.mp3",
+   "passage": "The oven on El-Geish Street was built in 1968 and it made bread for four hundred families a day, and the day it went cold there was no ceremony, no photograph, and nobody from the ministry.\n\nBread in this country is a *staple*, and that word hides an entire economy. It means a thing that people will buy whatever happens, in whatever quantity, at whatever price the government has decided. That is a guarantee of demand, and a guarantee of demand sounds like the safest business in the world, and it is not, because a guaranteed price is also a capped price, and a capped price does not move when the flour does.\n\nThe owner, Abu Khaled, showed me his numbers in a notebook. He had been on the *breadline* for three years without saying so, which is a phrase I use deliberately, because he was the man keeping four hundred families off it and his own household was quietly sliding towards it.\n\nWhat killed the oven was not one thing. The flour went up twice, the diesel went up once, the rent was renegotiated by a landlord who had inherited the building and had no memory of the arrangement his father had made. And there was *profiteering* on the black market in flour, which is a polite way of saying that a man with a van could make more in an afternoon than Abu Khaled made in a week by selling to people who could not wait.\n\nHe was four months in *arrears* on the rent when he stopped. He did not stop because of the arrears. He stopped because the oven needed a part that came from a factory that had closed, and the man who could have made the part by hand had died, and Abu Khaled stood in the shop and did the arithmetic out loud and then sat down on a sack.\n\nThe *subsistence* arithmetic of a bakery is cruel in a way that a supermarket is not. A supermarket can lose a line; a bakery that loses its oven loses everything, because the whole value of the place is a single machine that must be hot at four in the morning. There is no half a bakery. That is why these places close suddenly, and why the neighbourhood always says it came out of nowhere.\n\nWhat followed was not *eviction*, which is what the newspaper would have called it if there had been a newspaper. What followed was quieter: the building was sold, the oven was cut up for scrap, and the street got a phone shop, which is a business with no smell and no four o'clock in the morning and no reason for anybody to stand outside it and talk.\n\nI have thought about the economics of it for a year and the economics is simple and correct: the numbers did not work, and a business that does not work closes. What the numbers cannot hold is that four hundred families now buy bread from a van that comes at seven, and that the man who drove the van is the same man who was profiteering in flour, and that he is doing very well.\n\nAbu Khaled works in the phone shop now. He does not own it; he stands behind the counter eight hours a day and sells chargers and screen protectors, and he is good at it, and he told me that the strangest part is that nobody in the shop has ever asked him what he did before. I asked him whether he missed the oven. He said that he missed knowing, at four in the morning, that four hundred families were going to eat because of something he had done, and then he served a customer and did not come back to the subject.",
+   "vocab": [
+    {
+     "word": "staple",
+     "mark": "staple",
+     "ipa": "/ˈsteɪpl/",
+     "def": "a basic food that people buy all the time",
+     "audio": "c1-d357-w-staple.mp3"
+    },
+    {
+     "word": "breadline",
+     "mark": "breadline",
+     "ipa": "/ˈbredlaɪn/",
+     "def": "the level of income at which people have almost nothing",
+     "audio": "c1-d357-w-breadline.mp3"
+    },
+    {
+     "word": "profiteering",
+     "mark": "profiteering",
+     "ipa": "/ˌprɒfɪˈtɪərɪŋ/",
+     "def": "making unfair profit from other people's need",
+     "audio": "c1-d357-w-profiteering.mp3"
+    },
+    {
+     "word": "arrears",
+     "mark": "arrears",
+     "ipa": "/əˈrɪəz/",
+     "def": "money that should have been paid earlier",
+     "audio": "c1-d357-w-arrears.mp3"
+    },
+    {
+     "word": "subsistence",
+     "mark": "subsistence",
+     "ipa": "/səbˈsɪstəns/",
+     "def": "the minimum needed to stay alive",
+     "audio": "c1-d357-w-subsistence.mp3"
+    },
+    {
+     "word": "eviction",
+     "mark": "eviction",
+     "ipa": "/ɪˈvɪkʃn/",
+     "def": "being forced to leave a place you rent",
+     "audio": "c1-d357-w-eviction.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When was the oven built?",
+     "options": [
+      "1978",
+      "1968",
+      "1958",
+      "1986"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the writer say a guaranteed price also is?",
+     "options": [
+      "A capped price",
+      "A fair price",
+      "A rising price",
+      "A black market price"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why did Abu Khaled finally stop?",
+     "options": [
+      "The landlord evicted him",
+      "He ran out of flour",
+      "His workers left",
+      "The oven needed a part nobody could make"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What is on the street now?",
+     "options": [
+      "A supermarket",
+      "A car park",
+      "A phone shop",
+      "Another bakery"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, why does the writer say there is no such thing as half a bakery?",
+     "options": [
+      "The bread must be sold the same day",
+      "The whole value is one machine that must be hot at four in the morning",
+      "The rent is too high",
+      "The customers are loyal"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 636
+  },
+  {
+   "id": "c1-d358",
+   "day": 358,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Arithmetic of Hunger",
+   "titleAr": "حساب الجوع",
+   "canDo": "تشرح حساب الجوع وأرقامه.",
+   "audio": "c1-d358-story.mp3",
+   "passage": "There is a number in the reports for people who are food insecure, and there is a different number for people who are hungry, and the gap between the two numbers is where most of the honesty about this subject lives.\n\n*malnutrition* is the word the reports use, and it is a careful word. It covers a child who is not growing properly, a man who is eating enough calories and nothing else, a pregnant woman who is tired all the time. It does not cover the specific, physical, unarguable feeling of not having eaten, because that feeling is harder to count and impossible to put in a table.\n\nI once helped to count, for one week, in one street. We asked four hundred households what they had eaten the day before, and the answers were not what I expected. Very few people said they had eaten nothing. Most of them had eaten bread and tea, or rice and oil, and had eaten it twice, and had eaten it every day for a month.\n\nThat is the shape of hunger in a city: not *famine*, not the photographs, but a diet that has been reduced to its cheapest working parts. It is a kind of *hoarding* of the present, a decision made every morning to spend what there is on today rather than on a future that has no room in it.\n\nThe arithmetic is what stays with me. A family of five, a *destitution* that arrives not in one blow but in a series of small decisions: the milk replaced by tea, the chicken replaced by eggs, the eggs replaced by lentils, and then the lentils measured. Nobody in that family would describe themselves as poor. They would describe themselves as managing.\n\n*penury* is a word from books. The thing itself is quieter and has better manners. It is a woman at a market stall putting back two tomatoes and keeping one, and doing it in a way that does not attract attention, and then talking cheerfully to the man next to her about the price of everything, because talking about prices is what people do when they cannot change them.\n\nWhat the numbers miss is the *yield* of all this. A child who is undernourished at four does not simply get better at nine; the arithmetic of the body is that some things are decided early and stay decided. Every report I have read says the same thing in different words: the cheapest place to intervene is the earliest, and the earliest is the place where the political attention never is.\n\nI do not have a solution and I distrust anybody who arrives with one. What I have is a week of asking questions on one street, and the conviction that the word hunger has been moved out of the conversation and replaced by a word that sounds like a measurement, and that the measurement is being used to make the thing smaller than it is.\n\nThe week I spent asking those questions changed something in the way I read a newspaper. Before, a figure about food prices was a figure. Now it is a woman I met on a Tuesday who apologised for the state of her kitchen before I had asked her anything, and who offered me tea that I understood, halfway through drinking it, that she could not really afford. I have never worked out whether accepting that tea was the right thing to do. I think about it more often than I think about the numbers.\n\nI still have the notebook from that week, and I have never shown it to anybody, because it does not contain a single fact that would change a policy and it contains about forty that would change an argument.",
+   "vocab": [
+    {
+     "word": "malnutrition",
+     "mark": "malnutrition",
+     "ipa": "/ˌmælnjuːˈtrɪʃn/",
+     "def": "bad health caused by not eating the right food",
+     "audio": "c1-d358-w-malnutrition.mp3"
+    },
+    {
+     "word": "famine",
+     "mark": "famine",
+     "ipa": "/ˈfæmɪn/",
+     "def": "a period when there is very little food",
+     "audio": "c1-d358-w-famine.mp3"
+    },
+    {
+     "word": "hoarding",
+     "mark": "hoarding",
+     "ipa": "/ˈhɔːdɪŋ/",
+     "def": "keeping and hiding large amounts of something",
+     "audio": "c1-d358-w-hoarding.mp3"
+    },
+    {
+     "word": "destitution",
+     "mark": "destitution",
+     "ipa": "/ˌdestɪˈtjuːʃn/",
+     "def": "the state of having no money or possessions",
+     "audio": "c1-d358-w-destitution.mp3"
+    },
+    {
+     "word": "penury",
+     "mark": "penury",
+     "ipa": "/ˈpenjəri/",
+     "def": "extreme poverty",
+     "audio": "c1-d358-w-penury.mp3"
+    },
+    {
+     "word": "yield",
+     "mark": "yield",
+     "ipa": "/jiːld/",
+     "def": "the amount produced by something",
+     "audio": "c1-d358-w-yield.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the gap between the two numbers?",
+     "options": [
+      "A statistical error",
+      "The number of children",
+      "Where most of the honesty lives",
+      "The cost of the survey"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did most households say they had eaten?",
+     "options": [
+      "Nothing at all",
+      "Bread and tea, or rice and oil",
+      "Meat and vegetables",
+      "Only fruit"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How would the family describe themselves?",
+     "options": [
+      "As managing",
+      "As poor",
+      "As hungry",
+      "As desperate"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the writer say about a child who is undernourished at four?",
+     "options": [
+      "They always recover",
+      "They eat more later",
+      "It has no lasting effect",
+      "Some things are decided early and stay decided"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, why does the writer distrust the word used in reports?",
+     "options": [
+      "It is too emotional",
+      "It is not translated well",
+      "It sounds like a measurement and makes the thing seem smaller",
+      "It is used by politicians"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 631
+  },
+  {
+   "id": "c1-d359",
+   "day": 359,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Who Pays for the Bread",
+   "titleAr": "مين بيدفع تمن العيش",
+   "canDo": "تناقش مين بيدفع تمن العيش.",
+   "audio": "c1-d359-story.mp3",
+   "passage": "A loaf of bread in this country costs less than the flour in it, and everybody knows this, and almost nobody can tell you where the difference comes from.\n\nThe difference comes from the budget. The state buys wheat, the state sells it to the mills below cost, and the mill sells the flour on at a price that a baker can work with. Every step is invisible to the customer and every step is a *contraction* on somebody, because money that is spent on bread is money that is not spent on something else.\n\nThere is an *excise* logic to it that the officials never say out loud: cheap bread is the cheapest form of political stability ever invented. A government that keeps the loaf at the same price can survive a great deal. That is not a criticism, it is a description, and any honest account of the last forty years in this region has to begin with the price of bread and what happened when it moved.\n\nWhen the price did move, in 1977, the *toll* was paid in a way that nobody had planned. The subsidies were announced, the riots followed, the army came out, and the price went back. I have read three accounts of that week and they do not agree on the number of dead, which is normal, and they all agree on the reason, which is also normal.\n\nThe *bracket* of people who benefit is wider than you would think. It is not only the poor. Every household that eats bread is being paid a small amount every day, and the amount is the same whether the household needs it or not. A rich man and a poor man get the same subsidy on the same loaf, and the rich man's loaf is a rounding error in his week, and the poor man's loaf is his week.\n\nThe *rebate* that never appears anywhere is the one paid by the farmer. Wheat is bought at a price that is set, and the set price has never quite kept up with the cost of diesel and seed, and so a small farmer subsidises a national policy and is thanked for it in a speech once a year.\n\nI have heard people argue for a *waiver* of the whole system, for letting the price find its own level. The argument is economically respectable and politically impossible, and both of those things are true at once, and the reason is the 1977 week. A country remembers one week for forty years and then builds a policy around the memory, and the policy outlives the people who remember why.\n\nWhat I think, and I hold it loosely, is that the bread subsidy is not really an economic instrument at all. It is a promise made by one generation to another, in a currency that nobody has ever audited, and the fact that it is inefficient is the least interesting thing about it.\n\nThere is a second bakery on the same street that has never taken the subsidised flour. The owner buys on the open market, charges twice as much, and has a queue every morning, and his customers are not rich. I asked him why they come, and he said a sentence I have not been able to argue with: that the subsidised loaf is cheap and the unsubsidised loaf is bread. He was not being clever. He was telling me that the price of a thing and the value of a thing are two different numbers, and that a country can spend forty years getting the first one right and the second one wrong.",
+   "vocab": [
+    {
+     "word": "contraction",
+     "mark": "contraction",
+     "ipa": "/kənˈtrækʃn/",
+     "def": "a period when the economy gets smaller",
+     "audio": "c1-d359-w-contraction.mp3"
+    },
+    {
+     "word": "excise",
+     "mark": "excise",
+     "ipa": "/ˈeksaɪz/",
+     "def": "a tax charged on goods made or sold inside a country",
+     "audio": "c1-d359-w-excise.mp3"
+    },
+    {
+     "word": "toll",
+     "mark": "toll",
+     "ipa": "/təʊl/",
+     "def": "the number of people hurt or killed, or a charge paid",
+     "audio": "c1-d359-w-toll.mp3"
+    },
+    {
+     "word": "bracket",
+     "mark": "bracket",
+     "ipa": "/ˈbrækɪt/",
+     "def": "a group of people with the same income or status",
+     "audio": "c1-d359-w-bracket.mp3"
+    },
+    {
+     "word": "rebate",
+     "mark": "rebate",
+     "ipa": "/ˈriːbeɪt/",
+     "def": "money paid back to you from what you paid",
+     "audio": "c1-d359-w-rebate.mp3"
+    },
+    {
+     "word": "waiver",
+     "mark": "waiver",
+     "ipa": "/ˈweɪvə/",
+     "def": "an official decision not to apply a rule or charge",
+     "audio": "c1-d359-w-waiver.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where does the difference between the loaf and the flour come from?",
+     "options": [
+      "The baker's profit",
+      "The mill's discount",
+      "The customer's tip",
+      "The budget"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What happened in 1977?",
+     "options": [
+      "The subsidy was cancelled for good",
+      "The bakeries closed",
+      "The price moved, the riots followed and the price went back",
+      "Wheat was imported for the first time"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Who benefits from the bread subsidy?",
+     "options": [
+      "Only the poorest families",
+      "Every household that eats bread, rich and poor alike",
+      "Only the bakers",
+      "Only the farmers"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who pays a rebate that never appears anywhere?",
+     "options": [
+      "The small farmer",
+      "The mill",
+      "The ministry",
+      "The customer"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does the writer call the bread subsidy at the end?",
+     "options": [
+      "An efficient economic instrument",
+      "A mistake that should end",
+      "A gift from the state",
+      "A promise between generations in a currency nobody audited"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 606
+  },
+  {
+   "id": "c1-d360",
+   "day": 360,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Currency of Dignity",
+   "titleAr": "الكرامة كعملة",
+   "canDo": "تتكلم عن الكرامة كعملة.",
+   "audio": "c1-d360-story.mp3",
+   "passage": "My grandmother refused money from her sons and accepted a *stipend* from the state, and it took me twenty years to understand that these two facts were not in contradiction.\n\nMoney from a son is a gift, and a gift has a story attached to it. It says that the mother needs help, that the son is doing well, that the roles have reversed. The *dole* says none of that. The dole is impersonal, it arrives because a rule says so, and a woman can take it without becoming, in her own mind, a person who is supported.\n\nThat is the currency of dignity, and it does not appear in any economic model that I have read. It is not measurable in pounds and it behaves like money in every way that matters: it can be earned, spent, saved, borrowed against, and lost. A man can be rich and bankrupt in it. I have met both.\n\nI have watched a *remittance* change a family's position in a village, and I have watched what happens when it stops. The money is the visible part. The invisible part is that the family that receives it has a standing, and the standing is what buys the good marriage, the place at the school, the man who will lend you his truck. When the money stops, the standing does not stop immediately. It *erodes*, which is worse, because it is slow and everybody can see it happening.\n\n*honesty* is a currency in the same way, and it is the one I have thought about most. A man who is known to be honest can borrow money without a paper, which is worth about eleven per cent a year in this market. That is not a metaphor. It is a real number, and the men who run small businesses know it exactly, and they will tell you that a reputation is the cheapest credit line available to anybody who has no collateral.\n\nThe opposite is also exact. I knew a man who was *tactless* in a way that people forgave for years, because he was generous, and then one day he was not generous any more and nobody forgave anything. That is how these currencies work: they are not separate accounts. A withdrawal in one is often a withdrawal in all of them.\n\nWhat I find difficult is that dignity is not distributed by need. The family that most needs the help is often the one that can least afford to be seen taking it, and the whole apparatus of welfare is built by people who have never had to weigh a *remittance* against their own standing in a street where everybody knows everything.\n\nSo my grandmother took the pension and refused the envelope, and she was not being proud in the way that people mean when they say proud. She was doing arithmetic, in a currency she had spent her whole life earning, and she had worked out exactly what she could afford.\n\nI have started to notice the small performances people make to protect this currency. A man who is out of work will leave the house at eight in his work clothes and come back at six, and everybody in the building knows and nobody says anything, and the whole street participates in an arrangement that costs nothing and preserves everything. I used to find it sad. Now I think it is one of the more sophisticated things a neighbourhood can do, and I have never once seen it written about in a report on unemployment.\n\nShe died in 2019 and the pension stopped on a Tuesday, and the office sent a letter asking for a form, and I filled it in, and it was the last piece of paperwork in her name and I did it badly on purpose, which is not a rational thing to do and I would do it again.",
+   "vocab": [
+    {
+     "word": "stipend",
+     "mark": "stipend",
+     "ipa": "/ˈstaɪpend/",
+     "def": "a small regular payment, often from an institution",
+     "audio": "c1-d360-w-stipend.mp3"
+    },
+    {
+     "word": "dole",
+     "mark": "dole",
+     "ipa": "/dəʊl/",
+     "def": "money paid by the state to people without work",
+     "audio": "c1-d360-w-dole.mp3"
+    },
+    {
+     "word": "remittance",
+     "mark": "remittance",
+     "ipa": "/rɪˈmɪtns/",
+     "def": "money sent home by someone working away",
+     "audio": "c1-d360-w-remittance.mp3"
+    },
+    {
+     "word": "honesty",
+     "mark": "honesty",
+     "ipa": "/ˈɒnəsti/",
+     "def": "the quality of being truthful",
+     "audio": "c1-d360-w-honesty.mp3"
+    },
+    {
+     "word": "tactless",
+     "mark": "tactless",
+     "ipa": "/ˈtæktləs/",
+     "def": "saying things that upset people without meaning to",
+     "audio": "c1-d360-w-tactless.mp3"
+    },
+    {
+     "word": "erode",
+     "mark": "erodes",
+     "ipa": "/ɪˈrəʊd/",
+     "def": "to wear away slowly over time",
+     "audio": "c1-d360-w-erode.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did the grandmother accept and what did she refuse?",
+     "options": [
+      "A state stipend, and money from her sons",
+      "Money from her sons, and the state stipend",
+      "Both",
+      "Neither"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why is the dole different from a gift?",
+     "options": [
+      "It is larger",
+      "It is paid monthly",
+      "It comes from a stranger",
+      "It arrives because a rule says so, not because she needs help"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What happens to a family's standing when remittances stop?",
+     "options": [
+      "It stops at once",
+      "It improves",
+      "It erodes slowly and everyone can see it",
+      "Nobody notices"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does the writer say an honest reputation is worth in this market?",
+     "options": [
+      "Nothing measurable",
+      "About eleven per cent a year",
+      "A good marriage",
+      "A place at a school"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does the writer mean by saying dignity is not distributed by need?",
+     "options": [
+      "The family that needs help most can least afford to be seen taking it",
+      "Rich people get more respect",
+      "The state gives dignity to everyone",
+      "Need is impossible to measure"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 651
+  },
+  {
+   "id": "c1-d361",
+   "day": 361,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Inflation and Its Small Victims",
+   "titleAr": "ضحايا التضخم الصغار",
+   "canDo": "تحلل ضحايا التضخم الصغار.",
+   "audio": "c1-d361-story.mp3",
+   "passage": "Inflation is reported as a single number, and the number is an average, and an average is a way of making sure that nobody in particular is described.\n\nWhen they said the rate was twelve per cent, my neighbour's rent went up by thirty and his salary went up by nothing. The average was true. It was also, for him, a fiction that he was paying for with real money, and the gap between the average and his life is where this whole subject actually lives.\n\n*stagflation* is the word for the version of this that governments fear most: prices rising while the economy is not growing, so that the usual tools do not work. You cannot raise interest rates to cool prices without killing the jobs, and you cannot protect the jobs without feeding the prices. I have lived through one such period and I can report that the arguments in the newspapers were excellent and the bread was still expensive.\n\n*hyperinflation* is a different animal and I have only seen it from a distance, through the stories of people who lived it. What they all say is the same thing: the moment it becomes serious is not the moment prices are high, it is the moment people stop holding the currency. When a man is paid and immediately buys something, anything, because the money will be worth less tonight, the system has already failed, and the failure is in the behaviour, not in the number. *insolvency* arrives at the end of that road, and it arrives for people who did nothing wrong except hold the wrong thing.\n\nThe *hike* in prices hits everybody, but it does not hit everybody at the same time or in the same place. A man with a mortgage is protected for a while; his payment is fixed. A man who rents is exposed immediately. A man with savings in a bank is losing quietly; a man with a loan is winning quietly; and neither of them feels like a winner or a loser, which is why the political reaction is always so strange.\n\nThe *depreciation* of the currency is only one channel, and the pain is distributed by contract, and most people have never read theirs. The people who understood this were the ones who had a fixed rent from 1995 or a pension indexed to something sensible, and they were not the clever ones, they were the lucky ones, and the difference between clever and lucky is invisible until the year it matters.\n\n*erosion* is the right metaphor and it is not a metaphor. A salary that stays the same in a year of twelve per cent is a salary cut of twelve per cent, and the cut is delivered in a way that nobody has to announce, which is why it is so popular with employers and so hard to resist. You cannot strike against an average.\n\nI do not have a theory of what should be done. What I have is a notebook of what things cost in 2019 and what they cost now, and the two columns tell a story that the rate does not, and the story is about small decisions: which medicine is bought, which school is chosen, which visit to a relative is postponed until the fare comes down, and never does.\n\nThere is one more victim and it is the one nobody counts. Inflation punishes the person who is careful. A man who saved for eleven years to buy a flat finds that the flat has moved further away than it was when he started, and the saving was not wasted exactly, it was simply outrun. The generation that did everything right is the one that is angriest, and their anger is not irrational, and every government that has tried to explain the average to them has discovered that the average is not an argument you can make to a man with a notebook.",
+   "vocab": [
+    {
+     "word": "stagflation",
+     "mark": "stagflation",
+     "ipa": "/stæɡˈfleɪʃn/",
+     "def": "rising prices at a time when the economy is not growing",
+     "audio": "c1-d361-w-stagflation.mp3"
+    },
+    {
+     "word": "hyperinflation",
+     "mark": "hyperinflation",
+     "ipa": "/ˌhaɪpərɪnˈfleɪʃn/",
+     "def": "extremely fast and out-of-control price rises",
+     "audio": "c1-d361-w-hyperinflation.mp3"
+    },
+    {
+     "word": "hike",
+     "mark": "hike",
+     "ipa": "/haɪk/",
+     "def": "a sudden large increase in price or rate",
+     "audio": "c1-d361-w-hike.mp3"
+    },
+    {
+     "word": "depreciation",
+     "mark": "depreciation",
+     "ipa": "/dɪˌpriːʃiˈeɪʃn/",
+     "def": "a fall in the value of money or goods",
+     "audio": "c1-d361-w-depreciation.mp3"
+    },
+    {
+     "word": "erosion",
+     "mark": "erosion",
+     "ipa": "/ɪˈrəʊʒn/",
+     "def": "the slow wearing away of something",
+     "audio": "c1-d361-w-erosion.mp3"
+    },
+    {
+     "word": "insolvency",
+     "mark": "insolvency",
+     "ipa": "/ɪnˈsɒlvənsi/",
+     "def": "the state of being unable to pay your debts",
+     "audio": "c1-d361-w-insolvency.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What happened to the writer's neighbour?",
+     "options": [
+      "Rent and salary both up twelve per cent",
+      "Rent up thirty per cent, salary unchanged",
+      "Rent unchanged, salary up",
+      "He lost his job"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is stagflation?",
+     "options": [
+      "Rising prices while the economy is not growing",
+      "Falling prices and falling wages",
+      "Rapid growth with no inflation",
+      "A single sudden price rise"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "When does hyperinflation become serious, according to the people who lived it?",
+     "options": [
+      "When prices double",
+      "When the government resigns",
+      "When shops close",
+      "When people stop holding the currency"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Who is protected for a while when prices rise?",
+     "options": [
+      "A man who rents",
+      "A man with savings in a bank",
+      "A man with a fixed mortgage payment",
+      "A man with no income"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, why does the writer say a salary that stays the same is a cut?",
+     "options": [
+      "Because taxes rise",
+      "Because its buying power falls without anyone announcing it",
+      "Because the employer saves money",
+      "Because prices fall later"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 657
   }
  ]
 }
