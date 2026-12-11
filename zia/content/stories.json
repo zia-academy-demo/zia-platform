@@ -5,7 +5,8 @@
   "demo-preview",
   "starters-a2-b2",
   "batch-1-renumber",
-  "batch-2-a1-d42-51"
+  "batch-2-a1-d42-51",
+  "batch-3-a1-d16-20-d36-40"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -5488,6 +5489,1106 @@
    ],
    "audio": "a1-d51-story.mp3",
    "words": 152
+  },
+  {
+   "id": "a1-d16",
+   "day": 16,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "The Barbershop on Saturday",
+   "titleAr": "الحلاق يوم السبت",
+   "canDo": "تحجز ميعاد عند الحلاق وتقول عايز إيه.",
+   "audio": "a1-d16-story-v2.mp3",
+   "passage": "Every three weeks, I go to the *barber* on Saturday. His shop is small, with one chair and a big *mirror*.\n\n\"Sit,\" he says. \"The same?\"\n\n\"The same. Short on the sides, a little on top.\"\n\nHe starts with the machine, then the scissors. He does not talk much, and I like that. When he finishes the *haircut*, he asks, \"The *beard*?\"\n\n\"Just *trim* it, please. Not short.\"\n\nI look in the mirror. It is good. I pay forty pounds and he says, \"Next time, come on Thursday. Saturday is full.\"\n\nOutside, the street is busy. Two men are waiting at the door, and one of them says, \"How long?\"\n\n\"Ten minutes,\" the barber says. \"Everybody wants a *shave* on Saturday.\"\n\nI walk home with a clean face and a light head. It is the best forty pounds of the month.",
+   "vocab": [
+    {
+     "word": "barber",
+     "mark": "barber",
+     "ipa": "/ˈbɑːbə(r)/",
+     "def": "the man who cuts men's hair",
+     "audio": "a1-d16-w-barber.mp3"
+    },
+    {
+     "word": "mirror",
+     "mark": "mirror",
+     "ipa": "/ˈmɪrə(r)/",
+     "def": "the glass you look in to see yourself",
+     "audio": "a1-d16-w-mirror.mp3"
+    },
+    {
+     "word": "haircut",
+     "mark": "haircut",
+     "ipa": "/ˈheəkʌt/",
+     "def": "the act of cutting your hair",
+     "audio": "a1-d16-w-haircut.mp3"
+    },
+    {
+     "word": "beard",
+     "mark": "beard",
+     "ipa": "/bɪəd/",
+     "def": "the hair on a man's face",
+     "audio": "a1-d16-w-beard.mp3"
+    },
+    {
+     "word": "trim",
+     "mark": "trim",
+     "ipa": "/trɪm/",
+     "def": "to cut a little, to make something tidy",
+     "audio": "a1-d16-w-trim.mp3"
+    },
+    {
+     "word": "shave",
+     "mark": "shave",
+     "ipa": "/ʃeɪv/",
+     "def": "to cut hair off your face with a razor",
+     "audio": "a1-d16-w-shave.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How often does he go to the barber?",
+     "options": [
+      "Every three weeks",
+      "Every week",
+      "Every month",
+      "Every year"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How many chairs are in the shop?",
+     "options": [
+      "Four",
+      "Two",
+      "Three",
+      "One"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How much does he pay?",
+     "options": [
+      "Twenty pounds",
+      "Thirty pounds",
+      "Forty pounds",
+      "Fifty pounds"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Which day does the barber say is full?",
+     "options": [
+      "Thursday",
+      "Saturday",
+      "Sunday",
+      "Monday"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"trim\" mean?",
+     "options": [
+      "To cut a little",
+      "To cut everything",
+      "To wash",
+      "To colour"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 141
+  },
+  {
+   "id": "a1-d17",
+   "day": 17,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "The Clinic Downstairs",
+   "titleAr": "العيادة اللي تحت البيت",
+   "canDo": "تحجز ميعاد عند الدكتور وتقول انت تعبان فين.",
+   "audio": "a1-d17-story-v2.mp3",
+   "passage": "On Tuesday I wake up with a *sore throat* and a *temperature*. I cannot speak well, so I write on my phone and show it to my wife.\n\n\"Go to the *clinic* downstairs,\" she says.\n\nThe clinic is on the ground floor of my building. The woman at the desk asks my name and gives me a number. I wait twenty minutes.\n\n\"What is the problem?\" the doctor asks.\n\n\"My throat. And I am hot, then cold.\"\n\nShe *checks* my throat and my ears, and takes my temperature again. \"It is an infection. Not serious. Take this *prescription* to the *pharmacy* and drink a lot of water.\"\n\nI go to the pharmacy next door. The medicine costs sixty pounds. By Thursday I can speak again.\n\n\"You see?\" my wife says. \"In this street, everything is downstairs.\"",
+   "vocab": [
+    {
+     "word": "sore throat",
+     "mark": "sore throat",
+     "ipa": "/ˌsɔː ˈθrəʊt/",
+     "def": "a throat that hurts when you speak or swallow",
+     "audio": "a1-d17-w-sore-throat.mp3"
+    },
+    {
+     "word": "temperature",
+     "mark": "temperature",
+     "ipa": "/ˈtemprətʃə(r)/",
+     "def": "how hot or cold your body is",
+     "audio": "a1-d17-w-temperature.mp3"
+    },
+    {
+     "word": "clinic",
+     "mark": "clinic",
+     "ipa": "/ˈklɪnɪk/",
+     "def": "a small place where you see a doctor",
+     "audio": "a1-d17-w-clinic.mp3"
+    },
+    {
+     "word": "check",
+     "mark": "checks",
+     "ipa": "/tʃek/",
+     "def": "to look at something carefully to see if it is fine",
+     "audio": "a1-d17-w-check.mp3"
+    },
+    {
+     "word": "prescription",
+     "mark": "prescription",
+     "ipa": "/prɪˈskrɪpʃn/",
+     "def": "the paper from a doctor that tells the pharmacy what medicine you need",
+     "audio": "a1-d17-w-prescription.mp3"
+    },
+    {
+     "word": "pharmacy",
+     "mark": "pharmacy",
+     "ipa": "/ˈfɑːməsi/",
+     "def": "the shop where you buy medicine",
+     "audio": "a1-d17-w-pharmacy.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is wrong with him?",
+     "options": [
+      "A bad back",
+      "A sore throat and a temperature",
+      "A broken arm",
+      "A headache"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where is the clinic?",
+     "options": [
+      "In his building",
+      "Across the city",
+      "Next to the station",
+      "In the market"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How long does he wait?",
+     "options": [
+      "Ten minutes",
+      "Two hours",
+      "One hour",
+      "Twenty minutes"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How much is the medicine?",
+     "options": [
+      "Twenty pounds",
+      "Forty pounds",
+      "Sixty pounds",
+      "One hundred"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is a \"prescription\"?",
+     "options": [
+      "A bill from the pharmacy",
+      "A paper from a doctor for medicine",
+      "A kind of clinic",
+      "A temperature"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 136
+  },
+  {
+   "id": "a1-d18",
+   "day": 18,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "My Cousin's Wedding",
+   "titleAr": "فرح بنت خالتي",
+   "canDo": "تحكي عن فرح: مين كان فيه وإيه اللي حصل.",
+   "audio": "a1-d18-story-v2.mp3",
+   "passage": "My cousin's wedding was on Friday. I got the *invitation* three weeks before, and my mother called me every day about it.\n\nThe *bride* wore a white *dress* and gold. The *groom* stood next to her and looked afraid and happy at the same time. Two hundred *guests*, and the hall was very loud.\n\nI sat with my uncles at a table near the door. We ate, we talked about prices, and watched the same six songs all night.\n\nAt eleven, my mother pulled me to the front. \"Come and *dance*,\" she said. I do not dance, but she is my mother, so I danced badly for two minutes.\n\nThe bride's father cried. He tried to hide it with his hand, and everybody saw.\n\nAt one in the morning, we drove home. My feet hurt, and my ears were full of music. Weddings in this family always end this way.",
+   "vocab": [
+    {
+     "word": "invitation",
+     "mark": "invitation",
+     "ipa": "/ˌɪnvɪˈteɪʃn/",
+     "def": "the card that asks you to come to a wedding or a party",
+     "audio": "a1-d18-w-invitation.mp3"
+    },
+    {
+     "word": "bride",
+     "mark": "bride",
+     "ipa": "/braɪd/",
+     "def": "the woman who is getting married",
+     "audio": "a1-d18-w-bride.mp3"
+    },
+    {
+     "word": "dress",
+     "mark": "dress",
+     "ipa": "/dres/",
+     "def": "a piece of clothing that women wear, long or short",
+     "audio": "a1-d18-w-dress.mp3"
+    },
+    {
+     "word": "groom",
+     "mark": "groom",
+     "ipa": "/ɡruːm/",
+     "def": "the man who is getting married",
+     "audio": "a1-d18-w-groom.mp3"
+    },
+    {
+     "word": "guests",
+     "mark": "guests",
+     "ipa": "/ɡests/",
+     "def": "the people who come to a wedding or a party",
+     "audio": "a1-d18-w-guests.mp3"
+    },
+    {
+     "word": "dance",
+     "mark": "dance",
+     "ipa": "/dɑːns/",
+     "def": "to move your body to music",
+     "audio": "a1-d18-w-dance.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When was the wedding?",
+     "options": [
+      "Thursday",
+      "Saturday",
+      "Friday",
+      "Sunday"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How many guests were there?",
+     "options": [
+      "Fifty",
+      "Two hundred",
+      "One hundred",
+      "Six hundred"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where did the writer sit?",
+     "options": [
+      "Near the door",
+      "At the front",
+      "With the bride",
+      "Near the music"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did his mother ask him to do?",
+     "options": [
+      "Eat more",
+      "Take a photo",
+      "Go home",
+      "Dance"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, who is the \"bride\"?",
+     "options": [
+      "A guest",
+      "The mother",
+      "The woman getting married",
+      "The cousin's sister"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 150
+  },
+  {
+   "id": "a1-d19",
+   "day": 19,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "The Tea Cart on the Street",
+   "titleAr": "عربية الشاي في الشارع",
+   "canDo": "تشتري شاي من العربة وتسأل عن السعر.",
+   "audio": "a1-d19-story-v2.mp3",
+   "passage": "There is a tea *cart* near my work. The man pushes it every morning at six and puts it under a tree. He has tea, mint and coffee, a *glass* for each, and one small *tray*.\n\nAt eight, there is a line. Men in white shirts, drivers, and two women from the bank.\n\n\"Tea with *mint*,\" I say.\n\n\"Sugar?\"\n\n\"One.\"\n\nHe puts the glass on the tray and *stirs* it once, twice. *Steam* comes off the top. It costs five pounds.\n\n\"You are from the office?\" he asks.\n\n\"Yes. The building next to the bank.\"\n\n\"Then I will know your face,\" he says. \"Every morning, same time?\"\n\n\"Most days.\"\n\nI take the glass and stand with the others under the tree. For five minutes, nobody looks at a phone. We hold the hot glass and drink. Then we go back to work, and the street becomes normal again.",
+   "vocab": [
+    {
+     "word": "cart",
+     "mark": "cart",
+     "ipa": "/kɑːt/",
+     "def": "a small vehicle with wheels that you push or pull",
+     "audio": "a1-d19-w-cart.mp3"
+    },
+    {
+     "word": "glass",
+     "mark": "glass",
+     "ipa": "/ɡlɑːs/",
+     "def": "a small cup made of glass",
+     "audio": "a1-d19-w-glass.mp3"
+    },
+    {
+     "word": "tray",
+     "mark": "tray",
+     "ipa": "/treɪ/",
+     "def": "a flat thing with low sides for carrying cups",
+     "audio": "a1-d19-w-tray.mp3"
+    },
+    {
+     "word": "mint",
+     "mark": "mint",
+     "ipa": "/mɪnt/",
+     "def": "a small green leaf with a cool taste",
+     "audio": "a1-d19-w-mint.mp3"
+    },
+    {
+     "word": "stirs",
+     "mark": "stirs",
+     "ipa": "/stɜːz/",
+     "def": "moves a spoon around in a drink",
+     "audio": "a1-d19-w-stir.mp3"
+    },
+    {
+     "word": "steam",
+     "mark": "Steam",
+     "ipa": "/stiːm/",
+     "def": "the hot white air that comes from boiling water",
+     "audio": "a1-d19-w-steam.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When does the tea man come?",
+     "options": [
+      "At noon",
+      "At eight",
+      "At ten",
+      "At six"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the writer order?",
+     "options": [
+      "Coffee with milk",
+      "Tea with no sugar",
+      "Tea with mint",
+      "Cold water"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much is the tea?",
+     "options": [
+      "Two pounds",
+      "Five pounds",
+      "Three pounds",
+      "Ten pounds"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where does the writer work?",
+     "options": [
+      "Next to the bank",
+      "In the bank",
+      "At the market",
+      "In the school"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"stir\" mean?",
+     "options": [
+      "To stand",
+      "To make tea",
+      "To pay",
+      "To move a spoon in a drink"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 148
+  },
+  {
+   "id": "a1-d20",
+   "day": 20,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "Ten Minutes Before Sleep",
+   "titleAr": "عشر دقايق قبل النوم",
+   "canDo": "تحكي اللي بتعمله قبل ما تنام.",
+   "audio": "a1-d20-story-v2.mp3",
+   "passage": "My last ten minutes of the day are always the same. I *switch off* the big light, and I put my *phone* on the table far from the bed.\n\nThen I *brush* my teeth, wash my face, and put on my *pyjamas*. The *alarm* is already on for six thirty.\n\nAfter that, I sit on the bed for five minutes and do nothing. No phone, no television. Sometimes I look at the wall and think about the day.\n\nMy wife says this is strange. \"Why do you sit and do nothing?\"\n\n\"Because I am not doing anything,\" I say.\n\nShe laughs at me, but she has started doing the same thing.\n\nThen I lie down, and most nights I do not *dream*. My mother says that means I sleep well. I do not know if it is true, but I sleep well.",
+   "vocab": [
+    {
+     "word": "switch off",
+     "mark": "switch off",
+     "ipa": "/swɪtʃ ˈɒf/",
+     "def": "to turn off a light or machine",
+     "audio": "a1-d20-w-switch-off.mp3"
+    },
+    {
+     "word": "phone",
+     "mark": "phone",
+     "ipa": "/fəʊn/",
+     "def": "the small machine you call and message people on",
+     "audio": "a1-d20-w-phone.mp3"
+    },
+    {
+     "word": "brush",
+     "mark": "brush",
+     "ipa": "/brʌʃ/",
+     "def": "to clean your teeth with a small brush",
+     "audio": "a1-d20-w-brush.mp3"
+    },
+    {
+     "word": "pyjamas",
+     "mark": "pyjamas",
+     "ipa": "/pəˈdʒɑːməz/",
+     "def": "the soft clothes you wear in bed",
+     "audio": "a1-d20-w-pyjamas.mp3"
+    },
+    {
+     "word": "alarm",
+     "mark": "alarm",
+     "ipa": "/əˈlɑːm/",
+     "def": "the sound that wakes you in the morning",
+     "audio": "a1-d20-w-alarm.mp3"
+    },
+    {
+     "word": "dream",
+     "mark": "dream",
+     "ipa": "/driːm/",
+     "def": "the pictures in your head when you sleep",
+     "audio": "a1-d20-w-dream.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where does he put his phone?",
+     "options": [
+      "On the table far from the bed",
+      "Under his pillow",
+      "In the kitchen",
+      "In his bag"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What time is the alarm for?",
+     "options": [
+      "Six",
+      "Seven thirty",
+      "Seven",
+      "Six thirty"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How long does he sit on the bed?",
+     "options": [
+      "Two minutes",
+      "Ten minutes",
+      "Five minutes",
+      "Half an hour"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does his wife do now?",
+     "options": [
+      "She goes to bed early",
+      "She does the same thing",
+      "She watches television",
+      "She calls her mother"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"switch off\" mean?",
+     "options": [
+      "To turn off a light",
+      "To change a light",
+      "To go to bed",
+      "To clean"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 142
+  },
+  {
+   "id": "a1-d36",
+   "day": 36,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Ferry to the Other Side",
+   "titleAr": "المعدية للبر التاني",
+   "canDo": "تسأل عن ميعاد المركب وتشتري تذكرة.",
+   "audio": "a1-d36-story.mp3",
+   "passage": "I want to visit the other side of the water. The *ferry* leaves from a small *harbour* behind the market.\n\nAt the *ticket office*, a boy is asleep on a chair. I knock on the glass and he wakes up.\n\n\"Two tickets, please. One way.\"\n\n\"Ten pounds. The boat *sails* at eleven and at one.\"\n\n\"Is the *crossing* long?\"\n\n\"Twenty minutes. Sit on the *deck*. Inside, it smells of fish.\"\n\nI sit on the deck with the wind in my face. A woman next to me gives her child a biscuit, and an old man sleeps with his hat over his eyes. Halfway across, the water gets rough and my stomach turns.\n\n\"Are you sick?\" the woman asks.\n\n\"A little.\"\n\n\"Look at the land, not the water,\" she says. I do, and it helps. Twenty minutes later, we arrive, and I am fine.",
+   "vocab": [
+    {
+     "word": "ferry",
+     "mark": "ferry",
+     "ipa": "/ˈferi/",
+     "def": "a boat that carries people across water again and again",
+     "audio": "a1-d36-w-ferry.mp3"
+    },
+    {
+     "word": "harbour",
+     "mark": "harbour",
+     "ipa": "/ˈhɑːbə(r)/",
+     "def": "the place where boats stop and wait",
+     "audio": "a1-d36-w-harbour.mp3"
+    },
+    {
+     "word": "ticket office",
+     "mark": "ticket office",
+     "ipa": "/ˈtɪkɪt ˌɒfɪs/",
+     "def": "the small place where you buy travel tickets",
+     "audio": "a1-d36-w-ticket-office.mp3"
+    },
+    {
+     "word": "sails",
+     "mark": "sails",
+     "ipa": "/seɪlz/",
+     "def": "leaves the harbour and starts moving on the water",
+     "audio": "a1-d36-w-sail.mp3"
+    },
+    {
+     "word": "crossing",
+     "mark": "crossing",
+     "ipa": "/ˈkrɒsɪŋ/",
+     "def": "a journey across water",
+     "audio": "a1-d36-w-crossing.mp3"
+    },
+    {
+     "word": "deck",
+     "mark": "deck",
+     "ipa": "/dek/",
+     "def": "the open floor of a boat where people sit",
+     "audio": "a1-d36-w-deck.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where does the ferry leave from?",
+     "options": [
+      "Behind the market",
+      "In front of the station",
+      "Next to the school",
+      "Near the airport"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How much are two tickets?",
+     "options": [
+      "Five pounds",
+      "Forty pounds",
+      "Twenty pounds",
+      "Ten pounds"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "When do the boats sail?",
+     "options": [
+      "At nine and eleven",
+      "At one and three",
+      "At eleven and one",
+      "Every hour"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why should he sit on the deck?",
+     "options": [
+      "It is cheaper",
+      "It smells of fish inside",
+      "There are no seats inside",
+      "It is faster"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is the \"deck\"?",
+     "options": [
+      "The open floor of a boat",
+      "A kind of ticket",
+      "The front of the harbour",
+      "A small room"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 143
+  },
+  {
+   "id": "a1-d37",
+   "day": 37,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "A Question in the Station",
+   "titleAr": "سؤال في المحطة",
+   "canDo": "تسأل عن الحمام في مكان عام وتفهم الرد.",
+   "audio": "a1-d37-story.mp3",
+   "passage": "In the station, I need the *toilet*, and I cannot see it anywhere. I ask a man in a uniform.\n\n\"Excuse me. Where is the toilet?\"\n\n\"*Downstairs*,\" he says, and points with his whole hand. \"At the end of the *corridor*. Ten pounds. The man there gives you paper.\"\n\nI walk down the stairs and find the corridor. There are two doors: *male* and *female*. A woman is cleaning the floor with a lot of water.\n\n\"Careful,\" she says. \"It is wet.\"\n\nI pay ten pounds. Inside, there is one *tap* and no soap, so I use the water in my bottle. When I come out, the same woman points at my hands and laughs. \"There is soap,\" she says. \"On the wall. Behind the door.\"\n\nI go back in. She is right. I wash my hands twice and thank her.",
+   "vocab": [
+    {
+     "word": "toilet",
+     "mark": "toilet",
+     "ipa": "/ˈtɔɪlət/",
+     "def": "the room with a toilet in it",
+     "audio": "a1-d37-w-toilet.mp3"
+    },
+    {
+     "word": "downstairs",
+     "mark": "Downstairs",
+     "ipa": "/ˌdaʊnˈsteəz/",
+     "def": "on the floor below you",
+     "audio": "a1-d37-w-downstairs.mp3"
+    },
+    {
+     "word": "corridor",
+     "mark": "corridor",
+     "ipa": "/ˈkɒrɪdɔː(r)/",
+     "def": "a long narrow passage inside a building",
+     "audio": "a1-d37-w-corridor.mp3"
+    },
+    {
+     "word": "male",
+     "mark": "male",
+     "ipa": "/meɪl/",
+     "def": "for men",
+     "audio": "a1-d37-w-male.mp3"
+    },
+    {
+     "word": "female",
+     "mark": "female",
+     "ipa": "/ˈfiːmeɪl/",
+     "def": "for women",
+     "audio": "a1-d37-w-female.mp3"
+    },
+    {
+     "word": "tap",
+     "mark": "tap",
+     "ipa": "/tæp/",
+     "def": "the thing water comes out of",
+     "audio": "a1-d37-w-tap.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where is the toilet?",
+     "options": [
+      "Upstairs",
+      "Downstairs",
+      "Outside the station",
+      "Next to the ticket office"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How much does it cost?",
+     "options": [
+      "Ten pounds",
+      "Five pounds",
+      "Fifteen pounds",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the man at the toilet give you?",
+     "options": [
+      "Soap",
+      "A towel",
+      "Water",
+      "Paper"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why does the woman laugh?",
+     "options": [
+      "He walked on the wet floor",
+      "He paid too much",
+      "The soap is behind the door",
+      "He cannot find the door"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is a \"corridor\"?",
+     "options": [
+      "A kind of toilet",
+      "A long narrow passage",
+      "A ticket machine",
+      "A door"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 141
+  },
+  {
+   "id": "a1-d38",
+   "day": 38,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Money Changer",
+   "titleAr": "الصراف",
+   "canDo": "تحوّل فلوس وتسأل عن السعر.",
+   "audio": "a1-d38-story.mp3",
+   "passage": "I need foreign money for my trip. I go to an *exchange* office near the station.\n\n\"What is the *rate* today?\" I ask.\n\n\"One dollar for fifty pounds,\" the man says. \"How much do you want?\"\n\n\"Three hundred dollars.\"\n\nHe takes out a calculator and shows me the *amount*: fifteen thousand pounds. Then he says, \"There is a *commission*. One percent.\"\n\n\"One percent? The bank takes less.\"\n\n\"The bank takes two hours,\" he says. \"I take five minutes.\"\n\nHe is right, and I am in a hurry, so I agree. I give him the money in *notes*, he counts it twice, and he asks for my passport and a *signature*.\n\n\"Count it here,\" he says, and pushes the dollars across the counter. \"Never count money at home. Count it in front of the man.\"\n\nI count it. It is correct. Then I put it deep in my bag.",
+   "vocab": [
+    {
+     "word": "exchange",
+     "mark": "exchange",
+     "ipa": "/ɪksˈtʃeɪndʒ/",
+     "def": "changing one country's money for another's",
+     "audio": "a1-d38-w-exchange.mp3"
+    },
+    {
+     "word": "rate",
+     "mark": "rate",
+     "ipa": "/reɪt/",
+     "def": "the price of one money in another money",
+     "audio": "a1-d38-w-rate.mp3"
+    },
+    {
+     "word": "amount",
+     "mark": "amount",
+     "ipa": "/əˈmaʊnt/",
+     "def": "how much money there is",
+     "audio": "a1-d38-w-amount.mp3"
+    },
+    {
+     "word": "commission",
+     "mark": "commission",
+     "ipa": "/kəˈmɪʃn/",
+     "def": "extra money a shop takes for doing the exchange",
+     "audio": "a1-d38-w-commission.mp3"
+    },
+    {
+     "word": "signature",
+     "mark": "signature",
+     "ipa": "/ˈsɪɡnətʃə(r)/",
+     "def": "your name written by your own hand",
+     "audio": "a1-d38-w-signature.mp3"
+    },
+    {
+     "word": "notes",
+     "mark": "notes",
+     "ipa": "/nəʊts/",
+     "def": "paper money",
+     "audio": "a1-d38-w-notes.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the rate for one dollar?",
+     "options": [
+      "Fifteen pounds",
+      "One hundred pounds",
+      "Fifty pounds",
+      "Three hundred pounds"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much does he change?",
+     "options": [
+      "One hundred dollars",
+      "Three hundred dollars",
+      "Two hundred dollars",
+      "Fifteen hundred dollars"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How much is the commission?",
+     "options": [
+      "One percent",
+      "Two percent",
+      "Five percent",
+      "Ten pounds"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the man ask for besides money?",
+     "options": [
+      "A phone number",
+      "A photo",
+      "An address",
+      "A passport and a signature"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"rate\" mean?",
+     "options": [
+      "The commission",
+      "A kind of note",
+      "The price of one money in another",
+      "A signature"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 148
+  },
+  {
+   "id": "a1-d39",
+   "day": 39,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Wrong Bus",
+   "titleAr": "الأتوبيس الغلط",
+   "canDo": "تتأكد إن الأتوبيس رايح مكانك قبل ما تركب.",
+   "audio": "a1-d39-story.mp3",
+   "passage": "I stand at the *stop* and wait for the bus to the university. A bus comes, and I *get on* without asking. That is my mistake.\n\nAfter ten minutes, the streets are new. I ask a woman next to me, \"Is this the university?\"\n\n\"No,\" she says. \"This bus goes to the *country* road.\"\n\nI go to the driver. \"Excuse me. Is your *destination* the university?\"\n\n\"No, my friend. You want the 41.\"\n\n\"Can I *get off* here?\"\n\n\"Next stop.\" Then he says something into his radio, and an *announcement* comes: the next stop is the last stop.\n\nI get off and wait twenty minutes for the 41. This time, I confirm with the driver before I pay. \"University?\"\n\n\"Yes. Sit down.\"\n\nI sit down and look at the window. The same streets, but now the right way. I arrive forty minutes late, and the lesson has started.",
+   "vocab": [
+    {
+     "word": "stop",
+     "mark": "stop",
+     "ipa": "/stɒp/",
+     "def": "the place where a bus picks up people",
+     "audio": "a1-d39-w-stop.mp3"
+    },
+    {
+     "word": "get on",
+     "mark": "get on",
+     "ipa": "/ɡet ˈɒn/",
+     "def": "to go into a bus, train or plane",
+     "audio": "a1-d39-w-get-on.mp3"
+    },
+    {
+     "word": "country",
+     "mark": "country",
+     "ipa": "/ˈkʌntri/",
+     "def": "land away from the city, with fields and small villages",
+     "audio": "a1-d39-w-country.mp3"
+    },
+    {
+     "word": "destination",
+     "mark": "destination",
+     "ipa": "/ˌdestɪˈneɪʃn/",
+     "def": "the place you are travelling to",
+     "audio": "a1-d39-w-destination.mp3"
+    },
+    {
+     "word": "get off",
+     "mark": "get off",
+     "ipa": "/ɡet ˈɒf/",
+     "def": "to leave a bus, train or plane",
+     "audio": "a1-d39-w-get-off.mp3"
+    },
+    {
+     "word": "announcement",
+     "mark": "announcement",
+     "ipa": "/əˈnaʊnsmənt/",
+     "def": "information said out loud in a public place",
+     "audio": "a1-d39-w-announcement.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does he do wrong?",
+     "options": [
+      "He pays too much",
+      "He gets off too early",
+      "He forgets his bag",
+      "He gets on without asking"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Where does the bus go?",
+     "options": [
+      "To the university",
+      "To the station",
+      "To the village road",
+      "To the market"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Which bus does he need?",
+     "options": [
+      "The 14",
+      "The 41",
+      "The 40",
+      "The 21"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How late does he arrive?",
+     "options": [
+      "Forty minutes",
+      "Twenty minutes",
+      "Ten minutes",
+      "One hour"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"destination\"?",
+     "options": [
+      "The driver",
+      "The bus stop",
+      "A kind of ticket",
+      "The place you are going to"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 148
+  },
+  {
+   "id": "a1-d40",
+   "day": 40,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "One Night in a Village",
+   "titleAr": "ليلة في قرية",
+   "canDo": "تسأل عن مكان تنام فيه في قرية.",
+   "audio": "a1-d40-story.mp3",
+   "passage": "The last bus to the *village* leaves at six, and I miss it. A man at the shop says, \"There is a *guesthouse* near the water. Ask for Umm Sameh.\"\n\nThe guesthouse is a small house with a blue door. Umm Sameh opens it and looks at me for a long time.\n\n\"One night?\" she asks.\n\n\"One night. How much?\"\n\n\"One hundred, with dinner. The room has two beds and clean *sheets*. There is no hot water, and the *electricity* stops at ten.\"\n\nShe gives me a *candle* and shows me the room. At eight, we eat together. Her *host* manners are old and careful, and she asks about my work three times.\n\nAt ten, the lights go off. I sit by the window with the candle and listen to the water. In the morning, she makes me breakfast and refuses to take money for the tea.",
+   "vocab": [
+    {
+     "word": "village",
+     "mark": "village",
+     "ipa": "/ˈvɪlɪdʒ/",
+     "def": "a very small town in the countryside",
+     "audio": "a1-d40-w-village.mp3"
+    },
+    {
+     "word": "guesthouse",
+     "mark": "guesthouse",
+     "ipa": "/ˈɡesthaʊs/",
+     "def": "a small house where travellers pay to sleep",
+     "audio": "a1-d40-w-guesthouse.mp3"
+    },
+    {
+     "word": "sheets",
+     "mark": "sheets",
+     "ipa": "/ʃiːts/",
+     "def": "the large flat cloths you sleep on",
+     "audio": "a1-d40-w-sheets.mp3"
+    },
+    {
+     "word": "electricity",
+     "mark": "electricity",
+     "ipa": "/ɪˌlekˈtrɪsəti/",
+     "def": "the power that gives light and works machines",
+     "audio": "a1-d40-w-electricity.mp3"
+    },
+    {
+     "word": "candle",
+     "mark": "candle",
+     "ipa": "/ˈkændl/",
+     "def": "a stick of wax that burns and gives light",
+     "audio": "a1-d40-w-candle.mp3"
+    },
+    {
+     "word": "host",
+     "mark": "host",
+     "ipa": "/həʊst/",
+     "def": "the person who has guests in their home",
+     "audio": "a1-d40-w-host.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does he stay in the village?",
+     "options": [
+      "He misses the last bus",
+      "He likes the village",
+      "The guesthouse is free",
+      "He is ill"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How much is the room?",
+     "options": [
+      "Fifty with dinner",
+      "Two hundred",
+      "One hundred without dinner",
+      "One hundred with dinner"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "When does the electricity stop?",
+     "options": [
+      "At eight",
+      "At nine",
+      "At ten",
+      "At twelve"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does Umm Sameh refuse?",
+     "options": [
+      "To give him dinner",
+      "To take money for the tea",
+      "To show him the room",
+      "To give him a candle"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is a \"guesthouse\"?",
+     "options": [
+      "A small house where travellers pay to sleep",
+      "A shop in the village",
+      "A kind of bus",
+      "A room in a station"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 147
   }
  ]
 }
