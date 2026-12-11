@@ -18,7 +18,8 @@
   "batch-12-a2-d124-127",
   "batch-13-a2-d128-134",
   "batch-14-a2-d135-144",
-  "batch-15-a2-d145-154"
+  "batch-15-a2-d145-154",
+  "batch-16-a2-d155-164"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -17598,6 +17599,1106 @@
       "The price list"
      ],
      "answer": 2
+    }
+   ],
+   "words": 184
+  },
+  {
+   "id": "a2-d155",
+   "day": 155,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "What the Customer Really Wants",
+   "titleAr": "الزبون عايز إيه بالظبط",
+   "canDo": "تسأل الزبون عايز إيه بالظبط.",
+   "audio": "a2-d155-story.mp3",
+   "passage": "A woman came into the shop and said she wanted a chair. We showed her eleven chairs. She looked at all of them and said, \"No.\"\n\nMy partner wanted to show her the twelfth. I asked her a question instead: \"What is the chair for?\"\n\n\"My mother is coming to live with us. She cannot stand for long. But she does not want a chair for an old person. She wants a chair for a *guest*, so she can sit and look like she is visiting.\"\n\nThat is not a *requirement* about wood or price. It is a requirement about pride.\n\nWe sold her a small armchair with a high back that looks like it belongs in a hotel. It was more expensive than the one she had *assumed* she wanted, and she paid without asking for a discount.\n\nMy partner wrote in his notebook: \"Ask what it is for.\" Below it, in his small writing: \"Do not *clarify* the product. Clarify the *expectation*.\" I have read that line a hundred times, and I still *misunderstand* customers less than I did.",
+   "vocab": [
+    {
+     "word": "requirement",
+     "mark": "requirement",
+     "ipa": "/rɪˈkwaɪəmənt/",
+     "def": "something that is needed",
+     "audio": "a2-d155-w-requirement.mp3"
+    },
+    {
+     "word": "assumed",
+     "mark": "assumed",
+     "ipa": "/əˈsjuːmd/",
+     "def": "thought something was true without checking",
+     "audio": "a2-d155-w-assumed.mp3"
+    },
+    {
+     "word": "clarify",
+     "mark": "clarify",
+     "ipa": "/ˈklærəfaɪ/",
+     "def": "to make something clear and easy to understand",
+     "audio": "a2-d155-w-clarify.mp3"
+    },
+    {
+     "word": "expectation",
+     "mark": "expectation",
+     "ipa": "/ˌekspekˈteɪʃn/",
+     "def": "what you believe will happen",
+     "audio": "a2-d155-w-expectation.mp3"
+    },
+    {
+     "word": "misunderstand",
+     "mark": "misunderstand",
+     "ipa": "/ˌmɪsʌndəˈstænd/",
+     "def": "to understand something in the wrong way",
+     "audio": "a2-d155-w-misunderstand.mp3"
+    },
+    {
+     "word": "guest",
+     "mark": "guest",
+     "ipa": "/ɡest/",
+     "def": "a person you invite to your home",
+     "audio": "a2-d155-w-guest.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many chairs did they show her?",
+     "options": [
+      "Five",
+      "Twelve",
+      "Three",
+      "Eleven"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the writer ask her?",
+     "options": [
+      "How much she wants to pay",
+      "What colour she likes",
+      "What the chair is for",
+      "Where she lives"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why did her mother want that kind of chair?",
+     "options": [
+      "She likes hotels",
+      "She wanted to look like a guest",
+      "It was cheap",
+      "It was small"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did she do about the price?",
+     "options": [
+      "She paid without a discount",
+      "She asked for a discount",
+      "She left",
+      "She paid in parts"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"clarify\" mean?",
+     "options": [
+      "To sell something",
+      "To ask for a discount",
+      "To write a note",
+      "To make something clear"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 181
+  },
+  {
+   "id": "a2-d156",
+   "day": 156,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Invoice That Was Never Paid",
+   "titleAr": "الفاتورة اللي متدفعتش",
+   "canDo": "تتابع فاتورة متدفعتش وتطالب بيها.",
+   "audio": "a2-d156-story.mp3",
+   "passage": "The invoice was *overdue* by ninety days, and the man who owed the money stopped answering his phone.\n\nMy partner wanted to go to his shop and shout. I said no. We wrote a *statement* instead: the date, the goods, the amount, and one line that said, \"If there is a problem with the goods, tell us. If there is a problem with the money, tell us that too.\"\n\nWe sent it three times, once every two weeks. On the third one we added a *deadline*: fourteen days, after which the paper goes to a *legal* office.\n\nThe money came on day eleven, with a short message: \"Sorry. My brother was ill and I paid for the hospital. I did not know how to say it.\"\n\nMy partner said, \"We should have *chased* him in person.\" I said, \"We did. With paper.\"\n\nThere is a *reminder* on my wall now: an invoice is not a fight. It is a question you ask again and again, politely, until somebody answers. Most people answer. The ones who do not were never going to.",
+   "vocab": [
+    {
+     "word": "overdue",
+     "mark": "overdue",
+     "ipa": "/ˌəʊvəˈdjuː/",
+     "def": "later than the date it should have been paid",
+     "audio": "a2-d156-w-overdue.mp3"
+    },
+    {
+     "word": "statement",
+     "mark": "statement",
+     "ipa": "/ˈsteɪtmənt/",
+     "def": "a paper that shows what is owed",
+     "audio": "a2-d156-w-statement.mp3"
+    },
+    {
+     "word": "deadline",
+     "mark": "deadline",
+     "ipa": "/ˈdedlaɪn/",
+     "def": "the last day something must be done",
+     "audio": "a2-d156-w-deadline.mp3"
+    },
+    {
+     "word": "legal",
+     "mark": "legal",
+     "ipa": "/ˈliːɡl/",
+     "def": "connected with the law",
+     "audio": "a2-d156-w-legal.mp3"
+    },
+    {
+     "word": "chased",
+     "mark": "chased",
+     "ipa": "/tʃeɪst/",
+     "def": "kept asking someone for something again and again",
+     "audio": "a2-d156-w-chased.mp3"
+    },
+    {
+     "word": "reminder",
+     "mark": "reminder",
+     "ipa": "/rɪˈmaɪndə(r)/",
+     "def": "something that makes you remember",
+     "audio": "a2-d156-w-reminder.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How overdue was the invoice?",
+     "options": [
+      "Ninety days",
+      "Thirty days",
+      "Sixty days",
+      "A year"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How many times did they send the statement?",
+     "options": [
+      "Once",
+      "Twice",
+      "Five times",
+      "Three times"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How many days was the deadline?",
+     "options": [
+      "Seven",
+      "Thirty",
+      "Fourteen",
+      "Ninety"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "When did the money come?",
+     "options": [
+      "Day fourteen",
+      "Day eleven",
+      "Day thirty",
+      "It never came"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"overdue\" mean?",
+     "options": [
+      "Later than the date it should be paid",
+      "Paid too early",
+      "Written on paper",
+      "Too expensive"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 181
+  },
+  {
+   "id": "a2-d157",
+   "day": 157,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "A Family Business",
+   "titleAr": "شغل العيلة",
+   "canDo": "تتكلم عن شغل العيلة ومين بيدير إيه.",
+   "audio": "a2-d157-story.mp3",
+   "passage": "In my uncle's shop there are four men from one family, and each one *manages* something different.\n\nThe *eldest* brother buys the goods. He has done it for thirty years, and he can look at a box and tell you the price in the market that morning.\n\nThe second brother sells. He talks to everybody, remembers their children's names, and never writes anything down.\n\nMy cousin does the money, and he is the reason the shop still exists. He is quiet and he has an *argument* with his father once a month about a customer who pays late.\n\nThe fourth is my uncle, who does nothing official and decides everything. The *division* of work is not written anywhere. It is a *handover* that has been going on since 1994, one small piece at a time.\n\nPeople ask me why they do not open a second shop. The answer is simple: a family business grows until the family cannot agree, and these four agree about one thing, which is that the shop is theirs and the argument is free. Nobody writes the rules down, and that is why nobody can break them.",
+   "vocab": [
+    {
+     "word": "manages",
+     "mark": "manages",
+     "ipa": "/ˈmænɪdʒɪz/",
+     "def": "is in charge of something",
+     "audio": "a2-d157-w-manages.mp3"
+    },
+    {
+     "word": "eldest",
+     "mark": "eldest",
+     "ipa": "/ˈeldɪst/",
+     "def": "the oldest of the children",
+     "audio": "a2-d157-w-eldest.mp3"
+    },
+    {
+     "word": "argument",
+     "mark": "argument",
+     "ipa": "/ˈɑːɡjumənt/",
+     "def": "a talk where people do not agree",
+     "audio": "a2-d157-w-argument.mp3"
+    },
+    {
+     "word": "division",
+     "mark": "division",
+     "ipa": "/dɪˈvɪʒn/",
+     "def": "the way something is separated into parts",
+     "audio": "a2-d157-w-division.mp3"
+    },
+    {
+     "word": "handover",
+     "mark": "handover",
+     "ipa": "/ˈhændəʊvə(r)/",
+     "def": "the act of passing work to another person",
+     "audio": "a2-d157-w-handover.mp3"
+    },
+    {
+     "word": "agree",
+     "mark": "agree",
+     "ipa": "/əˈɡriː/",
+     "def": "to have the same opinion",
+     "audio": "a2-d157-w-agree.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many men from the family work in the shop?",
+     "options": [
+      "Two",
+      "Four",
+      "Three",
+      "Six"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the eldest brother do?",
+     "options": [
+      "Buys the goods",
+      "Sells",
+      "Does the money",
+      "Decides everything"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who does the money?",
+     "options": [
+      "The eldest",
+      "The uncle",
+      "The second brother",
+      "The cousin"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Who decides everything?",
+     "options": [
+      "The cousin",
+      "The eldest",
+      "The uncle",
+      "Nobody"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is a \"handover\"?",
+     "options": [
+      "A kind of argument",
+      "Passing work to another person",
+      "Buying goods",
+      "Opening a second shop"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 190
+  },
+  {
+   "id": "a2-d158",
+   "day": 158,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Man Who Sold Nothing for a Year",
+   "titleAr": "الراجل اللي مبيوعش سنة",
+   "canDo": "تحكي سنة كاملة من غير مبيعات.",
+   "audio": "a2-d158-story.mp3",
+   "passage": "For one year, Fathy sold almost nothing. He had opened a shop for kitchen tools in a street where nobody cooked at home.\n\nHe *survived* because his wife had a job, and because he was too *stubborn* to close. Every morning he opened at nine, and every evening he counted the day: sometimes forty pounds, sometimes nothing.\n\n\"Did you *doubt* yourself?\" I asked.\n\n\"Every day,\" he said. \"But I did not *believe* the doubt. I believed the *gamble*.\"\n\nWhat he did in that year was not selling. He walked. He asked people in the market what they could not find, and he wrote it down. He learned that women in that area wanted good knives and could not find them, so he bought twelve knives from a man in another city.\n\nThe knives sold in nine days. Then he bought forty. In the second year he made more than his wife, and she stopped worrying, and he stopped opening at nine and started opening at eight.\n\n\"A year with no sales is not a year with no work,\" he says. \"It is a year of asking questions.\"",
+   "vocab": [
+    {
+     "word": "survived",
+     "mark": "survived",
+     "ipa": "/səˈvaɪvd/",
+     "def": "continued to live or exist through a hard time",
+     "audio": "a2-d158-w-survived.mp3"
+    },
+    {
+     "word": "stubborn",
+     "mark": "stubborn",
+     "ipa": "/ˈstʌbən/",
+     "def": "refusing to change your mind",
+     "audio": "a2-d158-w-stubborn.mp3"
+    },
+    {
+     "word": "doubt",
+     "mark": "doubt",
+     "ipa": "/daʊt/",
+     "def": "the feeling that something may not be true or possible",
+     "audio": "a2-d158-w-doubt.mp3"
+    },
+    {
+     "word": "believe",
+     "mark": "believe",
+     "ipa": "/bɪˈliːv/",
+     "def": "to think something is true",
+     "audio": "a2-d158-w-believe.mp3"
+    },
+    {
+     "word": "gamble",
+     "mark": "gamble",
+     "ipa": "/ˈɡæmbl/",
+     "def": "a risky action hoping for a good result",
+     "audio": "a2-d158-w-gamble.mp3"
+    },
+    {
+     "word": "knives",
+     "mark": "knives",
+     "ipa": "/naɪvz/",
+     "def": "the sharp tools you cut with",
+     "audio": "a2-d158-w-knives.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did he sell?",
+     "options": [
+      "Bread",
+      "Clothes",
+      "Kitchen tools",
+      "Phones"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why did he survive?",
+     "options": [
+      "He had savings",
+      "His wife had a job",
+      "His father helped",
+      "The shop was cheap"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did he do in that year?",
+     "options": [
+      "Walked and asked questions",
+      "Travelled abroad",
+      "Worked in another shop",
+      "Closed and reopened"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How many knives did he buy first?",
+     "options": [
+      "Forty",
+      "Nine",
+      "One hundred",
+      "Twelve"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is a \"gamble\"?",
+     "options": [
+      "A year with no sales",
+      "A kind of knife",
+      "A risky action hoping for a good result",
+      "A doubt"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 187
+  },
+  {
+   "id": "a2-d159",
+   "day": 159,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "Opening at Seven",
+   "titleAr": "الفتح الساعة سبعة",
+   "canDo": "تتكلم عن مواعيد الفتح وتأثيرها.",
+   "audio": "a2-d159-story.mp3",
+   "passage": "The *opening* time of a shop is not a detail. It is a decision about who your customer is.\n\nAt *dawn* the street belongs to workers, and the first shop to open gets them. At eight it belongs to mothers with children. At ten it belongs to people with time.\n\nMy uncle opens at seven, and his *competitor* across the road opens at nine. In those two hours my uncle takes more than the other shop takes all morning, because the man who buys bread at seven also buys tea, cheese and cigarettes.\n\n\"It costs me one hour of sleep,\" he says. \"And it gives me forty customers I would never see.\"\n\nThe *advantage* is not the hour. It is the *location* of that hour: the bus stop is thirty metres away, and the men who wait there have ten minutes and no breakfast.\n\nWhen the other shop started opening at seven, my uncle changed to six thirty. He did not tell anybody. He just moved his chair outside and started boiling water in the dark, and the workers came, because a man who is open at six thirty is a man who is serious.",
+   "vocab": [
+    {
+     "word": "opening",
+     "mark": "opening",
+     "ipa": "/ˈəʊpnɪŋ/",
+     "def": "the time when a shop starts its day",
+     "audio": "a2-d159-w-opening.mp3"
+    },
+    {
+     "word": "dawn",
+     "mark": "dawn",
+     "ipa": "/dɔːn/",
+     "def": "the time when the sun comes up",
+     "audio": "a2-d159-w-dawn.mp3"
+    },
+    {
+     "word": "competitor",
+     "mark": "competitor",
+     "ipa": "/kəmˈpetɪtə(r)/",
+     "def": "another business selling the same thing",
+     "audio": "a2-d159-w-competitor.mp3"
+    },
+    {
+     "word": "advantage",
+     "mark": "advantage",
+     "ipa": "/ədˈvɑːntɪdʒ/",
+     "def": "something that helps you do better than others",
+     "audio": "a2-d159-w-advantage.mp3"
+    },
+    {
+     "word": "location",
+     "mark": "location",
+     "ipa": "/ləʊˈkeɪʃn/",
+     "def": "the place where something is",
+     "audio": "a2-d159-w-location.mp3"
+    },
+    {
+     "word": "boiling",
+     "mark": "boiling",
+     "ipa": "/ˈbɔɪlɪŋ/",
+     "def": "heating water until it bubbles",
+     "audio": "a2-d159-w-boiling.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When does the uncle open?",
+     "options": [
+      "Six",
+      "Eight",
+      "Nine",
+      "Seven"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "When does the competitor open?",
+     "options": [
+      "Seven",
+      "Eight",
+      "Nine",
+      "Ten"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What do the men at the bus stop buy?",
+     "options": [
+      "Only bread",
+      "Bread, tea, cheese and cigarettes",
+      "Only tea",
+      "Nothing"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the uncle do when the other shop opened early?",
+     "options": [
+      "Changed to six thirty",
+      "Closed earlier",
+      "Lowered prices",
+      "Complained"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"competitor\"?",
+     "options": [
+      "A customer who comes early",
+      "A kind of shop window",
+      "The bus stop",
+      "Another business selling the same thing"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 195
+  },
+  {
+   "id": "a2-d160",
+   "day": 160,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Contract in Two Languages",
+   "titleAr": "العقد بلغتين",
+   "canDo": "تقرا عقد بلغتين وتفهم الفرق.",
+   "audio": "a2-d160-story.mp3",
+   "passage": "The *contract* came in two *versions*, one in Arabic and one in English, and the man said they were *identical*. They were not.\n\nI cannot read the English one quickly, so I paid a *translator* for one hour. She read both, and after ten minutes she put her pen down and said, \"Here.\"\n\nIn Arabic, the *wording* said the goods must arrive \"within two weeks, God willing\". In English it said \"within two weeks\". One sentence has a door in it, and the other has a wall.\n\nThen there was the question of who pays if the goods are damaged. Arabic: the seller. English: nobody said. That is not a *dispute*. That is a hole.\n\nWe went back and asked for one version, in Arabic, with the English as a copy only. The man was not happy. He said, \"Everybody signs it like this.\"\n\n\"Then everybody has a hole,\" I said.\n\nHe signed the new one. It cost me two hundred pounds for the translator and saved me, I think, thousands. A paper is not a language. It is two languages pretending to be one.",
+   "vocab": [
+    {
+     "word": "contract",
+     "mark": "contract",
+     "ipa": "/ˈkɒntrækt/",
+     "def": "the written agreement between two businesses",
+     "audio": "a2-d160-w-contract.mp3"
+    },
+    {
+     "word": "versions",
+     "mark": "versions",
+     "ipa": "/ˈvɜːʃnz/",
+     "def": "the different forms of the same document",
+     "audio": "a2-d160-w-versions.mp3"
+    },
+    {
+     "word": "identical",
+     "mark": "identical",
+     "ipa": "/aɪˈdentɪkl/",
+     "def": "exactly the same",
+     "audio": "a2-d160-w-identical.mp3"
+    },
+    {
+     "word": "translator",
+     "mark": "translator",
+     "ipa": "/trænzˈleɪtə(r)/",
+     "def": "the person who changes words from one language to another",
+     "audio": "a2-d160-w-translator.mp3"
+    },
+    {
+     "word": "wording",
+     "mark": "wording",
+     "ipa": "/ˈwɜːdɪŋ/",
+     "def": "the exact words used",
+     "audio": "a2-d160-w-wording.mp3"
+    },
+    {
+     "word": "dispute",
+     "mark": "dispute",
+     "ipa": "/dɪˈspjuːt/",
+     "def": "a serious argument about something official",
+     "audio": "a2-d160-w-dispute.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "In how many languages was the contract?",
+     "options": [
+      "Two",
+      "One",
+      "Three",
+      "Four"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who did he pay to read it?",
+     "options": [
+      "A lawyer",
+      "A friend",
+      "A clerk",
+      "A translator"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What was different in the Arabic version?",
+     "options": [
+      "The price",
+      "The names",
+      "It said \"God willing\"",
+      "The date"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What was missing in the English version?",
+     "options": [
+      "The price",
+      "Who pays for damaged goods",
+      "The address",
+      "The date"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is a \"translator\"?",
+     "options": [
+      "A person who changes words between languages",
+      "A kind of contract",
+      "A lawyer",
+      "A clerk"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 185
+  },
+  {
+   "id": "a2-d161",
+   "day": 161,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Worker Who Became a Manager",
+   "titleAr": "العامل اللي بقى مدير",
+   "canDo": "تتكلم عن موظف بقى مدير.",
+   "audio": "a2-d161-story.mp3",
+   "passage": "When Karim got the *promotion*, he was happy for two weeks. Then he understood the problem: the men he now managed were the men he had worked beside for six years.\n\nOn the first day he tried to do everything himself, as he always had. He carried boxes, he checked the orders, he stayed until nine. The *team* did nothing, because he did everything.\n\nHis manager told him one sentence: \"You are not paid for your hands now. You are paid for other people's hands.\"\n\nSo he learned to *delegate*, badly at first. He gave a job to a man and then stood behind him and watched, which is the worst thing you can do to a person. Then he stopped watching, and things went wrong twice, and he took the blame both times.\n\nThe *responsibility* was the easy part. The hard part was the *training*: teaching somebody to do a job you can do better, and letting them do it worse for a month.\n\nHe has *confidence* now. Not in himself. In them, which is the only kind that works.",
+   "vocab": [
+    {
+     "word": "promotion",
+     "mark": "promotion",
+     "ipa": "/prəˈməʊʃn/",
+     "def": "a move to a more important job",
+     "audio": "a2-d161-w-promotion.mp3"
+    },
+    {
+     "word": "team",
+     "mark": "team",
+     "ipa": "/tiːm/",
+     "def": "the group of people who work together",
+     "audio": "a2-d161-w-team.mp3"
+    },
+    {
+     "word": "delegate",
+     "mark": "delegate",
+     "ipa": "/ˈdelɪɡeɪt/",
+     "def": "to give a job to someone else to do",
+     "audio": "a2-d161-w-delegate.mp3"
+    },
+    {
+     "word": "responsibility",
+     "mark": "responsibility",
+     "ipa": "/rɪˌspɒnsəˈbɪləti/",
+     "def": "a duty you must take care of",
+     "audio": "a2-d161-w-responsibility.mp3"
+    },
+    {
+     "word": "training",
+     "mark": "training",
+     "ipa": "/ˈtreɪnɪŋ/",
+     "def": "teaching someone the skills for a job",
+     "audio": "a2-d161-w-training.mp3"
+    },
+    {
+     "word": "confidence",
+     "mark": "confidence",
+     "ipa": "/ˈkɒnfɪdəns/",
+     "def": "the feeling that you or others can do something",
+     "audio": "a2-d161-w-confidence.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long was he happy about the promotion?",
+     "options": [
+      "One day",
+      "Two weeks",
+      "A month",
+      "A year"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did he do on the first day?",
+     "options": [
+      "Everything himself",
+      "Nothing",
+      "He went home early",
+      "He shouted"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did his manager tell him?",
+     "options": [
+      "Work harder",
+      "Stay until nine",
+      "Do not delegate",
+      "You are paid for other people's hands"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Who took the blame when things went wrong?",
+     "options": [
+      "The team",
+      "The manager",
+      "Karim",
+      "Nobody"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"delegate\" mean?",
+     "options": [
+      "To do everything yourself",
+      "To give a job to someone else",
+      "To train a team",
+      "To take the blame"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 181
+  },
+  {
+   "id": "a2-d162",
+   "day": 162,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "A Small Loan and a Big Idea",
+   "titleAr": "سلفة صغيرة وفكرة كبيرة",
+   "canDo": "تشرح فكرة مشروع صغير وتطلب تمويل.",
+   "audio": "a2-d162-story.mp3",
+   "passage": "My cousin needed *capital* for a small idea: a machine that fills and seals bags of spices. Not a factory. One machine, one room, two workers.\n\nShe made a *pitch* of six pages. Page one: what the machine does. Page two: who buys. Page three: the numbers, including the *repayment* of the loan over two years. Page four: what happens if it fails. Page five and six: photographs of the machine and of the room.\n\nShe took it to three people. The first said no. The second said yes but wanted a *guarantee*, which she did not have. The third was an *investor* who asked one question: \"What is your *risk* if the machine breaks in the first month?\"\n\nShe said, \"I lose the room and the loan, and I go back to my job.\" He liked the answer, because it was honest, and he lent her the money.\n\nThe machine came in March. It broke in April, and she paid for the repair from her own *salary*, and then it worked for two years without one problem. Two years later the machine still works, and she has three of them.",
+   "vocab": [
+    {
+     "word": "capital",
+     "mark": "capital",
+     "ipa": "/ˈkæpɪtl/",
+     "def": "the money you need to start or grow a business",
+     "audio": "a2-d162-w-capital.mp3"
+    },
+    {
+     "word": "pitch",
+     "mark": "pitch",
+     "ipa": "/pɪtʃ/",
+     "def": "a short talk to persuade someone to give money",
+     "audio": "a2-d162-w-pitch.mp3"
+    },
+    {
+     "word": "repayment",
+     "mark": "repayment",
+     "ipa": "/rɪˈpeɪmənt/",
+     "def": "the money you pay back over time",
+     "audio": "a2-d162-w-repayment.mp3"
+    },
+    {
+     "word": "guarantee",
+     "mark": "guarantee",
+     "ipa": "/ˌɡærənˈtiː/",
+     "def": "a promise to pay if something goes wrong",
+     "audio": "a2-d162-w-guarantee.mp3"
+    },
+    {
+     "word": "investor",
+     "mark": "investor",
+     "ipa": "/ɪnˈvestə(r)/",
+     "def": "a person who puts money into a business",
+     "audio": "a2-d162-w-investor.mp3"
+    },
+    {
+     "word": "risk",
+     "mark": "risk",
+     "ipa": "/rɪsk/",
+     "def": "the chance that something bad will happen",
+     "audio": "a2-d162-w-risk.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many pages was the pitch?",
+     "options": [
+      "Two",
+      "Four",
+      "Six",
+      "Ten"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How long was the repayment?",
+     "options": [
+      "One year",
+      "Two years",
+      "Five years",
+      "Six months"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the second person want?",
+     "options": [
+      "A guarantee",
+      "A bigger share",
+      "A new machine",
+      "Cash"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What question did the investor ask?",
+     "options": [
+      "How old are you",
+      "Who else gave money",
+      "Where is the room",
+      "What is your risk if the machine breaks"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is \"capital\"?",
+     "options": [
+      "A kind of machine",
+      "The money you pay back",
+      "Money you need to start or grow a business",
+      "A promise"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 191
+  },
+  {
+   "id": "a2-d163",
+   "day": 163,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Price of Being Late",
+   "titleAr": "تمن التأخير",
+   "canDo": "تتكلم عن تمن التأخير في التسليم.",
+   "audio": "a2-d163-story.mp3",
+   "passage": "We were four days late with a delivery, and the *client* was a hotel that opened on a Friday.\n\nThere was a *penalty* in the contract: two percent of the order for every day late. I read it when I signed it, and I did not think about it, because I am always on time. I am not always on time.\n\nThe four days cost us 1,600 pounds. Worse, the manager of the hotel had to buy lamps from a shop at double the price, and he told everybody in the market.\n\nWe *compensated* him beyond the penalty: we sent two men to install the lamps on the Thursday night, free, and we took back the damaged boxes without argument.\n\n\"You lost money and time,\" my partner said.\n\n\"We lost money,\" I said. \"The time is gone anyway.\"\n\nThe next order from that hotel came in September, and it was bigger. I asked the manager why. He said, \"Because when you were late, you were *urgent*. Most people are only urgent before they get the money.\" I have never been late again, and I have never forgotten that Thursday.",
+   "vocab": [
+    {
+     "word": "client",
+     "mark": "client",
+     "ipa": "/ˈklaɪənt/",
+     "def": "a person or company that pays for your work",
+     "audio": "a2-d163-w-client.mp3"
+    },
+    {
+     "word": "penalty",
+     "mark": "penalty",
+     "ipa": "/ˈpenəlti/",
+     "def": "money you must pay for breaking an agreement",
+     "audio": "a2-d163-w-penalty.mp3"
+    },
+    {
+     "word": "compensated",
+     "mark": "compensated",
+     "ipa": "/ˈkɒmpenseɪtɪd/",
+     "def": "gave something to make up for a loss",
+     "audio": "a2-d163-w-compensated.mp3"
+    },
+    {
+     "word": "urgent",
+     "mark": "urgent",
+     "ipa": "/ˈɜːdʒənt/",
+     "def": "needing action at once",
+     "audio": "a2-d163-w-urgent.mp3"
+    },
+    {
+     "word": "lose",
+     "mark": "lost",
+     "ipa": "/luːz/",
+     "def": "to have less of something than before",
+     "audio": "a2-d163-w-lose.mp3"
+    },
+    {
+     "word": "install",
+     "mark": "install",
+     "ipa": "/ɪnˈstɔːl/",
+     "def": "to put equipment in its place and make it work",
+     "audio": "a2-d163-w-install.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many days late was the delivery?",
+     "options": [
+      "Two",
+      "Three",
+      "Seven",
+      "Four"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How much was the penalty?",
+     "options": [
+      "Five percent a day",
+      "A fixed 1,600",
+      "Two percent a day",
+      "Nothing"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much did it cost them?",
+     "options": [
+      "600 pounds",
+      "1,600 pounds",
+      "16,000 pounds",
+      "Nothing"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did they do beyond the penalty?",
+     "options": [
+      "Sent two men to install the lamps free",
+      "Gave a discount",
+      "Wrote a letter",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"penalty\"?",
+     "options": [
+      "A late delivery",
+      "A kind of client",
+      "A discount",
+      "Money you pay for breaking an agreement"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 188
+  },
+  {
+   "id": "a2-d164",
+   "day": 164,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "Closing the Shop for One Day",
+   "titleAr": "نقفل المحل يوم",
+   "canDo": "تقرر تقفل محل يوم وتشرح السبب.",
+   "audio": "a2-d164-story.mp3",
+   "passage": "We *shut* the shop for one day in October, and it was the best business decision of the year.\n\nThe reason was *maintenance*: the floor, the lights, the shelves, and a wall that needed painting after nine years. If we did it on a Sunday, in pieces, it would take a month and look like nothing.\n\nSo we put a paper on the door and on the *noticeboard*: closed Thursday, open Friday at seven, sorry for the *closure*.\n\nThree customers complained. Eleven asked what we were doing and said it was about time. One old man said, \"My father closed this shop for a week when I was born, and nobody died.\"\n\nThe day cost us about 900 pounds in sales. The *annual* paint and the new lights cost 2,400, and the shop looked five years younger on Friday morning.\n\nMore than that: the four of us worked together with our hands for one day, with no customers and no money, and we remembered that we like each other. *Loyalty* is not only for customers. It is for the people who paint the wall with you.",
+   "vocab": [
+    {
+     "word": "shut",
+     "mark": "shut",
+     "ipa": "/ʃʌt/",
+     "def": "closed",
+     "audio": "a2-d164-w-shut.mp3"
+    },
+    {
+     "word": "maintenance",
+     "mark": "maintenance",
+     "ipa": "/ˈmeɪntənəns/",
+     "def": "the work of keeping a place in good condition",
+     "audio": "a2-d164-w-maintenance.mp3"
+    },
+    {
+     "word": "noticeboard",
+     "mark": "noticeboard",
+     "ipa": "/ˈnəʊtɪsbɔːd/",
+     "def": "the board on a wall where papers are put",
+     "audio": "a2-d164-w-noticeboard.mp3"
+    },
+    {
+     "word": "closure",
+     "mark": "closure",
+     "ipa": "/ˈkləʊʒə(r)/",
+     "def": "the time when a business is closed",
+     "audio": "a2-d164-w-closure.mp3"
+    },
+    {
+     "word": "annual",
+     "mark": "annual",
+     "ipa": "/ˈænjuəl/",
+     "def": "happening once a year",
+     "audio": "a2-d164-w-annual.mp3"
+    },
+    {
+     "word": "loyalty",
+     "mark": "loyalty",
+     "ipa": "/ˈlɔɪəlti/",
+     "def": "always staying with the same shop or person",
+     "audio": "a2-d164-w-loyalty.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which day did they close?",
+     "options": [
+      "Thursday",
+      "Friday",
+      "Sunday",
+      "Monday"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why did they close?",
+     "options": [
+      "For a holiday",
+      "Because of the weather",
+      "Because they were ill",
+      "For maintenance"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How much did the day cost in sales?",
+     "options": [
+      "About 400 pounds",
+      "2,400 pounds",
+      "About 900 pounds",
+      "Nothing"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much did the paint and lights cost?",
+     "options": [
+      "900",
+      "2,400",
+      "400",
+      "1,600"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is \"maintenance\"?",
+     "options": [
+      "Work that keeps a place in good condition",
+      "A day when a shop is closed",
+      "The money lost in a day",
+      "A kind of notice"
+     ],
+     "answer": 0
     }
    ],
    "words": 184
