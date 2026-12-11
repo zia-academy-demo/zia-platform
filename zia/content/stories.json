@@ -20842,7 +20842,7 @@
    "title": "When the Salary Comes",
    "titleAr": "لما الراتب ينزل",
    "canDo": "تحكي فلوس الشهر بتتوزع إزاي.",
-   "audio": "a2-d184-story.mp3",
+   "audio": "a2-d184-story-us.mp3",
    "passage": "The payslip comes on the twenty-eighth, and by the twenty-eighth at noon it is already *planned*, not money. I *withdraw* half in cash and leave half in the bank, and I do a *transfer* for the rent before I do anything else.\n\nThen the *envelope*: food, transport, school, medicine. Four *envelopes*, written on the front, and the last one has no name, because it is for the thing that always comes.\n\nPeople think the hard part is the shopping. It is not. The hard part is the four days before the payslip, when the envelope is light and everybody at home is polite about it.\n\nI made one rule years ago and it saved me: I never spend the last 300 pounds. It is not savings. It is a wall between me and borrowing, and I have climbed that wall twice.\n\nWhen my son asks why we do not have a bigger television, I show him the envelopes. He is ten, and he already knows that money is not a number. It is a set of decisions, and somebody in the house has to make them.",
    "vocab": [
     {
@@ -20850,42 +20850,42 @@
      "mark": "envelopes",
      "ipa": "/ˈenvələʊps/",
      "def": "paper covers for letters",
-     "audio": "a2-d184-w-envelopes.mp3"
+     "audio": "a2-d184-w-envelopes-us.mp3"
     },
     {
      "word": "withdraw",
      "mark": "withdraw",
      "ipa": "/wɪðˈdrɔː/",
      "def": "to take money out of a bank",
-     "audio": "a2-d184-w-withdraw.mp3"
+     "audio": "a2-d184-w-withdraw-us.mp3"
     },
     {
      "word": "transfer",
      "mark": "transfer",
      "ipa": "/ˈtrænsfɜː(r)/",
      "def": "to move money from one account to another",
-     "audio": "a2-d184-w-transfer.mp3"
+     "audio": "a2-d184-w-transfer-us.mp3"
     },
     {
      "word": "envelope",
      "mark": "envelope",
      "ipa": "/ˈenvələʊp/",
      "def": "the paper cover you put money or letters in",
-     "audio": "a2-d184-w-envelope.mp3"
+     "audio": "a2-d184-w-envelope-us.mp3"
     },
     {
      "word": "planned",
      "mark": "planned",
      "ipa": "/ˈplænɪŋ/",
      "def": "deciding what to do before you do it",
-     "audio": "a2-d184-w-planning.mp3"
+     "audio": "a2-d184-w-planning-us.mp3"
     },
     {
      "word": "rule",
      "mark": "rule",
      "ipa": "/ruːl/",
      "def": "a decision about what you must or must not do",
-     "audio": "a2-d184-w-rule.mp3"
+     "audio": "a2-d184-w-rule-us.mp3"
     }
    ],
    "quiz": [
@@ -20952,7 +20952,7 @@
    "title": "The Shop That Sells Everything",
    "titleAr": "المحل اللي بيبيع كل حاجة",
    "canDo": "تفهم ليه السعر بيختلف من مكان لمكان.",
-   "audio": "a2-d185-story.mp3",
+   "audio": "a2-d185-story-us.mp3",
    "passage": "The shop at the corner sells *everything*: bread, phone cards, batteries, soap, and cold water from the fridge by the door. It sells what the street needs at seven in the morning and at eleven at night.\n\nIt is not cheap. The *convenience* costs money, and the owner knows it. A packet of biscuits here is two pounds more than in the supermarket, and nobody argues, because the supermarket is a bus ride away.\n\nAt the *checkout*, which is a table with a *barcode* reader that does not work, he types the price by hand. He knows the price of 400 things and he updates them in his head when the *discount* from the wholesaler changes.\n\n\"Why is the water dearer than the shop next door?\" I asked.\n\n\"Because I open at six and I close at midnight,\" he said. \"And because when your child is ill at eleven at night, my door is open and the other one is not.\"\n\nI paid. It is not the cheapest shop in the city. It is the cheapest shop at eleven at night, and those are two different things.",
    "vocab": [
     {
@@ -20960,42 +20960,42 @@
      "mark": "everything",
      "ipa": "/ˈevriθɪŋ/",
      "def": "all things",
-     "audio": "a2-d185-w-everything.mp3"
+     "audio": "a2-d185-w-everything-us.mp3"
     },
     {
      "word": "convenience",
      "mark": "convenience",
      "ipa": "/kənˈviːniəns/",
      "def": "the quality of being easy and near",
-     "audio": "a2-d185-w-convenience.mp3"
+     "audio": "a2-d185-w-convenience-us.mp3"
     },
     {
      "word": "checkout",
      "mark": "checkout",
      "ipa": "/ˈtʃekaʊt/",
      "def": "the place in a shop where you pay",
-     "audio": "a2-d185-w-checkout.mp3"
+     "audio": "a2-d185-w-checkout-us.mp3"
     },
     {
      "word": "barcode",
      "mark": "barcode",
      "ipa": "/ˈbɑːkəʊd/",
      "def": "the black lines on a product that a machine reads",
-     "audio": "a2-d185-w-barcode.mp3"
+     "audio": "a2-d185-w-barcode-us.mp3"
     },
     {
      "word": "discount",
      "mark": "discount",
      "ipa": "/ˈdɪskaʊnt/",
      "def": "a lower price than usual",
-     "audio": "a2-d185-w-discount.mp3"
+     "audio": "a2-d185-w-discount-us.mp3"
     },
     {
      "word": "wholesaler",
      "mark": "wholesaler",
      "ipa": "/ˈhəʊlseɪlə(r)/",
      "def": "the business that sells goods to shops",
-     "audio": "a2-d185-w-wholesaler.mp3"
+     "audio": "a2-d185-w-wholesaler-us.mp3"
     }
    ],
    "quiz": [
@@ -21282,7 +21282,7 @@
    "title": "The Corner Where Nobody Waits",
    "titleAr": "الناصية اللي محدش بيستنى فيها",
    "canDo": "توصف مكان بيتجمع فيه الناس وليه فاضي.",
-   "audio": "b1-d188-story.mp3",
+   "audio": "b1-d188-story-us.mp3",
    "passage": "There is a corner in our street where people used to *gather* every evening: the men from the workshop, the boys with the football, the woman who sold corn from a small fire.\n\nIt was not a square and it was not a park. It was a piece of pavement beside a *kerb* that had been broken since I was a child, and it belonged to everybody, which meant it belonged to nobody in particular.\n\nThen the municipality put a *memorial* there. A small stone with a name and two dates, for a man from the neighbourhood who died in 2015. It is a good thing to do, and it is also the end of something, because nobody sits on a memorial. You stand in front of it for a minute, you read the name, and then you move, and the corner became a place you pass instead of a place you stay.\n\nThe *commuters* still use it. They stand there at seven in the morning with their bags, waiting for the minibus that stops for exactly forty seconds, and the shelter itself stays *unused*. But that is not gathering. That is a queue with no conversation.\n\nI asked an old man why he stopped coming in the evening. He said, \"Because the corner is his now.\" He did not say it angrily. He said it the way you say something obvious, and then he went to the café, which has chairs, and where the tea costs money, and where everybody now sits looking at the street instead of standing in it. I pass the corner every day and I read the name, because it is a good name and he was a good man, and because a street needs both kinds of place: the ones where you stop and the ones where you remember. A corner is a small thing to lose, and we lost a large thing in a small place.",
    "vocab": [
     {
@@ -21290,42 +21290,42 @@
      "mark": "gather",
      "ipa": "/ˈɡæðə(r)/",
      "def": "to come together in one place",
-     "audio": "b1-d188-w-gather.mp3"
+     "audio": "b1-d188-w-gather-us.mp3"
     },
     {
      "word": "kerb",
      "mark": "kerb",
      "ipa": "/kɜːb/",
      "def": "the raised edge between the road and the pavement",
-     "audio": "b1-d188-w-kerb.mp3"
+     "audio": "b1-d188-w-kerb-us.mp3"
     },
     {
      "word": "memorial",
      "mark": "memorial",
      "ipa": "/məˈmɔːriəl/",
      "def": "a stone or building that remembers a person",
-     "audio": "b1-d188-w-memorial.mp3"
+     "audio": "b1-d188-w-memorial-us.mp3"
     },
     {
      "word": "commuters",
      "mark": "commuters",
      "ipa": "/kəˈmjuːtəz/",
      "def": "people travelling to work regularly",
-     "audio": "b1-d188-w-commuters.mp3"
+     "audio": "b1-d188-w-commuters-us.mp3"
     },
     {
      "word": "unused",
      "mark": "unused",
      "ipa": "/ˌʌnˈjuːzd/",
      "def": "not being used",
-     "audio": "b1-d188-w-unused.mp3"
+     "audio": "b1-d188-w-unused-us.mp3"
     },
     {
      "word": "municipality",
      "mark": "municipality",
      "ipa": "/mjuːˌnɪsɪˈpæləti/",
      "def": "the local government of a town",
-     "audio": "b1-d188-w-municipality.mp3"
+     "audio": "b1-d188-w-municipality-us.mp3"
     }
    ],
    "quiz": [
@@ -22162,7 +22162,7 @@
    "title": "The Day the Routine Broke",
    "titleAr": "اليوم اللي اتكسر فيه الروتين",
    "canDo": "تحكي اليوم اللي اتكسر فيه الروتين.",
-   "audio": "b1-d196-story.mp3",
+   "audio": "b1-d196-story-us.mp3",
    "passage": "The day the routine broke, nothing dramatic happened. There was no *accident* and no news. The water simply stopped at six in the morning, and stayed stopped for thirty-one hours.\n\nOur building is old and it has one tank, and the tank needs a pump, and the pump needs electricity. When the water is *disrupted*, the whole sequence of the day falls apart in a way that nobody expects: no shower, no tea, no washing, no toilet that behaves like a toilet.\n\nBy nine the street was outside. Not in a panic, not in *chaos*: outside, in pyjamas, with buckets, comparing notes. The man from the third floor, who has never said good morning to me in four years, offered me two litres from his own supply. A woman I did not know asked if my children had water to drink.\n\nThe day became *spontaneous* in a way that ordinary days are not. We cooked together in the courtyard on a gas ring. Somebody brought a radio loud as a *siren*, and somebody else brought bread. The children thought it was a holiday.\n\nMy wife said something that evening that I have thought about since: \"I know all these people's names now, and it took a *collapse* to learn them.\"\n\nAt one in the afternoon the next day the pump started, and the taps made that noise, and everybody clapped, actually clapped, in a building where nobody claps for anything. By six in the evening the street was empty again and the doors were closed. The routine came back, and it came back exactly as it was, and I have never been so glad and so sorry about the same thing. It was an *unplanned* day, and it was the most neighbourly day of the year. I keep the two litres in a bottle in the cupboard now, and I know the name of the man who gave them to me.",
    "vocab": [
     {
@@ -22170,42 +22170,42 @@
      "mark": "disrupted",
      "ipa": "/dɪsˈrʌptɪd/",
      "def": "interrupted and stopped from continuing normally",
-     "audio": "b1-d196-w-disrupted.mp3"
+     "audio": "b1-d196-w-disrupted-us.mp3"
     },
     {
      "word": "accident",
      "mark": "accident",
      "ipa": "/ˈæksɪdənt/",
      "def": "something bad that happens by chance",
-     "audio": "b1-d196-w-accident.mp3"
+     "audio": "b1-d196-w-accident-us.mp3"
     },
     {
      "word": "chaos",
      "mark": "chaos",
      "ipa": "/ˈkeɪɒs/",
      "def": "a state of complete disorder",
-     "audio": "b1-d196-w-chaos.mp3"
+     "audio": "b1-d196-w-chaos-us.mp3"
     },
     {
      "word": "spontaneous",
      "mark": "spontaneous",
      "ipa": "/spɒnˈteɪniəs/",
      "def": "done suddenly, without planning",
-     "audio": "b1-d196-w-spontaneous.mp3"
+     "audio": "b1-d196-w-spontaneous-us.mp3"
     },
     {
      "word": "collapse",
      "mark": "collapse",
      "ipa": "/kəˈlæps/",
      "def": "a sudden failure of a system",
-     "audio": "b1-d196-w-collapse.mp3"
+     "audio": "b1-d196-w-collapse-us.mp3"
     },
     {
      "word": "unplanned",
      "mark": "unplanned",
      "ipa": "/ˌʌnˈplænd/",
      "def": "not arranged before it happened",
-     "audio": "b1-d196-w-unplanned.mp3"
+     "audio": "b1-d196-w-unplanned-us.mp3"
     }
    ],
    "quiz": [
@@ -22382,7 +22382,7 @@
    "title": "The Man Who Knew Everyone's Name",
    "titleAr": "الراجل اللي كان عارف اسم كل واحد",
    "canDo": "تشرح إزاي حد بيعرف الناس كلهم.",
-   "audio": "b1-d198-story.mp3",
+   "audio": "b1-d198-story-us.mp3",
    "passage": "Abu Tarek is the doorman of a building with ninety flats, and he knows the *names* of everybody in it, including the children, including the ones who moved in last month.\n\nIt is not a *genuine* memory trick. He will tell you himself that he is bad at numbers and worse at dates. What he has is *attention*: he looks at a face for two seconds longer than the rest of us do, and he asks one question, and he remembers the answer because he was actually listening.\n\nHis *nickname* system is his own invention. He does not *recall* a name by repeating it. He attaches it to a thing: Ahmed the third floor, whose mother makes the bread; the woman with the twins, who works nights; the boy whose *face* he sees at seven with a football under his arm. The name comes back through the thing.\n\nHe says people are lonely in a way that has nothing to do with being alone. Ninety flats, and half of them do not know the name of the person next door. \"I know everybody,\" he says, \"and it costs me nothing. Two seconds and one question.\"\n\nWhen my father died, Abu Tarek came to the funeral. He was not invited, and he had never met my father, and he stood at the back for an hour. Afterwards he said, \"Your father was the man who used to bring you the newspaper on Fridays.\" I had forgotten that. He had not. That is the whole of his method, and I have never managed to copy it. He knows my children's names, my wife's name, and the name of the man who used to bring the newspaper. I do not know his real name. Nobody does. He is Abu Tarek, and that is enough.",
    "vocab": [
     {
@@ -22390,35 +22390,35 @@
      "mark": "names",
      "ipa": "/neɪmz/",
      "def": "the words people are called by",
-     "audio": "b1-d198-w-names.mp3"
+     "audio": "b1-d198-w-names-us.mp3"
     },
     {
      "word": "genuine",
      "mark": "genuine",
      "ipa": "/ˈdʒenjuɪn/",
      "def": "real and true, not pretended",
-     "audio": "b1-d198-w-genuine.mp3"
+     "audio": "b1-d198-w-genuine-us.mp3"
     },
     {
      "word": "attention",
      "mark": "attention",
      "ipa": "/əˈtenʃn/",
      "def": "the act of watching or listening carefully",
-     "audio": "b1-d198-w-attention.mp3"
+     "audio": "b1-d198-w-attention-us.mp3"
     },
     {
      "word": "nickname",
      "mark": "nickname",
      "ipa": "/ˈnɪkneɪm/",
      "def": "an informal name people call you",
-     "audio": "b1-d198-w-nickname.mp3"
+     "audio": "b1-d198-w-nickname-us.mp3"
     },
     {
      "word": "recall",
      "mark": "recall",
      "ipa": "/rɪˈkɔːl/",
      "def": "to remember something",
-     "audio": "b1-d198-w-recall.mp3"
+     "audio": "b1-d198-w-recall-us.mp3"
     },
     {
      "word": "face",
@@ -23922,7 +23922,7 @@
    "title": "The Last Ferry of the Season",
    "titleAr": "آخر معدية في الموسم",
    "canDo": "تتكلم عن آخر معاد في الموسم.",
-   "audio": "b1-d212-story.mp3",
+   "audio": "b1-d212-story-us.mp3",
    "passage": "The last ferry of the season leaves on the fifteenth of October, and the people on the island treat it the way other places treat the last day of school.\n\nThere is no ceremony. The *closing* is in the *timetable*, not in a *speech*. But everybody knows, and the little *booking* office is busy for a week, and the men who work on the boats stand a little longer at the *rail* of the harbour in the evening.\n\nIt is an *off-season* crossing, which means two things: the boat is half empty, and the people on it are not tourists. They are the ones who live there, going to the mainland for the winter, and the ones who left years ago, coming back for one last weekend before the water gets difficult.\n\nThe crossing takes ninety minutes and it is *bittersweet* in a way that nobody says out loud. A woman near me was crying quietly and eating a sandwich at the same time, which is the most human thing I saw all year. A man was explaining to his son, for the third time, why the boat does not come in November.\n\nWhen we arrived, the crew did not hurry us off. They stood at the gate and said goodbye to people they had carried all summer, and one of them knew most of the names, and that is the whole of the season, really: a boat that carries strangers until they stop being strangers, and then a day when it takes them away. I asked one of the crew if he was sad. He said, \"I am tired. Sad comes in January, when there is nothing to do.\" I have the ticket. It is a small piece of paper with a date on it, and it is the only ticket I have ever kept.",
    "vocab": [
     {
@@ -23930,42 +23930,42 @@
      "mark": "speech",
      "ipa": "/spiːtʃ/",
      "def": "a talk given to a group",
-     "audio": "b1-d212-w-speech.mp3"
+     "audio": "b1-d212-w-speech-us.mp3"
     },
     {
      "word": "closing",
      "mark": "closing",
      "ipa": "/ˈkləʊzɪŋ/",
      "def": "the time when something stops for the year",
-     "audio": "b1-d212-w-closing.mp3"
+     "audio": "b1-d212-w-closing-us.mp3"
     },
     {
      "word": "booking",
      "mark": "booking",
      "ipa": "/ˈbʊkɪŋ/",
      "def": "an arrangement to travel on a certain day",
-     "audio": "b1-d212-w-booking.mp3"
+     "audio": "b1-d212-w-booking-us.mp3"
     },
     {
      "word": "rail",
      "mark": "rail",
      "ipa": "/seɪl/",
      "def": "the act of leaving harbour by boat",
-     "audio": "b1-d212-w-sail.mp3"
+     "audio": "b1-d212-w-sail-us.mp3"
     },
     {
      "word": "off-season",
      "mark": "off-season",
      "ipa": "/ˌɒf ˈsiːzn/",
      "def": "the time of year when few people travel",
-     "audio": "b1-d212-w-off-season.mp3"
+     "audio": "b1-d212-w-off-season-us.mp3"
     },
     {
      "word": "bittersweet",
      "mark": "bittersweet",
      "ipa": "/ˌbɪtəˈswiːt/",
      "def": "pleasant and sad at the same time",
-     "audio": "b1-d212-w-bittersweet.mp3"
+     "audio": "b1-d212-w-bittersweet-us.mp3"
     }
    ],
    "quiz": [
@@ -24472,7 +24472,7 @@
    "title": "The Landlord's Rules",
    "titleAr": "شروط صاحب الشقة",
    "canDo": "تفهم شروط المالك وتناقشها.",
-   "audio": "b1-d217-story.mp3",
+   "audio": "b1-d217-story-us.mp3",
    "passage": "The landlord had a paper with eleven rules on it, and four of them were *reasonable*, and seven were the kind of thing a man writes when he has been burned before.\n\nNo guests after ten. No washing on the balcony. No drilling on Fridays. No changing the furniture. No keeping a bicycle in the corridor. I could live with most of them, and I said so, and then I asked him about the *restriction* that mattered: no *tenancy* shorter than a year, with two months' notice, in writing.\n\n\"That is normal,\" he said.\n\n\"It is normal,\" I said, \"and it is not what we agreed on the phone. On the phone you said six months.\"\n\nHe looked at me for a moment, and I understood that he had been expecting an argument about the guests, and had prepared for it, and was now in a conversation he had not prepared for. I said, \"I will *negotiate* one thing only. Six months, then a year if we are both happy, and the notice stays two months.\"\n\nHe said yes, and then he said something honest: \"The last man left in three months and I lost the summer.\" That is what the eleven rules were: a *verbal* history of his losses, written down.\n\nI signed. And in eleven months I broke exactly one rule, which was the bicycle, and he never mentioned it, and I have decided that this was his way of saying thank you. He said \"*forbid*\" was a strong word and that the rules were more like requests, and then he wrote the word request at the top of the paper, and we both knew it changed nothing except the mood. I have kept a copy of that paper for nine years, and I have shown it to two friends who were about to rent, and both of them signed something worse.",
    "vocab": [
     {
@@ -24480,42 +24480,42 @@
      "mark": "reasonable",
      "ipa": "/ˈriːznəbl/",
      "def": "fair and sensible",
-     "audio": "b1-d217-w-reasonable.mp3"
+     "audio": "b1-d217-w-reasonable-us.mp3"
     },
     {
      "word": "restriction",
      "mark": "restriction",
      "ipa": "/rɪˈstrɪkʃn/",
      "def": "a rule that limits what you can do",
-     "audio": "b1-d217-w-restriction.mp3"
+     "audio": "b1-d217-w-restriction-us.mp3"
     },
     {
      "word": "tenancy",
      "mark": "tenancy",
      "ipa": "/ˈtenənsi/",
      "def": "the period when you rent a place",
-     "audio": "b1-d217-w-tenancy.mp3"
+     "audio": "b1-d217-w-tenancy-us.mp3"
     },
     {
      "word": "negotiate",
      "mark": "negotiate",
      "ipa": "/nɪˈɡəʊʃieɪt/",
      "def": "to discuss something until both sides agree",
-     "audio": "b1-d217-w-negotiate.mp3"
+     "audio": "b1-d217-w-negotiate-us.mp3"
     },
     {
      "word": "forbid",
      "mark": "forbid",
      "ipa": "/fəˈbɪd/",
      "def": "to say officially that something is not allowed",
-     "audio": "b1-d217-w-forbid.mp3"
+     "audio": "b1-d217-w-forbid-us.mp3"
     },
     {
      "word": "verbal",
      "mark": "verbal",
      "ipa": "/ˈvɜːbl/",
      "def": "spoken, not written",
-     "audio": "b1-d217-w-verbal.mp3"
+     "audio": "b1-d217-w-verbal-us.mp3"
     }
    ],
    "quiz": [
@@ -26012,7 +26012,7 @@
    "title": "The Man Who Opened at Dawn",
    "titleAr": "الراجل اللي بيفتح الفجر",
    "canDo": "تحكي عن محل بيفتح الفجر وليه.",
-   "audio": "b1-d231-story.mp3",
+   "audio": "b1-d231-story-us.mp3",
    "passage": "Hassan opens his bakery at four in the morning, and for the first two hours he does not sell to people. He sells to other businesses.\n\nThe first *batch* of bread is for the three cafés on the main road, who need it by six. The second batch is for the *kitchen* of a small hotel, which buys forty loaves a day and pays at the end of the month. Only the third batch is for us, the people who come with our money in our hands.\n\nI asked him why he does not simply open at seven like everybody else. He said three things, and he said them in the order of their importance to him.\n\nFirst, the *equipment* pays for itself only if it is hot all day. An oven that starts at seven has cost him the same money and produced less. Second, the *insurance* and the *licence* are the same whether he opens at four or at seven, so the early hours are the cheapest hours he will ever buy. Third, and this is the one he said quietly: \"At four in the morning I am the only bakery. At nine I am one of six.\"\n\nHe wears *gloves* in winter and does not wear them in summer, and he has a chair by the door that he sits on for exactly one cup of tea at five. I have been there at five. The street is dark and the shop is bright and there are three boys waiting for the first tray, and it is, honestly, the best-run business I have ever stood inside. He says the four o'clock hour is the only hour of the day when nobody telephones him, and that a man who owns an oven should be awake when it is hot.",
    "vocab": [
     {
@@ -26020,42 +26020,42 @@
      "mark": "batch",
      "ipa": "/bætʃ/",
      "def": "a group of things made at the same time",
-     "audio": "b1-d231-w-batch.mp3"
+     "audio": "b1-d231-w-batch-us.mp3"
     },
     {
      "word": "kitchen",
      "mark": "kitchen",
      "ipa": "/ˈpremɪsɪz/",
      "def": "the building and land a business uses",
-     "audio": "b1-d231-w-premises.mp3"
+     "audio": "b1-d231-w-premises-us.mp3"
     },
     {
      "word": "equipment",
      "mark": "equipment",
      "ipa": "/ɪˈkwɪpmənt/",
      "def": "the machines and tools you need for a job",
-     "audio": "b1-d231-w-equipment.mp3"
+     "audio": "b1-d231-w-equipment-us.mp3"
     },
     {
      "word": "insurance",
      "mark": "insurance",
      "ipa": "/ɪnˈʃʊərəns/",
      "def": "money paid to protect against loss",
-     "audio": "b1-d231-w-insurance.mp3"
+     "audio": "b1-d231-w-insurance-us.mp3"
     },
     {
      "word": "licence",
      "mark": "licence",
      "ipa": "/ˈlaɪsns/",
      "def": "the official paper that allows you to trade",
-     "audio": "b1-d231-w-licence.mp3"
+     "audio": "b1-d231-w-licence-us.mp3"
     },
     {
      "word": "gloves",
      "mark": "gloves",
      "ipa": "/ɡlʌvz/",
      "def": "the things you wear on your hands",
-     "audio": "b1-d231-w-gloves.mp3"
+     "audio": "b1-d231-w-gloves-us.mp3"
     }
    ],
    "quiz": [
@@ -28102,7 +28102,7 @@
    "title": "The Subsidy and the Shopkeeper",
    "titleAr": "الدعم والتاجر",
    "canDo": "تتكلم عن الدعم ودور التاجر فيه.",
-   "audio": "b1-d250-story.mp3",
+   "audio": "b1-d250-story-us.mp3",
    "passage": "The government *subsidises* bread, and the shopkeeper sells it, and between those two sentences there is a whole economy that nobody explains to students.\n\nThe idea is simple. The state pays part of the cost, so that the loaf costs the family less than it costs to make. The *regulation* says the shop must sell it at the fixed price, to anybody who asks, and the shop receives a *quota* of subsidised flour each month.\n\nThe problem is the word *eligible*. Who is eligible? Everybody, in theory. In practice the shopkeeper knows his street, and he knows that the man from the other neighbourhood comes at six in the morning to buy forty loaves for his own shop. So the *distortion* begins: a little flour goes into better bread and is sold at a market price; a little goes home with a cousin; a little is sold to a *voucher* holder who is not on the list.\n\nI am not describing a criminal. I am describing a man with a fixed quota and a rising cost, who has to decide every morning which rule he can keep and which one he must bend to stay open. Some of them steal. Most of them do arithmetic in their head, and lose a little, and look tired. \n\nThere is one more thing that nobody writes down. The subsidised loaf is the cheapest thing in the shop, so the poorest people in the street come for it, and they come early. The shop at six in the morning is the only place in the neighbourhood where the whole street stands in the same line. A policy designed to make bread cheap also, by accident, made a small public square.\n\nThe subsidy is not the problem and the shopkeeper is not the villain. The problem is that a policy designed on a paper in a ministry has to be carried out by a man standing behind a counter at six in the morning, with forty people in front of him, and the paper does not know his name.",
    "vocab": [
     {
@@ -28110,42 +28110,42 @@
      "mark": "subsidises",
      "ipa": "/ˈsʌbsɪdaɪzɪz/",
      "def": "pays part of the cost so the price stays low",
-     "audio": "b1-d250-w-subsidises.mp3"
+     "audio": "b1-d250-w-subsidises-us.mp3"
     },
     {
      "word": "regulation",
      "mark": "regulation",
      "ipa": "/ˌreɡjuˈleɪʃn/",
      "def": "an official rule about how something is done",
-     "audio": "b1-d250-w-regulation.mp3"
+     "audio": "b1-d250-w-regulation-us.mp3"
     },
     {
      "word": "quota",
      "mark": "quota",
      "ipa": "/ˈkwəʊtə/",
      "def": "a fixed amount somebody is allowed",
-     "audio": "b1-d250-w-quota.mp3"
+     "audio": "b1-d250-w-quota-us.mp3"
     },
     {
      "word": "eligible",
      "mark": "eligible",
      "ipa": "/ˈelɪdʒəbl/",
      "def": "allowed to receive something",
-     "audio": "b1-d250-w-eligible.mp3"
+     "audio": "b1-d250-w-eligible-us.mp3"
     },
     {
      "word": "distort",
      "mark": "distortion",
      "ipa": "/dɪˈstɔːt/",
      "def": "to change something so it is no longer correct",
-     "audio": "b1-d250-w-distort.mp3"
+     "audio": "b1-d250-w-distort-us.mp3"
     },
     {
      "word": "voucher",
      "mark": "voucher",
      "ipa": "/ˈvaʊtʃə(r)/",
      "def": "a paper you exchange for goods",
-     "audio": "b1-d250-w-voucher.mp3"
+     "audio": "b1-d250-w-voucher-us.mp3"
     }
    ],
    "quiz": [
@@ -28762,7 +28762,7 @@
    "title": "The Business That Survived",
    "titleAr": "الشركة اللي عدّت الأزمة",
    "canDo": "تحكي شركة عدّت أزمة.",
-   "audio": "b1-d256-story.mp3",
+   "audio": "b1-d256-story-us.mp3",
    "passage": "The workshop makes kitchen doors, and in 2017 it had fourteen employees and one customer who paid for everything.\n\nWhen the *downturn* came, that customer stopped paying in March, and by June the workshop had a *cashflow* problem that had nothing to do with profit. There was work. There were *orders* on the desk. The money for them was going to arrive in October, and the salaries were due on the first of every month, and the bank would not lend against a promise. He had a workshop full of half-finished doors and nothing in the drawer.\n\nThe owner did three things, and he did them in this order, which is the part I find interesting.\n\nFirst he cut his own salary to nothing, in front of everybody, and told them so. Second, he asked the staff to take half a wage for four months and to take the rest in January, and he wrote it on paper and signed it, and eleven of the fourteen stayed. He did not like the word *redundancy*, which is a polite way of saying that a man is sent home, so he did not use it: he told them the truth plainly and let them choose for themselves.\n\nThird, he went to the smallest customers, the ones he had never had time for, and took the small jobs at a lower margin. That is where the *reserve* came from: not from a bank, but from forty kitchens and a hundred cupboard doors.\n\nThe *lean* years taught him something he would not have learned in a good year, which is that a business with one big customer is not a business, it is a job with extra risk. When the big customer came back in 2019, he took the order and kept the small ones, and he is still there, and the fourteen are now nineteen.",
    "vocab": [
     {
@@ -28770,42 +28770,42 @@
      "mark": "downturn",
      "ipa": "/ˈdaʊntɜːn/",
      "def": "a period when business gets worse",
-     "audio": "b1-d256-w-downturn.mp3"
+     "audio": "b1-d256-w-downturn-us.mp3"
     },
     {
      "word": "cashflow",
      "mark": "cashflow",
      "ipa": "/ˈkæʃfləʊ/",
      "def": "the money coming in and going out of a business",
-     "audio": "b1-d256-w-cashflow.mp3"
+     "audio": "b1-d256-w-cashflow-us.mp3"
     },
     {
      "word": "orders",
      "mark": "orders",
      "ipa": "/ˈɔːdəz/",
      "def": "requests from customers to buy goods",
-     "audio": "b1-d256-w-orders.mp3"
+     "audio": "b1-d256-w-orders-us.mp3"
     },
     {
      "word": "redundancy",
      "mark": "redundancy",
      "ipa": "/rɪˈdʌndənsi/",
      "def": "losing a job because the work is no longer needed",
-     "audio": "b1-d256-w-redundancy.mp3"
+     "audio": "b1-d256-w-redundancy-us.mp3"
     },
     {
      "word": "reserve",
      "mark": "reserve",
      "ipa": "/rɪˈzɜːv/",
      "def": "money kept for a difficult time",
-     "audio": "b1-d256-w-reserve.mp3"
+     "audio": "b1-d256-w-reserve-us.mp3"
     },
     {
      "word": "lean",
      "mark": "lean",
      "ipa": "/liːn/",
      "def": "using as little money as possible",
-     "audio": "b1-d256-w-lean.mp3"
+     "audio": "b1-d256-w-lean-us.mp3"
     }
    ],
    "quiz": [
