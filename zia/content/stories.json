@@ -16,7 +16,8 @@
   "batch-10-a2-d104-113",
   "batch-11-a2-d114-123",
   "batch-12-a2-d124-127",
-  "batch-13-a2-d128-134"
+  "batch-13-a2-d128-134",
+  "batch-14-a2-d135-144"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -15399,6 +15400,1106 @@
     }
    ],
    "words": 194
+  },
+  {
+   "id": "a2-d135",
+   "day": 135,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Flat with the Broken Door",
+   "titleAr": "الشقة اللي بابها مكسور",
+   "canDo": "تشتكي من عطل في الشقة وتطلب تصليح.",
+   "audio": "a2-d135-story.mp3",
+   "passage": "The flat was cheap, and now I know why. The door does not close, the window has *rust* on the frame, and one wall is *mouldy* from the rain.\n\nI called the *landlady* on the second day. She said, \"The *lease* says the small repairs are yours.\"\n\n\"A door is not a small repair.\"\n\n\"Then read the *lease*,\" she said, and hung up.\n\nSo I read it. She was right about small repairs, and wrong about the door, because the door is written on page two as the owner's work.\n\nI bought a *hammer* and a box of *nails* and fixed the window myself, badly. Then I sent her a photograph of the door and a photograph of page two, and said, \"This one is yours.\"\n\nThe carpenter came on Friday. He fixed the door in an hour and did not speak once. The *deposit* stayed where it was, and the wall is still mouldy, but the door closes now, and that is a start. In this city, a door that closes is a whole philosophy, and I am learning the language one hinge at a time.",
+   "vocab": [
+    {
+     "word": "rust",
+     "mark": "rust",
+     "ipa": "/rʌst/",
+     "def": "the red-brown damage on old metal",
+     "audio": "a2-d135-w-rust.mp3"
+    },
+    {
+     "word": "mouldy",
+     "mark": "mouldy",
+     "ipa": "/ˈməʊldi/",
+     "def": "covered with the grey growth that comes from wet",
+     "audio": "a2-d135-w-mouldy.mp3"
+    },
+    {
+     "word": "landlady",
+     "mark": "landlady",
+     "ipa": "/ˈlændleɪdi/",
+     "def": "the woman who owns the place you rent",
+     "audio": "a2-d135-w-landlady.mp3"
+    },
+    {
+     "word": "lease",
+     "mark": "lease",
+     "ipa": "/liːs/",
+     "def": "the written agreement for renting a place",
+     "audio": "a2-d135-w-lease.mp3"
+    },
+    {
+     "word": "hammer",
+     "mark": "hammer",
+     "ipa": "/ˈhæmə(r)/",
+     "def": "the tool you hit nails with",
+     "audio": "a2-d135-w-hammer.mp3"
+    },
+    {
+     "word": "nails",
+     "mark": "nails",
+     "ipa": "/neɪlz/",
+     "def": "the small metal pins you hit into wood",
+     "audio": "a2-d135-w-nails.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is wrong with the flat?",
+     "options": [
+      "There is no water",
+      "The lift is broken",
+      "It is too small",
+      "The door does not close"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the landlady say at first?",
+     "options": [
+      "She will come today",
+      "The flat is not hers",
+      "Small repairs are yours",
+      "She will lower the rent"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did he do himself?",
+     "options": [
+      "Fixed the door",
+      "Fixed the window badly",
+      "Painted the wall",
+      "Changed the lock"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When did the carpenter come?",
+     "options": [
+      "Friday",
+      "Monday",
+      "The same day",
+      "He never came"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"deposit\"?",
+     "options": [
+      "A kind of lease",
+      "A small repair",
+      "The rent",
+      "Money you pay first and get back later"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 187
+  },
+  {
+   "id": "a2-d136",
+   "day": 136,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "Signing My Name in a New City",
+   "titleAr": "توقيعي في مدينة جديدة",
+   "canDo": "توقع ورق رسمي وتفهم اللي بتوقعه.",
+   "audio": "a2-d136-story.mp3",
+   "passage": "I signed eleven papers in one morning, and I understood four of them.\n\nThe *landlady* put the *agreement* on the table and said, \"*Initial* every page, and sign the last one.\" I did what people do: I signed, and I read nothing, because there were six people behind me and the room was hot.\n\nThen I stopped. \"Wait,\" I said. \"What is this line about the *tenant* paying for the water?\"\n\nShe looked at me as if I had asked why the sky is blue. \"It is normal.\"\n\n\"Show me where.\"\n\nShe showed me. I *underlined* it with my pen and asked her to write the amount next to it, and she did, and then I signed every page.\n\nThe last paper was for the electricity office, and the pen had no *ink*, so the man gave me another one. I read it slowly, and the man behind the desk waited, which in that office is a kind of miracle.\n\nA *lawyer* friend told me later that I did the right thing. He said, \"The ink is cheap. The paper is expensive.\"",
+   "vocab": [
+    {
+     "word": "agreement",
+     "mark": "agreement",
+     "ipa": "/əˈɡriːmənt/",
+     "def": "an arrangement that two people accept",
+     "audio": "a2-d136-w-agreement.mp3"
+    },
+    {
+     "word": "initial",
+     "mark": "Initial",
+     "ipa": "/ɪˈnɪʃl/",
+     "def": "to write your first letters on a paper to show you accept it",
+     "audio": "a2-d136-w-initial.mp3"
+    },
+    {
+     "word": "tenant",
+     "mark": "tenant",
+     "ipa": "/ˈtenənt/",
+     "def": "the person who rents a place",
+     "audio": "a2-d136-w-tenant.mp3"
+    },
+    {
+     "word": "underlined",
+     "mark": "underlined",
+     "ipa": "/ˌʌndəˈlaɪnd/",
+     "def": "drew a line under words to show they matter",
+     "audio": "a2-d136-w-underlined.mp3"
+    },
+    {
+     "word": "lawyer",
+     "mark": "lawyer",
+     "ipa": "/ˈlɔːjə(r)/",
+     "def": "the person who knows the law and works with papers",
+     "audio": "a2-d136-w-lawyer.mp3"
+    },
+    {
+     "word": "ink",
+     "mark": "ink",
+     "ipa": "/ɪŋk/",
+     "def": "the coloured liquid inside a pen",
+     "audio": "a2-d136-w-ink.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many papers did he sign?",
+     "options": [
+      "Eleven",
+      "Four",
+      "Six",
+      "Twenty"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How many did he understand?",
+     "options": [
+      "Six",
+      "All",
+      "None",
+      "Four"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the landlady ask him to do?",
+     "options": [
+      "Pay in cash",
+      "Come back later",
+      "Initial every page",
+      "Bring a lawyer"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did he ask her to write?",
+     "options": [
+      "Her name",
+      "The amount for the water",
+      "The date",
+      "His name"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is a \"tenant\"?",
+     "options": [
+      "The person who rents a place",
+      "The person who owns it",
+      "A lawyer",
+      "A signature"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 182
+  },
+  {
+   "id": "a2-d137",
+   "day": 137,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Man Who Fixed the Water",
+   "titleAr": "الراجل اللي صلّح المية",
+   "canDo": "تتعامل مع سبّاك أو فني وتتفق على السعر.",
+   "audio": "a2-d137-story.mp3",
+   "passage": "The water came out from under the sink, and the man who came to fix it had no card, no van, and no name on his shirt.\n\nHe looked at the *pipe* for one minute and said, \"The *joint*. Two hundred.\"\n\n\"Two hundred for a joint?\"\n\n\"Two hundred for me, the *labour*, and the *washer*. The pipe is fine.\"\n\nI asked him for an *estimate* in writing, because a friend told me to always ask. He wrote it on the back of a paper: 200, parts included, no more. He wrote his name and his phone number under it, which I did not expect.\n\nHe worked for forty minutes with a *wrench* and a cloth, and he talked the whole time about his son who is studying engineering and does not want to be a plumber.\n\n\"Why not?\" I asked.\n\n\"Because he wants a desk,\" he said. \"And I want him to have one.\"\n\nHe took 200 and did not ask for more. I gave him a tea and he drank it standing up, and then he went to the next flat, where the same thing was happening.",
+   "vocab": [
+    {
+     "word": "pipe",
+     "mark": "pipe",
+     "ipa": "/paɪp/",
+     "def": "the tube that carries water",
+     "audio": "a2-d137-w-pipe.mp3"
+    },
+    {
+     "word": "joint",
+     "mark": "joint",
+     "ipa": "/dʒɔɪnt/",
+     "def": "the place where two pipes are joined",
+     "audio": "a2-d137-w-joint.mp3"
+    },
+    {
+     "word": "labour",
+     "mark": "labour",
+     "ipa": "/ˈleɪbə(r)/",
+     "def": "the work a person does with their hands",
+     "audio": "a2-d137-w-labour.mp3"
+    },
+    {
+     "word": "washer",
+     "mark": "washer",
+     "ipa": "/ˈwɒʃə(r)/",
+     "def": "the small ring that stops water coming out",
+     "audio": "a2-d137-w-washer.mp3"
+    },
+    {
+     "word": "estimate",
+     "mark": "estimate",
+     "ipa": "/ˈestɪmeɪt/",
+     "def": "the price a worker says before starting",
+     "audio": "a2-d137-w-estimate.mp3"
+    },
+    {
+     "word": "wrench",
+     "mark": "wrench",
+     "ipa": "/rentʃ/",
+     "def": "the tool for turning metal pipes and nuts",
+     "audio": "a2-d137-w-wrench.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where did the water come from?",
+     "options": [
+      "The roof",
+      "Under the sink",
+      "The bathroom",
+      "The street"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was the problem?",
+     "options": [
+      "The joint",
+      "The pipe",
+      "The tank",
+      "The tap"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How much did he ask?",
+     "options": [
+      "One hundred",
+      "Three hundred",
+      "Four hundred",
+      "Two hundred"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How long did he work?",
+     "options": [
+      "Twenty minutes",
+      "An hour",
+      "Forty minutes",
+      "Two hours"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is an \"estimate\"?",
+     "options": [
+      "A kind of pipe",
+      "The price a worker says before starting",
+      "A written receipt",
+      "The cost of parts"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 186
+  },
+  {
+   "id": "a2-d138",
+   "day": 138,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "A Street I Could Not Pronounce",
+   "titleAr": "شارع معرفتش أنطقه",
+   "canDo": "تسأل عن اسم شارع وتنطقه صح.",
+   "audio": "a2-d138-story.mp3",
+   "passage": "My street has a name I could not say for three weeks. It has four *syllables* and a *stress* in the wrong place, and I could not *pronounce* it at all. Every time I said it, people smiled and said it again, slowly, like a teacher.\n\nI tried writing it down. My *spelling* was wrong, so the man at the post office could not help me, and my letters went to a street with a similar name in another part of the city.\n\nSo I learned it like a song. I said it in the shower. I said it to the shopkeeper, who said, \"Almost,\" and to the *doorman*, who said, \"You are saying the second part too fast.\"\n\nOne day a taxi driver asked me where I was going and I said the name, and he said, \"Which one? There are two.\" I told him the two sides of the street, and he said, \"Ah, the one with the bakery,\" and drove.\n\nI have an *accent*. I will always have an accent. But I can say my own street now, and that is the first thing this city asked of me.",
+   "vocab": [
+    {
+     "word": "syllables",
+     "mark": "syllables",
+     "ipa": "/ˈsɪləblz/",
+     "def": "the separate sounds a word is made of",
+     "audio": "a2-d138-w-syllables.mp3"
+    },
+    {
+     "word": "stress",
+     "mark": "stress",
+     "ipa": "/stres/",
+     "def": "the part of a word you say more strongly",
+     "audio": "a2-d138-w-stress.mp3"
+    },
+    {
+     "word": "spelling",
+     "mark": "spelling",
+     "ipa": "/ˈspelɪŋ/",
+     "def": "the letters used to write a word",
+     "audio": "a2-d138-w-spelling.mp3"
+    },
+    {
+     "word": "doorman",
+     "mark": "doorman",
+     "ipa": "/ˈdɔːmən/",
+     "def": "the man who sits at the door of a building",
+     "audio": "a2-d138-w-doorman.mp3"
+    },
+    {
+     "word": "accent",
+     "mark": "accent",
+     "ipa": "/ˈæksent/",
+     "def": "the way your group says words",
+     "audio": "a2-d138-w-accent.mp3"
+    },
+    {
+     "word": "pronounce",
+     "mark": "pronounce",
+     "ipa": "/prəˈnaʊns/",
+     "def": "to say a word in the correct way",
+     "audio": "a2-d138-w-pronounce.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many syllables does the street name have?",
+     "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What went wrong at the post office?",
+     "options": [
+      "He had no stamp",
+      "His spelling was wrong",
+      "It was closed",
+      "The man was rude"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How did he learn the name?",
+     "options": [
+      "Like a song",
+      "From a map",
+      "From a book",
+      "From the taxi driver"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the taxi driver ask?",
+     "options": [
+      "The number",
+      "The price",
+      "The bakery name",
+      "Which one, there are two"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is an \"accent\"?",
+     "options": [
+      "A street name",
+      "A kind of stress",
+      "The way your group says words",
+      "A spelling mistake"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 192
+  },
+  {
+   "id": "a2-d139",
+   "day": 139,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The First Winter Alone",
+   "titleAr": "أول شتا لوحدي",
+   "canDo": "تتكلم عن أول شتا في مكان جديد.",
+   "audio": "a2-d139-story.mp3",
+   "passage": "My first winter alone taught me three things: a *draught* is a person, *heating* is a language, and *boots* are not shoes.\n\nI came from a city where winter means a jacket. Here, winter means a *jumper*, then a second jumper, then a coat over both. The flat had a *radiator* in every room, and I did not understand how they worked, so I kept the small one on and the big one off, and I was cold for eleven days.\n\nA neighbour heard me coughing in the corridor and knocked. She looked at the radiator, turned a small key, and said one word: \"Air.\"\n\nThen she showed me how to put a *scarf* around my neck at night, which I thought was a joke, and how to put a towel at the bottom of the door for the draught.\n\nI bought boots in the second week. Real boots, heavy, ugly, warm. My feet have never been so happy in their life.\n\nIn March I took the towel away from the door and felt like a man who had won something small and important.",
+   "vocab": [
+    {
+     "word": "draught",
+     "mark": "draught",
+     "ipa": "/drɑːft/",
+     "def": "cold air that comes in through a gap",
+     "audio": "a2-d139-w-draught.mp3"
+    },
+    {
+     "word": "heating",
+     "mark": "heating",
+     "ipa": "/ˈhiːtɪŋ/",
+     "def": "the system that warms a building",
+     "audio": "a2-d139-w-heating.mp3"
+    },
+    {
+     "word": "radiator",
+     "mark": "radiator",
+     "ipa": "/ˈreɪdieɪtə(r)/",
+     "def": "the metal thing on the wall that gives heat",
+     "audio": "a2-d139-w-radiator.mp3"
+    },
+    {
+     "word": "jumper",
+     "mark": "jumper",
+     "ipa": "/ˈdʒʌmpə(r)/",
+     "def": "a warm knitted piece of clothing for the top",
+     "audio": "a2-d139-w-jumper.mp3"
+    },
+    {
+     "word": "boots",
+     "mark": "boots",
+     "ipa": "/buːts/",
+     "def": "shoes that cover your feet and ankles",
+     "audio": "a2-d139-w-boots.mp3"
+    },
+    {
+     "word": "scarf",
+     "mark": "scarf",
+     "ipa": "/skɑːf/",
+     "def": "the cloth you wear around your neck",
+     "audio": "a2-d139-w-scarf.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many days was he cold?",
+     "options": [
+      "Three",
+      "Seven",
+      "Twenty",
+      "Eleven"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the neighbour do to the radiator?",
+     "options": [
+      "Turned it off",
+      "Changed it",
+      "Turned a small key to let the air out",
+      "Cleaned it"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did she tell him to wear at night?",
+     "options": [
+      "A hat",
+      "A scarf",
+      "Gloves",
+      "A coat"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When did he buy boots?",
+     "options": [
+      "In the second week",
+      "In March",
+      "Before he came",
+      "Never"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"draught\"?",
+     "options": [
+      "A kind of radiator",
+      "A warm jumper",
+      "A towel",
+      "Cold air coming through a gap"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 184
+  },
+  {
+   "id": "a2-d140",
+   "day": 140,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "A Table for One",
+   "titleAr": "ترابيزة لفرد واحد",
+   "canDo": "تطلب طاولة لوحدك وتتعامل مع المطعم.",
+   "audio": "a2-d140-story.mp3",
+   "passage": "I asked for a table for one, and the man at the door looked past me, as if the second person was still coming.\n\n\"One,\" I said again.\n\nHe gave me a table near the kitchen door, and I understood the message. There is a *pity* in restaurants for people who eat alone, and there is also a small freedom that nobody talks about.\n\nI ordered soup and fish, and I ate slowly. Nobody asked me what I thought. Nobody wanted the salt. I watched the room: a family with two children, a couple who did not speak, a man at the *bar* reading a newspaper.\n\nThe *cutlery* came wrapped in a *napkin*. The *portion* was too big for one, so I left half the rice. When I asked for the bill, the waiter said, \"You did not like it?\"\n\n\"I liked it,\" I said. \"I am one person, not two.\"\n\nHe laughed and took the plate. I sat for ten more minutes on a *stool* by the door with a tea, and nobody hurried me. Eating alone is not sad. It is just quiet, and you have to learn to like quiet.",
+   "vocab": [
+    {
+     "word": "pity",
+     "mark": "pity",
+     "ipa": "/ˈpɪti/",
+     "def": "the feeling you have for someone you think is sad",
+     "audio": "a2-d140-w-pity.mp3"
+    },
+    {
+     "word": "bar",
+     "mark": "bar",
+     "ipa": "/bɑː(r)/",
+     "def": "the long table in a café where people sit to drink",
+     "audio": "a2-d140-w-bar.mp3"
+    },
+    {
+     "word": "cutlery",
+     "mark": "cutlery",
+     "ipa": "/ˈkʌtləri/",
+     "def": "the forks, knives and spoons on a table",
+     "audio": "a2-d140-w-cutlery.mp3"
+    },
+    {
+     "word": "napkin",
+     "mark": "napkin",
+     "ipa": "/ˈnæpkɪn/",
+     "def": "the small cloth or paper for your hands and mouth",
+     "audio": "a2-d140-w-napkin.mp3"
+    },
+    {
+     "word": "portion",
+     "mark": "portion",
+     "ipa": "/ˈpɔːʃn/",
+     "def": "the amount of food for one person",
+     "audio": "a2-d140-w-portion.mp3"
+    },
+    {
+     "word": "stool",
+     "mark": "stool",
+     "ipa": "/stuːl/",
+     "def": "a seat with no back",
+     "audio": "a2-d140-w-stool.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where was his table?",
+     "options": [
+      "Near the kitchen door",
+      "By the window",
+      "In the middle",
+      "Outside"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did he order?",
+     "options": [
+      "Rice and meat",
+      "Only tea",
+      "Bread and cheese",
+      "Soup and fish"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why did he leave half the rice?",
+     "options": [
+      "It was cold",
+      "He did not like it",
+      "The portion was too big",
+      "He was in a hurry"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the waiter ask?",
+     "options": [
+      "If he wanted more",
+      "If he liked the food",
+      "If he was alone",
+      "If he wanted the bill"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is a \"portion\"?",
+     "options": [
+      "The amount of food for one person",
+      "A kind of stool",
+      "The bill",
+      "A napkin"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 193
+  },
+  {
+   "id": "a2-d141",
+   "day": 141,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Neighbour Who Cooked Too Much",
+   "titleAr": "الجار اللي بيطبخ كتير",
+   "canDo": "تتعامل مع جار بيجيب لك أكل.",
+   "audio": "a2-d141-story.mp3",
+   "passage": "The woman on the second floor cooks for eight people and lives alone. This is a problem only for me, because she brings the extra food down to my door.\n\nOn Tuesday it was a *saucepan* of rice with vegetables. On Thursday it was soup, still hot, with a cloth around the *stove* pot so it would not burn my hands.\n\nI tried to say no, *politely*, twice. She did not hear me. You cannot *refuse* food from a woman who has already carried it down two floors, and you cannot offer money, because money is an insult and she will tell the whole building.\n\nSo I eat what she gives me and I give back the empty pot with something inside: fruit, sweets, a *helping* of my mother's recipe when my mother sends me the spices.\n\nLast week I asked her why she does it. She said, \"I cook for eight because I do not know how to cook for one. You eat it because you do not know how to cook at all. It is a good *tub* for both of us.\" I did not correct the word. It was the truest sentence of the month.",
+   "vocab": [
+    {
+     "word": "saucepan",
+     "mark": "saucepan",
+     "ipa": "/ˈsɔːspən/",
+     "def": "the deep metal pot for cooking on a stove",
+     "audio": "a2-d141-w-saucepan.mp3"
+    },
+    {
+     "word": "stove",
+     "mark": "stove",
+     "ipa": "/stəʊv/",
+     "def": "the machine you cook on",
+     "audio": "a2-d141-w-stove.mp3"
+    },
+    {
+     "word": "politely",
+     "mark": "politely",
+     "ipa": "/pəˈlaɪtli/",
+     "def": "in a kind and correct way",
+     "audio": "a2-d141-w-politely.mp3"
+    },
+    {
+     "word": "refuse",
+     "mark": "refuse",
+     "ipa": "/rɪˈfjuːz/",
+     "def": "to say no to something offered",
+     "audio": "a2-d141-w-refuse.mp3"
+    },
+    {
+     "word": "helping",
+     "mark": "helping",
+     "ipa": "/ˈhelpɪŋ/",
+     "def": "an amount of food served to one person",
+     "audio": "a2-d141-w-helping.mp3"
+    },
+    {
+     "word": "tub",
+     "mark": "tub",
+     "ipa": "/tʌb/",
+     "def": "a deep round container",
+     "audio": "a2-d141-w-tub.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many people does she cook for?",
+     "options": [
+      "Two",
+      "Eight",
+      "Four",
+      "Ten"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did she bring on Tuesday?",
+     "options": [
+      "Rice with vegetables",
+      "Soup",
+      "Fish",
+      "Bread"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why can he not offer money?",
+     "options": [
+      "He has none",
+      "She is rich",
+      "She refuses cash",
+      "It is an insult"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does he give back?",
+     "options": [
+      "Money",
+      "A new pot",
+      "The empty pot with fruit or sweets",
+      "Nothing"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is a \"saucepan\"?",
+     "options": [
+      "A kind of stove",
+      "A deep metal pot for cooking",
+      "A helping of food",
+      "A container for water"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 198
+  },
+  {
+   "id": "a2-d142",
+   "day": 142,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "Learning to Ask for Directions",
+   "titleAr": "اتعلمت أسأل عن الطريق",
+   "canDo": "تسأل عن الاتجاهات من غير ما تتوه.",
+   "audio": "a2-d142-story.mp3",
+   "passage": "In my first month I did not ask anybody for directions. I used my phone, and when my phone was wrong I walked for an hour and told nobody.\n\nThat changed because of a *roundabout*. I stood at it for ten minutes with three roads and no idea, and a man with a newspaper saw me and said, \"Where?\"\n\nHe pointed *past* the bank, said \"the *avenue* after the *crossroads*, then ask again,\" and walked on. I followed his hand and found it in four minutes.\n\nNow I ask everybody. Taxi drivers, shopkeepers, the boys at the corner. I have learned the words that matter: \"*further* down\", \"behind the mosque\", \"the second turn\". I have learned that a man pointing with his whole arm is more *nearby* in his mind than in his finger.\n\nMy wife says I ask too much and people think I am lost. I am not lost. I am collecting the city, one question at a time, and the city answers better than the phone. A phone knows the street. A man knows the corner where the street begins.",
+   "vocab": [
+    {
+     "word": "roundabout",
+     "mark": "roundabout",
+     "ipa": "/ˈraʊndəbaʊt/",
+     "def": "a round place where several roads meet",
+     "audio": "a2-d142-w-roundabout.mp3"
+    },
+    {
+     "word": "past",
+     "mark": "past",
+     "ipa": "/pɑːst/",
+     "def": "beyond something, after it",
+     "audio": "a2-d142-w-past.mp3"
+    },
+    {
+     "word": "avenue",
+     "mark": "avenue",
+     "ipa": "/ˈævənjuː/",
+     "def": "a wide street in a city",
+     "audio": "a2-d142-w-avenue.mp3"
+    },
+    {
+     "word": "crossroads",
+     "mark": "crossroads",
+     "ipa": "/ˈkrɒsrəʊdz/",
+     "def": "the place where two roads cross",
+     "audio": "a2-d142-w-crossroads.mp3"
+    },
+    {
+     "word": "further",
+     "mark": "further",
+     "ipa": "/ˈfɜːðə(r)/",
+     "def": "at a greater distance",
+     "audio": "a2-d142-w-further.mp3"
+    },
+    {
+     "word": "nearby",
+     "mark": "nearby",
+     "ipa": "/ˌnɪəˈbaɪ/",
+     "def": "close to here",
+     "audio": "a2-d142-w-nearby.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did he use in his first month?",
+     "options": [
+      "A paper map",
+      "A guide",
+      "His phone",
+      "Nothing"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Where did he stand for ten minutes?",
+     "options": [
+      "At a station",
+      "At a roundabout",
+      "At a crossroads",
+      "At a bank"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the man point past?",
+     "options": [
+      "The bank",
+      "The mosque",
+      "The school",
+      "The market"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How long did it take to find the place?",
+     "options": [
+      "Ten minutes",
+      "An hour",
+      "Half a day",
+      "Four minutes"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is an \"avenue\"?",
+     "options": [
+      "A small turn",
+      "A round place",
+      "A wide street in a city",
+      "A kind of map"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 183
+  },
+  {
+   "id": "a2-d143",
+   "day": 143,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Office on the Third Floor",
+   "titleAr": "المكتب في الدور التالت",
+   "canDo": "تتعامل مع مكتب في شركة وتعرف تروح فين.",
+   "audio": "a2-d143-story.mp3",
+   "passage": "My first day in the new *office* took forty minutes and three wrong doors.\n\nThe building has one *pass* for visitors, and the man at the desk gave me a paper that said third floor. The lift has buttons for floors 1, 2, 4 and 5, because the button for 3 has been broken since the summer, which everybody knows except visitors.\n\nSo I went to the fourth floor and walked down one. I opened a door and found a *photocopier* and a man who said, \"Not here,\" without looking up.\n\nThe second door was the *canteen*. The third was right. A *colleague* from the second floor saw me in the corridor and showed me the door. A woman showed me a chair and said the *director* would come in ten minutes, and he came in twenty-five, and he was kind about it.\n\nThe *interview* was short. He asked three questions and then talked about the city for fifteen minutes, which I later learned is how people here decide if they like you.\n\nI got the job. On Monday I will take the lift to the fourth floor and walk down one, like everybody else.",
+   "vocab": [
+    {
+     "word": "office",
+     "mark": "office",
+     "ipa": "/ˈɒfɪs/",
+     "def": "the room or building where people work at desks",
+     "audio": "a2-d143-w-office.mp3"
+    },
+    {
+     "word": "pass",
+     "mark": "pass",
+     "ipa": "/pɑːs/",
+     "def": "the small paper that lets you enter a building",
+     "audio": "a2-d143-w-pass.mp3"
+    },
+    {
+     "word": "photocopier",
+     "mark": "photocopier",
+     "ipa": "/ˈfəʊtəʊkɒpiə(r)/",
+     "def": "the machine that copies papers",
+     "audio": "a2-d143-w-photocopier.mp3"
+    },
+    {
+     "word": "colleague",
+     "mark": "colleague",
+     "ipa": "/ˈkɒliːɡ/",
+     "def": "a person you work with",
+     "audio": "a2-d143-w-colleague.mp3"
+    },
+    {
+     "word": "director",
+     "mark": "director",
+     "ipa": "/dəˈrektə(r)/",
+     "def": "a senior person in charge of a company",
+     "audio": "a2-d143-w-director.mp3"
+    },
+    {
+     "word": "interview",
+     "mark": "interview",
+     "ipa": "/ˈɪntəvjuː/",
+     "def": "a meeting where you are asked questions for a job",
+     "audio": "a2-d143-w-interview.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which floor is the office on?",
+     "options": [
+      "First",
+      "Second",
+      "Fourth",
+      "Third"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why could he not take the lift to the third floor?",
+     "options": [
+      "The lift is old",
+      "He had no pass",
+      "The button is broken",
+      "It was closed"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did he find behind the second door?",
+     "options": [
+      "A photocopier",
+      "The canteen",
+      "The director",
+      "A meeting room"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many questions did the director ask?",
+     "options": [
+      "Three",
+      "Five",
+      "Ten",
+      "None"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is an \"interview\"?",
+     "options": [
+      "A kind of pass",
+      "A room on the third floor",
+      "A copy machine",
+      "A meeting where you are asked questions for a job"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 191
+  },
+  {
+   "id": "a2-d144",
+   "day": 144,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "A City That Never Asked My Name",
+   "titleAr": "مدينة عمّرت ما سألت عن اسمي",
+   "canDo": "تتكلم عن إحساسك في مدينة جديدة.",
+   "audio": "a2-d144-story.mp3",
+   "passage": "I lived in that city for eight months, and in eight months almost nobody asked my name.\n\nAt the bakery I was \"the man with the bread\". At the pharmacy I was \"the one who comes on Thursdays\". At the building I was \"third floor, the *alone* one\". I was *anonymous*, and for the first month it was terrible, and then it was a kind of *freedom*.\n\nNobody knew my father, or my school, or what my family thinks about anything. I could be quiet for a whole day and nobody would ask if something was wrong. In my own city, quiet is a message. Here, quiet is nothing.\n\nBut there is a price. When I was ill for four days, nobody knocked. When I got good news, I told the wall. I was *invisible* in a way that is comfortable in the morning and heavy at night, and I learned to call my mother every two days, which I had never done before.\n\nI do not live there now. I do not miss being *nowhere*. But I miss that year, because it taught me that I can be a person without a story, for a while.",
+   "vocab": [
+    {
+     "word": "alone",
+     "mark": "alone",
+     "ipa": "/əˈləʊn/",
+     "def": "with nobody else",
+     "audio": "a2-d144-w-alone.mp3"
+    },
+    {
+     "word": "anonymous",
+     "mark": "anonymous",
+     "ipa": "/əˈnɒnɪməs/",
+     "def": "with no name known by people",
+     "audio": "a2-d144-w-anonymous.mp3"
+    },
+    {
+     "word": "freedom",
+     "mark": "freedom",
+     "ipa": "/ˈfriːdəm/",
+     "def": "the right to do what you want",
+     "audio": "a2-d144-w-freedom.mp3"
+    },
+    {
+     "word": "invisible",
+     "mark": "invisible",
+     "ipa": "/ɪnˈvɪzəbl/",
+     "def": "not seen or noticed by people",
+     "audio": "a2-d144-w-invisible.mp3"
+    },
+    {
+     "word": "nowhere",
+     "mark": "nowhere",
+     "ipa": "/ˈnəʊweə(r)/",
+     "def": "in no place",
+     "audio": "a2-d144-w-nowhere.mp3"
+    },
+    {
+     "word": "comfortable",
+     "mark": "comfortable",
+     "ipa": "/ˈkʌmftəbl/",
+     "def": "pleasant and easy, with no problem",
+     "audio": "a2-d144-w-comfortable.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long did he live there?",
+     "options": [
+      "Eight months",
+      "Four months",
+      "A year",
+      "Two years"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was he at the bakery?",
+     "options": [
+      "Third floor",
+      "The Thursday man",
+      "Nobody",
+      "The man with the bread"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How did it feel at first?",
+     "options": [
+      "Wonderful",
+      "Normal",
+      "Terrible",
+      "Funny"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did he do when he was ill?",
+     "options": [
+      "The neighbours helped",
+      "Nobody knocked",
+      "He went to hospital",
+      "He called his mother"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"anonymous\" mean?",
+     "options": [
+      "With no name known by people",
+      "Very famous",
+      "Very lonely",
+      "Far away"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 197
   }
  ]
 }
