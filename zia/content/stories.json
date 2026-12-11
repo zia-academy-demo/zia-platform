@@ -29,7 +29,8 @@
   "batch-23-b1-d206-210",
   "batch-24-b1-d211-215",
   "batch-25-b1-d216-220",
-  "batch-26-b1-d221-225"
+  "batch-26-b1-d221-225",
+  "batch-27-b1-d226-230"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -25423,6 +25424,556 @@
     }
    ],
    "words": 310
+  },
+  {
+   "id": "b1-d226",
+   "day": 226,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Neighbourhood That Adopted Me",
+   "titleAr": "الحي اللي تبناني",
+   "canDo": "تحكي إزاي الحي خلاك واحد منهم.",
+   "audio": "b1-d226-story.mp3",
+   "passage": "I was an *outsider* for a year, and then the neighbourhood *adopted* me, and it happened through a broken lock and a bag of bread.\n\nThe lock was on the door of the building, and the *community* of the stairs solved it the way it solves everything: a man came with a screwdriver, two women discussed whose cousin he was, and by evening there was a new lock and a new key for every flat, and I was *included* in the count.\n\nThe bread came later. The bakery on the corner started keeping a loaf for me on Fridays, without being asked, because the woman there had noticed that I came late and there was never anything left. That is not *integration* as the books describe it. It is better. It is somebody deciding, without a meeting, that you are worth a loaf.\n\nThere is a word I learned in that street that I have never found in another language: it means the people who are not your family but who would notice if you did not come home. I had that, for four years, in a place where I was a *foreigner* on paper and a neighbour in practice.\n\nThe paper still says foreigner. I keep it in a drawer. But when I go back now, the man at the kiosk asks about my mother by name, and the woman at the bakery asks about my wife, and a boy I have never met says hello because his mother told him who I am. That is the whole of belonging, and nobody signs anything. I have lived in three countries since, and I have never again been adopted that completely, and I have stopped expecting it, because adoption is not something you can arrange. I keep the key. It is a key to a door I no longer use, and I have never once thought of throwing it away.",
+   "vocab": [
+    {
+     "word": "outsider",
+     "mark": "outsider",
+     "ipa": "/ˌaʊtˈsaɪdə(r)/",
+     "def": "a person who does not belong to a group",
+     "audio": "b1-d226-w-outsider.mp3"
+    },
+    {
+     "word": "adopted",
+     "mark": "adopted",
+     "ipa": "/əˈdɒptɪd/",
+     "def": "taken in and treated as one of the group",
+     "audio": "b1-d226-w-adopted.mp3"
+    },
+    {
+     "word": "community",
+     "mark": "community",
+     "ipa": "/kəˈmjuːnəti/",
+     "def": "the people who live in the same area",
+     "audio": "b1-d226-w-community.mp3"
+    },
+    {
+     "word": "included",
+     "mark": "included",
+     "ipa": "/ɪnˈkluːdɪd/",
+     "def": "counted as part of the group",
+     "audio": "b1-d226-w-included.mp3"
+    },
+    {
+     "word": "integration",
+     "mark": "integration",
+     "ipa": "/ˌɪntɪˈɡreɪʃn/",
+     "def": "the process of becoming part of a society",
+     "audio": "b1-d226-w-integration.mp3"
+    },
+    {
+     "word": "foreigner",
+     "mark": "foreigner",
+     "ipa": "/ˈfɒrənə(r)/",
+     "def": "a person from another country",
+     "audio": "b1-d226-w-foreigner.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long was he an outsider?",
+     "options": [
+      "Four years",
+      "A month",
+      "A year",
+      "Three weeks"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the man bring to fix the door?",
+     "options": [
+      "A new door",
+      "A screwdriver",
+      "A key",
+      "Bread"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the bakery keep for him?",
+     "options": [
+      "A loaf on Fridays",
+      "A cake",
+      "A table",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the word he learned mean?",
+     "options": [
+      "People from your country",
+      "People who own the building",
+      "People who work with you",
+      "People who would notice if you did not come home"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is an \"outsider\"?",
+     "options": [
+      "A person who owns a shop",
+      "A new neighbour",
+      "A person who does not belong to a group",
+      "A foreign document"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 320
+  },
+  {
+   "id": "b1-d227",
+   "day": 227,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "Putting Down Roots in a Rented Flat",
+   "titleAr": "جذور في شقة إيجار",
+   "canDo": "تتكلم عن الاستقرار في شقة إيجار.",
+   "audio": "b1-d227-story.mp3",
+   "passage": "People say you cannot put down *roots* in a flat you do not own, and I used to believe them, and I have changed my mind.\n\nThe flat is *temporary* by every legal measure. The *renewal* is every year, the landlord can sell it, and the walls belong to somebody else. There is no *stability* in the paper. And yet I have been happier and more settled here than in the flat I owned for six years, and I have spent a long time working out why.\n\nI think it is because I stopped waiting. In the owned flat I was always about to do something: paint the hall, change the kitchen, wait for the right moment. I was a man in a queue for his own life. Here, where nothing is *permanent*, I did the small things immediately: I hung the pictures, I put up two shelves, I planted something in a pot on the window.\n\nAn *anchor* does not have to be made of ownership. Mine is made of a bakery, a chair by the window, four neighbours, and a key that is cut for me and not for the man who owns the door. Roots are not in the floor. They are in the repetition.\n\nWhen the renewal comes in June I sign it and I do not read it twice, which my wife says is careless. She is right. But I have decided that the risk of losing this flat is smaller than the risk of living in it as a guest for another six years, and I have already been that man, and he was not happy. The landlord has changed twice. Both times the new man asked me the same question about the rent and I gave the same answer, and both times he said, \"Fine,\" and that is the whole of my security.",
+   "vocab": [
+    {
+     "word": "roots",
+     "mark": "roots",
+     "ipa": "/ruːts/",
+     "def": "the feeling of belonging to a place",
+     "audio": "b1-d227-w-roots.mp3"
+    },
+    {
+     "word": "temporary",
+     "mark": "temporary",
+     "ipa": "/ˈtemprəri/",
+     "def": "lasting only for a short time",
+     "audio": "b1-d227-w-temporary.mp3"
+    },
+    {
+     "word": "renewal",
+     "mark": "renewal",
+     "ipa": "/rɪˈnjuːəl/",
+     "def": "the act of making an agreement continue",
+     "audio": "b1-d227-w-renewal.mp3"
+    },
+    {
+     "word": "stability",
+     "mark": "stability",
+     "ipa": "/stəˈbɪləti/",
+     "def": "the state of being steady and not changing",
+     "audio": "b1-d227-w-stability.mp3"
+    },
+    {
+     "word": "permanent",
+     "mark": "permanent",
+     "ipa": "/ˈpɜːmənənt/",
+     "def": "lasting for ever or a very long time",
+     "audio": "b1-d227-w-permanent.mp3"
+    },
+    {
+     "word": "anchor",
+     "mark": "anchor",
+     "ipa": "/ˈæŋkə(r)/",
+     "def": "something that holds you in place",
+     "audio": "b1-d227-w-anchor.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How often is the renewal?",
+     "options": [
+      "Every month",
+      "Every five years",
+      "Never",
+      "Every year"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How long did he own a flat?",
+     "options": [
+      "Two years",
+      "Ten years",
+      "Six years",
+      "A year"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did he do in the owned flat?",
+     "options": [
+      "Painted everything",
+      "Waited for the right moment",
+      "Moved out",
+      "Rented it"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is his anchor made of?",
+     "options": [
+      "A bakery, a chair, neighbours and a key",
+      "The ownership papers",
+      "The furniture",
+      "His savings"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"temporary\" mean?",
+     "options": [
+      "Very expensive",
+      "Legally owned",
+      "Permanent",
+      "Lasting only a short time"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 310
+  },
+  {
+   "id": "b1-d228",
+   "day": 228,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The First Person Who Called Me a Local",
+   "titleAr": "أول واحد قال عليّا ابن البلد",
+   "canDo": "تحكي أول مرة حد وصفك إنك من البلد.",
+   "audio": "b1-d228-story.mp3",
+   "passage": "The first person who called me a *resident* was a man selling phone cards, and he did it without noticing, which is what made it count.\n\nI had been there two years and three months. I was still introducing myself with the sentence I had used on the first day, the one that explains where I am from before anybody asks. The card man heard it and said, \"Yes, but you live here now,\" and then he asked me if the *compliment* of a discount would interest me.\n\nThat sentence did something to me that no *approval* from any office had done. Papers make you legal. A man at a kiosk makes you *accepted*, and he does it by getting the detail wrong in the right direction.\n\nAfter that I noticed the small signs. The man at the garage started explaining things to me the way he explained them to *insiders*: too fast, with names of streets I was supposed to know. A woman in the lift asked me to hold the door, in the way you ask a neighbour and not a stranger. Nobody offered me *membership* of anything. It was all much smaller than that, and it was all much more.\n\nThe strange part is that I did not feel like a local. I felt like a man who had been given a label he had not earned. It took another year before I could say \"my street\" without a small hesitation, and I am not sure the hesitation ever went completely. Maybe that is what being local actually is: not the confidence, but the habit of stopping to check, and then carrying on anyway. I have since called other people locals, in other cities, and I have watched their faces, and I now understand what I gave them, and I am careful to give it only when I mean it.",
+   "vocab": [
+    {
+     "word": "resident",
+     "mark": "resident",
+     "ipa": "/ˈrezɪdənt/",
+     "def": "a person who lives in a place",
+     "audio": "b1-d228-w-resident.mp3"
+    },
+    {
+     "word": "compliment",
+     "mark": "compliment",
+     "ipa": "/ˈkɒmplɪmənt/",
+     "def": "a nice thing said about somebody",
+     "audio": "b1-d228-w-compliment.mp3"
+    },
+    {
+     "word": "approval",
+     "mark": "approval",
+     "ipa": "/əˈpruːvl/",
+     "def": "official or personal agreement that something is good",
+     "audio": "b1-d228-w-approval.mp3"
+    },
+    {
+     "word": "accepted",
+     "mark": "accepted",
+     "ipa": "/əkˈseptɪd/",
+     "def": "taken in as part of a group",
+     "audio": "b1-d228-w-accepted.mp3"
+    },
+    {
+     "word": "insiders",
+     "mark": "insiders",
+     "ipa": "/ɪnˈsaɪdəz/",
+     "def": "the people who belong to a group",
+     "audio": "b1-d228-w-insiders.mp3"
+    },
+    {
+     "word": "membership",
+     "mark": "membership",
+     "ipa": "/ˈmembəʃɪp/",
+     "def": "the state of belonging to a group",
+     "audio": "b1-d228-w-membership.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long had he been there?",
+     "options": [
+      "Two years and three months",
+      "One year",
+      "Five years",
+      "Six months"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who called him a resident?",
+     "options": [
+      "A clerk",
+      "His landlord",
+      "A neighbour",
+      "A man selling phone cards"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the man offer him?",
+     "options": [
+      "A card",
+      "A job",
+      "A discount",
+      "A flat"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How did the man at the garage start talking to him?",
+     "options": [
+      "Like a foreigner",
+      "Like an insider",
+      "Like a customer",
+      "He did not"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"accepted\" mean?",
+     "options": [
+      "Taken in as part of a group",
+      "Officially approved",
+      "Politely refused",
+      "Legally registered"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 313
+  },
+  {
+   "id": "b1-d229",
+   "day": 229,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "A City with Two Names",
+   "titleAr": "مدينة ليها اسمين",
+   "canDo": "تشرح مدينة ليها اسمين.",
+   "audio": "b1-d229-story.mp3",
+   "passage": "The city has an *official* name and a name that everybody uses, and the two are not the same, and the difference is a whole history in one word.\n\nOn the *guidebook* and the train tickets it is the official name. On the buses, in the market, and in every sentence spoken by anybody who lives there, it is the other one. When they tried to *rename* it in the nineties, the *plaque* on the station was changed twice and then changed back, and the old name stayed on the buses, where nobody could reach it.\n\nThe *pronunciation* is a small test. If you say the official name correctly and clearly, you are a visitor with good manners. If you say the other name with the local stress, you are somebody who has been here long enough to be corrected by a taxi driver and to accept it.\n\nThere is a *historic* reason for the two names, and there are three versions of that reason, and the versions disagree. I have heard all three from people who were certain. What they agree on is that the old name means something about water, and that the new one was chosen by people who liked the sound of it.\n\nI use the local name. I use it badly, with my accent, and people smile. That smile is not mockery; I have checked. It is the smile of a city that has decided to keep its own name in its mouth, whatever is written on the station wall, and to let you join in if you are willing to say it wrong for a while. I have never once managed to explain this to a visitor without sounding like a man defending a football team, so I have stopped trying, and I just say the local name and let them hear it.",
+   "vocab": [
+    {
+     "word": "official",
+     "mark": "official",
+     "ipa": "/əˈfɪʃl/",
+     "def": "approved by the government or an authority",
+     "audio": "b1-d229-w-official.mp3"
+    },
+    {
+     "word": "guidebook",
+     "mark": "guidebook",
+     "ipa": "/ˈɡaɪdbʊk/",
+     "def": "the book that tells travellers about a place",
+     "audio": "b1-d229-w-guidebook.mp3"
+    },
+    {
+     "word": "rename",
+     "mark": "rename",
+     "ipa": "/ˌriːˈneɪm/",
+     "def": "to give something a new name",
+     "audio": "b1-d229-w-rename.mp3"
+    },
+    {
+     "word": "plaque",
+     "mark": "plaque",
+     "ipa": "/plɑːk/",
+     "def": "the flat metal or stone sign on a wall",
+     "audio": "b1-d229-w-plaque.mp3"
+    },
+    {
+     "word": "pronunciation",
+     "mark": "pronunciation",
+     "ipa": "/prəˌnʌnsiˈeɪʃn/",
+     "def": "the way a word is said",
+     "audio": "b1-d229-w-pronunciation.mp3"
+    },
+    {
+     "word": "historic",
+     "mark": "historic",
+     "ipa": "/hɪˈstɒrɪk/",
+     "def": "important in history",
+     "audio": "b1-d229-w-historic.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where is the official name used?",
+     "options": [
+      "In the market",
+      "On guidebooks and tickets",
+      "On the buses",
+      "At home"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What happened to the plaque in the nineties?",
+     "options": [
+      "It was changed twice and changed back",
+      "It was stolen",
+      "It was cleaned",
+      "It was moved"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the pronunciation a test of?",
+     "options": [
+      "Whether you can read",
+      "Whether you are polite",
+      "Whether you speak English",
+      "Whether you are a visitor or a local"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What do the three versions of the story agree on?",
+     "options": [
+      "The city is very old",
+      "The new name is better",
+      "The old name means something about water",
+      "Nobody knows"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"historic\" mean?",
+     "options": [
+      "Very old",
+      "Important in history",
+      "Officially approved",
+      "Hard to pronounce"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 309
+  },
+  {
+   "id": "b1-d230",
+   "day": 230,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Year I Stopped Apologising",
+   "titleAr": "السنة اللي بطّلت أعتذر",
+   "canDo": "تحكي السنة اللي بطلت فيها تعتذر.",
+   "audio": "b1-d230-story.mp3",
+   "passage": "In my first year in that city I said sorry about eleven times a day, and most of the time I had done nothing.\n\nI said sorry when I asked a question. I said sorry when somebody stood on my foot. I said sorry when I needed a form, a chair, a minute of somebody's time. My *politeness* was not a strategy. It was a nervous habit, and it told everybody in the room the same thing: this man does not think he is *entitled* to be here.\n\nA colleague said it to me directly, which took a kind of courage I have since admired. She said, \"You are not *assertive*, and people are starting to think you are not sure of your work. You are sure of your work. So stop apologising for it.\"\n\nSo I did an experiment. For one week I said sorry only when I had actually done something. It was extremely uncomfortable. Twice I *hesitated* before asking a question that I needed to ask, and both times I asked it anyway, and nothing happened, and the ceiling did not fall.\n\nBy the third week I noticed something else: I had more *respect* in the room and fewer friends on the stairs. That is the price, and I paid it, and I would pay it again. *Politeness* is not the same as smallness. You can be polite and still take up the space you are paying for, and the year I learned that was the year the city stopped being a place I was visiting and became a place I was working in. I still say sorry too much at home, where it is harmless, and my wife says the difference between the two men is the difference between a flat and a street. The city did not change. I changed the way I stood in it, and the city, which had been waiting to see, moved over slightly and let me stand there.",
+   "vocab": [
+    {
+     "word": "politeness",
+     "mark": "politeness",
+     "ipa": "/pəˈlaɪtnəs/",
+     "def": "good manners and respect for others",
+     "audio": "b1-d230-w-politeness.mp3"
+    },
+    {
+     "word": "entitled",
+     "mark": "entitled",
+     "ipa": "/ɪnˈtaɪtld/",
+     "def": "having the right to something",
+     "audio": "b1-d230-w-entitled.mp3"
+    },
+    {
+     "word": "assertive",
+     "mark": "assertive",
+     "ipa": "/əˈsɜːtɪv/",
+     "def": "saying clearly what you want or think",
+     "audio": "b1-d230-w-assertive.mp3"
+    },
+    {
+     "word": "hesitated",
+     "mark": "hesitated",
+     "ipa": "/ˈhezɪteɪtɪd/",
+     "def": "stopped for a moment because you were not sure",
+     "audio": "b1-d230-w-hesitated.mp3"
+    },
+    {
+     "word": "respect",
+     "mark": "respect",
+     "ipa": "/rɪˈspekt/",
+     "def": "the good opinion other people have of you",
+     "audio": "b1-d230-w-respect.mp3"
+    },
+    {
+     "word": "ceiling",
+     "mark": "ceiling",
+     "ipa": "/ˈsiːlɪŋ/",
+     "def": "the top inside part of a room",
+     "audio": "b1-d230-w-ceiling.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many times a day did he say sorry?",
+     "options": [
+      "About three",
+      "About twenty",
+      "About eleven",
+      "Once"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did his politeness tell people?",
+     "options": [
+      "That he was rude",
+      "That he did not think he belonged there",
+      "That he was tired",
+      "That he was new in the job"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did his colleague tell him?",
+     "options": [
+      "He was not assertive enough",
+      "He was too confident",
+      "He should work harder",
+      "He should go home"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was the price of the change?",
+     "options": [
+      "Losing his job",
+      "An argument",
+      "Nothing",
+      "Fewer friends on the stairs"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"assertive\" mean?",
+     "options": [
+      "Being very polite",
+      "Being very quiet",
+      "Saying clearly what you want or think",
+      "Being angry"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 328
   }
  ]
 }
