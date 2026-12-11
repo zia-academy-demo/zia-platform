@@ -26,7 +26,8 @@
   "batch-20-b1-d191-195",
   "batch-21-b1-d196-200",
   "batch-22-b1-d201-205",
-  "batch-23-b1-d206-210"
+  "batch-23-b1-d206-210",
+  "batch-24-b1-d211-215"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -23770,6 +23771,556 @@
     }
    ],
    "words": 316
+  },
+  {
+   "id": "b1-d211",
+   "day": 211,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "Traveling Light",
+   "titleAr": "السفر بشنطة صغيرة",
+   "canDo": "تشرح إزاي بتسافر بشنطة صغيرة.",
+   "audio": "b1-d211-story.mp3",
+   "passage": "I travel with one bag that fits under the seat, and people find this suspicious, as if I were hiding something rather than carrying less.\n\nIt began as a practical decision: I was tired of waiting at the belt, tired of lifting, tired of the small fear that comes with a bag in a hold. It became something closer to a philosophy, and I am aware that people with a philosophy about *packing* can be very boring, so I will keep it short.\n\nThe method is *minimal* and it is not clever. I take three shirts, one of them a *versatile* colour, two pairs of trousers, and a *fabric* that dries overnight. I take the *essentials* and nothing else: a toothbrush, medicine, a charger, one book. Everything *unnecessary* stays at home, and almost everything is unnecessary.\n\nThe first two days are the test. On the third day you stop noticing what you do not have, and on the fifth day you begin to feel something that is difficult to describe: a small, physical lightness that has nothing to do with the weight of the bag. You walk differently. You can take a different bus. You can change your plan without going back to the hotel.\n\nI met a woman in a station once who had four bags for three days. She looked at my bag and said, \"You must be very organised.\" I said, \"No. I am very lazy. This is the least work I could do.\" She laughed, and then she looked at her four bags for a long moment, and I think she understood that I was telling the truth. The bag has a pocket for the things I always lose, and after nine years I still lose them, but at least they are lost in the same pocket.",
+   "vocab": [
+    {
+     "word": "minimal",
+     "mark": "minimal",
+     "ipa": "/ˈmɪnɪməl/",
+     "def": "as small as possible",
+     "audio": "b1-d211-w-minimal.mp3"
+    },
+    {
+     "word": "packing",
+     "mark": "packing",
+     "ipa": "/ˈpækɪŋ/",
+     "def": "putting things into a bag for travel",
+     "audio": "b1-d211-w-packing.mp3"
+    },
+    {
+     "word": "versatile",
+     "mark": "versatile",
+     "ipa": "/ˈvɜːsətaɪl/",
+     "def": "useful in many different situations",
+     "audio": "b1-d211-w-versatile.mp3"
+    },
+    {
+     "word": "fabric",
+     "mark": "fabric",
+     "ipa": "/ˈfæbrɪk/",
+     "def": "the material clothes are made of",
+     "audio": "b1-d211-w-fabric.mp3"
+    },
+    {
+     "word": "essentials",
+     "mark": "essentials",
+     "ipa": "/ɪˈsenʃlz/",
+     "def": "the things you really need",
+     "audio": "b1-d211-w-essentials.mp3"
+    },
+    {
+     "word": "unnecessary",
+     "mark": "unnecessary",
+     "ipa": "/ʌnˈnesəsəri/",
+     "def": "not needed",
+     "audio": "b1-d211-w-unnecessary.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How big is his bag?",
+     "options": [
+      "It goes in the hold",
+      "It is a large suitcase",
+      "He has two bags",
+      "It fits under the seat"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How many shirts does he take?",
+     "options": [
+      "Five",
+      "Two",
+      "Three",
+      "One"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "When does he stop noticing what he does not have?",
+     "options": [
+      "Immediately",
+      "On the third day",
+      "On the fifth day",
+      "Never"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did he tell the woman in the station?",
+     "options": [
+      "He is lazy, not organised",
+      "He is very organised",
+      "He lost his luggage",
+      "He travels for work"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"versatile\" mean?",
+     "options": [
+      "Very expensive",
+      "Very light",
+      "Very old",
+      "Useful in many different situations"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 301
+  },
+  {
+   "id": "b1-d212",
+   "day": 212,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Last Ferry of the Season",
+   "titleAr": "آخر معدية في الموسم",
+   "canDo": "تتكلم عن آخر معاد في الموسم.",
+   "audio": "b1-d212-story.mp3",
+   "passage": "The last ferry of the *season* leaves on the fifteenth of October, and the people on the island treat it the way other places treat the last day of school.\n\nThere is no ceremony. The *closing* is in the *timetable*, not in a speech. But everybody knows, and the little *booking* office is busy for a week, and the men who work on the boats stand a little longer at the *sail* of the harbour in the evening.\n\nIt is an *off-season* crossing, which means two things: the boat is half empty, and the people on it are not tourists. They are the ones who live there, going to the mainland for the winter, and the ones who left years ago, coming back for one last weekend before the water gets difficult.\n\nThe crossing takes ninety minutes and it is *bittersweet* in a way that nobody says out loud. A woman near me was crying quietly and eating a sandwich at the same time, which is the most human thing I saw all year. A man was explaining to his son, for the third time, why the boat does not come in November.\n\nWhen we arrived, the crew did not hurry us off. They stood at the gate and said goodbye to people they had carried all summer, and one of them knew most of the names, and that is the whole of the season, really: a boat that carries strangers until they stop being strangers, and then a day when it takes them away. I asked one of the crew if he was sad. He said, \"I am tired. Sad comes in January, when there is nothing to do.\" I have the ticket. It is a small piece of paper with a date on it, and it is the only ticket I have ever kept.",
+   "vocab": [
+    {
+     "word": "season",
+     "mark": "season",
+     "ipa": "/ˈsiːzn/",
+     "def": "the period of the year when something happens",
+     "audio": "b1-d212-w-season.mp3"
+    },
+    {
+     "word": "closing",
+     "mark": "closing",
+     "ipa": "/ˈkləʊzɪŋ/",
+     "def": "the time when something stops for the year",
+     "audio": "b1-d212-w-closing.mp3"
+    },
+    {
+     "word": "booking",
+     "mark": "booking",
+     "ipa": "/ˈbʊkɪŋ/",
+     "def": "an arrangement to travel on a certain day",
+     "audio": "b1-d212-w-booking.mp3"
+    },
+    {
+     "word": "sail",
+     "mark": "sail",
+     "ipa": "/seɪl/",
+     "def": "the act of leaving harbour by boat",
+     "audio": "b1-d212-w-sail.mp3"
+    },
+    {
+     "word": "off-season",
+     "mark": "off-season",
+     "ipa": "/ˌɒf ˈsiːzn/",
+     "def": "the time of year when few people travel",
+     "audio": "b1-d212-w-off-season.mp3"
+    },
+    {
+     "word": "bittersweet",
+     "mark": "bittersweet",
+     "ipa": "/ˌbɪtəˈswiːt/",
+     "def": "pleasant and sad at the same time",
+     "audio": "b1-d212-w-bittersweet.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When does the last ferry leave?",
+     "options": [
+      "The fifteenth of October",
+      "The first of November",
+      "The end of September",
+      "The fifteenth of December"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How long is the crossing?",
+     "options": [
+      "Forty minutes",
+      "Three hours",
+      "Twenty minutes",
+      "Ninety minutes"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Who is on the off-season boat?",
+     "options": [
+      "Only tourists",
+      "Only the crew",
+      "People who live there, not tourists",
+      "Nobody"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What was the woman doing?",
+     "options": [
+      "Reading a book",
+      "Crying and eating a sandwich",
+      "Sleeping",
+      "Talking to the crew"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"bittersweet\" mean?",
+     "options": [
+      "Pleasant and sad at the same time",
+      "Very sweet",
+      "Very sad",
+      "Very short"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 307
+  },
+  {
+   "id": "b1-d213",
+   "day": 213,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "An Island with One Road",
+   "titleAr": "جزيرة بطريق واحد",
+   "canDo": "توصف جزيرة بطرق قليلة.",
+   "audio": "b1-d213-story.mp3",
+   "passage": "The *island* has one road. It runs from the *jetty* to the village and then along the *coastline* for six kilometres, and then it stops, because the island stops.\n\nThere are eleven hundred *inhabitants* and about forty cars, and most people use a *track* that cuts across the middle through the fields. The track is not on any map, and it does not need to be, because everybody knows it, and because a stranger who finds it will be found by somebody within ten minutes anyway.\n\nThe *generator* for the village runs from six in the evening until midnight. After midnight the island is dark, and the sky is not. I have never seen stars like that, and I have never been able to describe them without sounding like a man writing a postcard.\n\nThe people are not unfriendly and they are not welcoming in the way that tourist places are welcoming. They are simply unsurprised. A stranger on the road gets a nod and, if he looks lost, a direction, and that is the entire ritual.\n\nOn the last evening I walked the whole road from the jetty to the end and back, which took two hours, and I passed four people and one dog. Nobody asked me anything. It was the first time in years that I had been somewhere with nothing to do and no way to leave quickly, and I discovered that this is not a small thing. It is almost impossible to arrange in a city, and on an island with one road, it comes free with the ticket. I asked a man if he ever wanted to leave. He said, \"Every year. And every year I come back in April, and the road is still here, and I am still here, and we are both fine.\"",
+   "vocab": [
+    {
+     "word": "island",
+     "mark": "island",
+     "ipa": "/ˈaɪlənd/",
+     "def": "land with water all around it",
+     "audio": "b1-d213-w-island.mp3"
+    },
+    {
+     "word": "jetty",
+     "mark": "jetty",
+     "ipa": "/ˈdʒeti/",
+     "def": "a small structure where boats stop",
+     "audio": "b1-d213-w-jetty.mp3"
+    },
+    {
+     "word": "coastline",
+     "mark": "coastline",
+     "ipa": "/ˈkəʊstlaɪn/",
+     "def": "the shape of the land along the sea",
+     "audio": "b1-d213-w-coastline.mp3"
+    },
+    {
+     "word": "inhabitants",
+     "mark": "inhabitants",
+     "ipa": "/ɪnˈhæbɪtənts/",
+     "def": "the people who live in a place",
+     "audio": "b1-d213-w-inhabitants.mp3"
+    },
+    {
+     "word": "track",
+     "mark": "track",
+     "ipa": "/træk/",
+     "def": "a narrow path, often not a proper road",
+     "audio": "b1-d213-w-track.mp3"
+    },
+    {
+     "word": "generator",
+     "mark": "generator",
+     "ipa": "/ˈdʒenəreɪtə(r)/",
+     "def": "the machine that makes electricity",
+     "audio": "b1-d213-w-generator.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long is the road?",
+     "options": [
+      "Two kilometres",
+      "Six kilometres",
+      "Sixteen",
+      "One kilometre"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many inhabitants are there?",
+     "options": [
+      "Eleven hundred",
+      "Four hundred",
+      "Eleven thousand",
+      "A hundred"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "When does the generator run?",
+     "options": [
+      "All night",
+      "All day",
+      "From midnight to six",
+      "Six in the evening to midnight"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How many people did he pass on his last walk?",
+     "options": [
+      "Ten",
+      "One",
+      "Four",
+      "None"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is a \"jetty\"?",
+     "options": [
+      "A kind of road",
+      "A small structure where boats stop",
+      "The village generator",
+      "A path through fields"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 302
+  },
+  {
+   "id": "b1-d214",
+   "day": 214,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Journey Back",
+   "titleAr": "رحلة الرجوع",
+   "canDo": "تحكي رحلة الرجوع وفرقها عن الرايحة.",
+   "audio": "b1-d214-story.mp3",
+   "passage": "The *homeward* journey is not the same journey in *reverse*. Everybody knows this and nobody prepares for it.\n\nGoing, I was *anticipation*: the bag packed twice, the phone charged, the small excitement at the airport that makes a bad coffee acceptable. Coming back, I was tired in a way that had nothing to do with sleep, and the same airport looked like a place where people wait for their lives to start again.\n\nThe *relief* arrives in an unexpected place. Not at the door of my building, which was what I expected. It arrived in the taxi, at the moment the driver took a road I knew, and I stopped listening to him and looked at a shop that had not changed, and something in my chest let go.\n\nMy wife says I always come back quieter for two days. She is right. The first evening I do not want to talk about the trip, which is unfair, because she has been waiting to hear about it. I want to sit in my own chair and hear my own street. Then, on the third day, I talk for two hours and she cannot stop me.\n\nI have learned to plan for the *reunion* with my own life: no visitors on the first evening, no big dinner, one small walk to the bakery. It sounds like nothing. It is the difference between arriving and coming home, and for years I did not know that they were two different things. My mother used to say that a house does not know you are coming, and that you must tell it yourself, by sitting in it for an hour without doing anything. A trip is not finished when the plane lands. It is finished three days later, when you finally tell somebody about it.",
+   "vocab": [
+    {
+     "word": "homeward",
+     "mark": "homeward",
+     "ipa": "/ˈhəʊmwəd/",
+     "def": "travelling towards home",
+     "audio": "b1-d214-w-homeward.mp3"
+    },
+    {
+     "word": "reverse",
+     "mark": "reverse",
+     "ipa": "/rɪˈvɜːs/",
+     "def": "the opposite direction or order",
+     "audio": "b1-d214-w-reverse.mp3"
+    },
+    {
+     "word": "anticipation",
+     "mark": "anticipation",
+     "ipa": "/ænˌtɪsɪˈpeɪʃn/",
+     "def": "the excited feeling before something happens",
+     "audio": "b1-d214-w-anticipation.mp3"
+    },
+    {
+     "word": "relief",
+     "mark": "relief",
+     "ipa": "/rɪˈliːf/",
+     "def": "the good feeling when a worry ends",
+     "audio": "b1-d214-w-relief.mp3"
+    },
+    {
+     "word": "reunion",
+     "mark": "reunion",
+     "ipa": "/ˌriːˈjuːniən/",
+     "def": "a meeting again after a long time",
+     "audio": "b1-d214-w-reunion.mp3"
+    },
+    {
+     "word": "arriving",
+     "mark": "arriving",
+     "ipa": "/əˈraɪvɪŋ/",
+     "def": "reaching a place",
+     "audio": "b1-d214-w-arriving.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What was he full of on the way out?",
+     "options": [
+      "Relief",
+      "Fear",
+      "Anticipation",
+      "Boredom"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Where did the relief arrive?",
+     "options": [
+      "At his door",
+      "In the taxi, on a road he knew",
+      "At the airport",
+      "At the bakery"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How long does he stay quiet after a trip?",
+     "options": [
+      "Two days",
+      "One evening",
+      "A week",
+      "He is not quiet"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does he plan now?",
+     "options": [
+      "A big dinner",
+      "A party",
+      "A second trip",
+      "No visitors on the first evening"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is \"anticipation\"?",
+     "options": [
+      "The tiredness after a trip",
+      "A kind of taxi ride",
+      "The excited feeling before something happens",
+      "The moment of arrival"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 301
+  },
+  {
+   "id": "b1-d215",
+   "day": 215,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "What I Learned in Airports",
+   "titleAr": "اتعلمت إيه في المطارات",
+   "canDo": "تشرح إيه اللي اتعلمته من المطارات.",
+   "audio": "b1-d215-story.mp3",
+   "passage": "I have spent, by a rough calculation, four hundred hours of my life in *airports*, and I would like to say that I used them well.\n\nI did not. I used them to walk to a *terminal* gate that was not mine, to buy a sandwich at a price that should be illegal, and to look at a screen that told me nothing. But four hundred hours teaches you something even if you are not paying attention.\n\nThe first lesson is about *turbulence*. It is uncomfortable and it is almost never dangerous, and the people who understand this do not stop eating. The people who do not understand it grip the armrest and look at the crew. I have become a man who keeps eating, and I am not proud of it, but I am calmer.\n\nThe second is about *layover* time. Three hours is too long and one hour is too short, and there is no correct answer, only the choice between being bored and being afraid.\n\nThe third is about *security* queues, which are the most honest place in any airport: nobody is important, everybody takes their shoes off, and a *duty-free* bag is searched like any other bag. It is a small democracy of inconvenience, and I have seen chief executives and labourers stand in it with exactly the same face.\n\nThe fourth lesson is the one I keep forgetting. In an airport, everybody is going somewhere and nobody lives there. That is why people are strange in airports: they are between two lives, and the person you meet at gate 14 is not the person who will arrive. Including you. Four hundred hours, and the only thing I have bought that was worth the money is a small notebook, in which I write the name of the city I am leaving and one sentence about why.",
+   "vocab": [
+    {
+     "word": "airports",
+     "mark": "airports",
+     "ipa": "/ˈeəpɔːts/",
+     "def": "the places where planes take off and land",
+     "audio": "b1-d215-w-airports.mp3"
+    },
+    {
+     "word": "terminal",
+     "mark": "terminal",
+     "ipa": "/ˈtɜːmɪnl/",
+     "def": "one of the buildings at an airport",
+     "audio": "b1-d215-w-terminal.mp3"
+    },
+    {
+     "word": "turbulence",
+     "mark": "turbulence",
+     "ipa": "/ˈtɜːbjələns/",
+     "def": "rough air that shakes a plane",
+     "audio": "b1-d215-w-turbulence.mp3"
+    },
+    {
+     "word": "layover",
+     "mark": "layover",
+     "ipa": "/ˈleɪəʊvə(r)/",
+     "def": "the wait between two flights",
+     "audio": "b1-d215-w-layover.mp3"
+    },
+    {
+     "word": "security",
+     "mark": "security",
+     "ipa": "/sɪˈkjʊərəti/",
+     "def": "the checks that keep travel safe",
+     "audio": "b1-d215-w-security.mp3"
+    },
+    {
+     "word": "duty-free",
+     "mark": "duty-free",
+     "ipa": "/ˌdjuːti ˈfriː/",
+     "def": "goods sold without the usual tax",
+     "audio": "b1-d215-w-duty-free.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many hours has he spent in airports?",
+     "options": [
+      "Forty",
+      "Four thousand",
+      "A hundred",
+      "Four hundred"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does he do during turbulence?",
+     "options": [
+      "Grips the armrest",
+      "Looks at the crew",
+      "Keeps eating",
+      "Stands up"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why is three hours too long?",
+     "options": [
+      "The shops close",
+      "It is boring",
+      "It is dangerous",
+      "The gate changes"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does he say about the security queue?",
+     "options": [
+      "Nobody is important there",
+      "It is always fast",
+      "It is unfair",
+      "It is the worst part"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"layover\"?",
+     "options": [
+      "A kind of terminal",
+      "Rough air in a plane",
+      "A tax-free shop",
+      "The wait between two flights"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 310
   }
  ]
 }
