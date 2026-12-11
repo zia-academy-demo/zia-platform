@@ -20401,7 +20401,7 @@
    "title": "A Market That Moves at Dawn",
    "titleAr": "سوق بيقوم الفجر",
    "canDo": "توصف سوق بيقوم الفجر.",
-   "audio": "a2-d180-story-rw12-us.mp3",
+   "audio": "a2-d180-story-rw22-us.mp3",
    "passage": "The market starts at four, when the *produce* comes in from the farms on three trucks, and it is finished by nine, when the shops open and the ordinary people arrive.\n\nThe *porters* are the kings of the morning. They carry boxes on their shoulders and they shout one word to clear the way, and everybody moves, because a *cart* full of tomatoes does not stop for anybody.\n\nThe *auction* begins at five. A man stands on a box and calls the price of a crate, and the *buyers* answer with a hand, not a voice. It is *brisk* and quiet at the same time, and it is over in forty minutes.\n\nAfter six the prices fall. Whatever is left must go before the sun, so a crate that cost 300 at five costs 180 at seven. The men who come at seven are not poor. They are patient.\n\nIf you want the cheap price, come at seven, not at five, and bring cash. Ask the porters which crate is left over, because he knows before the *buyers* do. Check the bottom of the crate, not the top. And do not argue about the price at seven, when the *auction* is over and the man wants to go home. The price is not the value. The price is the hour.",
    "vocab": [
     {
@@ -20409,42 +20409,42 @@
      "mark": "produce",
      "ipa": "/ˈproʊduːs/",
      "def": "fruit and vegetables grown for sale",
-     "audio": "a2-d180-w-produce-rw12-us.mp3"
+     "audio": "a2-d180-w-produce-rw22-us.mp3"
     },
     {
      "word": "porters",
      "mark": "porters",
      "ipa": "/ˈpɔːrtərz/",
      "def": "the people who carry goods for others",
-     "audio": "a2-d180-w-porters-rw12-us.mp3"
+     "audio": "a2-d180-w-porters-rw22-us.mp3"
     },
     {
      "word": "cart",
      "mark": "cart",
      "ipa": "/kɑːrt/",
      "def": "a small vehicle with wheels for moving goods",
-     "audio": "a2-d180-w-cart-rw12-us.mp3"
+     "audio": "a2-d180-w-cart-rw22-us.mp3"
     },
     {
      "word": "auction",
      "mark": "auction",
      "ipa": "/ˈɑːkʃn/",
      "def": "a sale where people offer higher and higher prices",
-     "audio": "a2-d180-w-auction-rw12-us.mp3"
+     "audio": "a2-d180-w-auction-rw22-us.mp3"
     },
     {
      "word": "buyers",
      "mark": "buyers",
      "ipa": "/ˈbaɪərz/",
      "def": "the people who buy goods to sell again",
-     "audio": "a2-d180-w-buyers-rw12-us.mp3"
+     "audio": "a2-d180-w-buyers-rw22-us.mp3"
     },
     {
      "word": "brisk",
      "mark": "brisk",
      "ipa": "/brɪsk/",
      "def": "quick and full of energy",
-     "audio": "a2-d180-w-brisk-rw12-us.mp3"
+     "audio": "a2-d180-w-brisk-rw22-us.mp3"
     }
    ],
    "quiz": [
@@ -20951,7 +20951,7 @@
    "title": "The Shop That Sells Everything",
    "titleAr": "المحل اللي بيبيع كل حاجة",
    "canDo": "تفهم ليه السعر بيختلف من مكان لمكان.",
-   "audio": "a2-d185-story-rw13-us.mp3",
+   "audio": "a2-d185-story-rw22-us.mp3",
    "passage": "The shop at the corner sells *everything*: bread, phone cards, batteries. It sells what the street needs at seven in the morning and at eleven at night.\n\nIt is not cheap, and the *convenience* costs money, which he knows. A packet of cookies here is two pounds more than in the supermarket, and nobody argues, because the supermarket is a bus ride away.\n\nAt the *checkout*, which is a table with a *barcode* reader that does not work, he types the price by hand. He knows the price of 400 things and he updates them in his head when the *discount* from the *wholesaler* changes.\n\n\"Why is the water more expensive than at the shop next door?\" I asked.\n\n\"Because I open at six and I close at midnight,\" he said. \"And because when your child is ill at eleven at night, my door is open and the other one is not.\"\n\nHere is how I use him. The weekly shop is at the supermarket. The corner shop is for what you cannot wait for: milk at seven, a phone card, medicine at eleven at night. I ask the price before he types it: a hand-typed price can be a guess. And I do not argue about the extra pound: a shop open at midnight is worth it.",
    "vocab": [
     {
@@ -20959,42 +20959,42 @@
      "mark": "everything",
      "ipa": "/ˈevriθɪŋ/",
      "def": "all things",
-     "audio": "a2-d185-w-everything-rw13-us.mp3"
+     "audio": "a2-d185-w-everything-rw22-us.mp3"
     },
     {
      "word": "convenience",
      "mark": "convenience",
      "ipa": "/kənˈviːniəns/",
      "def": "the quality of being easy and near",
-     "audio": "a2-d185-w-convenience-rw13-us.mp3"
+     "audio": "a2-d185-w-convenience-rw22-us.mp3"
     },
     {
      "word": "checkout",
      "mark": "checkout",
      "ipa": "/ˈtʃekaʊt/",
      "def": "the place in a shop where you pay",
-     "audio": "a2-d185-w-checkout-rw13-us.mp3"
+     "audio": "a2-d185-w-checkout-rw22-us.mp3"
     },
     {
      "word": "barcode",
      "mark": "barcode",
      "ipa": "/ˈbɑːrkoʊd/",
      "def": "the black lines on a product that a machine reads",
-     "audio": "a2-d185-w-barcode-rw13-us.mp3"
+     "audio": "a2-d185-w-barcode-rw22-us.mp3"
     },
     {
      "word": "discount",
      "mark": "discount",
      "ipa": "/ˈdɪskaʊnt/",
      "def": "a lower price than usual",
-     "audio": "a2-d185-w-discount-rw13-us.mp3"
+     "audio": "a2-d185-w-discount-rw22-us.mp3"
     },
     {
      "word": "wholesaler",
      "mark": "wholesaler",
      "ipa": "/ˈhoʊlseɪlər/",
      "def": "the business that sells goods to shops",
-     "audio": "a2-d185-w-wholesaler-rw13-us.mp3"
+     "audio": "a2-d185-w-wholesaler-rw22-us.mp3"
     }
    ],
    "quiz": [
@@ -29203,7 +29203,7 @@
    "title": "The Village That Shared One Tractor",
    "titleAr": "القرية اللي اتشاركت تراكتور",
    "canDo": "تحلل تكلفة مشتركة وتشرح فايدتها.",
-   "audio": "b1-d260-story-rw15-us.mp3",
+   "audio": "b1-d260-story-rw22-us.mp3",
    "passage": "A *tractor* *costs* more than any single family in the village can pay, and every family needs one for about eleven days a year.\n\nThat *sentence* is the whole problem, and the solution took them four years to agree on. Eleven days a year is not enough to justify a machine. Forty families times eleven days is four hundred and forty days, which is more than a year, which means one machine is not enough either, and two machines would sit idle about forty percent of the season.\n\nThe first attempt was a rich man's tractor, hired by the day. It worked, and it was expensive, and the man who owned it decided the order of the days, and the order of the days decided whose crop was late.\n\nThe second attempt was a *committee* of seven men and a schedule on the wall of the mosque. The *schedule* was fair. It was also wrong within a week, because the weather does not read schedules, and a field that is ready on Tuesday cannot wait until Friday.\n\nThe third attempt is the one that lasted. The families bought the machine together, and they hired one man to drive it, and they paid him a fixed wage rather than a fee per field, so that he had no reason to prefer one family over another. Then they made one rule that sounds small and is not: if the machine breaks down, the repair is paid from a shared box before anybody is paid anything, and the *parts* are ordered by the driver, not by the committee.\n\nIf you share a machine with other families, write two rules. The first is the bad-day rule: a repair box filled before anybody is paid, and one person allowed to order the *parts* without a meeting. The second is the weather rule: the *schedule* is a plan, not a promise, and the driver decides the order when the field is ready. Sign it and put a copy on the wall. A shared thing without a bad-day rule is a fight waiting for a breakdown.",
    "vocab": [
     {
@@ -29211,14 +29211,14 @@
      "mark": "tractor",
      "ipa": "/ˈtræktər/",
      "def": "a farm machine that pulls heavy equipment",
-     "audio": "b1-d260-w-tractor-rw15-us.mp3"
+     "audio": "b1-d260-w-tractor-rw22-us.mp3"
     },
     {
      "word": "costs",
      "mark": "costs",
      "ipa": "/kɔːsts/",
      "def": "to have a price of",
-     "audio": "b1-d260-w-costs-rw15-us.mp3",
+     "audio": "b1-d260-w-costs-rw22-us.mp3",
      "def_": "to have a price of"
     },
     {
@@ -29226,21 +29226,21 @@
      "mark": "committee",
      "ipa": "/kəˈmɪti/",
      "def": "a small group chosen to decide something",
-     "audio": "b1-d260-w-committee-rw15-us.mp3"
+     "audio": "b1-d260-w-committee-rw22-us.mp3"
     },
     {
      "word": "schedule",
      "mark": "schedule",
      "ipa": "/ˈskedʒuːl/",
      "def": "a plan of times for doing things",
-     "audio": "b1-d260-w-schedule-rw15-us.mp3"
+     "audio": "b1-d260-w-schedule-rw22-us.mp3"
     },
     {
      "word": "sentence",
      "mark": "sentence",
      "ipa": "/ˈsentəns/",
      "def": "a group of words that makes a complete idea",
-     "audio": "b1-d260-w-sentence-rw15-us.mp3",
+     "audio": "b1-d260-w-sentence-rw22-us.mp3",
      "def_": "a single statement or claim"
     },
     {
@@ -29248,7 +29248,7 @@
      "mark": "parts",
      "ipa": "/pɑːrts/",
      "def": "pieces used to repair a machine",
-     "audio": "b1-d260-w-parts-rw15-us.mp3"
+     "audio": "b1-d260-w-parts-rw22-us.mp3"
     }
    ],
    "quiz": [
@@ -35249,221 +35249,221 @@
    "id": "c1-d358",
    "day": 358,
    "level": "C1",
-   "audience": "متقدم",
-   "theme": "الفلوس",
+   "audience": "متقدم جدًا",
    "theme_key": "economics",
-   "title": "The Arithmetic of Hunger",
-   "titleAr": "حساب الجوع",
-   "canDo": "تشرح حساب الجوع وأرقامه.",
-   "audio": "c1-d358-story.mp3",
-   "passage": "There is a number in the reports for people who are food insecure, and there is a different number for people who are hungry, and the gap between the two numbers is where most of the honesty about this subject lives.\n\n*Malnutrition* is the word the reports use, and it is a careful word. It covers a child who is not growing properly, a man who is eating enough calories and nothing else, a pregnant woman who is tired all the time. It does not cover the specific, physical, unarguable feeling of not having eaten, because that feeling is harder to count and impossible to put in a table.\n\nI once helped to count, for one week, in one street. We asked four hundred households what they had eaten the day before, and the answers were not what I expected. Very few people said they had eaten nothing. Most of them had eaten bread and tea, or rice and oil, and had eaten it twice, and had eaten it every day for a month.\n\nThat is the shape of hunger in a city: not *famine*, not the photographs, but a diet that has been reduced to its cheapest working parts. It is a kind of *hoarding* of the present, a decision made every morning to spend what there is on today rather than on a future that has no room in it.\n\nThe arithmetic is what stays with me. A family of five, and a slide into *destitution* that arrives not in one blow but in a series of small decisions: the milk replaced by tea, the chicken replaced by eggs, the eggs replaced by lentils, and then the lentils measured. Nobody in that family would describe themselves as poor. They would describe themselves as managing.\n\n*Penury* is a word from books. The thing itself is quieter and has better manners. It is a woman at a market stall putting back two tomatoes and keeping one, and doing it in a way that does not attract attention, and then talking cheerfully to the man next to her about the price of everything, because talking about prices is what people do when they cannot change them.\n\nWhat the numbers miss is the *yield* of all this. A child who is undernourished at four does not simply get better at nine; the arithmetic of the body is that some things are decided early and stay decided. Every report I have read says the same thing in different words: the cheapest place to intervene is the earliest, and the earliest is the place where the political attention never is.\n\nI do not have a solution and I distrust anybody who arrives with one. What I have is a week of asking questions on one street, and the conviction that the word hunger has been moved out of the conversation and replaced by a word that sounds like a measurement, and that the measurement is being used to make the thing smaller than it is.\n\nThe week I spent asking those questions changed something in the way I read a newspaper. Before, a figure about food prices was a figure. Now it is a woman I met on a Tuesday who apologized for the state of her kitchen before I had asked her anything, and who offered me tea that I understood, halfway through drinking it, that she could not really afford. I have never worked out whether accepting that tea was the right thing to do. I think about it more often than I think about the numbers.\n\nI still have the notebook from that week, and I have never shown it to anybody, because it does not contain a single fact that would change a policy and it contains about forty that would change an argument.",
+   "title": "The Week That Runs Out on Thursday",
+   "titleAr": "الأسبوع اللي بيخلص يوم الخميس",
+   "canDo": "تخطط أسبوع أكل بميزانية محددة وتشتري بالكيلو وتستخدم البواقي بدل ما ترميها.",
+   "audio": "c1-d358-story-rw22-us.mp3",
+   "passage": "Umm Ayman's money runs out on a Thursday. Not every week, and not dramatically, but often enough that her nine-year-old has learned to ask for things on a Friday and not before. Her husband brings home about nine thousand pounds a month, the rent takes three, the school fees take one and a half, and the rest has to feed five people for thirty days.\n\nSalma, who works at a food bank two streets away, sat with her in February and asked a question that Umm Ayman found slightly insulting. \"What did you cook last week?\"\n\n\"Rice, chicken, rice, potatoes, rice.\" She said it the way people say a password.\n\n\"And how much chicken?\"\n\n\"A kilo. Maybe a kilo and a half.\"\n\nSalma did not tell her she was doing it wrong. She asked for the receipts, and the two of them wrote a *menu plan* on the back of an envelope: seven dinners, each one costed. The chicken went from one and a half kilos to one kilo, and the difference was made up with lentils, which cost a fifth as much and which the children had been eating happily for years without knowing they were poor.\n\nThe second thing they did was look at the *unit price*. The small packet of rice was cheaper on the shelf and twice as expensive per kilo, and Umm Ayman had been buying it for four years because the number at the top was the one she could afford that day. Once a month, on the day the money came in, she started buying the ten-kilo sack and carrying it home in a taxi that cost fifteen pounds.\n\nThe third thing was *leftovers*. Friday's rice became Saturday's lunch, fried with an onion, and nobody complained, because it was the meal they already liked. \"You are not saving money,\" Salma told her. \"You are stopping the money you spent from being thrown away.\"\n\nThe first week was a failure. She bought the sack and then had no money for the taxi, so she carried it in two plastic bags and arrived with her arms shaking, and on Wednesday the children refused the lentils, so she cooked the rice they wanted and the plan lasted four days. Salma did not scold her. She crossed out two dinners and wrote in the ones the children would actually eat, and the second week worked better than the first because it was built out of what the family already did.\n\nHer neighbor, who had been watching the taxi and the sack with interest, asked her in May what she was doing. Umm Ayman did not explain it well, so she lent her the envelope for a week.\n\nBy April the *food parcel* was not needed. Umm Ayman still goes to the food bank, but she goes on Saturdays to help, and she brings her envelope, and she shows the newer women the seven dinners with the prices beside them.\n\nThe *nutrition* on the table improved without anybody counting anything: more lentils, less oil, fruit bought on the day it was cheap rather than in a bag from the corner. The *calorie* counting that Salma's manager wanted never happened. It was too much for a kitchen with one pot. What happened instead was a woman who could say, on a Wednesday, exactly what she was cooking until Friday, what it had cost her, and why the small packet is the expensive one.\n\nThe whole plan cost her nothing and saved her about six hundred pounds a month, which is not a fortune and is exactly the amount that used to be missing on a Thursday.\n\nHer husband asked her once, half joking, whether Salma had given her money. \"No,\" she said. \"She gave me a piece of paper and she made me write on it.\" ",
    "vocab": [
     {
-     "word": "malnutrition",
-     "mark": "malnutrition",
-     "ipa": "/ˌmælnjuːˈtrɪʃn/",
-     "def": "bad health caused by not eating the right food",
-     "audio": "c1-d358-w-malnutrition.mp3"
+     "word": "menu plan",
+     "mark": "menu plan",
+     "ipa": "/ˈmenjuː plæn/",
+     "def": "a list of meals for the week, decided in advance",
+     "audio": "c1-d358-w-menu-plan-rw22-us.mp3"
     },
     {
-     "word": "famine",
-     "mark": "famine",
-     "ipa": "/ˈfæmɪn/",
-     "def": "a period when there is very little food",
-     "audio": "c1-d358-w-famine.mp3"
+     "word": "unit price",
+     "mark": "unit price",
+     "ipa": "/ˈjuːnɪt praɪs/",
+     "def": "the price for one kilo or one liter, not for the packet",
+     "audio": "c1-d358-w-unit-price-rw22-us.mp3"
     },
     {
-     "word": "hoarding",
-     "mark": "hoarding",
-     "ipa": "/ˈhɔːdɪŋ/",
-     "def": "keeping and hiding large amounts of something",
-     "audio": "c1-d358-w-hoarding.mp3"
+     "word": "leftovers",
+     "mark": "leftovers",
+     "ipa": "/ˈleftoʊvərz/",
+     "def": "food cooked earlier and eaten later",
+     "audio": "c1-d358-w-leftovers-rw22-us.mp3"
     },
     {
-     "word": "destitution",
-     "mark": "destitution",
-     "ipa": "/ˌdestɪˈtjuːʃn/",
-     "def": "the state of having no money or possessions",
-     "audio": "c1-d358-w-destitution.mp3"
+     "word": "food parcel",
+     "mark": "food parcel",
+     "ipa": "/fuːd ˈpɑːrsl/",
+     "def": "a box of basic food given to a family that needs it",
+     "audio": "c1-d358-w-food-parcel-rw22-us.mp3"
     },
     {
-     "word": "penury",
-     "mark": "penury",
-     "ipa": "/ˈpenjəri/",
-     "def": "extreme poverty",
-     "audio": "c1-d358-w-penury.mp3"
+     "word": "calorie",
+     "mark": "calorie",
+     "ipa": "/ˈkæləri/",
+     "def": "a unit for measuring the energy in food",
+     "audio": "c1-d358-w-calorie-rw22-us.mp3"
     },
     {
-     "word": "yield",
-     "mark": "yield",
-     "ipa": "/jiːld/",
-     "def": "the amount produced by something",
-     "audio": "c1-d358-w-yield.mp3"
+     "word": "nutrition",
+     "mark": "nutrition",
+     "ipa": "/nuˈtrɪʃn/",
+     "def": "the part of food that keeps the body healthy",
+     "audio": "c1-d358-w-nutrition-rw22-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "What is the gap between the two numbers?",
+     "q": "When does Umm Ayman's money usually run out?",
      "options": [
-      "A statistical error",
-      "The number of children",
-      "Where most of the honesty lives",
-      "The cost of the survey"
-     ],
-     "answer": 2
-    },
-    {
-     "q": "What did most households say they had eaten?",
-     "options": [
-      "Nothing at all",
-      "Bread and tea, or rice and oil",
-      "Meat and vegetables",
-      "Only fruit"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "How would the family describe themselves?",
-     "options": [
-      "As managing",
-      "As poor",
-      "As hungry",
-      "As desperate"
+      "On a Thursday",
+      "On the first of the month",
+      "On a Friday",
+      "At the end of the month"
      ],
      "answer": 0
     },
     {
-     "q": "What does the writer say about a child who is undernourished at four?",
+     "q": "What did Salma ask for first?",
      "options": [
-      "They always recover",
-      "They eat more later",
-      "It has no lasting effect",
-      "Some things are decided early and stay decided"
+      "The receipts",
+      "A loan",
+      "The children's school reports",
+      "A list of medicines"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "In the story, why does the writer distrust the word used in reports?",
+     "q": "Why was the small packet of rice a mistake?",
      "options": [
-      "It is too emotional",
-      "It is not translated well",
-      "It sounds like a measurement and makes the thing seem smaller",
-      "It is used by politicians"
+      "It cost more per kilo",
+      "It was old",
+      "It was imported",
+      "It weighed less than it said"
      ],
-     "answer": 2
+     "answer": 0
+    },
+    {
+     "q": "What happened to Friday's rice?",
+     "options": [
+      "It became Saturday's lunch",
+      "It was thrown away",
+      "It was given to a neighbor",
+      "It was frozen"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"unit price\"?",
+     "options": [
+      "The price for one kilo or liter",
+      "The price on the packet",
+      "The cheapest price in the shop",
+      "The price before tax"
+     ],
+     "answer": 0
     }
    ],
-   "words": 634
+   "words": 637,
+   "theme": "الفلوس"
   },
   {
    "id": "c1-d359",
    "day": 359,
    "level": "C1",
-   "audience": "متقدم",
-   "theme": "الفلوس",
-   "theme_key": "economics",
-   "title": "Who Pays for the Bread",
-   "titleAr": "مين بيدفع تمن العيش",
-   "canDo": "تناقش مين بيدفع تمن العيش.",
-   "audio": "c1-d359-story.mp3",
-   "passage": "A loaf of bread in this country costs less than the flour in it, and everybody knows this, and almost nobody can tell you where the difference comes from.\n\nThe difference comes from the budget. The state buys wheat, the state sells it to the mills below cost, and the mill sells the flour on at a price that a baker can work with. Every step is invisible to the customer and every step is a *contraction* on somebody, because money that is spent on bread is money that is not spent on something else.\n\nThere is an *excise* logic to it that the officials never say out loud: cheap bread is the cheapest form of political stability ever invented. A government that keeps the loaf at the same price can survive a great deal. That is not a criticism, it is a description, and any honest account of the last forty years in this region has to begin with the price of bread and what happened when it moved.\n\nWhen the price did move, in 1977, the *toll* was paid in a way that nobody had planned. The subsidies were announced, the riots followed, the army came out, and the price went back. I have read three accounts of that week and they do not agree on the number of dead, which is normal, and they all agree on the reason, which is also normal.\n\nThe *bracket* of people who benefit is wider than you would think. It is not only the poor. Every household that eats bread is being paid a small amount every day, and the amount is the same whether the household needs it or not. A rich man and a poor man get the same subsidy on the same loaf, and the rich man's loaf is a rounding error in his week, and the poor man's loaf is his week.\n\nThe *rebate* that never appears anywhere is the one paid by the farmer. Wheat is bought at a price that is set, and the set price has never quite kept up with the cost of diesel and seed, and so a small farmer subsidises a national policy and is thanked for it in a speech once a year.\n\nI have heard people argue for a *waiver* of the whole system, for letting the price find its own level. The argument is economically respectable and politically impossible, and both of those things are true at once, and the reason is the 1977 week. A country remembers one week for forty years and then builds a policy around the memory, and the policy outlives the people who remember why.\n\nWhat I think, and I hold it loosely, is that the bread subsidy is not really an economic instrument at all. It is a promise made by one generation to another, in a currency that nobody has ever audited, and the fact that it is inefficient is the least interesting thing about it.\n\nThere is a second bakery on the same street that has never taken the subsidised flour. The owner buys on the open market, charges twice as much, and has a queue every morning, and his customers are not rich. I asked him why they come, and he said a sentence I have not been able to argue with: that the subsidised loaf is cheap and the unsubsidised loaf is bread. He was not being clever. He was telling me that the price of a thing and the value of a thing are two different numbers, and that a country can spend forty years getting the first one right and the second one wrong.",
+   "audience": "متقدم جدًا",
+   "theme_key": "business",
+   "title": "The Shop That Absorbed It",
+   "titleAr": "الدكان اللي شرب الزيادة",
+   "canDo": "تحسب تكلفة الوحدة ونقطة التعادل في دكانك وتقرر امتى ترفع السعر وامتى تستحمل.",
+   "audio": "c1-d359-story-rw22-us.mp3",
+   "passage": "When the *price rise* came in March, Hamdi did what every small grocer in the city did: he absorbed it. The cooking oil went up eleven percent at the *cost price*, and he kept his own shelf price the same for two weeks, because his customers were his neighbors and because he was afraid.\n\nBy the third week he was selling oil at a loss and telling himself it was temporary. His cousin, who runs a bigger shop on the main road, came in one evening and asked a question nobody had asked him before. \"What is your *break even* for this shop?\"\n\nHamdi did not know the phrase. He knew his rent, he knew his electricity, he knew what he paid the boy who helped him on Fridays. He had never added them up.\n\nThey did it on a paper bag. The *overhead* came to 7,400 pounds a month: rent, electricity, the boy's wages, the license, the plastic bags, the water he gives away. Divide that by his average *profit margin* on a basket, which was about eighteen percent, and the shop had to sell 41,000 pounds of goods a month before he earned a single pound for himself. In a good month he sold 55,000. In March he sold 52,000 and made almost nothing.\n\n\"The oil is not your problem,\" his cousin said. \"The oil is one *ingredient* in your problem. Your problem is that you have been selling more and earning less and calling it loyalty.\"\n\nSo Hamdi did three things that week, and none of them was dramatic. He put a small card under each shelf with the cost price and his price, for himself and not for customers, and he updated it on Sundays. He raised the oil by six percent, not eleven, and told the four customers who asked why, in one sentence, without apologizing. And he stopped selling the two items that moved slowly and ate shelf space, which nobody noticed, because nobody had ever bought them.\n\nOne customer did leave. A man who bought cigarettes and milk every morning stopped for eleven days, and Hamdi counted the days, and then the man came back without saying anything and bought the same two things, and Hamdi understood that the eleven days had been about something else entirely.\n\nHe also stopped writing in the credit book for anybody who was not a neighbor he could name, which sounds hard and was, and which halved the money he was owed by August.\n\nIn June the electricity went up and he did the arithmetic again, on the same paper bag, and this time it took him four minutes. He raised four items by three percent, told nobody, and nobody noticed, which he decided was the correct outcome for a shop of this size. The plastic bags cost him nine hundred pounds a month, and he started charging a pound for them, which the neighborhood grumbled about for a week and then accepted.\n\nBy June he was selling 49,000 pounds of goods a month and taking home more than he had in March, and the shop looked emptier and worked better.\n\nHe told me the strange part. The customers he was most afraid of losing were the ones who said, \"Of course, everything has gone up.\" The ones he lost were the ones who had been buying one bottle of water and paying with a hundred-pound note.\n\n\"I thought *profit margin* was a word for big shops,\" he said. \"It is a word for anybody who has to pay rent on the first of the month.\" He says it without bitterness, which surprised me, and then he went to the back of the shop to count what had come in that day, because the counting is the whole of it and it takes eleven minutes and nobody ever sees it. ",
    "vocab": [
     {
-     "word": "contraction",
-     "mark": "contraction",
-     "ipa": "/kənˈtrækʃn/",
-     "def": "a period when the economy gets smaller",
-     "audio": "c1-d359-w-contraction.mp3"
+     "word": "cost price",
+     "mark": "cost price",
+     "ipa": "/kɔːst praɪs/",
+     "def": "what the shop pays for the goods",
+     "audio": "c1-d359-w-cost-price-rw22-us.mp3"
     },
     {
-     "word": "excise",
-     "mark": "excise",
-     "ipa": "/ˈeksaɪz/",
-     "def": "a tax charged on goods made or sold inside a country",
-     "audio": "c1-d359-w-excise.mp3"
+     "word": "break even",
+     "mark": "break even",
+     "ipa": "/ˌbreɪk ˈiːvn/",
+     "def": "to sell just enough to cover your costs",
+     "audio": "c1-d359-w-break-even-rw22-us.mp3"
     },
     {
-     "word": "toll",
-     "mark": "toll",
-     "ipa": "/təʊl/",
-     "def": "the number of people hurt or killed, or a charge paid",
-     "audio": "c1-d359-w-toll.mp3"
+     "word": "overhead",
+     "mark": "overhead",
+     "ipa": "/ˈoʊvərhed/",
+     "def": "the fixed costs of running a place, like rent and electricity",
+     "audio": "c1-d359-w-overhead-rw22-us.mp3"
     },
     {
-     "word": "bracket",
-     "mark": "bracket",
-     "ipa": "/ˈbrækɪt/",
-     "def": "a group of people with the same income or status",
-     "audio": "c1-d359-w-bracket.mp3"
+     "word": "profit margin",
+     "mark": "profit margin",
+     "ipa": "/ˈprɑːfɪt ˈmɑːrdʒɪn/",
+     "def": "the part of the price that is left after costs",
+     "audio": "c1-d359-w-profit-margin-rw22-us.mp3"
     },
     {
-     "word": "rebate",
-     "mark": "rebate",
-     "ipa": "/ˈriːbeɪt/",
-     "def": "money paid back to you from what you paid",
-     "audio": "c1-d359-w-rebate.mp3"
+     "word": "ingredient",
+     "mark": "ingredient",
+     "ipa": "/ɪnˈɡriːdiənt/",
+     "def": "one of the things that goes into a mixture or a result",
+     "audio": "c1-d359-w-ingredient-rw22-us.mp3"
     },
     {
-     "word": "waiver",
-     "mark": "waiver",
-     "ipa": "/ˈweɪvə/",
-     "def": "an official decision not to apply a rule or charge",
-     "audio": "c1-d359-w-waiver.mp3"
+     "word": "price rise",
+     "mark": "price rise",
+     "ipa": "/praɪs raɪz/",
+     "def": "an increase in what something costs",
+     "audio": "c1-d359-w-price-rise-rw22-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "Where does the difference between the loaf and the flour come from?",
+     "q": "What did Hamdi do when the oil went up?",
      "options": [
-      "The baker's profit",
-      "The mill's discount",
-      "The customer's tip",
-      "The budget"
-     ],
-     "answer": 3
-    },
-    {
-     "q": "What happened in 1977?",
-     "options": [
-      "The subsidy was canceled for good",
-      "The bakeries closed",
-      "The price moved, the riots followed and the price went back",
-      "Wheat was imported for the first time"
-     ],
-     "answer": 2
-    },
-    {
-     "q": "Who benefits from the bread subsidy?",
-     "options": [
-      "Only the poorest families",
-      "Every household that eats bread, rich and poor alike",
-      "Only the bakers",
-      "Only the farmers"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "Who pays a rebate that never appears anywhere?",
-     "options": [
-      "The small farmer",
-      "The mill",
-      "The ministry",
-      "The customer"
+      "He absorbed it for two weeks",
+      "He doubled his price",
+      "He stopped selling oil",
+      "He closed the shop"
      ],
      "answer": 0
     },
     {
-     "q": "In the story, what does the writer call the bread subsidy at the end?",
+     "q": "What is the overhead in the story?",
      "options": [
-      "An efficient economic instrument",
-      "A mistake that should end",
-      "A gift from the state",
-      "A promise between generations in a currency nobody audited"
+      "7,400 pounds a month",
+      "41,000 pounds a month",
+      "55,000 pounds a month",
+      "Eleven percent"
      ],
-     "answer": 3
+     "answer": 0
+    },
+    {
+     "q": "How much did the shop have to sell to break even?",
+     "options": [
+      "41,000 pounds a month",
+      "7,400 pounds a month",
+      "52,000 pounds a month",
+      "18,000 pounds a month"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How much did he raise the oil by?",
+     "options": [
+      "Six percent",
+      "Eleven percent",
+      "Eighteen percent",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is the \"cost price\"?",
+     "options": [
+      "What the shop pays for the goods",
+      "What the customer pays",
+      "The rent of the shop",
+      "The price after a discount"
+     ],
+     "answer": 0
     }
    ],
-   "words": 608
+   "words": 643,
+   "theme": "الشغل"
   },
   {
    "id": "c1-d360",
@@ -35579,111 +35579,111 @@
    "id": "c1-d361",
    "day": 361,
    "level": "C1",
-   "audience": "متقدم",
-   "theme": "الفلوس",
+   "audience": "متقدم جدًا",
    "theme_key": "economics",
-   "title": "Inflation and Its Small Victims",
-   "titleAr": "ضحايا التضخم الصغار",
-   "canDo": "تحلل ضحايا التضخم الصغار.",
-   "audio": "c1-d361-story.mp3",
-   "passage": "Inflation is reported as a single number, and the number is an average, and an average is a way of making sure that nobody in particular is described.\n\nWhen they said the rate was twelve per cent, my neighbor's rent went up by thirty and his salary went up by nothing. The average was true. It was also, for him, a fiction that he was paying for with real money, and the gap between the average and his life is where this whole subject actually lives.\n\n*Stagflation* is the word for the version of this that governments fear most: prices rising while the economy is not growing, so that the usual tools do not work. You cannot raise interest rates to cool prices without killing the jobs, and you cannot protect the jobs without feeding the prices. I have lived through one such period and I can report that the arguments in the newspapers were excellent and the bread was still expensive.\n\n*Hyperinflation* is a different animal and I have only seen it from a distance, through the stories of people who lived it. What they all say is the same thing: the moment it becomes serious is not the moment prices are high, it is the moment people stop holding the currency. When a man is paid and immediately buys something, anything, because the money will be worth less tonight, the system has already failed, and the failure is in the behavior, not in the number. *Insolvency* arrives at the end of that road, and it arrives for people who did nothing wrong except hold the wrong thing.\n\nThe *hike* in prices hits everybody, but it does not hit everybody at the same time or in the same place. A man with a mortgage is protected for a while; his payment is fixed. A man who rents is exposed immediately. A man with savings in a bank is losing quietly; a man with a loan is winning quietly; and neither of them feels like a winner or a loser, which is why the political reaction is always so strange.\n\nThe *depreciation* of the currency is only one channel, and the pain is distributed by contract, and most people have never read theirs. The people who understood this were the ones who had a fixed rent from 1995 or a pension indexed to something sensible, and they were not the clever ones, they were the lucky ones, and the difference between clever and lucky is invisible until the year it matters.\n\n*Erosion* is the right metaphor and it is not a metaphor. A salary that stays the same in a year of twelve per cent is a salary cut of twelve per cent, and the cut is delivered in a way that nobody has to announce, which is why it is so popular with employers and so hard to resist. You cannot strike against an average.\n\nI do not have a theory of what should be done. What I have is a notebook of what things cost in 2019 and what they cost now, and the two columns tell a story that the rate does not, and the story is about small decisions: which medicine is bought, which school is chosen, which visit to a relative is postponed until the fare comes down, and never does.\n\nThere is one more victim and it is the one nobody counts. Inflation punishes the person who is careful. A man who saved for eleven years to buy a flat finds that the flat has moved further away than it was when he started, and the saving was not wasted exactly, it was simply outrun. The generation that did everything right is the one that is angriest, and their anger is not irrational, and every government that has tried to explain the average to them has discovered that the average is not an argument you can make to a man with a notebook.",
+   "title": "The Basket She Carries",
+   "titleAr": "السلة اللي بتشيلها",
+   "canDo": "تقارن أسعار السوبرماركت بالكيلو والماركة وتحمي ميزانيتك الثابتة من الزيادات.",
+   "audio": "c1-d361-story-rw22-us.mp3",
+   "passage": "Umm Sabah is sixty-eight, she lives on a *fixed income* that arrives on the fifth of the month, and she has shopped in the same supermarket for nineteen years. In the last two years the *cost of living* has gone up in a way she can feel in her knees but cannot prove with a number, and the government's number and her number are not the same number.\n\nHer granddaughter Dina, who studies accounting, offered to help, and Umm Sabah agreed in the way people agree to a lecture from a child: politely, and without intending to change anything.\n\nDina did not argue. She took the receipts for one month and built a table on her phone. Twenty-two items. For each one: what her grandmother paid, what the *store brand* cost, and what the same thing cost per kilo.\n\nThe table found three things in ten minutes. The tea she had bought for years had gone from 180 grams to 160 at the same price, which is a *price rise* that never appears on a label. The yogurt she bought in single cups cost twice as much per kilo as the large tub, and she was buying seven cups a week. And the frozen vegetables, which she had always considered an extravagance, were cheaper per kilo than the fresh ones in February and just as good in a stew.\n\n\"I am not poor,\" Umm Sabah said, which was true, and also not the point.\n\nThey changed three things and left nineteen alone, because Dina had understood something her teachers had not taught her: a woman of sixty-eight does not want a new life, she wants the same life to cost less. The tea stayed, in the larger box. The yogurt moved to a tub. The frozen vegetables came in, and the fresh ones stayed for Fridays.\n\nDina made one mistake, and it is worth recording. She bought the cheapest *store brand* of the olive oil her grandmother used for everything, and Umm Sabah cooked with it once, said nothing, and ate very little that week. The oil went back and the price went up by forty pounds a month, and Dina wrote in her table, in a column of her own invention, \"do not touch.\" Three items went into that column, and the saving was smaller and the plan survived.\n\nThe table also showed her something she had not asked about: the same basket, item for item, cost 1,900 pounds more than it had two years earlier, and that number was not an average, it was hers.\n\nHer neighbor across the hall keeps receipts now as well, and the two women compare them on Fridays, and neither of them calls it economics.\n\nAt the end of the month Umm Sabah had spent 340 pounds less and eaten the same food. She put the difference in a *savings account* that had been open and empty since 2019, and by the summer it held three months of her *benefit*, which is the first time in her life she has had three months of anything.\n\nShe still goes to the *food bank* on the first Saturday, not to collect but to sort, and she tells the younger women one sentence that Dina wrote down for her: \"Do not look at the price. Look at what the price buys.\"\n\nShe also keeps the receipts now, in an envelope, in date order, and she checks the weight on the packet before she puts it in the basket. She says the packet is where they hide it. Dina has stopped explaining compound interest to her and has started asking, every Friday, what the receipts said, which is the education that worked. ",
    "vocab": [
     {
-     "word": "stagflation",
-     "mark": "stagflation",
-     "ipa": "/stæɡˈfleɪʃn/",
-     "def": "rising prices at a time when the economy is not growing",
-     "audio": "c1-d361-w-stagflation.mp3"
+     "word": "fixed income",
+     "mark": "fixed income",
+     "ipa": "/fɪkst ˈɪnkʌm/",
+     "def": "money that stays the same every month",
+     "audio": "c1-d361-w-fixed-income-rw22-us.mp3"
     },
     {
-     "word": "hyperinflation",
-     "mark": "hyperinflation",
-     "ipa": "/ˌhaɪpərɪnˈfleɪʃn/",
-     "def": "extremely fast and out-of-control price rises",
-     "audio": "c1-d361-w-hyperinflation.mp3"
+     "word": "cost of living",
+     "mark": "cost of living",
+     "ipa": "/kɔːst əv ˈlɪvɪŋ/",
+     "def": "how much people must spend to live normally",
+     "audio": "c1-d361-w-cost-of-living-rw22-us.mp3"
     },
     {
-     "word": "hike",
-     "mark": "hike",
-     "ipa": "/haɪk/",
-     "def": "a sudden large increase in price or rate",
-     "audio": "c1-d361-w-hike.mp3"
+     "word": "store brand",
+     "mark": "store brand",
+     "ipa": "/stɔːr brænd/",
+     "def": "a product sold under the shop's own name",
+     "audio": "c1-d361-w-store-brand-rw22-us.mp3"
     },
     {
-     "word": "depreciation",
-     "mark": "depreciation",
-     "ipa": "/dɪˌpriːʃiˈeɪʃn/",
-     "def": "a fall in the value of money or goods",
-     "audio": "c1-d361-w-depreciation.mp3"
+     "word": "savings account",
+     "mark": "savings account",
+     "ipa": "/ˈseɪvɪŋz əˈkaʊnt/",
+     "def": "a bank account for money you keep, not spend",
+     "audio": "c1-d361-w-savings-account-rw22-us.mp3"
     },
     {
-     "word": "erosion",
-     "mark": "erosion",
-     "ipa": "/ɪˈrəʊʒn/",
-     "def": "the slow wearing away of something",
-     "audio": "c1-d361-w-erosion.mp3"
+     "word": "benefit",
+     "mark": "benefit",
+     "ipa": "/ˈbenɪfɪt/",
+     "def": "money paid by the state to someone who needs it",
+     "audio": "c1-d361-w-benefit-rw22-us.mp3"
     },
     {
-     "word": "insolvency",
-     "mark": "insolvency",
-     "ipa": "/ɪnˈsɒlvənsi/",
-     "def": "the state of being unable to pay your debts",
-     "audio": "c1-d361-w-insolvency.mp3"
+     "word": "food bank",
+     "mark": "food bank",
+     "ipa": "/fuːd bæŋk/",
+     "def": "a place that gives free food to people who need it",
+     "audio": "c1-d361-w-food-bank-rw22-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "What happened to the writer's neighbor?",
+     "q": "When does Umm Sabah's money arrive?",
      "options": [
-      "Rent and salary both up twelve per cent",
-      "Rent up thirty per cent, salary unchanged",
-      "Rent unchanged, salary up",
-      "He lost his job"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "What is stagflation?",
-     "options": [
-      "Rising prices while the economy is not growing",
-      "Falling prices and falling wages",
-      "Rapid growth with no inflation",
-      "A single sudden price rise"
+      "On the fifth",
+      "On the first",
+      "Every Friday",
+      "Twice a month"
      ],
      "answer": 0
     },
     {
-     "q": "When does hyperinflation become serious, according to the people who lived it?",
+     "q": "What had happened to her tea?",
      "options": [
-      "When prices double",
-      "When the government resigns",
-      "When shops close",
-      "When people stop holding the currency"
+      "It went from 180 grams to 160 at the same price",
+      "It doubled in price",
+      "It disappeared from the shop",
+      "It changed brand"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "Who is protected for a while when prices rise?",
+     "q": "Why were the single yogurt cups a mistake?",
      "options": [
-      "A man who rents",
-      "A man with savings in a bank",
-      "A man with a fixed mortgage payment",
-      "A man with no income"
+      "They cost twice as much per kilo",
+      "They were out of date",
+      "They were imported",
+      "They were too small to share"
      ],
-     "answer": 2
+     "answer": 0
     },
     {
-     "q": "In the story, why does the writer say a salary that stays the same is a cut?",
+     "q": "How much less did she spend in the month?",
      "options": [
-      "Because taxes rise",
-      "Because its buying power falls without anyone announcing it",
-      "Because the employer saves money",
-      "Because prices fall later"
+      "340 pounds",
+      "19 pounds",
+      "3,400 pounds",
+      "180 pounds"
      ],
-     "answer": 1
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"store brand\"?",
+     "options": [
+      "A product sold under the shop's own name",
+      "A famous international brand",
+      "The most expensive item",
+      "A product with no label"
+     ],
+     "answer": 0
     }
    ],
-   "words": 659
+   "words": 615,
+   "theme": "الفلوس"
   },
   {
    "id": "b2-d282",
