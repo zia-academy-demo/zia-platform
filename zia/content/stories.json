@@ -19303,7 +19303,7 @@
    "titleAr": "فاتورة التليفون اللي بقت دبل",
    "audio": "a2-d170-story-us2.mp3",
    "canDo": "تقرا فاتورة وتفهم الزيادة وتطلب إلغاء خدمة.",
-   "passage": "Tarek's phone bill was usually thirty dollars. In March it was sixty-two. He almost paid it. Then he looked at the details.\n\nThere were three new lines. One was a *bundle* he never asked for: a game and a movie service together. One was a data *cap* of twenty gigabytes, and he used six. One was an *auto-renewal* for a service he tried once in January.\n\nTarek called the company. The man said, \"You agreed to these when you clicked yes on the app.\"\n\n\"Maybe,\" Tarek said. \"But this is an *overcharge*. I want the record of the day I agreed.\"\n\nThe man went quiet. Then he said, \"I can stop the auto-renewal today. The bundle I can *downgrade* to the smaller one.\"\n\nTarek asked for one more thing: the late fee, because he had paid one day late, not a month. The man said the fee was correct. Tarek asked to speak to a supervisor, and the supervisor took the fee off.\n\nThe new bill was forty dollars. Tarek told me he learned two things. First, read the details, not the total. Second, if a service is *unavailable* for a month, you should not pay for it. \"I paid for a data cap I could not use,\" he said. \"Nobody told me. I had to see it myself.\"",
+   "passage": "Tarek's phone bill was usually thirty pounds. In March it was sixty-two. He almost paid it. Then he looked at the details.\n\nThere were three new lines. One was a *bundle* he never asked for: a game and a movie service together. One was a data *cap* of twenty gigabytes, and he used six. One was an *auto-renewal* for a service he tried once in January.\n\nTarek called the company. The man said, \"You agreed to these when you clicked yes on the app.\"\n\n\"Maybe,\" Tarek said. \"But this is an *overcharge*. I want the record of the day I agreed.\"\n\nThe man went quiet. Then he said, \"I can stop the auto-renewal today. The bundle I can *downgrade* to the smaller one.\"\n\nTarek asked for one more thing: the late fee, because he had paid one day late, not a month. The man said the fee was correct. Tarek asked to speak to a supervisor, and the supervisor took the fee off.\n\nThe new bill was forty pounds. Tarek told me he learned two things. First, read the details, not the total. Second, if a service is *unavailable* for a month, you should not pay for it. \"I paid for a data cap I could not use,\" he said. \"Nobody told me. I had to see it myself.\"",
    "vocab": [
     {
      "word": "bundle",
@@ -19352,10 +19352,10 @@
     {
      "q": "How much was the bill in March?",
      "options": [
-      "Sixty-two dollars",
-      "Thirty dollars",
-      "Forty dollars",
-      "Ninety dollars"
+      "Sixty-two pounds",
+      "Thirty pounds",
+      "Forty pounds",
+      "Ninety pounds"
      ],
      "answer": 0
     },

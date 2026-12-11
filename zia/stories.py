@@ -51,9 +51,9 @@ def render(passage, vocab):
 THEME_EN = {
     "routine": "Daily routine",
     "travel": "Travel",
-    "settling": "Arriving and settling in",
+    "settling": "Moving to a new place",
     "business": "Work and business",
-    "economics": "Money and economics",
+    "economics": "Money",
 }
 
 
