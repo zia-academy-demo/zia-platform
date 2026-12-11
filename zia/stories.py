@@ -52,7 +52,8 @@ THEME_EN = {
     "routine": "Daily routine",
     "travel": "Travel",
     "settling": "Arriving and settling in",
-    "economics": "Economics",
+    "business": "Work and business",
+    "economics": "Money and economics",
 }
 
 
