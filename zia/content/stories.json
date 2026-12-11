@@ -34,7 +34,8 @@
   "batch-28-b1-d231-235",
   "batch-29-b1-d236-240",
   "batch-30-b1-d241-245",
-  "batch-31-b1-d246-250"
+  "batch-31-b1-d246-250",
+  "batch-32-b1-d251-255"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -28178,6 +28179,556 @@
     }
    ],
    "words": 344
+  },
+  {
+   "id": "b1-d251",
+   "day": 251,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "A Market in the Morning",
+   "titleAr": "سوق في الصبح",
+   "canDo": "توصف سوق في الصبح وتشرح حركته.",
+   "audio": "b1-d251-story.mp3",
+   "passage": "The market opens before the street is awake. The first thing that happens is not selling. It is unloading: a truck at the end of the *alley*, men carrying *crates* of tomatoes on their shoulders, and a noise of wood and shouting that sounds like an argument and is actually a schedule.\n\nBy six, every *vendor* has his table. The tables are not equal. The one nearest the entrance costs more to rent, because the woman with the shopping bag sees it first, and the man at the back knows that he is paying less for a worse position and has already planned to shout louder.\n\nThe prices at six are not the prices at nine. At six the goods are fresh and the buyers are professionals, restaurants and small shops, and they buy in quantity and argue about the *markup* with the confidence of people who will come back tomorrow. At nine the amateurs arrive, and the price rises by two pounds and nobody minds, because the morning is a kind of entertainment. The professionals are gone by then, and the ones who are left are shopping with their eyes.\n\nThe *bargaining* is the part that foreigners find strange and that everybody here understands as politeness. You do not accept the first price. You ask about something else first, the *herbs*, the weather, his children. Then you say the price is high. He says it is the same price as yesterday. You put the money down and take the change and both of you have done what the morning requires.\n\nBy noon the good tables are empty and the tired ones are selling what is left at half. The market has a shape, and the shape is time. Nothing in it is a secret and nothing in it is written down, and it works every day without a manager.",
+   "vocab": [
+    {
+     "word": "alley",
+     "mark": "alley",
+     "ipa": "/ˈæli/",
+     "def": "a narrow street between buildings",
+     "audio": "b1-d251-w-alley.mp3"
+    },
+    {
+     "word": "crates",
+     "mark": "crates",
+     "ipa": "/kreɪts/",
+     "def": "boxes made of wood for carrying goods",
+     "audio": "b1-d251-w-crates.mp3"
+    },
+    {
+     "word": "vendor",
+     "mark": "vendor",
+     "ipa": "/ˈvendə(r)/",
+     "def": "a person who sells in the street or a market",
+     "audio": "b1-d251-w-vendor.mp3"
+    },
+    {
+     "word": "markup",
+     "mark": "markup",
+     "ipa": "/ˈmɑːkʌp/",
+     "def": "the amount added to the cost to make the price",
+     "audio": "b1-d251-w-markup.mp3"
+    },
+    {
+     "word": "bargaining",
+     "mark": "bargaining",
+     "ipa": "/ˈbɑːɡənɪŋ/",
+     "def": "arguing about a price until you agree",
+     "audio": "b1-d251-w-bargaining.mp3"
+    },
+    {
+     "word": "herbs",
+     "mark": "herbs",
+     "ipa": "/hɜːbz/",
+     "def": "plants used to give food more taste",
+     "audio": "b1-d251-w-herbs.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What happens at the market first?",
+     "options": [
+      "Selling",
+      "Bargaining",
+      "Closing the tables",
+      "Unloading the goods"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why does the table near the entrance cost more?",
+     "options": [
+      "It is bigger",
+      "It has shade",
+      "The buyer sees it first",
+      "It is closer to the truck"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Who buys at six in the morning?",
+     "options": [
+      "Families",
+      "Restaurants and small shops",
+      "Tourists",
+      "Students"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why is bargaining described as politeness?",
+     "options": [
+      "You ask about other things before arguing",
+      "You pay the first price",
+      "You never speak",
+      "You come back tomorrow"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"markup\"?",
+     "options": [
+      "A kind of box",
+      "A discount at noon",
+      "The rent of the table",
+      "The amount added to the cost to make the price"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 310
+  },
+  {
+   "id": "b1-d252",
+   "day": 252,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Economics of a Small Village",
+   "titleAr": "اقتصاد قرية صغيرة",
+   "canDo": "تشرح اقتصاد قرية صغيرة.",
+   "audio": "b1-d252-story.mp3",
+   "passage": "A village of six hundred people has an economy, and it is not a small version of a city's economy. It is a different animal.\n\nThere is almost no money in it. There is a *cooperative* that owns the water pump and the tractor, and there is *barter*, which is not a romantic old custom but a system of credit. When my uncle gives a neighbour two sacks of maize in October, he is not being generous. He is writing a page in a book that both of them keep in their heads, and the page will be paid in labour in April.\n\nThe *plot* of land matters more than the price of land, because land here is not sold, it is inherited and divided, and every generation makes the pieces smaller. A family with *livestock* is rich in a way that a family with cash is not, because a cow can be sold in a bad month and a bank account cannot be eaten.\n\nThe *mutual* arrangements are the real bank. If a roof falls, forty men come on Friday, and nobody is paid, and the man whose roof it was will spend the next four Fridays on other roofs. This is *informal*, and an economist from the city would say it is inefficient, and he would be right about the arithmetic and wrong about the village, because the village is not trying to be efficient. It is trying to make sure that nobody is ever alone with a problem.\n\nThe weakness is obvious too. A village this size cannot survive one bad year without help from outside, and the help usually comes with conditions written by people who have never stood in a field. That is the whole argument about development, and it happens in six hundred villages at once, and it is not simple.",
+   "vocab": [
+    {
+     "word": "cooperative",
+     "mark": "cooperative",
+     "ipa": "/kəʊˈɒpərətɪv/",
+     "def": "a business owned and run by its members",
+     "audio": "b1-d252-w-cooperative.mp3"
+    },
+    {
+     "word": "barter",
+     "mark": "barter",
+     "ipa": "/ˈbɑːtə(r)/",
+     "def": "trading goods for other goods, not for money",
+     "audio": "b1-d252-w-barter.mp3"
+    },
+    {
+     "word": "plot",
+     "mark": "plot",
+     "ipa": "/plɒt/",
+     "def": "a small piece of land",
+     "audio": "b1-d252-w-plot.mp3"
+    },
+    {
+     "word": "livestock",
+     "mark": "livestock",
+     "ipa": "/ˈlaɪvstɒk/",
+     "def": "farm animals kept for use or sale",
+     "audio": "b1-d252-w-livestock.mp3"
+    },
+    {
+     "word": "mutual",
+     "mark": "mutual",
+     "ipa": "/ˈmjuːtʃuəl/",
+     "def": "shared by two or more people",
+     "audio": "b1-d252-w-mutual.mp3"
+    },
+    {
+     "word": "informal",
+     "mark": "informal",
+     "ipa": "/ɪnˈfɔːml/",
+     "def": "not official and not written down",
+     "audio": "b1-d252-w-informal.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many people are in the village?",
+     "options": [
+      "Six hundred",
+      "Six thousand",
+      "A hundred",
+      "Forty"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does barter really work as?",
+     "options": [
+      "A tax",
+      "A bank loan",
+      "A shop",
+      "A system of credit"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why is land divided every generation?",
+     "options": [
+      "It is sold to the cooperative",
+      "The government takes it",
+      "It is inherited and split",
+      "It is too expensive"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why is livestock better than cash in a bad month?",
+     "options": [
+      "Cows do not lose value",
+      "A cow can be sold or eaten",
+      "Cash is not used",
+      "The cooperative buys them"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"informal\" mean?",
+     "options": [
+      "Not official and not written down",
+      "Rude",
+      "Cheap",
+      "Illegal"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 307
+  },
+  {
+   "id": "b1-d253",
+   "day": 253,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Debt with a Friendly Face",
+   "titleAr": "دين من حد قريب",
+   "canDo": "تتكلم عن دين من حد قريب.",
+   "audio": "b1-d253-story.mp3",
+   "passage": "The hardest loan in the world is the one you take from a relative, because it is the only one with no interest and no *collateral*, and it is the only one that can cost you a family.\n\nMy cousin Ahmed needed a *guarantor* for a car. The bank wanted somebody with a salary and a signature, and his father did not qualify, and so my father signed. That is all he did. He signed a paper and drank tea, and for four years nothing happened, and then Ahmed lost his job and the *installment* was late three times.\n\nThe bank did not shout. Banks never shout. It sent a letter to my father, who is a man of *dignity* and a *cheque* book, and the letter said that the *obligation* was now his. He paid from the account he keeps for the school fees, and he moved two other things to next month, and he did not tell Ahmed. Ahmed found out in Ramadan, from his mother, and did not come to the house for two months.\n\nNobody was wrong and everybody lost something. Ahmed was not a bad man; he was a man with a car and no work. My father was not a fool; he was a man who believed that a signature on behalf of your brother's son is what a family is. The bank was not cruel; it was doing exactly what the paper said it would do.\n\nThis is why people say, in this country, that you should lend money only to somebody you are willing to lose. It sounds like a joke about friendship. It is a rule about arithmetic: when you lend to a relative, you are not only lending the money, you are putting a price on the relationship, and if the money does not come back, the price gets paid in a currency nobody wanted to use.",
+   "vocab": [
+    {
+     "word": "collateral",
+     "mark": "collateral",
+     "ipa": "/kəˈlætərəl/",
+     "def": "something you give the bank in case you cannot pay",
+     "audio": "b1-d253-w-collateral.mp3"
+    },
+    {
+     "word": "guarantor",
+     "mark": "guarantor",
+     "ipa": "/ˌɡærənˈtɔː(r)/",
+     "def": "a person who promises to pay another person's debt",
+     "audio": "b1-d253-w-guarantor.mp3"
+    },
+    {
+     "word": "installment",
+     "mark": "installment",
+     "ipa": "/ɪnˈstɔːlmənt/",
+     "def": "one of several regular payments",
+     "audio": "b1-d253-w-installment.mp3"
+    },
+    {
+     "word": "dignity",
+     "mark": "dignity",
+     "ipa": "/ˈdɪɡnəti/",
+     "def": "the quality of deserving respect",
+     "audio": "b1-d253-w-dignity.mp3"
+    },
+    {
+     "word": "cheque",
+     "mark": "cheque",
+     "ipa": "/tʃek/",
+     "def": "a printed paper used to pay from a bank account",
+     "audio": "b1-d253-w-cheque.mp3"
+    },
+    {
+     "word": "obligation",
+     "mark": "obligation",
+     "ipa": "/ˌɒblɪˈɡeɪʃn/",
+     "def": "something you must do because you promised",
+     "audio": "b1-d253-w-obligation.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did the bank want for Ahmed's car?",
+     "options": [
+      "A bigger deposit",
+      "A guarantor",
+      "Two cars",
+      "A reference"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who signed for Ahmed?",
+     "options": [
+      "The writer's father",
+      "Ahmed's father",
+      "His mother",
+      "A friend"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What happened after four years?",
+     "options": [
+      "Ahmed paid everything",
+      "The bank closed",
+      "The father bought the car",
+      "Ahmed lost his job and paid late"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why did Ahmed stay away for two months?",
+     "options": [
+      "He moved to another city",
+      "He sold the car",
+      "He found out his uncle had paid",
+      "He was angry about the car"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is a \"guarantor\"?",
+     "options": [
+      "A bank worker",
+      "A person who promises to pay another person's debt",
+      "A kind of cheque",
+      "The car seller"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 317
+  },
+  {
+   "id": "b1-d254",
+   "day": 254,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Cost of Moving",
+   "titleAr": "تكلفة الانتقال",
+   "canDo": "تحسب تكلفة الانتقال لسكن جديد.",
+   "audio": "b1-d254-story.mp3",
+   "passage": "When you move to a new flat, the rent is the number you argue about, and the rent is not the number that decides whether you can afford it.\n\nStart with the *movers*. Two men and a truck will give you a *quotation* on the phone, and the quotation will be for the easy part. It will not include the third floor with no lift, and it will not include the *freight* for the wardrobe that does not fit in the door, which has to come apart on the stairs while one of the men holds it and the other one tells you, calmly, that this is normal.\n\nThen the *upfront* money. Most landlords want the first month and a deposit, and the deposit is not a fee, it is a promise, and it will come back to you minus whatever the flat looked like when you left. There is usually a *surcharge* if you leave in the middle of the month, because the landlord now has an empty month that he did not plan for.\n\nThen the *overlap*. This is the one nobody budgets. You cannot leave the old flat on the same day you enter the new one without a small disaster, so you pay rent twice for two weeks, and you carry things in bags, and you eat standing up.\n\nAdd the boring parts: a new gas connection, a curtain rail, a lock, a lamp, a shelf that has to be cut to fit. None of them is expensive. Together they are a month of somebody's salary.\n\nThe lesson is not that moving is a trap. The lesson is that a price on a paper is only the beginning of a cost, and a family that counts the whole thing before it signs will move once. A family that counts only the rent will move twice.",
+   "vocab": [
+    {
+     "word": "movers",
+     "mark": "movers",
+     "ipa": "/ˈmuːvəz/",
+     "def": "people whose job is to move furniture",
+     "audio": "b1-d254-w-movers.mp3"
+    },
+    {
+     "word": "quotation",
+     "mark": "quotation",
+     "ipa": "/kwəʊˈteɪʃn/",
+     "def": "a written price for a job",
+     "audio": "b1-d254-w-quotation.mp3"
+    },
+    {
+     "word": "freight",
+     "mark": "freight",
+     "ipa": "/freɪt/",
+     "def": "goods carried from one place to another",
+     "audio": "b1-d254-w-freight.mp3"
+    },
+    {
+     "word": "upfront",
+     "mark": "upfront",
+     "ipa": "/ˌʌpˈfrʌnt/",
+     "def": "paid at the beginning, before anything happens",
+     "audio": "b1-d254-w-upfront.mp3"
+    },
+    {
+     "word": "surcharge",
+     "mark": "surcharge",
+     "ipa": "/ˈsɜːtʃɑːdʒ/",
+     "def": "an extra amount added to a price",
+     "audio": "b1-d254-w-surcharge.mp3"
+    },
+    {
+     "word": "overlap",
+     "mark": "overlap",
+     "ipa": "/ˈəʊvəlæp/",
+     "def": "a period when two things happen at the same time",
+     "audio": "b1-d254-w-overlap.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the quotation usually leave out?",
+     "options": [
+      "The truck",
+      "The men's wages",
+      "The difficult part of the job",
+      "The address"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is a deposit in the story?",
+     "options": [
+      "A monthly payment",
+      "A promise, not a fee",
+      "A tax",
+      "A discount"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When is there usually a surcharge?",
+     "options": [
+      "When you leave mid-month",
+      "When you move in winter",
+      "When you have furniture",
+      "When you pay cash"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the overlap?",
+     "options": [
+      "The space between two doors",
+      "A kind of deposit",
+      "The truck arriving late",
+      "Paying rent on two flats for a short time"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is a \"quotation\"?",
+     "options": [
+      "A written contract",
+      "A receipt",
+      "A written price for a job",
+      "A deposit"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 309
+  },
+  {
+   "id": "b1-d255",
+   "day": 255,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Who Pays for the Road?",
+   "titleAr": "مين بيدفع تمن الطريق؟",
+   "canDo": "تسأل مين بيدفع تمن الطريق.",
+   "audio": "b1-d255-story.mp3",
+   "passage": "The road outside my building was *paved* in 2019 and it was beautiful for about eighteen months. Now there is a *pothole* at the corner that has been there so long that the children use it as a goal.\n\nWho pays for the road? The answer sounds simple: the government. But the government does not have money of its own. It has the *municipal* budget, and the budget comes from taxes and fees and a *levy* on fuel, and every pound in it was taken from somebody who could have used it for something else.\n\nSo the real question is not who pays, but who pays twice. The driver pays at the pump, every day, in a levy that is supposed to *maintain* the roads. He pays again when his suspension breaks. And if he is a taxi driver, he pays a third time, because a car in the workshop is a car not earning.\n\nThe people who pay least are the people who never use the road, which is fair, and the people who pay most are the ones with the least, which is not. A delivery man on a motorbike uses the road more than anybody and pays almost nothing for it, and he is also the person most likely to be hurt by the pothole.\n\nThere is a version of this where the *upkeep* is planned, the work is done before the road fails, and the levy is spent where it was collected. It is not a fantasy; it exists in cities where the contract says the same company that built the road must keep it for ten years. Here we build, and we open, and we forget, and then we build again.\n\nSo when the man at the corner fills his pothole himself, with sand and a broken brick, he is not being funny. He is paying a tax that nobody voted for.",
+   "vocab": [
+    {
+     "word": "paved",
+     "mark": "paved",
+     "ipa": "/peɪvd/",
+     "def": "covered with a hard surface",
+     "audio": "b1-d255-w-paved.mp3"
+    },
+    {
+     "word": "pothole",
+     "mark": "pothole",
+     "ipa": "/ˈpɒthəʊl/",
+     "def": "a hole in the surface of a road",
+     "audio": "b1-d255-w-pothole.mp3"
+    },
+    {
+     "word": "municipal",
+     "mark": "municipal",
+     "ipa": "/mjuːˈnɪsɪpl/",
+     "def": "belonging to the local city government",
+     "audio": "b1-d255-w-municipal.mp3"
+    },
+    {
+     "word": "levy",
+     "mark": "levy",
+     "ipa": "/ˈlevi/",
+     "def": "an amount of money collected by a government",
+     "audio": "b1-d255-w-levy.mp3"
+    },
+    {
+     "word": "maintain",
+     "mark": "maintain",
+     "ipa": "/meɪnˈteɪn/",
+     "def": "to keep something in good condition",
+     "audio": "b1-d255-w-maintain.mp3"
+    },
+    {
+     "word": "upkeep",
+     "mark": "upkeep",
+     "ipa": "/ˈʌpkiːp/",
+     "def": "the work and money needed to keep something good",
+     "audio": "b1-d255-w-upkeep.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When was the road paved?",
+     "options": [
+      "2009",
+      "2021",
+      "2015",
+      "2019"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Where does the municipal budget come from?",
+     "options": [
+      "Foreign loans only",
+      "Parking meters only",
+      "Taxes, fees and a levy on fuel",
+      "The residents"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How does the driver pay twice?",
+     "options": [
+      "Two taxes a year",
+      "At the pump and at the workshop",
+      "Two licences",
+      "He pays the municipality directly"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who uses the road most and pays least?",
+     "options": [
+      "The delivery man on a motorbike",
+      "The taxi driver",
+      "The pedestrian",
+      "The shop owner"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"levy\"?",
+     "options": [
+      "A kind of road",
+      "A repair",
+      "A discount on fuel",
+      "Money collected by a government"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 316
   }
  ]
 }
