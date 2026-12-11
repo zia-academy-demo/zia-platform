@@ -2210,8 +2210,8 @@
    "title": "A Sunday with My Grandmother",
    "titleAr": "حد مع ست الكل",
    "canDo": "تحكي يوم مع حد من عيلتك ووصف البيت.",
-   "audio": "a2-d103-story-rw38-us.mp3",
-   "passage": "Every other Sunday I *spend* the day at my grandmother's apartment. It is small, on the ground floor, and it smells like *kettle* steam and old wood. There is a photograph of my grandfather on the wall, and a clock that is always ten minutes fast.\n\nShe wakes up at five, but she waits for me to arrive before she makes breakfast. \"Sit,\" she says, and points at the chair near the window. Then she opens the *cabinet* and takes out everything she needs.\n\nHer *recipe* for the beans is not written anywhere. She says it out loud while she cooks, and I write it in my phone. Every time, it is a little different.\n\n\"You are not writing it right,\" she tells me.\n\n\"Then say it again, Grandma.\"\n\nAfter breakfast we watch an old film. She falls *asleep* in the middle, and I put a blanket on her. When she wakes up, she says, \"I was not asleep. I was listening.\"\n\nAt four, my uncle arrives with his children. The apartment gets loud, and she becomes a different person: a *grown-up* who gives orders and counts heads. I make the tea and stay until it gets dark.",
+   "audio": "a2-d103-story-rw41-us.mp3",
+   "passage": "Every other Sunday I *spend* the day at my grandmother's apartment. It is small, on the ground floor, and it smells like *kettle* steam and old wood. There is a photograph of my grandfather on the wall, and a clock that is always ten minutes fast.\n\nShe wakes up at five, but she waits for me to arrive before she makes breakfast. \"Sit,\" she says, and points at the chair near the window. Then she opens the *cabinet* and takes out everything she needs.\n\nHer *recipe* for the beans is not written anywhere. She says it out loud while she cooks, and I write it in my phone. Every time, it is a little different.\n\n\"You are not writing it right,\" she tells me.\n\n\"Then say it again, Grandma.\"\n\nAfter breakfast we watch an old movie. She falls *asleep* in the middle, and I put a blanket on her. When she wakes up, she says, \"I was not asleep. I was listening.\"\n\nAt four, my uncle arrives with his children. The apartment gets loud, and she becomes a different person: a *grown-up* who gives orders and counts heads. I make the tea and stay until it gets dark.",
    "vocab": [
     {
      "word": "kettle",
@@ -2293,7 +2293,7 @@
       "That she was listening",
       "That she is hungry",
       "That it is late",
-      "That the film is bad"
+      "That the movie is bad"
      ],
      "answer": 0
     },
@@ -11225,7 +11225,7 @@
       "His own well",
       "The city",
       "The mosque",
-      "Our tap"
+      "Our faucet"
      ],
      "answer": 0
     },
@@ -11709,7 +11709,7 @@
    "audience": "مبتدئ",
    "theme": "الفلوس",
    "theme_key": "economics",
-   "title": "Cheap Today, Dear Tomorrow",
+   "title": "Cheap Today, Expensive Tomorrow",
    "titleAr": "رخيص النهاردة، غالي بكرة",
    "canDo": "تقارن سعرين في يومين وتقول الفرق.",
    "audio": "a1-d98-story-rw38-us.mp3",
@@ -12004,7 +12004,7 @@
      "options": [
       "The bridge is closed",
       "Gas is expensive",
-      "Road works",
+      "Roadwork",
       "He is new"
      ],
      "answer": 2
@@ -12372,8 +12372,8 @@
    "title": "A Quiet Life in the Building",
    "titleAr": "حياة هادية في العمارة",
    "canDo": "توصف حياة البناية اللي ساكن فيها.",
-   "audio": "a2-d107-story-rw38-us.mp3",
-   "passage": "Our building has six floors and one *doorman* who knows everything. He sits on a chair by the door with a small radio, and he can tell you who is at home, who is in hospital, and whose son failed his exams.\n\nThere is a *buzzer* for each flat, but nobody uses it. People knock on the glass instead.\n\nThe *courtyard* at the back is where the children play soccer and the mothers hang laundry. On Fridays the *rooftop* fills with men drinking tea and watching the street.\n\nThe *tiles* on the stairs are old and two of them are broken. The landlord promised to fix them in 2019.\n\nThe *trash* goes out at seven, and the man who takes it comes at eight, so for one hour the corridor smells like a small market.\n\nThe doorman says the building is like a family, and like a family it has one person everybody is angry with and one person everybody protects.\n\nNone of this is in the contract. But this is the real life of the building, and when a new family moves in, they learn it in one week, or they do not learn it at all and stay strangers for years.",
+   "audio": "a2-d107-story-rw41-us.mp3",
+   "passage": "Our building has six floors and one *doorman* who knows everything. He sits on a chair by the door with a small radio, and he can tell you who is at home, who is in the hospital, and whose son failed his exams.\n\nThere is a *buzzer* for each apartment, but nobody uses it. People knock on the glass instead.\n\nThe *courtyard* at the back is where the children play soccer and the mothers hang laundry. On Fridays the *rooftop* fills with men drinking tea and watching the street.\n\nThe *tiles* on the stairs are old and two of them are broken. The landlord promised to fix them in 2019.\n\nThe *trash* goes out at seven, and the man who takes it comes at eight, so for one hour the corridor smells like a small market.\n\nThe doorman says the building is like a family, and like a family it has one person everybody is angry with and one person everybody protects.\n\nNone of this is in the contract. But this is the real life of the building, and when a new family moves in, they learn it in one week, or they do not learn it at all and stay strangers for years.",
    "vocab": [
     {
      "word": "doorman",
@@ -12470,7 +12470,7 @@
      "answer": 3
     }
    ],
-   "words": 203
+   "words": 204
   },
   {
    "id": "a2-d108",
