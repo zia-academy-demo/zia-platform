@@ -6982,8 +6982,8 @@
    "title": "One Year Later",
    "titleAr": "بعد سنة",
    "canDo": "تحكي إيه اللي اتغير في سنة كاملة.",
-   "audio": "a1-d55-story.mp3",
-   "passage": "One year ago, I did not know this city. I *used to* eat alone in my room, and I did not speak to anybody in the building.\n\nA lot has *improved*. I know the baker, the man at the shop and the woman on the second floor. I have a friend who calls me on Friday. My *salary* is the same, but I spend it better.\n\nI take the minibus now, not a taxi. I walk more. I am not afraid of the electricity office; I go in and ask.\n\nThe biggest change is inside. I am more *confident* in English, because I speak it every day at work. In the first month, I said nothing in meetings. Last week I explained a problem to eight people.\n\nMy wife says I have *progress*. I say I have a life here now. A year ago, I was *lonely*. Now I have a home.",
+   "audio": "a1-d55-story-rw40-us.mp3",
+   "passage": "One year ago, I did not know this city. I *used to* eat alone in my room, and I did not speak to anybody in the building.\n\nA lot has *improved*. I know the baker, the man at the shop and the woman on the second floor. I have a friend who calls on Friday. My *salary* is the same, but I spend it better.\n\nI take the minibus now, not a taxi. I walk more. I am not afraid of the electricity office; I go in and ask.\n\nThe biggest change is inside. I am more *confident* in English, because I speak it every day at work. In the first month, I said nothing in meetings. Last week I explained a problem to eight people.\n\nMy wife says I am making *progress*. I say I have a life here now. A year ago, I was *lonely*. Now I have a home.",
    "vocab": [
     {
      "word": "used to",
@@ -7552,9 +7552,9 @@
     {
      "word": "deliver",
      "mark": "deliver",
-     "ipa": "/dɪˈlɪvəri/",
-     "def": "the act of bringing something to your home",
-     "audio": "a1-d60-w-deliver-cf18-us.mp3"
+     "ipa": "/dɪˈlɪvər/",
+     "def": "to take something to someone's home",
+     "audio": "a1-d60-w-deliver-rw40-us.mp3"
     },
     {
      "word": "agree",
