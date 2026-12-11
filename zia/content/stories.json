@@ -21,7 +21,8 @@
   "batch-15-a2-d145-154",
   "batch-16-a2-d155-164",
   "batch-17-a2-d165-174",
-  "batch-18-a2-d175-185"
+  "batch-18-a2-d175-185",
+  "batch-19-b1-d186-190"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -21014,6 +21015,556 @@
     }
    ],
    "words": 183
+  },
+  {
+   "id": "b1-d186",
+   "day": 186,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "The Man Who Counted His Steps",
+   "titleAr": "الراجل اللي كان بيعد خطواته",
+   "canDo": "تشرح عادة غريبة عندك وسببها.",
+   "audio": "b1-d186-story.mp3",
+   "passage": "My neighbour Adel counts his steps. Not roughly, the way the rest of us say \"I walked a lot today\". He counts them, and he writes the number in a small book, and he has been doing it for eleven years.\n\nIt began as a joke. A friend gave him a cheap *pedometer* for his birthday, and Adel, who is a quiet man with a suspicious mind, decided to check whether the machine was honest. He counted his own steps for one day to compare. The machine was right, and by then he had started, and he could not stop.\n\nHis wife calls it an *obsession*. He calls it a *ritual*, and he is careful about the difference. An obsession, he says, is something that pushes you. A ritual is something you choose, and you could stop if you wanted to. I asked him whether he could stop. He thought for a long time and said, \"I could. But I would have to decide to, and I have not decided.\"\n\nThe book is the interesting part. Every page has a date, a number, and sometimes one word: tired, rain, hospital. The *pattern* is not the steps. It is the words. When he was ill in 2019, there is a *sequence* of six days with no number at all, only the word \"bed\".\n\nHe says the counting fixed something in his head. Before, his days were a blur of work and television. Now each day has a *fixed* shape: 6,400 steps is a normal day, 9,000 is a good day, 3,000 means something went wrong. He does not walk more because of the book. He notices more, which is a different thing, and possibly a better one. The book is not a diary and it is not a medical record. It is a list of days that happened, and most of us do not have one.",
+   "vocab": [
+    {
+     "word": "pedometer",
+     "mark": "pedometer",
+     "ipa": "/pɪˈdɒmɪtə(r)/",
+     "def": "a small machine that counts your steps",
+     "audio": "b1-d186-w-pedometer.mp3"
+    },
+    {
+     "word": "obsession",
+     "mark": "obsession",
+     "ipa": "/əbˈseʃn/",
+     "def": "a thought you cannot stop having",
+     "audio": "b1-d186-w-obsession.mp3"
+    },
+    {
+     "word": "ritual",
+     "mark": "ritual",
+     "ipa": "/ˈrɪtʃuəl/",
+     "def": "a set of actions you do the same way each time",
+     "audio": "b1-d186-w-ritual.mp3"
+    },
+    {
+     "word": "pattern",
+     "mark": "pattern",
+     "ipa": "/ˈpætn/",
+     "def": "a repeated shape or order in things",
+     "audio": "b1-d186-w-pattern.mp3"
+    },
+    {
+     "word": "sequence",
+     "mark": "sequence",
+     "ipa": "/ˈsiːkwəns/",
+     "def": "a number of things that follow one another",
+     "audio": "b1-d186-w-sequence.mp3"
+    },
+    {
+     "word": "fixed",
+     "mark": "fixed",
+     "ipa": "/fɪkst/",
+     "def": "not changing, staying the same",
+     "audio": "b1-d186-w-fixed.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long has Adel been counting his steps?",
+     "options": [
+      "One year",
+      "Five years",
+      "Eleven years",
+      "Twenty years"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why did he start?",
+     "options": [
+      "His doctor told him to",
+      "To check whether a gift was accurate",
+      "He wanted to lose weight",
+      "His wife asked him"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the difference he makes?",
+     "options": [
+      "An obsession pushes you, a ritual is chosen",
+      "A ritual is a habit, an obsession is a hobby",
+      "There is no difference",
+      "An obsession is healthy"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What else does he write beside the number?",
+     "options": [
+      "The time",
+      "The weather only",
+      "Nothing",
+      "Sometimes one word"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does he say the counting did?",
+     "options": [
+      "It made him walk less",
+      "It made him ill",
+      "It gave his days a fixed shape",
+      "It stopped in 2019"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 311
+  },
+  {
+   "id": "b1-d187",
+   "day": 187,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "A Habit of Waking Early",
+   "titleAr": "عادة الصحيان بدري",
+   "canDo": "تتكلم عن ليه بتصحى بدري وتأثيرها عليك.",
+   "audio": "b1-d187-story.mp3",
+   "passage": "I started waking at five for a reason that has nothing to do with *productivity*: my daughter was born, and for two years she decided that five o'clock was morning.\n\nWhen she began to sleep later, I did not. I had discovered something in those two years, and it was not the usual story about getting more done. It was *stillness*. Between five and six the building is silent in a way it never is again, and the silence belongs to nobody, so it belongs to whoever is awake.\n\nPeople ask me how I do it, as if it were a technique. There is a technique, and it is dull: you go to bed earlier, and you do not look at your phone in bed, and you accept that the first week is unpleasant. But the technique is not the interesting part.\n\nThe interesting part is what *daylight* does when you meet it from the beginning. By ten in the morning I have already had two hours that were mine. By four in the afternoon, when everybody in the office is tired, I am still *alert*, and I have stopped pretending that this is a moral achievement. It is not virtue. It is *consistency*, and it is *solitude*, and it is a small private room that the day cannot enter.\n\nThere is a cost. At nine in the evening I am finished, and my friends are only starting. My wife says I live in a different time zone in the same flat. She is right, and we have made peace with it, mostly by eating dinner at eight and not arguing about films that begin at ten. I do not recommend it to everybody. Some people are at their best at midnight, and a world where everybody wakes at five would be a world with no one to talk to at eleven.",
+   "vocab": [
+    {
+     "word": "productivity",
+     "mark": "productivity",
+     "ipa": "/ˌprɒdʌkˈtɪvəti/",
+     "def": "the amount of useful work you do",
+     "audio": "b1-d187-w-productivity.mp3"
+    },
+    {
+     "word": "stillness",
+     "mark": "stillness",
+     "ipa": "/ˈstɪlnəs/",
+     "def": "the state of being quiet and not moving",
+     "audio": "b1-d187-w-stillness.mp3"
+    },
+    {
+     "word": "daylight",
+     "mark": "daylight",
+     "ipa": "/ˈdeɪlaɪt/",
+     "def": "the natural light of the day",
+     "audio": "b1-d187-w-daylight.mp3"
+    },
+    {
+     "word": "alert",
+     "mark": "alert",
+     "ipa": "/əˈlɜːt/",
+     "def": "awake and quick to notice things",
+     "audio": "b1-d187-w-alert.mp3"
+    },
+    {
+     "word": "consistency",
+     "mark": "consistency",
+     "ipa": "/kənˈsɪstənsi/",
+     "def": "doing the same thing regularly",
+     "audio": "b1-d187-w-consistency.mp3"
+    },
+    {
+     "word": "solitude",
+     "mark": "solitude",
+     "ipa": "/ˈsɒlɪtjuːd/",
+     "def": "the state of being alone, often pleasantly",
+     "audio": "b1-d187-w-solitude.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why did he start waking at five?",
+     "options": [
+      "He wanted more work done",
+      "His job started early",
+      "He could not sleep",
+      "His daughter woke then"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did he discover in those two years?",
+     "options": [
+      "A new job",
+      "A better alarm",
+      "Stillness",
+      "A way to sleep less"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does he say the technique is?",
+     "options": [
+      "Secret",
+      "Dull and simple",
+      "Difficult",
+      "Impossible"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How does he feel at four in the afternoon?",
+     "options": [
+      "Still alert",
+      "Tired like everybody",
+      "Sleepy",
+      "Hungry"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the cost of the habit?",
+     "options": [
+      "He is ill",
+      "He lost his job",
+      "He sleeps in the day",
+      "He is finished by nine in the evening"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 312
+  },
+  {
+   "id": "b1-d188",
+   "day": 188,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "The Corner Where Nobody Waits",
+   "titleAr": "الناصية اللي محدش بيستنى فيها",
+   "canDo": "توصف مكان بيتجمع فيه الناس وليه فاضي.",
+   "audio": "b1-d188-story.mp3",
+   "passage": "There is a corner in our street where people used to *gather* every evening: the men from the workshop, the boys with the football, the woman who sold corn from a small fire.\n\nIt was not a square and it was not a park. It was a piece of pavement beside a *kerb* that had been broken since I was a child, and it belonged to everybody, which meant it belonged to nobody in particular.\n\nThen the municipality put a *memorial* there. A small stone with a name and two dates, for a man from the neighbourhood who died in 2015. It is a good thing to do, and it is also the end of something, because nobody sits on a memorial. You stand in front of it for a minute, you read the name, and then you move, and the corner became a place you pass instead of a place you stay.\n\nThe *commuters* still use it. They stand there at seven in the morning with their bags, waiting for the minibus that stops *unused* for exactly forty seconds. But that is not gathering. That is a queue with no conversation.\n\nI asked an old man why he stopped coming in the evening. He said, \"Because the corner is his now.\" He did not say it angrily. He said it the way you say something obvious, and then he went to the café, which has chairs, and where the tea costs money, and where everybody now sits looking at the street instead of standing in it. I pass the corner every day and I read the name, because it is a good name and he was a good man, and because a street needs both kinds of place: the ones where you stop and the ones where you remember. A corner is a small thing to lose, and we lost a large thing in a small place.",
+   "vocab": [
+    {
+     "word": "gather",
+     "mark": "gather",
+     "ipa": "/ˈɡæðə(r)/",
+     "def": "to come together in one place",
+     "audio": "b1-d188-w-gather.mp3"
+    },
+    {
+     "word": "kerb",
+     "mark": "kerb",
+     "ipa": "/kɜːb/",
+     "def": "the raised edge between the road and the pavement",
+     "audio": "b1-d188-w-kerb.mp3"
+    },
+    {
+     "word": "memorial",
+     "mark": "memorial",
+     "ipa": "/məˈmɔːriəl/",
+     "def": "a stone or building that remembers a person",
+     "audio": "b1-d188-w-memorial.mp3"
+    },
+    {
+     "word": "commuters",
+     "mark": "commuters",
+     "ipa": "/kəˈmjuːtəz/",
+     "def": "people travelling to work regularly",
+     "audio": "b1-d188-w-commuters.mp3"
+    },
+    {
+     "word": "unused",
+     "mark": "unused",
+     "ipa": "/ˌʌnˈjuːzd/",
+     "def": "not being used",
+     "audio": "b1-d188-w-unused.mp3"
+    },
+    {
+     "word": "municipality",
+     "mark": "municipality",
+     "ipa": "/mjuːˌnɪsɪˈpæləti/",
+     "def": "the local government of a town",
+     "audio": "b1-d188-w-municipality.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Who used to gather at the corner?",
+     "options": [
+      "Workers, boys and a corn seller",
+      "Only the boys",
+      "Only the workers",
+      "Nobody"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the municipality put there?",
+     "options": [
+      "A bench",
+      "A tree",
+      "A shop",
+      "A memorial"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why did people stop staying there?",
+     "options": [
+      "It was closed",
+      "The police stopped them",
+      "Nobody sits on a memorial",
+      "It was too dark"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the old man say?",
+     "options": [
+      "The corner is dirty",
+      "The corner is his now",
+      "He was too old",
+      "The café is cheaper"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is a \"kerb\"?",
+     "options": [
+      "The edge between road and pavement",
+      "A stone memorial",
+      "A small fire",
+      "A kind of bench"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 317
+  },
+  {
+   "id": "b1-d189",
+   "day": 189,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "Two Brothers and a Shop",
+   "titleAr": "أخين ومحل",
+   "canDo": "تحكي شراكة بين أخين في محل.",
+   "audio": "b1-d189-story.mp3",
+   "passage": "The two *brothers* have run the shop together for twenty-two years, and in that time they have had exactly one *quarrel* that anybody knows about.\n\nThe *elder* brother, Samir, does the buying and the accounts. He is careful, slow, and slightly suspicious of anything new. The younger, Hany, serves the customers, remembers their children, and once sold a fridge to a man who came in for a light bulb.\n\nThe quarrel was about a second shop. Hany wanted one. Samir said the numbers did not work. They did not speak for eleven days, which in a family business is a serious event, because everybody else has to choose a side without choosing a side.\n\nIn the end they did not *divide* the business and they did not open the second shop. They did something that sounds small and was not: they agreed that Hany could sell anything he wanted, as long as Samir saw the numbers first, and that Samir could refuse anything he wanted, as long as he explained why in front of the family.\n\nTwenty-two years later the rule still holds. Samir says the secret is that they never pretended to be the same person. Hany says the secret is that they *forgive* each other every Friday over lunch, whether or not there is anything to forgive.\n\nThere is *resentment* in every partnership, Hany told me, and it is not the enemy. The enemy is the version of it that nobody says out loud. \"When we shout, we know where we are,\" he said. \"It is the quiet that kills shops.\" I asked Samir the same question about the secret. He said, \"We divided the work and not the shop,\" and then he went to check the accounts, which is his way of ending a conversation he has already won.",
+   "vocab": [
+    {
+     "word": "brothers",
+     "mark": "brothers",
+     "ipa": "/ˈbrʌðəz/",
+     "def": "the sons of the same parents",
+     "audio": "b1-d189-w-brothers.mp3"
+    },
+    {
+     "word": "quarrel",
+     "mark": "quarrel",
+     "ipa": "/ˈkwɒrəl/",
+     "def": "an angry argument between people who know each other",
+     "audio": "b1-d189-w-quarrel.mp3"
+    },
+    {
+     "word": "elder",
+     "mark": "elder",
+     "ipa": "/ˈeldə(r)/",
+     "def": "the older of two people",
+     "audio": "b1-d189-w-elder.mp3"
+    },
+    {
+     "word": "divide",
+     "mark": "divide",
+     "ipa": "/dɪˈvaɪd/",
+     "def": "to separate into parts",
+     "audio": "b1-d189-w-divide.mp3"
+    },
+    {
+     "word": "forgive",
+     "mark": "forgive",
+     "ipa": "/fəˈɡɪv/",
+     "def": "to stop being angry about something someone did",
+     "audio": "b1-d189-w-forgive.mp3"
+    },
+    {
+     "word": "resentment",
+     "mark": "resentment",
+     "ipa": "/rɪˈzentmənt/",
+     "def": "a quiet angry feeling about unfair treatment",
+     "audio": "b1-d189-w-resentment.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long have the brothers run the shop?",
+     "options": [
+      "Twelve years",
+      "Twenty-two years",
+      "Thirty years",
+      "Eleven years"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was the quarrel about?",
+     "options": [
+      "A second shop",
+      "A fridge",
+      "The accounts",
+      "A customer"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How long did they not speak?",
+     "options": [
+      "Two days",
+      "A month",
+      "A year",
+      "Eleven days"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What rule did they agree?",
+     "options": [
+      "Samir decides everything",
+      "They open two shops",
+      "Hany can sell if Samir sees the numbers",
+      "They divide the business"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is \"resentment\"?",
+     "options": [
+      "An open argument",
+      "A quiet angry feeling about unfair treatment",
+      "A business agreement",
+      "A kind of forgiveness"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 304
+  },
+  {
+   "id": "b1-d190",
+   "day": 190,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "The Hour Between Work and Home",
+   "titleAr": "الساعة اللي بين الشغل والبيت",
+   "canDo": "تتكلم عن ساعة اليوم اللي بين الشغل والبيت.",
+   "audio": "b1-d190-story.mp3",
+   "passage": "There is an hour in my day that belongs to nobody. It is the hour between leaving the office and opening the door of my flat, and I have come to defend it like a small country.\n\nIn the office I am a person with a role. At home I am a person with a role. In between, on a bench near the bridge, I am nothing in particular, and the *transition* is the only part of the day that is mine.\n\nI used to spend that hour in the bus, and I arrived home tired and slightly angry, and my family received the anger without knowing where it came from. Now I get off one stop early and walk, and I sit for fifteen minutes in the *twilight* while the lights come on across the water.\n\nA friend says this is a waste of time. He goes home immediately, and he is proud of it, and he is also the man who shouts at his children about shoes. I do not say this to him, because it would sound like a judgement, and it is not. It is only an observation about *thresholds*. A person who crosses a *threshold* with no *pause* carries the office into the kitchen, and the kitchen does not deserve that.\n\nSo I *unwind* on a bench, with a paper cup and no phone. I *reflect* on the day for a few minutes, badly and without conclusions, and then I walk home. When I open the door, I am the man who lives there, and not the man who argued about a delivery at four o'clock. It cost me one stop and fifteen minutes. It is the cheapest thing I have ever bought. My wife noticed before I told her. She said I had stopped arriving with the office on my face.",
+   "vocab": [
+    {
+     "word": "transition",
+     "mark": "transition",
+     "ipa": "/trænˈzɪʃn/",
+     "def": "the change from one state to another",
+     "audio": "b1-d190-w-transition.mp3"
+    },
+    {
+     "word": "twilight",
+     "mark": "twilight",
+     "ipa": "/ˈtwaɪlaɪt/",
+     "def": "the light after sunset before night",
+     "audio": "b1-d190-w-twilight.mp3"
+    },
+    {
+     "word": "thresholds",
+     "mark": "thresholds",
+     "ipa": "/ˈθreʃhəʊldz/",
+     "def": "the entrances to places, or points of change",
+     "audio": "b1-d190-w-thresholds.mp3"
+    },
+    {
+     "word": "pause",
+     "mark": "pause",
+     "ipa": "/pɔːz/",
+     "def": "a short stop before continuing",
+     "audio": "b1-d190-w-pause.mp3"
+    },
+    {
+     "word": "unwind",
+     "mark": "unwind",
+     "ipa": "/ˌʌnˈwaɪnd/",
+     "def": "to relax after work or worry",
+     "audio": "b1-d190-w-unwind.mp3"
+    },
+    {
+     "word": "reflect",
+     "mark": "reflect",
+     "ipa": "/rɪˈflekt/",
+     "def": "to think carefully about something",
+     "audio": "b1-d190-w-reflect.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which hour does he defend?",
+     "options": [
+      "Between waking and work",
+      "After dinner",
+      "Between work and home",
+      "Before sleeping"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Where does he sit now?",
+     "options": [
+      "In the bus",
+      "On a bench near the bridge",
+      "At a café",
+      "In his car"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did he used to do?",
+     "options": [
+      "Go home directly by bus",
+      "Walk home",
+      "Sit in a park",
+      "Work late"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does he say about his friend?",
+     "options": [
+      "He is lazy",
+      "He is right",
+      "He has no family",
+      "He carries the office into the kitchen"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"unwind\" mean?",
+     "options": [
+      "To walk faster",
+      "To think about problems",
+      "To relax after work",
+      "To take the bus"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 307
   }
  ]
 }
