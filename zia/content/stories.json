@@ -22,7 +22,8 @@
   "batch-16-a2-d155-164",
   "batch-17-a2-d165-174",
   "batch-18-a2-d175-185",
-  "batch-19-b1-d186-190"
+  "batch-19-b1-d186-190",
+  "batch-20-b1-d191-195"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -21566,6 +21567,556 @@
     }
    ],
    "words": 307
+  },
+  {
+   "id": "b1-d191",
+   "day": 191,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "A Life in Receipts",
+   "titleAr": "حياة في فواتير",
+   "canDo": "تحكي حياة حد من خلال الفواتير اللي سايبها.",
+   "audio": "b1-d191-story.mp3",
+   "passage": "When my aunt died, we found a metal box under her bed with forty years of *receipts* in it. Not a few. An *archive*.\n\nHer daughter wanted to throw the whole thing away. I asked for one evening with it, and I have never stopped being glad that I asked.\n\nWe read a life, one small paper at a time. A receipt for a baby's cot in 1981. A receipt for a school uniform, then the same uniform in a bigger size, then no uniform at all. A receipt for a taxi at 3 a.m. in 1994, which nobody could explain, and which my mother looked at for a long time without saying anything.\n\nShe kept no diary and she wrote no letters. This was her diary, and it was not *clutter*, it was *evidence*. She was not a woman who talked about her feelings; she was a woman who kept proof.\n\nMy cousin wanted to *sift* the box for anything worth money and burn the rest. I asked her to wait, and we sat on the floor for three hours instead. The papers were *yellowed* and some of them were unreadable, and the numbers were small and stupid: sugar, string, a light bulb, a pair of socks.\n\nI took four of them: the cot, the taxi, a receipt for my first book, and one for a hospital visit in a year nobody talks about. They are in my drawer now. When people say she was a quiet woman, I think: quiet, yes, and careful. She kept the whole thing on paper, and she never once asked anybody to look at it. The box is still in my cupboard. I have not added to it, and I have not opened it twice, and I know exactly which four papers are in it and what each one proves.",
+   "vocab": [
+    {
+     "word": "receipts",
+     "mark": "receipts",
+     "ipa": "/rɪˈsiːts/",
+     "def": "the papers that prove you paid for things",
+     "audio": "b1-d191-w-receipts.mp3"
+    },
+    {
+     "word": "archive",
+     "mark": "archive",
+     "ipa": "/ˈɑːkaɪv/",
+     "def": "a collection of old records kept for the future",
+     "audio": "b1-d191-w-archive.mp3"
+    },
+    {
+     "word": "clutter",
+     "mark": "clutter",
+     "ipa": "/ˈklʌtə(r)/",
+     "def": "too many small things filling a space",
+     "audio": "b1-d191-w-clutter.mp3"
+    },
+    {
+     "word": "evidence",
+     "mark": "evidence",
+     "ipa": "/ˈevɪdəns/",
+     "def": "facts that show something is true",
+     "audio": "b1-d191-w-evidence.mp3"
+    },
+    {
+     "word": "sift",
+     "mark": "sift",
+     "ipa": "/sɪft/",
+     "def": "to look through things carefully to find what matters",
+     "audio": "b1-d191-w-sift.mp3"
+    },
+    {
+     "word": "yellowed",
+     "mark": "yellowed",
+     "ipa": "/ˈjeləʊd/",
+     "def": "turned yellow with age",
+     "audio": "b1-d191-w-yellowed.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What was in the box under the bed?",
+     "options": [
+      "Old letters",
+      "Photographs",
+      "Money",
+      "Forty years of receipts"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why did the daughter want to throw it away?",
+     "options": [
+      "It was wet",
+      "It belonged to somebody else",
+      "It looked like rubbish",
+      "It was empty"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the 1994 receipt show?",
+     "options": [
+      "A baby's cot",
+      "A taxi at 3 a.m.",
+      "A school uniform",
+      "A book"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the writer say the receipts were?",
+     "options": [
+      "Evidence, not clutter",
+      "Rubbish",
+      "A diary with words",
+      "A puzzle"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"sift\" mean?",
+     "options": [
+      "To burn papers",
+      "To keep a diary",
+      "To count money",
+      "To look through things carefully"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 305
+  },
+  {
+   "id": "b1-d192",
+   "day": 192,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "The Night Shift Nurse",
+   "titleAr": "ممرضة الوردية الليلية",
+   "audio": "b1-d192-story.mp3",
+   "canDo": "تتكلم عن شغل التمريض بالليل.",
+   "passage": "Hanan is a *nurse* on the night shift, and her working day begins when most people are finishing theirs. She starts at nine, and the *ward* at nine is a different country from the ward at nine in the morning.\n\nThe *patients* are asleep or pretending to be. The lights are low. There are three of them on her *rota* for thirty beds, and one doctor somewhere in the building.\n\n\"At night you do not treat,\" she says. \"You watch. You *monitor*. You decide which small thing is a big thing.\"\n\nShe showed me how: the *medication* trolley, the numbers written in a book, the sound of a breath from the last bed in the room. She can hear a change in a breath from the corridor. She says it is not a talent, it is eleven years.\n\nThe hard hour is four. Not three, not five: four, when the body is finished and the mind starts telling you that nobody would notice if you sat down. She does not sit down. She walks the ward with a torch she does not switch on.\n\nShe goes home at seven and sleeps until two in the afternoon, and the world she lives in is always slightly out of step with everybody else's. Her children have learned to be quiet at midday. Her husband makes dinner at ten at night. She says the strangest part is not the tiredness. It is that she has never once seen her street in the morning rush, and she has lived in it for nine years. I asked her if she would do it again. She said the night shift is the only place where she is completely sure she is needed, and then she laughed at herself for saying it. Eleven years of nights, and she still counts the beds twice before she leaves.",
+   "vocab": [
+    {
+     "word": "nurse",
+     "mark": "nurse",
+     "ipa": "/nɜːs/",
+     "def": "the person who cares for sick people",
+     "audio": "b1-d192-w-nurse.mp3"
+    },
+    {
+     "word": "ward",
+     "mark": "ward",
+     "ipa": "/wɔːd/",
+     "def": "the large room in a hospital with beds",
+     "audio": "b1-d192-w-ward.mp3"
+    },
+    {
+     "word": "patients",
+     "mark": "patients",
+     "ipa": "/ˈpeɪʃnts/",
+     "def": "the people being treated in a hospital",
+     "audio": "b1-d192-w-patients.mp3"
+    },
+    {
+     "word": "rota",
+     "mark": "rota",
+     "ipa": "/ˈrəʊtə/",
+     "def": "the list of who works when",
+     "audio": "b1-d192-w-rota.mp3"
+    },
+    {
+     "word": "medication",
+     "mark": "medication",
+     "ipa": "/ˌmedɪˈkeɪʃn/",
+     "def": "medicine given to a patient",
+     "audio": "b1-d192-w-medication.mp3"
+    },
+    {
+     "word": "monitor",
+     "mark": "monitor",
+     "ipa": "/ˈmɒnɪtə(r)/",
+     "def": "to watch something carefully over time",
+     "audio": "b1-d192-w-monitor.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When does her shift start?",
+     "options": [
+      "Nine at night",
+      "Seven",
+      "Eleven",
+      "Midnight"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How many nurses are on the rota for thirty beds?",
+     "options": [
+      "Two",
+      "Five",
+      "Thirty",
+      "Three"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does she say you do at night?",
+     "options": [
+      "You operate",
+      "You sleep in turns",
+      "You watch, not treat",
+      "You write reports"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is the hard hour?",
+     "options": [
+      "Three",
+      "Four",
+      "Five",
+      "Seven"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"monitor\" mean?",
+     "options": [
+      "To watch something carefully over time",
+      "To give medicine",
+      "To write a rota",
+      "To walk a ward"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 309
+  },
+  {
+   "id": "b1-d193",
+   "day": 193,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "What My Father Did at Six",
+   "titleAr": "بابا كان بيعمل إيه الساعة ستة",
+   "canDo": "توصف يوم أبوك وانت صغير.",
+   "audio": "b1-d193-story.mp3",
+   "passage": "My *father* came home at six every evening, and the house changed shape when he arrived.\n\nHe worked in a *workshop* that made doors and windows, and he came in with sawdust on his shoulders and a *toolbox* that he put down in exactly the same place, beside the door, every day. Then he washed, and then he sat in the same chair, and then he *hummed* something that was never a song.\n\nI used to think he did nothing. He did not talk much, he did not play with us in the way other fathers did, and he fell asleep in front of the television by nine.\n\nNow I know what he was doing. He was coming back from a place where he was a man with a job, and becoming a man with a house. The washing, the chair, the humming: it was a *handmade* transition, built by a man who had no words for it. He had no bench by a bridge. He had a *bicycle* in the corridor and ten minutes of water.\n\nHe is old now and he lives with us, and he still comes in at six, even though he has nowhere to come from. He puts his stick where the toolbox used to be. He washes. He sits. He hums the same nothing. The house changes shape, and I understand, too late to tell him, that he was not doing nothing at all: he was putting down one day and picking up another, and he did it every evening for thirty years. My mother said the same thing about her own father, and she said it in the same tone, which is how I know it is true and how I know it is not the whole truth. He never said he was tired, and he never said he was happy, and he was both, and the chair held him either way.",
+   "vocab": [
+    {
+     "word": "father",
+     "mark": "father",
+     "ipa": "/ˈfɑːðə(r)/",
+     "def": "a male parent",
+     "audio": "b1-d193-w-father.mp3"
+    },
+    {
+     "word": "workshop",
+     "mark": "workshop",
+     "ipa": "/ˈwɜːkʃɒp/",
+     "def": "a place where things are made or repaired",
+     "audio": "b1-d193-w-workshop.mp3"
+    },
+    {
+     "word": "toolbox",
+     "mark": "toolbox",
+     "ipa": "/ˈtuːlbɒks/",
+     "def": "the box where tools are kept",
+     "audio": "b1-d193-w-toolbox.mp3"
+    },
+    {
+     "word": "hummed",
+     "mark": "hummed",
+     "ipa": "/hʌmd/",
+     "def": "made a low sound with closed lips",
+     "audio": "b1-d193-w-hummed.mp3"
+    },
+    {
+     "word": "handmade",
+     "mark": "handmade",
+     "ipa": "/ˌhændˈmeɪd/",
+     "def": "made by hand, not by a machine",
+     "audio": "b1-d193-w-handmade.mp3"
+    },
+    {
+     "word": "bicycle",
+     "mark": "bicycle",
+     "ipa": "/ˈbaɪsɪkl/",
+     "def": "the two-wheeled thing you ride",
+     "audio": "b1-d193-w-bicycle.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When did his father come home?",
+     "options": [
+      "Five",
+      "Six",
+      "Seven",
+      "Eight"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where did he work?",
+     "options": [
+      "In a workshop for doors and windows",
+      "In a shop",
+      "In an office",
+      "In a factory"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did he do with the toolbox?",
+     "options": [
+      "Took it to his room",
+      "Left it outside",
+      "Gave it to his son",
+      "Put it beside the door"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the writer understand now?",
+     "options": [
+      "His father was lazy",
+      "His father hated the house",
+      "His father was moving from one role to another",
+      "His father was ill"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"hummed\" mean?",
+     "options": [
+      "Sang loudly",
+      "Made a low sound with closed lips",
+      "Spoke quickly",
+      "Whistled"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 319
+  },
+  {
+   "id": "b1-d194",
+   "day": 194,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "The Same Table Every Friday",
+   "titleAr": "نفس الترابيزة كل جمعة",
+   "audio": "b1-d194-story.mp3",
+   "canDo": "تتكلم عن عادة عيلة بتتكرر كل جمعة.",
+   "passage": "Every *Friday* at one o'clock, my grandmother's table is full, and it has been full since before I was born.\n\nIt is not a *feast*. It is rice, chicken, a vegetable, bread, and tea afterwards, and it has been the same food for forty years, and if you change it somebody will be upset. My *cousins* sit in the same seats they sat in as children, and the *siblings* argue about the same two subjects, and the youngest child is always sent to the shop for something forgotten.\n\nThe table is long and it does not fit in the room, so one end is in the corridor. Nobody has ever suggested a smaller table. Nobody has ever suggested a different day.\n\nI asked my grandmother once why Friday and not Saturday. She said, \"Because Friday is the day everybody is tired and nobody has an excuse.\" That is the whole theory of the *blessing*: it works because it is inconvenient enough to be real.\n\nTwo of my cousins live in another city now. They come once a month, and when they come the table is louder and the food is more, and my grandmother cries a little in the kitchen and then comes out and complains about the rice. When they do not come, their seats stay empty, and nobody sits in them, because an empty seat at that table is a kind of invitation, and everybody understands it without a word. My grandmother says the table will outlive her, and that one of us will have to take it, and that we will argue about who, and that the argument will be the point. I have started to arrive early, which is not like me, and I sit in my seat and wait for the rice, and I complain about the same two subjects, and nobody is surprised.",
+   "vocab": [
+    {
+     "word": "Friday",
+     "mark": "Friday",
+     "ipa": "/ˈfraɪdeɪ/",
+     "def": "the day of the week before Saturday",
+     "audio": "b1-d194-w-friday.mp3"
+    },
+    {
+     "word": "feast",
+     "mark": "feast",
+     "ipa": "/fiːst/",
+     "def": "a large special meal",
+     "audio": "b1-d194-w-feast.mp3"
+    },
+    {
+     "word": "cousins",
+     "mark": "cousins",
+     "ipa": "/ˈkʌznz/",
+     "def": "the children of your uncle or aunt",
+     "audio": "b1-d194-w-cousins.mp3"
+    },
+    {
+     "word": "siblings",
+     "mark": "siblings",
+     "ipa": "/ˈsɪblɪŋz/",
+     "def": "brothers and sisters",
+     "audio": "b1-d194-w-siblings.mp3"
+    },
+    {
+     "word": "blessing",
+     "mark": "blessing",
+     "ipa": "/ˈblesɪŋ/",
+     "def": "something good that you are grateful for",
+     "audio": "b1-d194-w-blessing.mp3"
+    },
+    {
+     "word": "inconvenient",
+     "mark": "inconvenient",
+     "ipa": "/ˌɪnkənˈviːniənt/",
+     "def": "causing difficulty or extra effort",
+     "audio": "b1-d194-w-inconvenient.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When is the family meal?",
+     "options": [
+      "Saturday at two",
+      "Friday at six",
+      "Friday at one",
+      "Sunday at noon"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does the grandmother say about Friday?",
+     "options": [
+      "It is the cheapest day",
+      "Everybody is tired and has no excuse",
+      "It is a holiday",
+      "The shops are closed"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why is the table long?",
+     "options": [
+      "It does not fit in the room",
+      "It is new",
+      "It came from a hotel",
+      "It is for the children"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why do empty seats stay empty?",
+     "options": [
+      "Nobody likes them",
+      "They are broken",
+      "The cousins sold them",
+      "They are a kind of invitation"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is an \"inconvenient\" thing?",
+     "options": [
+      "One that is very cheap",
+      "One that is very common",
+      "One that causes extra effort",
+      "One that is delicious"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 309
+  },
+  {
+   "id": "b1-d195",
+   "day": 195,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "A Quiet Man in a Loud Street",
+   "titleAr": "راجل هادي في شارع صاخب",
+   "canDo": "توصف حد هادي وسط دنيا صاخبة.",
+   "audio": "b1-d195-story.mp3",
+   "passage": "Mr Fouad sits outside his shop from nine in the morning until eight at night, and in eleven years I have heard him raise his voice once.\n\nThe street is not quiet. There are three workshops, a school, a man who sells gas cylinders and shouts the price, and a bus that stops with a sound like a door falling. In the middle of all of it, Fouad sits on a plastic chair, *withdrawn* from nothing and involved in everything.\n\nHe is an *observer*. He knows which child is late for school and which mother is worried about which son. He does not ask. He notices, and then, sometimes, he does something small: he keeps a boy's ball behind the counter for two days; he tells a woman that the bread came at seven today.\n\nHis *gesture* is the *eyebrow*. When something ridiculous happens in the street, Fouad raises one eyebrow about two millimetres, and that is his whole opinion. A man shouting about a parking space gets the eyebrow. A wedding gets the eyebrow. The day the water came up through the pavement, he raised the eyebrow and went to get a chair for the man who was going to have to fix it.\n\nHe is a good *listener*, which in that street is a rare profession. People stop to complain, and he lets them finish, and then he says one sentence, usually about the weather or the price of something, and somehow the complaint is over.\n\nI asked him once why he never shouts. He said, \"Everybody here is already shouting. If I shout too, nobody is listening to anybody.\" There was a little *mischief* in his face when he said it, as if he had been keeping that sentence for years and had finally found somebody who would not waste it.",
+   "vocab": [
+    {
+     "word": "withdrawn",
+     "mark": "withdrawn",
+     "ipa": "/wɪðˈdrɔːn/",
+     "def": "quiet and not wanting to join other people",
+     "audio": "b1-d195-w-withdrawn.mp3"
+    },
+    {
+     "word": "observer",
+     "mark": "observer",
+     "ipa": "/əbˈzɜːvə(r)/",
+     "def": "a person who watches others carefully",
+     "audio": "b1-d195-w-observer.mp3"
+    },
+    {
+     "word": "gesture",
+     "mark": "gesture",
+     "ipa": "/ˈdʒestʃə(r)/",
+     "def": "a movement that shows what you mean",
+     "audio": "b1-d195-w-gesture.mp3"
+    },
+    {
+     "word": "eyebrow",
+     "mark": "eyebrow",
+     "ipa": "/ˈaɪbraʊ/",
+     "def": "the line of hair above your eye",
+     "audio": "b1-d195-w-eyebrow.mp3"
+    },
+    {
+     "word": "listener",
+     "mark": "listener",
+     "ipa": "/ˈlɪsənə(r)/",
+     "def": "a person who listens well",
+     "audio": "b1-d195-w-listener.mp3"
+    },
+    {
+     "word": "mischief",
+     "mark": "mischief",
+     "ipa": "/ˈmɪstʃɪf/",
+     "def": "a playful wish to cause small trouble",
+     "audio": "b1-d195-w-mischief.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many times has Fouad raised his voice?",
+     "options": [
+      "Never",
+      "Twice",
+      "Every day",
+      "Once"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What is his usual opinion?",
+     "options": [
+      "A long speech",
+      "A joke",
+      "One raised eyebrow",
+      "Silence only"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did he do when the water came up through the pavement?",
+     "options": [
+      "Shouted at the municipality",
+      "Got a chair for the man who would fix it",
+      "Closed his shop",
+      "Called the police"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why does he not shout?",
+     "options": [
+      "Everybody already shouts, so nobody would listen",
+      "He is afraid",
+      "He is ill",
+      "He is not from the street"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is an \"observer\"?",
+     "options": [
+      "A person who talks a lot",
+      "A shop owner",
+      "A kind of gesture",
+      "A person who watches others carefully"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 304
   }
  ]
 }
