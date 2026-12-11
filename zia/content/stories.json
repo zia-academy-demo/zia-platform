@@ -13582,8 +13582,8 @@
       "title": "The Night Train to Aswan",
       "titleAr": "قطر الليل لأسوان",
       "canDo": "تحجز قطر ليلي وتسأل عن الأوضة والميعاد.",
-      "audio": "a2-d118-story.mp3",
-      "passage": "The *sleeper* train to Aswan *departs* at nine in the evening and arrives at six in the morning. I booked a *cabin* for one, which sounds grand and is actually a box with a *bunk* bed and a small window.\n\nThe *conductor* takes your ticket, looks at your name, and says, \"Dinner at eight, tea at six.\" He says it like a man who has said it forty thousand times, because he has.\n\nAt nine the train moves, and the city goes past the window like a film. I ate rice and chicken on a small table that folds into the wall, and then I lay down with the light off and the curtain open.\n\nI did not sleep well. The train stops and starts, and every *arrival* at a small station wakes you. But at five I opened my eyes and saw the desert, orange and cold, and I forgot the bad sleep completely.\n\nAt six the conductor knocked and gave me tea. \"Aswan,\" he said, as if I had not noticed. I had noticed. I had been watching the light since five.",
+      "audio": "a2-d118-story-rw45-us.mp3",
+      "passage": "The *sleeper* train to Aswan *departs* at nine in the evening and arrives at six in the morning. I booked a *cabin* for one, which sounds grand and is actually a box with a *bunk* bed and a small window.\n\nThe *conductor* takes your ticket, looks at your name, and says, \"Dinner at eight, tea at six.\" He says it like a man who has said it forty thousand times, because he has.\n\nAt nine the train moves, and the city goes past the window like a movie. I ate rice and chicken on a small table that folds into the wall, and then I lay down with the light off and the curtain open.\n\nI did not sleep well. The train stops and starts, and every *arrival* at a small station wakes you. But at five I opened my eyes and saw the desert, orange and cold, and I forgot the bad sleep completely.\n\nAt six the conductor knocked and gave me tea. \"Aswan,\" he said, as if I had not noticed. I had noticed. I had been watching the light since five.",
       "vocab": [
         {
           "word": "sleeper",
@@ -13617,7 +13617,7 @@
           "word": "conductor",
           "mark": "conductor",
           "ipa": "/kənˈdʌktər/",
-          "def": "the person in charge of a train carriage",
+          "def": "the person in charge of a train car",
           "audio": "a2-d118-w-conductor.mp3"
         },
         {
@@ -13912,8 +13912,8 @@
       "title": "Three Days in Istanbul",
       "titleAr": "تلات أيام في إسطنبول",
       "canDo": "تحكي رحلة قصيرة لمدينة تانية.",
-      "audio": "a2-d121-story.mp3",
-      "passage": "I had three days in Istanbul and a list of things I had to see. I saw two of them.\n\nOn the first day I went to a big *mosque* by the water. I took my shoes off at the door, put them in a plastic bag, and walked on a *carpet* that was older than my country. Outside, the call to prayer came from four directions at once.\n\nThe second day I went to the *bazaar*. It is a city inside a city: thousands of shops, and every man saying the same five words in four languages. I bought *spice* for my mother and a small *souvenir* for my son, and I paid too much for both.\n\nOn the third day it rained, so I took the *tram* to the end of the line and back, which cost almost nothing and showed me the real city: not the postcards, but kitchens, schools, and men carrying bread.\n\nI did not see the palace. My wife says I will have to go back, and I think she is right, but not for the palace.",
+      "audio": "a2-d121-story-rw45-us.mp3",
+      "passage": "I had three days in Istanbul and a list of things I had to see. I saw two of them.\n\nOn the first day I went to a big *mosque* by the water. I took my shoes off at the door, put them in a plastic bag, and walked on a *carpet* that was older than my country. Outside, the call to prayer came from four directions at once.\n\nThe second day I went to the *bazaar*. It is a city inside a city: thousands of shops, and every man saying the same five words in four languages. I bought *spice* for my mother and a small *souvenir* for my son, and I paid too much for both.\n\nOn the third day it rained, so I took the *streetcar* to the end of the line and back, which cost almost nothing and showed me the real city: not the postcards, but kitchens, schools, and men carrying bread.\n\nI did not see the palace. My wife says I will have to go back, and I think she is right, but not for the palace.",
       "vocab": [
         {
           "word": "mosque",
@@ -13951,11 +13951,11 @@
           "audio": "a2-d121-w-souvenir.mp3"
         },
         {
-          "word": "tram",
-          "mark": "tram",
-          "ipa": "/træm/",
+          "word": "streetcar",
+          "mark": "streetcar",
+          "ipa": "/ˈstriːtkɑːr/",
           "def": "an electric vehicle that runs on rails in a street",
-          "audio": "a2-d121-w-tram.mp3"
+          "audio": "a2-d121-w-streetcar-rw45-us.mp3"
         }
       ],
       "quiz": [
@@ -13975,7 +13975,7 @@
             "A plastic bag",
             "His hands",
             "A box",
-            "A cupboard"
+            "A cabinet"
           ],
           "answer": 0
         },
@@ -13983,14 +13983,14 @@
           "q": "What did he buy at the bazaar?",
           "options": [
             "A carpet",
-            "A tram ticket",
+            "A streetcar ticket",
             "Bread",
             "Spice and a souvenir"
           ],
           "answer": 3
         },
         {
-          "q": "Why did he take the tram?",
+          "q": "Why did he take the streetcar?",
           "options": [
             "It was cheap",
             "He was late",
@@ -14002,7 +14002,7 @@
         {
           "q": "In the story, what is a \"souvenir\"?",
           "options": [
-            "A kind of tram",
+            "A kind of streetcar",
             "A small thing to remember a place",
             "A market street",
             "A spice"
@@ -14132,8 +14132,8 @@
       "title": "A Road with No Signs",
       "titleAr": "طريق من غير لوحات",
       "canDo": "تسأل عن الطريق لما اللافتات مش واضحة.",
-      "audio": "a2-d123-story-us.mp3",
-      "passage": "We drove to the village at night, and after the last town the signposts stopped. The road went on, black and narrow, with nothing on the *roadside* except a *signpost* that somebody had turned the wrong way.\n\nAt the third *junction* my cousin stopped the car and said, \"Left or right?\"\n\n\"I do not know. There is no sign.\"\n\nWe waited. A man on a motorbike came past, and we asked him. He said, \"Straight, then the *fork* near the water *tower*, keep left.\" Then he said, \"Where are you from?\" and talked for ten minutes about his brother who lives in our city.\n\nWe found the *lane* to the village at midnight. It was not on the map. It was a road between two fields, and at the end of it there was a light.\n\nMy aunt opened the door and said, \"You are late.\" She was right. But there is no sign in the world that says which way to go at a junction at eleven o'clock at night, except a man on a motorbike, and a water tower nobody can see in the dark.",
+      "audio": "a2-d123-story-rw45-us.mp3",
+      "passage": "We drove to the village at night, and after the last town the signposts stopped. The road went on, black and narrow, with nothing on the *roadside* except a *signpost* that somebody had turned the wrong way.\n\nAt the third *junction* my cousin stopped the car and said, \"Left or right?\"\n\n\"I do not know. There is no sign.\"\n\nWe waited. A man on a motorcycle came past, and we asked him. He said, \"Straight, then the *fork* near the water *tower*, keep left.\" Then he said, \"Where are you from?\" and talked for ten minutes about his brother who lives in our city.\n\nWe found the *lane* to the village at midnight. It was not on the map. It was a road between two fields, and at the end of it there was a light.\n\nMy aunt opened the door and said, \"You are late.\" She was right. But there is no sign in the world that says which way to go at a junction at eleven o'clock at night, except a man on a motorcycle, and a water tower nobody can see in the dark.",
       "vocab": [
         {
           "word": "signpost",
@@ -14203,7 +14203,7 @@
           "q": "Who did they ask?",
           "options": [
             "A police car",
-            "A man on a motorbike",
+            "A man on a motorcycle",
             "A farmer",
             "Nobody"
           ],
@@ -14242,8 +14242,8 @@
       "title": "The Ferry at Sunrise",
       "titleAr": "المعدية وقت الشروق",
       "canDo": "تتعامل مع معاد وتشتري تذكرة.",
-      "audio": "a2-d124-story.mp3",
-      "passage": "The ferry leaves every two hours from a small *port* at the end of the road, and the first one goes at sunrise, which is the only one worth taking.\n\nI bought a ticket at a window and asked the man when *boarding* starts. \"Twenty minutes before,\" he said. \"And today, forty, because of the wind.\"\n\nI sat on a *pier* with a *rope* on the ground and watched the water turn from gray to orange. A woman beside me was eating seeds and talking to nobody in particular. When the boat came, she stood up, held my arm, and said, \"You are young. You carry the bag.\"\n\nThe boat takes cars, motorbikes, and one *vehicle* that was so old I could not name it. The sea was not rough, but a boy near the window was *seasick* for the whole half hour. His mother was not worried. She said, \"He is like this every time, and he still wants to come.\"\n\nOn the other side there is one street, two cafés, and a man selling fish from a table. I ate there at seven in the morning, and it was the best fish of my life, and I have no idea why.",
+      "audio": "a2-d124-story-rw45-us.mp3",
+      "passage": "The ferry leaves every two hours from a small *port* at the end of the road, and the first one goes at sunrise, which is the only one worth taking.\n\nI bought a ticket at a window and asked the man when *boarding* starts. \"Twenty minutes before,\" he said. \"And today, forty, because of the wind.\"\n\nI sat on a *pier* with a *rope* on the ground and watched the water turn from gray to orange. A woman beside me was eating seeds and talking to nobody in particular. When the boat came, she stood up, held my arm, and said, \"You are young. You carry the bag.\"\n\nThe boat takes cars, motorcycles, and one *vehicle* that was so old I could not name it. The sea was not rough, but a boy near the window was *seasick* for the whole half hour. His mother was not worried. She said, \"He is like this every time, and he still wants to come.\"\n\nOn the other side there is one street, two cafés, and a man selling fish from a table. I ate there at seven in the morning, and it was the best fish of my life, and I have no idea why.",
       "vocab": [
         {
           "word": "port",
@@ -21612,8 +21612,8 @@
       "title": "A Life in Receipts",
       "titleAr": "حياة في فواتير",
       "canDo": "تحكي حياة حد من خلال الفواتير اللي سايبها.",
-      "audio": "b1-d191-story-rw44-us.mp3",
-      "passage": "When my aunt died, we found a metal box under her bed with forty years of *receipts* in it. Not a few. An *archive*.\n\nHer daughter wanted to throw the whole thing away. I asked for one evening with it, and I have never stopped being glad that I asked.\n\nWe read a life, one small paper at a time. A receipt for a baby's crib in 1981. A receipt for a school uniform, then the same uniform in a bigger size, then no uniform at all. A receipt for a taxi at 3 a.m. in 1994, which nobody could explain, and which my mother looked at for a long time without saying anything.\n\nShe kept no diary and she wrote no letters. This was her diary, and it was not *clutter*, it was *evidence*. She was not a woman who talked about her feelings; she was a woman who kept proof.\n\nMy cousin wanted to *sift* the box for anything worth money and burn the rest. I asked her to wait, and we sat on the floor for three hours instead. The papers were *yellowed* and some of them were unreadable, and the numbers were small and stupid: sugar, string, a light bulb, a pair of socks.\n\nI took four of them: the cot, the taxi, a receipt for my first book, and one for a hospital visit in a year nobody talks about. They are in my drawer now. When people say she was a quiet woman, I think: quiet, yes, and careful. She kept the whole thing on paper, and she never once asked anybody to look at it. The box is still in my closet. I have not added to it, and I have not opened it twice, and I know exactly which four papers are in it and what each one proves.",
+      "audio": "b1-d191-story-rw45-us.mp3",
+      "passage": "When my aunt died, we found a metal box under her bed with forty years of *receipts* in it. Not a few. An *archive*.\n\nHer daughter wanted to throw the whole thing away. I asked for one evening with it, and I have never stopped being glad that I asked.\n\nWe read a life, one small paper at a time. A receipt for a baby's crib in 1981. A receipt for a school uniform, then the same uniform in a bigger size, then no uniform at all. A receipt for a taxi at 3 a.m. in 1994, which nobody could explain, and which my mother looked at for a long time without saying anything.\n\nShe kept no diary and she wrote no letters. This was her diary, and it was not *clutter*, it was *evidence*. She was not a woman who talked about her feelings; she was a woman who kept proof.\n\nMy cousin wanted to *sift* the box for anything worth money and burn the rest. I asked her to wait, and we sat on the floor for three hours instead. The papers were *yellowed* and some of them were unreadable, and the numbers were small and stupid: sugar, string, a light bulb, a pair of socks.\n\nI took four of them: the crib, the taxi, a receipt for my first book, and one for a hospital visit in a year nobody talks about. They are in my drawer now. When people say she was a quiet woman, I think: quiet, yes, and careful. She kept the whole thing on paper, and she never once asked anybody to look at it. The box is still in my closet. I have not added to it, and I have not opened it twice, and I know exactly which four papers are in it and what each one proves.",
       "vocab": [
         {
           "word": "receipts",
@@ -21693,7 +21693,7 @@
           "q": "What did the writer say the receipts were?",
           "options": [
             "Evidence, not clutter",
-            "Rubbish",
+            "Trash",
             "A diary with words",
             "A puzzle"
           ],
@@ -21780,7 +21780,7 @@
           "answer": 0
         },
         {
-          "q": "How many nurses are on the rota for thirty beds?",
+          "q": "How many nurses are on the roster for thirty beds?",
           "options": [
             "Two",
             "Five",
@@ -21814,7 +21814,7 @@
           "options": [
             "To watch something carefully over time",
             "To give medicine",
-            "To write a rota",
+            "To write a roster",
             "To walk a ward"
           ],
           "answer": 0
@@ -22052,8 +22052,8 @@
       "title": "A Quiet Man in a Loud Street",
       "titleAr": "راجل هادي في شارع صاخب",
       "canDo": "توصف حد هادي وسط دنيا صاخبة.",
-      "audio": "b1-d195-story.mp3",
-      "passage": "Mr Fouad sits outside his shop from nine in the morning until eight at night, and in eleven years I have heard him raise his voice once.\n\nThe street is not quiet. There are three workshops, a school, a man who sells gas cylinders and shouts the price, and a bus that stops with a sound like a door falling. In the middle of all of it, Fouad sits on a plastic chair, *withdrawn* from nothing and involved in everything.\n\nHe is an *observer*. He knows which child is late for school and which mother is worried about which son. He does not ask. He notices, and then, sometimes, he does something small: he keeps a boy's ball behind the counter for two days; he tells a woman that the bread came at seven today.\n\nHis *gesture* is the *eyebrow*. When something ridiculous happens in the street, Fouad raises one eyebrow about two millimetres, and that is his whole opinion. A man shouting about a parking space gets the eyebrow. A wedding gets the eyebrow. The day the water came up through the pavement, he raised the eyebrow and went to get a chair for the man who was going to have to fix it.\n\nHe is a good *listener*, which in that street is a rare profession. People stop to complain, and he lets them finish, and then he says one sentence, usually about the weather or the price of something, and somehow the complaint is over.\n\nI asked him once why he never shouts. He said, \"Everybody here is already shouting. If I shout too, nobody is listening to anybody.\" There was a little *mischief* in his face when he said it, as if he had been keeping that sentence for years and had finally found somebody who would not waste it.",
+      "audio": "b1-d195-story-rw45-us.mp3",
+      "passage": "Mr Fouad sits outside his shop from nine in the morning until eight at night, and in eleven years I have heard him raise his voice once.\n\nThe street is not quiet. There are three workshops, a school, a man who sells gas cylinders and shouts the price, and a bus that stops with a sound like a door falling. In the middle of all of it, Fouad sits on a plastic chair, *withdrawn* from nothing and involved in everything.\n\nHe is an *observer*. He knows which child is late for school and which mother is worried about which son. He does not ask. He notices, and then, sometimes, he does something small: he keeps a boy's ball behind the counter for two days; he tells a woman that the bread came at seven today.\n\nHis *gesture* is the *eyebrow*. When something ridiculous happens in the street, Fouad raises one eyebrow about two millimetres, and that is his whole opinion. A man shouting about a parking space gets the eyebrow. A wedding gets the eyebrow. The day the water came up through the sidewalk, he raised the eyebrow and went to get a chair for the man who was going to have to fix it.\n\nHe is a good *listener*, which in that street is a rare profession. People stop to complain, and he lets them finish, and then he says one sentence, usually about the weather or the price of something, and somehow the complaint is over.\n\nI asked him once why he never shouts. He said, \"Everybody here is already shouting. If I shout too, nobody is listening to anybody.\" There was a little *mischief* in his face when he said it, as if he had been keeping that sentence for years and had finally found somebody who would not waste it.",
       "vocab": [
         {
           "word": "withdrawn",
@@ -22120,7 +22120,7 @@
           "answer": 2
         },
         {
-          "q": "What did he do when the water came up through the pavement?",
+          "q": "What did he do when the water came up through the sidewalk?",
           "options": [
             "Shouted at the municipality",
             "Got a chair for the man who would fix it",
@@ -22162,8 +22162,8 @@
       "title": "The Day the Routine Broke",
       "titleAr": "اليوم اللي اتكسر فيه الروتين",
       "canDo": "تحكي اليوم اللي اتكسر فيه الروتين.",
-      "audio": "b1-d196-story-us.mp3",
-      "passage": "The day the routine broke, nothing dramatic happened. There was no *accident* and no news. The water simply stopped at six in the morning, and stayed stopped for thirty-one hours.\n\nOur building is old and it has one tank, and the tank needs a pump, and the pump needs electricity. When the water is *disrupted*, the whole sequence of the day falls apart in a way that nobody expects: no shower, no tea, no washing, no toilet that behaves like a toilet.\n\nBy nine the street was outside. Not in a panic, not in *chaos*: outside, in pajamas, with buckets, comparing notes. The man from the third floor, who has never said good morning to me in four years, offered me two liters from his own supply. A woman I did not know asked if my children had water to drink.\n\nThe day became *spontaneous* in a way that ordinary days are not. We cooked together in the courtyard on a gas ring. Somebody brought a radio loud as a siren, and somebody else brought bread. The children thought it was a holiday.\n\nMy wife said something that evening that I have thought about since: \"I know all these people's names now, and it took a *collapse* to learn them.\"\n\nAt one in the afternoon the next day the pump started, and the taps made that noise, and everybody clapped, actually clapped, in a building where nobody claps for anything. By six in the evening the street was empty again and the doors were closed. The routine came back, and it came back exactly as it was, and I have never been so glad and so sorry about the same thing. It was an *unplanned* day, and it was the most neighborly day of the year. I keep the two liters in a bottle in the cupboard now, and I know the name of the man who gave them to me.",
+      "audio": "b1-d196-story-rw45-us.mp3",
+      "passage": "The day the routine broke, nothing dramatic happened. There was no *accident* and no news. The water simply stopped at six in the morning, and stayed stopped for thirty-one hours.\n\nOur building is old and it has one tank, and the tank needs a pump, and the pump needs electricity. When the water is *disrupted*, the whole sequence of the day falls apart in a way that nobody expects: no shower, no tea, no laundry, no toilet that behaves like a toilet.\n\nBy nine the street was outside. Not in a panic, not in *chaos*: outside, in pajamas, with buckets, comparing notes. The man from the third floor, who has never said good morning to me in four years, offered me two liters from his own supply. A woman I did not know asked if my children had water to drink.\n\nThe day became *spontaneous* in a way that ordinary days are not. We cooked together in the courtyard on a gas ring. Somebody brought a radio loud as a siren, and somebody else brought bread. The children thought it was a holiday.\n\nMy wife said something that evening that I have thought about since: \"I know all these people's names now, and it took a *collapse* to learn them.\"\n\nAt one in the afternoon the next day the pump started, and the faucets made that noise, and everybody clapped, actually clapped, in a building where nobody claps for anything. By six in the evening the street was empty again and the doors were closed. The routine came back, and it came back exactly as it was, and I have never been so glad and so sorry about the same thing. It was an *unplanned* day, and it was the most neighborly day of the year. I keep the two liters in a bottle in the closet now, and I know the name of the man who gave them to me.",
       "vocab": [
         {
           "word": "disrupted",
@@ -22272,8 +22272,8 @@
       "title": "Tea, Sugar, and Silence",
       "titleAr": "شاي وسكر وسكوت",
       "canDo": "تتكلم عن عادات الشاي والسكوت في البيت.",
-      "audio": "b1-d197-story.mp3",
-      "passage": "In my parents' house, tea is not a drink. It is a pause in the day that everybody *accepts* without discussing it.\n\nThe *mug* is the same mug. The *biscuit* is the same biscuit, and there are exactly two, and they are not for the children. The *stir* is three times, always three, and then the spoon goes down on the saucer with a small sound that means the tea is ready and the conversation may begin, or may not.\n\nMy parents have been married for forty-one years and they can sit for an hour in that *comfort* without saying anything. As a boy I thought it was boring. I used to fill the *absent* silence with talk about school, football, anything, and my father would listen and say \"mm\", and my mother would say \"drink your tea\".\n\nNow I understand that the silence was the point. It was not empty; it was a room they had built together, and talking in it was optional. When my mother was in hospital for a week, my father made tea at the same time every afternoon, alone, and drank it in the same chair, and did not turn on the television. I asked him why he did it. He said, \"Because it is the time.\"\n\nI have my own house now, and my own tea, and my own three stirs. My children think I am strange. My wife has learned to sit in the silence with me, which took her two years, and which I consider the most romantic thing she has ever done. The silence was never empty. It was the room where two people who had run out of things to say discovered that they did not need to say anything. My mother still makes it at four, and she still does not ask if you want any, because in that house tea is not an offer.",
+      "audio": "b1-d197-story-rw45-us.mp3",
+      "passage": "In my parents' house, tea is not a drink. It is a pause in the day that everybody *accepts* without discussing it.\n\nThe *mug* is the same mug. The *cookie* is the same cookie, and there are exactly two, and they are not for the children. The *stir* is three times, always three, and then the spoon goes down on the saucer with a small sound that means the tea is ready and the conversation may begin, or may not.\n\nMy parents have been married for forty-one years and they can sit for an hour in that *comfort* without saying anything. As a boy I thought it was boring. I used to fill the *absent* silence with talk about school, soccer, anything, and my father would listen and say \"mm\", and my mother would say \"drink your tea\".\n\nNow I understand that the silence was the point. It was not empty; it was a room they had built together, and talking in it was optional. When my mother was in the hospital for a week, my father made tea at the same time every afternoon, alone, and drank it in the same chair, and did not turn on the television. I asked him why he did it. He said, \"Because it is the time.\"\n\nI have my own house now, and my own tea, and my own three stirs. My children think I am strange. My wife has learned to sit in the silence with me, which took her two years, and which I consider the most romantic thing she has ever done. The silence was never empty. It was the room where two people who had run out of things to say discovered that they did not need to say anything. My mother still makes it at four, and she still does not ask if you want any, because in that house tea is not an offer.",
       "vocab": [
         {
           "word": "accepts",
@@ -22290,11 +22290,11 @@
           "audio": "b1-d197-w-mug.mp3"
         },
         {
-          "word": "biscuit",
-          "mark": "biscuit",
-          "ipa": "/ˈbɪskɪt/",
-          "def": "a small hard sweet cake",
-          "audio": "b1-d197-w-biscuit.mp3"
+          "word": "cookie",
+          "mark": "cookie",
+          "ipa": "/ˈkʊki/",
+          "def": "a small sweet cake",
+          "audio": "b1-d197-w-cookie-rw45-us.mp3"
         },
         {
           "word": "stir",
@@ -22320,7 +22320,7 @@
       ],
       "quiz": [
         {
-          "q": "How many biscuits are there?",
+          "q": "How many cookies are there?",
           "options": [
             "Three",
             "Two",
@@ -22350,7 +22350,7 @@
           "answer": 3
         },
         {
-          "q": "What did his father do when his mother was in hospital?",
+          "q": "What did his father do when his mother was in the hospital?",
           "options": [
             "Stopped drinking tea",
             "Watched television",
@@ -22370,7 +22370,7 @@
           "answer": 1
         }
       ],
-      "words": 317
+      "words": 318
     },
     {
       "id": "b1-d198",
@@ -22382,8 +22382,8 @@
       "title": "The Man Who Knew Everyone's Name",
       "titleAr": "الراجل اللي كان عارف اسم كل واحد",
       "canDo": "تشرح إزاي حد بيعرف الناس كلهم.",
-      "audio": "b1-d198-story-us.mp3",
-      "passage": "Abu Tarek is the doorman of a building with ninety flats, and he knows the *names* of everybody in it, including the children, including the ones who moved in last month.\n\nIt is not a *genuine* memory trick. He will tell you himself that he is bad at numbers and worse at dates. What he has is *attention*: he looks at a face for two seconds longer than the rest of us do, and he asks one question, and he remembers the answer because he was actually listening.\n\nHis *nickname* system is his own invention. He does not *recall* a name by repeating it. He attaches it to a thing: Ahmed the third floor, whose mother makes the bread; the woman with the twins, who works nights; the boy whose *face* he sees at seven with a football under his arm. The name comes back through the thing.\n\nHe says people are lonely in a way that has nothing to do with being alone. Ninety flats, and half of them do not know the name of the person next door. \"I know everybody,\" he says, \"and it costs me nothing. Two seconds and one question.\"\n\nWhen my father died, Abu Tarek came to the funeral. He was not invited, and he had never met my father, and he stood at the back for an hour. Afterwards he said, \"Your father was the man who used to bring you the newspaper on Fridays.\" I had forgotten that. He had not. That is the whole of his method, and I have never managed to copy it. He knows my children's names, my wife's name, and the name of the man who used to bring the newspaper. I do not know his real name. Nobody does. He is Abu Tarek, and that is enough.",
+      "audio": "b1-d198-story-rw45-us.mp3",
+      "passage": "Abu Tarek is the doorman of a building with ninety apartments, and he knows the *names* of everybody in it, including the children, including the ones who moved in last month.\n\nIt is not a *genuine* memory trick. He will tell you himself that he is bad at numbers and worse at dates. What he has is *attention*: he looks at a face for two seconds longer than the rest of us do, and he asks one question, and he remembers the answer because he was actually listening.\n\nHis *nickname* system is his own invention. He does not *recall* a name by repeating it. He attaches it to a thing: Ahmed the third floor, whose mother makes the bread; the woman with the twins, who works nights; the boy whose *face* he sees at seven with a soccer ball under his arm. The name comes back through the thing.\n\nHe says people are lonely in a way that has nothing to do with being alone. Ninety apartments, and half of them do not know the name of the person next door. \"I know everybody,\" he says, \"and it costs me nothing. Two seconds and one question.\"\n\nWhen my father died, Abu Tarek came to the funeral. He was not invited, and he had never met my father, and he stood at the back for an hour. Afterwards he said, \"Your father was the man who used to bring you the newspaper on Fridays.\" I had forgotten that. He had not. That is the whole of his method, and I have never managed to copy it. He knows my children's names, my wife's name, and the name of the man who used to bring the newspaper. I do not know his real name. Nobody does. He is Abu Tarek, and that is enough.",
       "vocab": [
         {
           "word": "names",
@@ -22430,7 +22430,7 @@
       ],
       "quiz": [
         {
-          "q": "How many flats are in the building?",
+          "q": "How many apartments are in the building?",
           "options": [
             "Forty",
             "Sixty",
@@ -22480,7 +22480,7 @@
           "answer": 2
         }
       ],
-      "words": 301
+      "words": 302
     },
     {
       "id": "b1-d199",
@@ -22492,8 +22492,8 @@
       "title": "A Week Without Television",
       "titleAr": "أسبوع من غير تليفزيون",
       "canDo": "تحكي أسبوع من غير تليفزيون.",
-      "audio": "b1-d199-story.mp3",
-      "passage": "Our *television* broke on a Sunday, and I decided, in a moment of pride that I would later regret, that we would not repair it for one week.\n\nThe first evening was terrible. The *urge* to switch something on was so strong that I caught myself holding the remote and pointing it at a dead screen. My wife read the same page of a book four times. The children wandered around the flat like two small ghosts looking for a room that had been taken away.\n\nBy the third day something changed. The *boredom* became creative. My son found the *board game* that had been under his bed since Ramadan. My daughter asked her mother a question and then asked three more, and they talked for forty minutes, and I listened from the kitchen and did not interrupt.\n\nBy the fifth day we had a routine that did not involve a screen: dinner, then a walk, then homework, then twenty minutes of reading, then bed at a reasonable hour. It was quiet in a way that our flat has not been quiet since the children were small.\n\nOn the seventh day the repairman came. I paid him, and the television worked, and that evening we watched it for three hours, and it was fine, and I was a little sad. We did not *reconnect* as a family for ever; we reconnected for five days, which is five more than we had. The *imagination* is still there, under the bed, next to the board game, waiting for the next time something breaks. We still have the board game on the shelf, in the place where my son found it, and we play it on Fridays now, badly and with arguments. I am not going to break the television again. I am just going to remember that five days happened.",
+      "audio": "b1-d199-story-rw45-us.mp3",
+      "passage": "Our *television* broke on a Sunday, and I decided, in a moment of pride that I would later regret, that we would not repair it for one week.\n\nThe first evening was terrible. The *urge* to switch something on was so strong that I caught myself holding the remote and pointing it at a dead screen. My wife read the same page of a book four times. The children wandered around the apartment like two small ghosts looking for a room that had been taken away.\n\nBy the third day something changed. The *boredom* became creative. My son found the *board game* that had been under his bed since Ramadan. My daughter asked her mother a question and then asked three more, and they talked for forty minutes, and I listened from the kitchen and did not interrupt.\n\nBy the fifth day we had a routine that did not involve a screen: dinner, then a walk, then homework, then twenty minutes of reading, then bed at a reasonable hour. It was quiet in a way that our apartment has not been quiet since the children were small.\n\nOn the seventh day the repairman came. I paid him, and the television worked, and that evening we watched it for three hours, and it was fine, and I was a little sad. We did not *reconnect* as a family for ever; we reconnected for five days, which is five more than we had. The *imagination* is still there, under the bed, next to the board game, waiting for the next time something breaks. We still have the board game on the shelf, in the place where my son found it, and we play it on Fridays now, badly and with arguments. I am not going to break the television again. I am just going to remember that five days happened.",
       "vocab": [
         {
           "word": "television",
@@ -22565,7 +22565,7 @@
             "A book",
             "A board game",
             "The remote",
-            "A football"
+            "A soccer ball"
           ],
           "answer": 1
         },
@@ -22602,8 +22602,8 @@
       "title": "The Shape of an Ordinary Day",
       "titleAr": "شكل اليوم العادي",
       "canDo": "توصف شكل يوم عادي وتحلل مكوناته.",
-      "audio": "b1-d200-story.mp3",
-      "passage": "An *ordinary* day has a *shape*, and most of us never look at it, because we are inside it.\n\nTake a Tuesday. It begins at 6:10 and ends at 11:30, and in between there are *segments* that repeat so exactly that they have become invisible: the kettle, the shoes by the door, the same bus, the same corner, the same three hours of work before the first coffee, the same walk to the lift after lunch.\n\nWhen I started writing the day down, I was surprised by the *rhythm*. It is not flat. There is a peak between 9 and 11, when the mind is clear and the phone is quiet; a low at 3, which no coffee fixes; a second, gentler peak at 7 in the evening, when the house is full and nobody wants anything from me.\n\nIf you *analyze* it like that, you can change one thing without breaking the whole. I moved the difficult work to the 9 to 11 window and the boring work to 3, and my day got easier and nobody noticed, because the shape stayed the same from outside.\n\nThe *average* Tuesday is not memorable, and that is its job. Memory keeps the exceptions: the day the water stopped, the day the television broke, the day my father came home with a bicycle. The ordinary days are the paper the exceptions are written on, and without them there would be nothing to write on at all. I have written down forty ordinary Tuesdays. They are almost the same page, and they are the only record I have of a year that was not a crisis. An ordinary day is not a small thing. It is the thing everything else is measured against, and it deserves the same attention as the crisis, which it almost never gets from anybody, including me, and that is the small tragedy of a life.",
+      "audio": "b1-d200-story-rw45-us.mp3",
+      "passage": "An *ordinary* day has a *shape*, and most of us never look at it, because we are inside it.\n\nTake a Tuesday. It begins at 6:10 and ends at 11:30, and in between there are *segments* that repeat so exactly that they have become invisible: the kettle, the shoes by the door, the same bus, the same corner, the same three hours of work before the first coffee, the same walk to the elevator after lunch.\n\nWhen I started writing the day down, I was surprised by the *rhythm*. It is not flat. There is a peak between 9 and 11, when the mind is clear and the phone is quiet; a low at 3, which no coffee fixes; a second, gentler peak at 7 in the evening, when the house is full and nobody wants anything from me.\n\nIf you *analyze* it like that, you can change one thing without breaking the whole. I moved the difficult work to the 9 to 11 window and the boring work to 3, and my day got easier and nobody noticed, because the shape stayed the same from outside.\n\nThe *average* Tuesday is not memorable, and that is its job. Memory keeps the exceptions: the day the water stopped, the day the television broke, the day my father came home with a bicycle. The ordinary days are the paper the exceptions are written on, and without them there would be nothing to write on at all. I have written down forty ordinary Tuesdays. They are almost the same page, and they are the only record I have of a year that was not a crisis. An ordinary day is not a small thing. It is the thing everything else is measured against, and it deserves the same attention as the crisis, which it almost never gets from anybody, including me, and that is the small tragedy of a life.",
       "vocab": [
         {
           "word": "ordinary",
@@ -22932,8 +22932,8 @@
       "title": "The Man Who Missed the Boat",
       "titleAr": "الراجل اللي فاته المركب",
       "canDo": "تحكي موقف حد فاته القطر أو المركب.",
-      "audio": "b1-d203-story.mp3",
-      "passage": "He *missed* the boat by four minutes, and he *swore* he had been there on time, and then he looked at his own watch and stopped talking.\n\nIt was the last *sailing* of the day, and the next one was at six in the morning, and the island he was going to had one hotel and a wedding that started at eight. He stood at the gate with a bag and a face that everybody recognized, because everybody has been that man once.\n\nThe *tide* was the reason, or the excuse. The boat leaves when the water is deep enough, and it does not wait, and the man at the gate said the sentence he has said ten thousand times: \"The sea does not have a timetable, sir. It has a time.\"\n\nThe man sat down on a bench and did the thing that people do in that situation: he phoned somebody and blamed the traffic. Then he phoned again and apologized. Then he sat quietly for twenty minutes, which is the part of the process nobody talks about.\n\nI bought him a tea, because I was waiting for the same boat and I had nothing better to do. He told me it was his daughter's wedding and he had not seen her for three years. He said it *twice*, and the second time his voice was different.\n\nThe *lesson* is not \"arrive early\". He knows that. The lesson is that the sea is the one thing in his life that will not accept an explanation, and he needed a whole night on a bench to find out that it did not have to. At six in the morning the water came back and the boat left on time, and he was first in the queue, and he slept on the island for an hour before the wedding, and he was there when she walked in.",
+      "audio": "b1-d203-story-rw45-us.mp3",
+      "passage": "He *missed* the boat by four minutes, and he *swore* he had been there on time, and then he looked at his own watch and stopped talking.\n\nIt was the last *sailing* of the day, and the next one was at six in the morning, and the island he was going to had one hotel and a wedding that started at eight. He stood at the gate with a bag and a face that everybody recognized, because everybody has been that man once.\n\nThe *tide* was the reason, or the excuse. The boat leaves when the water is deep enough, and it does not wait, and the man at the gate said the sentence he has said ten thousand times: \"The sea does not have a schedule, sir. It has a time.\"\n\nThe man sat down on a bench and did the thing that people do in that situation: he phoned somebody and blamed the traffic. Then he phoned again and apologized. Then he sat quietly for twenty minutes, which is the part of the process nobody talks about.\n\nI bought him a tea, because I was waiting for the same boat and I had nothing better to do. He told me it was his daughter's wedding and he had not seen her for three years. He said it *twice*, and the second time his voice was different.\n\nThe *lesson* is not \"arrive early\". He knows that. The lesson is that the sea is the one thing in his life that will not accept an explanation, and he needed a whole night on a bench to find out that it did not have to. At six in the morning the water came back and the boat left on time, and he was first in line, and he slept on the island for an hour before the wedding, and he was there when she walked in.",
       "vocab": [
         {
           "word": "missed",
@@ -23013,7 +23013,7 @@
           "q": "Why was he traveling?",
           "options": [
             "His daughter's wedding",
-            "A holiday",
+            "A vacation",
             "Work",
             "A funeral"
           ],
@@ -23022,7 +23022,7 @@
         {
           "q": "In the story, what is the \"tide\"?",
           "options": [
-            "The boat timetable",
+            "The boat schedule",
             "A strong wind",
             "The depth of the harbor",
             "The rise and fall of the sea"
@@ -23030,7 +23030,7 @@
           "answer": 3
         }
       ],
-      "words": 316
+      "words": 315
     },
     {
       "id": "b1-d204",
@@ -23042,8 +23042,8 @@
       "title": "Seven Hours in a Waiting Room",
       "titleAr": "سبع ساعات في صالة انتظار",
       "canDo": "تتكلم عن ساعات انتظار في مكان عام.",
-      "audio": "b1-d204-story.mp3",
-      "passage": "The *waiting* room had forty seats, one *vending machine*, a screen with no sound, and a clock that was eleven minutes fast.\n\nI was there for seven hours, because of *delays* that were announced one hour at a time, which is the cruelest way to delay somebody. The *announcements* came in a calm voice that said \"we apologize for the inconvenience\" so often that the words stopped meaning anything and became a kind of music.\n\nBy the second hour people had started to talk to each other, which is what happens in waiting rooms. By the third hour we knew each other's destinations. By the fourth hour a man had shown us photographs of his grandchildren and a woman had explained, in detail, why she would never fly with that company again.\n\nThe *lounge* became a small society with rules. The seats near the plug were for phones, not for people. The *vending machine* was robbed of everything except two packets of crisps, and those were left because they were a flavor nobody wanted, and by the sixth hour even that flavor looked acceptable.\n\nI learned something about being *restless*: it does not help. The plane comes when it comes, and the seven hours pass either way, and the only difference is whether you spend them being angry at a clock that is eleven minutes fast. I read ninety pages of a book I had been carrying for a year. I would not have read it at home. That is not a defense of delays. It is only what happened. The book was about a man walking across a country, which is a slow thing, and I read it in the slowest room in the airport, and the two slow things suited each other. Seven hours is a long time, and I have had shorter holidays that I remember less.",
+      "audio": "b1-d204-story-rw45-us.mp3",
+      "passage": "The *waiting* room had forty seats, one *vending machine*, a screen with no sound, and a clock that was eleven minutes fast.\n\nI was there for seven hours, because of *delays* that were announced one hour at a time, which is the cruelest way to delay somebody. The *announcements* came in a calm voice that said \"we apologize for the inconvenience\" so often that the words stopped meaning anything and became a kind of music.\n\nBy the second hour people had started to talk to each other, which is what happens in waiting rooms. By the third hour we knew each other's destinations. By the fourth hour a man had shown us photographs of his grandchildren and a woman had explained, in detail, why she would never fly with that company again.\n\nThe *lounge* became a small society with rules. The seats near the plug were for phones, not for people. The *vending machine* was robbed of everything except two packets of chips, and those were left because they were a flavor nobody wanted, and by the sixth hour even that flavor looked acceptable.\n\nI learned something about being *restless*: it does not help. The plane comes when it comes, and the seven hours pass either way, and the only difference is whether you spend them being angry at a clock that is eleven minutes fast. I read ninety pages of a book I had been carrying for a year. I would not have read it at home. That is not a defense of delays. It is only what happened. The book was about a man walking across a country, which is a slow thing, and I read it in the slowest room in the airport, and the two slow things suited each other. Seven hours is a long time, and I have had shorter vacations that I remember less.",
       "vocab": [
         {
           "word": "waiting",
@@ -23123,7 +23123,7 @@
           "q": "What was left in the vending machine?",
           "options": [
             "Nothing",
-            "Two packets of crisps",
+            "Two packets of chips",
             "Water",
             "Chocolate"
           ],
@@ -23262,8 +23262,8 @@
       "title": "The Map That Was Wrong",
       "titleAr": "الخريطة اللي كانت غلط",
       "canDo": "تشرح إزاي خريطة غلط ضيّعتك.",
-      "audio": "b1-d206-story.mp3",
-      "passage": "The map I bought at the station was *outdated* by about four years, and in four years a town can lose a road and gain a ring road, which is exactly what had happened.\n\nThe shop sold it without a word, which I now understand was a kind of honesty. It was a nice map. It had a *legend* in three languages and a small *compass* in the corner, and the paper was good, and none of that helps when the street it shows you is now a building site.\n\nFor an hour I followed it. The map was not *misleading* in an obvious way; it was *misleading* in a quiet way, like a man who is wrong about one detail and confident about everything else. I walked a *grid* of streets that existed, and then I arrived at a place where the map said there should be a square, and there was a wall.\n\nI asked a boy. He looked at the map, laughed, and turned it upside down, and then he pointed. The square was behind me, two hundred meters, *unmarked* on the paper because it was new.\n\nWhat I learned is not \"buy a new map\". What I learned is that a map is an opinion about a town, written by somebody who was there once. The town has no obligation to agree with it. Since then I ask one person before I open the map, and the person has never once been wrong. I have kept that map, folded in a book, and I do not use it. It is a reminder that confidence is not the same as accuracy, and that a confident wrong map is worse than no map at all, because it takes away the one thing you need: the decision to ask.",
+      "audio": "b1-d206-story-rw45-us.mp3",
+      "passage": "The map I bought at the station was *outdated* by about four years, and in four years a town can lose a road and gain a beltway, which is exactly what had happened.\n\nThe shop sold it without a word, which I now understand was a kind of honesty. It was a nice map. It had a *legend* in three languages and a small *compass* in the corner, and the paper was good, and none of that helps when the street it shows you is now a building site.\n\nFor an hour I followed it. The map was not *misleading* in an obvious way; it was *misleading* in a quiet way, like a man who is wrong about one detail and confident about everything else. I walked a *grid* of streets that existed, and then I arrived at a place where the map said there should be a square, and there was a wall.\n\nI asked a boy. He looked at the map, laughed, and turned it upside down, and then he pointed. The square was behind me, two hundred meters, *unmarked* on the paper because it was new.\n\nWhat I learned is not \"buy a new map\". What I learned is that a map is an opinion about a town, written by somebody who was there once. The town has no obligation to agree with it. Since then I ask one person before I open the map, and the person has never once been wrong. I have kept that map, folded in a book, and I do not use it. It is a reminder that confidence is not the same as accuracy, and that a confident wrong map is worse than no map at all, because it takes away the one thing you need: the decision to ask.",
       "vocab": [
         {
           "word": "outdated",
@@ -23360,7 +23360,7 @@
           "answer": 2
         }
       ],
-      "words": 300
+      "words": 299
     },
     {
       "id": "b1-d207",
@@ -23372,8 +23372,8 @@
       "title": "Winter in a Coastal Town",
       "titleAr": "الشتا في مدينة على البحر",
       "canDo": "توصف مدينة ساحلية في الشتا.",
-      "audio": "b1-d207-story.mp3",
-      "passage": "In summer the *coastal* town has a population of forty thousand. In winter it has four thousand, and the difference is not only people. It is the volume of everything.\n\nThe *seafront* is a long line of closed cafés with chairs stacked inside the windows. The *promenade* is where the town walks in July; in January it belongs to three dogs and a man with a metal detector.\n\nWhen the *fog* comes in, which is often, you cannot see the water at all, and the town becomes a place with no sea, only the sound of it. People still say \"the sea is loud today\" and look at a white wall.\n\nA *gale* in February can close the road for two days. The waves come over the wall and leave stones on the pavement, and men from the municipality come with a small machine to put the stones back, and the sea takes them again in March. This is not a crisis. It is a *bleak* kind of maintenance, and the town has been doing it for a hundred years.\n\nThe strangest thing is that the people who stay are happy. They know each other. The baker knows what you want before you say it, and in winter the storm is a social event: everybody stands at the window of the café that stays open, watching the water and saying the same things.\n\nI asked a woman if she did not find it sad, all those empty chairs. She said, \"In summer I cannot hear myself think. In winter I have the town back.\" Then she went out into the wind, and the door slammed, and she did not look back, which is how people walk here in January. I have thought about her sentence for years. Most of us spend our lives looking for a place with more people in it. She had found a place where she could hear herself, and she was not going to apologize for it.",
+      "audio": "b1-d207-story-rw45-us.mp3",
+      "passage": "In summer the *coastal* town has a population of forty thousand. In winter it has four thousand, and the difference is not only people. It is the volume of everything.\n\nThe *seafront* is a long line of closed cafés with chairs stacked inside the windows. The *promenade* is where the town walks in July; in January it belongs to three dogs and a man with a metal detector.\n\nWhen the *fog* comes in, which is often, you cannot see the water at all, and the town becomes a place with no sea, only the sound of it. People still say \"the sea is loud today\" and look at a white wall.\n\nA *gale* in February can close the road for two days. The waves come over the wall and leave stones on the sidewalk, and men from the municipality come with a small machine to put the stones back, and the sea takes them again in March. This is not a crisis. It is a *bleak* kind of maintenance, and the town has been doing it for a hundred years.\n\nThe strangest thing is that the people who stay are happy. They know each other. The baker knows what you want before you say it, and in winter the storm is a social event: everybody stands at the window of the café that stays open, watching the water and saying the same things.\n\nI asked a woman if she did not find it sad, all those empty chairs. She said, \"In summer I cannot hear myself think. In winter I have the town back.\" Then she went out into the wind, and the door slammed, and she did not look back, which is how people walk here in January. I have thought about her sentence for years. Most of us spend our lives looking for a place with more people in it. She had found a place where she could hear herself, and she was not going to apologize for it.",
       "vocab": [
         {
           "word": "coastal",
