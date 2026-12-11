@@ -28160,7 +28160,7 @@
     {
      "q": "What was missing the first time?",
      "options": [
-      "A duplicate of his ID",
+      "A second copy of his ID",
       "A notarized lease",
       "The fee",
       "A photo"
@@ -39501,7 +39501,7 @@
     {
      "q": "Why was the insurance important?",
      "options": [
-      "It covered his wife and was worth about 9,000 a year",
+      "It covered his wife and was worth about 18,000 a year",
       "It was the cheapest part of the offer",
       "It replaced the salary",
       "It came with a phone"
@@ -39647,660 +39647,660 @@
    "day": 314,
    "level": "B2",
    "audience": "متقدم",
-   "theme": "الفلوس",
    "theme_key": "economics",
-   "title": "The Price of Water",
-   "titleAr": "سعر المياه",
-   "canDo": "تحلل سعر المياه كموضوع اقتصادي.",
-   "audio": "b2-d314-story.mp3",
-   "passage": "Water is the only thing in a city that everybody needs, that almost nobody can make, and that is priced as if it were free until the day it is not.\n\nThe *utility* charges a small amount per cubic meter and a large amount for being connected. That structure is deliberate: the connection fee is what pays for the network, and the network is the expensive part. The water itself is cheap. The pipes are not.\n\nThe first problem is *leakage*. In some cities a third of the water that enters the system does not reach a tap, and nobody steals most of it. It goes into the ground through pipes that were laid before the people who laid them were born. Fixing it requires digging up roads, and digging up roads requires a budget, and a budget requires a politician to explain why he is spending money on a hole in the ground that nobody can see.\n\nThe second problem is *consumption*. A household uses water for drinking, cooking, washing, and, in the summer, for a tank on the roof that is filled at night because the pressure is too low in the day. Nobody measures the tank. It is the reason a city can lose a fifth of its supply to evaporation and overflow and still have no idea where it went.\n\nThe third problem is the *irrigation* of the fields around the city, which is where most of the water actually goes, and which pays almost nothing for it, because food prices are political. That is the trade a country makes: cheap water for farmers keeps bread cheap in the city, and the *aquifer* pays for it slowly, and an aquifer does not send a bill.\n\n*Desalination* is the answer everybody mentions and nobody wants to pay for. It works. It is also the most expensive water there is, and the expense lands on the same families who are already paying for the tank and the pump and the bottled water they buy because the tap water tastes of the pipes.\n\nThere is one more number that decides everything, and it is not in any bill. It is the price of not having water for two days. A family buys bottles, a restaurant closes, a hospital uses its generator, and the total is enormous, and none of it appears in the utility's accounts. The reason cities do not fix their pipes is that the cost of failure is paid by households and the cost of repair is paid by the budget, and the two accounts never meet.\n\nThe price of water is not really about water. It is about who pays for the invisible parts: the pipe under the road, the water that never arrives, and the field outside the city. When those three are paid for honestly, the price goes up and the supply becomes reliable, and every city that has done it has discovered the same thing: people will pay for water that arrives. They will not pay for water that might.",
+   "title": "The Meter Under the Sink",
+   "titleAr": "العداد اللي تحت الحوض",
+   "canDo": "تقرا عداد المياه بنفسك، وتكتشف تسريب، وتطلب تعديل الفاتورة قبل آخر ميعاد.",
+   "audio": "b2-d314-story-rw8-us.mp3",
+   "passage": "Hana's water bill was ninety pounds every two months for four years. Then it was four hundred and eighty, and the paper said nothing except a number and a date: one line for clean water and one for *wastewater*, and both had doubled.\n\nHer first thought was to pay it and be done. Her second was that four hundred and eighty pounds of water had to go somewhere, and she had not seen it going anywhere.\n\nSo on Friday morning she went down to the *meter* room with a notebook and a phone. The *water pressure* in the kitchen had been weak for weeks, which she had blamed on the building. The meter was under the sink in the hallway, behind a panel that had been painted shut. She read the five black numbers, took a photo of the dial, and wrote the date and the time next to it. Then she went to work.\n\nWhen she came home, she read it again. In nine hours, with nobody in the apartment and no washing machine running, the meter had moved by sixty liters.\n\nThat is when she understood that the bill was not a mistake. It was a leak, and it had probably been running for weeks, under the floor, into the wall, or into the apartment below, where the neighbor had been complaining about a damp corner for a month.\n\nShe called the water company and asked for two things in the same phone call. First, a technician, at a time she could be at home. Second, the date of her *billing cycle* and the last date on which an *adjustment* could be requested for a leak, because she had heard that a leak found and reported is treated differently from a bill somebody simply does not pay.\n\nThe woman on the phone told her the *standing charge* was fixed and could not change, but the consumption part could be adjusted if a technician confirmed the leak in writing. She wrote the reference number on the same page as her meter readings.\n\nThe technician came on Monday, found a broken *valve* behind the wall, and replaced it in an hour. His report said: leak confirmed, estimated start of loss, thirty-four days. Hana sent a photo of that report, her two meter readings, the date and time written next to each one, and the reference number from her phone call, and asked for the adjustment in writing. She sent it to the address printed on the bill, not to a person's number, so that the request sat in the company's own system with a date on it.\n\nSix weeks later a new bill arrived: two hundred and ten pounds. Not zero, because she had used water, and not four hundred and eighty, because most of that water had gone into the wall.\n\nThe part that stays with her is not the money. It is that the whole case rested on two numbers she read herself, with the time written next to them, and a photo of a dial nobody could argue with.",
    "vocab": [
     {
-     "word": "utility",
-     "mark": "utility",
-     "ipa": "/juːˈtɪləti/",
-     "def": "a company that supplies water, gas or electricity",
-     "audio": "b2-d314-w-utility.mp3"
+     "word": "water pressure",
+     "mark": "water pressure",
+     "ipa": "/ˈwɔːtər ˈpreʃər/",
+     "def": "how strongly water comes out of the tap",
+     "audio": "b2-d314-w-water-pressure-rw8-us.mp3"
     },
     {
-     "word": "leakage",
-     "mark": "leakage",
-     "ipa": "/ˈliːkɪdʒ/",
-     "def": "water escaping from pipes",
-     "audio": "b2-d314-w-leakage.mp3"
+     "word": "billing cycle",
+     "mark": "billing cycle",
+     "ipa": "/ˈbɪlɪŋ ˈsaɪkl/",
+     "def": "the regular period a bill covers",
+     "audio": "b2-d314-w-billing-cycle-rw8-us.mp3"
     },
     {
-     "word": "consumption",
-     "mark": "consumption",
-     "ipa": "/kənˈsʌmpʃn/",
-     "def": "the amount that is used",
-     "audio": "b2-d314-w-consumption.mp3"
+     "word": "adjustment",
+     "mark": "adjustment",
+     "ipa": "/əˈdʒʌstmənt/",
+     "def": "a change to a bill to make it correct",
+     "audio": "b2-d314-w-adjustment-rw8-us.mp3"
     },
     {
-     "word": "irrigation",
-     "mark": "irrigation",
-     "ipa": "/ˌɪrɪˈɡeɪʃn/",
-     "def": "supplying water to fields to grow crops",
-     "audio": "b2-d314-w-irrigation.mp3"
+     "word": "standing charge",
+     "mark": "standing charge",
+     "ipa": "/ˈstændɪŋ tʃɑːrdʒ/",
+     "def": "a fixed amount you pay whatever you use",
+     "audio": "b2-d314-w-standing-charge-rw8-us.mp3"
     },
     {
-     "word": "aquifer",
-     "mark": "aquifer",
-     "ipa": "/ˈækwɪfə(r)/",
-     "def": "a layer of rock that holds underground water",
-     "audio": "b2-d314-w-aquifer.mp3"
+     "word": "valve",
+     "mark": "valve",
+     "ipa": "/vælv/",
+     "def": "a part that opens or closes the flow of water",
+     "audio": "b2-d314-w-valve-rw8-us.mp3"
     },
     {
-     "word": "desalination",
-     "mark": "desalination",
-     "ipa": "/ˌdiːsælɪˈneɪʃn/",
-     "def": "removing salt from sea water to make it drinkable",
-     "audio": "b2-d314-w-desalination.mp3"
+     "word": "wastewater",
+     "mark": "wastewater",
+     "ipa": "/ˈweɪstwɔːtər/",
+     "def": "used water that goes away through pipes",
+     "audio": "b2-d314-w-wastewater-rw8-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "What is the expensive part of water supply?",
+     "q": "What was the new water bill?",
      "options": [
-      "The water itself",
-      "The bills",
-      "The network of pipes",
-      "The meters"
-     ],
-     "answer": 2
-    },
-    {
-     "q": "Why does a city lose a third of its water?",
-     "options": [
-      "People stealing it",
-      "Leakage through old pipes",
-      "Evaporation from the sea",
-      "Bad meters"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "Why is nobody measuring the tank?",
-     "options": [
-      "It is filled at night when pressure is low",
-      "It is too small",
-      "It is illegal",
-      "It is shared"
+      "Four hundred and eighty pounds",
+      "Ninety pounds",
+      "Two hundred and ten pounds",
+      "Sixty pounds"
      ],
      "answer": 0
     },
     {
-     "q": "Why does irrigation pay almost nothing?",
+     "q": "What did the meter show after nine hours?",
      "options": [
-      "Farmers refuse to pay",
-      "The water is free",
-      "The state forbids it",
-      "Food prices are political"
+      "It had moved by sixty liters",
+      "It had not moved",
+      "It had moved by five hundred liters",
+      "It was broken"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "In the story, what does \"leakage\" mean?",
+     "q": "What did the technician find?",
      "options": [
-      "Water being stolen",
-      "Water being sold",
-      "Water escaping from pipes",
-      "Water being cleaned"
+      "A broken valve behind the wall",
+      "A wrong meter",
+      "A neighbor using her water",
+      "Nothing"
      ],
-     "answer": 2
+     "answer": 0
+    },
+    {
+     "q": "What could not be changed on the bill?",
+     "options": [
+      "The standing charge",
+      "The consumption",
+      "The date",
+      "The reference number"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does \"adjustment\" mean in the story?",
+     "options": [
+      "A change to a bill to make it correct",
+      "A new meter",
+      "A late payment",
+      "A fixed monthly fee"
+     ],
+     "answer": 0
     }
    ],
-   "words": 507
+   "words": 512,
+   "theme": "الفلوس"
   },
   {
    "id": "b2-d315",
    "day": 315,
    "level": "B2",
    "audience": "متقدم",
-   "theme": "الفلوس",
    "theme_key": "economics",
-   "title": "A City's Balance Sheet",
-   "titleAr": "ميزانية مدينة",
-   "canDo": "تتكلم عن ميزانية مدينة وبنودها.",
-   "audio": "b2-d315-story.mp3",
-   "passage": "A city has *revenue* and *expenditure* like a shop, and unlike a shop it can borrow for thirty years and call it a plan.\n\nThe revenue is boring and everybody knows it: property fees, business fees, a share of national taxes, parking, fines. The expenditure is where the politics lives. Roads, rubbish, schools, the fire service, the salaries of people who inspect restaurants. And one line that quietly eats the rest: the interest on what the city borrowed in 2009 to build a bridge that everybody now uses and nobody thinks about.\n\n*Borrowing* is not a sin. A *bond* is how a city builds a bridge that will last eighty years without asking today's taxpayers to pay for all of it. The trouble is that borrowing is easy and *prioritize* is hard, and a city that borrows for the bridge and then borrows for the fountain and then borrows for the stadium has not made a mistake in any single decision. It has made a mistake in the order.\n\n*Liabilities* are the part of the balance that nobody campaigns about. A city's real liabilities are not only the loans. They are the pension promises to its employees, the repairs it has postponed for a decade, and the pipes it has decided not to dig up. Those do not appear in the same place as the loans, and they are the reason a city can look healthy for twenty years and then, in one winter, discover that it cannot afford its own water.\n\nThe *expenditure* that gets cut first is always maintenance, because maintenance is the only spending whose success is invisible. A repaired bridge looks like a bridge. A bridge that was not repaired collapses, and by then everybody is available to explain that they had warned about it.\n\nThere is a version of this that fails, and it fails in a way that is worth knowing. A city borrows for a project that everybody can see, opens it with a ceremony, and then discovers that the yearly cost of running it is larger than the yearly cost of building it. A stadium is the classic example: beautiful, photographed, and expensive every single year for forty years. The loan is paid in twenty and the running cost never ends, and the second is the one that quietly removes a school from the following budget.\n\nI have watched one city do this properly, and the method was dull and unpopular. It published a list of every asset it owned, with the year each one would need replacing, and then it raised the water fee by a small amount every year for nine years. Nobody liked it. It was never in the newspaper. And in the tenth year that city was the only one in the region whose taps still worked in August, and no politician claimed the credit, because there was nothing to photograph.",
+   "title": "The Fridge on Twelve Payments",
+   "titleAr": "الثلاجة على اثنا عشر قسط",
+   "canDo": "تحسب السعر الكلي للتقسيط قبل ما توقع، وتفهم الغرامة وميعاد السداد بدري.",
+   "audio": "b2-d315-story-rw8-us.mp3",
+   "passage": "The fridge in Karim's apartment died on a Tuesday, and by Thursday he was standing in a shop looking at a white one with a price tag of twenty-four thousand pounds.\n\n\"I can do it on twelve payments,\" the salesman said. \"Only two thousand a month. Easy.\"\n\nKarim did the arithmetic in his head and did not like the answer. Twelve times two thousand is twenty-four thousand, which was the price on the tag, so the payments were free. That is not how shops stay open. So he asked the question the salesman had been hoping he would not ask: \"What is the total I will have paid at the end?\"\n\nThe answer came slowly. There was a *down payment* of four thousand, then twelve *monthly payments* of two thousand, so the total was twenty-eight thousand. The extra four thousand was not called interest. It was called an *administration fee*, which is a word that means the same thing and sounds like nothing.\n\n\"And if I am late one month?\" Karim asked.\n\n\"A *late fee* of one hundred and fifty pounds, and it goes on the next bill.\"\n\n\"What is the *contract term*? Twelve months from signing, or twelve months from delivery?\"\n\nThe salesman had to look at the paper. It was from signing, which mattered, because delivery was two weeks away: two weeks of paying for a fridge that was still in a warehouse.\n\nKarim wrote three numbers on the back of a receipt: total price if he paid cash, twenty-four thousand; total price on twelve payments, twenty-eight thousand; and the difference, four thousand. Then he asked one more question, the one that decides most of these contracts: \"If I want to *pay it off* early, in month six, do I pay the rest of the fees?\"\n\nThe answer was yes, all of them. The administration fee was charged at signing and did not shrink.\n\nHe bought the fridge on payments anyway, because he did not have twenty-four thousand in one piece and the old one had stopped keeping milk cold. But he bought it knowing the number: twenty-eight thousand, plus a hundred and fifty for every late month, and no reward for finishing early.\n\nHe paid it in eleven months, and every month he paid four days before the date, because a hundred and fifty pounds for being late is the worst kind of money to lose. The month he finished, he put the two thousand into an envelope for the next thing that would break, and he told his sister to ask three questions in any shop that says \"only so much a month\": what is the total, what is the late fee, and what happens if I pay it off early.",
    "vocab": [
     {
-     "word": "revenue",
-     "mark": "revenue",
-     "ipa": "/ˈrevənjuː/",
-     "def": "the money a government or business receives",
-     "audio": "b2-d315-w-revenue.mp3"
+     "word": "down payment",
+     "mark": "down payment",
+     "ipa": "/ˈdaʊn ˈpeɪmənt/",
+     "def": "the part you pay at the start",
+     "audio": "b2-d315-w-down-payment-rw8-us.mp3"
     },
     {
-     "word": "expenditure",
-     "mark": "expenditure",
-     "ipa": "/ɪkˈspendɪtʃə(r)/",
-     "def": "the money that is spent",
-     "audio": "b2-d315-w-expenditure.mp3"
+     "word": "monthly payment",
+     "mark": "monthly payments",
+     "ipa": "/ˈmʌnθli ˈpeɪmənts/",
+     "def": "the fixed amount you pay each month",
+     "audio": "b2-d315-w-monthly-payment-rw8-us.mp3"
     },
     {
-     "word": "borrowing",
-     "mark": "borrowing",
-     "ipa": "/ˈbɒrəʊɪŋ/",
-     "def": "taking money that must be paid back",
-     "audio": "b2-d315-w-borrowing.mp3"
+     "word": "administration fee",
+     "mark": "administration fee",
+     "ipa": "/ədˌmɪnɪˈstreɪʃn fiː/",
+     "def": "an extra charge for handling the paperwork",
+     "audio": "b2-d315-w-administration-fee-rw8-us.mp3"
     },
     {
-     "word": "bond",
-     "mark": "bond",
-     "ipa": "/bɒnd/",
-     "def": "a loan to a government that pays interest",
-     "audio": "b2-d315-w-bond.mp3"
+     "word": "late fee",
+     "mark": "late fee",
+     "ipa": "/leɪt fiː/",
+     "def": "an extra charge for paying after the date",
+     "audio": "b2-d315-w-late-fee-rw8-us.mp3"
     },
     {
-     "word": "prioritize",
-     "mark": "prioritize",
-     "ipa": "/praɪˈɒrətaɪz/",
-     "def": "to decide what is most important",
-     "audio": "b2-d315-w-prioritise.mp3"
+     "word": "contract term",
+     "mark": "contract term",
+     "ipa": "/ˈkɑːntrækt tɜːrm/",
+     "def": "the period the agreement covers",
+     "audio": "b2-d315-w-contract-term-rw8-us.mp3"
     },
     {
-     "word": "liabilities",
-     "mark": "liabilities",
-     "ipa": "/ˌlaɪəˈbɪlətiz/",
-     "def": "money that must be paid in the future",
-     "audio": "b2-d315-w-liabilities.mp3"
+     "word": "pay it off",
+     "mark": "pay it off",
+     "ipa": "/peɪ ɪt ɔːf/",
+     "def": "to finish paying all the money you owe",
+     "audio": "b2-d315-w-pay-it-off-rw8-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "What is the line that quietly eats the rest?",
+     "q": "What was the price on the tag?",
      "options": [
-      "Salaries",
-      "Rubbish collection",
-      "Schools",
-      "Interest on old borrowing"
-     ],
-     "answer": 3
-    },
-    {
-     "q": "Why is borrowing for a bridge not a sin?",
-     "options": [
-      "Interest is low",
-      "It creates jobs",
-      "The bridge will last eighty years",
-      "The state pays"
-     ],
-     "answer": 2
-    },
-    {
-     "q": "Which spending gets cut first?",
-     "options": [
-      "Schools",
-      "Maintenance",
-      "The fire service",
-      "Salaries"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "Why is maintenance cut first?",
-     "options": [
-      "Its success is invisible",
-      "It is not legally required",
-      "It is too expensive",
-      "Nobody uses it"
+      "Twenty-four thousand pounds",
+      "Twenty-eight thousand pounds",
+      "Two thousand pounds",
+      "Four thousand pounds"
      ],
      "answer": 0
     },
     {
-     "q": "In the story, what does \"expenditure\" mean?",
+     "q": "What was the real total on twelve payments?",
      "options": [
-      "The money received",
-      "A loan",
-      "A tax",
-      "The money that is spent"
+      "Twenty-eight thousand pounds",
+      "Twenty-four thousand pounds",
+      "Thirty thousand pounds",
+      "Twenty-six thousand pounds"
      ],
-     "answer": 3
+     "answer": 0
+    },
+    {
+     "q": "What was the late fee?",
+     "options": [
+      "One hundred and fifty pounds",
+      "Two thousand pounds",
+      "Four thousand pounds",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why did the contract term matter?",
+     "options": [
+      "It started at signing, not at delivery",
+      "It was only six months",
+      "It could be changed later",
+      "It included free delivery"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does \"pay it off\" mean?",
+     "options": [
+      "To finish paying all the money you owe",
+      "To pay one month early",
+      "To return the item",
+      "To add more months"
+     ],
+     "answer": 0
     }
    ],
-   "words": 482
+   "words": 455,
+   "theme": "الفلوس"
   },
   {
    "id": "b2-d316",
    "day": 316,
    "level": "B2",
    "audience": "متقدم",
-   "theme": "الفلوس",
-   "theme_key": "economics",
-   "title": "Rents, Wages and the Middle Class",
-   "titleAr": "الإيجار والأجر والطبقة الوسطى",
-   "canDo": "تناقش علاقة الإيجار بالأجر والطبقة الوسطى.",
-   "audio": "b2-d316-story.mp3",
-   "passage": "The middle class in this city is not defined by what it earns. It is defined by what it pays before it earns anything at all.\n\nA young family with two salaries and a rent has *disposable* income on paper and none in practice. The rent takes a third. The *childcare* takes another third, and the childcare is not a luxury; it is the reason both of them can work. What is left pays for transport, food, a phone, and the small emergencies that arrive every month with a different name.\n\nThe *middle* of the income distribution is where a country's stability lives, and it is the part that a *rentier* economy quietly eats. When the return on owning a flat is higher than the return on working, capital moves to flats, and the flats get more expensive, and the people who work in the city pay the difference. Nobody decides this. It is what happens when a tax system prefers property to wages, and it happens slowly, and it looks like success for ten years because the buildings go up.\n\nThe *class* that results is not the old middle class. It is a group of people who are well educated, well dressed, and unable to save, and who describe themselves as comfortable because the alternative is to describe themselves as stuck. They are the most *overpriced* consumers in the economy: they pay for the coffee, the school and the flat, and they cannot afford to stop paying for any of the three, which is exactly what makes them reliable.\n\nWhat breaks them is not a crisis. It is one rent increase and one nursery fee at the same time, in a month when the car needs a repair. After that they stop being the middle class and become the careful class, and the careful class does not spend, and the shops feel it first.\n\nThere is a second effect that nobody measures and everybody feels. When a city becomes expensive, the people who make it work stop living in it. The nurse, the teacher, the man who repairs the lifts: they move an hour out and commute, and the commute costs them two hours a day and costs the city a labor force that arrives tired. The middle class is not only the people who are struggling to stay. It is also the people who have already gone and are still counted as residents in the figures.\n\nThe fix is boring and nobody campaigns on it: build enough homes that rent stops rising faster than wages, and make childcare a public service instead of a private bill. Every country that did this has a middle class that saves. Every country that did not has a middle class that looks fine and is one repair away from a different life.",
+   "theme_key": "home",
+   "title": "The Rent Went Up in June",
+   "titleAr": "الإيجار زاد في يونيو",
+   "canDo": "تتفاوض على زيادة الإيجار بمقارنة الأسعار وميعاد الإخطار ومدة العقد.",
+   "audio": "b2-d316-story-rw8-us.mp3",
+   "passage": "In June, Dalia's landlord sent a message with three lines in it: the rent was going up by twenty percent from August, he hoped she understood, and the prices of everything had gone up, not just his.\n\nShe had lived in the apartment for five years and had never been late with a payment. Twenty percent meant an extra nine hundred pounds a month, which was not the end of the world, but it was a real number in a month that already had a school fee in it.\n\nHer first instinct was to argue about fairness. Her second instinct, the better one, was to find out what the apartment was actually worth.\n\nShe spent one evening doing three things. She looked at the listings for similar apartments in the same area, same size, same floor, and wrote down the asking prices. She asked two neighbors in the building what they paid, which in a building of eight apartments took one afternoon. And she read her own *lease term* again, which she had not done since the day she signed it.\n\nThe lease had two sentences she had forgotten. It said the landlord must give sixty days of *notice period* before any *rent increase*, and it said the agreement renewed automatically for one year unless either side said otherwise two months before the end, and it said nothing at all about *early termination*.\n\nHer message back was short and did not mention fairness once. She wrote that she had received the notice in June for August, which was less than sixty days, and asked whether he would accept a smaller increase with a longer agreement instead: eight percent, with the *market rate* for the area written into the reply, and a two-year *lease term* so that neither of them had to have this conversation again next summer.\n\nHe called her the same evening. He had bought the apartment with a loan and the payment had gone up, which she already suspected. They agreed on ten percent for two years, with the increase starting in September so that the notice period was respected, and with one line added by her: any repair over five hundred pounds is his, anything under is hers, so that nobody argues about a broken heater in January. She also asked for a *break clause*: if either of them wanted to stop after the first year, sixty days of notice and no penalty. He agreed, because he had never had a tenant who read the paper.\n\nShe signed the new paper in July. Then she did the thing she says she should have done five years earlier: she photographed every page of the lease, put the photos in a folder on her phone, and wrote the two dates that matter on the first page, the notice date and the renewal date.\n\n\"A landlord is not the enemy,\" she told me. \"He is a person with a number in his head. If you come with a number and a paper, you are not begging. You are negotiating with a paper in your hand.\"",
    "vocab": [
     {
-     "word": "disposable",
-     "mark": "disposable",
-     "ipa": "/dɪˈspəʊzəbl/",
-     "def": "money left to spend after essential bills",
-     "audio": "b2-d316-w-disposable.mp3"
+     "word": "rent increase",
+     "mark": "rent increase",
+     "ipa": "/rent ˈɪnkriːs/",
+     "def": "a rise in the money you pay to live somewhere",
+     "audio": "b2-d316-w-rent-increase-rw8-us.mp3"
     },
     {
-     "word": "childcare",
-     "mark": "childcare",
-     "ipa": "/ˈtʃaɪldkeə(r)/",
-     "def": "care for children while parents work",
-     "audio": "b2-d316-w-childcare.mp3"
+     "word": "notice period",
+     "mark": "notice period",
+     "ipa": "/ˈnoʊtɪs ˈpɪriəd/",
+     "def": "the time someone must tell you before a change",
+     "audio": "b2-d316-w-notice-period-rw8-us.mp3"
     },
     {
-     "word": "middle",
-     "mark": "middle",
-     "ipa": "/ˈmɪdl/",
-     "def": "the central part of a range",
-     "audio": "b2-d316-w-middle.mp3"
+     "word": "lease term",
+     "mark": "lease term",
+     "ipa": "/liːs tɜːrm/",
+     "def": "how long the rental agreement lasts",
+     "audio": "b2-d316-w-lease-term-rw8-us.mp3"
     },
     {
-     "word": "rentier",
-     "mark": "rentier",
-     "ipa": "/ˈrɒntieɪ/",
-     "def": "a system where income comes from owning property",
-     "audio": "b2-d316-w-rentier.mp3"
+     "word": "market rate",
+     "mark": "market rate",
+     "ipa": "/ˈmɑːrkɪt reɪt/",
+     "def": "the usual price others pay for the same thing",
+     "audio": "b2-d316-w-market-rate-rw8-us.mp3"
     },
     {
-     "word": "class",
-     "mark": "class",
-     "ipa": "/klɑːs/",
-     "def": "a group of people with the same social position",
-     "audio": "b2-d316-w-class.mp3"
+     "word": "early termination",
+     "mark": "early termination",
+     "ipa": "/ˌɜːrli ˌtɜːrmɪˈneɪʃn/",
+     "def": "ending an agreement before its end date",
+     "audio": "b2-d316-w-early-termination-rw8-us.mp3"
     },
     {
-     "word": "overpriced",
-     "mark": "overpriced",
-     "ipa": "/ˌəʊvəˈpraɪst/",
-     "def": "costing more than it should",
-     "audio": "b2-d316-w-overpriced.mp3"
+     "word": "break clause",
+     "mark": "break clause",
+     "ipa": "/breɪk klɔːz/",
+     "def": "a rule that lets either side end the agreement early",
+     "audio": "b2-d316-w-break-clause-rw8-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "How much of the income does the rent take?",
+     "q": "How much was the rent going up?",
      "options": [
-      "A third",
-      "Half",
-      "A fifth",
-      "Two thirds"
+      "Twenty percent",
+      "Eight percent",
+      "Ten percent",
+      "Sixty percent"
      ],
      "answer": 0
     },
     {
-     "q": "Why is childcare not a luxury?",
+     "q": "What did the lease say about notice?",
      "options": [
-      "It is cheap",
-      "The state requires it",
-      "Children need it",
-      "It is the reason both parents can work"
+      "Sixty days before any increase",
+      "Two weeks",
+      "Nothing",
+      "One year"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "What happens when property earns more than work?",
+     "q": "What did she offer instead?",
      "options": [
-      "Wages rise",
-      "People stop working",
-      "Capital moves to flats and rents rise",
-      "Building stops"
+      "Eight percent for a two-year term",
+      "Twenty percent for one year",
+      "Nothing at all",
+      "A new apartment"
      ],
-     "answer": 2
+     "answer": 0
     },
     {
-     "q": "What breaks the middle class?",
+     "q": "What did they finally agree?",
      "options": [
-      "A stock market crash",
-      "One rent increase and one nursery fee at the same time",
-      "A new tax",
-      "A bad holiday"
+      "Ten percent for two years, starting in September",
+      "Twenty percent from August",
+      "Eight percent for one year",
+      "No increase"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
-     "q": "In the story, what does \"disposable\" mean?",
+     "q": "What does \"market rate\" mean here?",
      "options": [
-      "Money left after essential bills",
-      "Money saved for years",
-      "Money borrowed",
-      "Money paid in tax"
+      "The usual price others pay for a similar flat",
+      "The price the landlord wants",
+      "The price five years ago",
+      "The bank's interest"
      ],
      "answer": 0
     }
    ],
-   "words": 470
+   "words": 515,
+   "theme": "السكن والجيران"
   },
   {
    "id": "b2-d317",
    "day": 317,
    "level": "B2",
    "audience": "متقدم",
-   "theme": "الفلوس",
-   "theme_key": "economics",
-   "title": "The Economics of a Wedding",
-   "titleAr": "اقتصاديات الفرح",
-   "canDo": "تحسب اقتصاديات فرح مصري.",
-   "audio": "b2-d317-story.mp3",
-   "passage": "A wedding in this country is a financial instrument disguised as a party, and everybody involved knows it and nobody says it out loud.\n\nThe *engagement* is the first transaction. There is a *dowry* discussion, which is really a negotiation about what the two families can afford to be seen spending, and the number is not the price of a woman; it is the price of a reputation, paid by people who will talk about it for twenty years. Families that cannot afford it borrow, because the alternative is a smaller party and a sentence that follows the bride for a decade.\n\nThe *banquet* is where the money disappears in a way that is almost beautiful. A *ceremony* that lasts four hours costs more than a year of rent, and the cost is per head, and the head count is a political decision. Nobody dares cut the list, because every name on it is a relationship that will be tested later.\n\n*Jewelry* is the only part of the spending that survives, and it survives as an asset rather than a decoration. It is bought at a premium and sold at a discount, and every family knows the discount, and they buy it anyway, because gold is the one form of savings that can be shown to guests.\n\nThe *luxury* is not the point and it is not a mistake either. It is a language. A family that spends quietly is read as a family that has something to hide, and a family that spends loudly is read as a family that has arrived. Both readings are wrong and both readings are real, and the party is where the reading happens.\n\nThere is one more cost that nobody puts on a list, and it is the year that follows. A wedding is followed by a flat that must be furnished, and the furnishing is paid for by the same two families who have just finished paying for the party, and the money is borrowed again, and the borrowing is the beginning of the marriage. I have watched two couples start their life together with a debt that neither of them chose and both of them inherited, and the debt was not the fault of either of them; it was the receipt for a party that their mothers are still proud of.\n\nWhat makes the whole thing work is that it is a transfer, not a loss. The guests bring cash, and the cash roughly pays for the food, and the food is the reason the guests came. It is a system of mutual insurance dressed as celebration, and it functions as long as everybody plays. When one family decides to be sensible and hold a small wedding, they discover that the system does not have a category for them, and the money they saved is spent, over ten years, in explanations.",
+   "theme_key": "home",
+   "title": "Two Families, One Wedding",
+   "titleAr": "عيلتين وفرح واحد",
+   "canDo": "تحدد سقف ميزانية الفرح مع العيلتين وتفهم العربون اللي مش بيرجع وإلغاء الحجز.",
+   "audio": "b2-d317-story-rw8-us.mp3",
+   "passage": "The wedding was set for the end of September, and by the middle of June the two families had already agreed on everything except the number: the hall, the band, the gold, the photographer and the color of the invitations were all settled, in four long meetings that ended without anybody saying the total out loud.\n\nMariam and Hassan wanted a small wedding: one hall, a hundred and twenty guests, a band, and dinner. Mariam's mother wanted three hundred guests, because her family alone was a hundred and forty and you cannot invite half a family. Hassan's father wanted the same hall his brother had used, which was the most expensive in the city and sat four hundred people comfortably and a hundred and twenty sadly.\n\nFor two weeks, every conversation ended the same way. Somebody said a number, somebody else said \"but people will talk,\" and nothing was decided.\n\nThen Hassan did something simple. He took a sheet of paper and wrote the *budget cap* at the top: the total amount the two families could spend without borrowing, which was three hundred thousand pounds. Under it he drew a table with four columns: the hall, the food *per head*, the band, and everything else.\n\nWith the numbers in front of them, the argument changed shape. The expensive hall alone, with dinner for three hundred, came to two hundred and ten thousand, which left ninety thousand for the dress, the photographer, the band, and the gold. It could be done, but only by borrowing, and Hassan's father had said from the beginning that he would not borrow for a party.\n\nSo they made three decisions in one evening, and each of them was easier than the argument had been. The *guest list* would be built from the bottom: each family wrote the names of the people they could not imagine the day without, and the number that came out was a hundred and eighty-six. The hall was the second-best one, which sat two hundred and cost half. And the food was chosen per head at a fixed price, with the caterer's *cancellation policy* read out loud before anybody signed anything.\n\nThat reading mattered. The *caterer* wanted a *non-refundable* deposit of forty thousand pounds, and the hall wanted thirty percent at booking. If the date moved, both kept the money. Hassan wrote the two dates on the same sheet: the last day to change the number of guests, and the last day to cancel without losing the deposit.\n\nThe wedding cost two hundred and seventy thousand pounds, including the gold. Nobody borrowed. Mariam's mother got her hundred and eighty-six guests, and the hall looked full, which is the only thing she had ever really wanted.",
    "vocab": [
     {
-     "word": "engagement",
-     "mark": "engagement",
-     "ipa": "/ɪnˈɡeɪdʒmənt/",
-     "def": "a formal agreement to marry",
-     "audio": "b2-d317-w-engagement.mp3"
+     "word": "budget cap",
+     "mark": "budget cap",
+     "ipa": "/ˈbʌdʒɪt kæp/",
+     "def": "the most you allow yourself to spend",
+     "audio": "b2-d317-w-budget-cap-rw8-us.mp3"
     },
     {
-     "word": "dowry",
-     "mark": "dowry",
-     "ipa": "/ˈdaʊəri/",
-     "def": "money or goods given with a bride",
-     "audio": "b2-d317-w-dowry.mp3"
+     "word": "per head",
+     "mark": "per head",
+     "ipa": "/pər hed/",
+     "def": "for each person",
+     "audio": "b2-d317-w-per-head-rw8-us.mp3"
     },
     {
-     "word": "banquet",
-     "mark": "banquet",
-     "ipa": "/ˈbæŋkwɪt/",
-     "def": "a large formal meal for many guests",
-     "audio": "b2-d317-w-banquet.mp3"
+     "word": "guest list",
+     "mark": "guest list",
+     "ipa": "/ɡest lɪst/",
+     "def": "the names of the people you invite",
+     "audio": "b2-d317-w-guest-list-rw8-us.mp3"
     },
     {
-     "word": "ceremony",
-     "mark": "ceremony",
-     "ipa": "/ˈserəməni/",
-     "def": "a formal event with a set order",
-     "audio": "b2-d317-w-ceremony.mp3"
+     "word": "cancellation policy",
+     "mark": "cancellation policy",
+     "ipa": "/ˌkænsəˈleɪʃn ˈpɑːləsi/",
+     "def": "the rules about what happens if you cancel",
+     "audio": "b2-d317-w-cancellation-policy-rw8-us.mp3"
     },
     {
-     "word": "jewelry",
-     "mark": "jewelry",
-     "ipa": "/ˈdʒuːəlri/",
-     "def": "rings, necklaces and other ornaments",
-     "audio": "b2-d317-w-jewellery.mp3"
+     "word": "non-refundable",
+     "mark": "non-refundable",
+     "ipa": "/ˌnɑːn rɪˈfʌndəbl/",
+     "def": "not given back if you change your mind",
+     "audio": "b2-d317-w-non-refundable-rw8-us.mp3"
     },
     {
-     "word": "luxury",
-     "mark": "luxury",
-     "ipa": "/ˈlʌkʃəri/",
-     "def": "something expensive that is not necessary",
-     "audio": "b2-d317-w-luxury.mp3"
+     "word": "caterer",
+     "mark": "caterer",
+     "ipa": "/ˈkeɪtərər/",
+     "def": "the person or company that makes the food",
+     "audio": "b2-d317-w-caterer-rw8-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "What does the writer call a wedding?",
+     "q": "What was the budget cap?",
      "options": [
-      "A family duty",
-      "A financial instrument disguised as a party",
-      "A religious ceremony",
-      "A waste of money"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "What is the dowry discussion really about?",
-     "options": [
-      "What the families can afford to be seen spending",
-      "The price of a woman",
-      "The size of the flat",
-      "The guest list"
+      "Three hundred thousand pounds",
+      "Two hundred and ten thousand pounds",
+      "Two hundred and seventy thousand pounds",
+      "Ninety thousand pounds"
      ],
      "answer": 0
     },
     {
-     "q": "Which spending survives as an asset?",
+     "q": "Why was the expensive hall impossible?",
      "options": [
-      "The banquet",
-      "The dress",
-      "The band",
-      "The jewelry"
+      "It would have needed borrowing",
+      "It was already booked",
+      "It was too small",
+      "It had no parking"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "What happens to a family that holds a small wedding?",
+     "q": "How many names came out of the bottom-up list?",
      "options": [
-      "They save a lot of money",
-      "They are admired",
-      "They spend the savings on explanations for ten years",
-      "They are invited less"
+      "A hundred and eighty-six",
+      "Three hundred",
+      "A hundred and twenty",
+      "Four hundred"
      ],
-     "answer": 2
+     "answer": 0
     },
     {
-     "q": "In the story, what does \"banquet\" mean?",
+     "q": "What did they read before signing with the caterer?",
      "options": [
-      "A wedding dress",
-      "A large formal meal for many guests",
-      "A cash gift",
-      "A dance"
+      "The cancellation policy",
+      "The menu",
+      "The reviews",
+      "The band's contract"
      ],
-     "answer": 1
+     "answer": 0
+    },
+    {
+     "q": "What does \"non-refundable\" mean?",
+     "options": [
+      "Not given back if you change your mind",
+      "Paid in two parts",
+      "Returned after the wedding",
+      "Free of charge"
+     ],
+     "answer": 0
     }
    ],
-   "words": 480
+   "words": 454,
+   "theme": "السكن والجيران"
   },
   {
    "id": "b2-d318",
    "day": 318,
    "level": "B2",
    "audience": "متقدم",
-   "theme": "الفلوس",
    "theme_key": "economics",
-   "title": "What a Market Knows",
-   "titleAr": "السوق بيعرف إيه",
-   "canDo": "تشرح إيه اللي السوق بيعرفه.",
-   "audio": "b2-d318-story.mp3",
-   "passage": "A market is a machine for collecting information that no single person has, and it does this without anybody being in charge.\n\nThe price is the message. When the price of tomatoes rises in the morning, it is not because somebody decided. It is because forty *traders* arrived with less than they expected, and the ones who arrived with more held back, and the *bid* went up, and the whole street learned in ten minutes what it would have taken a ministry three weeks to publish.\n\nThis is the strongest argument for markets and it is not about efficiency. It is about knowledge. A planner would have to ask every farmer what he harvested, and every farmer has a reason to lie, and the price does not require anybody to tell the truth. It requires only that they act on what they know.\n\n*Insider* information is the exception that proves the rule, and it is illegal for exactly this reason. A man who knows that a company will announce bad news tomorrow can sell today, and he is not producing information, he is stealing it from the future. The market is supposed to discover what people know, not to reward the ones who were told.\n\n*Speculation* is the part people hate, and it is also the part that makes the machine run. A man who buys grain in October because he thinks the price will rise in March is taking a risk that the farmer did not want. Sometimes he is right and makes money. Sometimes he is wrong and loses everything. The trouble is that speculation can also become a *bubble*: when everybody buys because everybody is buying, the price stops being a message and becomes a mood.\n\n*Arbitrage* is the dullest and most useful of the three. A man who buys in one market and sells in another, forty kilometers away, is not adding anything to the product. He is moving the information, and the effect of his moving it is that the two prices come closer, and the farmer in the village gets a price that reflects the city.\n\nThere is a fourth thing the market does that nobody thanks it for, and it is the discovery of what people are willing to pay. A shopkeeper who tries a new price is running an experiment, and the experiment costs him a week of customers, and what he learns is worth more than the week. That is why prices in a market move in small steps and prices in a ministry move in large ones: the shopkeeper is allowed to be wrong for a day, and the ministry is not allowed to be wrong at all, so it waits, and the waiting is its own kind of error.\n\nA market knows a great deal and understands nothing. It knows the price of bread and it does not know that a family is going hungry. That gap is not a failure of economics. It is the reason politics exists, and a country that asks the market to close the gap is asking a calculator to feel sorry for somebody.",
+   "title": "Gold in a Small Box",
+   "titleAr": "دهب في علبة صغيرة",
+   "canDo": "تشتري دهب للادخار وتعرف الفرق بين سعر الجرام والمصنعية وسعر إعادة البيع.",
+   "audio": "b2-d318-story-rw8-us.mp3",
+   "passage": "Every month, Salma put two thousand pounds in a drawer. After a year she had twenty-four thousand pounds in a drawer, and the price of everything in the supermarket had gone up twice, and she began to feel that the drawer was losing a race.\n\nHer aunt had done it differently for thirty years. Every few months she bought a small piece of gold, kept it in a box, and never wore it. Salma decided to try the same thing, and she made every mistake in the first hour.\n\nThe first shop had a necklace in the window at a price that looked reasonable until the man explained it. The price of gold is per gram, he said, and on top of that you pay the *making charge*, which is the work of the *goldsmith*: the design, the soldering, the polishing. On a necklace with a lot of work, the making charge can be a third of the price. You pay it once and you never get it back.\n\nSo Salma asked the question her aunt had told her to ask: \"If I bring this back next year, what will you pay me?\"\n\nThe answer was the *buy-back price*, and it was lower than the price on the tag. The shop buys gold at the day's rate for the metal only, minus a small margin. The making charge disappears completely. That is why a necklace is jewelry and a plain coin is savings.\n\nShe bought a small bar instead, twenty-one *karat*, five grams, with a *hallmark* stamped into it and a certificate with the weight and the date. She paid the day's gram price plus a making charge of two percent, which is what a plain bar costs. She kept the receipt and the certificate in the same envelope, because a bar without its paper is harder to sell.\n\nBefore the second visit, the price jumped eleven percent in one week and the shop was full of people buying. She waited two weeks, bought when it was quiet, and paid less than the people who had rushed.\n\nShe did it every three months for two years. Twice the price fell and she bought anyway, because she was not trading, she was saving. When her brother needed a *cash price* for a car repair, she sold two bars in one afternoon, at the buy-back price, and got almost exactly what she had paid for them, which is a great deal more than the drawer would have given her, and faster.\n\nThe lesson she passes on is not about gold. It is about knowing which half of a price you can get back, and which half you are paying for the pleasure of owning something beautiful.",
    "vocab": [
     {
-     "word": "traders",
-     "mark": "traders",
-     "ipa": "/ˈtreɪdəz/",
-     "def": "people who buy and sell goods",
-     "audio": "b2-d318-w-traders.mp3"
+     "word": "making charge",
+     "mark": "making charge",
+     "ipa": "/ˈmeɪkɪŋ tʃɑːrdʒ/",
+     "def": "the part of the price paid for the work, not the metal",
+     "audio": "b2-d318-w-making-charge-rw8-us.mp3"
     },
     {
-     "word": "bid",
-     "mark": "bid",
-     "ipa": "/bɪd/",
-     "def": "an offer of a price for something",
-     "audio": "b2-d318-w-bid.mp3"
+     "word": "goldsmith",
+     "mark": "goldsmith",
+     "ipa": "/ˈɡoʊldsmɪθ/",
+     "def": "a person who makes and sells gold objects",
+     "audio": "b2-d318-w-goldsmith-rw8-us.mp3"
     },
     {
-     "word": "insider",
-     "mark": "insider",
-     "ipa": "/ɪnˈsaɪdə(r)/",
-     "def": "someone with information not available to everyone",
-     "audio": "b2-d318-w-insider.mp3"
+     "word": "buy-back price",
+     "mark": "buy-back price",
+     "ipa": "/ˈbaɪ bæk praɪs/",
+     "def": "what a shop pays you for gold you bring back",
+     "audio": "b2-d318-w-buy-back-price-rw8-us.mp3"
     },
     {
-     "word": "speculation",
-     "mark": "speculation",
-     "ipa": "/ˌspekjuˈleɪʃn/",
-     "def": "buying something hoping its price will rise",
-     "audio": "b2-d318-w-speculation.mp3"
+     "word": "karat",
+     "mark": "karat",
+     "ipa": "/ˈkærət/",
+     "def": "a measure of how pure the gold is",
+     "audio": "b2-d318-w-karat-rw8-us.mp3"
     },
     {
-     "word": "bubble",
-     "mark": "bubble",
-     "ipa": "/ˈbʌbl/",
-     "def": "prices rising far above real value",
-     "audio": "b2-d318-w-bubble.mp3"
+     "word": "hallmark",
+     "mark": "hallmark",
+     "ipa": "/ˈhɔːlmɑːrk/",
+     "def": "an official stamp showing the gold is genuine",
+     "audio": "b2-d318-w-hallmark-rw8-us.mp3"
     },
     {
-     "word": "arbitrage",
-     "mark": "arbitrage",
-     "ipa": "/ˈɑːbɪtrɑːʒ/",
-     "def": "buying in one market and selling in another",
-     "audio": "b2-d318-w-arbitrage.mp3"
+     "word": "cash price",
+     "mark": "cash price",
+     "ipa": "/kæʃ praɪs/",
+     "def": "the price when you pay the whole amount at once",
+     "audio": "b2-d318-w-cash-price-rw8-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "What is the price described as?",
+     "q": "Why did the making charge matter?",
      "options": [
-      "The machine",
-      "The risk",
-      "The message",
-      "The product"
-     ],
-     "answer": 2
-    },
-    {
-     "q": "Why is insider information illegal?",
-     "options": [
-      "It is unfair to farmers",
-      "It steals information from the future",
-      "It raises prices",
-      "It is hard to prove"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "When does speculation become a bubble?",
-     "options": [
-      "When everybody buys because everybody is buying",
-      "When the price falls",
-      "When the government intervenes",
-      "When farmers sell early"
+      "You pay it once and never get it back",
+      "It is paid every month",
+      "It is the same in every shop",
+      "It is a tax"
      ],
      "answer": 0
     },
     {
-     "q": "What does arbitrage actually move?",
+     "q": "What is the buy-back price?",
      "options": [
-      "Goods only",
-      "Money only",
-      "Nothing",
-      "Information"
+      "What the shop pays for the metal only",
+      "The price on the tag",
+      "The price plus the making charge",
+      "The price of a new bar"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "In the story, what does \"bid\" mean?",
+     "q": "What did she buy instead of a necklace?",
      "options": [
-      "A kind of market",
-      "A sale",
-      "An offer of a price",
-      "A tax"
+      "A small bar with a hallmark and a certificate",
+      "A ring",
+      "A coin collection",
+      "Nothing"
      ],
-     "answer": 2
+     "answer": 0
+    },
+    {
+     "q": "What did she keep with the bar?",
+     "options": [
+      "The receipt and the certificate",
+      "The box only",
+      "The shop's phone number",
+      "A photo of the shop"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does \"karat\" measure?",
+     "options": [
+      "How pure the gold is",
+      "How heavy the bar is",
+      "How old the gold is",
+      "How much the shop charges"
+     ],
+     "answer": 0
     }
    ],
-   "words": 520
+   "words": 454,
+   "theme": "الفلوس"
   },
   {
    "id": "b2-d319",
    "day": 319,
    "level": "B2",
    "audience": "متقدم",
-   "theme": "الفلوس",
    "theme_key": "economics",
-   "title": "Scarcity and Its Stories",
-   "titleAr": "الندرة والحكايات",
-   "canDo": "تناقش الندرة والحكايات اللي بتتقال عنها.",
-   "audio": "b2-d319-story.mp3",
-   "passage": "Scarcity is a fact. The story people tell about scarcity is a choice, and the two get *confused* every time there is a shortage.\n\nThe fact is simple: there is less of something than people want. The story is what follows: who is to blame, who is hoarding, whether the shortage is real, and whether the price should be allowed to say so. A country can have a genuine shortage of bread and a completely false story about why, and the false story lasts longer than the shortage, because the shortage ends when a ship arrives and the story does not end at all.\n\nThe most common story is that somebody is hiding it. Sometimes somebody is. But a shortage almost always produces the story automatically, because a *narrative* of hidden stock is more satisfying than a *narrative* of bad weather, and because the man who says it is the weather sounds like he is making excuses.\n\nThe second story is the *boom* and *crash* story, and it is the one markets tell about themselves. Prices rise, everybody rushes in, prices fall, everybody is surprised. The bubble is not a mystery; it is what happens when a *generosity* of credit meets a shortage of memory.\n\nThe third story is the one about *abundance*, and it is the most dangerous because it is the most flattering. It says that we are a rich country, that there is enough, and that anybody who says otherwise is ungrateful. A country can believe this for a decade while its water table drops and its farms get smaller, and the belief is not a lie; it is a memory of a time when it was true.\n\nThere is a fourth story, and it is the one that people tell after the shortage is over. It says that the shortage was never real, that the shops were full all along, and that somebody panicked. Sometimes this is true. Usually it is not, and it does not matter, because the story's job is not to be accurate. Its job is to make the next shortage easier to deny, and a country that denies its shortages spends a decade being surprised by the same one.\n\nWhat I have learned is that scarcity is manageable and the story is not. A government can import wheat. It cannot import an explanation that people will accept, and the explanation is what decides whether the queue is calm or ugly. The countries that handle shortages well are not the ones with the most stock. They are the ones where the announcement is believed, and belief is built in the years when there is nothing to announce, by people who are believed about small things first.",
+   "title": "The Week the Sugar Ran Out",
+   "titleAr": "الأسبوع اللي خلص فيه السكر",
+   "canDo": "تتعامل مع نقص في السوق من غير ما تخزن: تعرف السعر الرسمي وتشتري من المكان الصح.",
+   "audio": "b2-d319-story-rw8-us.mp3",
+   "passage": "On a Monday in March, the shop at the corner had no sugar. On Tuesday it had sugar at double the price. By Thursday there was no sugar anywhere in the street, and the man at the corner was selling it from under the counter to people he knew.\n\nWhat had happened was ordinary. The government had fixed the *official price* of a kilo of sugar at a level the factories said was below their cost, so the factories sold less to the wholesalers, and the wholesalers sold less to the shops. The sugar had not disappeared. It had gone somewhere else, waiting for a better price.\n\nUmm Khaled, who runs the small shop two doors down, watched it happen for two days before she did anything. Then she did four things that any shopkeeper could copy.\n\nShe stopped selling sugar by the ten kilos to one customer. One family does not need ten kilos in a week, and the man buying ten kilos was not baking. That is not *price gouging* on her side; it is a simple rule against *stockpiling*, and she wrote it on a card and put it on the counter so nobody had to argue with her about it.\n\nShe kept selling at the official price, one or two kilos per family, and she put the empty shelf where people could see it, with a note saying when the next delivery was expected. An empty shelf with a date on it calms people more than a full shelf with no explanation.\n\nShe bought from a different *distributor*, one who sold to restaurants, at a price above the official one but far below the *black market*. She did not like it, and she told her customers what she had paid, which is why nobody accused her of anything.\n\nAnd she told the three families who asked her to keep ten kilos aside for them that she would not. \"If I keep ten kilos for you,\" she said, \"the family behind you gets nothing, and next week they will not come back.\"\n\nShe also wrote down what each delivery cost her, in a small book, so that when a customer said the price was a scandal she could show the number she had paid that morning.\n\nBy the end of the month, the *panic buying* had stopped, the deliveries were regular again, and the corner shop had lost customers it had taken years to build. Umm Khaled had kept hers.\n\nShe says the shortage was not really about sugar. \"A shortage is a test of whether people trust the shop,\" she told me. \"The ones who *stockpile* are the ones who think nobody will look after them tomorrow. So I look after them today, a little, and they remember it in the summer when there is plenty.\"",
    "vocab": [
     {
-     "word": "narrative",
-     "mark": "narrative",
-     "ipa": "/ˈnærətɪv/",
-     "def": "a story that explains events",
-     "audio": "b2-d319-w-narrative.mp3"
+     "word": "official price",
+     "mark": "official price",
+     "ipa": "/əˈfɪʃl praɪs/",
+     "def": "the price the government says must be charged",
+     "audio": "b2-d319-w-official-price-rw8-us.mp3"
     },
     {
-     "word": "boom",
-     "mark": "boom",
-     "ipa": "/buːm/",
-     "def": "a period when business is very good",
-     "audio": "b2-d319-w-boom.mp3"
+     "word": "price gouging",
+     "mark": "price gouging",
+     "ipa": "/praɪs ˈɡaʊdʒɪŋ/",
+     "def": "charging far too much when people have no choice",
+     "audio": "b2-d319-w-price-gouging-rw8-us.mp3"
     },
     {
-     "word": "crash",
-     "mark": "crash",
-     "ipa": "/kræʃ/",
-     "def": "a sudden serious fall in prices",
-     "audio": "b2-d319-w-crash.mp3"
+     "word": "stockpiling",
+     "mark": "stockpiling",
+     "ipa": "/ˈstɑːkpaɪlɪŋ/",
+     "def": "buying and keeping large amounts for later",
+     "audio": "b2-d319-w-stockpiling-rw8-us.mp3"
     },
     {
-     "word": "confused",
-     "mark": "confused",
-     "ipa": "/kənˈfjuːzd/",
-     "def": "unable to understand clearly",
-     "audio": "b2-d319-w-confused.mp3"
+     "word": "distributor",
+     "mark": "distributor",
+     "ipa": "/dɪˈstrɪbjətər/",
+     "def": "the business that moves goods from makers to shops",
+     "audio": "b2-d319-w-distributor-rw8-us.mp3"
     },
     {
-     "word": "generosity",
-     "mark": "generosity",
-     "ipa": "/ˌdʒenəˈrɒsəti/",
-     "def": "the quality of giving freely",
-     "audio": "b2-d319-w-generosity.mp3"
+     "word": "black market",
+     "mark": "black market",
+     "ipa": "/ˌblæk ˈmɑːrkɪt/",
+     "def": "buying and selling outside the law",
+     "audio": "b2-d319-w-black-market-rw8-us.mp3"
     },
     {
-     "word": "abundance",
-     "mark": "abundance",
-     "ipa": "/əˈbʌndəns/",
-     "def": "a large quantity of something",
-     "audio": "b2-d319-w-abundance.mp3"
+     "word": "panic buying",
+     "mark": "panic buying",
+     "ipa": "/ˈpænɪk ˈbaɪɪŋ/",
+     "def": "people rushing to buy because they are afraid",
+     "audio": "b2-d319-w-panic-buying-rw8-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "What is a fact and what is a choice?",
+     "q": "Why did the sugar disappear from the shops?",
      "options": [
-      "Both are facts",
-      "Both are choices",
-      "The story is a fact",
-      "Scarcity is a fact, the story is a choice"
-     ],
-     "answer": 3
-    },
-    {
-     "q": "Which story appears automatically in a shortage?",
-     "options": [
-      "That the weather was bad",
-      "That prices are too low",
-      "That somebody is hiding the stock",
-      "That imports are late"
-     ],
-     "answer": 2
-    },
-    {
-     "q": "What is a bubble, according to the writer?",
-     "options": [
-      "A government mistake",
-      "A generosity of credit meeting a shortage of memory",
-      "A kind of shortage",
-      "A rise in imports"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "Why is the abundance story dangerous?",
-     "options": [
-      "It flatters and hides a slow decline",
-      "It is always false",
-      "It raises prices",
-      "It stops imports"
+      "Factories sold less because the fixed price was below cost",
+      "There was no harvest at all",
+      "The shops closed for a week",
+      "People stopped buying it"
      ],
      "answer": 0
     },
     {
-     "q": "In the story, what does \"narrative\" mean?",
+     "q": "What rule did Umm Khaled put on the counter?",
      "options": [
-      "A price",
-      "A kind of shortage",
-      "An official report",
-      "A story that explains events"
+      "One or two kilos per family",
+      "Ten kilos per customer",
+      "No sugar on credit",
+      "Sugar only on Fridays"
      ],
-     "answer": 3
+     "answer": 0
+    },
+    {
+     "q": "Where did she get her sugar?",
+     "options": [
+      "From a supplier who sells to restaurants",
+      "From the black market",
+      "From the corner shop",
+      "From her own farm"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why did she refuse to keep ten kilos aside?",
+     "options": [
+      "The family behind would get nothing",
+      "She had no space",
+      "It was against the law",
+      "It cost too much"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does \"price gouging\" mean?",
+     "options": [
+      "Charging far too much when people have no choice",
+      "Selling at the official price",
+      "Buying from a supplier",
+      "Keeping goods for later"
+     ],
+     "answer": 0
     }
    ],
-   "words": 453
+   "words": 470,
+   "theme": "الفلوس"
   },
   {
    "id": "b2-d320",
