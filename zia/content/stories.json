@@ -16986,111 +16986,111 @@
    "id": "a2-d149",
    "day": 149,
    "level": "A2",
-   "audience": "ما بعد المبتدئ",
-   "theme": "الاستقرار في مكان جديد",
+   "audience": "ما قبل المتوسط",
+   "theme": "السكن",
    "theme_key": "settling",
-   "title": "Home Is a Verb",
-   "titleAr": "البيت فعل مش اسم",
-   "canDo": "تعرّف البيت مش بالحجر لكن باللي بتعمله فيه.",
-   "audio": "a2-d149-story.mp3",
-   "passage": "My English teacher said a strange thing once: \"Home is a *verb*, not a *noun*.\" I did not understand her, so I wrote it on a paper and kept it in my wallet for a year.\n\nNow I understand. A noun is the place you rent. A verb is what you do in it.\n\nYou *sweep* the stairs even when they are not yours. You *paint* one wall because the color was making you sad. You *arrange* the cups so that the chipped one is at the back. You learn which window to open in the morning and which to close at night.\n\nI do these things in a flat that belongs to a woman I have met twice. She would not notice if I stopped. The building would not notice.\n\nBut I notice. On the days when I do nothing, the flat is a room. On the days when I sweep and paint and arrange, it is something else, and I sleep better, and I answer the phone in a different voice.\n\nHome is a verb. My teacher was right, and it only took me a year and one bad winter to understand her.",
+   "title": "The Heater That Stopped at Night",
+   "titleAr": "الدفاية اللي بطلت بالليل",
+   "canDo": "تطلب إصلاح حاجة في الشقة كتابةً وتتابع رد صاحب الشقة.",
+   "audio": "a2-d149-story-us.mp3",
+   "passage": "In December, the *heater* in Rania's apartment stopped working. The *boiler* made a strange noise, and then nothing. She turned the *thermostat* to the highest number, but the rooms stayed cold.\n\nShe called the landlord four times. He did not answer. On the fifth day, her neighbor said, \"Do not call him. Write to him. A call is nothing. A message is proof.\"\n\nRania wrote a short message. She wrote the date: \"The heater does not work. I called four times. The apartment is cold.\" She asked one question: \"When can the *electrician* come?\"\n\nTwo days passed. Nothing. So she wrote again. This time she said, \"If the heater is not fixed by Friday, I will buy a small electric heater and take the cost off the rent. I will send you the receipt.\"\n\nHe answered in twenty minutes. He said the electrician could not come until Thursday. Rania wrote back, \"Thursday is late. I *insist* on Wednesday, or I buy the heater.\"\n\nThe electrician came on Wednesday. He fixed the boiler in an hour.\n\nRania told me the lesson. \"If you want a date,\" she said, \"do not ask for one. Offer one, and *reschedule* only if they give you a reason.\"",
    "vocab": [
     {
-     "word": "verb",
-     "mark": "verb",
-     "ipa": "/vɜːb/",
-     "def": "a word for an action, like run or build",
-     "audio": "a2-d149-w-verb.mp3"
+     "word": "heater",
+     "mark": "heater",
+     "ipa": "/ˈhiːtər/",
+     "def": "a machine that makes a room warm",
+     "audio": "a2-d149-w-heater-us.mp3"
     },
     {
-     "word": "noun",
-     "mark": "noun",
-     "ipa": "/naʊn/",
-     "def": "a word for a thing or a place",
-     "audio": "a2-d149-w-noun.mp3"
+     "word": "boiler",
+     "mark": "boiler",
+     "ipa": "/ˈbɔɪlər/",
+     "def": "the machine that heats water for a building",
+     "audio": "a2-d149-w-boiler-us.mp3"
     },
     {
-     "word": "sweep",
-     "mark": "sweep",
-     "ipa": "/swiːp/",
-     "def": "to clean a floor with a brush",
-     "audio": "a2-d149-w-sweep.mp3"
+     "word": "thermostat",
+     "mark": "thermostat",
+     "ipa": "/ˈθɜːrməstæt/",
+     "def": "the control that sets how warm a room is",
+     "audio": "a2-d149-w-thermostat-us.mp3"
     },
     {
-     "word": "paint",
-     "mark": "paint",
-     "ipa": "/peɪnt/",
-     "def": "to put color on a wall or a thing",
-     "audio": "a2-d149-w-paint.mp3"
+     "word": "electrician",
+     "mark": "electrician",
+     "ipa": "/ɪˌlekˈtrɪʃn/",
+     "def": "the person who fixes wires and electrical machines",
+     "audio": "a2-d149-w-electrician-us.mp3"
     },
     {
-     "word": "arrange",
-     "mark": "arrange",
-     "ipa": "/əˈreɪndʒ/",
-     "def": "to put things in a certain order",
-     "audio": "a2-d149-w-arrange.mp3"
+     "word": "insist",
+     "mark": "insist",
+     "ipa": "/ɪnˈsɪst/",
+     "def": "to say firmly that something must happen",
+     "audio": "a2-d149-w-insist-us.mp3"
     },
     {
-     "word": "chipped",
-     "mark": "chipped",
-     "ipa": "/tʃɪpt/",
-     "def": "with a small piece broken off the edge",
-     "audio": "a2-d149-w-chipped.mp3"
+     "word": "reschedule",
+     "mark": "reschedule",
+     "ipa": "/ˌriːˈskedʒuːl/",
+     "def": "to move an appointment to another time",
+     "audio": "a2-d149-w-reschedule-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "Who said home is a verb?",
+     "q": "What stopped working in December?",
      "options": [
-      "His mother",
-      "His English teacher",
-      "His landlord",
-      "A neighbor"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "How long did he keep the paper?",
-     "options": [
-      "A year",
-      "A month",
-      "Two years",
-      "A week"
+      "The heater",
+      "The water",
+      "The elevator",
+      "The lights"
      ],
      "answer": 0
     },
     {
-     "q": "What does he do to the stairs?",
+     "q": "What did the neighbor tell her to do?",
      "options": [
-      "Paints them",
-      "Washes them",
-      "Nothing",
-      "Sweeps them"
+      "Write to the landlord",
+      "Call every day",
+      "Stop paying rent",
+      "Move out"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "Where is the chipped cup?",
+     "q": "What did Rania say she would do by Friday?",
      "options": [
-      "In the front",
-      "In the bin",
-      "At the back",
-      "On the table"
+      "Buy a heater and take the cost off the rent",
+      "Call a lawyer",
+      "Move out",
+      "Stop the rent completely"
      ],
-     "answer": 2
+     "answer": 0
     },
     {
-     "q": "In the story, what does \"arrange\" mean?",
+     "q": "Which day did the electrician come?",
      "options": [
-      "To clean a floor",
-      "To put things in a certain order",
-      "To paint a wall",
-      "To rent a room"
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Monday"
      ],
-     "answer": 1
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"reschedule\" mean?",
+     "options": [
+      "To move an appointment to another time",
+      "To cancel an appointment",
+      "To pay for a repair",
+      "To write a message"
+     ],
+     "answer": 0
     }
    ],
-   "words": 195
+   "words": 203
   },
   {
    "id": "a2-d150",
@@ -19296,111 +19296,111 @@
    "id": "a2-d170",
    "day": 170,
    "level": "A2",
-   "audience": "ما بعد المبتدئ",
-   "theme": "الاقتصاد",
+   "audience": "ما قبل المتوسط",
+   "theme": "الفلوس",
    "theme_key": "economics",
-   "title": "Why the Pound Fell",
-   "titleAr": "ليه الجنيه وقع",
-   "canDo": "تشرح ليه العملة بتنزل بجمل بسيطة.",
-   "audio": "a2-d170-story-us.mp3",
-   "passage": "My neighbor asked me why the *pound* fell, and I gave him the simple answer: because we buy more than we sell.\n\nWhen a country *imports* more than it sends out, it needs *dollar* to pay for the goods. Everybody wants dollars at the same time, so the dollar becomes expensive, and the pound becomes cheap. That is the whole story.\n\n\"And the *fall* is bad?\" he said.\n\n\"For you, yes, because the bread has wheat from outside. For a *tourist*, no, because his money buys more here than last year.\"\n\nHe thought about it and said, \"So somebody wins.\"\n\n\"Always,\" I said. \"The problem is that the winner and the loser are not in the same street.\"\n\nThe *currency* is not a number in the news. It is the price of everything in the shop, and it is the reason my sister stopped buying the imported medicine and asked the pharmacist for the local one. The news said 8 percent. Her kitchen said 20. My neighbor went home and wrote the numbers on a paper, and the next day he bought the local flour.",
+   "title": "The Phone Bill That Doubled",
+   "titleAr": "فاتورة التليفون اللي بقت دبل",
+   "audio": "a2-d170-story-us2.mp3",
+   "canDo": "تقرا فاتورة وتفهم الزيادة وتطلب إلغاء خدمة.",
+   "passage": "Tarek's phone bill was usually thirty dollars. In March it was sixty-two. He almost paid it. Then he looked at the details.\n\nThere were three new lines. One was a *bundle* he never asked for: a game and a movie service together. One was a data *cap* of twenty gigabytes, and he used six. One was an *auto-renewal* for a service he tried once in January.\n\nTarek called the company. The man said, \"You agreed to these when you clicked yes on the app.\"\n\n\"Maybe,\" Tarek said. \"But this is an *overcharge*. I want the record of the day I agreed.\"\n\nThe man went quiet. Then he said, \"I can stop the auto-renewal today. The bundle I can *downgrade* to the smaller one.\"\n\nTarek asked for one more thing: the late fee, because he had paid one day late, not a month. The man said the fee was correct. Tarek asked to speak to a supervisor, and the supervisor took the fee off.\n\nThe new bill was forty dollars. Tarek told me he learned two things. First, read the details, not the total. Second, if a service is *unavailable* for a month, you should not pay for it. \"I paid for a data cap I could not use,\" he said. \"Nobody told me. I had to see it myself.\"",
    "vocab": [
     {
-     "word": "pound",
-     "mark": "pound",
-     "ipa": "/paʊnd/",
-     "def": "the money of Egypt and some other countries",
-     "audio": "a2-d170-w-pound-us.mp3"
+     "word": "bundle",
+     "mark": "bundle",
+     "ipa": "/ˈbʌndl/",
+     "def": "several services sold together as one",
+     "audio": "a2-d170-w-bundle-us.mp3"
     },
     {
-     "word": "import",
-     "mark": "imports",
-     "ipa": "/ɪmˈpɔːt/",
-     "def": "to buy goods from another country",
-     "audio": "a2-d170-w-import-us.mp3"
+     "word": "cap",
+     "mark": "cap",
+     "ipa": "/kæp/",
+     "def": "the most you are allowed to use",
+     "audio": "a2-d170-w-cap-us.mp3"
     },
     {
-     "word": "dollar",
-     "mark": "dollar",
-     "ipa": "/ˈdɒlə(r)/",
-     "def": "the money of the United States",
-     "audio": "a2-d170-w-dollar-us.mp3"
+     "word": "auto-renewal",
+     "mark": "auto-renewal",
+     "ipa": "/ˌɔːtoʊ rɪˈnjuːəl/",
+     "def": "a service that pays itself again without asking you",
+     "audio": "a2-d170-w-auto-renewal-us.mp3"
     },
     {
-     "word": "fall",
-     "mark": "fall",
-     "ipa": "/fɔːl/",
-     "def": "a drop in price or value",
-     "audio": "a2-d170-w-fall-us.mp3"
+     "word": "overcharge",
+     "mark": "overcharge",
+     "ipa": "/ˌoʊvərˈtʃɑːrdʒ/",
+     "def": "to make you pay more than you should",
+     "audio": "a2-d170-w-overcharge-us.mp3"
     },
     {
-     "word": "tourist",
-     "mark": "tourist",
-     "ipa": "/ˈtʊərɪst/",
-     "def": "a person who visits a country on holiday",
-     "audio": "a2-d170-w-tourist-us.mp3"
+     "word": "downgrade",
+     "mark": "downgrade",
+     "ipa": "/ˈdaʊnɡreɪd/",
+     "def": "to move to a smaller or cheaper service",
+     "audio": "a2-d170-w-downgrade-us.mp3"
     },
     {
-     "word": "currency",
-     "mark": "currency",
-     "ipa": "/ˈkʌrənsi/",
-     "def": "the money used in a country",
-     "audio": "a2-d170-w-currency-us.mp3"
+     "word": "unavailable",
+     "mark": "unavailable",
+     "ipa": "/ˌʌnəˈveɪləbl/",
+     "def": "not possible to use at that time",
+     "audio": "a2-d170-w-unavailable-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "Why does the pound fall?",
+     "q": "How much was the bill in March?",
      "options": [
-      "Because of the weather",
-      "Because tourists stopped coming",
-      "Because the country buys more than it sells",
-      "Because of the shops"
-     ],
-     "answer": 2
-    },
-    {
-     "q": "Who benefits when the pound falls?",
-     "options": [
-      "A neighbor",
-      "A tourist",
-      "The pharmacist",
-      "Nobody"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "What did his sister stop buying?",
-     "options": [
-      "Imported medicine",
-      "Bread",
-      "Meat",
-      "Petrol"
+      "Sixty-two dollars",
+      "Thirty dollars",
+      "Forty dollars",
+      "Ninety dollars"
      ],
      "answer": 0
     },
     {
-     "q": "What did the news say?",
+     "q": "How much data did Tarek use?",
      "options": [
-      "20 percent",
-      "2 percent",
-      "50 percent",
-      "8 percent"
+      "Six gigabytes",
+      "Twenty gigabytes",
+      "Sixty gigabytes",
+      "None"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "In the story, what is \"currency\"?",
+     "q": "What did Tarek ask the company to send?",
      "options": [
-      "A kind of import",
-      "The price of bread",
-      "The money used in a country",
-      "A news number"
+      "The record of the day he agreed",
+      "A new phone",
+      "A smaller bill",
+      "A manager"
      ],
-     "answer": 2
+     "answer": 0
+    },
+    {
+     "q": "Who took the late fee off?",
+     "options": [
+      "The supervisor",
+      "The first man",
+      "Nobody",
+      "The app"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is an \"overcharge\"?",
+     "options": [
+      "Making you pay more than you should",
+      "A monthly discount",
+      "A late fee",
+      "A kind of bundle"
+     ],
+     "answer": 0
     }
    ],
-   "words": 183
+   "words": 219
   },
   {
    "id": "a2-d171",
@@ -20286,111 +20286,111 @@
    "id": "a2-d179",
    "day": 179,
    "level": "A2",
-   "audience": "ما بعد المبتدئ",
-   "theme": "الاقتصاد",
-   "theme_key": "economics",
-   "title": "What the Factory Left Behind",
-   "titleAr": "المصنع ساب إيه وراه",
-   "canDo": "تتكلم عن مصنع قفل وسب إيه وراه.",
-   "audio": "a2-d179-story.mp3",
-   "passage": "The factory closed in 2011. Fifteen years later, the *ruins* are still there: a long wall, a *chimney* with a bird on it, and a gate that somebody opened and nobody closed.\n\nInside, there is *machinery* that cost millions and now sells for scrap by the kilo. A man from the next village takes it away in a lorry, one piece a week, and nobody stops him, because nobody owns it anymore.\n\nThe *unemployment* came first, then the shops closed, then the young people left. My uncle stayed. He says the factory was not only work, it was the clock of the town: the whistle at seven, the whistle at three, and everybody's day was arranged around it.\n\nThe building is *abandoned*, but it is not empty. There is a *ghost* in it, and the ghost is the sound of the whistle. Old men still look at the gate at seven in the morning, and then they remember, and they go and sit in the café.\n\nA company wanted to buy the land for a supermarket. The town said no for four years. Then it said yes, and the wall came down in one afternoon.",
+   "audience": "ما قبل المتوسط",
+   "theme": "الشغل",
+   "theme_key": "business",
+   "title": "The Interview at the Warehouse",
+   "titleAr": "المقابلة في المخزن",
+   "audio": "a2-d179-story-us.mp3",
+   "canDo": "تحضر لمقابلة شغل وتجاوب على الأسئلة الصعبة.",
+   "passage": "The factory closed in 2011. Samir worked there nine years. After that he drove a truck, and then he did not.\n\nIn 2019 he saw an *advert* for a warehouse job near the market. He called the number. They asked him to come on Sunday with his *resume*.\n\nSamir did not have a resume. His cousin helped him write one page: where he worked, what he drove, what he could carry. He also put his old manager's name as a *reference*.\n\nOn Sunday there were nine *candidates*. Most were twenty-five. Samir was forty-six.\n\nThe manager asked, \"Why should I hire you and not one of them?\"\n\nSamir did not say he was a hard worker. Everybody says that. He said, \"I drove for seven years and I never had an accident. I can load a truck so nothing breaks. And I have a forklift certificate in my bag.\"\n\nThe manager asked a harder question. \"You are older. Can you work nights?\"\n\n\"I worked nights for nine years at the factory,\" Samir said. \"I can start on Sunday.\"\n\nThe manager put him on the *shortlist* that afternoon. The job had a *probation* of three months. Samir passed it in two.\n\nHe told me the interview was not about being the best. It was about having proof in his bag.",
    "vocab": [
     {
-     "word": "ruins",
-     "mark": "ruins",
-     "ipa": "/ˈruːɪnz/",
-     "def": "the broken remains of an old building",
-     "audio": "a2-d179-w-ruins.mp3"
+     "word": "advert",
+     "mark": "advert",
+     "ipa": "/ˈædvɜːrt/",
+     "def": "a short notice that a job or a thing is available",
+     "audio": "a2-d179-w-advert-us.mp3"
     },
     {
-     "word": "chimney",
-     "mark": "chimney",
-     "ipa": "/ˈtʃɪmni/",
-     "def": "the tall pipe that takes smoke away",
-     "audio": "a2-d179-w-chimney.mp3"
+     "word": "resume",
+     "mark": "resume",
+     "ipa": "/ˈrezəmeɪ/",
+     "def": "the page that lists your jobs and skills",
+     "audio": "a2-d179-w-resume-us.mp3"
     },
     {
-     "word": "machinery",
-     "mark": "machinery",
-     "ipa": "/məˈʃiːnəri/",
-     "def": "machines together, as a group",
-     "audio": "a2-d179-w-machinery.mp3"
+     "word": "reference",
+     "mark": "reference",
+     "ipa": "/ˈrefrəns/",
+     "def": "a person who speaks about your work",
+     "audio": "a2-d179-w-reference-us.mp3"
     },
     {
-     "word": "unemployment",
-     "mark": "unemployment",
-     "ipa": "/ˌʌnɪmˈplɔɪmənt/",
-     "def": "the situation when people have no work",
-     "audio": "a2-d179-w-unemployment.mp3"
+     "word": "candidates",
+     "mark": "candidates",
+     "ipa": "/ˈkændɪdəts/",
+     "def": "the people trying to get the same job",
+     "audio": "a2-d179-w-candidates-us.mp3"
     },
     {
-     "word": "abandoned",
-     "mark": "abandoned",
-     "ipa": "/əˈbændənd/",
-     "def": "left empty and not used anymore",
-     "audio": "a2-d179-w-abandoned.mp3"
+     "word": "shortlist",
+     "mark": "shortlist",
+     "ipa": "/ˈʃɔːrtlɪst/",
+     "def": "the small group chosen from all the applicants",
+     "audio": "a2-d179-w-shortlist-us.mp3"
     },
     {
-     "word": "ghost",
-     "mark": "ghost",
-     "ipa": "/ɡəʊst/",
-     "def": "the spirit of a dead person",
-     "audio": "a2-d179-w-ghost.mp3"
+     "word": "probation",
+     "mark": "probation",
+     "ipa": "/proʊˈbeɪʃn/",
+     "def": "a first period in a job that you must pass",
+     "audio": "a2-d179-w-probation-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "When did the factory close?",
+     "q": "Where did Samir see the advert?",
      "options": [
-      "2001",
-      "2015",
-      "1990",
-      "2011"
+      "On a wall near the market",
+      "In a newspaper",
+      "At the factory",
+      "On the radio"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "What sells for scrap?",
+     "q": "Who helped him write his resume?",
      "options": [
-      "The chimney",
-      "The gate",
-      "The machinery",
-      "The wall"
-     ],
-     "answer": 2
-    },
-    {
-     "q": "What was the factory for the town?",
-     "options": [
-      "A school",
-      "The clock of the town",
-      "A market",
-      "A station"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "Who stayed?",
-     "options": [
-      "His uncle",
-      "The young people",
-      "The man with the lorry",
+      "His cousin",
+      "His old manager",
+      "The manager",
       "Nobody"
      ],
      "answer": 0
     },
     {
-     "q": "In the story, what does \"abandoned\" mean?",
+     "q": "How many candidates were in the room?",
      "options": [
-      "Newly built",
-      "Very expensive",
-      "Full of workers",
-      "Left empty and not used"
+      "Nine",
+      "Five",
+      "Twenty-five",
+      "Two"
      ],
-     "answer": 3
+     "answer": 0
+    },
+    {
+     "q": "How long was the probation?",
+     "options": [
+      "Three months",
+      "Two months",
+      "One year",
+      "One week"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"shortlist\"?",
+     "options": [
+      "The small group chosen from all the applicants",
+      "A list of job duties",
+      "A kind of resume",
+      "The first day of work"
+     ],
+     "answer": 0
     }
    ],
-   "words": 194
+   "words": 218
   },
   {
    "id": "a2-d180",
@@ -27657,220 +27657,220 @@
    "day": 246,
    "level": "B1",
    "audience": "متوسط",
-   "theme": "الاقتصاد",
+   "theme": "الفلوس",
    "theme_key": "economics",
-   "title": "The Price of Bread in Winter",
-   "titleAr": "سعر العيش في الشتا",
-   "canDo": "تشرح ليه سعر العيش بيتغير في الشتا.",
-   "audio": "b1-d246-story.mp3",
-   "passage": "Bread does not get dearer in winter because people are colder. It gets dearer because of three things that happen quietly between November and February.\n\nThe first is *demand*. In winter, people eat more bread. Not much more, but enough. The same shop that sells two hundred loaves in July sells two hundred and forty in January, and the *seasonal* change arrives before anybody has planned for it.\n\nThe second is the *mill* and the *wheat*. The harvest is finished by October, and the wheat that is left is stored, and storage costs money: rent, insurance, a man to watch it. The flour that comes out of the mill in February has been paid for twice.\n\nThe third is the thing that nobody in the shop will say out loud, which is that a baker knows exactly how much the street can pay. He does not raise the price in July because people have money for other things. In winter, when the street is spending on gas and blankets and school, he raises it by a pound, and nobody argues, because bread is not the thing you argue about.\n\nI watched this happen in one shop for six years, because the baker was my uncle and I carried the trays. He kept a notebook, not a computer, and in the notebook the price of a loaf went from one pound to one twenty-five in a single winter, then stayed for two years, then went to one seventy-five. When I asked him how he decided, he said he did not decide. He said he looked at what was in the drawer on Thursday and what had to go out on Sunday, and the price was the difference.\n\nNone of this is a scandal. It is arithmetic, and a little weather, and a little of the way people are. The scandal is that the cheapest, most *affordable* food in the country is also the one whose price nobody can *demand* an explanation for. Ask about meat and you get an argument. Ask about bread and you get a *shrug*.",
+   "title": "Two Columns on a Sheet of Paper",
+   "titleAr": "عمودين على ورقة",
+   "canDo": "تعمل ميزانية شهرية على ورقة وتقرر إيه اللي يتقص.",
+   "audio": "b1-d246-story-us.mp3",
+   "passage": "When the prices started to climb, Doaa and her husband did what most people do: they worried in the kitchen, at night, in low voices. Worrying is free and it changes nothing.\n\nIn February she put a sheet of paper on the table and drew a line down the middle. On the left she wrote what comes in. On the right she wrote what goes out, and she wrote every line, not just the big ones.\n\nWhen she finished, the right column was bigger than the left by about four hundred pounds. That is the *shortfall*, and it is the number most families never write down, because writing it down makes it real.\n\nHer husband did not believe it. They did it again together, out loud, line by line, and it came out the same.\n\nThen came the part that is harder than arithmetic: they had to *allocate*. Not cut everything, because a budget that makes life miserable is a budget you abandon in three weeks. They divided the month into three groups: bills that cannot move, food and transport, and everything else. The last group is what people in banks call *discretionary*, and it is usually where the *surplus* is hiding.\n\nThey kept three things exactly as they were, and they found eleven small things to change. One of them was a *rebate* they had never claimed on the internet bill. Another was a subscription nobody used. The eleven changes saved about five hundred pounds a month, which is more than the shortfall.\n\nThen they did the thing no app does. They agreed to *prioritize* one goal, not ten. The goal was a used car, and the money for it went into a separate envelope on payday, before anything else was paid.\n\nDoaa still has the paper. She says the number was not the lesson. The lesson was that a budget is a list of what you decided to protect.",
    "vocab": [
     {
-     "word": "demand",
-     "mark": "demand",
-     "ipa": "/dɪˈmɑːnd/",
-     "def": "how much people want to buy",
-     "audio": "b1-d246-w-demand.mp3"
+     "word": "shortfall",
+     "mark": "shortfall",
+     "ipa": "/ˈʃɔːrtfɔːl/",
+     "def": "the amount by which money is less than you need",
+     "audio": "b1-d246-w-shortfall-us.mp3"
     },
     {
-     "word": "seasonal",
-     "mark": "seasonal",
-     "ipa": "/ˈsiːzənl/",
-     "def": "happening at a particular time of year",
-     "audio": "b1-d246-w-seasonal.mp3"
+     "word": "allocate",
+     "mark": "allocate",
+     "ipa": "/ˈæləkeɪt/",
+     "def": "to decide how much money goes to each thing",
+     "audio": "b1-d246-w-allocate-us.mp3"
     },
     {
-     "word": "mill",
-     "mark": "mill",
-     "ipa": "/mɪl/",
-     "def": "the place where grain is ground into flour",
-     "audio": "b1-d246-w-mill.mp3"
+     "word": "discretionary",
+     "mark": "discretionary",
+     "ipa": "/dɪˈskreʃəneri/",
+     "def": "money you can choose to spend or not",
+     "audio": "b1-d246-w-discretionary-us.mp3"
     },
     {
-     "word": "wheat",
-     "mark": "wheat",
-     "ipa": "/wiːt/",
-     "def": "the plant whose grain makes flour",
-     "audio": "b1-d246-w-wheat.mp3"
+     "word": "surplus",
+     "mark": "surplus",
+     "ipa": "/ˈsɜːrpləs/",
+     "def": "the money left over after everything is paid",
+     "audio": "b1-d246-w-surplus-us.mp3"
     },
     {
-     "word": "affordable",
-     "mark": "affordable",
-     "ipa": "/əˈfɔːdəbl/",
-     "def": "cheap enough for people to pay",
-     "audio": "b1-d246-w-affordable.mp3"
+     "word": "rebate",
+     "mark": "rebate",
+     "ipa": "/ˈriːbeɪt/",
+     "def": "money returned to you after you have paid",
+     "audio": "b1-d246-w-rebate-us.mp3"
     },
     {
-     "word": "shrug",
-     "mark": "shrug",
-     "ipa": "/ʃrʌɡ/",
-     "def": "a movement of the shoulders meaning I do not know",
-     "audio": "b1-d246-w-shrug.mp3"
+     "word": "prioritize",
+     "mark": "prioritize",
+     "ipa": "/praɪˈɔːrətaɪz/",
+     "def": "to put the most important thing first",
+     "audio": "b1-d246-w-prioritize-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "How many loaves does the shop sell in July?",
+     "q": "How big was the shortfall?",
      "options": [
-      "Two hundred and forty",
-      "Four hundred",
-      "Two hundred",
-      "A hundred"
-     ],
-     "answer": 2
-    },
-    {
-     "q": "Why does stored wheat cost more?",
-     "options": [
-      "It gets heavier",
-      "Storage costs money",
-      "It is imported",
-      "The mill closes"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "When does the baker raise the price?",
-     "options": [
-      "In winter",
-      "In July",
-      "Every month",
-      "When the mill asks"
+      "About four hundred pounds",
+      "About five hundred",
+      "About a hundred",
+      "There was no shortfall"
      ],
      "answer": 0
     },
     {
-     "q": "What does the writer say is the scandal?",
+     "q": "How did they divide the month?",
      "options": [
-      "Bread is too cheap",
-      "Wheat is imported",
-      "The mill is old",
-      "Nobody can demand an explanation for the price of bread"
+      "Into three groups",
+      "Into two columns only",
+      "Into ten envelopes",
+      "By week"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "In the story, what is \"demand\"?",
+     "q": "What was one of the eleven changes?",
      "options": [
-      "How much something costs",
-      "The time of year",
-      "How much people want to buy",
-      "A kind of wheat"
+      "Claiming a rebate on the internet bill",
+      "Selling the car",
+      "Stopping the school bus",
+      "Moving house"
      ],
-     "answer": 2
+     "answer": 0
+    },
+    {
+     "q": "What did they prioritize?",
+     "options": [
+      "One goal: a used car",
+      "Ten different goals",
+      "A holiday",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"shortfall\" mean?",
+     "options": [
+      "The amount by which money is less than you need",
+      "The money left at the end",
+      "A bill you forgot",
+      "A kind of rebate"
+     ],
+     "answer": 0
     }
    ],
-   "words": 349
+   "words": 321
   },
   {
    "id": "b1-d247",
    "day": 247,
    "level": "B1",
    "audience": "متوسط",
-   "theme": "الاقتصاد",
+   "theme": "الفلوس",
    "theme_key": "economics",
-   "title": "A Country's Currency",
-   "titleAr": "عملة البلد",
-   "canDo": "تتكلم عن عملة بلدك وعلاقتها بالأسعار.",
-   "audio": "b1-d247-story.mp3",
-   "passage": "My father kept a paper from 1996 in his wallet for years, a receipt for a shirt. It cost eleven pounds. The same shirt, in the same shop, cost four hundred when I was twenty-five, and the shirt was not better.\n\nWhat changed was not the shirt. It was the *currency*, and the way a country's money can become *volatile* without anybody deciding that it should.\n\nA *banknote* is a promise. It says: this paper is worth something, and everybody in this market agrees. When enough people stop believing it at the same time, the promise gets cheaper, and everything that comes from outside gets dearer, because you must *convert* your money to buy it. A *tariff* on an *export* is a decision. A fall in the currency is a mood.\n\nSome countries peg their money to another one, which is a way of borrowing somebody else's promise. It works until it does not, and when it does not, it happens in a weekend. I have a friend whose family kept their savings in the local money for thirty years and moved them into dollars in the last week of a good month, by luck, because his mother did not like the news. They were not clever. They were early.\n\nThe *fluctuation* is what ordinary people feel, and it is the reason a shopkeeper changes the price of something twice in a month and looks embarrassed about it. He is not being greedy. He is translating. Every price in the shop is a sentence in another language, and the exchange rate is the dictionary, and the dictionary is rewritten every morning before he opens.\n\nMy father still has that receipt. He does not keep it to complain. He keeps it because it is the only proof he has that a shirt he bought when he was young cost less than a meal costs now, and because when his grandchildren do not believe him, he can take it out of his wallet and put it on the table.",
+   "title": "Sending Money Home on a Friday",
+   "titleAr": "تحويل فلوس يوم الجمعة",
+   "canDo": "تقارن طرق تحويل الفلوس وتختار الأرخص وتتابع التحويل.",
+   "audio": "b1-d247-story-us.mp3",
+   "passage": "Every month, Rami sends three hundred dollars to his mother. For four years he used the same office near his work, because it was near his work. Then a friend asked him one question: \"How much does it actually cost you?\"\n\nRami did not know. He knew the fee was eight dollars. He did not know the rate they used, and the rate is where the money hides. The office gave him a rate about four percent worse than the real one, which on three hundred dollars is another twelve dollars. So the *wire* cost him twenty, not eight, and he had been paying it forty-eight times.\n\nHe compared three ways: the office, a bank, and an app. The bank was the slowest and the most expensive. The app was cheapest, but his mother did not have a phone that could receive it, so it was useless.\n\nThe winner was a small office in his mother's neighborhood, run by a man who had been there eleven years. It was *fee-free* for amounts over two hundred dollars, and the rate was close to the real one. His mother could walk in and do a cash *pickup* the same day, and the office sent him a *parcel* of papers every month with every transfer written on it.\n\nThe first time he used it, he called her to check. \"It is here,\" she said. \"The *teller* knows your name.\"\n\nRami also learned to keep the small paper. Once, a transfer did not arrive, and he went to the office with the *withdrawal* slip from his bank and the number on it. It was found in ten minutes. \"Without the paper,\" he said, \"I would have been a man with a story. With the paper, I was a man with a case.\"\n\nHe told me the lesson is not about apps or banks. It is about the second number. Everybody tells you the fee. Nobody tells you the rate.",
    "vocab": [
     {
-     "word": "banknote",
-     "mark": "banknote",
-     "ipa": "/ˈbæŋknəʊt/",
-     "def": "a piece of paper money",
-     "audio": "b1-d247-w-banknote.mp3"
+     "word": "wire",
+     "mark": "wire",
+     "ipa": "/ˈwaɪər/",
+     "def": "to send money electronically to another place",
+     "audio": "b1-d247-w-wire-us.mp3"
     },
     {
-     "word": "volatile",
-     "mark": "volatile",
-     "ipa": "/ˈvɒlətaɪl/",
-     "def": "changing suddenly and unpredictably",
-     "audio": "b1-d247-w-volatile.mp3"
+     "word": "fee-free",
+     "mark": "fee-free",
+     "ipa": "/ˈfiː friː/",
+     "def": "with no extra charge added",
+     "audio": "b1-d247-w-fee-free-us.mp3"
     },
     {
-     "word": "convert",
-     "mark": "convert",
-     "ipa": "/kənˈvɜːt/",
-     "def": "to change money from one currency to another",
-     "audio": "b1-d247-w-convert.mp3"
+     "word": "pickup",
+     "mark": "pickup",
+     "ipa": "/ˈpɪkʌp/",
+     "def": "collecting money or goods in person",
+     "audio": "b1-d247-w-pickup-us.mp3"
     },
     {
-     "word": "tariff",
-     "mark": "tariff",
-     "ipa": "/ˈtærɪf/",
-     "def": "a tax on goods coming into a country",
-     "audio": "b1-d247-w-tariff.mp3"
+     "word": "parcel",
+     "mark": "parcel",
+     "ipa": "/ˈpɑːrsl/",
+     "def": "a package wrapped for sending",
+     "audio": "b1-d247-w-parcel-us.mp3"
     },
     {
-     "word": "export",
-     "mark": "export",
-     "ipa": "/ˈekspɔːt/",
-     "def": "goods sold to another country",
-     "audio": "b1-d247-w-export.mp3"
+     "word": "teller",
+     "mark": "teller",
+     "ipa": "/ˈtelər/",
+     "def": "the person who takes and pays money at a bank",
+     "audio": "b1-d247-w-teller-us.mp3"
     },
     {
-     "word": "fluctuation",
-     "mark": "fluctuation",
-     "ipa": "/ˌflʌktʃuˈeɪʃn/",
-     "def": "a change up and down in price",
-     "audio": "b1-d247-w-fluctuation.mp3"
+     "word": "withdrawal",
+     "mark": "withdrawal",
+     "ipa": "/wɪðˈdrɔːəl/",
+     "def": "money you take out of your bank account",
+     "audio": "b1-d247-w-withdrawal-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "What did the shirt cost in 1996?",
+     "q": "How much does Rami send every month?",
      "options": [
-      "Four hundred",
-      "Forty",
-      "A hundred",
-      "Eleven pounds"
-     ],
-     "answer": 3
-    },
-    {
-     "q": "What does the writer say a currency is?",
-     "options": [
-      "A law",
-      "A tax",
-      "A promise",
-      "A kind of export"
-     ],
-     "answer": 2
-    },
-    {
-     "q": "Why do imported goods get dearer?",
-     "options": [
-      "They are better",
-      "You must convert your money to buy them",
-      "There is a tariff on everything",
-      "Shops are greedy"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "What does pegging a currency mean?",
-     "options": [
-      "Fixing it to another currency",
-      "Printing more of it",
-      "Banning imports",
-      "Lowering taxes"
+      "Three hundred dollars",
+      "Three thousand",
+      "Thirty dollars",
+      "A hundred dollars"
      ],
      "answer": 0
     },
     {
-     "q": "In the story, what does \"volatile\" mean?",
+     "q": "Where is the real cost of a transfer hidden?",
      "options": [
-      "Very strong",
-      "Very old",
-      "Very cheap",
-      "Changing suddenly and unpredictably"
+      "In the rate",
+      "In the fee",
+      "In the receipt",
+      "In the bank hours"
      ],
-     "answer": 3
+     "answer": 0
+    },
+    {
+     "q": "Why was the app useless for him?",
+     "options": [
+      "His mother's phone could not receive it",
+      "It was too expensive",
+      "It was too slow",
+      "It did not exist"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the small office send him every month?",
+     "options": [
+      "A parcel of papers with every transfer listed",
+      "A new bank card",
+      "A phone",
+      "A receipt for the fee only"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"withdrawal\" mean?",
+     "options": [
+      "Money you take out of your bank account",
+      "Money you send abroad",
+      "A monthly fee",
+      "A kind of pickup"
+     ],
+     "answer": 0
     }
    ],
-   "words": 337
+   "words": 325
   },
   {
    "id": "b1-d248",
