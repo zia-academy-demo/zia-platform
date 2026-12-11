@@ -7862,7 +7862,7 @@
    "title": "The Man Who Sells Phones",
    "titleAr": "الراجل اللي بيبيع موبايلات",
    "canDo": "تتكلم عن منتج ومميزاته بجمل بسيطة.",
-   "audio": "a1-d63-story.mp3",
+   "audio": "a1-d63-story-us.mp3",
    "passage": "Tarek sells phones in a small shop with no window. He has a table and a box of *chargers*.\n\n\"This one is *second-hand*,\" he says. \"Two thousand. The *screen* is clean, and the *battery* is good for one day.\"\n\n\"And the new one?\"\n\n\"Five thousand. Same phone, new *battery*, and a *warranty* for one year.\"\n\nThere is no *price tag* on anything. He says the price himself, and he wants *cash*, not a card.\n\n\"What does the warranty do?\"\n\n\"If it stops working, I *repair* it free. If I cannot, I give you another one.\"\n\nA boy comes in with a phone and no money. Tarek looks at it and says, \"The screen. Two hundred, and you wait one hour.\"\n\nThree more people come in. Nobody buys. They ask, they look, they go. Tarek is not worried.\n\n\"They come back,\" he says. \"In this street, everybody comes back.\"",
    "vocab": [
     {
@@ -7870,42 +7870,42 @@
      "mark": "screen",
      "ipa": "/skriːn/",
      "def": "the glass part of a phone you look at",
-     "audio": "a1-d63-w-screen.mp3"
+     "audio": "a1-d63-w-screen-us.mp3"
     },
     {
      "word": "battery",
      "mark": "battery",
      "ipa": "/ˈbætəri/",
      "def": "the part that holds the power in a phone",
-     "audio": "a1-d63-w-battery.mp3"
+     "audio": "a1-d63-w-battery-us.mp3"
     },
     {
      "word": "warranty",
      "mark": "warranty",
      "ipa": "/ˈwɒrənti/",
      "def": "a promise to repair something free for a time",
-     "audio": "a1-d63-w-warranty.mp3"
+     "audio": "a1-d63-w-warranty-us.mp3"
     },
     {
      "word": "repair",
      "mark": "repair",
      "ipa": "/rɪˈpeə(r)/",
      "def": "to fix something that is broken",
-     "audio": "a1-d63-w-repair.mp3"
+     "audio": "a1-d63-w-repair-us.mp3"
     },
     {
      "word": "price tag",
      "mark": "price tag",
      "ipa": "/ˈpraɪs tæɡ/",
      "def": "the small paper that shows how much something costs",
-     "audio": "a1-d63-w-price-tag.mp3"
+     "audio": "a1-d63-w-price-tag-us.mp3"
     },
     {
      "word": "card",
      "mark": "card",
      "ipa": "/kɑːd/",
      "def": "a small plastic thing you pay with",
-     "audio": "a1-d63-w-cash.mp3"
+     "audio": "a1-d63-w-cash-us.mp3"
     }
    ],
    "quiz": [
@@ -8082,7 +8082,7 @@
    "title": "The Customer Who Came Back",
    "titleAr": "الزبون اللي رجع",
    "canDo": "تتعامل مع زبون بيرجع تاني.",
-   "audio": "a1-d65-story.mp3",
+   "audio": "a1-d65-story-us.mp3",
    "passage": "A woman comes into the shop with a kettle in a bag. It is three days old and the water comes out from under it. It is *faulty*.\n\n\"I want my money back,\" she says.\n\n\"A *refund*?\" the man says. \"Or an *exchange*? I have the same kettle in blue.\"\n\n\"I do not want blue. I want my money.\"\n\nHe looks at the *receipt* and says, \"I can *replace* it with a new one, and I will take the old one to the company. If the company says no, I give you the money.\"\n\nShe thinks. \"How long?\"\n\n\"One week. And I *apologise*. This should not happen.\"\n\nShe takes the new kettle. One week later she comes back, but not for the money. She becomes a *loyal* customer: she buys two cups and a teapot, all from him.\n\n\"You said sorry,\" she tells him. \"Nobody says sorry in this market.\"",
    "vocab": [
     {
@@ -8090,42 +8090,42 @@
      "mark": "faulty",
      "ipa": "/ˈfɔːlti/",
      "def": "broken, not working as it should",
-     "audio": "a1-d65-w-faulty.mp3"
+     "audio": "a1-d65-w-faulty-us.mp3"
     },
     {
      "word": "refund",
      "mark": "refund",
      "ipa": "/ˈriːfʌnd/",
      "def": "the money you get back for something you return",
-     "audio": "a1-d65-w-refund.mp3"
+     "audio": "a1-d65-w-refund-us.mp3"
     },
     {
      "word": "replace",
      "mark": "replace",
      "ipa": "/rɪˈpleɪs/",
      "def": "to put a new thing in place of the old one",
-     "audio": "a1-d65-w-replace.mp3"
+     "audio": "a1-d65-w-replace-us.mp3"
     },
     {
      "word": "apologise",
      "mark": "apologise",
      "ipa": "/əˈpɒlədʒaɪz/",
      "def": "to say sorry",
-     "audio": "a1-d65-w-apologise.mp3"
+     "audio": "a1-d65-w-apologise-us.mp3"
     },
     {
      "word": "loyal",
      "mark": "loyal",
      "ipa": "/ˈlɔɪəl/",
      "def": "always coming back to the same shop or person",
-     "audio": "a1-d65-w-loyal.mp3"
+     "audio": "a1-d65-w-loyal-us.mp3"
     },
     {
      "word": "teapot",
      "mark": "teapot",
      "ipa": "/ˈtiːpɒt/",
      "def": "the pot you make and pour tea from",
-     "audio": "a1-d65-w-teapot.mp3"
+     "audio": "a1-d65-w-teapot-us.mp3"
     }
    ],
    "quiz": [
@@ -8742,7 +8742,7 @@
    "title": "The Shop That Closed",
    "titleAr": "المحل اللي قفل",
    "canDo": "تتكلم عن سبب قفل شغل.",
-   "audio": "a1-d71-story.mp3",
+   "audio": "a1-d71-story-us.mp3",
    "passage": "The shop next to the bakery *closes* in April. It sold shoes for eleven years.\n\nOn the last day, the owner sits outside on a chair with the *keys* in his hand. The shop is *empty*: only a mark on the wall where the mirror was.\n\n\"Why?\" I ask.\n\n\"*Debt*,\" he says. \"I took shoes from the big market and could not pay. Then I took more shoes to pay for the first ones.\"\n\n\"And the *notice* on the door?\"\n\n\"For the people who paid me before. I *hand over* their shoes. That is all I can do.\"\n\nHe says the street is full of new shops that sell the same shoes for less, and the young people buy from their phones.\n\n\"Eleven years,\" he says, and puts the keys in his pocket. Then he stands up and asks if I want a chair, because he will not need it.",
    "vocab": [
     {
@@ -8750,42 +8750,42 @@
      "mark": "closes",
      "ipa": "/ˈkləʊzɪz/",
      "def": "stops doing business, for good",
-     "audio": "a1-d71-w-closes.mp3"
+     "audio": "a1-d71-w-closes-us.mp3"
     },
     {
      "word": "keys",
      "mark": "keys",
      "ipa": "/kiːz/",
      "def": "the metal things that open doors",
-     "audio": "a1-d71-w-keys.mp3"
+     "audio": "a1-d71-w-keys-us.mp3"
     },
     {
      "word": "outside",
      "mark": "outside",
      "ipa": "/ˌaʊtˈsaɪd/",
      "def": "not inside a building",
-     "audio": "a1-d71-w-outside.mp3"
+     "audio": "a1-d71-w-outside-us.mp3"
     },
     {
      "word": "debt",
      "mark": "debt",
      "ipa": "/det/",
      "def": "money you took and must pay back",
-     "audio": "a1-d71-w-debt.mp3"
+     "audio": "a1-d71-w-debt-us.mp3"
     },
     {
      "word": "pocket",
      "mark": "pocket",
      "ipa": "/ˈpɒkɪt/",
      "def": "the small bag in your clothes for money and keys",
-     "audio": "a1-d71-w-pocket.mp3"
+     "audio": "a1-d71-w-pocket-us.mp3"
     },
     {
      "word": "hand over",
      "mark": "hand over",
      "ipa": "/ˌhænd ˈəʊvə(r)/",
      "def": "to give something to someone",
-     "audio": "a1-d71-w-hand-over.mp3"
+     "audio": "a1-d71-w-hand-over-us.mp3"
     }
    ],
    "quiz": [
@@ -9072,7 +9072,7 @@
    "title": "My First Sale",
    "titleAr": "أول بيعة ليا",
    "canDo": "تحكي أول بيعة عملتها.",
-   "audio": "a1-d74-story.mp3",
+   "audio": "a1-d74-story-us.mp3",
    "passage": "My first sale was a *stall* of mint and basil outside the market. I was nineteen, and I was very *nervous*.\n\nA woman came and asked, \"How much?\"\n\n\"Five pounds,\" I said. Too fast. She looked at me and walked away.\n\nMy mother, who was watching from the door, said, \"You must let them look first. Then you say the price.\"\n\nThe next woman took a bunch of mint and smelled it. \"Three,\" she said.\n\n\"Four,\" I said. \"It is fresh this morning.\"\n\nWe made a *bargain* at four. She gave me four pounds from her *wallet*, and I put them in my pocket.\n\nIt was only four pounds, and my hands were cold. But I remember it better than any money I made later. My mother gave me a *handshake* like two men in a shop, and I felt tall.",
    "vocab": [
     {
@@ -9080,42 +9080,42 @@
      "mark": "stall",
      "ipa": "/stɔːl/",
      "def": "a small table in the street where you sell things",
-     "audio": "a1-d74-w-stall.mp3"
+     "audio": "a1-d74-w-stall-us.mp3"
     },
     {
      "word": "nervous",
      "mark": "nervous",
      "ipa": "/ˈnɜːvəs/",
      "def": "worried and not calm",
-     "audio": "a1-d74-w-nervous.mp3"
+     "audio": "a1-d74-w-nervous-us.mp3"
     },
     {
      "word": "bargain",
      "mark": "bargain",
      "ipa": "/ˈbɑːɡɪn/",
      "def": "an agreement on a price after talking about it",
-     "audio": "a1-d74-w-bargain.mp3"
+     "audio": "a1-d74-w-bargain-us.mp3"
     },
     {
      "word": "wallet",
      "mark": "wallet",
      "ipa": "/ˈwɒlɪt/",
      "def": "a small flat thing you keep money in",
-     "audio": "a1-d74-w-wallet.mp3"
+     "audio": "a1-d74-w-wallet-us.mp3"
     },
     {
      "word": "coins",
      "mark": "coin",
      "ipa": "/kɔɪnz/",
      "def": "money made of metal",
-     "audio": "a1-d74-w-coins.mp3"
+     "audio": "a1-d74-w-coins-us.mp3"
     },
     {
      "word": "handshake",
      "mark": "handshake",
      "ipa": "/ˈhændʃeɪk/",
      "def": "when two people hold hands to say yes or hello",
-     "audio": "a1-d74-w-handshake.mp3"
+     "audio": "a1-d74-w-handshake-us.mp3"
     }
    ],
    "quiz": [
@@ -10722,7 +10722,7 @@
    "title": "The Woman Who Sells Gold",
    "titleAr": "الست اللي بتبيع الدهب",
    "canDo": "تتكلم عن الدهب كحاجة بتتحفظ فيها الفلوس.",
-   "audio": "a1-d89-story.mp3",
+   "audio": "a1-d89-story-us.mp3",
    "passage": "When my mother needs money, she does not go to the bank first. She goes to the *jeweller* on the main road.\n\nShe puts a *bracelet* on the small glass table. He looks at it through a glass, puts it on a small scale, and says, \"Eight grams. Today the *gold* is 3,200 a gram. I give you 24,000.\"\n\n\"And if I come back in two months?\"\n\n\"You buy it back at the price of that day. If the gold goes up, you pay more. If it goes down, you pay less.\"\n\nShe thinks about the money in the box at home, which buys a little less every year, and about the bracelet, which does not. Gold does not go bad. You cannot *melt* it by mistake. It does not care about the *news*.\n\nShe sells it. \"This is not a *pure* business,\" she says. \"But it is a safe one: gold is always worth something.\"",
    "vocab": [
     {
@@ -10730,42 +10730,42 @@
      "mark": "jeweller",
      "ipa": "/ˈdʒuːələ(r)/",
      "def": "the person who buys and sells gold and jewellery",
-     "audio": "a1-d89-w-jeweller.mp3"
+     "audio": "a1-d89-w-jeweller-us.mp3"
     },
     {
      "word": "bracelet",
      "mark": "bracelet",
      "ipa": "/ˈbreɪslət/",
      "def": "a ring of gold or silver you wear on your arm",
-     "audio": "a1-d89-w-bracelet.mp3"
+     "audio": "a1-d89-w-bracelet-us.mp3"
     },
     {
      "word": "gold",
      "mark": "gold",
      "ipa": "/ɡəʊld/",
      "def": "the yellow metal people keep money in",
-     "audio": "a1-d89-w-gold.mp3"
+     "audio": "a1-d89-w-gold-us.mp3"
     },
     {
      "word": "value",
      "mark": "value",
      "ipa": "/ˈvæljuː/",
      "def": "how much money something is worth",
-     "audio": "a1-d89-w-value.mp3"
+     "audio": "a1-d89-w-value-us.mp3"
     },
     {
      "word": "melt",
      "mark": "melt",
      "ipa": "/melt/",
      "def": "to become liquid when it is hot",
-     "audio": "a1-d89-w-melt.mp3"
+     "audio": "a1-d89-w-melt-us.mp3"
     },
     {
      "word": "pure",
      "mark": "pure",
      "ipa": "/pjʊə(r)/",
      "def": "with nothing else mixed in",
-     "audio": "a1-d89-w-pure.mp3"
+     "audio": "a1-d89-w-pure-us.mp3"
     }
    ],
    "quiz": [
@@ -30413,7 +30413,7 @@
    "titleAr": "متحف الأيام العادية",
    "canDo": "توصف متحف للحاجات العادية وتشرح فكرته.",
    "audio": "c1-d323-story-us.mp3",
-   "passage": "The museum is on the second floor of a building with no lift, and the *curator* is a woman of seventy who was once a school inspector. There is no ticket desk. There is a box for donations and a note asking you not to touch, written in the apologetic handwriting of someone who knows you will touch.\n\nThe rooms hold nothing that a real museum would want. A shoe repairer's last, worn smooth on one side. Three hundred *unremarkable* shopping lists, donated by families who found them in coat pockets. A kitchen table with the varnish gone in one corner, where a man did the accounts of a shop for thirty-one years. A single plastic comb.\n\nWhat makes it work is the *placards*. Each object has two lines: what it is, and what it was for. \"Receipt spike, used in a pharmacy in 1971. Every paper in the shop passed through this spike, and the owner could tell you which month any of them was from.\" Nothing is described as beautiful. Nothing is described as important. The second line does all the work, and it does it by being completely plain.\n\nI went on a Tuesday afternoon and was the only visitor. The curator followed me at a distance, and when I stopped in front of the table she said, \"He was my father. He never sat at that end. That end was for my mother's sewing and she was left-handed, which is why the light is on that side.\" Then she went back to her chair by the window, having done the only thing a *curator* of this kind can do, which is to attach a life to a piece of furniture without raising her voice.\n\nIt would be easy to be *mundane* about this and say the museum celebrates ordinary people. It does not, and I think it would be insulted by the idea. It celebrates the fact that ordinary things are where the evidence lives. A family photograph is a performance; a shopping list is a confession. One shows you what people wanted you to see and the other shows you that they had run out of soap and were worried about their mother.\n\nThe most affecting room is the last one, which is full of *heirlooms* that nobody wanted. A set of glasses. A wall clock. A suitcase with a label from a ship that stopped sailing in 1964. All of them were left in flats after a death, and the families brought them here because throwing them away felt like a verdict. The museum does not judge the families. It simply gives the objects a *unglamorous* second life as evidence, which is more than most of us will get.\n\nI asked her what happens when she dies. She said she had written it all down, that the building was rented, that the collection would be dispersed and that this was fine. \"A museum that lasts forever is a warehouse,\" she said. \"I only need it to last until people stop needing it, and then it should close and somebody should use the rooms for something else.\" She said it the way you would describe the weather, and I have thought about it every week since.\n\nThere is a visitor book by the door and I read it, which I do not think she expected. Most entries say beautiful or moving or thank you. One says, \"I came for my mother's glasses.\" Under it, in a different pen, somebody has written: \"I hope you found them.\" Two strangers, one book, no names, and the whole argument of the museum in three lines. I did not write anything. There was nothing I could add that would survive being read by the next person.",
+   "passage": "The museum is on the second floor of a building with no lift, and the *curator* is a woman of seventy who was once a school inspector. There is no ticket desk. There is a box for donations and a note asking you not to touch, written in the apologetic handwriting of someone who knows you will touch.\n\nThe rooms hold nothing that a real museum would want. A shoe repairer's last, worn smooth on one side. Three hundred *unremarkable* shopping lists, donated by families who found them in coat pockets. A kitchen table with the varnish gone in one corner, where a man did the accounts of a shop for thirty-one years. A single plastic comb.\n\nWhat makes it work is the *placards*. Each object has two lines: what it is, and what it was for. \"Receipt spike, used in a pharmacy in 1971. Every paper in the shop passed through this spike, and the owner could tell you which month any of them was from.\" Nothing is described as beautiful. Nothing is described as important. The second line does all the work, and it does it by being completely plain.\n\nI went on a Tuesday afternoon and was the only visitor. The curator followed me at a distance, and when I stopped in front of the table she said, \"He was my father. He never sat at that end. That end was for my mother's sewing and she was left-handed, which is why the light is on that side.\" Then she went back to her chair by the window, having done the only thing a *curator* of this kind can do, which is to attach a life to a piece of furniture without raising her voice.\n\nIt would be easy to shrug and call all of this *mundane*: ordinary objects, ordinary people. The museum does more than that, and I think it would be insulted by the idea. It celebrates the fact that ordinary things are where the evidence lives. A family photograph is a performance; a shopping list is a confession. One shows you what people wanted you to see and the other shows you that they had run out of soap and were worried about their mother.\n\nThe most affecting room is the last one, which is full of *heirlooms* that nobody wanted. A set of glasses. A wall clock. A suitcase with a label from a ship that stopped sailing in 1964. All of them were left in flats after a death, and the families brought them here because throwing them away felt like a verdict. The museum does not judge the families. It simply gives the objects a *unglamorous* second life as evidence, which is more than most of us will get.\n\nI asked her what happens when she dies. She said she had written it all down, that the building was rented, that the collection would be dispersed and that this was fine. \"A museum that lasts forever is a warehouse,\" she said. \"I only need it to last until people stop needing it, and then it should close and somebody should use the rooms for something else.\" She said it the way you would describe the weather, and I have thought about it every week since.\n\nThere is a visitor book by the door and I read it, which I do not think she expected. Most entries say beautiful or moving or thank you. One says, \"I came for my mother's glasses.\" Under it, in a different pen, somebody has written: \"I hope you found them.\" Two strangers, one book, no names, and the whole argument of the museum in three lines. I did not write anything. There was nothing I could add that would survive being read by the next person.",
    "vocab": [
     {
      "word": "curator",
@@ -32833,7 +32833,7 @@
    "titleAr": "حياة اتبنت من ورق",
    "canDo": "تحكي حياة اتبنت من ورق.",
    "audio": "c1-d340-story.mp3",
-   "passage": "My father kept everything in a biscuit tin: a marriage certificate, three school reports, a photograph of a man I never met, and a piece of paper from 1974 that gave him the right to work in a country that no longer exists under that name.\n\nWhen he died, I sat on the floor of his flat with that tin and understood that his life could be *assembled* from it and would still be missing the only parts that mattered. There was no document for the year he spent ill, or for the money he sent to his brother, or for the argument that ended a friendship of twenty years.\n\nThe papers were all about permission. Permission to work, to stay, to marry, to be counted. A working man's archive is not a record of what he did; it is a record of what he was allowed to do. That is the difference between my father's tin and my own folder, and I do not think it is a difference in our lives. I think it is a difference in what the state found worth writing down.\n\nOne document had been *forged*, or rather amended: a date of birth, changed by two years so that he could take a job. He never told me. I found it by comparing two papers and seeing the *stumble* in the handwriting, the place where a seven had been made into a nine with a careful extra stroke. I have never been able to decide whether that was courage or the ordinary arithmetic of a hungry man.\n\nThere is a page in the tin that gives him *custody* of me, in a language I had to have translated. It says he is a fit person to raise a child, signed by a judge who never met him. Reading it forty years later, I found myself grateful to a stranger for a sentence that was probably not true in any sense the judge could have known.\n\nWhat the tin does contain, unexpectedly, is *kin*. Not the names I knew: three names I had never heard, on the back of a photograph, in his handwriting, with the word cousin written twice and once with a question mark. A whole branch of a family, reduced to a pencil note, and nobody left to ask.\n\nMy *ancestry* is therefore partly a filing problem. I could hire someone to look for a record in a church or an office and probably find something. I have not done it. There is a part of me that prefers the question mark on the back of the photograph to any answer, and I recognise that this is a sentimental position that my father, who kept every paper, would not have respected.\n\nWhat I did do was keep the tin. It sits on a shelf in my flat next to a folder of my own, and my daughter has asked twice what is in it, and I have said, both times, that it is *trace* of a man who arrived somewhere with nothing and was required to prove it in writing, and that one day I will show her every page.\n\nThe tin also holds a receipt for a bed, bought in 1979, paid in instalments over eleven months, and stamped each time by the shop. Eleven stamps on a small piece of paper, in a life with no other record of that year at all. I do not know why he kept it. I know that when I found it I sat on the floor for a long time, because a bed paid for eleven times is a more honest document than any certificate in the box.",
+   "passage": "My father kept everything in a biscuit tin: a marriage certificate, three school reports, a photograph of a man I never met, and a piece of paper from 1974 that gave him the right to work in a country that no longer exists under that name.\n\nWhen he died, I sat on the floor of his flat with that tin and understood that his life could be *assembled* from it and would still be missing the only parts that mattered. There was no document for the year he spent ill, or for the money he sent to his brother, or for the argument that ended a friendship of twenty years.\n\nThe papers were all about permission. Permission to work, to stay, to marry, to be counted. A working man's archive is not a record of what he did; it is a record of what he was allowed to do. That is the difference between my father's tin and my own folder, and I do not think it is a difference in our lives. I think it is a difference in what the state found worth writing down.\n\nOne document had been *forged*, or rather amended: a date of birth, changed by two years so that he could take a job. He never told me. I found it by comparing two papers and seeing the *stumble* in the handwriting, the place where a seven had been made into a nine with a careful extra stroke. I have never been able to decide whether that was courage or the ordinary arithmetic of a hungry man.\n\nThere is a page in the tin that gives him *custody* of me, in a language I had to have translated. It says he is a fit person to raise a child, signed by a judge who never met him. Reading it forty years later, I found myself grateful to a stranger for a sentence that was probably not true in any sense the judge could have known.\n\nWhat the tin does contain, unexpectedly, is *kin*. Not the names I knew: three names I had never heard, on the back of a photograph, in his handwriting, with the word cousin written twice and once with a question mark. A whole branch of a family, reduced to a pencil note, and nobody left to ask.\n\nMy *ancestry* is therefore partly a filing problem. I could hire someone to look for a record in a church or an office and probably find something. I have not done it. There is a part of me that prefers the question mark on the back of the photograph to any answer, and I recognise that this is a sentimental position that my father, who kept every paper, would not have respected.\n\nWhat I did do was keep the tin. It sits on a shelf in my flat next to a folder of my own, and my daughter has asked twice what is in it, and I have said, both times, that it is a *trace* of a man who arrived somewhere with nothing and was required to prove it in writing, and that one day I will show her every page.\n\nThe tin also holds a receipt for a bed, bought in 1979, paid in instalments over eleven months, and stamped each time by the shop. Eleven stamps on a small piece of paper, in a life with no other record of that year at all. I do not know why he kept it. I know that when I found it I sat on the floor for a long time, because a bed paid for eleven times is a more honest document than any certificate in the box.",
    "vocab": [
     {
      "word": "forged",
@@ -33383,7 +33383,7 @@
    "titleAr": "الشغل البطيء إنك تبقى محلي",
    "canDo": "تشرح الشغل البطيء إنك تبقى محلي.",
    "audio": "c1-d345-story.mp3",
-   "passage": "There is no ceremony for becoming local. Nobody hands you anything. One day you realise that you know which of the two bakeries is better and why, and that you have opinions about a bus route, and that the man in the hardware shop has started telling you what he thinks about the council.\n\nThe *accumulation* is so slow that it cannot be felt while it happens. It took me two years to stop translating in my head and five to stop rehearsing sentences before saying them, and neither moment announced itself. I only know they happened because the work I used to do is no longer being done.\n\nWhat I did, in the end, was nothing clever. I went to the same places at the same times. *Punctuality* turned out to be a form of honesty here: arriving when you said you would was noticed, and after a few months it was noticed in the way that a reputation is noticed, which is silently and in advance.\n\nI also learned to be wrong in public. In the first year I would not ask a question unless I had prepared it. In the third year I asked badly and let people laugh and let them help me, and that was the year the neighbourhood began to *compensate* for my language, which is the first real sign that you have been accepted: people stop listening to how you say it and start answering what you said.\n\nThere is a small *vindicate* moment that I remember, though I would not tell anyone about it at dinner. A woman at the school gate asked me the way to a street I knew, and I gave her the directions in the local way, with the shop and the tree and the turn by the mosque, and she thanked me and went off, and I stood there feeling an absurd pride that I had been mistaken for somebody who lived here.\n\nThe paperwork was easy compared to this. *Citizenship* took four years and a folder. Being treated as a person who belongs here took nine, and no part of it was something I could have demanded. That is the part nobody puts in the brochure, and it is the only part that matters.\n\nI know people who have lived here for fifteen years and have never become local, and they are not lazy. They live in the international part of the city, they work in English, they eat in the same six restaurants, and their lives are comfortable and completely enclosed. I do not judge them. I only notice that their lives here could be moved to another city with almost no change, and that mine could not.\n\nThe last thing I would say is that becoming local is not the same as losing yourself. I am more myself here than I was at home, in the way that a man is more himself in a room where he has had to earn the furniture. I have kept the things that mattered, the habits that came with a *lineage*, and I have let go of the things that were only habit, and I could not have told you which was which before I left.\n\nI have stopped being able to answer the question of where I am from in a single sentence, and I have noticed that people ask it less now, which is its own kind of answer. The other day a man in the shop asked me whether I had been away, and I said I had been home, and neither of us thought anything of it, and I did not realise until the evening what I had said and how easily it had come out.",
+   "passage": "There is no ceremony for becoming local. Nobody hands you anything. One day you realise that you know which of the two bakeries is better and why, and that you have opinions about a bus route, and that the man in the hardware shop has started telling you what he thinks about the council.\n\nThe *accumulation* is so slow that it cannot be felt while it happens. It took me two years to stop translating in my head and five to stop rehearsing sentences before saying them, and neither moment announced itself. I only know they happened because the work I used to do is no longer being done.\n\nWhat I did, in the end, was nothing clever. I went to the same places at the same times. *Punctuality* turned out to be a form of honesty here: arriving when you said you would was noticed, and after a few months it was noticed in the way that a reputation is noticed, which is silently and in advance.\n\nI also learned to be wrong in public. In the first year I would not ask a question unless I had prepared it. In the third year I asked badly and let people laugh and let them help me, and that was the year the neighbourhood began to *compensate* for my language, which is the first real sign that you have been accepted: people stop listening to how you say it and start answering what you said.\n\nThere is a small moment of *vindication* that I remember, though I would not tell anyone about it at dinner. A woman at the school gate asked me the way to a street I knew, and I gave her the directions in the local way, with the shop and the tree and the turn by the mosque, and she thanked me and went off, and I stood there feeling an absurd pride that I had been mistaken for somebody who lived here.\n\nThe paperwork was easy compared to this. *Citizenship* took four years and a folder. Being treated as a person who belongs here took nine, and no part of it was something I could have demanded. That is the part nobody puts in the brochure, and it is the only part that matters.\n\nI know people who have lived here for fifteen years and have never become local, and they are not lazy. They live in the international part of the city, they work in English, they eat in the same six restaurants, and their lives are comfortable and completely enclosed. I do not judge them. I only notice that their lives here could be moved to another city with almost no change, and that mine could not.\n\nThe last thing I would say is that becoming local is not the same as losing yourself. I am more myself here than I was at home, in the way that a man is more himself in a room where he has had to earn the furniture. I have kept the things that mattered, the habits that came with a *lineage*, and I have let go of the things that were only habit, and I could not have told you which was which before I left.\n\nI have stopped being able to answer the question of where I am from in a single sentence, and I have noticed that people ask it less now, which is its own kind of answer. The other day a man in the shop asked me whether I had been away, and I said I had been home, and neither of us thought anything of it, and I did not realise until the evening what I had said and how easily it had come out.",
    "vocab": [
     {
      "word": "accumulation",
@@ -33407,8 +33407,8 @@
      "audio": "c1-d345-w-compensate.mp3"
     },
     {
-     "word": "vindicate",
-     "mark": "vindicate",
+     "word": "vindication",
+     "mark": "vindication",
      "ipa": "/ˈvɪndɪkeɪt/",
      "def": "to prove that something was right or justified",
      "audio": "c1-d345-w-vindicate.mp3"
@@ -35253,7 +35253,7 @@
    "titleAr": "حساب الجوع",
    "canDo": "تشرح حساب الجوع وأرقامه.",
    "audio": "c1-d358-story.mp3",
-   "passage": "There is a number in the reports for people who are food insecure, and there is a different number for people who are hungry, and the gap between the two numbers is where most of the honesty about this subject lives.\n\n*Malnutrition* is the word the reports use, and it is a careful word. It covers a child who is not growing properly, a man who is eating enough calories and nothing else, a pregnant woman who is tired all the time. It does not cover the specific, physical, unarguable feeling of not having eaten, because that feeling is harder to count and impossible to put in a table.\n\nI once helped to count, for one week, in one street. We asked four hundred households what they had eaten the day before, and the answers were not what I expected. Very few people said they had eaten nothing. Most of them had eaten bread and tea, or rice and oil, and had eaten it twice, and had eaten it every day for a month.\n\nThat is the shape of hunger in a city: not *famine*, not the photographs, but a diet that has been reduced to its cheapest working parts. It is a kind of *hoarding* of the present, a decision made every morning to spend what there is on today rather than on a future that has no room in it.\n\nThe arithmetic is what stays with me. A family of five, a *destitution* that arrives not in one blow but in a series of small decisions: the milk replaced by tea, the chicken replaced by eggs, the eggs replaced by lentils, and then the lentils measured. Nobody in that family would describe themselves as poor. They would describe themselves as managing.\n\n*Penury* is a word from books. The thing itself is quieter and has better manners. It is a woman at a market stall putting back two tomatoes and keeping one, and doing it in a way that does not attract attention, and then talking cheerfully to the man next to her about the price of everything, because talking about prices is what people do when they cannot change them.\n\nWhat the numbers miss is the *yield* of all this. A child who is undernourished at four does not simply get better at nine; the arithmetic of the body is that some things are decided early and stay decided. Every report I have read says the same thing in different words: the cheapest place to intervene is the earliest, and the earliest is the place where the political attention never is.\n\nI do not have a solution and I distrust anybody who arrives with one. What I have is a week of asking questions on one street, and the conviction that the word hunger has been moved out of the conversation and replaced by a word that sounds like a measurement, and that the measurement is being used to make the thing smaller than it is.\n\nThe week I spent asking those questions changed something in the way I read a newspaper. Before, a figure about food prices was a figure. Now it is a woman I met on a Tuesday who apologised for the state of her kitchen before I had asked her anything, and who offered me tea that I understood, halfway through drinking it, that she could not really afford. I have never worked out whether accepting that tea was the right thing to do. I think about it more often than I think about the numbers.\n\nI still have the notebook from that week, and I have never shown it to anybody, because it does not contain a single fact that would change a policy and it contains about forty that would change an argument.",
+   "passage": "There is a number in the reports for people who are food insecure, and there is a different number for people who are hungry, and the gap between the two numbers is where most of the honesty about this subject lives.\n\n*Malnutrition* is the word the reports use, and it is a careful word. It covers a child who is not growing properly, a man who is eating enough calories and nothing else, a pregnant woman who is tired all the time. It does not cover the specific, physical, unarguable feeling of not having eaten, because that feeling is harder to count and impossible to put in a table.\n\nI once helped to count, for one week, in one street. We asked four hundred households what they had eaten the day before, and the answers were not what I expected. Very few people said they had eaten nothing. Most of them had eaten bread and tea, or rice and oil, and had eaten it twice, and had eaten it every day for a month.\n\nThat is the shape of hunger in a city: not *famine*, not the photographs, but a diet that has been reduced to its cheapest working parts. It is a kind of *hoarding* of the present, a decision made every morning to spend what there is on today rather than on a future that has no room in it.\n\nThe arithmetic is what stays with me. A family of five, and a slide into *destitution* that arrives not in one blow but in a series of small decisions: the milk replaced by tea, the chicken replaced by eggs, the eggs replaced by lentils, and then the lentils measured. Nobody in that family would describe themselves as poor. They would describe themselves as managing.\n\n*Penury* is a word from books. The thing itself is quieter and has better manners. It is a woman at a market stall putting back two tomatoes and keeping one, and doing it in a way that does not attract attention, and then talking cheerfully to the man next to her about the price of everything, because talking about prices is what people do when they cannot change them.\n\nWhat the numbers miss is the *yield* of all this. A child who is undernourished at four does not simply get better at nine; the arithmetic of the body is that some things are decided early and stay decided. Every report I have read says the same thing in different words: the cheapest place to intervene is the earliest, and the earliest is the place where the political attention never is.\n\nI do not have a solution and I distrust anybody who arrives with one. What I have is a week of asking questions on one street, and the conviction that the word hunger has been moved out of the conversation and replaced by a word that sounds like a measurement, and that the measurement is being used to make the thing smaller than it is.\n\nThe week I spent asking those questions changed something in the way I read a newspaper. Before, a figure about food prices was a figure. Now it is a woman I met on a Tuesday who apologised for the state of her kitchen before I had asked her anything, and who offered me tea that I understood, halfway through drinking it, that she could not really afford. I have never worked out whether accepting that tea was the right thing to do. I think about it more often than I think about the numbers.\n\nI still have the notebook from that week, and I have never shown it to anybody, because it does not contain a single fact that would change a policy and it contains about forty that would change an argument.",
    "vocab": [
     {
      "word": "malnutrition",
