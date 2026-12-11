@@ -2,8 +2,8 @@
 {% block guest %}
 <div class="card auth"><h1 class="c">{{ _('Welcome back') }}</h1><p class="muted c">{{ _('Sign in with your email or phone number') }}</p>
 <form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="next" value="{{ request.values.get('next','') }}">
-<label>{{ _('Email or phone') }}<input name="email" required autocomplete="username" autofocus dir="ltr"></label>
-<label>{{ _('Password') }}<input name="password" type="password" required autocomplete="current-password"></label>
+<label>{{ _('Phone number or email') }}<input name="email" required autocomplete="username" autofocus dir="ltr" aria-describedby="id-h"></label><p class="hint" id="id-h">{{ _('Required. Type your Egyptian mobile number, or the email you added to your account.') }}</p>
+<label>{{ _('Password') }}<span class="pw"><input name="password" type="password" required autocomplete="current-password"><button type="button" class="pw-eye" aria-pressed="false" data-show="{{ _('Show password') }}" data-hide="{{ _('Hide password') }}" aria-label="{{ _('Show password') }}"><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5 5.5 12 5.5 22.5 12 22.5 12 19 18.5 12 18.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5 5.5 12 5.5 22.5 12 22.5 12 19 18.5 12 18.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/><path d="M3 3l18 18"/></svg></button></span></label>
 <button class="btn primary lg">{{ _('Sign in') }}</button></form>
 <p class="c small">{{ _('New here?') }} <a href="{{ url_for('register_student', next=request.values.get('next','')) }}">{{ _('Register and take the free placement test') }}</a></p>
 <p class="muted small c">{{ _('Forgot your password? Ask the academy to reset it.') }}</p></div>

@@ -1602,6 +1602,12 @@ Free development plan ||| خطة تطوير مجانية
 Free placement test ||| امتحان تحديد المستوى المجاني
 Free trial lecture ||| المحاضرة المجانية
 Sign up now ||| سجل الآن
+Phone number or email ||| رقم التليفون أو الإيميل
+Required. Type your Egyptian mobile number, or the email you added to your account. ||| مطلوب. اكتب رقم موبايلك المصري، أو الإيميل اللي ضفته على حسابك.
+Enter your Egyptian mobile number, like 01012345678, or your email. ||| اكتب رقم موبايل مصري صح زي 01012345678، أو الإيميل بتاعك.
+Show password ||| إظهار كلمة السر
+Hide password ||| إخفاء كلمة السر
+Required. An Egyptian mobile number, like 01012345678. We use it to contact you. ||| مطلوب. رقم موبايل مصري زي 01012345678. بنستخدمه عشان نكلمك.
 """
 
 AR = {}

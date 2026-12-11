@@ -549,6 +549,13 @@ def register(app):
             return redirect(url_for("index"))
         if request.method == "POST":
             ident = clean(request.form.get("email")).lower()
+            # phone is the account's real key, so a number typed here has to be a valid Egyptian mobile;
+            # an email still works when the account has one.
+            if "@" not in ident:
+                ident = S.norm_phone(ident)
+                if not re.fullmatch(r"01[0125][0-9]{8}", ident or ""):
+                    flash_(tr(g.lang, "Enter your Egyptian mobile number, like 01012345678, or your email."), "err")
+                    return render_template("login.html"), 400
             ip = request.remote_addr or ""
             fails = q("SELECT COUNT(*) c FROM login_attempts WHERE (email=? OR ip=?) AND at>datetime('now','-15 minutes') AND email!='register'",
                       (ident, ip), one=True)["c"]

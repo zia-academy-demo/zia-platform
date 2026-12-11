@@ -354,3 +354,19 @@ document.addEventListener('change', function (e) {
     paint();
   });
 })();
+
+/* password fields: eye toggle so the typist can read what they wrote */
+(function () {
+  document.querySelectorAll('.pw').forEach(function (w) {
+    var inp = w.querySelector('input'), btn = w.querySelector('.pw-eye');
+    if (!inp || !btn) return;
+    btn.addEventListener('click', function () {
+      var show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      w.classList.toggle('on', show);
+      btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      var lbl = btn.getAttribute(show ? 'data-hide' : 'data-show');
+      if (lbl) btn.setAttribute('aria-label', lbl);
+    });
+  });
+})();
