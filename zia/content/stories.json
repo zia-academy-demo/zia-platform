@@ -15513,7 +15513,7 @@
      "q": "What does the landlady say at first?",
      "options": [
       "She will come today",
-      "The flat is not hers",
+      "The apartment is not hers",
       "Small repairs are yours",
       "She will lower the rent"
      ],
@@ -15672,8 +15672,8 @@
    "title": "The Man Who Fixed the Water",
    "titleAr": "الراجل اللي صلّح المية",
    "canDo": "تتعامل مع سبّاك أو فني وتتفق على السعر.",
-   "audio": "a2-d137-story.mp3",
-   "passage": "The water came out from under the sink, and the man who came to fix it had no card, no van, and no name on his shirt.\n\nHe looked at the *pipe* for one minute and said, \"The *joint*. Two hundred.\"\n\n\"Two hundred for a joint?\"\n\n\"Two hundred for me, the *labor*, and the *washer*. The pipe is fine.\"\n\nI asked him for an *estimate* in writing, because a friend told me to always ask. He wrote it on the back of a paper: 200, parts included, no more. He wrote his name and his phone number under it, which I did not expect.\n\nHe worked for forty minutes with a *wrench* and a cloth, and he talked the whole time about his son who is studying engineering and does not want to be a plumber.\n\n\"Why not?\" I asked.\n\n\"Because he wants a desk,\" he said. \"And I want him to have one.\"\n\nHe took 200 and did not ask for more. I gave him a tea and he drank it standing up, and then he went to the next flat, where the same thing was happening.",
+   "audio": "a2-d137-story-rw43-us.mp3",
+   "passage": "The water came out from under the sink, and the man who came to fix it had no card, no van, and no name on his shirt.\n\nHe looked at the *pipe* for one minute and said, \"The *joint*. Two hundred.\"\n\n\"Two hundred for a joint?\"\n\n\"Two hundred for me, the *labor*, and the *washer*. The pipe is fine.\"\n\nI asked him for an *estimate* in writing, because a friend told me to always ask. He wrote it on the back of a paper: 200, parts included, no more. He wrote his name and his phone number under it, which I did not expect.\n\nHe worked for forty minutes with a *wrench* and a cloth, and he talked the whole time about his son who is studying engineering and does not want to be a plumber.\n\n\"Why not?\" I asked.\n\n\"Because he wants a desk,\" he said. \"And I want him to have one.\"\n\nHe took 200 and did not ask for more. I gave him a tea and he drank it standing up, and then he went to the next apartment, where the same thing was happening.",
    "vocab": [
     {
      "word": "pipe",
@@ -16392,7 +16392,7 @@
     {
      "q": "Why could he not take the elevator to the third floor?",
      "options": [
-      "The lift is old",
+      "The elevator is old",
       "He had no pass",
       "The button is broken",
       "It was closed"
