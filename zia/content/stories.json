@@ -10,7 +10,8 @@
   "batch-4-a1-d52-56",
   "batch-5-a1-d57-61",
   "batch-6-a1-d62-71",
-  "batch-7-a1-d72-81"
+  "batch-7-a1-d72-81",
+  "batch-8-a1-d82-91"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -9893,6 +9894,1106 @@
     }
    ],
    "words": 136
+  },
+  {
+   "id": "a1-d82",
+   "day": 82,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Why Is Everything More Expensive?",
+   "titleAr": "ليه كل حاجة غليت؟",
+   "canDo": "تسأل وتجاوب عن سبب ارتفاع الأسعار.",
+   "audio": "a1-d82-story.mp3",
+   "passage": "My neighbour asks me the question everybody asks: \"Why is everything more expensive?\"\n\nI am not an economist, but I can give three *reasons*.\n\nThe first is *fuel*. When diesel is dear, every lorry costs more, and everything in the lorry costs more.\n\nThe second is a *shortage*. If there is less sugar in the country, the sugar in the shop goes up. Not because the shop is bad, but because there is not enough.\n\nThe third is the *increase* in the price of money itself. If you borrow, you pay more back.\n\n\"So who is the thief?\" he says.\n\n\"Nobody,\" I say. \"That is the hard part. Twenty *percent* here, ten percent there, and at the end of the year the *news* says the prices went up by thirty.\"\n\nHe thinks and says, \"Then I will buy the rice today.\"",
+   "vocab": [
+    {
+     "word": "reason",
+     "mark": "reasons",
+     "ipa": "/ˈriːzn/",
+     "def": "the thing that explains why something happens",
+     "audio": "a1-d82-w-reason.mp3"
+    },
+    {
+     "word": "fuel",
+     "mark": "fuel",
+     "ipa": "/ˈfjuːəl/",
+     "def": "diesel or petrol that makes a vehicle move",
+     "audio": "a1-d82-w-fuel.mp3"
+    },
+    {
+     "word": "shortage",
+     "mark": "shortage",
+     "ipa": "/ˈʃɔːtɪdʒ/",
+     "def": "when there is not enough of something",
+     "audio": "a1-d82-w-shortage.mp3"
+    },
+    {
+     "word": "increase",
+     "mark": "increase",
+     "ipa": "/ˈɪŋkriːs/",
+     "def": "when something becomes more",
+     "audio": "a1-d82-w-increase.mp3"
+    },
+    {
+     "word": "percent",
+     "mark": "percent",
+     "ipa": "/pəˈsent/",
+     "def": "one part in a hundred",
+     "audio": "a1-d82-w-percent.mp3"
+    },
+    {
+     "word": "news",
+     "mark": "news",
+     "ipa": "/njuːz/",
+     "def": "what happened today, on TV or in the paper",
+     "audio": "a1-d82-w-news.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the first reason?",
+     "options": [
+      "Sugar",
+      "The shop",
+      "Fuel",
+      "The news"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happens when there is a shortage?",
+     "options": [
+      "The price goes down",
+      "The price goes up",
+      "Nothing",
+      "The shop closes"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the third reason talk about?",
+     "options": [
+      "The price of borrowing money",
+      "The price of sugar",
+      "The news",
+      "The lorry"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the neighbour decide to do?",
+     "options": [
+      "Wait for next year",
+      "Borrow money",
+      "Ask somebody else",
+      "Buy the rice today"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is a \"shortage\"?",
+     "options": [
+      "When the price is high",
+      "A kind of fuel",
+      "When there is not enough of something",
+      "A reason for the news"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 141
+  },
+  {
+   "id": "a1-d83",
+   "day": 83,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Man Who Saves Coins",
+   "titleAr": "الراجل اللي بيحوش الفكة",
+   "canDo": "تتكلم عن التوفير والفلوس اللي بتتحوش.",
+   "audio": "a1-d83-story.mp3",
+   "passage": "My father has a *jar* on the top shelf of the kitchen. Every night he puts his coins in it. Not the notes, only the coins.\n\n\"*Save up* the small money,\" he says, \"and you will not feel it.\"\n\nBeside the jar there is an old *tin* with a *pile* of paper inside: the list of what he wants. A new fan, a watch for my sister, a *goal* for every year.\n\nIn December he opens the jar and puts the coins on the table. We *add up* the piles together: 1,240 pounds.\n\n\"You see?\" he says. \"One pound a day is three hundred and sixty-five a year.\"\n\nHe buys the fan and puts the rest back in the jar. Then he starts again in January with the same jar, the same tin, and a new list.",
+   "vocab": [
+    {
+     "word": "jar",
+     "mark": "jar",
+     "ipa": "/dʒɑː(r)/",
+     "def": "a glass pot with a wide top",
+     "audio": "a1-d83-w-jar.mp3"
+    },
+    {
+     "word": "save up",
+     "mark": "Save up",
+     "ipa": "/ˌseɪv ˈʌp/",
+     "def": "to keep money until you have enough",
+     "audio": "a1-d83-w-save-up.mp3"
+    },
+    {
+     "word": "tin",
+     "mark": "tin",
+     "ipa": "/tɪn/",
+     "def": "a small metal box",
+     "audio": "a1-d83-w-tin.mp3"
+    },
+    {
+     "word": "pile",
+     "mark": "pile",
+     "ipa": "/paɪl/",
+     "def": "a lot of things put one on top of another",
+     "audio": "a1-d83-w-pile.mp3"
+    },
+    {
+     "word": "goal",
+     "mark": "goal",
+     "ipa": "/ɡəʊl/",
+     "def": "something you want to reach",
+     "audio": "a1-d83-w-goal.mp3"
+    },
+    {
+     "word": "add up",
+     "mark": "add up",
+     "ipa": "/ˌæd ˈʌp/",
+     "def": "to put numbers together to find the total",
+     "audio": "a1-d83-w-add-up.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the father put in the jar?",
+     "options": [
+      "Notes",
+      "Paper",
+      "Nothing",
+      "Coins"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Where is the jar?",
+     "options": [
+      "In the bedroom",
+      "At work",
+      "In the kitchen, on the top shelf",
+      "In the bank"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is in the tin?",
+     "options": [
+      "Money",
+      "A list of what he wants",
+      "Coins",
+      "A watch"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How much is in the jar in December?",
+     "options": [
+      "1,240 pounds",
+      "365 pounds",
+      "1,000 pounds",
+      "1,365 pounds"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"save up\" mean?",
+     "options": [
+      "To spend money quickly",
+      "To count coins",
+      "To buy a jar",
+      "To keep money until you have enough"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 137
+  },
+  {
+   "id": "a1-d84",
+   "day": 84,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "A Bag of Flour",
+   "titleAr": "شيكارة دقيق",
+   "canDo": "تشتري بالوزن وتفهم الكيلو والجرام.",
+   "audio": "a1-d84-story.mp3",
+   "passage": "My mother buys flour by the bag, but the small shop sells it by the *gram*. One *gram* is very small. A thousand grams is one kilo.\n\n\"*Weigh* two kilos for me,\" she says. The man puts the flour on the scales and says, \"Two and a half. Is that all right?\"\n\n\"Yes, and take twenty grams off. I will *bake* today and I do not want too much *dough*.\"\n\nAt home she makes a hole in the flour, puts water and salt in it, and mixes with her hand. The dough is soft. She covers the bowl with a *lid* and waits one hour.\n\nThen my brother runs in and *spills* the salt. She laughs and says, \"We will eat it salty.\"\n\nShe does not go back to the shop. She bakes it salty and we eat it with tea.",
+   "vocab": [
+    {
+     "word": "gram",
+     "mark": "gram",
+     "ipa": "/ɡræm/",
+     "def": "a very small weight, one thousand in a kilo",
+     "audio": "a1-d84-w-gram.mp3"
+    },
+    {
+     "word": "weigh",
+     "mark": "Weigh",
+     "ipa": "/weɪ/",
+     "def": "to find how heavy something is",
+     "audio": "a1-d84-w-weigh.mp3"
+    },
+    {
+     "word": "bake",
+     "mark": "bake",
+     "ipa": "/beɪk/",
+     "def": "to cook bread or cake in an oven",
+     "audio": "a1-d84-w-bake.mp3"
+    },
+    {
+     "word": "dough",
+     "mark": "dough",
+     "ipa": "/dəʊ/",
+     "def": "the soft mix of flour and water before baking",
+     "audio": "a1-d84-w-dough.mp3"
+    },
+    {
+     "word": "lid",
+     "mark": "lid",
+     "ipa": "/lɪd/",
+     "def": "the top that covers a pot or a bowl",
+     "audio": "a1-d84-w-lid.mp3"
+    },
+    {
+     "word": "spills",
+     "mark": "spills",
+     "ipa": "/spɪlz/",
+     "def": "lets something fall out of its container",
+     "audio": "a1-d84-w-spills.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many grams are in a kilo?",
+     "options": [
+      "One thousand",
+      "Ten",
+      "One hundred",
+      "Ten thousand"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How much flour does she ask for?",
+     "options": [
+      "One kilo",
+      "Two and a half",
+      "Three kilos",
+      "Two kilos"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does she put in the flour?",
+     "options": [
+      "Sugar and milk",
+      "Oil",
+      "Water and salt",
+      "Eggs"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happens to the salt?",
+     "options": [
+      "It finishes",
+      "Her brother spills it",
+      "She forgets it",
+      "She puts too little"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is \"dough\"?",
+     "options": [
+      "The soft mix before baking",
+      "The oven",
+      "A kind of salt",
+      "The lid"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 141
+  },
+  {
+   "id": "a1-d85",
+   "day": 85,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Market on Tuesday",
+   "titleAr": "سوق الثلاثاء",
+   "canDo": "تتعامل في السوق وتفاصل على السعر.",
+   "audio": "a1-d85-story.mp3",
+   "passage": "On Tuesday the *vegetables* come to the big market at five in the morning. By seven the *crates* are open and the street is full.\n\nMy mother does not buy from the first stall. She walks, looks, and touches the *cabbages*. Then she says, \"These are not *ripe*. Give me the other box.\"\n\nThe man shows her the other box. She takes one cabbage and puts it in her *basket*.\n\n\"How much?\"\n\n\"Eight.\"\n\n\"Five,\" she says, and starts to walk away. This is the *haggle*, and it has rules: she must look as if she does not need it.\n\n\"Seven,\" he says.\n\n\"Six, and I take three.\"\n\nHe puts three cabbages in her basket. She pays six and says thank you. On the way home she tells me, \"Never say the first price is fair. But never be rude. He must win a little too.\"",
+   "vocab": [
+    {
+     "word": "vegetables",
+     "mark": "vegetables",
+     "ipa": "/ˈvedʒtəblz/",
+     "def": "plants you eat, like cabbage and onion",
+     "audio": "a1-d85-w-vegetables.mp3"
+    },
+    {
+     "word": "crates",
+     "mark": "crates",
+     "ipa": "/kreɪts/",
+     "def": "boxes with holes, used for fruit and vegetables",
+     "audio": "a1-d85-w-crates.mp3"
+    },
+    {
+     "word": "cabbages",
+     "mark": "cabbages",
+     "ipa": "/ˈkæbɪdʒɪz/",
+     "def": "big round green vegetables with many leaves",
+     "audio": "a1-d85-w-cabbages.mp3"
+    },
+    {
+     "word": "ripe",
+     "mark": "ripe",
+     "ipa": "/raɪp/",
+     "def": "ready to eat, not too early",
+     "audio": "a1-d85-w-ripe.mp3"
+    },
+    {
+     "word": "basket",
+     "mark": "basket",
+     "ipa": "/ˈbɑːskɪt/",
+     "def": "a container with a handle for carrying things",
+     "audio": "a1-d85-w-basket.mp3"
+    },
+    {
+     "word": "haggle",
+     "mark": "haggle",
+     "ipa": "/ˈhæɡl/",
+     "def": "to talk about a price until both agree",
+     "audio": "a1-d85-w-haggle.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When do the vegetables come?",
+     "options": [
+      "At seven",
+      "At five in the morning",
+      "At noon",
+      "At night"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why does she not buy from the first stall?",
+     "options": [
+      "The vegetables are not ripe",
+      "The price is high",
+      "The man is rude",
+      "She has no basket"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the first price?",
+     "options": [
+      "Five",
+      "Six",
+      "Seven",
+      "Eight"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does she pay?",
+     "options": [
+      "Five",
+      "Seven",
+      "Six",
+      "Eight"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"haggle\" mean?",
+     "options": [
+      "To walk away",
+      "To talk about a price until both agree",
+      "To touch the vegetables",
+      "To pay the first price"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 145
+  },
+  {
+   "id": "a1-d86",
+   "day": 86,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "When the Money Is Not Enough",
+   "titleAr": "لما الفلوس متكفيش",
+   "canDo": "تقول إن الفلوس مش كفاية وتقول هتعمل إيه.",
+   "audio": "a1-d86-story.mp3",
+   "passage": "On the twenty-fifth, my *budget* is finished and *payday* is five days away. I have two hundred pounds and a *plan*: no taxis, no coffee outside, and rice at home.\n\n\"How much is *left*?\" my wife asks.\n\n\"Two hundred.\"\n\n\"And what do we *need*?\"\n\nWe write it down: bread, gas for the *cylinder*, the school bus, and medicine for her mother. That is three hundred and fifty.\n\nSo we take *less* of everything. Half a kilo of meat, not one. One bus, not two. And I sell my old phone to my cousin for one hundred and fifty.\n\nOn payday she says, \"We did it.\"\n\n\"We did it,\" I say, \"because we wrote it down on the first day and not on the last.\"",
+   "vocab": [
+    {
+     "word": "budget",
+     "mark": "budget",
+     "ipa": "/ˈbʌdʒɪt/",
+     "def": "the plan for how you will spend your money",
+     "audio": "a1-d86-w-budget.mp3"
+    },
+    {
+     "word": "payday",
+     "mark": "payday",
+     "ipa": "/ˈpeɪdeɪ/",
+     "def": "the day you get your money from work",
+     "audio": "a1-d86-w-payday.mp3"
+    },
+    {
+     "word": "plan",
+     "mark": "plan",
+     "ipa": "/plæn/",
+     "def": "what you have decided to do",
+     "audio": "a1-d86-w-plan.mp3"
+    },
+    {
+     "word": "left",
+     "mark": "left",
+     "ipa": "/left/",
+     "def": "still there after the rest is used",
+     "audio": "a1-d86-w-left.mp3"
+    },
+    {
+     "word": "need",
+     "mark": "need",
+     "ipa": "/niːd/",
+     "def": "must have, cannot do without",
+     "audio": "a1-d86-w-need.mp3"
+    },
+    {
+     "word": "less",
+     "mark": "less",
+     "ipa": "/les/",
+     "def": "a smaller amount",
+     "audio": "a1-d86-w-less.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much money is left?",
+     "options": [
+      "One hundred",
+      "Three hundred",
+      "Two hundred",
+      "Fifty"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How many days until payday?",
+     "options": [
+      "Two",
+      "Five",
+      "Three",
+      "Ten"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How much do they need?",
+     "options": [
+      "Three hundred and fifty",
+      "Two hundred",
+      "Three hundred",
+      "Four hundred"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does he sell?",
+     "options": [
+      "His bike",
+      "Rice",
+      "A cylinder",
+      "His phone"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is a \"budget\"?",
+     "options": [
+      "The day you get paid",
+      "Money you borrow",
+      "A plan for spending money",
+      "A kind of shop"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 125
+  },
+  {
+   "id": "a1-d87",
+   "day": 87,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Factory on the Hill",
+   "titleAr": "المصنع اللي على التل",
+   "canDo": "تتكلم عن مصنع وشغل الناس فيه.",
+   "audio": "a1-d87-story.mp3",
+   "passage": "The factory on the hill makes bottles. Three hundred *workers* go in at seven and come out at three.\n\nInside there is one big *machine* and a *line* of men and women beside it. A bottle comes, a hand checks it, the next bottle comes.\n\n\"You must not talk on the line,\" my cousin says. \"If you look away, you break one.\"\n\nThere is *safety* glass, and everybody wears a *helmet* and gloves. When the machine is hot, there is *smoke* near the roof, and the windows open by themselves.\n\n\"Do you like it?\" I ask.\n\n\"The money is regular,\" he says. \"That is why I stay. And when the factory works, the street works. The tea man, the bus, the man with the sandwiches. All of us.\"",
+   "vocab": [
+    {
+     "word": "workers",
+     "mark": "workers",
+     "ipa": "/ˈwɜːkəz/",
+     "def": "the people who work in a place",
+     "audio": "a1-d87-w-workers.mp3"
+    },
+    {
+     "word": "machine",
+     "mark": "machine",
+     "ipa": "/məˈʃiːn/",
+     "def": "a big thing with moving parts that does a job",
+     "audio": "a1-d87-w-machine.mp3"
+    },
+    {
+     "word": "line",
+     "mark": "line",
+     "ipa": "/laɪn/",
+     "def": "a row of people or things, one after another",
+     "audio": "a1-d87-w-line.mp3"
+    },
+    {
+     "word": "safety",
+     "mark": "safety",
+     "ipa": "/ˈseɪfti/",
+     "def": "being safe, with no danger",
+     "audio": "a1-d87-w-safety.mp3"
+    },
+    {
+     "word": "helmet",
+     "mark": "helmet",
+     "ipa": "/ˈhelmɪt/",
+     "def": "a hard hat that protects your head",
+     "audio": "a1-d87-w-helmet.mp3"
+    },
+    {
+     "word": "smoke",
+     "mark": "smoke",
+     "ipa": "/sməʊk/",
+     "def": "the grey air that comes from fire",
+     "audio": "a1-d87-w-smoke.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the factory make?",
+     "options": [
+      "Shoes",
+      "Bread",
+      "Machines",
+      "Bottles"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What time do the workers go in?",
+     "options": [
+      "Six",
+      "Eight",
+      "Seven",
+      "Three"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why must they not talk on the line?",
+     "options": [
+      "It is loud",
+      "They may break a bottle",
+      "The boss is there",
+      "There is no time"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why does the cousin stay?",
+     "options": [
+      "The money is regular",
+      "He likes the smoke",
+      "He has no bus",
+      "The food is good"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"helmet\"?",
+     "options": [
+      "A kind of machine",
+      "A row of workers",
+      "Glass",
+      "A hard hat for your head"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 128
+  },
+  {
+   "id": "a1-d88",
+   "day": 88,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Two Prices for One Shirt",
+   "titleAr": "قميص واحد بسعرين",
+   "canDo": "تسأل ليه نفس الحاجة بسعرين.",
+   "audio": "a1-d88-story.mp3",
+   "passage": "Two shops sell the *same* shirt. In the first shop it is two hundred pounds. In the second it is four hundred and fifty.\n\n\"Why?\" I ask the man in the second shop. \"Is it a different *brand*?\"\n\n\"It is the same brand,\" he says. \"But mine is *original*. The other one is a *fake*.\"\n\nI look at both. I am not an expert. I *guess* the button is different and the cloth is heavier.\n\n\"Can you show me the paper?\" I ask.\n\nHe shows me the box with the name of the company on it, and the number of the shirt. The other shop has no box, only a bag.\n\nSo I buy the expensive one. *Quality* costs money, and a shirt I wear for three years is cheaper than three shirts I throw away.",
+   "vocab": [
+    {
+     "word": "same",
+     "mark": "same",
+     "ipa": "/seɪm/",
+     "def": "not different",
+     "audio": "a1-d88-w-same.mp3"
+    },
+    {
+     "word": "brand",
+     "mark": "brand",
+     "ipa": "/brænd/",
+     "def": "the name a company gives to its product",
+     "audio": "a1-d88-w-brand.mp3"
+    },
+    {
+     "word": "original",
+     "mark": "original",
+     "ipa": "/əˈrɪdʒənl/",
+     "def": "made by the real company, not copied",
+     "audio": "a1-d88-w-original.mp3"
+    },
+    {
+     "word": "fake",
+     "mark": "fake",
+     "ipa": "/feɪk/",
+     "def": "a copy that pretends to be the real thing",
+     "audio": "a1-d88-w-fake.mp3"
+    },
+    {
+     "word": "guess",
+     "mark": "guess",
+     "ipa": "/ɡes/",
+     "def": "to say something you think is true but do not know",
+     "audio": "a1-d88-w-guess.mp3"
+    },
+    {
+     "word": "quality",
+     "mark": "Quality",
+     "ipa": "/ˈkwɒləti/",
+     "def": "how good or bad something is",
+     "audio": "a1-d88-w-quality.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much is the shirt in the first shop?",
+     "options": [
+      "Two hundred",
+      "Four hundred",
+      "Four hundred and fifty",
+      "Two hundred and fifty"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the second man say about his shirt?",
+     "options": [
+      "It is a different brand",
+      "It is cheaper",
+      "It is a fake",
+      "It is original"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the writer notice?",
+     "options": [
+      "The colour",
+      "The size",
+      "The button and the cloth",
+      "The price"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does the second shop show him?",
+     "options": [
+      "A photo",
+      "A box with the company name",
+      "A receipt",
+      "Nothing"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is a \"fake\"?",
+     "options": [
+      "A copy that pretends to be real",
+      "A heavy shirt",
+      "A different brand",
+      "A cheap shop"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 136
+  },
+  {
+   "id": "a1-d89",
+   "day": 89,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Woman Who Sells Gold",
+   "titleAr": "الست اللي بتبيع الدهب",
+   "canDo": "تتكلم عن الدهب كحاجة بتتحفظ فيها الفلوس.",
+   "audio": "a1-d89-story.mp3",
+   "passage": "When my mother needs money, she does not go to the bank first. She goes to the *jeweller* on the main road.\n\nShe puts a *bracelet* on the small glass table. He looks at it through a glass, puts it on a small scale, and says, \"Eight grams. Today the *gold* is 3,200 a gram. I give you 24,000.\"\n\n\"And if I come back in two months?\"\n\n\"You buy it back at the price of that day. If the gold goes up, you pay more. If it goes down, you pay less.\"\n\nShe thinks about the *value* of money in the box at home and the value of this bracelet. Gold does not go bad. You cannot *melt* it by mistake. It does not care about the *news*.\n\nShe sells it, and says to me, \"This is not a *pure* business. But it is a safe one.\"",
+   "vocab": [
+    {
+     "word": "jeweller",
+     "mark": "jeweller",
+     "ipa": "/ˈdʒuːələ(r)/",
+     "def": "the person who buys and sells gold and jewellery",
+     "audio": "a1-d89-w-jeweller.mp3"
+    },
+    {
+     "word": "bracelet",
+     "mark": "bracelet",
+     "ipa": "/ˈbreɪslət/",
+     "def": "a ring of gold or silver you wear on your arm",
+     "audio": "a1-d89-w-bracelet.mp3"
+    },
+    {
+     "word": "gold",
+     "mark": "gold",
+     "ipa": "/ɡəʊld/",
+     "def": "the yellow metal people keep money in",
+     "audio": "a1-d89-w-gold.mp3"
+    },
+    {
+     "word": "value",
+     "mark": "value",
+     "ipa": "/ˈvæljuː/",
+     "def": "how much money something is worth",
+     "audio": "a1-d89-w-value.mp3"
+    },
+    {
+     "word": "melt",
+     "mark": "melt",
+     "ipa": "/melt/",
+     "def": "to become liquid when it is hot",
+     "audio": "a1-d89-w-melt.mp3"
+    },
+    {
+     "word": "pure",
+     "mark": "pure",
+     "ipa": "/pjʊə(r)/",
+     "def": "with nothing else mixed in",
+     "audio": "a1-d89-w-pure.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where does the mother go first?",
+     "options": [
+      "To the bank",
+      "To the jeweller",
+      "To the market",
+      "To her brother"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many grams is the bracelet?",
+     "options": [
+      "Eight",
+      "Six",
+      "Ten",
+      "Twenty-four"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How much does he give her?",
+     "options": [
+      "3,200",
+      "8,000",
+      "32,000",
+      "24,000"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What happens if the gold price goes up?",
+     "options": [
+      "She pays less",
+      "She cannot buy it",
+      "She pays more to buy it back",
+      "Nothing"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"value\" mean?",
+     "options": [
+      "The colour of gold",
+      "How much money something is worth",
+      "A kind of bracelet",
+      "The news"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 145
+  },
+  {
+   "id": "a1-d90",
+   "day": 90,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "A Loan from My Brother",
+   "titleAr": "سلفة من أخويا",
+   "canDo": "تتكلم عن سلفة أو قرض بجمل بسيطة.",
+   "audio": "a1-d90-story.mp3",
+   "passage": "I need five thousand pounds for the shop, and the bank says no. So I ask my brother for a *loan*.\n\nHe does not say yes at once. He says, \"Sit down. How much, for how long, and how do you *repay* it?\"\n\n\"Five thousand. Ten months. Five hundred a month.\"\n\n\"*Monthly*, on the first?\"\n\n\"On the first.\"\n\nHe takes a paper and writes it: the amount, the day, the number of months. No *interest*, because he is my brother. But *written*, because we are two men and not two children.\n\n\"Is that *fair*?\" he asks.\n\n\"It is fair.\"\n\nWe both sign. For ten months I pay on the first, and in the last month he writes \"finished\" on the paper and gives it to me. I keep it in a drawer, because it was the cheapest loan of my life and the most expensive one to lose.",
+   "vocab": [
+    {
+     "word": "loan",
+     "mark": "loan",
+     "ipa": "/ləʊn/",
+     "def": "money you take and must pay back",
+     "audio": "a1-d90-w-loan.mp3"
+    },
+    {
+     "word": "repay",
+     "mark": "repay",
+     "ipa": "/rɪˈpeɪ/",
+     "def": "to pay money back",
+     "audio": "a1-d90-w-repay.mp3"
+    },
+    {
+     "word": "monthly",
+     "mark": "Monthly",
+     "ipa": "/ˈmʌnθli/",
+     "def": "happening once every month",
+     "audio": "a1-d90-w-monthly.mp3"
+    },
+    {
+     "word": "interest",
+     "mark": "interest",
+     "ipa": "/ˈɪntrəst/",
+     "def": "extra money you pay for borrowing",
+     "audio": "a1-d90-w-interest.mp3"
+    },
+    {
+     "word": "written",
+     "mark": "written",
+     "ipa": "/ˈrɪtn/",
+     "def": "put on paper, not only said",
+     "audio": "a1-d90-w-written.mp3"
+    },
+    {
+     "word": "fair",
+     "mark": "fair",
+     "ipa": "/feə(r)/",
+     "def": "right and equal for everybody",
+     "audio": "a1-d90-w-fair.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much does he borrow?",
+     "options": [
+      "Five hundred",
+      "Ten thousand",
+      "Five thousand",
+      "Fifty thousand"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How long does he need it for?",
+     "options": [
+      "Five months",
+      "Ten months",
+      "One year",
+      "Two years"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How much does he pay each month?",
+     "options": [
+      "Five hundred",
+      "Fifty",
+      "Five thousand",
+      "One thousand"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why is there no interest?",
+     "options": [
+      "The bank pays it",
+      "It is a small amount",
+      "It is not written",
+      "He is his brother"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"repay\" mean?",
+     "options": [
+      "To borrow more",
+      "To sign a paper",
+      "To pay money back",
+      "To ask the bank"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 148
+  },
+  {
+   "id": "a1-d91",
+   "day": 91,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Week the Shop Closed",
+   "titleAr": "الأسبوع اللي المحل قفل فيه",
+   "canDo": "تحكي أسبوع صعب مرّ على شغل.",
+   "audio": "a1-d91-story.mp3",
+   "passage": "In August the shop was *closed* for six days. The road in front of it was open for the water company, and nobody could walk in.\n\nMy uncle did not sit at home. He counted the *loss*: rent, the *staff*, the electricity, and the milk that went bad. Two thousand pounds in six days.\n\n\"Will you *reopen*?\" I asked.\n\n\"Of course. A shop closes for a *holiday*, not for a week of road works.\"\n\nOn the seventh day the road was closed again with a big *board*, and he put a table outside with water and cold juice. The workers from the road bought from him every day. Not much, but enough for the milk.\n\nWhen the road opened, the neighbours came back. \"We missed you,\" one woman said.\n\nHe laughed. \"I missed your money,\" he said, and gave her a free bottle of water.",
+   "vocab": [
+    {
+     "word": "closed",
+     "mark": "closed",
+     "ipa": "/kləʊzd/",
+     "def": "not open for business",
+     "audio": "a1-d91-w-closed.mp3"
+    },
+    {
+     "word": "loss",
+     "mark": "loss",
+     "ipa": "/lɒs/",
+     "def": "money you lose in business",
+     "audio": "a1-d91-w-loss.mp3"
+    },
+    {
+     "word": "staff",
+     "mark": "staff",
+     "ipa": "/stɑːf/",
+     "def": "the people who work for a business",
+     "audio": "a1-d91-w-staff.mp3"
+    },
+    {
+     "word": "reopen",
+     "mark": "reopen",
+     "ipa": "/ˌriːˈəʊpən/",
+     "def": "to open again after being closed",
+     "audio": "a1-d91-w-reopen.mp3"
+    },
+    {
+     "word": "holiday",
+     "mark": "holiday",
+     "ipa": "/ˈhɒlədeɪ/",
+     "def": "a day or week when you do not work",
+     "audio": "a1-d91-w-holiday.mp3"
+    },
+    {
+     "word": "board",
+     "mark": "board",
+     "ipa": "/bɔːd/",
+     "def": "a flat piece of wood or metal",
+     "audio": "a1-d91-w-board.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many days was the shop closed?",
+     "options": [
+      "Four",
+      "Five",
+      "Seven",
+      "Six"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why could nobody walk in?",
+     "options": [
+      "The door was broken",
+      "It was a holiday",
+      "The road was open for the water company",
+      "There was no milk"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much was the loss?",
+     "options": [
+      "Two hundred",
+      "Two thousand",
+      "Six thousand",
+      "Ten thousand"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did he sell outside?",
+     "options": [
+      "Water and cold juice",
+      "Milk and bread",
+      "Soap",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"loss\"?",
+     "options": [
+      "A holiday",
+      "A kind of board",
+      "The staff",
+      "Money you lose in business"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 145
   }
  ]
 }
