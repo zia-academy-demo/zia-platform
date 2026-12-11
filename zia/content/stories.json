@@ -6,7 +6,8 @@
   "starters-a2-b2",
   "batch-1-renumber",
   "batch-2-a1-d42-51",
-  "batch-3-a1-d16-20-d36-40"
+  "batch-3-a1-d16-20-d36-40",
+  "batch-4-a1-d52-56"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -6589,6 +6590,556 @@
     }
    ],
    "words": 147
+  },
+  {
+   "id": "a1-d52",
+   "day": 52,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "A Window with No Curtains",
+   "titleAr": "شباك من غير ستاير",
+   "canDo": "تطلب من حد يجي يصلّح حاجة في البيت.",
+   "audio": "a1-d52-story.mp3",
+   "passage": "My bedroom window has no curtains, and the sun wakes me at six every day. I call a *handyman* I found on a piece of paper in the shop downstairs.\n\n\"I need somebody to put up a curtain rail,\" I say.\n\n\"What is the wall?\" he asks.\n\n\"I do not know. White.\"\n\n\"I will come tomorrow at ten. I bring a *ladder* and *hooks*. You buy the *cloth*.\"\n\nHe comes at eleven, not ten. He looks at the wall, hits it twice with his hand, and says, \"Good wall.\" Then he works for twenty minutes.\n\n\"How much do you *charge*?\" I ask.\n\n\"Two hundred. The *appointment* was for ten, and I came at eleven, so one fifty.\"\n\nI laugh. \"You are the first man in this city who gives a discount for being late.\"\n\nHe puts the ladder on his shoulder. \"Do not tell anybody.\"",
+   "vocab": [
+    {
+     "word": "handyman",
+     "mark": "handyman",
+     "ipa": "/ˈhændimæn/",
+     "def": "a man you pay to do small jobs in your home",
+     "audio": "a1-d52-w-handyman.mp3"
+    },
+    {
+     "word": "ladder",
+     "mark": "ladder",
+     "ipa": "/ˈlædə(r)/",
+     "def": "two long pieces of metal or wood with steps, for climbing",
+     "audio": "a1-d52-w-ladder.mp3"
+    },
+    {
+     "word": "hooks",
+     "mark": "hooks",
+     "ipa": "/hʊks/",
+     "def": "small curved pieces of metal for hanging things",
+     "audio": "a1-d52-w-hooks.mp3"
+    },
+    {
+     "word": "cloth",
+     "mark": "cloth",
+     "ipa": "/klɒθ/",
+     "def": "material used for making curtains or clothes",
+     "audio": "a1-d52-w-cloth.mp3"
+    },
+    {
+     "word": "charge",
+     "mark": "charge",
+     "ipa": "/tʃɑːdʒ/",
+     "def": "to ask a price for work you do",
+     "audio": "a1-d52-w-charge.mp3"
+    },
+    {
+     "word": "appointment",
+     "mark": "appointment",
+     "ipa": "/əˈpɔɪntmənt/",
+     "def": "a time you agree with someone to meet or for work",
+     "audio": "a1-d52-w-appointment.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does he call a handyman?",
+     "options": [
+      "He needs a curtain rail",
+      "The door is broken",
+      "The water is off",
+      "He wants a new window"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What time does the handyman come?",
+     "options": [
+      "At ten",
+      "At six",
+      "At twelve",
+      "At eleven"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How long does the work take?",
+     "options": [
+      "Ten minutes",
+      "One hour",
+      "Twenty minutes",
+      "Two hours"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much does he pay?",
+     "options": [
+      "One hundred",
+      "One hundred and fifty",
+      "Two hundred",
+      "Two hundred and fifty"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"charge\" mean?",
+     "options": [
+      "To ask a price for work",
+      "To run fast",
+      "To fix a wall",
+      "To pay a bill"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 145
+  },
+  {
+   "id": "a1-d53",
+   "day": 53,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Long Way Home",
+   "titleAr": "أطول طريق للبيت",
+   "canDo": "تسأل عن أقرب طريق أو أسهل مواصلة.",
+   "audio": "a1-d53-story.mp3",
+   "passage": "I finish work late, and I want the *nearest* way home. A man at the *traffic lights* shows me the big road.\n\n\"It is long,\" he says. \"There is a *shortcut* behind the market. But it is dark.\"\n\n\"How long is the big road?\"\n\n\"Twenty-five minutes walking. The shortcut is ten.\"\n\nI take the big road, because I do not know the market. After fifteen minutes, a small *minibus* stops next to me. The driver puts his head out.\n\n\"Where to?\"\n\n\"El-Geish Street.\"\n\n\"Two pounds. Get in.\"\n\nI get in *instead* of walking. The minibus is full of people with bags, and it stops every fifty metres. I arrive in seven minutes and pay two pounds.\n\nAt home, I look at the map on my phone. The *bridge* is the nearest point to my work, and the minibus stops there. Next time, I will not walk at all.",
+   "vocab": [
+    {
+     "word": "nearest",
+     "mark": "nearest",
+     "ipa": "/ˈnɪərɪst/",
+     "def": "the shortest distance away",
+     "audio": "a1-d53-w-nearest.mp3"
+    },
+    {
+     "word": "traffic lights",
+     "mark": "traffic lights",
+     "ipa": "/ˈtræfɪk laɪts/",
+     "def": "the red, yellow and green lights on the road",
+     "audio": "a1-d53-w-traffic-lights.mp3"
+    },
+    {
+     "word": "shortcut",
+     "mark": "shortcut",
+     "ipa": "/ˈʃɔːtkʌt/",
+     "def": "a shorter way to a place",
+     "audio": "a1-d53-w-shortcut.mp3"
+    },
+    {
+     "word": "minibus",
+     "mark": "minibus",
+     "ipa": "/ˈminibʌs/",
+     "def": "a small bus that carries about twelve people",
+     "audio": "a1-d53-w-minibus.mp3"
+    },
+    {
+     "word": "instead",
+     "mark": "instead",
+     "ipa": "/ɪnˈsted/",
+     "def": "in place of something else",
+     "audio": "a1-d53-w-instead.mp3"
+    },
+    {
+     "word": "bridge",
+     "mark": "bridge",
+     "ipa": "/brɪdʒ/",
+     "def": "a road built over a river or a railway",
+     "audio": "a1-d53-w-bridge.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long is the big road?",
+     "options": [
+      "Ten minutes",
+      "Twenty-five minutes",
+      "Fifteen minutes",
+      "Seven minutes"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why does he not take the shortcut?",
+     "options": [
+      "It is dark and he does not know the market",
+      "It is longer",
+      "It is closed",
+      "It costs money"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How much is the minibus?",
+     "options": [
+      "One pound",
+      "Ten pounds",
+      "Five pounds",
+      "Two pounds"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How long does the minibus take?",
+     "options": [
+      "Two minutes",
+      "Fifteen minutes",
+      "Seven minutes",
+      "Twenty-five minutes"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is a \"shortcut\"?",
+     "options": [
+      "A big road",
+      "A shorter way",
+      "A kind of bus",
+      "A bridge"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 148
+  },
+  {
+   "id": "a1-d54",
+   "day": 54,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "A Plant for the Balcony",
+   "titleAr": "زرعة للبلكونة",
+   "canDo": "تتكلم عن حاجة بتحبها في بيتك.",
+   "audio": "a1-d54-story.mp3",
+   "passage": "My balcony was empty for two months. Then my mother came to visit and said, \"A flat with no plant is not a home.\"\n\nShe bought me *basil* and mint from the market. I put them in two small pots with *soil* from a man on the corner. Every morning I give them water and take off the dead *leaf*.\n\nBasil *grows* fast. In three weeks it was tall, and the *smell* in the morning was strong and green.\n\n\"You talk to them,\" my neighbour said from her balcony.\n\n\"I do not talk to them.\"\n\n\"You do. I hear you. You say, 'Good morning, little one.'\"\n\nI was quiet, because she was right. Now I have mint, basil and one small lemon tree. The *care* takes five minutes a day.\n\nWhen my mother calls, she asks about the plants before she asks about me. That is how I know she is happy.",
+   "vocab": [
+    {
+     "word": "basil",
+     "mark": "basil",
+     "ipa": "/ˈbæzl/",
+     "def": "a small green plant with a strong smell, used in cooking",
+     "audio": "a1-d54-w-basil.mp3"
+    },
+    {
+     "word": "soil",
+     "mark": "soil",
+     "ipa": "/sɔɪl/",
+     "def": "the earth that plants grow in",
+     "audio": "a1-d54-w-soil.mp3"
+    },
+    {
+     "word": "leaf",
+     "mark": "leaf",
+     "ipa": "/liːf/",
+     "def": "one flat green part of a plant",
+     "audio": "a1-d54-w-leaf.mp3"
+    },
+    {
+     "word": "grows",
+     "mark": "grows",
+     "ipa": "/ɡrəʊz/",
+     "def": "becomes bigger over time",
+     "audio": "a1-d54-w-grow.mp3"
+    },
+    {
+     "word": "smell",
+     "mark": "smell",
+     "ipa": "/smel/",
+     "def": "what you notice with your nose",
+     "audio": "a1-d54-w-smell.mp3"
+    },
+    {
+     "word": "care",
+     "mark": "care",
+     "ipa": "/keə(r)/",
+     "def": "the work you do to keep something healthy",
+     "audio": "a1-d54-w-care.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Who bought the plants?",
+     "options": [
+      "His neighbour",
+      "His brother",
+      "His mother",
+      "He did"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What plants did she buy?",
+     "options": [
+      "Tomatoes and mint",
+      "Basil and mint",
+      "A lemon tree",
+      "Flowers"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How long does the basil take to grow tall?",
+     "options": [
+      "Three weeks",
+      "Three days",
+      "Three months",
+      "One year"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does his neighbour say he does?",
+     "options": [
+      "He sings to the plants",
+      "He gives them too much water",
+      "He forgets the plants",
+      "He talks to the plants"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"care\" mean?",
+     "options": [
+      "A small pot",
+      "A kind of plant",
+      "The work to keep something healthy",
+      "Water"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 152
+  },
+  {
+   "id": "a1-d55",
+   "day": 55,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "One Year Later",
+   "titleAr": "بعد سنة",
+   "canDo": "تحكي إيه اللي اتغير في سنة كاملة.",
+   "audio": "a1-d55-story.mp3",
+   "passage": "One year ago, I did not know this city. I *used to* eat alone in my room, and I did not speak to anybody in the building.\n\nA lot has *improved*. I know the baker, the man at the shop and the woman on the second floor. I have a friend who calls me on Friday. My *salary* is the same, but I spend it better.\n\nI take the minibus now, not a taxi. I walk more. I am not afraid of the electricity office; I go in and ask.\n\nThe biggest change is inside. I am more *confident* in English, because I speak it every day at work. In the first month, I said nothing in meetings. Last week I explained a problem to eight people.\n\nMy wife says I have *progress*. I say I have a life here now. A year ago, I was *lonely*. Now I have a home.",
+   "vocab": [
+    {
+     "word": "used to",
+     "mark": "used to",
+     "ipa": "/ˈjuːst tə/",
+     "def": "did something regularly in the past but not now",
+     "audio": "a1-d55-w-used-to.mp3"
+    },
+    {
+     "word": "improved",
+     "mark": "improved",
+     "ipa": "/ɪmˈpruːvd/",
+     "def": "became better",
+     "audio": "a1-d55-w-improve.mp3"
+    },
+    {
+     "word": "salary",
+     "mark": "salary",
+     "ipa": "/ˈsæləri/",
+     "def": "the money you get every month for your job",
+     "audio": "a1-d55-w-salary.mp3"
+    },
+    {
+     "word": "confident",
+     "mark": "confident",
+     "ipa": "/ˈkɒnfɪdənt/",
+     "def": "feeling sure about yourself",
+     "audio": "a1-d55-w-confident.mp3"
+    },
+    {
+     "word": "progress",
+     "mark": "progress",
+     "ipa": "/ˈprəʊɡres/",
+     "def": "movement forward, becoming better",
+     "audio": "a1-d55-w-progress.mp3"
+    },
+    {
+     "word": "lonely",
+     "mark": "lonely",
+     "ipa": "/ˈləʊnli/",
+     "def": "sad because you are alone",
+     "audio": "a1-d55-w-lonely.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did he use to do a year ago?",
+     "options": [
+      "Speak to everybody",
+      "Cook for friends",
+      "Go to the café",
+      "Eat alone in his room"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What has not changed?",
+     "options": [
+      "His friends",
+      "His English",
+      "His salary",
+      "His flat"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How does he travel now?",
+     "options": [
+      "By taxi",
+      "By minibus and walking",
+      "By car",
+      "By train"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did he do in a meeting last week?",
+     "options": [
+      "He explained a problem to eight people",
+      "He said nothing",
+      "He left early",
+      "He took notes"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"used to\" mean?",
+     "options": [
+      "Is doing now",
+      "Will do soon",
+      "Never did",
+      "Did regularly in the past, not now"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 152
+  },
+  {
+   "id": "a1-d56",
+   "day": 56,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الوصول والاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Man Who Brings the Gas",
+   "titleAr": "الراجل اللي بيجيب الأنبوبة",
+   "canDo": "تطلب حاجة للبيت وتستنى حد يجي يوصلها.",
+   "audio": "a1-d56-story.mp3",
+   "passage": "The *gas* finishes on Sunday morning, in the middle of tea. I call the number on the wall of the shop downstairs.\n\n\"One *cylinder*, please. Third floor, flat twelve.\"\n\n\"One hour,\" the man says.\n\nThe cylinder is heavy when it is *full* and light when it is empty, so everybody knows. I wait. After an hour and a half, a small *van* stops and a young man carries it up the stairs on his shoulder. The *weight* makes his face red.\n\n\"Where do you want it?\"\n\n\"In the kitchen, please.\"\n\nHe puts it in, turns the tap and checks the fire. \"Good,\" he says.\n\nI pay for the gas and give him a *tip*. He looks at the money and smiles. \"You are new here,\" he says. \"People here give five, not twenty.\"\n\n\"Then take twenty and tell nobody.\"",
+   "vocab": [
+    {
+     "word": "gas",
+     "mark": "gas",
+     "ipa": "/ɡæs/",
+     "def": "the fuel you burn for cooking",
+     "audio": "a1-d56-w-gas.mp3"
+    },
+    {
+     "word": "cylinder",
+     "mark": "cylinder",
+     "ipa": "/ˈsɪlɪndə(r)/",
+     "def": "the metal container that holds cooking gas",
+     "audio": "a1-d56-w-cylinder.mp3"
+    },
+    {
+     "word": "full",
+     "mark": "full",
+     "ipa": "/fʊl/",
+     "def": "with no space left, holding as much as possible",
+     "audio": "a1-d56-w-full.mp3"
+    },
+    {
+     "word": "van",
+     "mark": "van",
+     "ipa": "/væn/",
+     "def": "a small vehicle for carrying things",
+     "audio": "a1-d56-w-van.mp3"
+    },
+    {
+     "word": "weight",
+     "mark": "weight",
+     "ipa": "/weɪt/",
+     "def": "how heavy something is",
+     "audio": "a1-d56-w-weight.mp3"
+    },
+    {
+     "word": "tip",
+     "mark": "tip",
+     "ipa": "/tɪp/",
+     "def": "extra money you give someone for good service",
+     "audio": "a1-d56-w-tip.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When does the gas finish?",
+     "options": [
+      "Sunday morning",
+      "Sunday night",
+      "Friday",
+      "Monday"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which flat does he live in?",
+     "options": [
+      "Number three",
+      "Number twenty",
+      "Number four",
+      "Number twelve"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How long does he wait?",
+     "options": [
+      "Half an hour",
+      "One hour",
+      "One and a half hours",
+      "Three hours"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much tip does he give?",
+     "options": [
+      "Five",
+      "Twenty",
+      "Ten",
+      "Fifty"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is a \"tip\"?",
+     "options": [
+      "Extra money for good service",
+      "The top of a cylinder",
+      "A kind of van",
+      "A bill"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 139
   }
  ]
 }
