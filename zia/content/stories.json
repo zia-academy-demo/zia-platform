@@ -51,7 +51,8 @@
   "batch-108-c1-d357-361",
   "batch-38-b2-d282-286",
   "batch-109-c1-d362-365",
-  "batch-39-b2-d287-291"
+  "batch-39-b2-d287-291",
+  "batch-40-b2-d292-296"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -37215,6 +37216,556 @@
     }
    ],
    "words": 505
+  },
+  {
+   "id": "b2-d292",
+   "day": 292,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاستقرار",
+   "theme_key": "settling",
+   "title": "The Accent I Acquired",
+   "titleAr": "اللهجة اللي اكتسبتها",
+   "canDo": "تتكلم عن لهجة اكتسبتها.",
+   "audio": "b2-d292-story.mp3",
+   "passage": "I did not decide to change my accent. I noticed it in a recording, five years in, and the noticing was unpleasant, like hearing your own voice on a machine.\n\nA *vowel* had moved. That is all it was, technically. One sound that I used to make at the front of my mouth and now made further back, because the people around me made it further back, and because I had spent four years trying to be understood in noisy rooms. Nobody teaches you that. You *imitate* without knowing you are imitating, the way you *soften* your voice in a hospital corridor.\n\nThe strange part is the reaction at home. My cousin said I sounded like a stranger, and she said it as a joke and it was not a joke. I had spent years being told I sounded foreign in one country and I came back sounding foreign in the other, and there was a moment when I understood that the accent is not a possession you keep. It is a record of where you have been trying to be understood.\n\nI could *flatten* it if I concentrated, for about ten minutes. After that the old shapes come back, and the old shapes are the new ones now. My *tongue* has been trained by a decade of ordering coffee in a second language, and it does not care about my opinions on the subject.\n\nThere is a *hesitation* in my speech now that was not there before, and I used to be embarrassed by it. Then I noticed that the hesitation is not uncertainty. It is translation. I am running two languages at once and one of them is always a half-second behind, and the half-second comes out as a small pause before a difficult word. People who know me think I am being careful. I am being processed.\n\nMy mother has a different theory. She says the accent is not where I have been but who I was listening to, and she is probably right, because the people I listened to most in those years were not the ones in the office. They were the man in the shop, the driver, the woman who cleaned the stairs. You take the sound of the people who talk to you when you are nobody, and that sound stays longer than the sound of the people who were paid to be polite to you.\n\nI have stopped trying to fix it. The accent is honest, and honesty is rarer than elegance. When somebody asks where I am from, I answer, and they hear two places in one sentence, and that is not a mistake. It is the most accurate thing about me.",
+   "vocab": [
+    {
+     "word": "vowel",
+     "mark": "vowel",
+     "ipa": "/ˈvaʊəl/",
+     "def": "one of the sounds a, e, i, o, u",
+     "audio": "b2-d292-w-vowel.mp3"
+    },
+    {
+     "word": "imitate",
+     "mark": "imitate",
+     "ipa": "/ˈɪmɪteɪt/",
+     "def": "to copy the way someone speaks or acts",
+     "audio": "b2-d292-w-imitate.mp3"
+    },
+    {
+     "word": "soften",
+     "mark": "soften",
+     "ipa": "/ˈsɒfn/",
+     "def": "to make something less hard or less strong",
+     "audio": "b2-d292-w-soften.mp3"
+    },
+    {
+     "word": "flatten",
+     "mark": "flatten",
+     "ipa": "/ˈflætn/",
+     "def": "to make something flat or level",
+     "audio": "b2-d292-w-flatten.mp3"
+    },
+    {
+     "word": "tongue",
+     "mark": "tongue",
+     "ipa": "/tʌŋ/",
+     "def": "the organ in the mouth used for speaking",
+     "audio": "b2-d292-w-tongue.mp3"
+    },
+    {
+     "word": "hesitation",
+     "mark": "hesitation",
+     "ipa": "/ˌhezɪˈteɪʃn/",
+     "def": "a pause before you speak or act",
+     "audio": "b2-d292-w-hesitation.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How did the writer notice his accent had changed?",
+     "options": [
+      "In a recording",
+      "A friend told him",
+      "In a mirror",
+      "At a party"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What had moved?",
+     "options": [
+      "His jaw",
+      "The rhythm",
+      "The stress",
+      "A vowel"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why does he say he imitated without knowing?",
+     "options": [
+      "He took a course",
+      "He copied films",
+      "He was trying to be understood in noisy rooms",
+      "His teacher asked"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does the hesitation turn out to be?",
+     "options": [
+      "Uncertainty",
+      "Translation",
+      "Nervousness",
+      "A habit"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"hesitation\" mean?",
+     "options": [
+      "A pause before you speak or act",
+      "A wrong sound",
+      "A loud voice",
+      "A foreign word"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 453
+  },
+  {
+   "id": "b2-d293",
+   "day": 293,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاستقرار",
+   "theme_key": "settling",
+   "title": "A Country of Arrivals",
+   "titleAr": "بلد كل أهلها واصلين",
+   "canDo": "تحلل بلد كل أهلها واصلين.",
+   "audio": "b2-d293-story.mp3",
+   "passage": "There is a city where almost nobody is from there, and the ones who are from there are the strangest people in it.\n\nThe *settler* generation arrived in waves: the fifties, the seventies, the nineties, and now. Each wave has its own food, its own music, and its own opinion about the wave that came after it. The *migration* is the founding fact of the place, and yet nobody talks about it as history. They talk about it as traffic: who is coming now, and whether there is room.\n\nThe *census* is where the argument happens. A form asks where you were born, and the answer decides nothing and explains everything. Two people with the same job and the same accent can be on different sides of a line drawn in a ministry in 1981, and the line has outlived every reason for it.\n\nThe *mixture* is the best thing about the place and nobody planned it. A bakery that sells three kinds of bread from three continents. A school where the children speak one language at home and another in the yard and a third in a game on a phone. The *blend* is not smooth. It is loud, and it produces a cuisine that no country would claim, and it is the only genuine culture the city has.\n\n*Cosmopolitan* is the word visitors use, and it is a compliment that misses the point. Cosmopolitan suggests choice, as if the people here had picked a lifestyle. Most of them did not choose anything. Their parents chose, or a war chose, or a job chose. The openness is not a philosophy; it is the habit of people who have learned that the neighbour is going to be different and there is no version of the building where he is not.\n\nThe food is the clearest proof of the argument, because food is not a theory. There is a street where you can buy, within forty metres, a bread from the east, a pastry from the south and a soup from a place that no longer exists on any map. Nobody wrote a policy about this. It happened because three families needed to eat and one of them had an oven. When politicians talk about integration they are usually talking about something that has already happened in a kitchen and does not need their help.\n\nWhat I notice most is the second generation, who are from here in a way their parents never are, and who still get asked the question. They answer with the name of the city, flatly, and the flatness is not rudeness. It is the end of a conversation they have had four hundred times. The country of arrivals has produced a generation that has arrived, and the paperwork has not caught up, and the paperwork never does.",
+   "vocab": [
+    {
+     "word": "settler",
+     "mark": "settler",
+     "ipa": "/ˈsetlə(r)/",
+     "def": "a person who moves to live in a new place",
+     "audio": "b2-d293-w-settler.mp3"
+    },
+    {
+     "word": "migration",
+     "mark": "migration",
+     "ipa": "/maɪˈɡreɪʃn/",
+     "def": "movement of people to a new place to live",
+     "audio": "b2-d293-w-migration.mp3"
+    },
+    {
+     "word": "census",
+     "mark": "census",
+     "ipa": "/ˈsensəs/",
+     "def": "an official count of the people in a place",
+     "audio": "b2-d293-w-census.mp3"
+    },
+    {
+     "word": "mixture",
+     "mark": "mixture",
+     "ipa": "/ˈmɪkstʃə(r)/",
+     "def": "a combination of different things",
+     "audio": "b2-d293-w-mixture.mp3"
+    },
+    {
+     "word": "blend",
+     "mark": "blend",
+     "ipa": "/blend/",
+     "def": "a smooth combination of things",
+     "audio": "b2-d293-w-blend.mp3"
+    },
+    {
+     "word": "cosmopolitan",
+     "mark": "cosmopolitan",
+     "ipa": "/ˌkɒzməˈpɒlɪtən/",
+     "def": "full of people and ideas from many countries",
+     "audio": "b2-d293-w-cosmopolitan.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which waves does the writer list?",
+     "options": [
+      "Only the nineties",
+      "The fifties, seventies, nineties and now",
+      "Two waves",
+      "One wave"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What decides nothing and explains everything?",
+     "options": [
+      "The census question about birthplace",
+      "The language you speak",
+      "Your job",
+      "Your accent"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the best thing about the place?",
+     "options": [
+      "The buildings",
+      "The weather",
+      "The transport",
+      "The mixture, which nobody planned"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why does the writer say \"cosmopolitan\" misses the point?",
+     "options": [
+      "It is not a real word",
+      "It is a compliment",
+      "Most people did not choose to be there",
+      "The city is not diverse"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is a \"census\"?",
+     "options": [
+      "A kind of form for taxes",
+      "An official count of people",
+      "A city district",
+      "A list of jobs"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 470
+  },
+  {
+   "id": "b2-d294",
+   "day": 294,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاستقرار",
+   "theme_key": "settling",
+   "title": "The Cost of Being New",
+   "titleAr": "تمن إنك تكون جديد",
+   "canDo": "تحسب تمن إنك تكون جديد.",
+   "audio": "b2-d294-story.mp3",
+   "passage": "Everything costs more in the first year, and not because prices are higher. Because you do not know anything.\n\nA *premium* is what an insurer charges for risk, and being new is a kind of risk that everybody prices in. The landlord wants more because you have no history. The bank wants *references* from a country it has never heard of. The phone company wants a deposit. None of these people is being cruel; they are doing arithmetic on a person they cannot check, and the arithmetic is against you.\n\nThen there is the invisible part, which is time. In the first year you do everything twice: you go to the wrong office, you learn the right one, you go back. A local friend does in ten minutes what takes you a week, and the difference is not intelligence. It is a map that other people were given at birth.\n\nThe *school* was the worst and the most important. *Enrolment* needed four documents, and one of them had to be translated, and the translation had to be certified, and the certification office was closed for a week in August. My daughter started eleven days late and sat at the back and did not speak for a month. Then one afternoon she came home and asked me a question in the new language, and I answered in the old one, and she said, in the new one, that I should answer properly. That was the day the *parents* stopped being the ones who understood.\n\n*Homework* became a family activity for two years. I could not help her and I could not pretend to help her, so we sat at the same table doing our own work, and she learned faster than I did, and we both pretended this was fine.\n\nThere is one cost I did not expect, and it is not money. In the first year you cannot be generous, because generosity requires knowing what people need. A neighbour's mother dies and you do not know whether to cook, to visit, or to say nothing. You choose wrong, and you know you chose wrong, and the knowledge sits there. By the third year you know exactly what to do, and by then somebody else is new and making your old mistake, and you watch them and you do not correct them, because being corrected is its own small humiliation.\n\nThe first year cost me about a fifth of my savings, and most of that fifth was not fees. It was the price of not knowing where to go, and there is no discount for that, and no refund when you learn. The second year is cheaper. The third year is cheaper still. Somewhere around the fourth year you become one of the people who can answer a newcomer's question in ten minutes, and the money you save is the money somebody else is now paying.",
+   "vocab": [
+    {
+     "word": "premium",
+     "mark": "premium",
+     "ipa": "/ˈpriːmiəm/",
+     "def": "an extra amount charged for more risk",
+     "audio": "b2-d294-w-premium.mp3"
+    },
+    {
+     "word": "references",
+     "mark": "references",
+     "ipa": "/ˈrefrənsɪz/",
+     "def": "letters from people who can recommend you",
+     "audio": "b2-d294-w-references.mp3"
+    },
+    {
+     "word": "school",
+     "mark": "school",
+     "ipa": "/skuːl/",
+     "def": "a place where children are taught",
+     "audio": "b2-d294-w-school.mp3"
+    },
+    {
+     "word": "enrolment",
+     "mark": "enrolment",
+     "ipa": "/ɪnˈrəʊlmənt/",
+     "def": "the act of officially joining a school or course",
+     "audio": "b2-d294-w-enrolment.mp3"
+    },
+    {
+     "word": "parents",
+     "mark": "parents",
+     "ipa": "/ˈpeərənts/",
+     "def": "a child's mother and father",
+     "audio": "b2-d294-w-parents.mp3"
+    },
+    {
+     "word": "homework",
+     "mark": "homework",
+     "ipa": "/ˈhəʊmwɜːk/",
+     "def": "school work done at home",
+     "audio": "b2-d294-w-homework.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does everything cost more in the first year?",
+     "options": [
+      "Prices are higher",
+      "Taxes are higher",
+      "You do not know anything",
+      "Shops charge newcomers"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does the bank want?",
+     "options": [
+      "A bigger salary",
+      "References from a country it has not heard of",
+      "A local address",
+      "A guarantor"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many documents did enrolment need?",
+     "options": [
+      "Four",
+      "Two",
+      "Six",
+      "One"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What happened after a month?",
+     "options": [
+      "She changed school",
+      "She stopped speaking",
+      "He learned the language",
+      "His daughter asked a question in the new language"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is a \"premium\"?",
+     "options": [
+      "A discount for newcomers",
+      "A kind of reference",
+      "An extra amount charged for more risk",
+      "A school fee"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 485
+  },
+  {
+   "id": "b2-d295",
+   "day": 295,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاستقرار",
+   "theme_key": "settling",
+   "title": "Building a Life on Paper",
+   "titleAr": "بناء حياة على ورق",
+   "canDo": "تشرح بناء حياة على ورق.",
+   "audio": "b2-d295-story.mp3",
+   "passage": "I keep a folder that is thicker than my passport and contains the proof of eleven years, and if it were lost I would not be able to prove that I exist in the way that matters to institutions.\n\nA life, officially, is a set of documents with dates. A *certificate* for the birth, a *registration* for the address, a contract for the job, a lease for the flat. Each one is a small claim, and the claims have to agree with each other. When they do not agree, you have a problem that is not about truth. It is about *validity*: which paper is the current one, and who is allowed to say so.\n\nI once had a document with an *expiry* date I had not noticed, and the discovery happened at a counter, in front of a queue, on the day I needed it. There is no dignified way to be told that you are, for administrative purposes, nobody. I stood there with a folder full of evidence and none of it counted, and the woman behind the glass was sympathetic and could do nothing, and I went home and sat in the car for twenty minutes.\n\nThe *notary* is the strangest figure in this world. His whole job is to say that a signature is real, and he says it with a stamp, and the stamp is worth more than the signature. I have paid a notary to confirm that I am me, twice, in two countries, and both times I found it funny and both times I paid.\n\nThen there is the *consulate*, which is a small piece of one country standing inside another, and which can fix things that no local office can fix. The translation is the last link: a document in one language becomes a document in another, and the translator's name is on it, and if the translator makes a mistake the mistake is now official.\n\nThe folder has a second use that nobody mentions. When you have lived in three countries, the folder becomes a kind of autobiography that you did not write. I can look at a residence permit from 2014 and remember the flat, the job, the argument in the corridor. The papers are not memories, but they are dates, and dates are enough to bring the rest back. That is more than I can say for most of the objects I have kept on purpose.\n\nWhat I have learned is that a paper life and a real life run in parallel and only touch at the counter. The real life is the kitchen, the school run, the friends who call. The paper life is the folder. You cannot live in the folder, and you cannot live without it, and the whole trick of settling is to keep the folder in order and then forget about it for a year at a time.",
+   "vocab": [
+    {
+     "word": "certificate",
+     "mark": "certificate",
+     "ipa": "/səˈtɪfɪkət/",
+     "def": "an official paper that proves something",
+     "audio": "b2-d295-w-certificate.mp3"
+    },
+    {
+     "word": "registration",
+     "mark": "registration",
+     "ipa": "/ˌredʒɪˈstreɪʃn/",
+     "def": "the act of putting a name on an official list",
+     "audio": "b2-d295-w-registration.mp3"
+    },
+    {
+     "word": "validity",
+     "mark": "validity",
+     "ipa": "/vəˈlɪdəti/",
+     "def": "the state of being officially acceptable",
+     "audio": "b2-d295-w-validity.mp3"
+    },
+    {
+     "word": "expiry",
+     "mark": "expiry",
+     "ipa": "/ɪkˈspaɪəri/",
+     "def": "the date when something stops being usable",
+     "audio": "b2-d295-w-expiry.mp3"
+    },
+    {
+     "word": "notary",
+     "mark": "notary",
+     "ipa": "/ˈnəʊtəri/",
+     "def": "an official who confirms that signatures are real",
+     "audio": "b2-d295-w-notary.mp3"
+    },
+    {
+     "word": "consulate",
+     "mark": "consulate",
+     "ipa": "/ˈkɒnsjələt/",
+     "def": "the office of one country inside another",
+     "audio": "b2-d295-w-consulate.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the folder contain?",
+     "options": [
+      "Photographs",
+      "Money",
+      "Letters from home",
+      "The proof of eleven years"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What happened at the counter?",
+     "options": [
+      "He lost the folder",
+      "He was refused a visa",
+      "He discovered a document had expired",
+      "He forgot his passport"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is a notary's job?",
+     "options": [
+      "To translate documents",
+      "To confirm that a signature is real",
+      "To issue certificates",
+      "To keep records"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the last link in the chain?",
+     "options": [
+      "The translation",
+      "The notary",
+      "The consulate",
+      "The registration"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"expiry\" mean?",
+     "options": [
+      "The date it was issued",
+      "A kind of certificate",
+      "A renewal fee",
+      "The date when something stops being usable"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 483
+  },
+  {
+   "id": "b2-d296",
+   "day": 296,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاستقرار",
+   "theme_key": "settling",
+   "title": "The Language of Belonging",
+   "titleAr": "اللغة والانتماء",
+   "canDo": "تناقش علاقة اللغة بالانتماء.",
+   "audio": "b2-d296-story.mp3",
+   "passage": "There is a moment in a second language when you stop translating and start thinking, and nobody warns you that it will feel like a loss.\n\nMy *fluency* arrived gradually and then all at once, in the way that these things do. I noticed it in an argument: I was angry in the new language, and the anger had the right shape, and I did not have to plan the sentence before saying it. That was the good part. The bad part came a week later, when I telephoned my mother and could not find a word in my own language, and had to say the English one, and she laughed, and I did not.\n\n*Humour* is the last thing to arrive and the first proof that you belong. A *proverb* in a language you learned late is a sentence you understand and cannot use; it always sounds like a quotation. But the jokes work after about five years, and the day a joke lands and you laugh a half-second after everybody else, you are inside the room in a way that no *interpreter* could put you.\n\nI have watched people use an interpreter for years and I have seen what it does. It is not that the meaning is lost; a good interpreter loses very little meaning. What is lost is the register, the small rudeness that makes a sentence friendly, the *bilingual* joke that has no version in the other language. A conversation through an interpreter is accurate and it is never intimate.\n\nA *translation* of a proverb is a sentence without a home. It means the right thing and it arrives from nowhere, and the person listening nods politely and does not feel the small pleasure that the original gives. I have learned to stop using them in the second language and to keep them for the first, which is a strange kind of homesickness: I have proverbs I can only use in one room of my life.\n\nThe hardest thing to explain to people who have never done it is that language is not only communication. It is membership. When you speak somebody's language badly, you are a guest in it, and guests are treated well and are never quite at the table. When you speak it well, you are allowed to be boring, and being boring in a language is the deepest form of belonging there is. Nobody wants a guest who is boring. Everybody wants a friend who is.\n\nI speak two languages now and I am a slightly different person in each, and I used to find that disturbing. I do not any more. The person who is careful and slow is the same man as the one who is quick and funny; he is just in a different room, with a different set of tools, and he is doing his best in both.",
+   "vocab": [
+    {
+     "word": "fluency",
+     "mark": "fluency",
+     "ipa": "/ˈfluːənsi/",
+     "def": "the ability to speak a language easily",
+     "audio": "b2-d296-w-fluency.mp3"
+    },
+    {
+     "word": "humour",
+     "mark": "humour",
+     "ipa": "/ˈhjuːmə(r)/",
+     "def": "the quality of being funny",
+     "audio": "b2-d296-w-humour.mp3"
+    },
+    {
+     "word": "proverb",
+     "mark": "proverb",
+     "ipa": "/ˈprɒvɜːb/",
+     "def": "a short well-known saying",
+     "audio": "b2-d296-w-proverb.mp3"
+    },
+    {
+     "word": "interpreter",
+     "mark": "interpreter",
+     "ipa": "/ɪnˈtɜːprɪtə(r)/",
+     "def": "a person who translates speech aloud",
+     "audio": "b2-d296-w-interpreter.mp3"
+    },
+    {
+     "word": "bilingual",
+     "mark": "bilingual",
+     "ipa": "/ˌbaɪˈlɪŋɡwəl/",
+     "def": "able to speak two languages well",
+     "audio": "b2-d296-w-bilingual.mp3"
+    },
+    {
+     "word": "translation",
+     "mark": "translation",
+     "ipa": "/trænzˈleɪʃn/",
+     "def": "changing words from one language to another",
+     "audio": "b2-d296-w-translation.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When did the writer notice his fluency?",
+     "options": [
+      "In an argument",
+      "On the telephone",
+      "At work",
+      "In a shop"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is the last thing to arrive?",
+     "options": [
+      "Grammar",
+      "Vocabulary",
+      "Pronunciation",
+      "Humour"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does an interpreter lose?",
+     "options": [
+      "The meaning",
+      "The facts",
+      "The register and the intimacy",
+      "The names"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does the writer call the deepest form of belonging?",
+     "options": [
+      "Speaking perfectly",
+      "Being allowed to be boring",
+      "Having no accent",
+      "Knowing proverbs"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"fluency\" mean?",
+     "options": [
+      "The ability to speak a language easily",
+      "A kind of accent",
+      "A translation",
+      "A grammar rule"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 482
   }
  ]
 }
