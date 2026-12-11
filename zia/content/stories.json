@@ -11,7 +11,8 @@
   "batch-5-a1-d57-61",
   "batch-6-a1-d62-71",
   "batch-7-a1-d72-81",
-  "batch-8-a1-d82-91"
+  "batch-8-a1-d82-91",
+  "batch-9-a1-d92-100"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -10994,6 +10995,996 @@
     }
    ],
    "words": 145
+  },
+  {
+   "id": "a1-d92",
+   "day": 92,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "What Is a Salary?",
+   "titleAr": "إيه هو الراتب؟",
+   "canDo": "تتكلم عن الراتب وموعد القبض.",
+   "audio": "a1-d92-story.mp3",
+   "passage": "My nephew starts his first job in a company and comes home with a paper. It is a *payslip*.\n\n\"Three thousand?\" he says. \"They told me four!\"\n\n\"Look at the paper,\" I say. \"Four thousand is what the *contract* says. Then they *deduct* for the insurance and the *tax*. Then you get three.\"\n\n\"And this line?\"\n\n\"*Overtime*. Ten hours extra. They pay you for it, but later, with the next pay.\"\n\nHe is quiet for a minute. Then he says, \"So the number on the paper is not the number in my pocket.\"\n\n\"Exactly. And there is a *bonus* at the end of the year, if the company is good. Nobody promises it.\"\n\nHe puts the payslip in his wallet. \"Next month,\" he says, \"I will read it before I buy anything.\"",
+   "vocab": [
+    {
+     "word": "payslip",
+     "mark": "payslip",
+     "ipa": "/ˈpeɪslɪp/",
+     "def": "the paper that shows how much you were paid",
+     "audio": "a1-d92-w-payslip.mp3"
+    },
+    {
+     "word": "contract",
+     "mark": "contract",
+     "ipa": "/ˈkɒntrækt/",
+     "def": "the written agreement for a job",
+     "audio": "a1-d92-w-contract.mp3"
+    },
+    {
+     "word": "deduct",
+     "mark": "deduct",
+     "ipa": "/dɪˈdʌkt/",
+     "def": "to take money off before you are paid",
+     "audio": "a1-d92-w-deduct.mp3"
+    },
+    {
+     "word": "tax",
+     "mark": "tax",
+     "ipa": "/tæks/",
+     "def": "money you must pay to the government",
+     "audio": "a1-d92-w-tax.mp3"
+    },
+    {
+     "word": "overtime",
+     "mark": "Overtime",
+     "ipa": "/ˈəʊvətaɪm/",
+     "def": "hours you work after the normal day",
+     "audio": "a1-d92-w-overtime.mp3"
+    },
+    {
+     "word": "bonus",
+     "mark": "bonus",
+     "ipa": "/ˈbəʊnəs/",
+     "def": "extra money you get for good work",
+     "audio": "a1-d92-w-bonus.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much does the contract say?",
+     "options": [
+      "Four thousand",
+      "Three thousand",
+      "Ten thousand",
+      "It does not say"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is taken off the money?",
+     "options": [
+      "The bonus",
+      "Overtime",
+      "The payslip",
+      "Insurance and tax"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What is the extra line on the payslip?",
+     "options": [
+      "A bonus",
+      "Tax",
+      "Overtime",
+      "Insurance"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "When is the bonus paid?",
+     "options": [
+      "Every month",
+      "At the end of the year",
+      "Every week",
+      "Never"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"deduct\" mean?",
+     "options": [
+      "To take money off before you are paid",
+      "To pay extra",
+      "To read a paper",
+      "To work more hours"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 132
+  },
+  {
+   "id": "a1-d93",
+   "day": 93,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Rich Man's Garden",
+   "titleAr": "جنينة الغني",
+   "canDo": "تقارن بين حالين بجمل بسيطة.",
+   "audio": "a1-d93-story.mp3",
+   "passage": "The *rich* man at the end of our street has a garden with *grass* that is always green. In August, when our street is dry, his garden is wet.\n\nThere is a *fence* of iron, and behind it a small *pump* that brings water from his own well. A boy waters the grass every evening.\n\nIn the *shade* of the big tree there is a *swing* for his children. They do not use it much. They are at school in another country.\n\nMy mother says, \"He is not a bad man. He pays the water for the mosque.\"\n\n\"I know,\" I say.\n\nBut at night, when the pump is working and our tap is dry, I look at the green grass and I understand one thing: water is not the same for everybody, even in the same street.",
+   "vocab": [
+    {
+     "word": "rich",
+     "mark": "rich",
+     "ipa": "/rɪtʃ/",
+     "def": "having a lot of money",
+     "audio": "a1-d93-w-rich.mp3"
+    },
+    {
+     "word": "grass",
+     "mark": "grass",
+     "ipa": "/ɡrɑːs/",
+     "def": "the short green plants that cover the ground",
+     "audio": "a1-d93-w-grass.mp3"
+    },
+    {
+     "word": "fence",
+     "mark": "fence",
+     "ipa": "/fens/",
+     "def": "a wall of wood or metal around a garden",
+     "audio": "a1-d93-w-fence.mp3"
+    },
+    {
+     "word": "pump",
+     "mark": "pump",
+     "ipa": "/pʌmp/",
+     "def": "a machine that pulls water up",
+     "audio": "a1-d93-w-pump.mp3"
+    },
+    {
+     "word": "shade",
+     "mark": "shade",
+     "ipa": "/ʃeɪd/",
+     "def": "the cool dark place under a tree",
+     "audio": "a1-d93-w-shade.mp3"
+    },
+    {
+     "word": "swing",
+     "mark": "swing",
+     "ipa": "/swɪŋ/",
+     "def": "a seat on ropes that goes back and forward",
+     "audio": "a1-d93-w-swing.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is always green?",
+     "options": [
+      "Our street",
+      "The rich man's grass",
+      "The mosque",
+      "The well"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where does his water come from?",
+     "options": [
+      "His own well",
+      "The city",
+      "The mosque",
+      "Our tap"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who waters the grass?",
+     "options": [
+      "The rich man",
+      "His children",
+      "My mother",
+      "A boy"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the rich man pay for?",
+     "options": [
+      "The street",
+      "The fence",
+      "The mosque's water",
+      "The school"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is \"shade\"?",
+     "options": [
+      "A machine for water",
+      "The cool dark place under a tree",
+      "A wall of iron",
+      "Green grass"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 138
+  },
+  {
+   "id": "a1-d94",
+   "day": 94,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "A Coin in the Pocket",
+   "titleAr": "عملة في الجيب",
+   "canDo": "تتكلم عن فلوسك اليومية ومصاريفك.",
+   "audio": "a1-d94-story.mp3",
+   "passage": "Every morning I put a *few* pounds in my pocket for the day. Not much *money*: enough for a *snack*, a bus, and a bottle of water.\n\nAt noon I *count out* what is left. If there are ten pounds, I walk home. If there are twenty, I take the bus and buy tea.\n\n\"You *save* nothing like this,\" my wife says.\n\n\"I save something better,\" I say. \"I know my *everyday* price. When the tea goes from five to seven, I know it before the news.\"\n\nOn Thursday I had nothing left at four o'clock. I walked home and it took forty minutes. My feet were tired, but I was not hungry, because I had eaten.\n\nThat is my whole system: small money, counted every day, so the big month never surprises me.",
+   "vocab": [
+    {
+     "word": "few",
+     "mark": "few",
+     "ipa": "/fjuː/",
+     "def": "a small number of things",
+     "audio": "a1-d94-w-few.mp3"
+    },
+    {
+     "word": "money",
+     "mark": "money",
+     "ipa": "/ˈmʌni/",
+     "def": "what you pay with, in notes and coins",
+     "audio": "a1-d94-w-money.mp3"
+    },
+    {
+     "word": "snack",
+     "mark": "snack",
+     "ipa": "/snæk/",
+     "def": "a small amount of food between meals",
+     "audio": "a1-d94-w-snack.mp3"
+    },
+    {
+     "word": "count out",
+     "mark": "count out",
+     "ipa": "/ˌkaʊnt ˈaʊt/",
+     "def": "to take money out one note at a time and count it",
+     "audio": "a1-d94-w-count-out.mp3"
+    },
+    {
+     "word": "save",
+     "mark": "save",
+     "ipa": "/seɪv/",
+     "def": "to keep money and not spend it",
+     "audio": "a1-d94-w-save.mp3"
+    },
+    {
+     "word": "everyday",
+     "mark": "everyday",
+     "ipa": "/ˈevrideɪ/",
+     "def": "normal, happening every day",
+     "audio": "a1-d94-w-everyday.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does he put in his pocket every morning?",
+     "options": [
+      "A hundred pounds",
+      "Nothing",
+      "A few pounds",
+      "A card"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does he do if ten pounds are left at noon?",
+     "options": [
+      "He takes the bus",
+      "He walks home",
+      "He buys tea",
+      "He buys a snack"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What happens when tea goes from five to seven?",
+     "options": [
+      "He knows before the news",
+      "He stops drinking tea",
+      "He tells the news",
+      "He saves money"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How long does the walk take?",
+     "options": [
+      "Ten minutes",
+      "Twenty minutes",
+      "One hour",
+      "Forty minutes"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"count out\" mean?",
+     "options": [
+      "To save money",
+      "To walk home",
+      "To take money out and count it",
+      "To buy a snack"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 134
+  },
+  {
+   "id": "a1-d95",
+   "day": 95,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Bread Queue",
+   "titleAr": "طابور العيش",
+   "canDo": "تتكلم عن طابور العيش والسعر.",
+   "audio": "a1-d95-story.mp3",
+   "passage": "The bakery sells *bread* from six in the morning. At half past five there is a queue, and it is *short* only in the rain.\n\nThere is a *rush* at seven, when the workers pass. Then the first bread is *sold out* by eight.\n\n\"Come at nine,\" the baker tells me. \"There is a second bake. It is hotter and it is the same price.\"\n\nAt nine I come. The woman in front of me wants ten loaves for a wedding, and the man behind me says, \"Ten? Then we are *disappointed* again.\"\n\nShe turns and says, \"I have waited too. Take five and I take five.\"\n\nSo we all get bread. That is the small rule of the queue: everybody is hungry, so nobody takes everything.",
+   "vocab": [
+    {
+     "word": "bread",
+     "mark": "bread",
+     "ipa": "/bred/",
+     "def": "the food made from flour and baked",
+     "audio": "a1-d95-w-bread.mp3"
+    },
+    {
+     "word": "short",
+     "mark": "short",
+     "ipa": "/ʃɔːt/",
+     "def": "small in length or in amount",
+     "audio": "a1-d95-w-short.mp3"
+    },
+    {
+     "word": "rush",
+     "mark": "rush",
+     "ipa": "/rʌʃ/",
+     "def": "a time when everybody comes at once",
+     "audio": "a1-d95-w-rush.mp3"
+    },
+    {
+     "word": "sold out",
+     "mark": "sold out",
+     "ipa": "/ˌsəʊld ˈaʊt/",
+     "def": "all finished, nothing left to sell",
+     "audio": "a1-d95-w-sold-out.mp3"
+    },
+    {
+     "word": "disappointed",
+     "mark": "disappointed",
+     "ipa": "/ˌdɪsəˈpɔɪntɪd/",
+     "def": "sad because you did not get what you wanted",
+     "audio": "a1-d95-w-disappointed.mp3"
+    },
+    {
+     "word": "loaves",
+     "mark": "loaves",
+     "ipa": "/ləʊvz/",
+     "def": "whole pieces of bread, more than one",
+     "audio": "a1-d95-w-loaves.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When does the bakery open?",
+     "options": [
+      "Five",
+      "Seven",
+      "Nine",
+      "Six"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "When is the queue short?",
+     "options": [
+      "At seven",
+      "At nine",
+      "In the rain",
+      "On Friday"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is sold out by eight?",
+     "options": [
+      "The second bake",
+      "The first bread",
+      "The flour",
+      "The cakes"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many loaves does the woman want?",
+     "options": [
+      "Ten",
+      "Five",
+      "Fifteen",
+      "Twenty"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"sold out\" mean?",
+     "options": [
+      "Cheap today",
+      "Closed for the day",
+      "Very hot",
+      "All finished, nothing left"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 127
+  },
+  {
+   "id": "a1-d96",
+   "day": 96,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Ten Pounds in My Pocket",
+   "titleAr": "عشرة جنيه في جيبي",
+   "canDo": "تحسب فلوسك وتقرر تشتري إيه.",
+   "audio": "a1-d96-story.mp3",
+   "passage": "I have ten pounds and three things I *want*: a cup of tea, a sandwich, and a phone card.\n\nThe tea is three. The sandwich is seven. The card is ten.\n\nI *cannot afford* two of them. So I *pick* one and walk past the others.\n\nI pick the sandwich, because I am hungry and the tea I can make at home. The card can wait until Thursday.\n\nBut then I see a man selling cold water for two pounds, and I buy it. Now I have one pound, and I feel like a child with *pocket money*.\n\n\"Was it *worth* it?\" my wife asks at night.\n\n\"The water?\" I say. \"It was forty degrees. Yes, it was worth it.\"\n\nThe sandwich was a *treat*. The water was a *need*. I am learning the difference.",
+   "vocab": [
+    {
+     "word": "want",
+     "mark": "want",
+     "ipa": "/wɒnt/",
+     "def": "to wish to have something",
+     "audio": "a1-d96-w-want.mp3"
+    },
+    {
+     "word": "afford",
+     "mark": "afford",
+     "ipa": "/əˈfɔːd/",
+     "def": "to have enough money for something",
+     "audio": "a1-d96-w-afford.mp3"
+    },
+    {
+     "word": "pick",
+     "mark": "pick",
+     "ipa": "/pɪk/",
+     "def": "to choose one thing",
+     "audio": "a1-d96-w-pick.mp3"
+    },
+    {
+     "word": "pocket money",
+     "mark": "pocket money",
+     "ipa": "/ˈpɒkɪt ˌmʌni/",
+     "def": "a small amount of money for small things",
+     "audio": "a1-d96-w-pocket-money.mp3"
+    },
+    {
+     "word": "worth",
+     "mark": "worth",
+     "ipa": "/wɜːθ/",
+     "def": "good enough for the money it costs",
+     "audio": "a1-d96-w-worth.mp3"
+    },
+    {
+     "word": "treat",
+     "mark": "treat",
+     "ipa": "/triːt/",
+     "def": "something nice you buy for pleasure",
+     "audio": "a1-d96-w-treat.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much is the tea?",
+     "options": [
+      "Three",
+      "Two",
+      "Seven",
+      "Ten"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does he pick first?",
+     "options": [
+      "The tea",
+      "The phone card",
+      "The water",
+      "The sandwich"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why does he pick it?",
+     "options": [
+      "It is cheaper",
+      "He can make it at home",
+      "He is hungry",
+      "It is cold"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much is the cold water?",
+     "options": [
+      "One pound",
+      "Two pounds",
+      "Three pounds",
+      "Seven pounds"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"afford\" mean?",
+     "options": [
+      "To have enough money for something",
+      "To want something",
+      "To buy two things",
+      "To be hungry"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 135
+  },
+  {
+   "id": "a1-d97",
+   "day": 97,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Man Who Fixes Shoes",
+   "titleAr": "الراجل اللي بيصلّح جزم",
+   "canDo": "تتكلم عن شغل بسيط بيكسب منه.",
+   "audio": "a1-d97-story.mp3",
+   "passage": "The *cobbler* sits at the corner with a small box, a *needle* and a pot of *glue*. He fixes *shoes* for ten or twenty pounds.\n\nA man gives him a shoe with a broken *sole*. The cobbler turns it in his hand, looks at it from all sides, and says, \"Twenty. Come at five.\"\n\n\"Twenty? The shoe is old.\"\n\n\"Then buy new,\" the cobbler says, and puts it down. The man thinks and gives it back.\n\nHe works with a *stitch* that is small and even, and at the end he puts *polish* on the shoe so it looks new. Then he puts it on the table and waits.\n\n\"Every day,\" he says, \"I fix ten or twelve. Some days twenty. It is not much, but the corner is mine, and nobody can close it.\"",
+   "vocab": [
+    {
+     "word": "cobbler",
+     "mark": "cobbler",
+     "ipa": "/ˈkɒblə(r)/",
+     "def": "the person who repairs shoes",
+     "audio": "a1-d97-w-cobbler.mp3"
+    },
+    {
+     "word": "needle",
+     "mark": "needle",
+     "ipa": "/ˈniːdl/",
+     "def": "the thin sharp metal thing you sew with",
+     "audio": "a1-d97-w-needle.mp3"
+    },
+    {
+     "word": "glue",
+     "mark": "glue",
+     "ipa": "/ɡluː/",
+     "def": "the liquid that sticks things together",
+     "audio": "a1-d97-w-glue.mp3"
+    },
+    {
+     "word": "shoes",
+     "mark": "shoes",
+     "ipa": "/ʃuːz/",
+     "def": "what you wear on your feet outside",
+     "audio": "a1-d97-w-shoes.mp3"
+    },
+    {
+     "word": "sole",
+     "mark": "sole",
+     "ipa": "/səʊl/",
+     "def": "the flat bottom part of a shoe",
+     "audio": "a1-d97-w-sole.mp3"
+    },
+    {
+     "word": "polish",
+     "mark": "polish",
+     "ipa": "/ˈpɒlɪʃ/",
+     "def": "what you put on shoes to make them shine",
+     "audio": "a1-d97-w-polish.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where does the cobbler work?",
+     "options": [
+      "In a shop",
+      "At the corner",
+      "In the market",
+      "At home"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How much does he ask for the shoe?",
+     "options": [
+      "Twenty",
+      "Ten",
+      "Thirty",
+      "Fifty"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is broken on the shoe?",
+     "options": [
+      "The glue",
+      "The needle",
+      "The polish",
+      "The sole"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How many shoes does he fix a day?",
+     "options": [
+      "Two or three",
+      "Thirty",
+      "Ten or twelve",
+      "Fifty"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is a \"cobbler\"?",
+     "options": [
+      "A kind of glue",
+      "The person who repairs shoes",
+      "The bottom of a shoe",
+      "A shop"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 135
+  },
+  {
+   "id": "a1-d98",
+   "day": 98,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Cheap Today, Dear Tomorrow",
+   "titleAr": "رخيص النهاردة، غالي بكرة",
+   "canDo": "تقارن سعرين في يومين وتقول الفرق.",
+   "audio": "a1-d98-story.mp3",
+   "passage": "In July the tomatoes are two pounds a kilo. In December they are eight. Same tomato, same shop, different *season*.\n\n\"Why?\" I ask.\n\n\"In July everybody has tomatoes,\" the man says. \"They *go up* fast in the *harvest* and they *rot* in three days. In December they come from far away, in a cold lorry.\"\n\nSo in July I buy four kilos and my mother makes sauce for the winter. In December I buy one kilo and eat it slowly.\n\n\"You should *stock up* in summer,\" she says.\n\n\"I do,\" I say. \"But not everybody has a freezer.\"\n\nShe looks at me. \"Then tell the young people. They buy tomatoes in December for eight and they think the shop is a thief. The shop is not a thief. The *calendar* is.\"",
+   "vocab": [
+    {
+     "word": "season",
+     "mark": "season",
+     "ipa": "/ˈsiːzn/",
+     "def": "the part of the year when something grows",
+     "audio": "a1-d98-w-season.mp3"
+    },
+    {
+     "word": "go up",
+     "mark": "go up",
+     "ipa": "/ˌɡəʊ ˈʌp/",
+     "def": "to become more expensive",
+     "audio": "a1-d98-w-go-up.mp3"
+    },
+    {
+     "word": "harvest",
+     "mark": "harvest",
+     "ipa": "/ˈhɑːvɪst/",
+     "def": "the time when farmers pick their crops",
+     "audio": "a1-d98-w-harvest.mp3"
+    },
+    {
+     "word": "rot",
+     "mark": "rot",
+     "ipa": "/rɒt/",
+     "def": "to go bad and soft, too old to eat",
+     "audio": "a1-d98-w-rot.mp3"
+    },
+    {
+     "word": "stock up",
+     "mark": "stock up",
+     "ipa": "/ˌstɒk ˈʌp/",
+     "def": "to buy a lot and keep it for later",
+     "audio": "a1-d98-w-stock-up.mp3"
+    },
+    {
+     "word": "calendar",
+     "mark": "calendar",
+     "ipa": "/ˈkælɪndə(r)/",
+     "def": "the thing that shows the days and months",
+     "audio": "a1-d98-w-calendar.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much are tomatoes in July?",
+     "options": [
+      "Four pounds",
+      "Eight pounds",
+      "Two pounds",
+      "Ten pounds"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much are they in December?",
+     "options": [
+      "Two pounds",
+      "Eight pounds",
+      "Four pounds",
+      "Twelve pounds"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why are they cheap in July?",
+     "options": [
+      "Everybody has tomatoes",
+      "They come from far away",
+      "They are old",
+      "The shop is a thief"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the mother make in July?",
+     "options": [
+      "Soup",
+      "Bread",
+      "Salad",
+      "Sauce for the winter"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"stock up\" mean?",
+     "options": [
+      "To sell everything",
+      "To eat slowly",
+      "To buy a lot and keep it",
+      "To go up in price"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 131
+  },
+  {
+   "id": "a1-d99",
+   "day": 99,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Electric Bill",
+   "titleAr": "فاتورة الكهربا",
+   "canDo": "تقرا فاتورة وتفهم الأرقام.",
+   "audio": "a1-d99-story.mp3",
+   "passage": "The electric bill comes in a small paper with numbers I do not understand. My neighbour reads it for me.\n\n\"This is the *reading*,\" he says. \"Last month 4,200. This month 4,380. So you used 180 *units*.\"\n\n\"And this line?\"\n\n\"That is the price of one unit. It goes up after 100 units, so the last 80 cost more than the first 100.\"\n\n\"Why?\"\n\n\"Because the government wants you to use less. So the first units are cheap, and the rest are dear.\"\n\nThen he shows me the *fridge*: it is old, and the door does not close. He puts a paper under it. \"A new *fuse* and a new door,\" he says. \"Two hundred pounds. But it will take fifty pounds off every month.\"\n\nI fix the door. The next bill is smaller.",
+   "vocab": [
+    {
+     "word": "reading",
+     "mark": "reading",
+     "ipa": "/ˈriːdɪŋ/",
+     "def": "the number on the meter at a certain time",
+     "audio": "a1-d99-w-reading.mp3"
+    },
+    {
+     "word": "units",
+     "mark": "units",
+     "ipa": "/ˈjuːnɪts/",
+     "def": "the amount of electricity you use",
+     "audio": "a1-d99-w-units.mp3"
+    },
+    {
+     "word": "fridge",
+     "mark": "fridge",
+     "ipa": "/frɪdʒ/",
+     "def": "the cold box in the kitchen for food",
+     "audio": "a1-d99-w-fridge.mp3"
+    },
+    {
+     "word": "fuse",
+     "mark": "fuse",
+     "ipa": "/fjuːz/",
+     "def": "the small part that stops the electricity when something is wrong",
+     "audio": "a1-d99-w-fuse.mp3"
+    },
+    {
+     "word": "government",
+     "mark": "government",
+     "ipa": "/ˈɡʌvənmənt/",
+     "def": "the people who run the country",
+     "audio": "a1-d99-w-government.mp3"
+    },
+    {
+     "word": "cheaper",
+     "mark": "cheap",
+     "ipa": "/ˈtʃiːpə(r)/",
+     "def": "costing less money",
+     "audio": "a1-d99-w-cheaper.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What was last month's reading?",
+     "options": [
+      "180",
+      "4,380",
+      "4,580",
+      "4,200"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How many units did he use?",
+     "options": [
+      "100",
+      "280",
+      "180",
+      "380"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "When does the price of a unit go up?",
+     "options": [
+      "After 80 units",
+      "After 100 units",
+      "After 180 units",
+      "Every month"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is wrong with the fridge?",
+     "options": [
+      "The door does not close",
+      "It is too cold",
+      "It has no fuse",
+      "It is new"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what are \"units\"?",
+     "options": [
+      "The numbers on the bill",
+      "The money you pay",
+      "The parts of a fridge",
+      "The amount of electricity you use"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 128
+  },
+  {
+   "id": "a1-d100",
+   "day": 100,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Why the Driver Is Angry",
+   "titleAr": "ليه السواق متعصب",
+   "canDo": "تسمع حد بيتكلم عن الأسعار وتفهم السبب.",
+   "audio": "a1-d100-story.mp3",
+   "passage": "The taxi driver is angry before I close the door. He talks about *petrol*, about the *jam* on the bridge, and about a man who *honked* at him for two minutes.\n\n\"It used to be ten pounds to your street,\" he says. \"Now it is twenty, and people say I am a thief.\"\n\n\"And the petrol?\"\n\n\"Up. Every month up. And the *route* is longer because of the road works, so I take a *detour* and lose fifteen minutes.\"\n\nHe is not angry at me. He is angry at the numbers. I understand him, because I count my own numbers every day.\n\nAt the end he says, \"Twenty.\" I give him twenty-five and tell him to keep it.\n\n\"Why?\" he says, surprised.\n\n\"Because you explained,\" I say. \"Most people shout. You explained.\"",
+   "vocab": [
+    {
+     "word": "petrol",
+     "mark": "petrol",
+     "ipa": "/ˈpetrəl/",
+     "def": "the fuel you put in a car",
+     "audio": "a1-d100-w-petrol.mp3"
+    },
+    {
+     "word": "jam",
+     "mark": "jam",
+     "ipa": "/dʒæm/",
+     "def": "a line of cars that cannot move",
+     "audio": "a1-d100-w-jam.mp3"
+    },
+    {
+     "word": "honked",
+     "mark": "honked",
+     "ipa": "/hɒŋkt/",
+     "def": "made a loud noise with the car horn",
+     "audio": "a1-d100-w-honked.mp3"
+    },
+    {
+     "word": "route",
+     "mark": "route",
+     "ipa": "/ruːt/",
+     "def": "the way you go from one place to another",
+     "audio": "a1-d100-w-route.mp3"
+    },
+    {
+     "word": "detour",
+     "mark": "detour",
+     "ipa": "/ˈdiːtʊə(r)/",
+     "def": "a longer way because the road is closed",
+     "audio": "a1-d100-w-detour.mp3"
+    },
+    {
+     "word": "explained",
+     "mark": "explained",
+     "ipa": "/ɪkˈspleɪnd/",
+     "def": "told someone why something is like that",
+     "audio": "a1-d100-w-explained.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the driver angry about?",
+     "options": [
+      "Petrol, the jam and a man who honked",
+      "The weather",
+      "His car",
+      "The police"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How much was the trip before?",
+     "options": [
+      "Fifteen pounds",
+      "Twenty pounds",
+      "Twenty-five",
+      "Ten pounds"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why is the route longer?",
+     "options": [
+      "The bridge is closed",
+      "Petrol is dear",
+      "Road works",
+      "He is new"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much does the writer give him?",
+     "options": [
+      "Ten",
+      "Twenty-five",
+      "Twenty",
+      "Thirty"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is a \"detour\"?",
+     "options": [
+      "A longer way because the road is closed",
+      "A line of cars",
+      "A loud noise",
+      "The price of petrol"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 133
   }
  ]
 }
