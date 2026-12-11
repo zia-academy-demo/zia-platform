@@ -9,7 +9,8 @@
   "batch-3-a1-d16-20-d36-40",
   "batch-4-a1-d52-56",
   "batch-5-a1-d57-61",
-  "batch-6-a1-d62-71"
+  "batch-6-a1-d62-71",
+  "batch-7-a1-d72-81"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -8792,6 +8793,1106 @@
     }
    ],
    "words": 149
+  },
+  {
+   "id": "a1-d72",
+   "day": 72,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "A Good Month",
+   "titleAr": "شهر كويس",
+   "canDo": "تقول الشغل ماشي إزاي بأرقام بسيطة.",
+   "audio": "a1-d72-story.mp3",
+   "passage": "At the end of May, my uncle counts the month. He puts the *takings* on the table in small paper bags, one bag for each week.\n\n\"Four weeks,\" he says. \"Look: 3,100, 2,900, 3,400, 3,800.\"\n\n\"Why is the last week more?\"\n\n\"Because of the holiday. People buy more soap and sugar when the family comes.\"\n\nHe writes the numbers in his book and puts them next to April: 12,400 last month, 13,200 this month. \"That is a *record*,\" he says. \"But I do not keep it. I put the *extra* in a box for the new fridge.\"\n\n\"And the *savings*?\"\n\n\"The savings are in the bank. The box is for the shop.\"\n\nHe *compares* the two months again and smiles. He *sold* more in a month when everybody said the market was bad. He does not say this to anybody but me.",
+   "vocab": [
+    {
+     "word": "takings",
+     "mark": "takings",
+     "ipa": "/ˈteɪkɪŋz/",
+     "def": "the money a shop takes in a day or a month",
+     "audio": "a1-d72-w-takings.mp3"
+    },
+    {
+     "word": "record",
+     "mark": "record",
+     "ipa": "/ˈrekɔːd/",
+     "def": "the best result so far",
+     "audio": "a1-d72-w-record.mp3"
+    },
+    {
+     "word": "extra",
+     "mark": "extra",
+     "ipa": "/ˈekstrə/",
+     "def": "more than the usual amount",
+     "audio": "a1-d72-w-extra.mp3"
+    },
+    {
+     "word": "savings",
+     "mark": "savings",
+     "ipa": "/ˈseɪvɪŋz/",
+     "def": "money you keep and do not spend",
+     "audio": "a1-d72-w-savings.mp3"
+    },
+    {
+     "word": "compare",
+     "mark": "compares",
+     "ipa": "/kəmˈpeə(r)/",
+     "def": "to look at two things to see the difference",
+     "audio": "a1-d72-w-compare.mp3"
+    },
+    {
+     "word": "sold",
+     "mark": "sold",
+     "ipa": "/səʊld/",
+     "def": "gave something to someone for money, in the past",
+     "audio": "a1-d72-w-sold.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How does he keep the takings?",
+     "options": [
+      "In small bags, one for each week",
+      "In one big bag",
+      "In the bank",
+      "In his pocket"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why is the last week more?",
+     "options": [
+      "New customers",
+      "Cheaper soap",
+      "A new shop",
+      "The holiday"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How much did he take in May?",
+     "options": [
+      "12,400",
+      "3,800",
+      "13,200",
+      "3,100"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is the box for?",
+     "options": [
+      "The bank",
+      "A new fridge",
+      "Soap",
+      "April"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what are \"takings\"?",
+     "options": [
+      "The money a shop takes",
+      "The money you save",
+      "A kind of bag",
+      "The best month"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 136
+  },
+  {
+   "id": "a1-d73",
+   "day": 73,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Man Who Counts Boxes",
+   "titleAr": "الراجل اللي بيعد الصناديق",
+   "canDo": "تتكلم عن المخزون والعدد في المحل.",
+   "audio": "a1-d73-story.mp3",
+   "passage": "Hassan works in a *warehouse* near the ring road. His job is simple: boxes come in and go out, and he counts.\n\nIn the morning a *lorry* brings 240 boxes of oil. He does not count them one by one. He *stacks* them in rows of ten and counts the rows.\n\n\"Twenty-four rows,\" he says, and writes 240 on his *clipboard*.\n\nThen he puts a *label* on each row: the date, the number, and the name of the shop.\n\n\"Why the date?\" I ask.\n\n\"Because old oil must go out first. If I do not write the date, the old boxes stay at the back for a year.\"\n\nAt four, a small van comes for a *load* of sixty. Hassan takes them from the front row, not from the back, and writes 180.\n\n\"Everything must match,\" he says. \"The paper and the boxes. If they do not match, it is my name they write.\"",
+   "vocab": [
+    {
+     "word": "warehouse",
+     "mark": "warehouse",
+     "ipa": "/ˈweəhaʊs/",
+     "def": "a big building where goods are kept",
+     "audio": "a1-d73-w-warehouse.mp3"
+    },
+    {
+     "word": "lorry",
+     "mark": "lorry",
+     "ipa": "/ˈlɒri/",
+     "def": "a big vehicle that carries goods",
+     "audio": "a1-d73-w-lorry.mp3"
+    },
+    {
+     "word": "stack",
+     "mark": "stacks",
+     "ipa": "/stæk/",
+     "def": "to put things one on top of another",
+     "audio": "a1-d73-w-stack.mp3"
+    },
+    {
+     "word": "clipboard",
+     "mark": "clipboard",
+     "ipa": "/ˈklɪpbɔːd/",
+     "def": "a board with paper that you write on while you work",
+     "audio": "a1-d73-w-clipboard.mp3"
+    },
+    {
+     "word": "label",
+     "mark": "label",
+     "ipa": "/ˈleɪbl/",
+     "def": "a small paper that says what something is",
+     "audio": "a1-d73-w-label.mp3"
+    },
+    {
+     "word": "load",
+     "mark": "load",
+     "ipa": "/ləʊd/",
+     "def": "the goods a vehicle carries at one time",
+     "audio": "a1-d73-w-load.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many boxes come in the morning?",
+     "options": [
+      "140",
+      "240",
+      "180",
+      "260"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How does Hassan count them?",
+     "options": [
+      "In rows of ten",
+      "One by one",
+      "With a machine",
+      "He does not count"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why does he write the date?",
+     "options": [
+      "For the shop name",
+      "For the driver",
+      "For the money",
+      "For the old oil to go out first"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How many boxes does the van take?",
+     "options": [
+      "Twenty",
+      "Forty",
+      "Sixty",
+      "Eighty"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is a \"warehouse\"?",
+     "options": [
+      "A small shop",
+      "A big building where goods are kept",
+      "A kind of lorry",
+      "A paper"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 152
+  },
+  {
+   "id": "a1-d74",
+   "day": 74,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "My First Sale",
+   "titleAr": "أول بيعة ليا",
+   "canDo": "تحكي أول بيعة عملتها.",
+   "audio": "a1-d74-story.mp3",
+   "passage": "My first sale was a *stall* of mint and basil outside the market. I was nineteen, and I was very *nervous*.\n\nA woman came and asked, \"How much?\"\n\n\"Five pounds,\" I said. Too fast. She looked at me and walked away.\n\nMy mother, who was watching from the door, said, \"You must let them look first. Then you say the price.\"\n\nThe next woman took a bunch of mint and smelled it. \"Three,\" she said.\n\n\"Four,\" I said. \"It is fresh this morning.\"\n\nWe made a *bargain* at four. She gave me a coin from her *wallet*, and I put it in my pocket.\n\nIt was one coin, and my hands were cold. But I remember it better than any money I made later. My mother gave me a *handshake* like two men in a shop, and I felt tall.",
+   "vocab": [
+    {
+     "word": "stall",
+     "mark": "stall",
+     "ipa": "/stɔːl/",
+     "def": "a small table in the street where you sell things",
+     "audio": "a1-d74-w-stall.mp3"
+    },
+    {
+     "word": "nervous",
+     "mark": "nervous",
+     "ipa": "/ˈnɜːvəs/",
+     "def": "worried and not calm",
+     "audio": "a1-d74-w-nervous.mp3"
+    },
+    {
+     "word": "bargain",
+     "mark": "bargain",
+     "ipa": "/ˈbɑːɡɪn/",
+     "def": "an agreement on a price after talking about it",
+     "audio": "a1-d74-w-bargain.mp3"
+    },
+    {
+     "word": "wallet",
+     "mark": "wallet",
+     "ipa": "/ˈwɒlɪt/",
+     "def": "a small flat thing you keep money in",
+     "audio": "a1-d74-w-wallet.mp3"
+    },
+    {
+     "word": "coins",
+     "mark": "coin",
+     "ipa": "/kɔɪnz/",
+     "def": "money made of metal",
+     "audio": "a1-d74-w-coins.mp3"
+    },
+    {
+     "word": "handshake",
+     "mark": "handshake",
+     "ipa": "/ˈhændʃeɪk/",
+     "def": "when two people hold hands to say yes or hello",
+     "audio": "a1-d74-w-handshake.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did he sell?",
+     "options": [
+      "Bread",
+      "Soap",
+      "Mint and basil",
+      "Mint tea"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How old was he?",
+     "options": [
+      "Fifteen",
+      "Nineteen",
+      "Seventeen",
+      "Twenty-one"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did the first woman walk away?",
+     "options": [
+      "He said the price too fast",
+      "The price was high",
+      "She had no money",
+      "The mint was old"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What price did they agree?",
+     "options": [
+      "Three",
+      "Five",
+      "Six",
+      "Four"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is a \"bargain\"?",
+     "options": [
+      "A kind of coin",
+      "A small stall",
+      "An agreement on a price",
+      "A handshake"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 140
+  },
+  {
+   "id": "a1-d75",
+   "day": 75,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Man with a Cart",
+   "titleAr": "الراجل اللي معاه عربية",
+   "canDo": "تتكلم عن حد بيبيع حاجة في الشارع.",
+   "audio": "a1-d75-story.mp3",
+   "passage": "Abu Saeed sells lemons and tomatoes from a cart with two *wheels*. He *pushes* it from street to street, and everybody knows the sound of it.\n\nIn the morning he fills it with four *sacks*: two of tomatoes, two of lemons. By noon one sack is gone.\n\n\"The *slope* near the school is the hard part,\" he says. \"I *pull* it up, and then I sit for five minutes.\"\n\nHis shirt is wet with *sweat* in summer. He does not stop, because at three the mothers come out of the school, and they buy.\n\n\"Why not a shop?\" I ask.\n\n\"A shop means rent,\" he says. \"The cart means my legs. My legs are free.\"\n\nHe gives me a lemon and does not take money. Then he pushes the cart to the next street, and the sound goes with him.",
+   "vocab": [
+    {
+     "word": "wheel",
+     "mark": "wheels",
+     "ipa": "/wiːl/",
+     "def": "the round part under a cart that turns",
+     "audio": "a1-d75-w-wheel.mp3"
+    },
+    {
+     "word": "push",
+     "mark": "pushes",
+     "ipa": "/pʊʃ/",
+     "def": "to move something away from you with your hands",
+     "audio": "a1-d75-w-push.mp3"
+    },
+    {
+     "word": "sacks",
+     "mark": "sacks",
+     "ipa": "/sæks/",
+     "def": "big bags made of cloth or plastic",
+     "audio": "a1-d75-w-sacks.mp3"
+    },
+    {
+     "word": "slope",
+     "mark": "slope",
+     "ipa": "/sləʊp/",
+     "def": "a road that goes up or down",
+     "audio": "a1-d75-w-slope.mp3"
+    },
+    {
+     "word": "pull",
+     "mark": "pull",
+     "ipa": "/pʊl/",
+     "def": "to move something towards you",
+     "audio": "a1-d75-w-pull.mp3"
+    },
+    {
+     "word": "sweat",
+     "mark": "sweat",
+     "ipa": "/swet/",
+     "def": "the water that comes out of you when you are hot",
+     "audio": "a1-d75-w-sweat.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does Abu Saeed sell?",
+     "options": [
+      "Mint and basil",
+      "Oil and soap",
+      "Bread",
+      "Lemons and tomatoes"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How many sacks does he fill in the morning?",
+     "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Where is the hard part?",
+     "options": [
+      "The market",
+      "The slope near the school",
+      "The main road",
+      "His house"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why does he not open a shop?",
+     "options": [
+      "A shop means rent",
+      "He has no goods",
+      "He is too old",
+      "He has no cart"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"slope\"?",
+     "options": [
+      "A kind of sack",
+      "A cart wheel",
+      "A shop",
+      "A road that goes up or down"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 140
+  },
+  {
+   "id": "a1-d76",
+   "day": 76,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "Three Customers and a Queue",
+   "titleAr": "تلات زباين وطابور",
+   "canDo": "تتعامل مع زباين مستنيين وتقول مين الدور.",
+   "audio": "a1-d76-story.mp3",
+   "passage": "On Friday the shop is full. The *shopkeeper* stands at the *till*, and three people wait in front of him.\n\nThe first is an old man with bread. He is *served* in one minute.\n\nThe second is a woman with a long list. She wants rice, oil, sugar and soap, and she counts her money twice.\n\nThe third is a young man in a hurry. He looks at his phone and says, \"Can I just pay?\"\n\n\"You are third,\" the woman says. She is not angry. She is *impatient*, but polite.\n\nA fourth man comes in and walks to the front. He *pushes in*. The shopkeeper puts his hand on the counter and says, \"We are all waiting, sir.\"\n\nThere is a small *crowd* now, and everybody looks at the man. He says sorry and goes to the back. Nobody shouts. That is the whole story.",
+   "vocab": [
+    {
+     "word": "shopkeeper",
+     "mark": "shopkeeper",
+     "ipa": "/ˈʃɒpkiːpə(r)/",
+     "def": "the person who owns or runs a small shop",
+     "audio": "a1-d76-w-shopkeeper.mp3"
+    },
+    {
+     "word": "till",
+     "mark": "till",
+     "ipa": "/tɪl/",
+     "def": "the machine or box where money is kept in a shop",
+     "audio": "a1-d76-w-till.mp3"
+    },
+    {
+     "word": "served",
+     "mark": "served",
+     "ipa": "/sɜːvd/",
+     "def": "given what you asked for in a shop",
+     "audio": "a1-d76-w-served.mp3"
+    },
+    {
+     "word": "impatient",
+     "mark": "impatient",
+     "ipa": "/ɪmˈpeɪʃnt/",
+     "def": "not able to wait calmly",
+     "audio": "a1-d76-w-impatient.mp3"
+    },
+    {
+     "word": "pushes in",
+     "mark": "pushes in",
+     "ipa": "/ˌpʊʃɪz ˈɪn/",
+     "def": "goes in front of people who were waiting first",
+     "audio": "a1-d76-w-pushes-in.mp3"
+    },
+    {
+     "word": "crowd",
+     "mark": "crowd",
+     "ipa": "/kraʊd/",
+     "def": "a lot of people together in one place",
+     "audio": "a1-d76-w-crowd.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Who is first in the queue?",
+     "options": [
+      "An old man with bread",
+      "A woman with a list",
+      "A young man",
+      "A fourth man"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the woman buy?",
+     "options": [
+      "Only bread",
+      "Soap and tea",
+      "Nothing",
+      "Rice, oil, sugar and soap"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the young man want?",
+     "options": [
+      "To push in",
+      "To buy bread",
+      "To pay quickly",
+      "To leave"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does the fourth man do?",
+     "options": [
+      "He waits at the back",
+      "He walks to the front",
+      "He shouts",
+      "He pays for everybody"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"impatient\" mean?",
+     "options": [
+      "Not able to wait calmly",
+      "Very polite",
+      "In a hurry to pay",
+      "Angry and loud"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 146
+  },
+  {
+   "id": "a1-d77",
+   "day": 77,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Notebook of Orders",
+   "titleAr": "دفتر الطلبات",
+   "canDo": "تكتب طلب وتقراه تاني بصوت عالي.",
+   "audio": "a1-d77-story.mp3",
+   "passage": "The shop has a *ledger*: one big book with a line for every day. My uncle writes in it with a pen, in *handwriting* that only he and I can read.\n\nEach *page* has a *column* for the shop, a column for the name, and a column for the money. When somebody pays, he puts a *tick* next to the name.\n\n\"What is this line?\" I ask. It is *crossed out*.\n\n\"A mistake. I wrote 400 and it was 140. I do not use the white pen. I cross it out, so nobody thinks I changed it later.\"\n\nOn Thursday he reads the page out loud to me: \"Hassan, sixty boxes, paid. The bakery, forty, paid. The man from the corner, twenty, not paid.\"\n\nThen he gives me the pen. \"You read, I write,\" he says. \"If you can read it, you can do the work.\"",
+   "vocab": [
+    {
+     "word": "ledger",
+     "mark": "ledger",
+     "ipa": "/ˈledʒə(r)/",
+     "def": "the book where a shop writes money in and out",
+     "audio": "a1-d77-w-ledger.mp3"
+    },
+    {
+     "word": "handwriting",
+     "mark": "handwriting",
+     "ipa": "/ˈhændraɪtɪŋ/",
+     "def": "the way a person writes with a pen",
+     "audio": "a1-d77-w-handwriting.mp3"
+    },
+    {
+     "word": "page",
+     "mark": "page",
+     "ipa": "/peɪdʒ/",
+     "def": "one side of a paper in a book",
+     "audio": "a1-d77-w-page.mp3"
+    },
+    {
+     "word": "column",
+     "mark": "column",
+     "ipa": "/ˈkɒləm/",
+     "def": "a line of writing that goes down the page",
+     "audio": "a1-d77-w-column.mp3"
+    },
+    {
+     "word": "tick",
+     "mark": "tick",
+     "ipa": "/tɪk/",
+     "def": "a small mark that means yes or done",
+     "audio": "a1-d77-w-tick.mp3"
+    },
+    {
+     "word": "crossed out",
+     "mark": "crossed out",
+     "ipa": "/ˌkrɒst ˈaʊt/",
+     "def": "with a line through it because it is wrong",
+     "audio": "a1-d77-w-crossed-out.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the ledger?",
+     "options": [
+      "A small notebook of names",
+      "The big book of money in and out",
+      "A list of shops",
+      "A phone book"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who can read the handwriting?",
+     "options": [
+      "Only the uncle and the writer",
+      "Everybody",
+      "The customers",
+      "Nobody"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does a tick mean?",
+     "options": [
+      "Not paid",
+      "A mistake",
+      "A new order",
+      "Paid"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What was the mistake?",
+     "options": [
+      "140 instead of 400",
+      "Sixty boxes",
+      "400 instead of 140",
+      "A missing name"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is a \"column\"?",
+     "options": [
+      "A small mark",
+      "A line of writing down the page",
+      "A pen",
+      "A page"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 144
+  },
+  {
+   "id": "a1-d78",
+   "day": 78,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "A Phone That Does Not Stop",
+   "titleAr": "تليفون مش بيسكت",
+   "canDo": "ترد على تليفون الشغل وتاخد طلب.",
+   "audio": "a1-d78-story.mp3",
+   "passage": "The shop phone rings all day. My uncle has a *ringtone* like an old song, and everybody in the street knows it.\n\n\"You must answer in three rings,\" he tells me. \"If you do not, they call the shop next door.\"\n\nI answer: \"Good morning, Abu Khaled's shop.\"\n\nA woman wants twenty kilos of sugar for a wedding. I write the name and the number on paper and read it back to her.\n\n\"Say it again,\" she says. I say it again. Then she says, \"I will *ring back* at six.\"\n\nAt four the phone is *muted* because my uncle is asleep. When he wakes, there are three *missed calls* and one *voicemail*: a man who wants oil for his restaurant.\n\n\"The *signal* here is bad,\" my uncle says. \"But the voicemail is good. It keeps the order for me.\"",
+   "vocab": [
+    {
+     "word": "ringtone",
+     "mark": "ringtone",
+     "ipa": "/ˈrɪŋtəʊn/",
+     "def": "the sound a phone makes when someone calls",
+     "audio": "a1-d78-w-ringtone.mp3"
+    },
+    {
+     "word": "ring back",
+     "mark": "ring back",
+     "ipa": "/ˌrɪŋ ˈbæk/",
+     "def": "to call someone again later",
+     "audio": "a1-d78-w-ring-back.mp3"
+    },
+    {
+     "word": "muted",
+     "mark": "muted",
+     "ipa": "/ˈmjuːtɪd/",
+     "def": "with the sound turned off",
+     "audio": "a1-d78-w-muted.mp3"
+    },
+    {
+     "word": "missed calls",
+     "mark": "missed calls",
+     "ipa": "/ˌmɪst ˈkɔːlz/",
+     "def": "calls you did not answer",
+     "audio": "a1-d78-w-missed-calls.mp3"
+    },
+    {
+     "word": "voicemail",
+     "mark": "voicemail",
+     "ipa": "/ˈvɔɪsmeɪl/",
+     "def": "a spoken message someone leaves when you do not answer",
+     "audio": "a1-d78-w-voicemail.mp3"
+    },
+    {
+     "word": "signal",
+     "mark": "signal",
+     "ipa": "/ˈsɪɡnəl/",
+     "def": "the strength of the phone connection",
+     "audio": "a1-d78-w-signal.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "In how many rings must you answer?",
+     "options": [
+      "Two",
+      "Five",
+      "Three",
+      "Ten"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does the woman want?",
+     "options": [
+      "Sixty boxes of oil",
+      "Twenty kilos of sugar",
+      "Bread",
+      "Soap"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When will she ring back?",
+     "options": [
+      "At six",
+      "At four",
+      "At nine",
+      "Tomorrow"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why is the phone muted at four?",
+     "options": [
+      "The shop is closed",
+      "The signal is bad",
+      "The battery is dead",
+      "His uncle is asleep"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is a \"voicemail\"?",
+     "options": [
+      "A missed call",
+      "A ringtone",
+      "A spoken message left for you",
+      "A kind of phone"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 140
+  },
+  {
+   "id": "a1-d79",
+   "day": 79,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Price on the Wall",
+   "titleAr": "السعر على الحيطة",
+   "canDo": "تحط سعر وتشرحه للزبون.",
+   "audio": "a1-d79-story.mp3",
+   "passage": "The small restaurant has no *menu*. It has a *list* on the wall, written in big letters, and a boy who reads it for people who cannot see well.\n\nA man comes in and looks at the wall for a long time. Then he says, \"Why is the fish the *cheapest* thing here?\"\n\n\"Because the fish is small today,\" the owner says. \"Yesterday it was big, and the price was different.\"\n\n\"So the price changes every day?\"\n\n\"Every morning. I write it before I open.\"\n\nThe man *stares* at the wall again. \"Then explain the *difference* to me. The soup is ten, and the fish is twenty-five?\"\n\nThe owner *points* at the list: \"The soup is water and vegetables. The fish comes from the sea at five in the morning.\"\n\nThe man sits down and orders the fish.",
+   "vocab": [
+    {
+     "word": "menu",
+     "mark": "menu",
+     "ipa": "/ˈmenjuː/",
+     "def": "the list of food you can order",
+     "audio": "a1-d79-w-menu.mp3"
+    },
+    {
+     "word": "list",
+     "mark": "list",
+     "ipa": "/lɪst/",
+     "def": "things written one under another",
+     "audio": "a1-d79-w-list.mp3"
+    },
+    {
+     "word": "cheapest",
+     "mark": "cheapest",
+     "ipa": "/ˈtʃiːpɪst/",
+     "def": "the one with the lowest price",
+     "audio": "a1-d79-w-cheapest.mp3"
+    },
+    {
+     "word": "stares",
+     "mark": "stares",
+     "ipa": "/steəz/",
+     "def": "looks at something for a long time",
+     "audio": "a1-d79-w-stares.mp3"
+    },
+    {
+     "word": "difference",
+     "mark": "difference",
+     "ipa": "/ˈdɪfrəns/",
+     "def": "the way two things are not the same",
+     "audio": "a1-d79-w-difference.mp3"
+    },
+    {
+     "word": "points",
+     "mark": "points",
+     "ipa": "/pɔɪnts/",
+     "def": "shows something with his finger",
+     "audio": "a1-d79-w-points.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where is the price written?",
+     "options": [
+      "On a menu",
+      "On the table",
+      "On the door",
+      "On the wall"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why is the fish cheap today?",
+     "options": [
+      "It is old",
+      "Nobody likes fish",
+      "It is small",
+      "It comes from the river"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "When does the owner write the prices?",
+     "options": [
+      "Every week",
+      "Every morning",
+      "At night",
+      "On Friday"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How much is the soup?",
+     "options": [
+      "Ten",
+      "Five",
+      "Twenty",
+      "Twenty-five"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"cheapest\" mean?",
+     "options": [
+      "The best food",
+      "The smallest plate",
+      "The newest thing",
+      "The one with the lowest price"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 139
+  },
+  {
+   "id": "a1-d80",
+   "day": 80,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Boy Who Carries the Boxes",
+   "titleAr": "الولد اللي بيشيل الصناديق",
+   "canDo": "تدّي حد شغل بسيط وتقول له يعمل إيه.",
+   "audio": "a1-d80-story.mp3",
+   "passage": "Omar is fifteen and works after school. His job is one *errand* after another: take this paper to the office, bring this box from the warehouse, wait for the man from the company.\n\nHe carries boxes on one *shoulder*, and he walks fast. \"You must not *hurry* with the heavy ones,\" my uncle tells him. \"Slow and *careful*. If it breaks, we pay.\"\n\nOmar is *reliable*. If he says ten minutes, he comes in ten minutes. In two months he did not lose one paper.\n\n\"Why do you work?\" I ask.\n\n\"I *earn* my own money,\" he says. \"My mother does not give me anything for the cinema.\"\n\nMy uncle pays him at the end of the week and gives him one box of soap for his mother. \"Tell her,\" he says, \"that your son is better than the boys who carry and drop.\"",
+   "vocab": [
+    {
+     "word": "errand",
+     "mark": "errand",
+     "ipa": "/ˈerənd/",
+     "def": "a short job that means going somewhere",
+     "audio": "a1-d80-w-errand.mp3"
+    },
+    {
+     "word": "shoulder",
+     "mark": "shoulder",
+     "ipa": "/ˈʃəʊldə(r)/",
+     "def": "the part of your body under your neck, at the top of your arm",
+     "audio": "a1-d80-w-shoulder.mp3"
+    },
+    {
+     "word": "hurry",
+     "mark": "hurry",
+     "ipa": "/ˈhʌri/",
+     "def": "to move fast because you have little time",
+     "audio": "a1-d80-w-hurry.mp3"
+    },
+    {
+     "word": "careful",
+     "mark": "careful",
+     "ipa": "/ˈkeəfl/",
+     "def": "thinking about what you do so nothing goes wrong",
+     "audio": "a1-d80-w-careful.mp3"
+    },
+    {
+     "word": "reliable",
+     "mark": "reliable",
+     "ipa": "/rɪˈlaɪəbl/",
+     "def": "always doing what you said you would do",
+     "audio": "a1-d80-w-reliable.mp3"
+    },
+    {
+     "word": "earn",
+     "mark": "earn",
+     "ipa": "/ɜːn/",
+     "def": "to get money by working",
+     "audio": "a1-d80-w-earn.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How old is Omar?",
+     "options": [
+      "Fifteen",
+      "Thirteen",
+      "Fourteen",
+      "Sixteen"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where does he carry the boxes?",
+     "options": [
+      "On his head",
+      "In a bag",
+      "On a cart",
+      "On one shoulder"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the uncle tell him about heavy boxes?",
+     "options": [
+      "To hurry",
+      "Not to carry them",
+      "To be slow and careful",
+      "To use a cart"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does his mother get?",
+     "options": [
+      "Money",
+      "A box of soap",
+      "A cinema ticket",
+      "Nothing"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"reliable\" mean?",
+     "options": [
+      "Always doing what you said",
+      "Working fast",
+      "Carrying heavy boxes",
+      "Being fifteen"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 144
+  },
+  {
+   "id": "a1-d81",
+   "day": 81,
+   "level": "A1",
+   "audience": "مبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Price of Eggs",
+   "titleAr": "سعر البيض",
+   "canDo": "تتكلم عن الأسعار وتقول غليت امتى.",
+   "audio": "a1-d81-story.mp3",
+   "passage": "In January a *dozen* *eggs* cost sixty pounds. In June it cost ninety. My mother writes the price in her head and says it out loud every week, like the news.\n\n\"Why?\" I ask the man in the *market*.\n\n\"The *cost* of the chicken food went up,\" he says. \"And the diesel for the lorry. And when one farmer stops, the others ask more.\"\n\n\"So it is the farmer's fault?\"\n\n\"No. Everybody *blames* the farmer, but the farmer pays for food and diesel like us.\"\n\nMy mother does not blame anybody. She buys ten eggs and not twelve, and she makes the same cake with ten.\n\n\"The price *rise* is not the end of the world,\" she says. \"But I will not pay for twelve and eat ten. I will pay for ten and eat ten.\"",
+   "vocab": [
+    {
+     "word": "dozen",
+     "mark": "dozen",
+     "ipa": "/ˈdʌzn/",
+     "def": "twelve of the same thing",
+     "audio": "a1-d81-w-dozen.mp3"
+    },
+    {
+     "word": "eggs",
+     "mark": "eggs",
+     "ipa": "/eɡz/",
+     "def": "the round things a chicken lays",
+     "audio": "a1-d81-w-eggs.mp3"
+    },
+    {
+     "word": "market",
+     "mark": "market",
+     "ipa": "/ˈmɑːkɪt/",
+     "def": "the place where people buy food from stalls",
+     "audio": "a1-d81-w-market.mp3"
+    },
+    {
+     "word": "cost",
+     "mark": "cost",
+     "ipa": "/kɒst/",
+     "def": "the money you must pay for something",
+     "audio": "a1-d81-w-cost.mp3"
+    },
+    {
+     "word": "blames",
+     "mark": "blames",
+     "ipa": "/bleɪmz/",
+     "def": "says that someone is the reason for a problem",
+     "audio": "a1-d81-w-blames.mp3"
+    },
+    {
+     "word": "rise",
+     "mark": "rise",
+     "ipa": "/raɪz/",
+     "def": "when a price goes up",
+     "audio": "a1-d81-w-rise.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did a dozen eggs cost in January?",
+     "options": [
+      "Forty",
+      "Sixty",
+      "Ninety",
+      "One hundred"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did it cost in June?",
+     "options": [
+      "Ninety",
+      "Sixty",
+      "Seventy",
+      "One hundred and twenty"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why did the price go up?",
+     "options": [
+      "The market closed",
+      "Nobody bought eggs",
+      "The farmers were late",
+      "Chicken food and diesel cost more"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How many eggs does the mother buy now?",
+     "options": [
+      "Six",
+      "Twelve",
+      "Ten",
+      "Twenty"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"blames\" mean?",
+     "options": [
+      "Pays more money",
+      "Says someone is the reason for a problem",
+      "Buys fewer eggs",
+      "Asks a question"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 136
   }
  ]
 }
