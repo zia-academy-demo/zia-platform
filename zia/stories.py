@@ -15,6 +15,9 @@ import re
 from markupsafe import Markup, escape
 
 AUDIO_DIR = "stories/audio/"
+# The files stay under static/ on disk, but they are never served from /static: the route below
+# checks the session first, so the recordings are only for accounts.
+AUDIO_URL = "/media/story-audio/"
 _JSON = os.path.join(os.path.dirname(__file__), "content", "stories.json")
 
 MARK = re.compile(r"\*([^*]+)\*")
@@ -40,7 +43,7 @@ def render(passage, vocab):
         shown = m.group(1)
         v = by_mark.get(shown.lower())
         word = v["word"] if v else shown
-        clip = "/static/" + AUDIO_DIR + v["audio"] if v else ""
+        clip = AUDIO_URL + v["audio"] if v else ""
         out.append(Markup('<button type="button" class="st-kw" data-w="%s" data-clip="%s">%s</button>')
                    % (escape(word), escape(clip), escape(shown)))
         pos = m.end()
@@ -76,9 +79,9 @@ def _build(s):
     s["themeEn"] = THEME_EN.get(s.get("theme_key"), "")
     s["themeAr"] = THEME_AR.get(s.get("theme_key"), s.get("theme") or "")
     s["paras_html"] = [render(p, s["vocab"]) for p in s["passage"].split("\n\n") if p.strip()]
-    s["audio_src"] = AUDIO_DIR + s["audio"]
+    s["audio_src"] = s["audio"]
     for v in s["vocab"]:
-        v["clip"] = AUDIO_DIR + v["audio"]
+        v["clip"] = v["audio"]
     s["minutes"] = max(1, int(round(s.get("words", 120) / 150.0)))
     return s
 

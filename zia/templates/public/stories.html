@@ -34,7 +34,7 @@
     {% if story.canDo and lang == 'ar' %}<p class="st-cando">{{ txt.cando }}{{ story.canDo }}</p>{% endif %}
   </div>
 
-  <div class="st-player" data-src="{{ url_for('static', filename=story.audio_src) }}" data-total="0:00">
+  <div class="st-player" data-src="{{ url_for('story_audio', name=story.audio_src) }}" data-total="0:00">
     <button type="button" class="st-play" aria-label="{{ txt.listen }}"><span class="st-ico"></span></button>
     <span class="st-alabel">{{ txt.listen }}</span>
     <span class="st-time" dir="ltr">0:00 / 0:00</span>
@@ -48,7 +48,7 @@
   <div class="st-body">
     <div class="st-passage" dir="ltr">{% for p in story.paras_html %}<p>{{ p }}</p>{% endfor %}</div>
     <aside class="st-gloss"><h3>{{ txt.words_head }}</h3>
-      {% for g in story.vocab %}<div class="st-w" data-w="{{ g.word }}"><div class="st-wt"><b>{{ g.word }}</b>{% if g.clip %}<button type="button" class="st-say" data-clip="{{ url_for('static', filename=g.clip) }}" aria-label="{{ txt.say_word }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>{% endif %}</div><span class="st-ipa" dir="ltr">{{ g.ipa }}</span><p>{{ g.def }}</p></div>{% endfor %}
+      {% for g in story.vocab %}<div class="st-w" data-w="{{ g.word }}"><div class="st-wt"><b>{{ g.word }}</b>{% if g.clip %}<button type="button" class="st-say" data-clip="{{ url_for('story_audio', name=g.clip) }}" aria-label="{{ txt.say_word }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>{% endif %}</div><span class="st-ipa" dir="ltr">{{ g.ipa }}</span><p>{{ g.def }}</p></div>{% endfor %}
     </aside>
   </div>
 

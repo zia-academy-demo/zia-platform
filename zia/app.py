@@ -148,6 +148,10 @@ def register(app):
                 g.user = u
             else:
                 session.clear()
+        # The story recordings live under static/ on disk but must not be public: the only way to
+        # them is the story_audio route, which checks the session.
+        if request.path.startswith("/static/stories/audio/"):
+            abort(404)
         g.lang = request.cookies.get("lang", "ar")
         if g.lang not in ("ar", "en"):
             g.lang = "ar"
@@ -174,6 +178,11 @@ def register(app):
         if request.endpoint == "static":
             # style.css and app.js carry ?v= stamps, so they can be cached hard
             resp.headers["Cache-Control"] = "public, max-age=604800"
+        elif request.endpoint == "story_audio":
+            # a recording is a whole megabyte or two: the browser should keep it for the day and
+            # stop asking, but a shared cache must not hold a copy. no-store here would push every
+            # play of every story through Flask again.
+            resp.headers["Cache-Control"] = "private, max-age=86400"
         else:
             resp.headers["Cache-Control"] = "no-store"
         if not seo.INDEXING:
@@ -501,6 +510,24 @@ def register(app):
         lv, story = lib.pick(request.args.get("level"), request.args.get("story"))
         return render_template("public/stories.html", levels=lib.LEVELS, cur_level=lv, story=story,
                                total=len(lib.STORIES), txt=lib.TXT[g.lang])
+
+    @app.route("/media/story-audio/<path:name>")
+    def story_audio(name):
+        """The story recordings and the word clips. The files sit under static/ on disk, but they
+        are not served from there (see the guard in load()): this route asks for a session first,
+        so a signed-out request gets a refusal instead of a file. conditional=True keeps Range
+        requests working, so seeking in the player still works; the private cache header keeps the
+        browser from re-fetching on every play without letting a shared cache keep a copy."""
+        from . import stories as lib
+        if not g.user:
+            abort(403)
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*\.mp3", name):
+            abort(404)
+        folder = os.path.join(app.root_path, "static", lib.AUDIO_DIR)
+        resp = send_from_directory(folder, name, conditional=True, max_age=0)
+        resp.headers["Cache-Control"] = "private, max-age=86400"
+        resp.headers["X-Content-Type-Options"] = "nosniff"
+        return resp
 
     @app.route("/lang/<code>")
     def set_lang(code):
