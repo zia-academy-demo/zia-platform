@@ -4179,7 +4179,7 @@
      "answer": 1
     },
     {
-     "q": "How long does he sleep on the bus?",
+     "q": "How long does he sleep on the journey?",
      "options": [
       "Two hours",
       "One hour",
@@ -5112,11 +5112,11 @@
    "title": "A Bed and a Chair",
    "titleAr": "سرير وكرسي",
    "canDo": "تشتري أساسيات البيت وتسأل عن السعر والتوصيل.",
-   "passage": "My apartment has a mattress on the floor and one chair. I need a bed, a table and a cabinet. I go to a shop that sells *second-hand* *furniture*.\n\nThe man there knows the shop well. \"For a small apartment, take this bed. It is old, but strong.\"\n\n\"How much?\"\n\n\"Eight hundred for the bed and the cabinet together.\"\n\nI *measure* the room with my phone first, because my door is narrow. Then I *choose* a small table. \"Can you *deliver* it?\" I ask.\n\n\"Yes, but you must *carry* it up. I have no man today.\"\n\nOn Saturday the bed comes in a small truck. My neighbor Abu Khaled helps me carry it up the fourteen stairs. We drink tea after, and he says, \"Now it is a home. Before, it was a room.\"",
+   "passage": "My apartment has a mattress on the floor and one chair. I need a bed, a table and a cabinet. I go to a shop that sells *secondhand* *furniture*.\n\nThe man there knows the shop well. \"For a small apartment, take this bed. It is old, but strong.\"\n\n\"How much?\"\n\n\"Eight hundred for the bed and the cabinet together.\"\n\nI *measure* the room with my phone first, because my door is narrow. Then I *choose* a small table. \"Can you *deliver* it?\" I ask.\n\n\"Yes, but you must *carry* it up. I have no man today.\"\n\nOn Saturday the bed comes in a small truck. My neighbor Abu Khaled helps me carry it up the fourteen stairs. We drink tea after, and he says, \"Now it is a home. Before, it was a room.\"",
    "vocab": [
     {
-     "word": "second-hand",
-     "mark": "second-hand",
+     "word": "secondhand",
+     "mark": "secondhand",
      "ipa": "/ˌsekənd ˈhænd/",
      "def": "not new, owned by someone before",
      "audio": "a1-d48-w-second-hand.mp3"
@@ -5289,7 +5289,7 @@
      "answer": 0
     },
     {
-     "q": "What does the writer say in the lift?",
+     "q": "What does the writer say in the elevator?",
      "options": [
       "\"Good morning, everybody.\"",
       "A long story",
@@ -6212,15 +6212,15 @@
    "title": "A Question in the Station",
    "titleAr": "سؤال في المحطة",
    "canDo": "تسأل عن الحمام في مكان عام وتفهم الرد.",
-   "audio": "a1-d37-story-rw34-us.mp3",
-   "passage": "In the station, I need the *toilet*, and I cannot see it anywhere. I ask a man in a uniform.\n\n\"Excuse me. Where is the toilet?\"\n\n\"*Downstairs*,\" he says, and points with his whole hand. \"At the end of the *corridor*. Ten pounds. The man there gives you paper.\"\n\nI walk down the stairs and find the corridor. There are two doors: *male* and *female*. A woman is cleaning the floor with a lot of water.\n\n\"Careful,\" she says. \"It is wet.\"\n\nI pay ten pounds. Inside, there is one *faucet* and no soap, so I use the water in my bottle. When I come out, the same woman points at my hands and laughs. \"There is soap,\" she says. \"On the wall. Behind the door.\"\n\nI go back in. She is right. I wash my hands twice and thank her.",
+   "audio": "a1-d37-story-rw35-us.mp3",
+   "passage": "In the station, I need the *restroom*, and I cannot see it anywhere. I ask a man in a uniform.\n\n\"Excuse me. Where is the restroom?\"\n\n\"*Downstairs*,\" he says, and points with his whole hand. \"At the end of the *corridor*. Ten pounds. The man there gives you paper.\"\n\nI walk down the stairs and find the corridor. There are two doors: *Men* and *Women*. A woman is cleaning the floor with a lot of water.\n\n\"Careful,\" she says. \"It is wet.\"\n\nI pay ten pounds. Inside, there is one *faucet* and no soap, so I use the water in my bottle. When I come out, the same woman points at my hands and laughs. \"There is soap,\" she says. \"On the wall. Behind the door.\"\n\nI go back in. She is right. I wash my hands twice and thank her.",
    "vocab": [
     {
-     "word": "toilet",
-     "mark": "toilet",
-     "ipa": "/ˈtɔɪlət/",
+     "word": "restroom",
+     "mark": "restroom",
+     "ipa": "/ˈrestruːm/",
      "def": "the room with a toilet in it",
-     "audio": "a1-d37-w-toilet.mp3"
+     "audio": "a1-d37-w-restroom-rw35-us.mp3"
     },
     {
      "word": "downstairs",
@@ -6237,18 +6237,18 @@
      "audio": "a1-d37-w-corridor.mp3"
     },
     {
-     "word": "male",
-     "mark": "male",
-     "ipa": "/meɪl/",
-     "def": "for men",
-     "audio": "a1-d37-w-male.mp3"
+     "word": "men",
+     "mark": "Men",
+     "ipa": "/men/",
+     "def": "the word on the door for men",
+     "audio": "a1-d37-w-men-rw35-us.mp3"
     },
     {
-     "word": "female",
-     "mark": "female",
-     "ipa": "/ˈfiːmeɪl/",
-     "def": "for women",
-     "audio": "a1-d37-w-female.mp3"
+     "word": "women",
+     "mark": "Women",
+     "ipa": "/ˈwɪmɪn/",
+     "def": "the word on the door for women",
+     "audio": "a1-d37-w-women-rw35-us.mp3"
     },
     {
      "word": "faucet",
@@ -6260,7 +6260,7 @@
    ],
    "quiz": [
     {
-     "q": "Where is the toilet?",
+     "q": "Where is the restroom?",
      "options": [
       "Upstairs",
       "Downstairs",
@@ -6280,7 +6280,7 @@
      "answer": 0
     },
     {
-     "q": "What does the man at the toilet give you?",
+     "q": "What does the man there give you?",
      "options": [
       "Soap",
       "A towel",
@@ -7202,8 +7202,8 @@
    "title": "A Number on the Door",
    "titleAr": "رقم على الباب",
    "canDo": "تسأل جارك عن حاجة محتاجها وتشكره.",
-   "audio": "a1-d57-story-rw34-us.mp3",
-   "passage": "On Thursday night, the light in my kitchen dies. I have no *bulb* and no *flashlight*, and the shop downstairs is closed.\n\nI knock at number four. Abu Khaled opens the door.\n\n\"Do you have a bulb?\" I ask. \"Can you *lend* me one? I give it back tomorrow.\"\n\n\"A bulb, no,\" he says. \"But I have a flashlight, and I have a *note* with the shop man's number. He opens for anybody.\"\n\nHe gives me both. I fix the light in ten minutes and write the number on a piece of paper for my kitchen wall.\n\nIn the morning I take the flashlight back and give him a bag of oranges.\n\n\"You do not *owe* me anything,\" he says.\n\n\"I know,\" I say. \"But you did me a *favor*, and in this street, that is not nothing.\"\n\nHe smiles. \"Now you are from here.\"",
+   "audio": "a1-d57-story-rw35-us.mp3",
+   "passage": "On Thursday night, the light in my kitchen dies. I have no *bulb* and no *flashlight*, and the shop downstairs is closed.\n\nI knock at number four. Abu Khaled opens the door.\n\n\"Do you have a bulb?\" I ask. \"Can you *lend* me one? I give it back tomorrow.\"\n\n\"A bulb, no,\" he says. \"But I have a flashlight, and I have a *note* with the shop owner's number. He opens for anybody.\"\n\nHe gives me both. I fix the light in ten minutes and write the number on a piece of paper for my kitchen wall.\n\nIn the morning I take the flashlight back and give him a bag of oranges.\n\n\"You do not *owe* me anything,\" he says.\n\n\"I know,\" I say. \"But you did me a *favor*, and in this street, that is not nothing.\"\n\nHe smiles. \"Now you are from here.\"",
    "vocab": [
     {
      "word": "bulb",
