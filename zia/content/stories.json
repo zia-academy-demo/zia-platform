@@ -27877,330 +27877,329 @@
    "day": 248,
    "level": "B1",
    "audience": "متوسط",
-   "theme": "الفلوس",
-   "theme_key": "economics",
-   "title": "The Man Who Trusted the Numbers",
-   "titleAr": "الراجل اللي كان بيثق في الأرقام",
-   "audio": "b1-d248-story.mp3",
-   "canDo": "تحكي عن حد بيثق في الأرقام.",
-   "passage": "My friend Nabil trusts *statistics* the way other people trust a doctor. If the paper says the average family spends a third of its income on food, Nabil will repeat it at dinner, and he will be slightly annoyed if you question it.\n\nI am *skeptical*, and this has cost me two arguments and one dinner. Not because I think the numbers are lies. Because I think they are true in a way that does not help.\n\nAn average is a very strange object. If nine families spend a fifth of their income on food and one family spends everything it has, the average is respectable and the tenth family is hungry. The *data* is correct. The sentence built on it is not. The *median* is quieter and more honest: line the families up from richest to poorest and take the one in the middle. Nobody quotes the median at dinner, because it does not make a good sentence.\n\nI once watched Nabil use a *spreadsheet* to prove that a shop could not be losing money. The spreadsheet was *accurate*. Every number in it came from a real invoice. It did not know that the owner was paying a man in cash, or that a third of the stock was going bad at the back. When the shop closed, Nabil was genuinely shocked, and then he did something I admired: he kept the spreadsheet, and he wrote on the top of it, in pen: \"Ask what is not in here.\"\n\nThat is the whole of economics, as far as I can tell. The numbers are not the truth. They are the projection of somebody who was standing in one place, and you should always ask where he was standing, and who he could not see. The question is never whether the figure is right. The question is what the person who made it was able to count.",
+   "theme": "التعامل مع المشاكل",
+   "theme_key": "settling",
+   "title": "The Estimate That Grew",
+   "titleAr": "التقدير اللي كبر",
+   "canDo": "تطلب تفصيل تكلفة إصلاح وتوافق على المبلغ كتابةً قبل الشغل.",
+   "audio": "b1-d248-story-rw4-us.mp3",
+   "passage": "The car made a noise when it turned. Yasser took it to a shop near his office and the man there said, \"Leave it with me, it is a small thing.\"\n\nAt four in the afternoon the man called. \"It is not a small thing,\" he said. \"Nine thousand pounds.\"\n\nBefore he agreed to anything, Yasser asked for the *diagnostic* report. The man sent a photo of a page with one line on it: \"front suspension, parts and labor, 9,000.\"\n\n\"This is not an estimate,\" Yasser said. \"It is a number. Can you *itemize* it? Parts, labor, and the *quote* for each one.\"\n\nThere was a pause. Then a second photo came, and this one had eleven lines. Two of the parts cost more than the rest together, and one line said \"shop supplies, 600,\" which nobody had mentioned.\n\nYasser did two things. He asked a friend who knew cars to look at the list, and he got a *second opinion* from a shop across the street, which quoted six thousand for the same work.\n\nThen he called the first man back and said, \"I *approve* the work up to six thousand five hundred. If it goes above that, call me first. Do not do anything I have not *authorized* in writing.\"\n\nThe man said the price was the price. Yasser paid four hundred pounds for the diagnostic and moved the car.\n\nTwo months later his sister had the same problem with a washing machine, and he did the same thing: he asked for the lines, then for a quote from a second shop, then he wrote one message saying what he approved. It took an hour. It saved her two thousand pounds.\n\nHe told me the lesson was not about cars. \"An estimate with one line is not an estimate,\" he said. \"It is a hope. Ask for the lines, and the lines tell you what kind of shop you are standing in.\"",
    "vocab": [
     {
-     "word": "statistics",
-     "mark": "statistics",
-     "ipa": "/stəˈtɪstɪks/",
-     "def": "facts shown as numbers",
-     "audio": "b1-d248-w-statistics.mp3"
+     "word": "diagnostic",
+     "mark": "diagnostic",
+     "ipa": "/ˌdaɪəɡˈnɑːstɪk/",
+     "def": "a check that finds what is wrong with a machine",
+     "audio": "b1-d248-w-diagnostic-rw4-us.mp3"
     },
     {
-     "word": "skeptical",
-     "mark": "skeptical",
-     "ipa": "/ˈskeptɪkl/",
-     "def": "not easily convinced that something is true",
-     "audio": "b1-d248-w-sceptical.mp3"
+     "word": "itemize",
+     "mark": "itemize",
+     "ipa": "/ˈaɪtəmaɪz/",
+     "def": "to list every charge separately",
+     "audio": "b1-d248-w-itemize-rw4-us.mp3"
     },
     {
-     "word": "median",
-     "mark": "median",
-     "ipa": "/ˈmiːdiən/",
-     "def": "the middle number in a list of figures",
-     "audio": "b1-d248-w-median.mp3"
+     "word": "quote",
+     "mark": "quote",
+     "ipa": "/kwoʊt/",
+     "def": "a stated price for a piece of work",
+     "audio": "b1-d248-w-quote-rw4-us.mp3"
     },
     {
-     "word": "data",
-     "mark": "data",
-     "ipa": "/ˈdeɪtə/",
-     "def": "the facts and numbers collected about something",
-     "audio": "b1-d248-w-data.mp3"
+     "word": "second opinion",
+     "mark": "second opinion",
+     "ipa": "/ˌsekənd əˈpɪnjən/",
+     "def": "advice from another expert about the same problem",
+     "audio": "b1-d248-w-second-opinion-rw4-us.mp3"
     },
     {
-     "word": "spreadsheet",
-     "mark": "spreadsheet",
-     "ipa": "/ˈspredʃiːt/",
-     "def": "the computer page of rows and numbers",
-     "audio": "b1-d248-w-spreadsheet.mp3"
+     "word": "approve",
+     "mark": "approve",
+     "ipa": "/əˈpruːv/",
+     "def": "to agree officially to something",
+     "audio": "b1-d248-w-approve-rw4-us.mp3"
     },
     {
-     "word": "accurate",
-     "mark": "accurate",
-     "ipa": "/ˈækjərət/",
-     "def": "correct in every detail",
-     "audio": "b1-d248-w-accurate.mp3"
+     "word": "authorized",
+     "mark": "authorized",
+     "ipa": "/ˈɔːθəraɪzd/",
+     "def": "officially allowed by you",
+     "audio": "b1-d248-w-authorized-rw4-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "What does Nabil trust?",
+     "q": "What did the first estimate contain?",
      "options": [
-      "Statistics",
-      "His doctor",
-      "Newspapers",
-      "His friends"
+      "One line",
+      "Eleven lines",
+      "No number",
+      "Two photos"
      ],
      "answer": 0
     },
     {
-     "q": "Why is the writer skeptical?",
+     "q": "What did Yasser ask the man to do?",
      "options": [
-      "The numbers are lies",
-      "He does not understand them",
-      "He does not like Nabil",
-      "The numbers are true but do not help"
+      "Itemize the estimate",
+      "Lower the price by half",
+      "Fix it for free",
+      "Come to his office"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "What is strange about an average?",
+     "q": "What did the shop across the street quote?",
      "options": [
-      "It is always wrong",
-      "It is hard to calculate",
-      "It can hide one family in trouble",
-      "It changes every day"
+      "Six thousand pounds",
+      "Nine thousand pounds",
+      "Four hundred pounds",
+      "Six fifty"
      ],
-     "answer": 2
+     "answer": 0
     },
     {
-     "q": "What did Nabil write on the spreadsheet?",
+     "q": "What did Yasser pay the first shop?",
      "options": [
-      "The shop is closed",
-      "Ask what is not in here",
-      "I was wrong",
-      "The numbers are accurate"
+      "Four hundred pounds for the diagnostic",
+      "Nine thousand pounds",
+      "Six thousand pounds",
+      "Nothing"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
-     "q": "In the story, what does \"accurate\" mean?",
+     "q": "In the story, what does \"itemize\" mean?",
      "options": [
-      "Correct in every detail",
-      "Very useful",
-      "Very large",
-      "Easy to read"
+      "To list every charge separately",
+      "To lower the total",
+      "To repair a car",
+      "To ask for a discount"
      ],
      "answer": 0
     }
    ],
-   "words": 317
+   "words": 324
   },
   {
    "id": "b1-d249",
    "day": 249,
    "level": "B1",
    "audience": "متوسط",
-   "theme": "الفلوس",
-   "theme_key": "economics",
-   "title": "What Inflation Does to a Family",
-   "titleAr": "التضخم بيعمل إيه في عيلة",
-   "canDo": "تشرح تأثير التضخم على عيلة.",
-   "audio": "b1-d249-story.mp3",
-   "passage": "Inflation is not a number in the news. It is a series of small *downgrades* that a family makes without a meeting, and after two years nobody remembers the first one. The family does not decide to be poorer. It decides, forty times, to buy something slightly worse.\n\nIt goes like this. First the brand goes. Then the quantity goes, quietly, while the price stays. Then the meat becomes chicken, and the chicken becomes lentils, and the lentils become a bigger pot with more bread. Then the taxi becomes the bus, and the bus becomes a walk for one stop, and then for two.\n\nEach step is *adjustable* and each step is survivable, and that is exactly why it works. No single decision is a crisis. The *index* says eight percent and the family has *eroded* eleven, because the index measures a *cutback* basket and the family has a different basket. The index also weighs things a family does not buy every week, and it does not weigh the thing the family actually does: the small taxi at midnight when a child has a fever.\n\nMy mother had a rule that I did not understand as a child: she never changed the quality of the bread, whatever else changed. Rice could be cheaper, oil could be cheaper, tea could be weaker. The bread stayed. I asked her about it years later and she said, \"The bread is what the children notice. Everything else, they think it is normal.\"\n\nThat is the most economic sentence anybody in my family has ever said. A household *threshold* is not money. It is the one thing you decide not to touch, so that the rest of the shrinking has somewhere to stop. A family with no such line does not notice inflation. It just slowly becomes a poorer family, in the same flat, with the same chairs.",
+   "theme": "الشغل",
+   "theme_key": "business",
+   "title": "The Raise She Asked For",
+   "titleAr": "الزيادة اللي طلبتها",
+   "audio": "b1-d249-story-rw4-us.mp3",
+   "canDo": "تطلب زيادة في المرتب بورق وأرقام في مراجعة الأداء.",
+   "passage": "In her *appraisal* meeting, Hala's manager said the same sentence he said every year: \"You are doing well, keep going.\"\n\nLast year she had said thank you and left. This year she had a folder.\n\nShe did not start with money. She started with *merit*. \"In the last twelve months I closed three of the four biggest accounts in the region. I trained two new people. And I took over the reports when Ahmed left, for four months, with no extra pay.\"\n\nThen she put a page on the table. It was *documented*: dates, numbers, and one line for each *achievement*, in order. Nothing emotional. Nothing about her rent.\n\n\"I looked at the *pay grade* for this role,\" she said. \"I am at the bottom of it. I would like to be moved to the middle, and I would like a date for that.\"\n\nHer manager looked at the page for a long time. Then he said something honest. \"I cannot do it this month. I can do it in April, and I can put it in writing today.\"\n\nHala said yes, and asked him to write the date in the notes of the meeting.\n\nTwo weeks later he offered less than they had agreed. She did not argue about fairness. She sent one email with the sentence from the meeting and asked a simple question: \"Is this a change of plan?\"\n\nThe money came in April.\n\nShe also kept a copy of the page. The next year, when the same manager said \"you are doing well, keep going,\" she opened the folder and added four lines to it before the meeting started. She says the page is now two pages, and it does the talking for her.\n\nShe told me the *counteroffer* was not the hard part. \"The hard part,\" she said, \"was writing down what I did. When you see it on one page, you stop feeling like you are asking for a favor.\"",
    "vocab": [
     {
-     "word": "downgrades",
-     "mark": "downgrades",
-     "ipa": "/ˈdaʊnɡreɪdz/",
-     "def": "changes to something of lower quality",
-     "audio": "b1-d249-w-downgrades.mp3"
+     "word": "appraisal",
+     "mark": "appraisal",
+     "ipa": "/əˈpreɪzl/",
+     "def": "a formal meeting about how well you are doing your job",
+     "audio": "b1-d249-w-appraisal-rw4-us.mp3"
     },
     {
-     "word": "adjustable",
-     "mark": "adjustable",
-     "ipa": "/əˈdʒʌstəbl/",
-     "def": "able to be changed to fit",
-     "audio": "b1-d249-w-adjustable.mp3"
+     "word": "merit",
+     "mark": "merit",
+     "ipa": "/ˈmerɪt/",
+     "def": "the value of what you have actually done",
+     "audio": "b1-d249-w-merit-rw4-us.mp3"
     },
     {
-     "word": "index",
-     "mark": "index",
-     "ipa": "/ˈɪndeks/",
-     "def": "a number that shows how prices have changed",
-     "audio": "b1-d249-w-index.mp3"
+     "word": "documented",
+     "mark": "documented",
+     "ipa": "/ˈdɑːkjumentɪd/",
+     "def": "written down with proof",
+     "audio": "b1-d249-w-documented-rw4-us.mp3"
     },
     {
-     "word": "eroded",
-     "mark": "eroded",
-     "ipa": "/ɪˈrəʊdɪd/",
-     "def": "slowly worn away",
-     "audio": "b1-d249-w-eroded.mp3"
+     "word": "achievement",
+     "mark": "achievement",
+     "ipa": "/əˈtʃiːvmənt/",
+     "def": "something good you have succeeded in doing",
+     "audio": "b1-d249-w-achievement-rw4-us.mp3"
     },
     {
-     "word": "cutback",
-     "mark": "cutback",
-     "ipa": "/ˈkʌtbæk/",
-     "def": "a reduction in what you spend",
-     "audio": "b1-d249-w-cutback.mp3"
+     "word": "pay grade",
+     "mark": "pay grade",
+     "ipa": "/ˈpeɪ ɡreɪd/",
+     "def": "the level of pay a job is placed in",
+     "audio": "b1-d249-w-pay-grade-rw4-us.mp3"
     },
     {
-     "word": "threshold",
-     "mark": "threshold",
-     "ipa": "/ˈθreʃhəʊld/",
-     "def": "the level where something starts or stops",
-     "audio": "b1-d249-w-threshold.mp3"
+     "word": "counteroffer",
+     "mark": "counteroffer",
+     "ipa": "/ˈkaʊntərɔːfər/",
+     "def": "a different offer made in reply to the first one",
+     "audio": "b1-d249-w-counteroffer-rw4-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "What is the first thing that goes?",
+     "q": "What did she bring to the appraisal?",
      "options": [
-      "The bread",
-      "The brand",
-      "The tea",
-      "The flat"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "Why does the process work quietly?",
-     "options": [
-      "Each step is survivable",
-      "Nobody notices prices",
-      "The government hides it",
-      "Shops do not change prices"
+      "A folder with a page of numbers",
+      "Her contract",
+      "A friend",
+      "Nothing"
      ],
      "answer": 0
     },
     {
-     "q": "Why is the family's real inflation higher than the index?",
+     "q": "What did she ask for?",
      "options": [
-      "The index is wrong",
-      "The family buys more",
-      "The index is old",
-      "The index uses a different basket"
+      "To move to the middle of the pay grade",
+      "The top of the pay grade",
+      "A new job",
+      "More holiday"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "What did the mother never change?",
+     "q": "What did the manager promise?",
      "options": [
-      "The rice",
-      "The oil",
-      "The bread",
-      "The tea"
+      "April, in writing",
+      "This month",
+      "Next year",
+      "Nothing at all"
      ],
-     "answer": 2
+     "answer": 0
     },
     {
-     "q": "In the story, what does \"cutback\" mean?",
+     "q": "What did she do when he offered less?",
      "options": [
-      "An increase in price",
-      "A reduction in spending",
-      "A kind of index",
-      "A larger pot"
+      "Sent one email quoting the meeting",
+      "Argued about fairness",
+      "Resigned",
+      "Accepted it"
      ],
-     "answer": 1
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"merit\" mean?",
+     "options": [
+      "The value of what you have actually done",
+      "A kind of meeting",
+      "A pay grade",
+      "A written offer"
+     ],
+     "answer": 0
     }
    ],
-   "words": 313
+   "words": 326
   },
   {
    "id": "b1-d250",
    "day": 250,
    "level": "B1",
    "audience": "متوسط",
-   "theme": "الفلوس",
-   "theme_key": "economics",
-   "title": "The Subsidy and the Shopkeeper",
-   "titleAr": "الدعم والتاجر",
-   "canDo": "تتكلم عن الدعم ودور التاجر فيه.",
-   "audio": "b1-d250-story-us.mp3",
-   "passage": "The government *subsidises* bread, and the shopkeeper sells it, and between those two sentences there is a whole economy that nobody explains to students.\n\nThe idea is simple. The state pays part of the cost, so that the loaf costs the family less than it costs to make. The *regulation* says the shop must sell it at the fixed price, to anybody who asks, and the shop receives a *quota* of subsidised flour each month.\n\nThe problem is the word *eligible*. Who is eligible? Everybody, in theory. In practice the shopkeeper knows his street, and he knows that the man from the other neighborhood comes at six in the morning to buy forty loaves for his own shop. So the *distortion* begins: a little flour goes into better bread and is sold at a market price; a little goes home with a cousin; a little is sold to a *voucher* holder who is not on the list.\n\nI am not describing a criminal. I am describing a man with a fixed quota and a rising cost, who has to decide every morning which rule he can keep and which one he must bend to stay open. Some of them steal. Most of them do arithmetic in their head, and lose a little, and look tired. \n\nThere is one more thing that nobody writes down. The subsidised loaf is the cheapest thing in the shop, so the poorest people in the street come for it, and they come early. The shop at six in the morning is the only place in the neighborhood where the whole street stands in the same line. A policy designed to make bread cheap also, by accident, made a small public square.\n\nThe subsidy is not the problem and the shopkeeper is not the villain. The problem is that a policy designed on a paper in a ministry has to be carried out by a man standing behind a counter at six in the morning, with forty people in front of him, and the paper does not know his name.",
+   "theme": "الحكومة والورق",
+   "theme_key": "settling",
+   "title": "The Office That Wanted One More Paper",
+   "titleAr": "المكتب اللي عايز ورقة كمان",
+   "audio": "b1-d250-story-rw4-us.mp3",
+   "passage": "Fathy went to the licensing office to renew a permit. He had been there twice already, and twice he had been sent home for a different reason.\n\nThe first time, he did not have a *duplicate* of his ID. The second time, the man behind the glass said his *eligibility* had to be confirmed by another office, and the other office was closed on Wednesdays.\n\nThe third time, Fathy came prepared. He had a folder with everything, and on the front page he had written a list of what he was giving them, in order, with the number of copies.\n\n\"You need a *notarized* copy of the lease,\" the man said.\n\n\"It is here,\" Fathy said. \"Page four. Notarized on the ninth.\"\n\nThe man looked. Then he said the *processing time* was now twenty days, not ten, because of the system.\n\n\"Can you write that on the receipt?\" Fathy asked. \"The date you received it and the date it will be ready.\"\n\nThe man did not want to. Fathy did not move. \"If it is twenty days,\" he said, \"I need it in writing, so that nobody asks me why I am late.\"\n\nHe got the paper. He came back on the twentieth day, and the permit was there.\n\nHe also learned to arrive at nine, not at eleven. \"At nine the office is empty and the man behind the glass is still patient,\" he said. \"At eleven there are forty people and nobody is patient.\" He brings a book and a bottle of water, and he does not leave the house without checking the folder twice.\n\nLater he helped his brother do the same thing. He told him one rule: \"Never *resubmit* a paper without a receipt. And if they say no, ask them to *uphold* it in writing. Half the time, the writing changes the answer.\"",
    "vocab": [
     {
-     "word": "subsidises",
-     "mark": "subsidises",
-     "ipa": "/ˈsʌbsɪdaɪzɪz/",
-     "def": "pays part of the cost so the price stays low",
-     "audio": "b1-d250-w-subsidises-us.mp3"
+     "word": "duplicate",
+     "mark": "duplicate",
+     "ipa": "/ˈduːplɪkət/",
+     "def": "an exact copy of a document",
+     "audio": "b1-d250-w-duplicate-rw4-us.mp3"
     },
     {
-     "word": "regulation",
-     "mark": "regulation",
-     "ipa": "/ˌreɡjuˈleɪʃn/",
-     "def": "an official rule about how something is done",
-     "audio": "b1-d250-w-regulation-us.mp3"
+     "word": "eligibility",
+     "mark": "eligibility",
+     "ipa": "/ˌelɪdʒəˈbɪləti/",
+     "def": "whether you are allowed to get something",
+     "audio": "b1-d250-w-eligibility-rw4-us.mp3"
     },
     {
-     "word": "quota",
-     "mark": "quota",
-     "ipa": "/ˈkwəʊtə/",
-     "def": "a fixed amount somebody is allowed",
-     "audio": "b1-d250-w-quota-us.mp3"
+     "word": "notarized",
+     "mark": "notarized",
+     "ipa": "/ˈnoʊtəraɪzd/",
+     "def": "officially signed to prove a document is real",
+     "audio": "b1-d250-w-notarized-rw4-us.mp3"
     },
     {
-     "word": "eligible",
-     "mark": "eligible",
-     "ipa": "/ˈelɪdʒəbl/",
-     "def": "allowed to receive something",
-     "audio": "b1-d250-w-eligible-us.mp3"
+     "word": "processing time",
+     "mark": "processing time",
+     "ipa": "/ˈprɑːsesɪŋ taɪm/",
+     "def": "how long an office takes to finish your paper",
+     "audio": "b1-d250-w-processing-time-rw4-us.mp3"
     },
     {
-     "word": "distort",
-     "mark": "distortion",
-     "ipa": "/dɪˈstɔːt/",
-     "def": "to change something so it is no longer correct",
-     "audio": "b1-d250-w-distort-us.mp3"
+     "word": "resubmit",
+     "mark": "resubmit",
+     "ipa": "/ˌriːsəbˈmɪt/",
+     "def": "to hand the same paper in again",
+     "audio": "b1-d250-w-resubmit-rw4-us.mp3"
     },
     {
-     "word": "voucher",
-     "mark": "voucher",
-     "ipa": "/ˈvaʊtʃə(r)/",
-     "def": "a paper you exchange for goods",
-     "audio": "b1-d250-w-voucher-us.mp3"
+     "word": "uphold",
+     "mark": "uphold",
+     "ipa": "/ʌpˈhoʊld/",
+     "def": "to officially agree that a decision stands",
+     "audio": "b1-d250-w-uphold-rw4-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "Who pays part of the cost of bread?",
+     "q": "How many times had Fathy been sent home?",
      "options": [
-      "The shopkeeper",
-      "The mill",
-      "The state",
-      "The customer"
-     ],
-     "answer": 2
-    },
-    {
-     "q": "What does the regulation say?",
-     "options": [
-      "The shop must bake its own bread",
-      "The shop must sell at a fixed price",
-      "Only families can buy",
-      "The shop keeps the subsidy"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "What does the shop receive each month?",
-     "options": [
-      "A quota of subsidised flour",
-      "Money in cash",
-      "A voucher",
-      "A new license"
+      "Twice",
+      "Once",
+      "Three times",
+      "Never"
      ],
      "answer": 0
     },
     {
-     "q": "What does the man from the other neighborhood do?",
+     "q": "What was missing the first time?",
      "options": [
-      "Sells flour",
-      "Complains to the ministry",
-      "Works for the shop",
-      "Buys forty loaves for his own shop"
+      "A duplicate of his ID",
+      "A notarized lease",
+      "The fee",
+      "A photo"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "In the story, what is a \"quota\"?",
+     "q": "What was the new processing time?",
      "options": [
-      "A kind of voucher",
-      "An official price",
-      "A fixed amount somebody is allowed",
-      "A tax on flour"
+      "Twenty days",
+      "Ten days",
+      "Two days",
+      "A month"
      ],
-     "answer": 2
+     "answer": 0
+    },
+    {
+     "q": "What did Fathy ask to be written on the receipt?",
+     "options": [
+      "The date received and the date ready",
+      "The officer's name",
+      "The fee",
+      "The reason for the delay"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"notarized\" mean?",
+     "options": [
+      "Officially signed to prove a document is real",
+      "Copied twice",
+      "Sent by mail",
+      "Translated"
+     ],
+     "answer": 0
     }
    ],
-   "words": 344
+   "words": 308
   },
   {
    "id": "b1-d251",
@@ -28319,108 +28318,107 @@
    "audience": "متوسط",
    "theme": "الفلوس",
    "theme_key": "economics",
-   "title": "The Economics of a Small Village",
-   "titleAr": "اقتصاد قرية صغيرة",
-   "canDo": "تشرح اقتصاد قرية صغيرة.",
-   "audio": "b1-d252-story.mp3",
-   "passage": "A village of six hundred people has an economy, and it is not a small version of a city's economy. It is a different animal.\n\nThere is almost no money in it. There is a *cooperative* that owns the water pump and the tractor, and there is *barter*, which is not a romantic old custom but a system of credit. When my uncle gives a neighbor two sacks of maize in October, he is not being generous. He is writing a page in a book that both of them keep in their heads, and the page will be paid in labor in April.\n\nThe *plot* of land matters more than the price of land, because land here is not sold, it is inherited and divided, and every generation makes the pieces smaller. A family with *livestock* is rich in a way that a family with cash is not, because a cow can be sold in a bad month and a bank account cannot be eaten.\n\nThe *mutual* arrangements are the real bank. If a roof falls, forty men come on Friday, and nobody is paid, and the man whose roof it was will spend the next four Fridays on other roofs. This is *informal*, and an economist from the city would say it is inefficient, and he would be right about the arithmetic and wrong about the village, because the village is not trying to be efficient. It is trying to make sure that nobody is ever alone with a problem.\n\nThe weakness is obvious too. A village this size cannot survive one bad year without help from outside, and the help usually comes with conditions written by people who have never stood in a field. That is the whole argument about development, and it happens in six hundred villages at once, and it is not simple.",
+   "title": "The Used Car with Two Owners",
+   "titleAr": "عربية مستعملة بأربع مالكين",
+   "audio": "b1-d252-story-rw4-us.mp3",
+   "passage": "The car looked perfect. It was clean, it started on the first try, and the man wanted four hundred thousand pounds, which was eighty thousand less than the same model at the dealer.\n\nMona almost paid. Then she remembered the advice her uncle gave her: \"Never buy a car in the evening, and never buy the first one you see.\"\n\nShe came back in the morning with her cousin. They asked for the *service history*. The man said he did not have it, that the previous owner was a friend, and that the car had been \"looked after.\"\n\nSo they did three things.\n\nFirst, they looked at the *odometer* and compared it with the yearly inspection papers in the glove box. The *mileage* on the papers was 40,000 higher than the number on the dashboard.\n\nSecond, they took it for a *test drive* on a hill, with the windows down, and the cousin heard a sound from the front wheel.\n\nThird, they paid a mechanic four hundred pounds to look under it. He found a repaired frame and a leaking pump, and he said the car had been sold *as-is* twice, which is why the seller wanted cash and no paperwork.\n\nMona walked away. The man called her two days later and offered to take three hundred thousand. She said no.\n\nShe found another car three weeks later for four hundred and fifty thousand, with the full service history and a dealer who offered a *trade-in* on her old one.\n\nShe also learned to ask one question before the test drive: \"Why are you selling it?\" The answer is usually a story, and the story tells you what to check. The man with the four hundred thousand car said he was leaving the country. His papers said he had bought the car eight months earlier, from a dealer, for six.\n\nShe told me the four hundred thousand car would have cost her seven hundred thousand. \"The cheap car,\" she said, \"is the one you have not finished paying for.\"",
    "vocab": [
     {
-     "word": "cooperative",
-     "mark": "cooperative",
-     "ipa": "/kəʊˈɒpərətɪv/",
-     "def": "a business owned and run by its members",
-     "audio": "b1-d252-w-cooperative.mp3"
+     "word": "service history",
+     "mark": "service history",
+     "ipa": "/ˈsɜːrvɪs ˈhɪstri/",
+     "def": "the record of every repair the car has had",
+     "audio": "b1-d252-w-service-history-rw4-us.mp3"
     },
     {
-     "word": "barter",
-     "mark": "barter",
-     "ipa": "/ˈbɑːtə(r)/",
-     "def": "trading goods for other goods, not for money",
-     "audio": "b1-d252-w-barter.mp3"
+     "word": "odometer",
+     "mark": "odometer",
+     "ipa": "/oʊˈdɑːmɪtər/",
+     "def": "the meter that shows how far a car has traveled",
+     "audio": "b1-d252-w-odometer-rw4-us.mp3"
     },
     {
-     "word": "plot",
-     "mark": "plot",
-     "ipa": "/plɒt/",
-     "def": "a small piece of land",
-     "audio": "b1-d252-w-plot.mp3"
+     "word": "mileage",
+     "mark": "mileage",
+     "ipa": "/ˈmaɪlɪdʒ/",
+     "def": "the total distance a car has been driven",
+     "audio": "b1-d252-w-mileage-rw4-us.mp3"
     },
     {
-     "word": "livestock",
-     "mark": "livestock",
-     "ipa": "/ˈlaɪvstɒk/",
-     "def": "farm animals kept for use or sale",
-     "audio": "b1-d252-w-livestock.mp3"
+     "word": "test drive",
+     "mark": "test drive",
+     "ipa": "/ˈtest draɪv/",
+     "def": "driving a car before you decide to buy it",
+     "audio": "b1-d252-w-test-drive-rw4-us.mp3"
     },
     {
-     "word": "mutual",
-     "mark": "mutual",
-     "ipa": "/ˈmjuːtʃuəl/",
-     "def": "shared by two or more people",
-     "audio": "b1-d252-w-mutual.mp3"
+     "word": "as-is",
+     "mark": "as-is",
+     "ipa": "/ˌæz ˈɪz/",
+     "def": "sold with no promise to repair anything",
+     "audio": "b1-d252-w-as-is-rw4-us.mp3"
     },
     {
-     "word": "informal",
-     "mark": "informal",
-     "ipa": "/ɪnˈfɔːml/",
-     "def": "not official and not written down",
-     "audio": "b1-d252-w-informal.mp3"
+     "word": "trade-in",
+     "mark": "trade-in",
+     "ipa": "/ˈtreɪd ɪn/",
+     "def": "giving your old car as part of the payment",
+     "audio": "b1-d252-w-trade-in-rw4-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "How many people are in the village?",
+     "q": "How much did the seller want?",
      "options": [
-      "Six hundred",
-      "Six thousand",
-      "A hundred",
-      "Forty"
+      "Four hundred thousand pounds",
+      "Three thousand",
+      "Forty-five hundred",
+      "Eight hundred"
      ],
      "answer": 0
     },
     {
-     "q": "What does barter really work as?",
+     "q": "What was wrong with the mileage?",
      "options": [
-      "A tax",
-      "A bank loan",
-      "A shop",
-      "A system of credit"
+      "The papers showed 40,000 more than the dashboard",
+      "It was too low",
+      "It was not written anywhere",
+      "It was in kilometers"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "Why is land divided every generation?",
+     "q": "What did the mechanic find?",
      "options": [
-      "It is sold to the cooperative",
-      "The government takes it",
-      "It is inherited and split",
-      "It is too expensive"
+      "A repaired frame and a leaking pump",
+      "A new engine",
+      "Nothing at all",
+      "A broken window"
      ],
-     "answer": 2
+     "answer": 0
     },
     {
-     "q": "Why is livestock better than cash in a bad month?",
+     "q": "What did the dealer offer on her old car?",
      "options": [
-      "Cows do not lose value",
-      "A cow can be sold or eaten",
-      "Cash is not used",
-      "The cooperative buys them"
+      "A trade-in",
+      "A loan",
+      "A free service",
+      "Nothing"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
-     "q": "In the story, what does \"informal\" mean?",
+     "q": "In the story, what does \"as-is\" mean?",
      "options": [
-      "Not official and not written down",
-      "Rude",
-      "Cheap",
-      "Illegal"
+      "Sold with no promise to repair anything",
+      "Sold with a full warranty",
+      "Sold after inspection",
+      "Sold to a dealer"
      ],
      "answer": 0
     }
    ],
-   "words": 307
+   "words": 339
   },
   {
    "id": "b1-d253",
@@ -28647,110 +28645,109 @@
    "day": 255,
    "level": "B1",
    "audience": "متوسط",
-   "theme": "الفلوس",
-   "theme_key": "economics",
-   "title": "Who Pays for the Road?",
-   "titleAr": "مين بيدفع تمن الطريق؟",
-   "canDo": "تسأل مين بيدفع تمن الطريق.",
-   "audio": "b1-d255-story.mp3",
-   "passage": "The road outside my building was *paved* in 2019 and it was beautiful for about eighteen months. Now there is a *pothole* at the corner that has been there so long that the children use it as a goal.\n\nWho pays for the road? The answer sounds simple: the government. But the government does not have money of its own. It has the *municipal* budget, and the budget comes from taxes and fees and a *levy* on fuel, and every pound in it was taken from somebody who could have used it for something else.\n\nSo the real question is not who pays, but who pays twice. The driver pays at the pump, every day, in a levy that is supposed to *maintain* the roads. He pays again when his suspension breaks. And if he is a taxi driver, he pays a third time, because a car in the workshop is a car not earning.\n\nThe people who pay least are the people who never use the road, which is fair, and the people who pay most are the ones with the least, which is not. A delivery man on a motorbike uses the road more than anybody and pays almost nothing for it, and he is also the person most likely to be hurt by the pothole.\n\nThere is a version of this where the *upkeep* is planned, the work is done before the road fails, and the levy is spent where it was collected. It is not a fantasy; it exists in cities where the contract says the same company that built the road must keep it for ten years. Here we build, and we open, and we forget, and then we build again.\n\nSo when the man at the corner fills his pothole himself, with sand and a broken brick, he is not being funny. He is paying a tax that nobody voted for.",
+   "theme": "السكن",
+   "theme_key": "settling",
+   "title": "The Neighbor and the Noise",
+   "titleAr": "الجار والصوت",
+   "audio": "b1-d255-story-rw4-us.mp3",
+   "passage": "For three weeks, the man upstairs played music until two in the morning. Sherif did not complain. He told himself the man would stop.\n\nHe did not stop. He got louder. So Sherif did what most people do: he knocked on the door at midnight, and the two of them had a conversation that was mostly shouting, and the music stopped for four days and then came back.\n\nThe second time, Sherif did it properly.\n\nHe wrote a *log*. Every night for two weeks he wrote the date, the time the noise started, the time it stopped, and one sentence about what he could hear. A *decibel* reading from his phone went next to each entry.\n\nThen he sent one message to the *building manager*, with the log attached, and one sentence: \"I am not asking you to punish anybody. I am asking for the *quiet hours* in the lease to be explained to everybody in the building.\"\n\nThe manager called a meeting. It turned out the man upstairs worked nights and did not know the building had quiet hours after eleven, because nobody had ever told him.\n\nThey agreed on a rule, and the manager put it on a paper in the entrance. The music moved to headphones.\n\nSherif told me the important part was that he never *escalated* it. \"If I had called the police,\" he said, \"I would have had an enemy on the same floor for five years. Now I have a neighbor who says good morning.\"\n\nThe meeting was eleven minutes long. Sherif brought the log, the manager read three lines out loud, and the man upstairs said, quietly, that he had never seen the rule. Nobody was blamed. Sherif said that was the reason it worked: the meeting was about a paper, not about a person.\n\nHe added one thing. \"If the meeting had failed, the next step was *mediation*, not a fight. A log and a meeting are cheap. A war with your neighbor is not.\"",
    "vocab": [
     {
-     "word": "paved",
-     "mark": "paved",
-     "ipa": "/peɪvd/",
-     "def": "covered with a hard surface",
-     "audio": "b1-d255-w-paved.mp3"
+     "word": "log",
+     "mark": "log",
+     "ipa": "/lɔːɡ/",
+     "def": "a written record of what happened and when",
+     "audio": "b1-d255-w-log-rw4-us.mp3"
     },
     {
-     "word": "pothole",
-     "mark": "pothole",
-     "ipa": "/ˈpɒthəʊl/",
-     "def": "a hole in the surface of a road",
-     "audio": "b1-d255-w-pothole.mp3"
+     "word": "decibel",
+     "mark": "decibel",
+     "ipa": "/ˈdesɪbel/",
+     "def": "a unit for measuring how loud a sound is",
+     "audio": "b1-d255-w-decibel-rw4-us.mp3"
     },
     {
-     "word": "municipal",
-     "mark": "municipal",
-     "ipa": "/mjuːˈnɪsɪpl/",
-     "def": "belonging to the local city government",
-     "audio": "b1-d255-w-municipal.mp3"
+     "word": "building manager",
+     "mark": "building manager",
+     "ipa": "/ˈbɪldɪŋ ˈmænɪdʒər/",
+     "def": "the person who runs the day-to-day life of a building",
+     "audio": "b1-d255-w-building-manager-rw4-us.mp3"
     },
     {
-     "word": "levy",
-     "mark": "levy",
-     "ipa": "/ˈlevi/",
-     "def": "an amount of money collected by a government",
-     "audio": "b1-d255-w-levy.mp3"
+     "word": "quiet hours",
+     "mark": "quiet hours",
+     "ipa": "/ˈkwaɪət ˈaʊərz/",
+     "def": "times when a building must stay silent",
+     "audio": "b1-d255-w-quiet-hours-rw4-us.mp3"
     },
     {
-     "word": "maintain",
-     "mark": "maintain",
-     "ipa": "/meɪnˈteɪn/",
-     "def": "to keep something in good condition",
-     "audio": "b1-d255-w-maintain.mp3"
+     "word": "escalate",
+     "mark": "escalated",
+     "ipa": "/ˈeskəleɪtɪd/",
+     "def": "made a problem bigger by involving authorities",
+     "audio": "b1-d255-w-escalate-rw4-us.mp3"
     },
     {
-     "word": "upkeep",
-     "mark": "upkeep",
-     "ipa": "/ˈʌpkiːp/",
-     "def": "the work and money needed to keep something good",
-     "audio": "b1-d255-w-upkeep.mp3"
+     "word": "mediation",
+     "mark": "mediation",
+     "ipa": "/ˌmiːdiˈeɪʃn/",
+     "def": "a meeting with a neutral person to settle a dispute",
+     "audio": "b1-d255-w-mediation-rw4-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "When was the road paved?",
+     "q": "How long did the noise go on before Sherif complained?",
      "options": [
-      "2009",
-      "2021",
-      "2015",
-      "2019"
-     ],
-     "answer": 3
-    },
-    {
-     "q": "Where does the municipal budget come from?",
-     "options": [
-      "Foreign loans only",
-      "Parking meters only",
-      "Taxes, fees and a levy on fuel",
-      "The residents"
-     ],
-     "answer": 2
-    },
-    {
-     "q": "How does the driver pay twice?",
-     "options": [
-      "Two taxes a year",
-      "At the pump and at the workshop",
-      "Two licences",
-      "He pays the municipality directly"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "Who uses the road most and pays least?",
-     "options": [
-      "The delivery man on a motorbike",
-      "The taxi driver",
-      "The pedestrian",
-      "The shop owner"
+      "Three weeks",
+      "Three days",
+      "Three months",
+      "One night"
      ],
      "answer": 0
     },
     {
-     "q": "In the story, what is a \"levy\"?",
+     "q": "What did he write for two weeks?",
      "options": [
-      "A kind of road",
-      "A repair",
-      "A discount on fuel",
-      "Money collected by a government"
+      "A log of times and decibel readings",
+      "A letter to the police",
+      "A list of songs",
+      "A complaint to the landlord"
      ],
-     "answer": 3
+     "answer": 0
+    },
+    {
+     "q": "What did he ask the building manager for?",
+     "options": [
+      "To explain the quiet hours to everybody",
+      "To evict the neighbor",
+      "To lower his rent",
+      "To call the police"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why did the neighbor not know the rule?",
+     "options": [
+      "Nobody had told him",
+      "He did not care",
+      "It was not in the lease",
+      "He worked days"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"mediation\" mean?",
+     "options": [
+      "A meeting with a neutral person to settle a dispute",
+      "A letter from a lawyer",
+      "A fine from the city",
+      "A written warning"
+     ],
+     "answer": 0
     }
    ],
-   "words": 316
+   "words": 333
   },
   {
    "id": "b1-d256",
