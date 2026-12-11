@@ -30629,111 +30629,111 @@
    "id": "c1-d325",
    "day": 325,
    "level": "C1",
-   "audience": "متقدم",
-   "theme": "الروتين",
-   "theme_key": "routine",
-   "title": "The Ritual of a Working Life",
-   "titleAr": "طقس الشغل",
-   "canDo": "تحلل طقس الشغل ومعناه.",
-   "audio": "c1-d325-story-us.mp3",
-   "passage": "Every trade has a ritual that has nothing to do with the work and everything to do with the person doing it. A carpenter sweeps before he starts, even when the floor is clean. A surgeon washes her hands for longer than the rules require. A teacher arrives twenty minutes early and rearranges the desks, and if you ask him why he will tell you it is about the students, and it is not about the students.\n\nI used to think this was *triviality* dressed up as professionalism. Then I spent a year in a warehouse where the supervisor, a man called Fathy, opened the shutters himself every morning and would not let anyone else do it. There was no rule about it. The shutters opened automatically if you pressed a button. He pressed the button, and then he stood in the doorway for about ninety seconds and looked at the street.\n\nWhen I asked him about it he was embarrassed, which is how I knew it mattered. He said, \"It's just to see what the day is doing.\" That was not the reason. The reason was that the ninety seconds were the only part of the day that belonged to him, and if he had said that out loud in front of the men he would have had to give them up.\n\nThe word for this in English is ritual, and the word has a bad reputation among practical people, because it sounds like *devotion* without purpose. But watch a man who has done the same job for twenty years and you will see that his rituals are the *tedium* made survivable. They are the small handles on a large and heavy day. Take them away and the work does not get faster. It gets *drudgery*, and drudgery is what you get when a task has been stripped of everything except its function.\n\nThe managers who understand this are rare and they are quietly valuable. They do not ask why the boxes are stacked with the labels facing the same way. They do not time the ninety seconds at the doorway. They know that a man who has been allowed to *dignify* his own work will do it better than a man who has been told exactly how to do it, and they know this without being able to prove it, which is why they rarely get promoted.\n\nThe rest of us make the mistake of thinking ritual belongs to religion and to weddings. It does not. It is what a person does to make an ordinary day *linger* in a shape they can recognize. My grandmother folded her washing in a particular order for sixty years and would not let anyone help, and we called it a habit. It was not a habit. It was the part of the day she had designed herself, in a life where almost nothing else was hers to design.\n\nI do the same thing now, and I catch myself doing it, and I have decided not to stop. I arrive early and I walk around the empty office and I look out of the window at a street that is doing nothing in particular. I could describe it as preparation. It is not preparation. It is the ninety seconds at the doorway, and it is the reason the rest of the day is possible.\n\nI once watched a new manager put a sign on the wall of a bakery kitchen that said NO PHONES, NO CHAIRS, NO SITTING. He was gone in eight months. The bakers stayed. The chairs came back within a week of his leaving and nobody had to organize it, and the bread was exactly as good as it had been before he arrived, which is to say very good, and which tells you what the sign had actually been for.",
+   "audience": "متقدم جدًا",
+   "theme": "الشغل",
+   "theme_key": "business",
+   "title": "Twenty Minutes Before the Shutter",
+   "titleAr": "عشرين دقيقة قبل ما يفتح",
+   "canDo": "تعمل روتين بسيط قبل الشغل وبعده عشان تفصل بين البيت والشغل.",
+   "audio": "c1-d325-story-rw23-us.mp3",
+   "passage": "Hassan has opened the workshop at ten to seven for nineteen years, and the first twenty minutes are not work. The kettle goes on. The tools come off the wall one at a time and go back in the same order. He sweeps the floor he swept the night before. Only then does he lift the shutter and let the day in.\n\nHis new *apprentice*, a boy of nineteen called Rami, thought this was a waste of a quarter of an hour and said so. Hassan did not argue. He asked him one question: \"What do you do in the twenty minutes before you go home?\"\n\nRami said he watched something on his phone.\n\n\"And how long does it take you to stop thinking about the car you could not fix?\"\n\nThe boy understood the question, which is not the same as understanding the answer. Hassan explained it anyway. He said the morning *ritual* is not about the workshop; it is a door between the man who sleeps and the man who works, and if there is no door, the two of them arrive together and neither does a good job. The evening one is the same door, used the other way.\n\nThey wrote the morning on a card: kettle, tools, floor, shutter. Four steps, twenty minutes, no phone. Then the evening, which Hassan had never written down: sweep, count the day's money, write what is unfinished on a *note pad* and close the book on it, and say one sentence to whoever is in the workshop, even if it is only the boy.\n\nThe *note pad* turned out to be the important part. Everything unfinished goes on it, and nothing on it is allowed to follow him home. If a customer's car is waiting for a part, the pad says so, and the pad holds it until morning. Hassan says the pad is the cheapest tool in the workshop and the one he would take with him if the place caught fire.\n\nThe *night shift* question came up in the winter, when a hospital fleet asked him to work until eleven. He tried it for three weeks and the ritual fell apart, and he noticed what he lost: not the sleep, but the twenty minutes at each end. He renegotiated the contract to finish at nine and started at eight, which cost him two hours of business a week and gave him back the *wind down*, and he says it was the best trade he ever made.\n\n\"People think a ritual is superstition,\" he told me. \"It is a *guardrail*. It keeps you from driving off the road on the days you are tired, and the tired days are the ones that decide what kind of work you do.\"\n\nOne morning in March the ritual failed. A van was waiting at the shutter at seven with a gearbox job that had to be finished by noon, and Hassan went straight to it, and by eleven he had made two mistakes he would not have made at nine, and by one o'clock he had lost his temper with a customer who had done nothing wrong. He closed the workshop for an hour, did the four steps in the middle of the day, and started again. He told me that hour cost him eighty pounds and saved him a customer of nine years.\n\nRami now has his own card. It has five steps, not four, because he is nineteen and needs one more. Hassan has never asked what the fifth is, and he says that is also part of the teaching.",
    "vocab": [
     {
-     "word": "triviality",
-     "mark": "triviality",
-     "ipa": "/ˌtrɪviˈæləti/",
-     "def": "something of very little importance",
-     "audio": "c1-d325-w-triviality-us.mp3"
+     "word": "note pad",
+     "mark": "note pad",
+     "ipa": "/noʊt pæd/",
+     "def": "a small book for writing things down",
+     "audio": "c1-d325-w-note-pad-rw23-us.mp3"
     },
     {
-     "word": "devotion",
-     "mark": "devotion",
-     "ipa": "/dɪˈvəʊʃn/",
-     "def": "great love and loyalty given to something",
-     "audio": "c1-d325-w-devotion-us.mp3"
+     "word": "night shift",
+     "mark": "night shift",
+     "ipa": "/naɪt ʃɪft/",
+     "def": "work hours in the night",
+     "audio": "c1-d325-w-night-shift-rw23-us.mp3"
     },
     {
-     "word": "tedium",
-     "mark": "tedium",
-     "ipa": "/ˈtiːdiəm/",
-     "def": "the state of being long and boring",
-     "audio": "c1-d325-w-tedium-us.mp3"
+     "word": "wind down",
+     "mark": "wind down",
+     "ipa": "/ˌwaɪnd ˈdaʊn/",
+     "def": "to relax slowly after work",
+     "audio": "c1-d325-w-wind-down-rw23-us.mp3"
     },
     {
-     "word": "drudgery",
-     "mark": "drudgery",
-     "ipa": "/ˈdrʌdʒəri/",
-     "def": "hard, dull work that never seems to end",
-     "audio": "c1-d325-w-drudgery-us.mp3"
+     "word": "guardrail",
+     "mark": "guardrail",
+     "ipa": "/ˈɡɑːrdreɪl/",
+     "def": "a bar that stops you leaving the road; something that keeps you safe",
+     "audio": "c1-d325-w-guardrail-rw23-us.mp3"
     },
     {
-     "word": "dignify",
-     "mark": "dignify",
-     "ipa": "/ˈdɪɡnɪfaɪ/",
-     "def": "to make something seem worthy of respect",
-     "audio": "c1-d325-w-dignify-us.mp3"
+     "word": "ritual",
+     "mark": "ritual",
+     "ipa": "/ˈrɪtʃuəl/",
+     "def": "a set of actions done the same way each time",
+     "audio": "c1-d325-w-ritual-rw23-us.mp3"
     },
     {
-     "word": "linger",
-     "mark": "linger",
-     "ipa": "/ˈlɪŋɡə/",
-     "def": "to stay somewhere longer than expected",
-     "audio": "c1-d325-w-linger-us.mp3"
+     "word": "apprentice",
+     "mark": "apprentice",
+     "ipa": "/əˈprentɪs/",
+     "def": "a young person learning a trade from a skilled worker",
+     "audio": "c1-d325-w-apprentice-rw23-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "What did Fathy insist on doing himself?",
+     "q": "What does Hassan do in the first twenty minutes?",
      "options": [
-      "Signing the delivery papers",
-      "Opening the shutters",
-      "Counting the boxes",
-      "Locking the office"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "How long did he stand in the doorway?",
-     "options": [
-      "About ninety seconds",
-      "About ten minutes",
-      "Half an hour",
-      "Until the first truck came"
+      "Kettle, tools, floor, then the shutter",
+      "He opens the shutter first",
+      "He answers the phone",
+      "He checks the day's money"
      ],
      "answer": 0
     },
     {
-     "q": "Why was he embarrassed when asked about it?",
+     "q": "What did Rami think of it at first?",
      "options": [
-      "He had broken a company rule",
-      "He did not like the writer",
-      "He had forgotten why he did it",
-      "He knew the real reason would cost him the habit"
+      "That it wasted a quarter of an hour",
+      "That it was too difficult",
+      "That it was a superstition",
+      "That it was his job"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "What happens to work when its rituals are removed?",
+     "q": "What does the note pad hold?",
      "options": [
-      "It gets faster and cleaner",
-      "It becomes more professional",
-      "It turns into drudgery",
-      "It attracts better managers"
+      "Everything unfinished, until morning",
+      "The day's money",
+      "Customers' phone numbers",
+      "The list of tools"
      ],
-     "answer": 2
+     "answer": 0
     },
     {
-     "q": "In the story, what does \"dignify\" mean for a worker?",
+     "q": "Why did he change the night shift contract?",
      "options": [
-      "To be given a better job title",
-      "To give his own work a shape worth respecting",
-      "To earn more for the same task",
-      "To be praised in front of others"
+      "He lost the twenty minutes at each end",
+      "The hospital paid less",
+      "The apprentice left",
+      "The workshop was too cold"
      ],
-     "answer": 1
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"guardrail\"?",
+     "options": [
+      "Something that keeps you from going off course",
+      "A metal bar on a road",
+      "A rule in a contract",
+      "A tool on the wall"
+     ],
+     "answer": 0
     }
    ],
-   "words": 642
+   "words": 600
   },
   {
    "id": "c1-d326",
@@ -31069,111 +31069,111 @@
    "id": "c1-d329",
    "day": 329,
    "level": "C1",
-   "audience": "متقدم",
+   "audience": "متقدم جدًا",
    "theme": "الروتين",
    "theme_key": "routine",
-   "title": "An Inventory of Habits",
-   "titleAr": "جرد العادات",
-   "canDo": "تعمل جرد لعاداتك وتحللها.",
-   "audio": "c1-d329-story-us.mp3",
-   "passage": "For one week in November I wrote down everything I did between waking and leaving the flat, and the exercise was supposed to take five minutes a day. It took forty, because the writing down kept turning into an argument with myself.\n\nThe first thing I noticed was how much of the morning was not chosen. I did not decide to check my phone; the phone was simply in the hand at some point between the bed and the kettle. I made a *catalog* of it in the end: nineteen small actions, of which I would defend maybe six if a stranger asked me why.\n\nThis is where the honesty gets difficult, because the natural move is to *confess* the bad habits and feel briefly clean. Confession is cheap. It is a performance of self-knowledge that costs nothing and changes nothing, and I have done it for years about the phone. What the list actually showed was worse than a bad habit. It showed a morning that had been designed by other people and then handed to me as if it were mine.\n\nA *candid* look at a habit means asking a question most of us avoid: what is this habit doing for me right now, at this hour? The phone in the morning is not an *indulgence*, whatever the articles say. It is a way of not being alone with a mind that starts the day badly. That is a real service. The problem is the price, which is paid in the afternoon, when nothing feels urgent enough to do.\n\nI also wrote down the time each action took, which sounds obsessive and was in fact the most useful column. Two of my nineteen actions accounted for thirty-one of my forty minutes. One was the phone. The other was a search for a pair of shoes I did not need and did not buy, which I had been doing every morning for months without noticing it once. Neither of them felt like a decision. Both of them were a decision, made on my behalf by a habit I had never agreed to.\n\nThe *reckoning* that follows is not moral. It is arithmetic. If a habit costs you twenty minutes and buys you five, the honest response is not shame, it is a smaller version of the same habit, moved to a time when it costs less. I moved the phone to the kitchen counter, face down, until the coffee is finished. Nothing else changed. The mornings are not beautiful now; they are simply less expensive.\n\nThe last entry in my list was the strangest one. Every morning I stand at the window for about a minute and look at the street, and I could not have told you why, and I nearly left it out because it looked like nothing. It is not nothing. It is *self-deception* to think that the habits worth keeping are the productive ones. The minute at the window is the only part of the morning that is entirely mine, and I have started to protect it in the way I used to protect meetings.\n\nWhat I would pass on to anyone doing this: do not start with the habits you are ashamed of. Start with the ones you cannot explain. Those are the ones that are doing a job, and once you know what the job is, you can decide whether you want to keep paying for it.\n\nThe friend I told about this did the same exercise and came out of it with a list of eleven things he wanted to change, and he changed none of them, and he is still talking about it. I did not tell him what I had learned, which is that the list is not a plan. It is a description, and a description that is accurate is already worth more than a plan that is not.",
+   "title": "Seven Mornings, Written Down",
+   "titleAr": "سبع صبحيات مكتوبة",
+   "canDo": "تسجّل صباحك أسبوع وتغيّر ترتيب الحاجات بدل ما تحاول تغيّر نفسك.",
+   "audio": "c1-d329-story-rw23-us.mp3",
+   "passage": "For one week in November I wrote down everything I did between waking and leaving the flat, and the exercise was supposed to take five minutes a day. It took eleven, because writing it honestly is harder than doing it.\n\nWhat came out was not a list of bad habits. It was a list of cues. The phone came out of the charger and into my hand before my feet were on the floor, and the first thing I read was somebody else's argument. The coffee went on, and while it was heating I opened the laptop to check one thing, and the one thing became nineteen minutes. I did not decide to do any of that. It happened in the order it always happens, and the order is the *trigger*, not the will.\n\nI had read about this and I did not believe it, because it sounded like an excuse. Then I watched myself do it for seven mornings, written down in a *notebook* with times, and the times did not lie.\n\nThe word I needed was not discipline. It was *cue*: the thing that starts the action before the decision arrives, and the order of my morning was one long cue from the moment my eyes opened.\n\nSo I changed the order, not the habits. The phone stayed in the kitchen overnight, which felt ridiculous for four days and then felt normal. The coffee machine went on before the laptop opened, and the laptop stayed shut until the coffee was finished, which gave me eleven minutes of nothing, and the nothing turned out to be the most useful part of the morning.\n\nThe third change was a *swap*, and it is the one I recommend to anybody who asks. I did not try to remove the nineteen minutes. I moved them: the checking happens at the desk at ten, with the coffee finished and the day already started. The *streak* of mornings without it is now at forty-one, and I know the number because I mark it on the same page as the times, and the marking is what keeps it alive.\n\nTwo things failed. I tried to add a walk before the coffee and managed four days. I tried to read a page of a book instead of the phone and read the same paragraph nine times. What worked was never the new thing; it was the order of the old things, and the notebook, and the small pleasure of writing a mark.\n\nA colleague tried the same exercise and gave up on day three, and when I asked why, he said the writing felt like homework. So I gave him the short version: write only the first three things you do, and only for five mornings, and do not write how you feel. He managed it, and the third thing on his list was the one that surprised him, which is always the case.\n\nA colleague asked me in December whether I felt more disciplined. I said no, honestly. I feel the same. What changed is that the first twenty minutes of my day are now mine instead of somebody's *notification*, and the difference is not a personality, it is a sequence.\n\nThere is one more thing in the notebook that I did not expect. The evenings had the same shape as the mornings, and nobody had ever told me that. The phone came out at nine, the laptop opened at ten past, and the last thing I read was somebody else's argument, which is exactly how the day had started. I had spent a month fixing the first twenty minutes of the morning without noticing that I was handing the same twenty minutes back at night.\n\nThe notebook is still going. It has three columns: time, what I did, and one word for how it started. The third column is the one that taught me everything, because the word is almost never \"decided\".",
    "vocab": [
     {
-     "word": "catalog",
-     "mark": "catalog",
-     "ipa": "/ˈkætəlɒɡ/",
-     "def": "a complete list of things, usually in order",
-     "audio": "c1-d329-w-catalogue-us.mp3"
+     "word": "cue",
+     "mark": "cue",
+     "ipa": "/kjuː/",
+     "def": "something that makes you start an action without deciding",
+     "audio": "c1-d329-w-cue-rw23-us.mp3"
     },
     {
-     "word": "confess",
-     "mark": "confess",
-     "ipa": "/kənˈfes/",
-     "def": "to admit something you feel bad about",
-     "audio": "c1-d329-w-confess-us.mp3"
+     "word": "trigger",
+     "mark": "trigger",
+     "ipa": "/ˈtrɪɡər/",
+     "def": "the thing that sets something off",
+     "audio": "c1-d329-w-trigger-rw23-us.mp3"
     },
     {
-     "word": "candid",
-     "mark": "candid",
-     "ipa": "/ˈkændɪd/",
-     "def": "honest and direct, even about difficult things",
-     "audio": "c1-d329-w-candid-us.mp3"
+     "word": "notebook",
+     "mark": "notebook",
+     "ipa": "/ˈnoʊtbʊk/",
+     "def": "a small book for writing notes",
+     "audio": "c1-d329-w-notebook-rw23-us.mp3"
     },
     {
-     "word": "indulgence",
-     "mark": "indulgence",
-     "ipa": "/ɪnˈdʌldʒəns/",
-     "def": "something you allow yourself for pleasure",
-     "audio": "c1-d329-w-indulgence-us.mp3"
+     "word": "swap",
+     "mark": "swap",
+     "ipa": "/swɑːp/",
+     "def": "to exchange one thing for another",
+     "audio": "c1-d329-w-swap-rw23-us.mp3"
     },
     {
-     "word": "reckoning",
-     "mark": "reckoning",
-     "ipa": "/ˈrekənɪŋ/",
-     "def": "the moment when you count up and face the truth",
-     "audio": "c1-d329-w-reckoning-us.mp3"
+     "word": "streak",
+     "mark": "streak",
+     "ipa": "/striːk/",
+     "def": "a run of days when you have kept doing something",
+     "audio": "c1-d329-w-streak-rw23-us.mp3"
     },
     {
-     "word": "self-deception",
-     "mark": "self-deception",
-     "ipa": "/ˌself dɪˈsepʃn/",
-     "def": "lying to yourself about your own behavior",
-     "audio": "c1-d329-w-self-deception-us.mp3"
+     "word": "notification",
+     "mark": "notification",
+     "ipa": "/ˌnoʊtɪfɪˈkeɪʃn/",
+     "def": "a message a phone or app sends you",
+     "audio": "c1-d329-w-notification-rw23-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "How long did the exercise take each day?",
+     "q": "How long did the writing take each day?",
      "options": [
+      "Eleven minutes",
       "Five minutes",
-      "About forty minutes",
       "An hour",
-      "Ten minutes"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "How many of the nineteen morning actions would he defend?",
-     "options": [
-      "Maybe six",
-      "All of them",
-      "Nineteen",
-      "None"
+      "Two minutes"
      ],
      "answer": 0
     },
     {
-     "q": "What did the phone in the morning actually do for him?",
+     "q": "What did the list turn out to be?",
      "options": [
-      "It woke him up",
-      "It saved him time",
-      "It helped him plan the day",
-      "It stopped him being alone with a mind that starts badly"
+      "A list of cues, not bad habits",
+      "A list of bad habits",
+      "A list of goals",
+      "A work plan"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "What change did he make?",
+     "q": "What was the third change?",
      "options": [
-      "He gave up coffee",
-      "He woke up an hour later",
-      "He moved the phone to the counter until the coffee was finished",
-      "He deleted the apps"
+      "Moving the checking to ten at the desk",
+      "Removing the phone completely",
+      "Walking before coffee",
+      "Reading a book"
      ],
-     "answer": 2
+     "answer": 0
     },
     {
-     "q": "In the story, why does he call it \"self-deception\" to think only productive habits are worth keeping?",
+     "q": "How many mornings had the streak reached?",
      "options": [
-      "Because productive habits are impossible",
-      "Because the minute at the window is worth keeping though it produces nothing",
-      "Because he never keeps any habit",
-      "Because the list was written in November"
+      "Forty-one",
+      "Nineteen",
+      "Four",
+      "Nine"
      ],
-     "answer": 1
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"cue\"?",
+     "options": [
+      "Something that makes you act without deciding",
+      "A reward after a habit",
+      "A written plan",
+      "A phone alarm"
+     ],
+     "answer": 0
     }
    ],
-   "words": 650
+   "words": 658
   },
   {
    "id": "c1-d330",
@@ -33159,111 +33159,111 @@
    "id": "c1-d343",
    "day": 343,
    "level": "C1",
-   "audience": "متقدم",
+   "audience": "متقدم جدًا",
    "theme": "مكان جديد",
    "theme_key": "settling",
-   "title": "The Price of Being Foreign",
-   "titleAr": "تمن إنك أجنبي",
-   "canDo": "تحلل تمن إنك أجنبي.",
-   "audio": "c1-d343-story.mp3",
-   "passage": "The first price is money and it is the easiest to name. The rent is higher because I had no history, the deposit was three months because I had no guarantor, the bank charged me for an account that a citizen gets free. I paid all of it and I have never once complained, because complaining about the price of being allowed in is not a thing a guest can do.\n\nThe second price is time, and it is not the time in queues. It is the time you spend being *articulate* about yourself in a language that does not flatter you. A man who can explain his own situation well in his own language sounds clever; the same man in his second language sounds simple, and after a few years of sounding simple he begins to believe it.\n\nThe third price is harder to describe and I have watched it break people who could afford the other two. It is the constant small *prejudice* of being assumed to be less: the doctor who speaks slowly to you, the official who explains the form twice, the colleague who is surprised when you make a joke. None of it is *insult* exactly. It is a thousand small corrections to your own estimate of yourself.\n\nWhat helps, and I say this with no pleasure, is status. When I became the man with the good job and the correct car, the *disdain* in the room changed temperature. The same people who had spoken slowly began to ask my opinion. I had not changed. The category I had been put in had changed, and I have never trusted a warm welcome since.\n\nThere is a *blunt* version of this that the honest migrants tell each other and never say publicly: you are tolerated in proportion to what you add. The country is not cruel and it is not generous. It is doing arithmetic, in the way that countries do, and the arithmetic has a place for a man who pays tax and a smaller place for a man who might need something.\n\nThe strangest cost is the one your children pay. My daughter is from here in every way that matters and she will be asked, at some point, where she is really from, and the question will be asked by somebody who means it kindly. I have started to prepare an answer for her and I keep failing, because the honest answer is long and a nine-year-old should not have to give a long answer to a friendly question.\n\nI do not regret coming. That is not the point of any of this. The point is that the ledger has two columns and the second one is never shown to you when you sign, and *sneering* at the people who stayed home, as some of us do, is a way of not looking at it.\n\nI pay the price every month, in small instalments, and I have decided that this is not a tragedy but a subscription. What I will not do is pretend it is free, because the pretending is how the price gets passed on to the next man who arrives with a suitcase and a good degree.\n\nThere is one more price and it is the silliest and the most persistent. You become a representative. Any opinion you have about the country you came from will be treated as evidence, and any opinion you have about this one will be treated as ingratitude. I have learned to say almost nothing at dinner tables, which is a strange skill for a man who talks for a living, and I have learned it well enough that people now describe me as a good listener.",
+   "title": "The Folder on the Table",
+   "titleAr": "الفايل اللي على الترابيزة",
+   "canDo": "تجهز ورق يجاوب على خوف صاحب الشقة وتقدر تأجر وإنت غريب.",
+   "audio": "c1-d343-story-rw23-us.mp3",
+   "passage": "When I rented my first apartment in this city, the agent asked for six months of rent in advance and a *reference letter* from my employer, and I had neither, because I had been in the country for eleven days.\n\nI offered three months and my passport. He said the owner would not accept a foreigner without a *guarantor*, and I said I did not know anybody, and he said, in a tone that was not unkind, that this was exactly the problem.\n\nWhat I did next is the only useful thing I know about being foreign in a rental market. I asked him what the owner was actually afraid of. He blinked, and then he answered honestly: the owner was afraid I would leave in the night with the furniture, or stop paying and be impossible to find. Neither fear was about my nationality. Both were about traceability.\n\nSo I built the trace. I opened a local bank account and printed three months of statements, which took eleven weeks and a residency card. I got my employer to write the *reference letter* with my salary and my contract end date on it. I registered my address with the municipality, which is a form and a stamp and a morning. And I offered to pay the deposit into an account in the owner's name with a clause in the contract saying what would make it returnable.\n\nThe agent read the clause twice and then said something I have thought about for years. He said, \"You are more paperwork than my local customers.\"\n\nI got the apartment, at three months' deposit and no guarantor, and the owner turned out to be a retired teacher who had been burned once by a tenant who left in the night. He did not care where I was from. He cared that he could find me.\n\nI also learned to bring the folder to the second meeting and not the first. The first visit is for looking at the flat and asking what the owner is afraid of. The second visit is for answering it, and arriving with the answer already printed says more than any sentence you could say out loud, because it says you expected to be asked.\n\nThe *proof of income* mattered more than the passport. The *residence permit* mattered more than my degree. The deposit clause mattered more than my promises.\n\nI have helped four friends since, all foreign, all refused at first, and one of them got his flat in nine days once he stopped arguing about fairness and started photocopying. Another did everything right and still waited three months, because the owner was selling the building, and no folder answers that. It is worth saying that the method is not a guarantee. It is a way of being refused for the real reason instead of the stated one, and the real reason can sometimes be fixed. And the advice is the same every time. Ask what the owner is afraid of. Build the paper that answers that fear. Bring it in a folder, in order, with copies, and put the folder on the table before you speak. It is not dignity and it is not humiliation; it is a *credit check* made of paper, for people who have no *rental history* in this country to check.\n\nWhat not to do is offer more money. My friend Tarek offered eight months in advance and was refused faster than I was, because a large sum from a stranger looks less like security and more like a problem. The owner does not want your cash. He wants to know where you will be in June.\n\nThe first apartment was small and expensive and I was grateful for it. The second one, four years later, took one meeting and no folder, because by then I had the only document that nobody can print: a landlord who answered the phone.",
    "vocab": [
     {
-     "word": "articulate",
-     "mark": "articulate",
-     "ipa": "/ɑːˈtɪkjələt/",
-     "def": "able to express ideas clearly in words",
-     "audio": "c1-d343-w-articulate.mp3"
+     "word": "reference letter",
+     "mark": "reference letter",
+     "ipa": "/ˈrefrəns ˈletər/",
+     "def": "a letter from your employer about you",
+     "audio": "c1-d343-w-reference-letter-rw23-us.mp3"
     },
     {
-     "word": "prejudice",
-     "mark": "prejudice",
-     "ipa": "/ˈpredʒudɪs/",
-     "def": "an unfair opinion formed without knowledge",
-     "audio": "c1-d343-w-prejudice.mp3"
+     "word": "guarantor",
+     "mark": "guarantor",
+     "ipa": "/ˌɡerənˈtɔːr/",
+     "def": "a person who promises to pay if you cannot",
+     "audio": "c1-d343-w-guarantor-rw23-us.mp3"
     },
     {
-     "word": "insult",
-     "mark": "insult",
-     "ipa": "/ˈɪnsʌlt/",
-     "def": "a remark or action that offends someone",
-     "audio": "c1-d343-w-insult.mp3"
+     "word": "proof of income",
+     "mark": "proof of income",
+     "ipa": "/pruːf əv ˈɪnkʌm/",
+     "def": "documents showing what you earn",
+     "audio": "c1-d343-w-proof-of-income-rw23-us.mp3"
     },
     {
-     "word": "disdain",
-     "mark": "disdain",
-     "ipa": "/dɪsˈdeɪn/",
-     "def": "a feeling that someone deserves no respect",
-     "audio": "c1-d343-w-disdain.mp3"
+     "word": "residence permit",
+     "mark": "residence permit",
+     "ipa": "/ˈrezɪdəns pərˈmɪt/",
+     "def": "official permission to live in a country",
+     "audio": "c1-d343-w-residence-permit-rw23-us.mp3"
     },
     {
-     "word": "blunt",
-     "mark": "blunt",
-     "ipa": "/blʌnt/",
-     "def": "saying something directly, without softening it",
-     "audio": "c1-d343-w-blunt.mp3"
+     "word": "credit check",
+     "mark": "credit check",
+     "ipa": "/ˈkredɪt tʃek/",
+     "def": "a check of whether you pay your bills",
+     "audio": "c1-d343-w-credit-check-rw23-us.mp3"
     },
     {
-     "word": "sneer",
-     "mark": "sneering",
-     "ipa": "/snɪə/",
-     "def": "to speak or smile in a way that shows contempt",
-     "audio": "c1-d343-w-sneer.mp3"
+     "word": "rental history",
+     "mark": "rental history",
+     "ipa": "/ˈrentl ˈhɪstri/",
+     "def": "the record of places you have rented before",
+     "audio": "c1-d343-w-rental-history-rw23-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "Why was the deposit three months?",
+     "q": "What did the agent ask for at first?",
      "options": [
-      "He had a pet",
-      "He was a student",
-      "He paid in cash",
-      "He had no guarantor"
-     ],
-     "answer": 3
-    },
-    {
-     "q": "What is the second price?",
-     "options": [
-      "The time spent in queues",
-      "The cost of the visa",
-      "The time spent sounding simple in a second language",
-      "The cost of school fees"
-     ],
-     "answer": 2
-    },
-    {
-     "q": "What changed when he became the man with the good job and car?",
-     "options": [
-      "His own personality",
-      "The temperature of the disdain in the room",
-      "The rent",
-      "His language ability"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "What does the writer say a country is doing when it decides who is tolerated?",
-     "options": [
-      "Arithmetic",
-      "Politics",
-      "Charity",
-      "Tradition"
+      "Six months of rent and a reference letter",
+      "One month of rent",
+      "A guarantor only",
+      "Nothing"
      ],
      "answer": 0
     },
     {
-     "q": "In the story, what does he mean by calling the price a \"subscription\"?",
+     "q": "What was the owner actually afraid of?",
      "options": [
-      "A one-off fee paid on arrival",
-      "A service the state provides",
-      "A gift to his children",
-      "Something he pays in small amounts every month and cannot cancel"
+      "That he could not be found if something went wrong",
+      "That he was foreign",
+      "That he had no furniture",
+      "That he would cook in the flat"
      ],
-     "answer": 3
+     "answer": 0
+    },
+    {
+     "q": "What did the writer offer instead of a guarantor?",
+     "options": [
+      "A deposit clause and a paper trail",
+      "A higher rent",
+      "A second passport",
+      "A friend's phone number"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the agent say about him?",
+     "options": [
+      "That he was more paperwork than local customers",
+      "That he should try another city",
+      "That he spoke well",
+      "That he was lucky"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"guarantor\"?",
+     "options": [
+      "A person who promises to pay if you cannot",
+      "A letter from your employer",
+      "A bank statement",
+      "A kind of deposit"
+     ],
+     "answer": 0
     }
    ],
-   "words": 622
+   "words": 656
   },
   {
    "id": "c1-d344",
@@ -35254,50 +35254,50 @@
    "title": "The Week That Runs Out on Thursday",
    "titleAr": "الأسبوع اللي بيخلص يوم الخميس",
    "canDo": "تخطط أسبوع أكل بميزانية محددة وتشتري بالكيلو وتستخدم البواقي بدل ما ترميها.",
-   "audio": "c1-d358-story-rw22-us.mp3",
-   "passage": "Umm Ayman's money runs out on a Thursday. Not every week, and not dramatically, but often enough that her nine-year-old has learned to ask for things on a Friday and not before. Her husband brings home about nine thousand pounds a month, the rent takes three, the school fees take one and a half, and the rest has to feed five people for thirty days.\n\nSalma, who works at a food bank two streets away, sat with her in February and asked a question that Umm Ayman found slightly insulting. \"What did you cook last week?\"\n\n\"Rice, chicken, rice, potatoes, rice.\" She said it the way people say a password.\n\n\"And how much chicken?\"\n\n\"A kilo. Maybe a kilo and a half.\"\n\nSalma did not tell her she was doing it wrong. She asked for the receipts, and the two of them wrote a *menu plan* on the back of an envelope: seven dinners, each one costed. The chicken went from one and a half kilos to one kilo, and the difference was made up with lentils, which cost a fifth as much and which the children had been eating happily for years without knowing they were poor.\n\nThe second thing they did was look at the *unit price*. The small packet of rice was cheaper on the shelf and twice as expensive per kilo, and Umm Ayman had been buying it for four years because the number at the top was the one she could afford that day. Once a month, on the day the money came in, she started buying the ten-kilo sack and carrying it home in a taxi that cost fifteen pounds.\n\nThe third thing was *leftovers*. Friday's rice became Saturday's lunch, fried with an onion, and nobody complained, because it was the meal they already liked. \"You are not saving money,\" Salma told her. \"You are stopping the money you spent from being thrown away.\"\n\nThe first week was a failure. She bought the sack and then had no money for the taxi, so she carried it in two plastic bags and arrived with her arms shaking, and on Wednesday the children refused the lentils, so she cooked the rice they wanted and the plan lasted four days. Salma did not scold her. She crossed out two dinners and wrote in the ones the children would actually eat, and the second week worked better than the first because it was built out of what the family already did.\n\nHer neighbor, who had been watching the taxi and the sack with interest, asked her in May what she was doing. Umm Ayman did not explain it well, so she lent her the envelope for a week.\n\nBy April the *food parcel* was not needed. Umm Ayman still goes to the food bank, but she goes on Saturdays to help, and she brings her envelope, and she shows the newer women the seven dinners with the prices beside them.\n\nThe *nutrition* on the table improved without anybody counting anything: more lentils, less oil, fruit bought on the day it was cheap rather than in a bag from the corner. The *calorie* counting that Salma's manager wanted never happened. It was too much for a kitchen with one pot. What happened instead was a woman who could say, on a Wednesday, exactly what she was cooking until Friday, what it had cost her, and why the small packet is the expensive one.\n\nThe whole plan cost her nothing and saved her about six hundred pounds a month, which is not a fortune and is exactly the amount that used to be missing on a Thursday.\n\nHer husband asked her once, half joking, whether Salma had given her money. \"No,\" she said. \"She gave me a piece of paper and she made me write on it.\" ",
+   "audio": "c1-d358-story-rw23-us.mp3",
+   "passage": "Umm Ayman's money runs out on a Thursday. Not every week, and not dramatically, but often enough that her nine-year-old has learned to ask for things on a Friday and not before. Her husband brings home about nine thousand pounds a month, the rent takes three, the school fees take one and a half, and the rest has to feed five people for thirty days.\n\nSalma, who works at a food bank two streets away, sat with her in February and asked a question that Umm Ayman found slightly insulting. \"What did you cook last week?\"\n\n\"Rice, chicken, rice, potatoes, rice.\" She said it the way people say a password.\n\n\"And how much chicken?\"\n\n\"A kilo. Maybe a kilo and a half.\"\n\nSalma did not tell her she was doing it wrong. She asked for the receipts, and the two of them wrote a *menu plan* on the back of an envelope: seven dinners, each one costed. The chicken went from one and a half kilos to one kilo, and the difference was made up with lentils, which cost a fifth as much and which the children had been eating happily for years without knowing they were poor.\n\nThe second thing they did was look at the *unit price*. The small packet of rice was cheaper on the shelf and twice as expensive per kilo, and Umm Ayman had been buying it for four years because the number at the top was the one she could afford that day. Once a month, on the day the money came in, she started buying the ten-kilo sack and carrying it home in a taxi that cost fifteen pounds.\n\nThe third thing was *leftovers*. Friday's rice became Saturday's lunch, fried with an onion, and nobody complained, because it was the meal they already liked. \"You are not saving money,\" Salma told her. \"You are stopping the money you spent from being thrown away.\"\n\nThe first week was a failure. She bought the sack and then had no money for the taxi, so she carried it in two plastic bags and arrived with her arms aching, and on Wednesday the children refused the lentils, so she cooked the rice they wanted and the plan lasted four days. Salma did not scold her. She crossed out two dinners and wrote in the ones the children would actually eat, and the second week worked better than the first because it was built out of what the family already did.\n\nHer neighbor, who had been watching the taxi and the sack with interest, asked her in March what she was doing. Umm Ayman did not explain it well, so she lent her the envelope for a week.\n\nBy April the *food parcel* was not needed. Umm Ayman still goes to the food bank, but she goes on Saturdays to help, and she brings her envelope, and she shows the newer women the seven dinners with the prices beside them.\n\nThe *nutrition* on the table improved without anybody counting anything: more lentils, less oil, fruit bought on the day it was cheap rather than in a bag from the corner. The *calorie* counting that Salma's manager wanted never happened. It was too much for a kitchen with one pot. What happened instead was a woman who could say, on a Wednesday, exactly what she was cooking until Friday, what it had cost her, and why the small packet is the expensive one.\n\nThe whole plan cost her nothing and saved her about six hundred pounds a month, which is not a fortune and is exactly the amount that used to be missing on a Thursday.\n\nHer husband asked her once, half joking, whether Salma had given her money. \"No,\" she said. \"She gave me a piece of paper and she made me write on it.\" ",
    "vocab": [
     {
      "word": "menu plan",
      "mark": "menu plan",
      "ipa": "/ˈmenjuː plæn/",
      "def": "a list of meals for the week, decided in advance",
-     "audio": "c1-d358-w-menu-plan-rw22-us.mp3"
+     "audio": "c1-d358-w-menu-plan-rw23-us.mp3"
     },
     {
      "word": "unit price",
      "mark": "unit price",
      "ipa": "/ˈjuːnɪt praɪs/",
      "def": "the price for one kilo or one liter, not for the packet",
-     "audio": "c1-d358-w-unit-price-rw22-us.mp3"
+     "audio": "c1-d358-w-unit-price-rw23-us.mp3"
     },
     {
      "word": "leftovers",
      "mark": "leftovers",
      "ipa": "/ˈleftoʊvərz/",
      "def": "food cooked earlier and eaten later",
-     "audio": "c1-d358-w-leftovers-rw22-us.mp3"
+     "audio": "c1-d358-w-leftovers-rw23-us.mp3"
     },
     {
      "word": "food parcel",
      "mark": "food parcel",
      "ipa": "/fuːd ˈpɑːrsl/",
      "def": "a box of basic food given to a family that needs it",
-     "audio": "c1-d358-w-food-parcel-rw22-us.mp3"
+     "audio": "c1-d358-w-food-parcel-rw23-us.mp3"
     },
     {
      "word": "calorie",
      "mark": "calorie",
      "ipa": "/ˈkæləri/",
      "def": "a unit for measuring the energy in food",
-     "audio": "c1-d358-w-calorie-rw22-us.mp3"
+     "audio": "c1-d358-w-calorie-rw23-us.mp3"
     },
     {
      "word": "nutrition",
      "mark": "nutrition",
      "ipa": "/nuˈtrɪʃn/",
      "def": "the part of food that keeps the body healthy",
-     "audio": "c1-d358-w-nutrition-rw22-us.mp3"
+     "audio": "c1-d358-w-nutrition-rw23-us.mp3"
     }
    ],
    "quiz": [
@@ -35585,7 +35585,7 @@
    "titleAr": "السلة اللي بتشيلها",
    "canDo": "تقارن أسعار السوبرماركت بالكيلو والماركة وتحمي ميزانيتك الثابتة من الزيادات.",
    "audio": "c1-d361-story-rw22-us.mp3",
-   "passage": "Umm Sabah is sixty-eight, she lives on a *fixed income* that arrives on the fifth of the month, and she has shopped in the same supermarket for nineteen years. In the last two years the *cost of living* has gone up in a way she can feel in her knees but cannot prove with a number, and the government's number and her number are not the same number.\n\nHer granddaughter Dina, who studies accounting, offered to help, and Umm Sabah agreed in the way people agree to a lecture from a child: politely, and without intending to change anything.\n\nDina did not argue. She took the receipts for one month and built a table on her phone. Twenty-two items. For each one: what her grandmother paid, what the *store brand* cost, and what the same thing cost per kilo.\n\nThe table found three things in ten minutes. The tea she had bought for years had gone from 180 grams to 160 at the same price, which is a *price rise* that never appears on a label. The yogurt she bought in single cups cost twice as much per kilo as the large tub, and she was buying seven cups a week. And the frozen vegetables, which she had always considered an extravagance, were cheaper per kilo than the fresh ones in February and just as good in a stew.\n\n\"I am not poor,\" Umm Sabah said, which was true, and also not the point.\n\nThey changed three things and left nineteen alone, because Dina had understood something her teachers had not taught her: a woman of sixty-eight does not want a new life, she wants the same life to cost less. The tea stayed, in the larger box. The yogurt moved to a tub. The frozen vegetables came in, and the fresh ones stayed for Fridays.\n\nDina made one mistake, and it is worth recording. She bought the cheapest *store brand* of the olive oil her grandmother used for everything, and Umm Sabah cooked with it once, said nothing, and ate very little that week. The oil went back and the price went up by forty pounds a month, and Dina wrote in her table, in a column of her own invention, \"do not touch.\" Three items went into that column, and the saving was smaller and the plan survived.\n\nThe table also showed her something she had not asked about: the same basket, item for item, cost 1,900 pounds more than it had two years earlier, and that number was not an average, it was hers.\n\nHer neighbor across the hall keeps receipts now as well, and the two women compare them on Fridays, and neither of them calls it economics.\n\nAt the end of the month Umm Sabah had spent 340 pounds less and eaten the same food. She put the difference in a *savings account* that had been open and empty since 2019, and by the summer it held three months of her *benefit*, which is the first time in her life she has had three months of anything.\n\nShe still goes to the *food bank* on the first Saturday, not to collect but to sort, and she tells the younger women one sentence that Dina wrote down for her: \"Do not look at the price. Look at what the price buys.\"\n\nShe also keeps the receipts now, in an envelope, in date order, and she checks the weight on the packet before she puts it in the basket. She says the packet is where they hide it. Dina has stopped explaining compound interest to her and has started asking, every Friday, what the receipts said, which is the education that worked. ",
+   "passage": "Umm Sabah is sixty-eight, she lives on a *fixed income* that arrives on the fifth of the month, and she has shopped in the same supermarket for nineteen years. In the last two years the *cost of living* has gone up in a way she can feel in her knees but cannot prove with a number, and the government's number and her number are not the same number.\n\nHer granddaughter Dina, who studies accounting, offered to help, and Umm Sabah agreed in the way people agree to a lecture from a child: politely, and without intending to change anything.\n\nDina did not argue. She took the receipts for one month and built a table on her phone. Twenty-two items. For each one: what her grandmother paid, what the *store brand* cost, and what the same thing cost per kilo.\n\nThe table found three things in ten minutes. The tea she had bought for years had gone from 180 grams to 160 at the same price, which is a price rise that never appears on a label. The yogurt she bought in single cups cost twice as much per kilo as the large tub, and she was buying seven cups a week. And the frozen vegetables, which she had always considered an extravagance, were cheaper per kilo than the fresh ones in February and just as good in a stew.\n\n\"I am not poor,\" Umm Sabah said, which was true, and also not the point.\n\nThey changed three things and left nineteen alone, because Dina had understood something her teachers had not taught her: a woman of sixty-eight does not want a new life, she wants the same life to cost less. The tea stayed, in the larger box. The yogurt moved to a tub. The frozen vegetables came in, and the fresh ones stayed for Fridays.\n\nDina made one mistake, and it is worth recording. She bought the cheapest *store brand* of the olive oil her grandmother used for everything, and Umm Sabah cooked with it once, said nothing, and ate very little that week. The oil went back and the price went up by forty pounds a month, and Dina wrote in her table, in a column of her own invention, \"do not touch.\" Three items went into that column, and the saving was smaller and the plan survived.\n\nThe table also showed her something she had not asked about: the same basket, item for item, cost 1,900 pounds more than it had two years earlier, and that number was not an average, it was hers.\n\nHer neighbor across the hall keeps receipts now as well, and the two women compare them on Fridays, and neither of them calls it economics.\n\nAt the end of the month Umm Sabah had spent 340 pounds less and eaten the same food. She put the difference in a *savings account* that had been open and empty since 2019, and by the summer it held three months of her *benefit*, which is the first time in her life she has had three months of anything.\n\nShe still goes to the *food bank* on the first Saturday, not to collect but to sort, and she tells the younger women one sentence that Dina wrote down for her: \"Do not look at the price. Look at what the price buys.\"\n\nShe also keeps the receipts now, in an envelope, in date order, and she checks the weight on the packet before she puts it in the basket. She says the packet is where they hide it. Dina has stopped explaining compound interest to her and has started asking, every Friday, what the receipts said, which is the education that worked. ",
    "vocab": [
     {
      "word": "fixed income",
