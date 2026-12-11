@@ -48,7 +48,8 @@
   "batch-37-b2-d277-281",
   "batch-106-c1-d346-350",
   "batch-107-c1-d351-356",
-  "batch-108-c1-d357-361"
+  "batch-108-c1-d357-361",
+  "batch-38-b2-d282-286"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -35672,6 +35673,556 @@
     }
    ],
    "words": 657
+  },
+  {
+   "id": "b2-d282",
+   "day": 282,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "A Sea Between Two Lives",
+   "titleAr": "بحر بين حياتين",
+   "canDo": "تتكلم عن بحر بين حياتين.",
+   "audio": "b2-d282-story.mp3",
+   "passage": "My uncle *emigrated* in 1989, and for thirty years the sea between us was not a metaphor. It was a distance you could measure, and he measured it every time somebody in the family got married or died.\n\nHe was not a rich man and he was not a refugee. He was a *migrant* of the ordinary kind, the kind that does not appear in films: a man with a trade, a brother already there, and a calculation about what his children would be able to do in twenty years. He did the calculation in a kitchen, with a pencil, and he was right about most of it.\n\nThe *horizon* from the *shore* of his new country is not the same horizon. That sounds like a small thing and it is not. He told me once that it took him four years to stop feeling that he was on the wrong side of the water, and that the feeling left him suddenly, on an ordinary Tuesday, and he never worked out why.\n\nThe *current* is the part nobody explains to people who are planning to leave. A country pulls at you. It pulls with a language you speak badly, with a bureaucracy that treats you as a file, with a job that is below your training, and with a small daily tiredness that has no name. Most people survive it. Some are pulled under, and the ones who are pulled under rarely write home about it.\n\nHe sent *postcards* for the first five years, and then he stopped, and the stopping was not a loss of love. It was that his life there had become ordinary enough to be boring, and you do not send a postcard about a boring Tuesday. The postcards had been a way of saying: I am still the person who left. When he stopped, he was saying something harder and better: I am now the person who stayed.\n\nThere is one more thing, and it is the thing I would tell anybody thinking of going. The people who do well are not the bravest or the cleverest. They are the ones who can bear to be a beginner in public for two years: to speak badly, to be corrected, to ask a question that a child could answer. My uncle could bear it. He told me it was the only skill that mattered, and he said it in the tone of a man describing a tool, not a virtue.\n\nI have crossed that sea eleven times and I still feel the pull on the way out. What I have learned is that the sea is not between two lives. It is the place where the second one starts, and you cannot see the other side from the middle, and nobody who has not been in the middle can tell you what it looks like.",
+   "vocab": [
+    {
+     "word": "emigrated",
+     "mark": "emigrated",
+     "ipa": "/ˈemɪɡreɪtɪd/",
+     "def": "left your country to live in another one",
+     "audio": "b2-d282-w-emigrated.mp3"
+    },
+    {
+     "word": "migrant",
+     "mark": "migrant",
+     "ipa": "/ˈmaɪɡrənt/",
+     "def": "a person who moves to another country to live or work",
+     "audio": "b2-d282-w-migrant.mp3"
+    },
+    {
+     "word": "horizon",
+     "mark": "horizon",
+     "ipa": "/həˈraɪzn/",
+     "def": "the line where the sky seems to meet the sea",
+     "audio": "b2-d282-w-horizon.mp3"
+    },
+    {
+     "word": "shore",
+     "mark": "shore",
+     "ipa": "/ʃɔː(r)/",
+     "def": "the land along the edge of the sea",
+     "audio": "b2-d282-w-shore.mp3"
+    },
+    {
+     "word": "current",
+     "mark": "current",
+     "ipa": "/ˈkʌrənt/",
+     "def": "a flow of water in one direction",
+     "audio": "b2-d282-w-current.mp3"
+    },
+    {
+     "word": "postcards",
+     "mark": "postcards",
+     "ipa": "/ˈpəʊstkɑːdz/",
+     "def": "cards with a picture, sent by post",
+     "audio": "b2-d282-w-postcards.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When did the uncle emigrate?",
+     "options": [
+      "1998",
+      "1979",
+      "1989",
+      "2001"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How long did it take him to stop feeling on the wrong side?",
+     "options": [
+      "Four months",
+      "Four years",
+      "Ten years",
+      "Two weeks"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the writer call the pull of a new country?",
+     "options": [
+      "The current",
+      "The horizon",
+      "The shore",
+      "The postcard"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why did the uncle stop sending postcards?",
+     "options": [
+      "He lost the address",
+      "Postage was expensive",
+      "He moved again",
+      "His life there had become ordinary"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"migrant\" mean?",
+     "options": [
+      "A person on holiday",
+      "A person who returns home",
+      "A person who moves to another country to live or work",
+      "A sailor"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 478
+  },
+  {
+   "id": "b2-d283",
+   "day": 283,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Train That Stopped for an Hour",
+   "titleAr": "القطر اللي وقف ساعة",
+   "canDo": "تحكي قطر وقف ساعة وليه.",
+   "audio": "b2-d283-story.mp3",
+   "passage": "The train stopped between two stations and stayed stopped, and after twenty minutes the *cramped* carriage stopped pretending it was a normal journey.\n\nBefore that, everybody had been doing what people do: reading, sleeping, eating something out of a bag. After that, strangers began to talk. A man in the corner said the *engine* had failed. A woman said it was the *tracks* and she knew because her brother worked on them. A third man, who turned out to be right, said there was a problem in the *tunnel* ahead and we would be there for an hour, and he said it in the tone of a man who has been in this exact situation before and has made his peace with it.\n\nThe *punctuality* of trains is a strange measure of a country. Ours was not good, and everybody knew it, and nobody expected otherwise, and the expectation had shaped the whole carriage. There was no anger. There was a kind of collective shrug, and then a redistribution of food.\n\nThat is what I remember. A woman with a *shabby* plastic bag produced four oranges and gave them away. A student lent his charger to a man he had never met. Somebody's grandmother was telephoned, in front of everybody, and told that the train was late, and the whole carriage listened to one side of the conversation and laughed at the correct moments.\n\nAn hour is not a long time. It is long enough for a carriage to become a room, and for the room to have a mood, and for the mood to end when the train moves. When we started again, everybody went back to their seats and their phones, and by the next station we were strangers again, and nobody said goodbye, and I have thought about that hour more often than I have thought about the destination.\n\nI have been on a train that stopped for eight hours, and that is a different animal. Eight hours is long enough for the carriage to organise itself: somebody becomes the one who finds out information, somebody becomes the one who shares food, and one man becomes the one everybody is slightly tired of. By the fourth hour there were rules, and nobody had written them, and the rules held. An hour gives you a pleasant memory. Eight hours gives you a small society with a leader you did not choose.\n\nThe thing about a delay is that it takes away the only thing everybody in the carriage had in common, which was the plan. What replaces it is not better and not worse. It is just what people are like when the plan is gone, and it turns out that most of them are all right.",
+   "vocab": [
+    {
+     "word": "cramped",
+     "mark": "cramped",
+     "ipa": "/kræmpt/",
+     "def": "too small and crowded",
+     "audio": "b2-d283-w-cramped.mp3"
+    },
+    {
+     "word": "engine",
+     "mark": "engine",
+     "ipa": "/ˈendʒɪn/",
+     "def": "the machine that makes a train or car move",
+     "audio": "b2-d283-w-engine.mp3"
+    },
+    {
+     "word": "tracks",
+     "mark": "tracks",
+     "ipa": "/træks/",
+     "def": "the metal rails a train runs on",
+     "audio": "b2-d283-w-tracks.mp3"
+    },
+    {
+     "word": "tunnel",
+     "mark": "tunnel",
+     "ipa": "/ˈtʌnl/",
+     "def": "a passage dug under the ground",
+     "audio": "b2-d283-w-tunnel.mp3"
+    },
+    {
+     "word": "punctuality",
+     "mark": "punctuality",
+     "ipa": "/ˌpʌŋktʃuˈæləti/",
+     "def": "the habit of being on time",
+     "audio": "b2-d283-w-punctuality.mp3"
+    },
+    {
+     "word": "shabby",
+     "mark": "shabby",
+     "ipa": "/ˈʃæbi/",
+     "def": "old and worn out in appearance",
+     "audio": "b2-d283-w-shabby.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long did the train stay stopped?",
+     "options": [
+      "Twenty minutes",
+      "Ten minutes",
+      "Three hours",
+      "An hour"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the man who was right say the problem was?",
+     "options": [
+      "The engine",
+      "The tracks",
+      "Something in the tunnel",
+      "The weather"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the woman with the plastic bag do?",
+     "options": [
+      "Complained to the guard",
+      "Gave away four oranges",
+      "Telephoned her family",
+      "Fell asleep"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does a delay take away, according to the writer?",
+     "options": [
+      "The plan everybody had in common",
+      "The passengers' money",
+      "The seats",
+      "The food"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"cramped\" mean?",
+     "options": [
+      "Very clean",
+      "Very fast",
+      "Old and broken",
+      "Too small and crowded"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 459
+  },
+  {
+   "id": "b2-d284",
+   "day": 284,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "Passports and Promises",
+   "titleAr": "جوازات ووعود",
+   "canDo": "تناقش جواز السفر كوعد والتزام.",
+   "audio": "b2-d284-story.mp3",
+   "passage": "A passport is a small book that makes a very large claim: that a government knows who you are and will answer for you.\n\nThat is the whole of it, and it explains why the book matters so much and why people cry at airports. *citizenship* is not a document. It is a relationship with a state, and the document is the receipt. When the relationship is good, the book opens doors. When it is bad, the book is a piece of evidence that you belong to a place that is not doing well, and no amount of politeness at a counter changes that.\n\nI watched a man at a consulate explain his situation for forty minutes. He had a *document* problem, which meant that one paper said one thing and another paper said something else, and both papers were official. The woman behind the glass was patient. She was not unkind. She also could not do anything, because the rule she was applying was written by somebody who had never met him, and the rule did not have a category for his life.\n\nThe *oath* is the part people forget. Most countries ask you to swear something when you take *nationality*, and the words are usually about loyalty and about the law. It is a strange moment: you are promising something to a state that has spent five years treating you as a *sponsor*'s problem. Some people mean it completely. Some people say the words and mean only the passport. Both are understandable, and only one of them is what the ceremony is for.\n\nThere is a version of this where the book is a *bribe* and nothing else, and I have seen that too: a man with money who buys a second nationality the way another man buys a car, and never learns the language, and never votes, and tells you proudly that he has options. He does have options. He does not have a country, and he does not notice the difference, and I am not sure anybody could explain it to him.\n\nI keep my old passports, all of them, in a drawer. They are useless documents; some of them belong to a country that no longer exists in the form it did. I do not keep them for sentiment. I keep them because each one is a record of a year in which a government answered for me, and I find it useful to remember that this is a relationship and not an identity. An identity you can lose and still be yourself. A relationship can be ended by the other side, and that is a different kind of fear.\n\nThe promise runs both ways, and that is the sentence I would put on the first page if I were allowed. The state promises to answer for you. You promise to be somebody worth answering for. Most of us keep about seventy percent of that, on a good year, and the whole arrangement still holds, which is more than can be said for most promises.",
+   "vocab": [
+    {
+     "word": "citizenship",
+     "mark": "citizenship",
+     "ipa": "/ˈsɪtɪzənʃɪp/",
+     "def": "the legal position of being a member of a country",
+     "audio": "b2-d284-w-citizenship.mp3"
+    },
+    {
+     "word": "document",
+     "mark": "document",
+     "ipa": "/ˈdɒkjumənt/",
+     "def": "an official paper that gives information or proof",
+     "audio": "b2-d284-w-document.mp3"
+    },
+    {
+     "word": "oath",
+     "mark": "oath",
+     "ipa": "/əʊθ/",
+     "def": "a serious formal promise",
+     "audio": "b2-d284-w-oath.mp3"
+    },
+    {
+     "word": "nationality",
+     "mark": "nationality",
+     "ipa": "/ˌnæʃəˈnæləti/",
+     "def": "the country you legally belong to",
+     "audio": "b2-d284-w-nationality.mp3"
+    },
+    {
+     "word": "sponsor",
+     "mark": "sponsor",
+     "ipa": "/ˈspɒnsə(r)/",
+     "def": "a person who takes responsibility for another person",
+     "audio": "b2-d284-w-sponsor.mp3"
+    },
+    {
+     "word": "bribe",
+     "mark": "bribe",
+     "ipa": "/braɪb/",
+     "def": "money given to get something done dishonestly",
+     "audio": "b2-d284-w-bribe.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does a passport claim?",
+     "options": [
+      "That a government knows who you are",
+      "That you are rich",
+      "That you speak the language",
+      "That you have a job"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the writer call citizenship?",
+     "options": [
+      "A piece of paper",
+      "A kind of visa",
+      "A ceremony",
+      "A relationship with a state"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why could the woman at the consulate not help?",
+     "options": [
+      "She was unkind",
+      "She was busy",
+      "The rule had no category for his life",
+      "He had no money"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does the man with a bought nationality lack?",
+     "options": [
+      "Money",
+      "A country",
+      "Options",
+      "A passport"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is an \"oath\"?",
+     "options": [
+      "A serious formal promise",
+      "An official paper",
+      "A kind of passport",
+      "A tax"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 510
+  },
+  {
+   "id": "b2-d285",
+   "day": 285,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاستقرار",
+   "theme_key": "settling",
+   "title": "The Politics of Belonging",
+   "titleAr": "سياسة الانتماء",
+   "canDo": "تناقش سياسة الانتماء لمكان جديد.",
+   "audio": "b2-d285-story.mp3",
+   "passage": "Nobody votes on whether you belong. It is decided in about forty small interactions, and most of them are not about you at all.\n\nI moved into a building where the *council* of the neighbourhood was really three men who had known each other since school. They were not hostile. They were busy, and their busyness had a shape, and the shape did not include a new person. The first month I was *civility* itself and nothing happened. The second month I stopped being polite and started being useful, and the change was immediate and slightly humiliating: what they wanted was not a nice neighbour but a person who would carry a table.\n\n*acceptance* in a place is not a feeling that is given to you. It is a series of tasks. You are asked to do something small, you do it, and the asking is the whole ceremony. The people who wait to be welcomed are still waiting, and the people who complain that the place is closed are usually people who never carried a table.\n\nThere is *prejudice* in every neighbourhood, and pretending otherwise is a way of making it invisible. It is not always loud. It is the man who asks where you are really from, the shopkeeper who follows you one aisle, the *representative* on the committee who assumes you do not speak the language. You can fight each of these and lose a year, or you can win some of them with a *civic* act and a long memory, and neither route is fair.\n\nThere is a second test that nobody mentions, and it is the test of the second year. In the first year you are a new person and people make allowances. In the second year the allowances stop, and you are judged by the same standard as everybody else, and this is either the best news you have had or the worst. It depends on whether you spent the first year doing the chores or waiting to be loved.\n\nWhat changed for me was a broken lift and a woman on the fourth floor who could not walk down. I carried her shopping up twice a week for a month. Nobody thanked me formally. But the next time there was a meeting about the building, somebody knocked on my door and told me the time, and that knock was the whole of my *membership* in the place, and it had taken eleven months.\n\nI do not think this is beautiful. I think it is how small societies work: they test you with work, and they give you nothing until you have done some, and the test is the same one they apply to each other. The politics of belonging is not a debate. It is a list of chores, and the list is never written down, and everybody who belongs has already done it.",
+   "vocab": [
+    {
+     "word": "council",
+     "mark": "council",
+     "ipa": "/ˈkaʊnsl/",
+     "def": "a group chosen to manage local affairs",
+     "audio": "b2-d285-w-council.mp3"
+    },
+    {
+     "word": "civility",
+     "mark": "civility",
+     "ipa": "/səˈvɪləti/",
+     "def": "polite behaviour",
+     "audio": "b2-d285-w-civility.mp3"
+    },
+    {
+     "word": "acceptance",
+     "mark": "acceptance",
+     "ipa": "/əkˈseptəns/",
+     "def": "being received as part of a group",
+     "audio": "b2-d285-w-acceptance.mp3"
+    },
+    {
+     "word": "prejudice",
+     "mark": "prejudice",
+     "ipa": "/ˈpredʒudɪs/",
+     "def": "an unfair opinion formed without knowledge",
+     "audio": "b2-d285-w-prejudice.mp3"
+    },
+    {
+     "word": "representative",
+     "mark": "representative",
+     "ipa": "/ˌreprɪˈzentətɪv/",
+     "def": "a person chosen to speak for a group",
+     "audio": "b2-d285-w-representative.mp3"
+    },
+    {
+     "word": "civic",
+     "mark": "civic",
+     "ipa": "/ˈsɪvɪk/",
+     "def": "connected with the duties of living in a city",
+     "audio": "b2-d285-w-civic.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Who was really the neighbourhood council?",
+     "options": [
+      "The building owner",
+      "Three men who knew each other since school",
+      "The city government",
+      "The shopkeepers"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the neighbours actually want?",
+     "options": [
+      "Someone who would carry a table",
+      "Someone polite",
+      "Someone quiet",
+      "Someone rich"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How does the writer describe acceptance?",
+     "options": [
+      "A feeling that is given",
+      "A vote",
+      "A document",
+      "A series of tasks"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What changed things for the writer?",
+     "options": [
+      "Complaining to the council",
+      "Paying for the lift",
+      "Carrying shopping up for a neighbour",
+      "Learning the language"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"prejudice\" mean?",
+     "options": [
+      "A local rule",
+      "An unfair opinion formed without knowledge",
+      "A polite custom",
+      "A kind of committee"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 482
+  },
+  {
+   "id": "b2-d286",
+   "day": 286,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاستقرار",
+   "theme_key": "settling",
+   "title": "A Rented Life",
+   "titleAr": "حياة في شقة إيجار",
+   "canDo": "تتكلم عن حياة في شقة إيجار.",
+   "audio": "b2-d286-story.mp3",
+   "passage": "I rented for fourteen years, and in that time I hung three pictures, because you do not make holes in a wall that is not yours.\n\nA rented flat is a strange *compromise* with *permanence*. You live somewhere for years and you never fully arrive. You do not paint the bedroom the colour you want. You put your *keepsakes* in boxes because there is no shelf and you are not going to build one. You buy the cheapest furniture, and the cheapest furniture is always slightly wrong, and you live with the wrongness because in two years you might move.\n\nThe *ownership* question is not only about money. It is about who decides. In a rented flat, somebody else decides whether the kitchen is repaired this year, and that decision has nothing to do with your life. You learn to work around the broken drawer. You learn to say the flat is fine.\n\nThe *mortgage* is the other version, and it is not the paradise people pretend. A mortgage is thirty years of a bank in your decisions, and a person with a mortgage cannot take the job in another city without a conversation that lasts a month. What it buys is *permanence*, and permanence is worth a great deal to some people and very little to others, and the difference is not wisdom, it is temperament.\n\nA rented flat also teaches you a strange skill, which is how to be a guest in your own life. You ask permission to fix a tap. You do not complain about the noise from the flat above, because the landlord will decide the complaint is a sign that you are difficult. You keep the deposit in your head as a number, and the number changes the way you live: no candles, no nails, no dog. Fourteen years of that is not a tragedy. It is a habit, and habits are hard to see until you stop.\n\n*storage* is the small detail that reveals the whole thing. In fourteen years I moved five times, and every move taught me that I owned two categories of object: things I used and things I kept. The kept things filled more boxes every year and were opened less often, and one day I threw out eleven boxes and felt nothing, and I understood that they had not been keeping my memories. They had been keeping the possibility of a flat where all of it would fit.\n\nI own a flat now. It has a shelf I built myself, badly, and the bedroom is the colour I chose, and the drawer that is broken is broken because of me. I am not happier in any way I can measure. I am just finished with a question I used to ask myself every spring, and the silence where that question used to be is the thing I actually bought.",
+   "vocab": [
+    {
+     "word": "permanence",
+     "mark": "permanence",
+     "ipa": "/ˈpɜːmənəns/",
+     "def": "the state of lasting for a long time",
+     "audio": "b2-d286-w-permanence.mp3"
+    },
+    {
+     "word": "keepsakes",
+     "mark": "keepsakes",
+     "ipa": "/ˈkiːpseɪks/",
+     "def": "small objects kept to remember a time",
+     "audio": "b2-d286-w-keepsakes.mp3"
+    },
+    {
+     "word": "ownership",
+     "mark": "ownership",
+     "ipa": "/ˈəʊnəʃɪp/",
+     "def": "the state of legally having something",
+     "audio": "b2-d286-w-ownership.mp3"
+    },
+    {
+     "word": "mortgage",
+     "mark": "mortgage",
+     "ipa": "/ˈmɔːɡɪdʒ/",
+     "def": "a long loan used to buy a home",
+     "audio": "b2-d286-w-mortgage.mp3"
+    },
+    {
+     "word": "storage",
+     "mark": "storage",
+     "ipa": "/ˈstɔːrɪdʒ/",
+     "def": "the keeping of things in a place until needed",
+     "audio": "b2-d286-w-storage.mp3"
+    },
+    {
+     "word": "compromise",
+     "mark": "compromise",
+     "ipa": "/ˈkɒmprəmaɪz/",
+     "def": "an agreement where each side gives up something",
+     "audio": "b2-d286-w-compromise.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many pictures did the writer hang in fourteen years?",
+     "options": [
+      "Fourteen",
+      "One",
+      "Three",
+      "None"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why does he say he never fully arrived?",
+     "options": [
+      "He moved every year",
+      "He did not paint or make holes",
+      "He had no furniture",
+      "He shared the flat"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the writer say a mortgage really is?",
+     "options": [
+      "Thirty years of a bank in your decisions",
+      "A cheap way to live",
+      "A kind of rent",
+      "A form of storage"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the eleven boxes turn out to be keeping?",
+     "options": [
+      "His memories",
+      "His furniture",
+      "Old papers",
+      "The possibility of a flat where it would all fit"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"permanence\" mean?",
+     "options": [
+      "A kind of loan",
+      "A rented home",
+      "The state of lasting for a long time",
+      "A bank rule"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 481
   }
  ]
 }
