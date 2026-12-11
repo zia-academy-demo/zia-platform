@@ -42,7 +42,8 @@
   "batch-101-c1-d321-325",
   "batch-102-c1-d326-330",
   "batch-103-c1-d331-335",
-  "batch-36-b2-d272-276"
+  "batch-36-b2-d272-276",
+  "batch-104-c1-d336-340"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -32366,6 +32367,556 @@
     }
    ],
    "words": 451
+  },
+  {
+   "id": "c1-d336",
+   "day": 336,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Border as a State of Mind",
+   "titleAr": "الحدود كحالة ذهنية",
+   "canDo": "تشرح الحدود كحالة ذهنية.",
+   "audio": "c1-d336-story.mp3",
+   "passage": "The officer looked at my passport for eleven seconds and then at my face for three, and in those three seconds I became a different person from the one who had been standing there, because I understood that the decision was not about documents at all.\n\nA *frontier* is a line on a map that has been agreed by people who are not standing at it. What you meet at the airport is not the line. It is a man in a uniform at the end of a long night, making a judgement about whether your face matches the story you are telling with your body.\n\nI had a colleague once who was born in one country, raised in a second, worked in a third and buried his father in a fourth. He said he had four passports of the mind and no *allegiance* to any of them, and he said it lightly, as a joke, and then he was quiet for a while. I do not think it was a joke. I think it was the most accurate sentence he ever said about himself.\n\n*nationality* is the strangest thing I own. I did not choose it, I cannot sell it, and its value changes depending on who is looking at it. In one queue it makes me a guest who must be polite; in another it makes me a man who can walk through without being asked anything. The same document, the same face, a different amount of power, decided by a stamp.\n\n*naturalisation* is presented as a gift and is in fact a transaction with a very long payment plan. You give up a version of yourself, you learn the anthem, you are photographed shaking a hand, and for the first two years you are a citizen with an accent that the neighbours can hear. Nobody warns you about that part. The word for what is expected of you afterwards is *assimilation*, and it describes something done to a person rather than by him. The papers arrive, and the belonging does not.\n\nThere is an *entitlement* that comes with the right passport and it is invisible to the people who have it, which is why they are so often surprised by how much of the world is spent waiting in a room. I did not understand this until I spent four hours in a room with a hundred people and a number on a screen, and I have never again been able to hear the word freedom without seeing that room.\n\nWhat I have learned, and it took a long time, is that *belonging* is not the same as being allowed in. Being allowed in is a decision somebody else makes and can reverse. Belonging is a set of small habits that other people stop noticing: the man at the kiosk who keeps your newspaper, the neighbour who tells you the water is off, the child who says your name correctly without being taught.\n\nI still get a small tightness in my chest at passport control, even now, even with everything in order. It is not fear exactly. It is the memory of a body that once stood in that queue and did not know, and no amount of stamps has managed to convince it that the question is settled.\n\nI have a friend who has lived in five countries and says he stopped being a foreigner somewhere around the fourth, and that it was not a moment but a slow change in what he noticed. In the first year you notice the language. In the third year you notice the weather. In the seventh year you notice that you have stopped noticing anything, which is either the end of the process or the beginning of a different problem.",
+   "vocab": [
+    {
+     "word": "frontier",
+     "mark": "frontier",
+     "ipa": "/ˈfrʌntɪə/",
+     "def": "the border between two countries",
+     "audio": "c1-d336-w-frontier.mp3"
+    },
+    {
+     "word": "allegiance",
+     "mark": "allegiance",
+     "ipa": "/əˈliːdʒəns/",
+     "def": "loyalty to a country or a person",
+     "audio": "c1-d336-w-allegiance.mp3"
+    },
+    {
+     "word": "nationality",
+     "mark": "nationality",
+     "ipa": "/ˌnæʃəˈnæləti/",
+     "def": "the country you legally belong to",
+     "audio": "c1-d336-w-nationality.mp3"
+    },
+    {
+     "word": "naturalisation",
+     "mark": "naturalisation",
+     "ipa": "/ˌnætʃrəlaɪˈzeɪʃn/",
+     "def": "the process of becoming a citizen of a country",
+     "audio": "c1-d336-w-naturalisation.mp3"
+    },
+    {
+     "word": "entitlement",
+     "mark": "entitlement",
+     "ipa": "/ɪnˈtaɪtlmənt/",
+     "def": "the right to have or receive something",
+     "audio": "c1-d336-w-entitlement.mp3"
+    },
+    {
+     "word": "assimilation",
+     "mark": "assimilation",
+     "ipa": "/əˌsɪməˈleɪʃn/",
+     "def": "the process of becoming part of a group or country",
+     "audio": "c1-d336-w-assimilation.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long did the officer look at the passport and the face?",
+     "options": [
+      "Eleven seconds, then three",
+      "Three seconds in total",
+      "A full minute",
+      "He did not look"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the writer's colleague say he had?",
+     "options": [
+      "Three homes",
+      "One true nationality",
+      "No family",
+      "Four passports of the mind"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the writer say naturalisation is presented as?",
+     "options": [
+      "A punishment",
+      "A formality",
+      "A gift, when it is a transaction",
+      "A holiday"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the writer understand after four hours in a room with a number on a screen?",
+     "options": [
+      "That paperwork is slow everywhere",
+      "How much of the world is spent waiting",
+      "That he needed a new passport",
+      "That queues are fair"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is the difference the writer draws between being allowed in and belonging?",
+     "options": [
+      "One is somebody else's reversible decision, the other is small unnoticed habits",
+      "One costs money, the other does not",
+      "One is legal, the other is illegal",
+      "One happens at the airport, the other at home"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 631
+  },
+  {
+   "id": "c1-d337",
+   "day": 337,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "What We Leave in Hotel Rooms",
+   "titleAr": "إيه اللي بنسيبه في أوض الفنادق",
+   "canDo": "تحلل إيه اللي بنسيبه في أوض الفنادق.",
+   "audio": "c1-d337-story.mp3",
+   "passage": "The room was on the fourth floor and had no window, which the website had described as a quiet room, and the *keycard* did not work on the first two attempts, and I stood in the corridor at midnight feeling an emotion that I have since decided is the purest form of loneliness available to a man with money.\n\nA *windowless* room removes the only argument the outside world has. You cannot hear the street and you cannot see the weather, and the light you are given comes from a lamp you switch on yourself, so the day begins when you decide it does. I slept for nine hours and woke up believing it was morning, and it was half past three in the afternoon.\n\nHotel rooms are *sterile* in a way that is meant to be reassuring and is actually a form of erasure. Everything has been designed so that no one person's life can be seen in it. The bed is made to a standard, the towels are folded to a standard, the coffee is a sachet. You could be anybody. That is the promise, and it is also the threat.\n\nWhat I find *impersonal* about them is not the furniture. It is the fact that they are the only rooms in the world where nothing you do will be remembered. I have stayed in the same hotel eleven times and the man at the desk has never once recognised me, and I have come to look forward to it, because there is a relief in being nobody that you cannot get at home.\n\nAnd yet we leave things in them. Not valuables; the small *residue* of a person: a charger, a sock, a book with a page folded down, a note in handwriting that only I could read. The housekeeping staff must have a collection of these, and I wonder sometimes whether they have a theory about us, whether they look at a phone charger and decide the man was lonely.\n\nI left a pair of shoes in a hotel in 2016 and thought about them for a week, which is absurd, because I did not like the shoes. What I was thinking about was the *imprint* of a week in a city that no longer had any evidence I had been there. The shoes were the evidence. Somebody had put them in a bag and put the bag somewhere, and that was the last physical fact of my visit.\n\nThere is a hotel in a town I cannot spell where I once stayed for three nights and did nothing except read and eat badly, and I think about it more than I think about most holidays. Nothing happened. That is exactly why it survives: there is nothing in the memory for time to wear down, only a plain room and a man who was, for three days, entirely without obligations.\n\nI have stopped booking the quiet rooms. I want a window now, even a bad one, even one that looks at a wall, because a window is the last thing in a hotel that admits the world has other people in it and that they are getting on with something while you sleep.\n\nI once spent a week in a hotel that was full of people on their way to somewhere else, and by the fourth morning we had all begun to nod at each other in the lift, which is a very specific kind of friendship: it lasts exactly as long as the building does and asks nothing of either party. I have missed some of those people. I do not know their names and I could not pick them out of a photograph, and I have missed them, and I think that is a real thing and not a confusion.",
+   "vocab": [
+    {
+     "word": "keycard",
+     "mark": "keycard",
+     "ipa": "/ˈkiːkɑːd/",
+     "def": "a plastic card that opens a hotel door",
+     "audio": "c1-d337-w-keycard.mp3"
+    },
+    {
+     "word": "windowless",
+     "mark": "windowless",
+     "ipa": "/ˈwɪndəʊləs/",
+     "def": "having no window",
+     "audio": "c1-d337-w-windowless.mp3"
+    },
+    {
+     "word": "sterile",
+     "mark": "sterile",
+     "ipa": "/ˈsteraɪl/",
+     "def": "extremely clean and without any life in it",
+     "audio": "c1-d337-w-sterile.mp3"
+    },
+    {
+     "word": "impersonal",
+     "mark": "impersonal",
+     "ipa": "/ɪmˈpɜːsənl/",
+     "def": "without any human warmth or personal touch",
+     "audio": "c1-d337-w-impersonal.mp3"
+    },
+    {
+     "word": "residue",
+     "mark": "residue",
+     "ipa": "/ˈrezɪdjuː/",
+     "def": "the small amount that is left behind",
+     "audio": "c1-d337-w-residue.mp3"
+    },
+    {
+     "word": "imprint",
+     "mark": "imprint",
+     "ipa": "/ˈɪmprɪnt/",
+     "def": "a mark left by something that pressed there",
+     "audio": "c1-d337-w-imprint.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How did the website describe the room?",
+     "options": [
+      "A garden room",
+      "A quiet room",
+      "A suite",
+      "A budget room"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What happened when the writer woke up?",
+     "options": [
+      "It was half past three in the afternoon",
+      "It was still night",
+      "The keycard had stopped working",
+      "The window had been opened"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does he say is the promise and the threat of a hotel room?",
+     "options": [
+      "It is cheap and clean",
+      "It is quiet and central",
+      "Nobody speaks your language",
+      "You could be anybody"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did he leave in a hotel in 2016?",
+     "options": [
+      "A phone charger",
+      "A book",
+      "A pair of shoes he did not like",
+      "A note"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, why does the plain three-night stay survive in his memory?",
+     "options": [
+      "Because the hotel was beautiful",
+      "Because nothing happened, so there is nothing for time to wear down",
+      "Because he met someone there",
+      "Because he lost his shoes there"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 635
+  },
+  {
+   "id": "c1-d338",
+   "day": 338,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Geography of Longing",
+   "titleAr": "جغرافيا الحنين",
+   "canDo": "تتكلم عن جغرافيا الحنين.",
+   "audio": "c1-d338-story.mp3",
+   "passage": "My mother misses a street. Not a house, not a person; a street, with a bakery on the corner and a tree that was cut down in 1988. She has described it to me perhaps fifty times, always in the same order, and the description has not changed by a single detail in thirty years.\n\nI used to find this *wistful* in a way that irritated me, the way a young man is irritated by anything that suggests his parents had a life before him. Now I think she is doing something much more practical. She is keeping a place alive in the only way available to her, which is repetition.\n\nThe *ache* is not for the street. It is for the person who was standing in it. That is the part nobody says out loud, and it is why returning rarely works: you can go back to the bakery, but the man who bought bread there at seventeen is not available for interview.\n\nA *recollection* is not a photograph. A photograph is fixed and cannot be argued with, which is why families fight over them. A recollection changes every time you take it out, and after thirty years it is less a record than a room you have furnished yourself, with the good chair from your aunt's flat and a window you have decided was bigger than it was.\n\nThere is an *echo* in the way she talks about it. She will say a sentence and then, twenty minutes later, say the same sentence again in a different context, and I have learned that the second one is the true one, the one she actually came to say. Old people repeat themselves not because they have forgotten, but because they are circling something and have not yet found the door.\n\nWhat I find hardest is the *absence* at the centre of it. She is not sad about the street. She is sad about a version of herself that she can see clearly and cannot reach, and the street is simply the address where that person last lived. Every emigrant I have met has a street like this. Some of them have built a whole politics on it.\n\nThere is a *hollow* in the middle of the emigrant's success that nobody warns you about. You can do well, buy the flat, learn the language, and still find yourself at forty standing at a window at an odd hour, thinking about a tree that was cut down before you were born, because your mother described it to you and now it is partly yours.\n\nI have started writing down what she says about the street, in order, in a notebook she does not know about. Not because I want the facts. Because I have understood, late, that when she is gone the street will go with her, and I would like to have the description even if I never have the place.\n\nThe strangest part is that I have my own street now, and my daughter will grow up in it, and one day she will describe it to somebody in the same order and with the same details and will not be able to say why. It will not be a famous street. There is a bakery and a tree and a man who repairs bicycles on the pavement, and in thirty years, if she is far away, it will be the most important place in the world, and it will not exist in the form she remembers.\n\nI have started asking her questions I did not ask when I had the chance, and she answers them in the same order as everything else, and I write them down, and the notebook is getting full of a street that no longer exists in any city and now exists in two flats at once.",
+   "vocab": [
+    {
+     "word": "wistful",
+     "mark": "wistful",
+     "ipa": "/ˈwɪstfl/",
+     "def": "sadly thoughtful about something you have lost",
+     "audio": "c1-d338-w-wistful.mp3"
+    },
+    {
+     "word": "ache",
+     "mark": "ache",
+     "ipa": "/eɪk/",
+     "def": "a continuous dull pain, physical or emotional",
+     "audio": "c1-d338-w-ache.mp3"
+    },
+    {
+     "word": "recollection",
+     "mark": "recollection",
+     "ipa": "/ˌrekəˈlekʃn/",
+     "def": "something you remember from the past",
+     "audio": "c1-d338-w-recollection.mp3"
+    },
+    {
+     "word": "echo",
+     "mark": "echo",
+     "ipa": "/ˈekəʊ/",
+     "def": "a sound that comes back, or a repeated idea",
+     "audio": "c1-d338-w-echo.mp3"
+    },
+    {
+     "word": "absence",
+     "mark": "absence",
+     "ipa": "/ˈæbsəns/",
+     "def": "the state of something not being there",
+     "audio": "c1-d338-w-absence.mp3"
+    },
+    {
+     "word": "hollow",
+     "mark": "hollow",
+     "ipa": "/ˈhɒləʊ/",
+     "def": "empty inside, without substance",
+     "audio": "c1-d338-w-hollow.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the writer's mother miss?",
+     "options": [
+      "A house",
+      "A person",
+      "A street",
+      "A bakery she owned"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What was cut down in 1988?",
+     "options": [
+      "A bakery",
+      "A tree",
+      "A building",
+      "A sign"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why does the writer say returning rarely works?",
+     "options": [
+      "The person who was standing there is not available",
+      "The street has been demolished",
+      "It is too expensive to travel",
+      "His mother refuses to go"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does he think the second version of a repeated sentence is?",
+     "options": [
+      "A mistake in memory",
+      "A story for strangers",
+      "The part she has invented",
+      "The true one she came to say"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is the \"hollow\" in the middle of the emigrant's success?",
+     "options": [
+      "The empty flat",
+      "The lack of money",
+      "The unreachable earlier version of yourself",
+      "The silence at home"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 642
+  },
+  {
+   "id": "c1-d339",
+   "day": 339,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "The Bureaucracy of Belonging",
+   "titleAr": "بيروقراطية الانتماء",
+   "canDo": "تناقش بيروقراطية الانتماء.",
+   "audio": "c1-d339-story.mp3",
+   "passage": "To become a resident of the country I now live in, I had to prove that I existed in a form that a clerk could accept. I had a birth certificate, which was not accepted because it was not stamped. I had a stamped copy, which was not accepted because the stamp was in the wrong language. I had a translation, which was not accepted because the translator was not on the list.\n\nThis is the *dossier* system, and it is not stupid. That is the first thing to understand. It exists because the state has been lied to, many times, by people with better papers than mine. Every requirement I found absurd was a response to a real *duplicate*, a real forgery, a real man who arrived twice with two identities and left the country owing money.\n\nI had to sign an *affidavit* swearing that my address was my address. A man in an office took my word for it, in writing, under penalty of law, which is the oddest ritual I have ever taken part in: the state pretending to believe me so that it could be seen to have checked.\n\nThe *expiry* date is what changes your life. A residence permit with two years on it is not the same object as a passport with ten. It shapes what you are willing to buy, whether you take the good flat, whether you let your child join the football club that costs money in September. You begin to plan in two-year blocks and you do not notice you are doing it.\n\nThe *consulate* of my own country was the strangest room of all. I went there to renew a document and discovered that I had to prove to my own officials that I was the person my own government had been issuing documents to since 1994. The clerk was kind. She said, and I have never forgotten it, \"The system does not know you. It only knows the file.\"\n\nWhat nobody tells you is that the paperwork is not the hard part. The hard part is the *residency* of the mind: the years you spend with one foot in each country, paying attention to two sets of news, voting in one and worrying about the other, and never quite being a full member of either. That is a specific kind of tiredness, and it does not show up in any form.\n\nI have friends who did it the other way: they refused the papers, kept their own passport, and built a life as guests. They are braver than me and they are also more fragile, and I have watched one of them discover at fifty that the country he had lived in for twenty-five years could ask him to leave in ninety days.\n\nSo I keep the folder. It is grey, it has a broken zip, and it contains every stamped, translated, certified piece of paper that proves I am allowed to be where I am standing. I do not feel more at home because of it. I feel that the question has been answered in a way that will hold until the next time it is asked.\n\nWhat the folder cannot do is make anybody greet me. That happens in the street, slowly, over years, through a hundred small exchanges that no office records: the man who sells fruit and starts putting the good tomatoes aside, the woman on the third floor who knocks to say the lift is being repaired. I could not have produced any of it with a document. It arrived while I was busy with the papers, and it is the only part of belonging that has ever felt like it was mine.",
+   "vocab": [
+    {
+     "word": "dossier",
+     "mark": "dossier",
+     "ipa": "/ˈdɒsieɪ/",
+     "def": "a set of papers about one person or case",
+     "audio": "c1-d339-w-dossier.mp3"
+    },
+    {
+     "word": "duplicate",
+     "mark": "duplicate",
+     "ipa": "/ˈdjuːplɪkət/",
+     "def": "an exact copy of something",
+     "audio": "c1-d339-w-duplicate.mp3"
+    },
+    {
+     "word": "affidavit",
+     "mark": "affidavit",
+     "ipa": "/ˌæfɪˈdeɪvɪt/",
+     "def": "a written statement sworn to be true",
+     "audio": "c1-d339-w-affidavit.mp3"
+    },
+    {
+     "word": "expiry",
+     "mark": "expiry",
+     "ipa": "/ɪkˈspaɪəri/",
+     "def": "the date when a document stops being valid",
+     "audio": "c1-d339-w-expiry.mp3"
+    },
+    {
+     "word": "consulate",
+     "mark": "consulate",
+     "ipa": "/ˈkɒnsjələt/",
+     "def": "the office of a country inside another country",
+     "audio": "c1-d339-w-consulate.mp3"
+    },
+    {
+     "word": "residency",
+     "mark": "residency",
+     "ipa": "/ˈrezɪdənsi/",
+     "def": "the legal right to live in a place",
+     "audio": "c1-d339-w-residency.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why was his birth certificate refused?",
+     "options": [
+      "It was too old",
+      "It was in the wrong name",
+      "It was a copy",
+      "It was not stamped"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the writer say about the dossier system?",
+     "options": [
+      "It is designed to keep foreigners out",
+      "It is the same in every country",
+      "It is not stupid: it exists because the state has been lied to",
+      "It is run by one ministry"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the affidavit make him do?",
+     "options": [
+      "Pay a fee twice",
+      "Swear in writing that his address was his address",
+      "Give a fingerprint",
+      "Bring two witnesses"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the clerk at the consulate say?",
+     "options": [
+      "The system does not know you, it only knows the file",
+      "You need a new passport",
+      "Come back next week",
+      "Your papers are in order"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does the writer call the \"residency of the mind\"?",
+     "options": [
+      "The right to work legally",
+      "The two-year planning blocks",
+      "The folder of documents",
+      "The years spent with one foot in each country"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 621
+  },
+  {
+   "id": "c1-d340",
+   "day": 340,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "الاستقرار في مكان جديد",
+   "theme_key": "settling",
+   "title": "A Life Assembled from Paperwork",
+   "titleAr": "حياة اتبنت من ورق",
+   "canDo": "تحكي حياة اتبنت من ورق.",
+   "audio": "c1-d340-story.mp3",
+   "passage": "My father kept everything in a biscuit tin: a marriage certificate, three school reports, a photograph of a man I never met, and a piece of paper from 1974 that gave him the right to work in a country that no longer exists under that name.\n\nWhen he died, I sat on the floor of his flat with that tin and understood that his life could be *assembled* from it and would still be missing the only parts that mattered. There was no document for the year he spent ill, or for the money he sent to his brother, or for the argument that ended a friendship of twenty years.\n\nThe papers were all about permission. Permission to work, to stay, to marry, to be counted. A working man's archive is not a record of what he did; it is a record of what he was allowed to do. That is the difference between my father's tin and my own folder, and I do not think it is a difference in our lives. I think it is a difference in what the state found worth writing down.\n\nOne document had been *forged*, or rather amended: a date of birth, changed by two years so that he could take a job. He never told me. I found it by comparing two papers and seeing the *stumble* in the handwriting, the place where a seven had been made into a nine with a careful extra stroke. I have never been able to decide whether that was courage or the ordinary arithmetic of a hungry man.\n\nThere is a page in the tin that gives him *custody* of me, in a language I had to have translated. It says he is a fit person to raise a child, signed by a judge who never met him. Reading it forty years later, I found myself grateful to a stranger for a sentence that was probably not true in any sense the judge could have known.\n\nWhat the tin does contain, unexpectedly, is *kin*. Not the names I knew: three names I had never heard, on the back of a photograph, in his handwriting, with the word cousin written twice and once with a question mark. A whole branch of a family, reduced to a pencil note, and nobody left to ask.\n\nMy *ancestry* is therefore partly a filing problem. I could hire someone to look for a record in a church or an office and probably find something. I have not done it. There is a part of me that prefers the question mark on the back of the photograph to any answer, and I recognise that this is a sentimental position that my father, who kept every paper, would not have respected.\n\nWhat I did do was keep the tin. It sits on a shelf in my flat next to a folder of my own, and my daughter has asked twice what is in it, and I have said, both times, that it is *trace* of a man who arrived somewhere with nothing and was required to prove it in writing, and that one day I will show her every page.\n\nThe tin also holds a receipt for a bed, bought in 1979, paid in instalments over eleven months, and stamped each time by the shop. Eleven stamps on a small piece of paper, in a life with no other record of that year at all. I do not know why he kept it. I know that when I found it I sat on the floor for a long time, because a bed paid for eleven times is a more honest document than any certificate in the box.",
+   "vocab": [
+    {
+     "word": "forged",
+     "mark": "forged",
+     "ipa": "/fɔːdʒd/",
+     "def": "copied falsely in order to cheat",
+     "audio": "c1-d340-w-forged.mp3"
+    },
+    {
+     "word": "stumble",
+     "mark": "stumble",
+     "ipa": "/ˈstʌmbl/",
+     "def": "to make a small mistake while speaking or writing",
+     "audio": "c1-d340-w-stumble.mp3"
+    },
+    {
+     "word": "custody",
+     "mark": "custody",
+     "ipa": "/ˈkʌstədi/",
+     "def": "the legal right to care for a child",
+     "audio": "c1-d340-w-custody.mp3"
+    },
+    {
+     "word": "kin",
+     "mark": "kin",
+     "ipa": "/kɪn/",
+     "def": "your family and relatives",
+     "audio": "c1-d340-w-kin.mp3"
+    },
+    {
+     "word": "ancestry",
+     "mark": "ancestry",
+     "ipa": "/ˈænsestri/",
+     "def": "the family you are descended from",
+     "audio": "c1-d340-w-ancestry.mp3"
+    },
+    {
+     "word": "trace",
+     "mark": "trace",
+     "ipa": "/treɪs/",
+     "def": "a small sign that something existed",
+     "audio": "c1-d340-w-trace.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did the father keep his papers in?",
+     "options": [
+      "A biscuit tin",
+      "A grey folder",
+      "A wooden box",
+      "A suitcase"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was the paper from 1974 about?",
+     "options": [
+      "A marriage",
+      "A house purchase",
+      "A school certificate",
+      "The right to work in a country with a different name now"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What had been changed on one document?",
+     "options": [
+      "A surname",
+      "A photograph",
+      "A date of birth, by two years",
+      "A stamp"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the writer find on the back of a photograph?",
+     "options": [
+      "A phone number",
+      "Three names he had never heard",
+      "A list of debts",
+      "A map"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does the writer mean by calling his ancestry \"partly a filing problem\"?",
+     "options": [
+      "It depends on records that may or may not exist",
+      "He has no family at all",
+      "The papers are in the wrong order",
+      "He works in an office"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 613
   }
  ]
 }
