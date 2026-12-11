@@ -27,7 +27,7 @@
 
 <article class="st-card" data-lv="{{ story.level }}">
   <div class="st-head">
-    {% set topic = story.theme if lang == 'ar' else story.themeEn %}{% if topic %}<span class="st-topic">{{ topic }}</span>{% endif %}
+    {% set topic = story.themeAr if lang == 'ar' else story.themeEn %}{% if topic %}<span class="st-topic">{{ topic }}</span>{% endif %}
     <span class="st-day">{{ txt.day.format(n=story.day) }}</span>
     <h2 class="st-title" dir="ltr">{{ story.title }}</h2>
     <p class="st-meta"><b class="st-lv">{{ story.level }}</b> <span class="st-lven"{% if lang != 'ar' %} dir="ltr"{% endif %}>{{ cur_level.ar if lang == 'ar' else cur_level.en }}</span> <span>{{ txt.meta.format(w=story.words, m=story.minutes) }}</span></p>

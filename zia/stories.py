@@ -54,12 +54,27 @@ THEME_EN = {
     "settling": "Moving to a new place",
     "business": "Work and business",
     "economics": "Money",
+    "home": "Home and neighbors",
+    "offices": "Offices and paperwork",
+}
+
+# The Arabic label is owned by the app, not by the story data: one string per key,
+# so the pill reads the same on every story that shares a theme.
+THEME_AR = {
+    "routine": "الروتين",
+    "travel": "السفر",
+    "settling": "مكان جديد",
+    "business": "الشغل",
+    "economics": "الفلوس",
+    "home": "السكن والجيران",
+    "offices": "الحكومة والورق",
 }
 
 
 def _build(s):
     s = dict(s)
     s["themeEn"] = THEME_EN.get(s.get("theme_key"), "")
+    s["themeAr"] = THEME_AR.get(s.get("theme_key"), s.get("theme") or "")
     s["paras_html"] = [render(p, s["vocab"]) for p in s["passage"].split("\n\n") if p.strip()]
     s["audio_src"] = AUDIO_DIR + s["audio"]
     for v in s["vocab"]:
