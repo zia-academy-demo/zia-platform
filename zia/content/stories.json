@@ -20,7 +20,8 @@
   "batch-14-a2-d135-144",
   "batch-15-a2-d145-154",
   "batch-16-a2-d155-164",
-  "batch-17-a2-d165-174"
+  "batch-17-a2-d165-174",
+  "batch-18-a2-d175-185"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -19803,6 +19804,1216 @@
     }
    ],
    "words": 194
+  },
+  {
+   "id": "a2-d175",
+   "day": 175,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Renting a Room",
+   "titleAr": "أوضة للإيجار",
+   "canDo": "تتعامل مع إيجار وتفهم شروطه.",
+   "audio": "a2-d175-story.mp3",
+   "passage": "I rented a room for eight months from a woman who wanted a *lodger*, not a tenant, and the difference was in the *rules*.\n\nThe room was *furnished*: a bed, a wardrobe, a small table, and a fan. The kitchen was *shared* with her and her son, and the bathroom too, which is where the rules lived.\n\n\"*Utilities* are included,\" she said. \"But if you use the washing machine, tell me. And no cooking after ten.\"\n\nShe asked for one month in *advance*, and one month as a deposit, and she wrote it all on a paper with her own hand, which is not legal and is better than nothing.\n\nI asked one question that changed everything: \"If I want to leave in the middle of a month, what happens?\"\n\nShe thought. Then she said, \"Give me two weeks' notice and we will count the days. I am not a hotel and you are not a prisoner.\"\n\nThat sentence is why I stayed eight months. A contract protects you. A fair sentence makes you want to stay. I have rented four rooms in my life, and that paper with her handwriting is the only one I remember.",
+   "vocab": [
+    {
+     "word": "lodger",
+     "mark": "lodger",
+     "ipa": "/ˈlɒdʒə(r)/",
+     "def": "a person who rents a room in someone's home",
+     "audio": "a2-d175-w-lodger.mp3"
+    },
+    {
+     "word": "rules",
+     "mark": "rules",
+     "ipa": "/ruːlz/",
+     "def": "the things you must and must not do",
+     "audio": "a2-d175-w-rules.mp3"
+    },
+    {
+     "word": "furnished",
+     "mark": "furnished",
+     "ipa": "/ˈfɜːnɪʃt/",
+     "def": "with furniture already in it",
+     "audio": "a2-d175-w-furnished.mp3"
+    },
+    {
+     "word": "shared",
+     "mark": "shared",
+     "ipa": "/ʃeəd/",
+     "def": "used by more than one person",
+     "audio": "a2-d175-w-shared.mp3"
+    },
+    {
+     "word": "utilities",
+     "mark": "Utilities",
+     "ipa": "/juːˈtɪlətiz/",
+     "def": "water, electricity and gas in a home",
+     "audio": "a2-d175-w-utilities.mp3"
+    },
+    {
+     "word": "advance",
+     "mark": "advance",
+     "ipa": "/ədˈvɑːns/",
+     "def": "money paid before you use the place",
+     "audio": "a2-d175-w-advance.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long did he rent the room?",
+     "options": [
+      "Three months",
+      "Six months",
+      "A year",
+      "Eight months"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did she want him to be?",
+     "options": [
+      "A tenant",
+      "A guest",
+      "A lodger",
+      "A worker"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What was shared?",
+     "options": [
+      "The bedroom",
+      "The kitchen and bathroom",
+      "Nothing",
+      "The wardrobe"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How much notice to leave?",
+     "options": [
+      "Two weeks",
+      "One month",
+      "One week",
+      "Three days"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what are \"utilities\"?",
+     "options": [
+      "Furniture in a room",
+      "The rent rules",
+      "Money paid in advance",
+      "Water, electricity and gas"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 197
+  },
+  {
+   "id": "a2-d176",
+   "day": 176,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Shop That Sells on Credit",
+   "titleAr": "المحل اللي بيبيع بالآجل",
+   "canDo": "تتكلم عن البيع بالتقسيط والآجل.",
+   "audio": "a2-d176-story.mp3",
+   "passage": "The shop sells rice and oil to the whole street on credit, and the whole street is *owing* money to it. The owner writes every name in a book with *chalk* on a board by the door.\n\n\"I am not a bank,\" he says. \"But if I do not sell on credit, my *borrower* buys from the man next door.\"\n\nHe has three rules. One: he *vouches* for nobody. If you want credit, you bring a person who knows you and will speak for you. Two: the *tally* is written the same day, in front of you. Three: if you pay late, he does not shout; he gives you *grace* for one month and then he stops the credit, quietly.\n\nIn twenty years he lost 4,000 pounds. He also kept a street of customers who pay him first, before the electricity and sometimes before the rent.\n\n\"Credit is not kindness,\" he says. \"Credit is a rope. It holds you and me together. If it is too long, we both fall.\" He has never once asked a court for money, and he has never once lost a friend to a debt.",
+   "vocab": [
+    {
+     "word": "owing",
+     "mark": "owing",
+     "ipa": "/ˈəʊɪŋ/",
+     "def": "having not yet paid money you should pay",
+     "audio": "a2-d176-w-owing.mp3"
+    },
+    {
+     "word": "chalk",
+     "mark": "chalk",
+     "ipa": "/tʃɔːk/",
+     "def": "the white stick you write with on a board",
+     "audio": "a2-d176-w-chalk.mp3"
+    },
+    {
+     "word": "borrower",
+     "mark": "borrower",
+     "ipa": "/ˈbɒrəʊə(r)/",
+     "def": "the person who takes money and must pay it back",
+     "audio": "a2-d176-w-borrower.mp3"
+    },
+    {
+     "word": "vouches",
+     "mark": "vouches",
+     "ipa": "/ˈvaʊtʃɪz/",
+     "def": "says that someone is honest and can be trusted",
+     "audio": "a2-d176-w-vouches.mp3"
+    },
+    {
+     "word": "tally",
+     "mark": "tally",
+     "ipa": "/ˈtæli/",
+     "def": "the record of what somebody owes",
+     "audio": "a2-d176-w-tally.mp3"
+    },
+    {
+     "word": "grace",
+     "mark": "grace",
+     "ipa": "/ɡreɪs/",
+     "def": "extra time given before a payment is late",
+     "audio": "a2-d176-w-grace.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where does he write the names?",
+     "options": [
+      "On a board by the door",
+      "In a notebook",
+      "On the wall inside",
+      "On a receipt"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why does he sell on credit?",
+     "options": [
+      "He is a bank",
+      "He likes people",
+      "The goods are old",
+      "Otherwise they buy next door"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What must you bring for credit?",
+     "options": [
+      "A paper",
+      "Money in advance",
+      "A person who speaks for you",
+      "A photo"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much did he lose in twenty years?",
+     "options": [
+      "40,000 pounds",
+      "4,000 pounds",
+      "400 pounds",
+      "Nothing"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is a \"tally\"?",
+     "options": [
+      "The record of what somebody owes",
+      "A kind of chalk",
+      "Extra time to pay",
+      "A person who vouches"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 189
+  },
+  {
+   "id": "a2-d177",
+   "day": 177,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Two Jobs, One Salary",
+   "titleAr": "شغلانتين وراتب واحد",
+   "canDo": "تتكلم عن حد شغال شغلانتين.",
+   "audio": "a2-d177-story.mp3",
+   "passage": "Hany works in a bank from eight to four and drives a taxi from seven to midnight. He is *exhausted* and he is not poor, which is the strange part.\n\n\"Why?\" I asked him.\n\n\"The bank pays one *salary*,\" he said. \"The school of my daughter costs half of it. The flat costs a third. So I have a *commute* of four hours a day and a *freelance* job at night, and I sleep five hours.\"\n\nHe does not complain. He does something worse: he plans. He shows me a paper with a date on it: December 2027. \"The car is finished in 2027. Then I stop the taxi and sleep.\"\n\nHis wife says the *sacrifice* is not the money, it is the dinners he misses and the birthday he came to at eleven o'clock. His *support* comes from her, and from his mother, who cooks for the family three days a week.\n\n\"I am not a hero,\" he says. \"I am a man with a *determination* and a bad calendar.\" The paper is on the fridge, and the whole family looks at the date more than at the money.",
+   "vocab": [
+    {
+     "word": "exhausted",
+     "mark": "exhausted",
+     "ipa": "/ɪɡˈzɔːstɪd/",
+     "def": "extremely tired",
+     "audio": "a2-d177-w-exhausted.mp3"
+    },
+    {
+     "word": "commute",
+     "mark": "commute",
+     "ipa": "/kəˈmjuːt/",
+     "def": "the journey to and from work",
+     "audio": "a2-d177-w-commute.mp3"
+    },
+    {
+     "word": "freelance",
+     "mark": "freelance",
+     "ipa": "/ˈfriːlɑːns/",
+     "def": "working for yourself, job by job",
+     "audio": "a2-d177-w-freelance.mp3"
+    },
+    {
+     "word": "sacrifice",
+     "mark": "sacrifice",
+     "ipa": "/ˈsækrɪfaɪs/",
+     "def": "giving up something good for something more important",
+     "audio": "a2-d177-w-sacrifice.mp3"
+    },
+    {
+     "word": "support",
+     "mark": "support",
+     "ipa": "/səˈpɔːt/",
+     "def": "help you give to another person",
+     "audio": "a2-d177-w-support.mp3"
+    },
+    {
+     "word": "determination",
+     "mark": "determination",
+     "ipa": "/dɪˌtɜːmɪˈneɪʃn/",
+     "def": "the strong will to keep going",
+     "audio": "a2-d177-w-determination.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What are Hany's two jobs?",
+     "options": [
+      "Shop and taxi",
+      "Bank and taxi",
+      "Bank and school",
+      "Factory and taxi"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many hours does he sleep?",
+     "options": [
+      "Five",
+      "Six",
+      "Seven",
+      "Eight"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "When does the car finish?",
+     "options": [
+      "December 2025",
+      "Next year",
+      "In ten years",
+      "December 2027"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does his wife say the sacrifice is?",
+     "options": [
+      "The money",
+      "The car",
+      "The dinners he misses",
+      "The bank"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"exhausted\" mean?",
+     "options": [
+      "Very rich",
+      "Extremely tired",
+      "Very busy",
+      "Very late"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 188
+  },
+  {
+   "id": "a2-d178",
+   "day": 178,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Month of Saving",
+   "titleAr": "شهر التوفير",
+   "canDo": "تخطط شهر توفير وتقول هتعمل إيه.",
+   "audio": "a2-d178-story.mp3",
+   "passage": "We decided to have a *frugal* month: no cafés, no taxis, no new clothes, and nothing that is not *essential*.\n\nOn the first day it was easy. On the fourth day I stood in front of a shop window for two minutes fighting a *temptation* that cost 180 pounds, and I won, and I went home and told my wife like a soldier reporting a battle.\n\nWe *set aside* 2,000 pounds on the first day, before anything else, in an envelope. That is the whole trick: the money goes out of the account before the month starts, not after.\n\nWe cooked at home every *weekday*. We walked. We made tea instead of buying it, which is a *discipline* when you work near a café that smells of cardamom.\n\nAt the end of the month we had 2,400 pounds, more than we planned. We spent 400 of it on a good dinner, because a month with no reward is a month you will never repeat.\n\nThe other 2,000 went to the dentist. Nobody writes songs about the dentist. We kept the envelope after the dentist, empty, with the date on it, as proof that a month can be different.",
+   "vocab": [
+    {
+     "word": "frugal",
+     "mark": "frugal",
+     "ipa": "/ˈfruːɡl/",
+     "def": "careful with money, spending very little",
+     "audio": "a2-d178-w-frugal.mp3"
+    },
+    {
+     "word": "essential",
+     "mark": "essential",
+     "ipa": "/ɪˈsenʃl/",
+     "def": "completely necessary",
+     "audio": "a2-d178-w-essential.mp3"
+    },
+    {
+     "word": "temptation",
+     "mark": "temptation",
+     "ipa": "/tempˈteɪʃn/",
+     "def": "the wish to have something you should not",
+     "audio": "a2-d178-w-temptation.mp3"
+    },
+    {
+     "word": "set aside",
+     "mark": "set aside",
+     "ipa": "/ˌset əˈsaɪd/",
+     "def": "to keep money for a special purpose",
+     "audio": "a2-d178-w-set-aside.mp3"
+    },
+    {
+     "word": "weekday",
+     "mark": "weekday",
+     "ipa": "/ˈwiːkdeɪ/",
+     "def": "Monday to Friday, not the weekend",
+     "audio": "a2-d178-w-weekday.mp3"
+    },
+    {
+     "word": "discipline",
+     "mark": "discipline",
+     "ipa": "/ˈdɪsəplɪn/",
+     "def": "the ability to control what you want to do",
+     "audio": "a2-d178-w-discipline.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did they decide to have?",
+     "options": [
+      "A holiday",
+      "A new car",
+      "A frugal month",
+      "A party"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much did they set aside on the first day?",
+     "options": [
+      "2,400 pounds",
+      "2,000 pounds",
+      "400 pounds",
+      "180 pounds"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How much did they have at the end?",
+     "options": [
+      "2,400 pounds",
+      "2,000 pounds",
+      "400 pounds",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did they spend 400 pounds on?",
+     "options": [
+      "Clothes",
+      "A taxi",
+      "A café",
+      "A good dinner"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"frugal\" mean?",
+     "options": [
+      "Rich and generous",
+      "Tired and hungry",
+      "Careful with money, spending very little",
+      "Lucky with money"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 194
+  },
+  {
+   "id": "a2-d179",
+   "day": 179,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "What the Factory Left Behind",
+   "titleAr": "المصنع ساب إيه وراه",
+   "canDo": "تتكلم عن مصنع قفل وسب إيه وراه.",
+   "audio": "a2-d179-story.mp3",
+   "passage": "The factory closed in 2011. Fifteen years later, the *ruins* are still there: a long wall, a *chimney* with a bird on it, and a gate that somebody opened and nobody closed.\n\nInside, there is *machinery* that cost millions and now sells for scrap by the kilo. A man from the next village takes it away in a lorry, one piece a week, and nobody stops him, because nobody owns it anymore.\n\nThe *unemployment* came first, then the shops closed, then the young people left. My uncle stayed. He says the factory was not only work, it was the clock of the town: the whistle at seven, the whistle at three, and everybody's day was arranged around it.\n\nThe building is *abandoned*, but it is not empty. There is a *ghost* in it, and the ghost is the sound of the whistle. Old men still look at the gate at seven in the morning, and then they remember, and they go and sit in the café.\n\nA company wanted to buy the land for a supermarket. The town said no for four years. Then it said yes, and the wall came down in one afternoon.",
+   "vocab": [
+    {
+     "word": "ruins",
+     "mark": "ruins",
+     "ipa": "/ˈruːɪnz/",
+     "def": "the broken remains of an old building",
+     "audio": "a2-d179-w-ruins.mp3"
+    },
+    {
+     "word": "chimney",
+     "mark": "chimney",
+     "ipa": "/ˈtʃɪmni/",
+     "def": "the tall pipe that takes smoke away",
+     "audio": "a2-d179-w-chimney.mp3"
+    },
+    {
+     "word": "machinery",
+     "mark": "machinery",
+     "ipa": "/məˈʃiːnəri/",
+     "def": "machines together, as a group",
+     "audio": "a2-d179-w-machinery.mp3"
+    },
+    {
+     "word": "unemployment",
+     "mark": "unemployment",
+     "ipa": "/ˌʌnɪmˈplɔɪmənt/",
+     "def": "the situation when people have no work",
+     "audio": "a2-d179-w-unemployment.mp3"
+    },
+    {
+     "word": "abandoned",
+     "mark": "abandoned",
+     "ipa": "/əˈbændənd/",
+     "def": "left empty and not used anymore",
+     "audio": "a2-d179-w-abandoned.mp3"
+    },
+    {
+     "word": "ghost",
+     "mark": "ghost",
+     "ipa": "/ɡəʊst/",
+     "def": "the spirit of a dead person",
+     "audio": "a2-d179-w-ghost.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When did the factory close?",
+     "options": [
+      "2001",
+      "2015",
+      "1990",
+      "2011"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What sells for scrap?",
+     "options": [
+      "The chimney",
+      "The gate",
+      "The machinery",
+      "The wall"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What was the factory for the town?",
+     "options": [
+      "A school",
+      "The clock of the town",
+      "A market",
+      "A station"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who stayed?",
+     "options": [
+      "His uncle",
+      "The young people",
+      "The man with the lorry",
+      "Nobody"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"abandoned\" mean?",
+     "options": [
+      "Newly built",
+      "Very expensive",
+      "Full of workers",
+      "Left empty and not used"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 194
+  },
+  {
+   "id": "a2-d180",
+   "day": 180,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "A Market That Moves at Dawn",
+   "titleAr": "سوق بيقوم الفجر",
+   "canDo": "توصف سوق بيقوم الفجر.",
+   "audio": "a2-d180-story.mp3",
+   "passage": "The market starts at four, when the *produce* comes in from the farms on three lorries, and it is finished by nine, when the shops open and the ordinary people arrive.\n\nThe *porters* are the kings of the morning. They carry boxes on their shoulders and they shout one word to clear the way, and everybody moves, because a *trolley* full of tomatoes does not stop for anybody.\n\nThe *auction* begins at five. A man stands on a box and calls the price of a crate, and the *buyers* answer with a hand, not a voice. It is *brisk* and quiet at the same time, and it is over in forty minutes.\n\nAfter six the prices fall. Whatever is left must go before the sun, so a crate that cost 300 at five costs 180 at seven. The men who come at seven are not poor. They are patient.\n\nI bought two kilos of everything and paid almost nothing, and I understood something about markets: the price is not the value. The price is the hour. I go back every few months, at five, and I buy nothing. I just like to watch the price of a crate fall.",
+   "vocab": [
+    {
+     "word": "produce",
+     "mark": "produce",
+     "ipa": "/ˈprɒdjuːs/",
+     "def": "fruit and vegetables grown for sale",
+     "audio": "a2-d180-w-produce.mp3"
+    },
+    {
+     "word": "porters",
+     "mark": "porters",
+     "ipa": "/ˈpɔːtəz/",
+     "def": "the people who carry goods for others",
+     "audio": "a2-d180-w-porters.mp3"
+    },
+    {
+     "word": "trolley",
+     "mark": "trolley",
+     "ipa": "/ˈtrɒli/",
+     "def": "the small cart with wheels for moving goods",
+     "audio": "a2-d180-w-trolley.mp3"
+    },
+    {
+     "word": "auction",
+     "mark": "auction",
+     "ipa": "/ˈɔːkʃn/",
+     "def": "a sale where people offer higher and higher prices",
+     "audio": "a2-d180-w-auction.mp3"
+    },
+    {
+     "word": "buyers",
+     "mark": "buyers",
+     "ipa": "/ˈbaɪəz/",
+     "def": "the people who buy goods to sell again",
+     "audio": "a2-d180-w-buyers.mp3"
+    },
+    {
+     "word": "brisk",
+     "mark": "brisk",
+     "ipa": "/brɪsk/",
+     "def": "quick and full of energy",
+     "audio": "a2-d180-w-brisk.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When does the market start?",
+     "options": [
+      "At four",
+      "At five",
+      "At six",
+      "At nine"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "When does the auction begin?",
+     "options": [
+      "Four",
+      "Seven",
+      "Nine",
+      "Five"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How do the buyers answer?",
+     "options": [
+      "By shouting",
+      "By writing",
+      "With a hand",
+      "By calling"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why do prices fall after six?",
+     "options": [
+      "The goods are bad",
+      "What is left must go before the sun",
+      "The buyers leave",
+      "The market closes"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is an \"auction\"?",
+     "options": [
+      "A sale where people offer higher prices",
+      "A kind of trolley",
+      "The morning market",
+      "A group of porters"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 197
+  },
+  {
+   "id": "a2-d181",
+   "day": 181,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Value of a Good Name",
+   "titleAr": "قيمة الاسم الحلو",
+   "canDo": "تشرح قيمة اسم المحل عند الناس.",
+   "audio": "a2-d181-story.mp3",
+   "passage": "My uncle's shop has no sign and no advertisement, and people come from three streets away. The *name* is worth more than the paint.\n\nHe says a good name is built from small things. You do not sell old oil. You *honest* about the weight, even when the customer cannot see the scale. You keep your *word* when the price goes up after you promised it.\n\nOnce a man came back with a bag of rice that had insects in it. It was not my uncle's rice; it was from another shop and the man had forgotten. My uncle gave him a new bag anyway, and said nothing, and the man told twenty people.\n\n\"That cost me forty pounds,\" he says. \"And it *recommend* me to half the neighbourhood.\"\n\nHe does not call it marketing. He calls it *honour*, which is an old word for something very practical: when people *refer* you to their family, you do not need a sign. You need only to be the same man every day, for twenty years, in front of everybody. He says a shop is a name, and a name is a thing you carry, not a thing you paint on a wall.",
+   "vocab": [
+    {
+     "word": "name",
+     "mark": "name",
+     "ipa": "/neɪm/",
+     "def": "the word people know a shop or person by",
+     "audio": "a2-d181-w-name.mp3"
+    },
+    {
+     "word": "honest",
+     "mark": "honest",
+     "ipa": "/ˈɒnɪst/",
+     "def": "telling the truth, not cheating",
+     "audio": "a2-d181-w-honest.mp3"
+    },
+    {
+     "word": "word",
+     "mark": "word",
+     "ipa": "/wɜːd/",
+     "def": "a promise you have given",
+     "audio": "a2-d181-w-word.mp3"
+    },
+    {
+     "word": "recommend",
+     "mark": "recommend",
+     "ipa": "/ˌrekəˈmend/",
+     "def": "to tell someone that a place or person is good",
+     "audio": "a2-d181-w-recommend.mp3"
+    },
+    {
+     "word": "honour",
+     "mark": "honour",
+     "ipa": "/ˈɒnə(r)/",
+     "def": "the quality of doing what is right",
+     "audio": "a2-d181-w-honour.mp3"
+    },
+    {
+     "word": "refer",
+     "mark": "refer",
+     "ipa": "/rɪˈfɜː(r)/",
+     "def": "to send someone to another person for help",
+     "audio": "a2-d181-w-refer.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Does the shop have a sign?",
+     "options": [
+      "Yes, a big one",
+      "No",
+      "A small one",
+      "Only at night"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does he do about the weight?",
+     "options": [
+      "He is honest about it",
+      "He adds a little",
+      "He hides the scale",
+      "He does not weigh"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the man bring back?",
+     "options": [
+      "Old oil",
+      "A scale",
+      "Money",
+      "Rice with insects"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the uncle do?",
+     "options": [
+      "Refused",
+      "Asked for money",
+      "Gave him a new bag",
+      "Called the police"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"recommend\" mean?",
+     "options": [
+      "To sell something cheaply",
+      "To tell someone a place is good",
+      "To give a new bag",
+      "To promise a price"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 201
+  },
+  {
+   "id": "a2-d182",
+   "day": 182,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Year Everything Cost More",
+   "titleAr": "السنة اللي كل حاجة غليت فيها",
+   "canDo": "تحكي سنة غلي فيها كل حاجة.",
+   "audio": "a2-d182-story.mp3",
+   "passage": "In that year the bread *shrank*, the *packet* of tea got lighter, and the price of both went up. Nobody changed the label. They changed the size.\n\nMy mother noticed in March, when the same *packet* made fewer cups. She wrote it on the back of an envelope: 250 grams, then 200, then 180. Same paper, same colour, same price.\n\nWe learned to *substitute*. Chicken for meat, lentils for chicken, and the *squeeze* in the middle of the month became a normal part of life. My father took his lunch to work, which he had never done, and my sister stopped the piano lessons.\n\nPeople *cope* in silence. Nobody makes a speech about the packet of tea. They just buy the smaller one and say nothing at the shop, and then at home they say something, and the something is usually a joke.\n\nThat year my mother's envelope became a small book. She still has it. When I say prices are high, she opens it and reads me a number from 2016, and we both laugh, and then we are quiet. In the same year my father learned to cook lentils, and he is still proud of it, and it is the only good thing I can say about that year.",
+   "vocab": [
+    {
+     "word": "shrank",
+     "mark": "shrank",
+     "ipa": "/ʃræŋk/",
+     "def": "became smaller",
+     "audio": "a2-d182-w-shrank.mp3"
+    },
+    {
+     "word": "packet",
+     "mark": "packet",
+     "ipa": "/ˈpækɪt/",
+     "def": "the small paper or plastic bag goods are sold in",
+     "audio": "a2-d182-w-packet.mp3"
+    },
+    {
+     "word": "substitute",
+     "mark": "substitute",
+     "ipa": "/ˈsʌbstɪtjuːt/",
+     "def": "to use one thing instead of another",
+     "audio": "a2-d182-w-substitute.mp3"
+    },
+    {
+     "word": "squeeze",
+     "mark": "squeeze",
+     "ipa": "/skwiːz/",
+     "def": "a time when money is tight",
+     "audio": "a2-d182-w-squeeze.mp3"
+    },
+    {
+     "word": "cope",
+     "mark": "cope",
+     "ipa": "/kəʊp/",
+     "def": "to manage a difficult situation",
+     "audio": "a2-d182-w-cope.mp3"
+    },
+    {
+     "word": "label",
+     "mark": "label",
+     "ipa": "/ˈleɪbl/",
+     "def": "the paper on a product that shows what is inside",
+     "audio": "a2-d182-w-label.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What happened to the bread?",
+     "options": [
+      "It got better",
+      "It disappeared",
+      "It shrank",
+      "It got cheaper"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the mother write on the envelope?",
+     "options": [
+      "The price of bread",
+      "The weight of the tea packet",
+      "The shopping list",
+      "A joke"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the family substitute?",
+     "options": [
+      "Chicken for meat and lentils for chicken",
+      "Tea for coffee",
+      "Bread for rice",
+      "Milk for water"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the sister stop?",
+     "options": [
+      "School",
+      "Work",
+      "Cooking",
+      "The piano lessons"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"shrank\" mean?",
+     "options": [
+      "Became dearer",
+      "Became heavier",
+      "Became smaller",
+      "Became sweeter"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 207
+  },
+  {
+   "id": "a2-d183",
+   "day": 183,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Price of a Cup of Tea",
+   "titleAr": "سعر كوباية الشاي",
+   "canDo": "تقارن أسعار وتشرح الفرق.",
+   "audio": "a2-d183-story.mp3",
+   "passage": "The same cup of *tea* costs three pounds at the kiosk, eight at the café near the office, and twenty-two in the hotel by the sea.\n\nIt is the same *teabag*. Sometimes it is the same brand. The *spoon* is the same size, and the water is hot in all three places.\n\nSo what are you paying for? At the kiosk you pay for tea. At the café you pay for a chair, a table and a *waitress* who brings it. At the hotel you pay for the sea, the *saucer* and the feeling that you are a person with a *pricey* life.\n\n\"It is the same tea,\" my friend said, angry about the twenty-two.\n\n\"It is not the same tea,\" I said. \"It is the same leaves in a different room.\"\n\nThis is not a trick. It is the whole economy in one cup: the *difference* is not in the thing, it is in the place and the hour. A man who understands that stops feeling *overcharged* everywhere and starts choosing which room he wants to sit in.",
+   "vocab": [
+    {
+     "word": "tea",
+     "mark": "tea",
+     "ipa": "/tiː/",
+     "def": "the hot drink made from leaves",
+     "audio": "a2-d183-w-tea.mp3"
+    },
+    {
+     "word": "teabag",
+     "mark": "teabag",
+     "ipa": "/ˈtiːbæɡ/",
+     "def": "the small bag of tea leaves",
+     "audio": "a2-d183-w-teabag.mp3"
+    },
+    {
+     "word": "spoon",
+     "mark": "spoon",
+     "ipa": "/spuːn/",
+     "def": "the small tool for eating and stirring",
+     "audio": "a2-d183-w-spoon.mp3"
+    },
+    {
+     "word": "waitress",
+     "mark": "waitress",
+     "ipa": "/ˈweɪtrəs/",
+     "def": "the woman who brings food and drink to your table",
+     "audio": "a2-d183-w-waitress.mp3"
+    },
+    {
+     "word": "saucer",
+     "mark": "saucer",
+     "ipa": "/ˈsɔːsə(r)/",
+     "def": "the small plate under a cup",
+     "audio": "a2-d183-w-saucer.mp3"
+    },
+    {
+     "word": "overcharged",
+     "mark": "overcharged",
+     "ipa": "/ˌəʊvəˈtʃɑːdʒd/",
+     "def": "asked to pay more than is fair",
+     "audio": "a2-d183-w-overcharged.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much is the tea at the kiosk?",
+     "options": [
+      "Eight pounds",
+      "Twenty-two pounds",
+      "Five pounds",
+      "Three pounds"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How much is it at the café?",
+     "options": [
+      "Three",
+      "Twenty-two",
+      "Eight",
+      "Twelve"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What do you pay for at the hotel?",
+     "options": [
+      "The teabag",
+      "The sea and the feeling",
+      "The spoon",
+      "The water"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the writer say is the difference?",
+     "options": [
+      "The place and the hour",
+      "The tea leaves",
+      "The brand",
+      "The size of the cup"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"overcharged\" mean?",
+     "options": [
+      "Given a bigger cup",
+      "Served very quickly",
+      "Paid in advance",
+      "Asked to pay more than is fair"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 181
+  },
+  {
+   "id": "a2-d184",
+   "day": 184,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "When the Salary Comes",
+   "titleAr": "لما الراتب ينزل",
+   "canDo": "تحكي فلوس الشهر بتتوزع إزاي.",
+   "audio": "a2-d184-story.mp3",
+   "passage": "The *payslip* comes on the twenty-eighth, and by the twenty-eighth at noon it is already *planning*, not money. I *withdraw* half in cash and leave half in the bank, and I do a *transfer* for the rent before I do anything else.\n\nThen the *envelope*: food, transport, school, medicine. Four envelopes, written on the front, and the last one has no name, because it is for the thing that always comes.\n\nPeople think the hard part is the shopping. It is not. The hard part is the four days before the payslip, when the envelope is light and everybody at home is polite about it.\n\nI made one rule years ago and it saved me: I never spend the last 300 pounds. It is not savings. It is a wall between me and borrowing, and I have climbed that wall twice.\n\nWhen my son asks why we do not have a bigger television, I show him the envelopes. He is ten, and he already knows that money is not a number. It is a set of decisions, and somebody in the house has to make them.",
+   "vocab": [
+    {
+     "word": "payslip",
+     "mark": "payslip",
+     "ipa": "/ˈpeɪslɪp/",
+     "def": "the paper that shows what you were paid",
+     "audio": "a2-d184-w-payslip.mp3"
+    },
+    {
+     "word": "withdraw",
+     "mark": "withdraw",
+     "ipa": "/wɪðˈdrɔː/",
+     "def": "to take money out of a bank",
+     "audio": "a2-d184-w-withdraw.mp3"
+    },
+    {
+     "word": "transfer",
+     "mark": "transfer",
+     "ipa": "/ˈtrænsfɜː(r)/",
+     "def": "to move money from one account to another",
+     "audio": "a2-d184-w-transfer.mp3"
+    },
+    {
+     "word": "envelope",
+     "mark": "envelope",
+     "ipa": "/ˈenvələʊp/",
+     "def": "the paper cover you put money or letters in",
+     "audio": "a2-d184-w-envelope.mp3"
+    },
+    {
+     "word": "planning",
+     "mark": "planning",
+     "ipa": "/ˈplænɪŋ/",
+     "def": "deciding what to do before you do it",
+     "audio": "a2-d184-w-planning.mp3"
+    },
+    {
+     "word": "rule",
+     "mark": "rule",
+     "ipa": "/ruːl/",
+     "def": "a decision about what you must or must not do",
+     "audio": "a2-d184-w-rule.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When does the salary come?",
+     "options": [
+      "The twenty-eighth",
+      "The first",
+      "The fifteenth",
+      "The last day"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How many envelopes?",
+     "options": [
+      "Three",
+      "Two",
+      "Five",
+      "Four"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What is the last envelope for?",
+     "options": [
+      "The rent",
+      "School",
+      "The thing that always comes",
+      "Medicine"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is his rule?",
+     "options": [
+      "Never borrow",
+      "Never spend the last 300 pounds",
+      "Never buy a television",
+      "Never use cash"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"withdraw\" mean?",
+     "options": [
+      "To take money out of a bank",
+      "To save money",
+      "To spend money",
+      "To count money"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 187
+  },
+  {
+   "id": "a2-d185",
+   "day": 185,
+   "level": "A2",
+   "audience": "ما بعد المبتدئ",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Shop That Sells Everything",
+   "titleAr": "المحل اللي بيبيع كل حاجة",
+   "canDo": "تفهم ليه السعر بيختلف من مكان لمكان.",
+   "audio": "a2-d185-story.mp3",
+   "passage": "The shop at the corner sells *everything*: bread, phone cards, *batteries*? No, batteries are at the other shop. It sells what the street needs at seven in the morning and at eleven at night.\n\nIt is not cheap. The *convenience* costs money, and the owner knows it. A packet of biscuits here is two pounds more than in the supermarket, and nobody argues, because the supermarket is a bus ride away.\n\nAt the *checkout*, which is a table with a *barcode* reader that does not work, he types the price by hand. He knows the price of 400 things and he updates them in his head when the *discount* from the wholesaler changes.\n\n\"Why is the water dearer than the shop next door?\" I asked.\n\n\"Because I open at six and I close at midnight,\" he said. \"And because when your child is ill at eleven at night, my door is open and the other one is not.\"\n\nI paid. It is not the cheapest shop in the city. It is the cheapest shop at eleven at night, and those are two different things.",
+   "vocab": [
+    {
+     "word": "everything",
+     "mark": "everything",
+     "ipa": "/ˈevriθɪŋ/",
+     "def": "all things",
+     "audio": "a2-d185-w-everything.mp3"
+    },
+    {
+     "word": "convenience",
+     "mark": "convenience",
+     "ipa": "/kənˈviːniəns/",
+     "def": "the quality of being easy and near",
+     "audio": "a2-d185-w-convenience.mp3"
+    },
+    {
+     "word": "checkout",
+     "mark": "checkout",
+     "ipa": "/ˈtʃekaʊt/",
+     "def": "the place in a shop where you pay",
+     "audio": "a2-d185-w-checkout.mp3"
+    },
+    {
+     "word": "barcode",
+     "mark": "barcode",
+     "ipa": "/ˈbɑːkəʊd/",
+     "def": "the black lines on a product that a machine reads",
+     "audio": "a2-d185-w-barcode.mp3"
+    },
+    {
+     "word": "discount",
+     "mark": "discount",
+     "ipa": "/ˈdɪskaʊnt/",
+     "def": "a lower price than usual",
+     "audio": "a2-d185-w-discount.mp3"
+    },
+    {
+     "word": "wholesaler",
+     "mark": "wholesaler",
+     "ipa": "/ˈhəʊlseɪlə(r)/",
+     "def": "the business that sells goods to shops",
+     "audio": "a2-d185-w-wholesaler.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the shop sell?",
+     "options": [
+      "Only bread",
+      "What the street needs",
+      "Only phone cards",
+      "Nothing cheap"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why is it not cheap?",
+     "options": [
+      "Convenience costs money",
+      "The goods are better",
+      "The owner is greedy",
+      "It is a supermarket"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How does he type the price?",
+     "options": [
+      "With a barcode reader",
+      "A worker tells him",
+      "He does not type",
+      "By hand"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why is the water dearer?",
+     "options": [
+      "It is imported",
+      "It is cold",
+      "He opens at six and closes at midnight",
+      "The shop next door is closed"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is a \"wholesaler\"?",
+     "options": [
+      "A shop that sells everything",
+      "A business that sells goods to shops",
+      "A kind of discount",
+      "A barcode reader"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 183
   }
  ]
 }
