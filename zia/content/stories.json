@@ -40,7 +40,8 @@
   "batch-34-b2-d264-266",
   "batch-35-b2-d267-271",
   "batch-101-c1-d321-325",
-  "batch-102-c1-d326-330"
+  "batch-102-c1-d326-330",
+  "batch-103-c1-d331-335"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -31264,6 +31265,556 @@
     }
    ],
    "words": 626
+  },
+  {
+   "id": "c1-d331",
+   "day": 331,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "Notes from a Slow Train",
+   "titleAr": "ملاحظات من قطر بطيء",
+   "canDo": "تكتب ملاحظات من قطر بطيء.",
+   "audio": "c1-d331-story.mp3",
+   "passage": "The train left at ten past six and arrived at twenty past three, which is nine hours for a journey a bus does in five. I had chosen it deliberately, which is the kind of sentence a man writes when he wants you to know that his wasted day was a decision.\n\nI had a *compartment* to myself for the first hour, and then a woman came in with two bags and a boy of about seven, and the three of us sat in a space designed for six and pretended it was comfortable. The *itinerary* on the wall said the train stopped at eleven places, and by the fourth I had stopped reading the names and started watching the platforms instead.\n\nThere is a particular kind of *slowness* that only trains produce. It is not the slowness of waiting, which is empty, or of illness, which is frightened. It is the slowness of a thing that is definitely going somewhere and is in no hurry to be admired for it. The boy fell asleep against the window at eight and woke up at half past ten and asked whether we had left the country yet, and the answer was that we had not left the province.\n\nI had brought a notebook and wrote four pages, of which two were about the woman. She was travelling to a town I had never heard of to sit with a sister who had been ill for a year, and she had brought a bag of oranges because the sister liked them, and she was worried they would be too heavy at the other end. That was the whole of what I learned about her in nine hours, and it was enough to make the day feel like an exchange rather than a delay.\n\nAt one stop, in a *remote* stretch with nothing but a water tower and three men sitting on a wall, a man got on with a chicken in a cardboard box and sat down as if this were the most ordinary thing in the world, which on that line it probably was. Nobody looked. The boy looked, and the man let him look, and then he opened the box a little so the boy could see inside, and the two of them had a conversation that lasted twenty minutes without a single word about the chicken.\n\nI have thought since about how much of travel is a *marginal* activity. You are not working, not resting properly, not at home, and for a few hours you belong to nowhere at all. People who travel a lot become addicted to that, and they should be careful, because a man can get used to belonging to nowhere and then find that he belongs to nothing.\n\nThe *transit* itself was the point, and I knew that when I got off and could not remember what I had been worried about the day before. Nine hours of a slow train had done something that a week of holiday had failed to do the previous summer, and I have not been able to explain it to anybody, including myself, without sounding like a man recommending poverty to a rich friend.\n\nThe ticket cost less than lunch in the city I left. I still have it, folded in the notebook, and every so often I take it out and look at the eleven names printed on it in the small grey type that railways use, as if they were trying not to be read.\n\nThe woman got off two stops before me and I helped her with the bag of oranges, and she said something I did not catch and then repeated it slowly, which is what people do when they decide you are worth the trouble. It was a blessing of some kind. I have no idea what it meant, and I have been carrying it around for eleven years as if it were change in a pocket.",
+   "vocab": [
+    {
+     "word": "compartment",
+     "mark": "compartment",
+     "ipa": "/kəmˈpɑːtmənt/",
+     "def": "a separate room or section in a train",
+     "audio": "c1-d331-w-compartment.mp3"
+    },
+    {
+     "word": "itinerary",
+     "mark": "itinerary",
+     "ipa": "/aɪˈtɪnərəri/",
+     "def": "the plan of a journey, with places and times",
+     "audio": "c1-d331-w-itinerary.mp3"
+    },
+    {
+     "word": "slowness",
+     "mark": "slowness",
+     "ipa": "/ˈsləʊnəs/",
+     "def": "the quality of moving or happening without speed",
+     "audio": "c1-d331-w-slowness.mp3"
+    },
+    {
+     "word": "remote",
+     "mark": "remote",
+     "ipa": "/rɪˈməʊt/",
+     "def": "far away from towns and other people",
+     "audio": "c1-d331-w-remote.mp3"
+    },
+    {
+     "word": "marginal",
+     "mark": "marginal",
+     "ipa": "/ˈmɑːdʒɪnl/",
+     "def": "small and not central or important",
+     "audio": "c1-d331-w-marginal.mp3"
+    },
+    {
+     "word": "transit",
+     "mark": "transit",
+     "ipa": "/ˈtrænzɪt/",
+     "def": "the process of moving from one place to another",
+     "audio": "c1-d331-w-transit.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long did the journey take?",
+     "options": [
+      "Five hours",
+      "Six hours",
+      "Three hours",
+      "Nine hours"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why was the woman travelling?",
+     "options": [
+      "To visit her son",
+      "To sell oranges",
+      "To sit with her ill sister",
+      "To start a new job"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the man at the remote stop bring on the train?",
+     "options": [
+      "A bicycle",
+      "A chicken in a cardboard box",
+      "A bag of oranges",
+      "A water container"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the writer say travel can make a person?",
+     "options": [
+      "Used to belonging to nowhere",
+      "Afraid of strangers",
+      "Impatient with slow trains",
+      "Fond of timetables"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does the writer mean by calling travel a \"marginal\" activity?",
+     "options": [
+      "It costs very little money",
+      "It happens at the edge of the country",
+      "It is written in the margins of a notebook",
+      "You are not working, not resting, and belong to nowhere for a while"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 663
+  },
+  {
+   "id": "c1-d332",
+   "day": 332,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "A Stranger's Kindness and Its Price",
+   "titleAr": "طيبة غريب وتمنها",
+   "canDo": "تحلل تمن مساعدة غريب.",
+   "audio": "c1-d332-story.mp3",
+   "passage": "I lost my wallet on the second day, in a city where I knew nobody and spoke perhaps forty words of the language. A man in a hardware shop, who was about sixty and had been watching me fail to explain myself for ten minutes, closed his shop and walked me to a police station, and then to a bank, and then bought me lunch, and refused every offer I made to repay him.\n\nHis *generosity* was not the interesting part. The interesting part was what it did to me. By four in the afternoon I was *indebted* to a man whose surname I did not know, and I could not stop trying to pay him. I offered money, which he refused. I offered to buy him something, which he refused. I offered to send him something from my country, and he laughed and said the post office here was a museum.\n\nPeople say *charity* is supposed to make the receiver grateful. What it actually made me was restless. There is a small *humiliation* in being helped by someone who will not let you balance the account, and the humiliation is not the helper's fault and is not a reason to refuse help. It is simply the price, and nobody mentions it in the stories we tell about good people.\n\nI have been on the other side of this, and I was worse at it. In my own city I once paid a taxi fare for a stranger who had been robbed, and I felt excellent for two days, and I did not notice that I had made him tell me the whole story twice so that I could be sure he deserved it. I wanted to *spoil* the gesture by making it exact. I wanted to be able to say, later, that I had judged correctly.\n\nThe man in the shop did not judge anything. He looked at a foreigner with no money and he did the arithmetic in about four seconds, and the arithmetic was that this would cost him an afternoon and he had an afternoon. That is all. He was not being a saint and he did not want a *consolation* for anything. He was a man with a shop and an afternoon, and I happened to arrive in the middle of it.\n\nWhen I left, he gave me his address on a piece of paper, and I have never written to it. For years I told myself this was because of the post office, which was a lie. The truth is that writing would have reopened the account, and by then I preferred to leave it closed and unbalanced, which is a strange thing to be proud of and I was quietly proud of it.\n\nThe piece of paper is in a drawer in my desk. I know exactly which drawer. Every so often I take it out and think about the *conscience* of a man who accepted a kindness and then spent fifteen years deciding not to answer it, and I put it back, and I do not write, and I have stopped pretending that this is a story about a good man in a hardware shop.\n\nI have thought about the arithmetic of that afternoon ever since. He spent perhaps four hours and a small amount of money on a stranger, and he did it with the ease of a man doing something he had done before, and I have come to believe that the ease was the gift. He did not make a story out of me. He did not ask me to be grateful in a way he could watch. He simply moved me from one side of a problem to the other, and then went back to his shop, and the whole thing took an afternoon because an afternoon was what it took.",
+   "vocab": [
+    {
+     "word": "generosity",
+     "mark": "generosity",
+     "ipa": "/ˌdʒenəˈrɒsəti/",
+     "def": "the quality of giving freely to others",
+     "audio": "c1-d332-w-generosity.mp3"
+    },
+    {
+     "word": "indebted",
+     "mark": "indebted",
+     "ipa": "/ɪnˈdetɪd/",
+     "def": "owing something to someone who helped you",
+     "audio": "c1-d332-w-indebted.mp3"
+    },
+    {
+     "word": "charity",
+     "mark": "charity",
+     "ipa": "/ˈtʃærəti/",
+     "def": "help given to people who need it",
+     "audio": "c1-d332-w-charity.mp3"
+    },
+    {
+     "word": "humiliation",
+     "mark": "humiliation",
+     "ipa": "/hjuːˌmɪliˈeɪʃn/",
+     "def": "the feeling of being made to look small",
+     "audio": "c1-d332-w-humiliation.mp3"
+    },
+    {
+     "word": "spoil",
+     "mark": "spoil",
+     "ipa": "/spɔɪl/",
+     "def": "to damage something good",
+     "audio": "c1-d332-w-spoil.mp3"
+    },
+    {
+     "word": "conscience",
+     "mark": "conscience",
+     "ipa": "/ˈkɒnʃəns/",
+     "def": "the sense inside you of right and wrong",
+     "audio": "c1-d332-w-conscience.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did the shop owner do for the writer?",
+     "options": [
+      "Closed his shop and walked him to a police station and a bank",
+      "Lent him a phone",
+      "Called his embassy",
+      "Gave him a job for the day"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the writer offer that the man refused?",
+     "options": [
+      "Only money",
+      "Nothing at all",
+      "A written promise",
+      "Money, a gift, and something sent from his country"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why did the writer feel restless?",
+     "options": [
+      "He had lost his passport too",
+      "He did not like the lunch",
+      "He could not balance the account with the man",
+      "He wanted to go home"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the writer do for a stranger in his own city?",
+     "options": [
+      "Gave him a place to sleep",
+      "Paid a taxi fare for a man who had been robbed",
+      "Bought him lunch",
+      "Walked him to a bank"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, why does the writer call his own pride in the taxi story a \"consolation\"?",
+     "options": [
+      "It made him feel good instead of facing what he had actually done",
+      "It paid back the shop owner",
+      "It was a gift to the stranger",
+      "It was the only money he had"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 643
+  },
+  {
+   "id": "c1-d333",
+   "day": 333,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Tourist's Conscience",
+   "titleAr": "ضمير السائح",
+   "canDo": "تناقش ضمير السائح.",
+   "audio": "c1-d333-story.mp3",
+   "passage": "The boy was about nine and he was selling postcards outside a place that tourists are told to visit, and I took his photograph, and then I bought the postcards, and then I walked away and felt the exact mixture of warmth and shame that people in my position are supposed to feel.\n\nThis is not a story about whether to buy the postcards. Buy the postcards. The question I have been chewing on for years is smaller and more uncomfortable: why did I take the photograph, and what did I think it was for?\n\nA *pilgrimage* is what we call it when the journey has a meaning attached, and the meaning is usually attached by other people. I had come to see a famous thing, and on the way I had seen a boy, and the boy was more interesting than the famous thing, and I wanted to keep him. That is what a photograph is, if you are honest: a small act of ownership performed with a machine.\n\nWhat protected him, if anything did, was *anonymity*. He will never know that a man in a blue shirt has a picture of him on a hard drive in a flat in another country, and I will never know his name. I have decided this is not the same as respect. It is simply the arrangement that made it possible for me to take the picture without asking, and the fact that it is invisible does not make it fair.\n\nThe *displacement* I felt that afternoon is familiar to anyone who has travelled for pleasure in a poor country. You are a walking wallet with a camera, and everyone you meet is performing a version of themselves for you, and you are performing a version of yourself for them, and both performances are *exile* of a kind: the real person is somewhere else, at home, doing the washing.\n\nThe people who live there do not have the option of being *mute* about it. A man who sells postcards all day has to decide, every morning, how to look at people like me, and whatever he decides will be wrong for somebody. I got to decide once, in an afternoon, and then get on a bus.\n\nThere is a *stubbornness* in the way travellers defend this. We say we are supporting the local economy, which is true, and we say the photographs are a way of remembering, which is also true, and we say that refusing to look is worse than looking, which I am not sure about. All of it is true enough to be useful and none of it is quite the answer to the question of why the camera came out of the bag at that moment and not the one before.\n\nI have not deleted the photograph. I look at it about once a year, and every year it seems to be about a different thing: first about him, then about me, and now, mostly, about the street behind him, which has changed beyond recognition and no longer contains the shop I remember.\n\nThe other tourists on that street were doing the same thing I was doing, and I recognised them by their cameras and their careful way of standing. We did not speak to each other. There is a silent agreement among people like us that we will not compare notes, because comparing notes would turn the afternoon into a transaction with a price, and none of us wanted to know the price. So we took our photographs and bought our postcards and got on our buses, and the street went on being a street after we had gone, which is the part that took me years to understand.",
+   "vocab": [
+    {
+     "word": "pilgrimage",
+     "mark": "pilgrimage",
+     "ipa": "/ˈpɪlɡrɪmɪdʒ/",
+     "def": "a journey to a place that matters deeply to you",
+     "audio": "c1-d333-w-pilgrimage.mp3"
+    },
+    {
+     "word": "anonymity",
+     "mark": "anonymity",
+     "ipa": "/ˌænəˈnɪməti/",
+     "def": "the state of being unknown by name",
+     "audio": "c1-d333-w-anonymity.mp3"
+    },
+    {
+     "word": "displacement",
+     "mark": "displacement",
+     "ipa": "/dɪsˈpleɪsmənt/",
+     "def": "the feeling of being out of your proper place",
+     "audio": "c1-d333-w-displacement.mp3"
+    },
+    {
+     "word": "exile",
+     "mark": "exile",
+     "ipa": "/ˈeksaɪl/",
+     "def": "being away from your own country or home",
+     "audio": "c1-d333-w-exile.mp3"
+    },
+    {
+     "word": "mute",
+     "mark": "mute",
+     "ipa": "/mjuːt/",
+     "def": "silent, unable or unwilling to speak",
+     "audio": "c1-d333-w-mute.mp3"
+    },
+    {
+     "word": "stubbornness",
+     "mark": "stubbornness",
+     "ipa": "/ˈstʌbənnəs/",
+     "def": "refusing to change your mind or behaviour",
+     "audio": "c1-d333-w-stubbornness.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did the writer do with the boy?",
+     "options": [
+      "Gave him money and left",
+      "Took his photograph and bought his postcards",
+      "Argued with him",
+      "Took him to a shop"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the question the writer has been chewing on?",
+     "options": [
+      "Why he took the photograph and what he thought it was for",
+      "Whether the postcards were too expensive",
+      "Whether the boy was really nine",
+      "Whether the famous thing was worth seeing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the writer call a photograph when you are honest?",
+     "options": [
+      "A record of the local economy",
+      "A kind of payment",
+      "A way of asking permission",
+      "A small act of ownership performed with a machine"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the writer say the anonymity gave him?",
+     "options": [
+      "A fair exchange",
+      "A memory of the boy's name",
+      "The ability to take the picture without asking",
+      "A reason to delete it"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does the writer mean by saying both performances are a kind of \"exile\"?",
+     "options": [
+      "Both of them are living abroad",
+      "Each person's real self is somewhere else, at home",
+      "They both come from poor countries",
+      "They are both silent about the truth"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 623
+  },
+  {
+   "id": "c1-d334",
+   "day": 334,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "Where the Road Forgets You",
+   "titleAr": "مكان بيخليك تنسى نفسك",
+   "canDo": "تتكلم عن مكان بيخليك تنسى نفسك.",
+   "audio": "c1-d334-story.mp3",
+   "passage": "There is a town at the end of a road that takes four hours and has no reason to exist except that people were born there. I went for two nights and stayed six, and I have never been able to explain to anyone what happened, and I have stopped trying.\n\nThe *outpost* has one street, a bakery, a school with eleven children in it, and a hotel that is really a house with three rooms. The *tarmac* ends two kilometres before the town, so the last part of the journey is dust, and the dust is the first thing you notice and the last thing you forget.\n\nWhat I did there, in six days, was almost nothing. I read half a book. I walked to the water tower and back four times. I drank tea with a man who kept bees and did not speak my language, and we developed a conversation made of numbers and gestures that was more satisfying than most of the conversations I have at home.\n\nThis is the part that people find hard to believe: I did not feel bored. Boredom requires you to have somewhere else you would rather be, and I did not, and after about the second day I stopped checking the time. A man who has been *rootless* for years will recognise that feeling when it arrives, because it is the absence of a small, constant pressure he had stopped noticing.\n\nI have since read that this is what *nomad* communities describe as the point of moving: not the arrival, but the moment the mind lets go of the last place. I do not think that is quite what happened to me. I think I was simply in a place where nobody knew anything about me, and that anonymity turned out to be restful in a way that a holiday never is, because a holiday is a performance in a nicer location.\n\nThere was one other thing, and it is the reason I am writing this. On the fifth night I sat outside the hotel and found myself thinking about a mistake I had made at work three years earlier, and I thought about it for perhaps an hour, and then something in me finished with it. I have not been able to produce that result since, in any city, with any amount of time off. I have tried.\n\nBy the sixth day I was *brooding* about whether I had begun to use the place as an escape, which is exactly the kind of thought that ruins a good thing. I have a *sketch* of the town in the back of a notebook: the bakery, the water tower, the man with the bees, drawn badly. I look at it more often than I look at photographs of anywhere I have actually lived.\n\nI have tried to explain the town to two friends and both times I heard myself describing a place that sounded boring, and I stopped, because the thing I was trying to describe was not the place. It was the state of a man who has stopped performing for anybody, and there is no photograph of that, and no story that survives being told at dinner. You cannot recommend it. You can only notice, afterwards, that you have been sleeping better for a year and cannot say why.\n\nI have not been back. I am afraid of finding a road where the tarmac now reaches the water tower, and a hotel with nine rooms and a sign over the door, and a man with bees who has sold the hives and taken up something easier. Some places are only useful to us as the version we remember, and going back is how you find out that you have been keeping a photograph instead of a town.",
+   "vocab": [
+    {
+     "word": "outpost",
+     "mark": "outpost",
+     "ipa": "/ˈaʊtpəʊst/",
+     "def": "a small settlement far from any town",
+     "audio": "c1-d334-w-outpost.mp3"
+    },
+    {
+     "word": "tarmac",
+     "mark": "tarmac",
+     "ipa": "/ˈtɑːmæk/",
+     "def": "the hard surface of a road",
+     "audio": "c1-d334-w-tarmac.mp3"
+    },
+    {
+     "word": "rootless",
+     "mark": "rootless",
+     "ipa": "/ˈruːtləs/",
+     "def": "having no settled home or place of belonging",
+     "audio": "c1-d334-w-rootless.mp3"
+    },
+    {
+     "word": "nomad",
+     "mark": "nomad",
+     "ipa": "/ˈnəʊmæd/",
+     "def": "a person who moves from place to place",
+     "audio": "c1-d334-w-nomad.mp3"
+    },
+    {
+     "word": "brooding",
+     "mark": "brooding",
+     "ipa": "/ˈbruːdɪŋ/",
+     "def": "thinking about something for a long time in a worried way",
+     "audio": "c1-d334-w-brooding.mp3"
+    },
+    {
+     "word": "sketch",
+     "mark": "sketch",
+     "ipa": "/sketʃ/",
+     "def": "a quick, simple drawing",
+     "audio": "c1-d334-w-sketch.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long did the writer plan to stay, and how long did he stay?",
+     "options": [
+      "One week, and he stayed two",
+      "Three nights, and he stayed three",
+      "Two nights, and he stayed six",
+      "Six nights, and he stayed two"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did he do with the man who kept bees?",
+     "options": [
+      "Argued about the price of honey",
+      "Drank tea and talked with numbers and gestures",
+      "Wrote him a letter",
+      "Taught him English"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why was he not bored?",
+     "options": [
+      "Boredom needs somewhere else you would rather be",
+      "There was a lot to see",
+      "He was working every day",
+      "He slept most of the time"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What happened on the fifth night?",
+     "options": [
+      "He decided to move there",
+      "He lost his notebook",
+      "He met another traveller",
+      "He thought about an old mistake until he finished with it"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does the writer say the anonymity gave him?",
+     "options": [
+      "A way to avoid paying for the hotel",
+      "A new name",
+      "Rest, because a holiday is a performance in a nicer location",
+      "A reason to leave early"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 638
+  },
+  {
+   "id": "c1-d335",
+   "day": 335,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "An Inventory of Departures",
+   "titleAr": "جرد الرحلات",
+   "canDo": "تعمل جرد لمرات الرحيل.",
+   "audio": "c1-d335-story.mp3",
+   "passage": "I made a list once of every time I had left somewhere for good, and there were fourteen, and eleven of them were in the same three years. The list was supposed to be an *itinerary* of a life. It read like a list of accidents.\n\nThe earliest one I can remember properly was a *voyage* by sea at nineteen, and what I remember is not the sea. It is the plastic bag of food my mother gave me at the gate and the fact that I did not open it until the second day, because opening it would have been admitting that I was on my way somewhere.\n\nNobody tells you that leaving is a skill. Some people do it well: they say the difficult sentence at the right moment, they leave a forwarding address, they take one thing that matters and give the rest away. I did none of that for years. I left flats with everything in them and paid rent for two extra months because I could not face the conversation, which is a very expensive way to avoid twenty minutes of being honest.\n\nThe *transplant* is the thing that costs. Not the move, the transplant: the period afterwards when the new place has not yet accepted you and the old place has stopped expecting you, and you are a man with a suitcase in a room that smells of paint, and every small thing has to be learned from the beginning, including where to buy bread.\n\nI have found one *remedy* for that, and it is not a good one. I used to call home and describe the new city as if I were reporting to a committee, and the descriptions got better and the homesickness did not go away, and after a while I understood that I was not talking to them at all. I was talking to the version of myself that had left, trying to convince him he had done the right thing.\n\nThere is a kind of *telepathy* between people who have both left the same place. You do not need to explain the street, the smell of the stairs, the particular way the man in the shop counted change. A single word will do it, and the conversation moves on, and both of you are quietly somewhere else for a moment.\n\nI used to think the *shuffle* of departures would end when I finally settled. It did not end; it changed shape. Now I am the one who stays, and people leave me, and I have discovered that being left is a skill too, and I am not much better at it than I was at leaving.\n\nWhat I would *bequeath* to anyone doing this for the first time is one sentence: take the small thing. Not the papers, not the furniture, the small thing that your hand goes to when you are not thinking. I have a plastic bag of nothing in particular from my mother's kitchen, and I have carried it through six cities, and it is the only object in my flat that has never once been in a box.\n\nThe list is in a notebook I no longer keep, and I have thought about making it again with dates and reasons, and I have decided not to. A list of departures is not a record of a life; it is a record of the moments a life was interrupted, and the fourteen entries say nothing about the years in between, which are where the living actually happened. What I would want on a list, if I made one honestly, is not the leaving. It is the eleven months afterwards, in each city, when nothing happened and I was learning where to buy bread.",
+   "vocab": [
+    {
+     "word": "voyage",
+     "mark": "voyage",
+     "ipa": "/ˈvɔɪɪdʒ/",
+     "def": "a long journey, usually by sea or in space",
+     "audio": "c1-d335-w-voyage.mp3"
+    },
+    {
+     "word": "transplant",
+     "mark": "transplant",
+     "ipa": "/ˈtrænsplɑːnt/",
+     "def": "a thing moved from one place to another",
+     "audio": "c1-d335-w-transplant.mp3"
+    },
+    {
+     "word": "remedy",
+     "mark": "remedy",
+     "ipa": "/ˈremədi/",
+     "def": "a way of dealing with a problem",
+     "audio": "c1-d335-w-remedy.mp3"
+    },
+    {
+     "word": "telepathy",
+     "mark": "telepathy",
+     "ipa": "/təˈlepəθi/",
+     "def": "knowing what someone thinks without words",
+     "audio": "c1-d335-w-telepathy.mp3"
+    },
+    {
+     "word": "shuffle",
+     "mark": "shuffle",
+     "ipa": "/ˈʃʌfl/",
+     "def": "a slow, dragging way of moving or changing",
+     "audio": "c1-d335-w-shuffle.mp3"
+    },
+    {
+     "word": "bequeath",
+     "mark": "bequeath",
+     "ipa": "/bɪˈkwiːð/",
+     "def": "to leave something to someone after you die",
+     "audio": "c1-d335-w-bequeath.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many departures were on the writer's list?",
+     "options": [
+      "Eleven",
+      "Three",
+      "Nineteen",
+      "Fourteen"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does he remember about leaving at nineteen?",
+     "options": [
+      "The sound of the sea",
+      "The ticket office",
+      "The plastic bag of food his mother gave him",
+      "The friends on the deck"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why did he pay two extra months of rent?",
+     "options": [
+      "He had no money for a van",
+      "He could not face the conversation with the landlord",
+      "He wanted to keep the flat",
+      "The contract required it"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did he realise about the calls home?",
+     "options": [
+      "He was trying to convince himself he had done the right thing",
+      "They were too expensive",
+      "His family had stopped listening",
+      "They made him more homesick"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does he mean by saying the shuffle of departures \"changed shape\"?",
+     "options": [
+      "He stopped travelling altogether",
+      "He moved to a smaller city",
+      "He lost touch with everybody",
+      "He became the one who stays and is left"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 627
   }
  ]
 }
