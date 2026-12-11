@@ -598,7 +598,7 @@
      "q": "Why does he walk up every day?",
      "options": [
       "There is no elevator",
-      "The lift is broken",
+      "The elevator is broken",
       "He likes sport",
       "The stairs are new"
      ],
@@ -648,7 +648,7 @@
    "title": "The Man Who Waters the Plants",
    "titleAr": "الراجل اللي بيروي الزرع",
    "canDo": "تتكلم عن جارك وشغله في جمل قصيرة.",
-   "passage": "My *neighbor* is called Uncle Fathy. He is sixty-eight and he does not work now. He *retired* last year from the post office.\n\nEvery morning at seven he goes out to his small *garden* in front of the building. He *waters* the *plants* with a green can. Then he sits on a chair and drinks tea.\n\nWhen I leave for work, he says, \"Good morning. The weather is nice today.\"\n\nWe *chat* for two minutes about the street, the price of bread, or football. He knows every person in the building. He knows who is sick, who has a new baby, and who is looking for work.\n\n\"You know everybody,\" I tell him.\n\n\"I have time,\" he says. \"Time is a job too.\"\n\nHis plants are the best in the street. Everybody stops to look at them.",
+   "passage": "My *neighbor* is called Uncle Fathy. He is sixty-eight and he does not work now. He *retired* last year from the post office.\n\nEvery morning at seven he goes out to his small *garden* in front of the building. He *waters* the *plants* with a green can. Then he sits on a chair and drinks tea.\n\nWhen I leave for work, he says, \"Good morning. The weather is nice today.\"\n\nWe *chat* for two minutes about the street, the price of bread, or soccer. He knows every person in the building. He knows who is sick, who has a new baby, and who is looking for work.\n\n\"You know everybody,\" I tell him.\n\n\"I have time,\" he says. \"Time is a job too.\"\n\nHis plants are the best in the street. Everybody stops to look at them.",
    "vocab": [
     {
      "word": "neighbor",
@@ -729,8 +729,8 @@
      "options": [
       "Only work",
       "Nothing",
-      "Only football",
-      "The street, bread and football"
+      "Only soccer",
+      "The street, bread and soccer"
      ],
      "answer": 3
     },
@@ -745,7 +745,7 @@
      "answer": 2
     }
    ],
-   "audio": "a1-d06-story.mp3",
+   "audio": "a1-d06-story-rw34-us.mp3",
    "words": 137
   },
   {
@@ -2704,7 +2704,7 @@
     {
      "word": "round trip",
      "mark": "round trip",
-     "ipa": "/ˈraʊnd trɪp/",
+     "ipa": "/ˌraʊnd ˈtrɪp/",
      "def": "a ticket that takes you there and back again",
      "audio": "a1-d21-w-round-trip-rw33-us.mp3"
     },
@@ -2753,7 +2753,7 @@
      "options": [
       "One way",
       "A bus ticket",
-      "Two one-ways",
+      "Two separate tickets",
       "Round trip"
      ],
      "answer": 3
@@ -4122,7 +4122,7 @@
    "title": "Coming Home on Sunday",
    "titleAr": "رجوع البيت يوم الحد",
    "canDo": "تحكي رجوعك من السفر وتقول ارتحت ولا لأ.",
-   "passage": "The *journey* home takes five hours. I sit by the window and sleep for two of them.\n\nWhen I arrive, my mother is at the door. \"You look tired,\" she says.\n\n\"I am tired, but I am *glad* to be *back*.\"\n\nI *unpack* slowly. Everything smells of the sea. My dirty clothes go in a bag, and my shoes go outside.\n\n\"Did you *rest*?\" she asks.\n\n\"Not much. I walked every day.\"\n\n\"Then you need rest now.\"\n\nShe makes me soup and I eat it in the kitchen. Then I *sleep* for three hours in the afternoon. When I wake up, the house is quiet, and somebody is cooking upstairs.\n\nA holiday is good, but this is better: my own bed, my mother's soup, and no timetable.",
+   "passage": "The *journey* home takes five hours. I sit by the window and sleep for two of them.\n\nWhen I arrive, my mother is at the door. \"You look tired,\" she says.\n\n\"I am tired, but I am *glad* to be *back*.\"\n\nI *unpack* slowly. Everything smells of the sea. My dirty clothes go in a bag, and my shoes go outside.\n\n\"Did you *rest*?\" she asks.\n\n\"Not much. I walked every day.\"\n\n\"Then you need rest now.\"\n\nShe makes me soup and I eat it in the kitchen. Then I *sleep* for three hours in the afternoon. When I wake up, the house is quiet, and somebody is cooking upstairs.\n\nA vacation is good, but this is better: my own bed, my mother's soup, and no schedule.",
    "vocab": [
     {
      "word": "journey",
@@ -4219,7 +4219,7 @@
      "answer": 1
     }
    ],
-   "audio": "a1-d34-story.mp3",
+   "audio": "a1-d34-story-rw34-us.mp3",
    "words": 127
   },
   {
@@ -5002,7 +5002,7 @@
    "title": "The Man at the Electricity Office",
    "titleAr": "الراجل في مكتب الكهربا",
    "canDo": "تتعامل مع مكتب خدمات وتقول طلبك.",
-   "passage": "The first *bill* comes in a small envelope. It is for two months, and the number is big. I go to the electricity office to ask about it.\n\nInside, forty people wait at one window. I take a *number* and sit. After an hour, they call me.\n\n\"I do not understand this bill,\" I say at the *counter*. \"I moved in one month ago.\"\n\nShe looks at the paper. \"This is for the flat, not for you. The old man did not pay.\"\n\n\"What can I do?\"\n\n\"Fill this *form*,\" she says. \"Bring a *copy* of your contract and a *stamp* from the building. Then we change the name.\"\n\nI fill it at home. It takes two days and three visits, but in the end the bill has my name on it, and the number is small. My neighbor says it is normal. \"Here,\" he says, \"the paper is the hard part.\"",
+   "passage": "The first *bill* comes in a small envelope. It is for two months, and the number is big. I go to the electricity office to ask about it.\n\nInside, forty people wait at one window. I take a *number* and sit. After an hour, they call me.\n\n\"I do not understand this bill,\" I say at the *counter*. \"I moved in one month ago.\"\n\nShe looks at the paper. \"This is for the apartment, not for you. The old man did not pay.\"\n\n\"What can I do?\"\n\n\"Fill this *form*,\" she says. \"Bring a *copy* of your contract and a *stamp* from the building. Then we change the name.\"\n\nI fill it at home. It takes two days and three visits, but in the end the bill has my name on it, and the number is small. My neighbor says it is normal. \"Here,\" he says, \"the paper is the hard part.\"",
    "vocab": [
     {
      "word": "bill",
@@ -5015,7 +5015,7 @@
      "word": "number",
      "mark": "number",
      "ipa": "/ˈnʌmbər/",
-     "def": "a piece of paper with a number that keeps your place in a queue",
+     "def": "a piece of paper with a number that keeps your place in a line",
      "audio": "a1-d47-w-number.mp3"
     },
     {
@@ -5064,7 +5064,7 @@
       "He used a lot of electricity",
       "It is a mistake in the office",
       "The old man did not pay",
-      "The flat is very big"
+      "The apartment is very big"
      ],
      "answer": 2
     },
@@ -5099,7 +5099,7 @@
      "answer": 3
     }
    ],
-   "audio": "a1-d47-story.mp3",
+   "audio": "a1-d47-story-rw34-us.mp3",
    "words": 152
   },
   {
@@ -5112,7 +5112,7 @@
    "title": "A Bed and a Chair",
    "titleAr": "سرير وكرسي",
    "canDo": "تشتري أساسيات البيت وتسأل عن السعر والتوصيل.",
-   "passage": "My flat has a mattress on the floor and one chair. I need a bed, a table and a cupboard. I go to a shop that sells *second-hand* *furniture*.\n\nThe man there knows the shop well. \"For a small flat, take this bed. It is old, but strong.\"\n\n\"How much?\"\n\n\"Eight hundred for the bed and the cupboard together.\"\n\nI *measure* the room with my phone first, because my door is narrow. Then I *choose* a small table. \"Can you *deliver* it?\" I ask.\n\n\"Yes, but you must *carry* it up. I have no man today.\"\n\nOn Saturday the bed comes in a small truck. My neighbor Abu Khaled helps me carry it up the fourteen stairs. We drink tea after, and he says, \"Now it is a home. Before, it was a room.\"",
+   "passage": "My apartment has a mattress on the floor and one chair. I need a bed, a table and a cabinet. I go to a shop that sells *second-hand* *furniture*.\n\nThe man there knows the shop well. \"For a small apartment, take this bed. It is old, but strong.\"\n\n\"How much?\"\n\n\"Eight hundred for the bed and the cabinet together.\"\n\nI *measure* the room with my phone first, because my door is narrow. Then I *choose* a small table. \"Can you *deliver* it?\" I ask.\n\n\"Yes, but you must *carry* it up. I have no man today.\"\n\nOn Saturday the bed comes in a small truck. My neighbor Abu Khaled helps me carry it up the fourteen stairs. We drink tea after, and he says, \"Now it is a home. Before, it was a room.\"",
    "vocab": [
     {
      "word": "second-hand",
@@ -5125,7 +5125,7 @@
      "word": "furniture",
      "mark": "furniture",
      "ipa": "/ˈfɜːrnɪtʃər/",
-     "def": "beds, tables, chairs and cupboards",
+     "def": "beds, tables, chairs and cabinets",
      "audio": "a1-d48-w-furniture.mp3"
     },
     {
@@ -5161,7 +5161,7 @@
     {
      "q": "What does the writer need?",
      "options": [
-      "A bed, a table and a cupboard",
+      "A bed, a table and a cabinet",
       "A chair and a lamp",
       "A new door",
       "A carpet"
@@ -5169,7 +5169,7 @@
      "answer": 0
     },
     {
-     "q": "How much are the bed and the cupboard?",
+     "q": "How much are the bed and the cabinet?",
      "options": [
       "Three hundred",
       "Five hundred",
@@ -5209,7 +5209,7 @@
      "answer": 0
     }
    ],
-   "audio": "a1-d48-story.mp3",
+   "audio": "a1-d48-story-rw34-us.mp3",
    "words": 134
   },
   {
@@ -5219,10 +5219,10 @@
    "audience": "مبتدئ",
    "theme": "مكان جديد",
    "theme_key": "settling",
-   "title": "The Language of the Lift",
+   "title": "The Language of the Elevator",
    "titleAr": "لغة الأسانسير",
    "canDo": "تتكلم مع الناس في الأسانسير بجمل قصيرة.",
-   "passage": "The lift in my building is small, old, and very slow. In the morning it is full of people from five floors, and nobody talks.\n\nI learn the rules in the first week. You *press* the *button* and wait. You do not *hold* the *door* for people who are far away. You say one word, not ten.\n\n\"Third?\" a man asks me, with his hand on the buttons.\n\n\"Yes, please.\"\n\nHe *nods* and presses. That is all. In the lift, this is *small talk*: three words, and everybody is happy.\n\nOn Friday, an old woman drops her bag of vegetables. I pick it up and give it to her. She says, \"Thank you, son,\" and then she says something about the weather. Nobody says anything about the weather in the lift. But she is old, so it is allowed.\n\nWe all smile at the door.",
+   "passage": "The elevator in my building is small, old, and very slow. In the morning it is full of people from five floors, and nobody talks.\n\nI learn the rules in the first week. You *press* the *button* and wait. You do not *hold* the *door* for people who are far away. You say one word, not ten.\n\n\"Third?\" a man asks me, with his hand on the buttons.\n\n\"Yes, please.\"\n\nHe *nods* and presses. That is all. In the elevator, this is *small talk*: three words, and everybody is happy.\n\nOn Friday, an old woman drops her bag of vegetables. I pick it up and give it to her. She says, \"Thank you, son,\" and then she says something about the weather. Nobody says anything about the weather in the elevator. But she is old, so it is allowed.\n\nWe all smile at the door.",
    "vocab": [
     {
      "word": "press",
@@ -5269,7 +5269,7 @@
    ],
    "quiz": [
     {
-     "q": "How is the lift?",
+     "q": "How is the elevator?",
      "options": [
       "New and fast",
       "Small, old and slow",
@@ -5279,7 +5279,7 @@
      "answer": 1
     },
     {
-     "q": "What does the man ask him in the lift?",
+     "q": "What does the man ask him in the elevator?",
      "options": [
       "If he wants the third floor",
       "His name",
@@ -5313,13 +5313,13 @@
      "options": [
       "A quiet voice",
       "Short friendly conversation",
-      "A kind of lift",
+      "A kind of elevator",
       "A short argument"
      ],
      "answer": 1
     }
    ],
-   "audio": "a1-d49-story.mp3",
+   "audio": "a1-d49-story-rw34-us.mp3",
    "words": 145
   },
   {
@@ -6212,8 +6212,8 @@
    "title": "A Question in the Station",
    "titleAr": "سؤال في المحطة",
    "canDo": "تسأل عن الحمام في مكان عام وتفهم الرد.",
-   "audio": "a1-d37-story.mp3",
-   "passage": "In the station, I need the *toilet*, and I cannot see it anywhere. I ask a man in a uniform.\n\n\"Excuse me. Where is the toilet?\"\n\n\"*Downstairs*,\" he says, and points with his whole hand. \"At the end of the *corridor*. Ten pounds. The man there gives you paper.\"\n\nI walk down the stairs and find the corridor. There are two doors: *male* and *female*. A woman is cleaning the floor with a lot of water.\n\n\"Careful,\" she says. \"It is wet.\"\n\nI pay ten pounds. Inside, there is one *tap* and no soap, so I use the water in my bottle. When I come out, the same woman points at my hands and laughs. \"There is soap,\" she says. \"On the wall. Behind the door.\"\n\nI go back in. She is right. I wash my hands twice and thank her.",
+   "audio": "a1-d37-story-rw34-us.mp3",
+   "passage": "In the station, I need the *toilet*, and I cannot see it anywhere. I ask a man in a uniform.\n\n\"Excuse me. Where is the toilet?\"\n\n\"*Downstairs*,\" he says, and points with his whole hand. \"At the end of the *corridor*. Ten pounds. The man there gives you paper.\"\n\nI walk down the stairs and find the corridor. There are two doors: *male* and *female*. A woman is cleaning the floor with a lot of water.\n\n\"Careful,\" she says. \"It is wet.\"\n\nI pay ten pounds. Inside, there is one *faucet* and no soap, so I use the water in my bottle. When I come out, the same woman points at my hands and laughs. \"There is soap,\" she says. \"On the wall. Behind the door.\"\n\nI go back in. She is right. I wash my hands twice and thank her.",
    "vocab": [
     {
      "word": "toilet",
@@ -6251,11 +6251,11 @@
      "audio": "a1-d37-w-female.mp3"
     },
     {
-     "word": "tap",
-     "mark": "tap",
-     "ipa": "/tæp/",
+     "word": "faucet",
+     "mark": "faucet",
+     "ipa": "/ˈfɔːsət/",
      "def": "the thing water comes out of",
-     "audio": "a1-d37-w-tap.mp3"
+     "audio": "a1-d37-w-faucet-rw34-us.mp3"
     }
    ],
    "quiz": [
@@ -7092,8 +7092,8 @@
    "title": "The Man Who Brings the Gas",
    "titleAr": "الراجل اللي بيجيب الأنبوبة",
    "canDo": "تطلب حاجة للبيت وتستنى حد يجي يوصلها.",
-   "audio": "a1-d56-story.mp3",
-   "passage": "The *gas* finishes on Sunday morning, in the middle of tea. I call the number on the wall of the shop downstairs.\n\n\"One *cylinder*, please. Third floor, flat twelve.\"\n\n\"One hour,\" the man says.\n\nThe cylinder is heavy when it is *full* and light when it is empty, so everybody knows. I wait. After an hour and a half, a small *van* stops and a young man carries it up the stairs on his shoulder. The *weight* makes his face red.\n\n\"Where do you want it?\"\n\n\"In the kitchen, please.\"\n\nHe puts it in, turns the tap and checks the fire. \"Good,\" he says.\n\nI pay for the gas and give him a *tip*. He looks at the money and smiles. \"You are new here,\" he says. \"People here give five, not twenty.\"\n\n\"Then take twenty and tell nobody.\"",
+   "audio": "a1-d56-story-rw34-us.mp3",
+   "passage": "The *gas* finishes on Sunday morning, in the middle of tea. I call the number on the wall of the shop downstairs.\n\n\"One *cylinder*, please. Third floor, apartment twelve.\"\n\n\"One hour,\" the man says.\n\nThe cylinder is heavy when it is *full* and light when it is empty, so everybody knows. I wait. After an hour and a half, a small *van* stops and a young man carries it up the stairs on his shoulder. The *weight* makes his face red.\n\n\"Where do you want it?\"\n\n\"In the kitchen, please.\"\n\nHe puts it in, turns the faucet and checks the fire. \"Good,\" he says.\n\nI pay for the gas and give him a *tip*. He looks at the money and smiles. \"You are new here,\" he says. \"People here give five, not twenty.\"\n\n\"Then take twenty and tell nobody.\"",
    "vocab": [
     {
      "word": "gas",
@@ -7150,7 +7150,7 @@
      "answer": 0
     },
     {
-     "q": "Which flat does he live in?",
+     "q": "Which apartment does he live in?",
      "options": [
       "Number three",
       "Number twenty",
@@ -7202,8 +7202,8 @@
    "title": "A Number on the Door",
    "titleAr": "رقم على الباب",
    "canDo": "تسأل جارك عن حاجة محتاجها وتشكره.",
-   "audio": "a1-d57-story-us.mp3",
-   "passage": "On Thursday night, the light in my kitchen dies. I have no *bulb* and no *torch*, and the shop downstairs is closed.\n\nI knock at number four. Abu Khaled opens the door.\n\n\"Do you have a bulb?\" I ask. \"Can you *lend* me one? I give it back tomorrow.\"\n\n\"A bulb, no,\" he says. \"But I have a torch, and I have a *note* with the shop man's number. He opens for anybody.\"\n\nHe gives me both. I fix the light in ten minutes and write the number on a piece of paper for my kitchen wall.\n\nIn the morning I take the torch back and give him a bag of oranges.\n\n\"You do not *owe* me anything,\" he says.\n\n\"I know,\" I say. \"But you did me a *favor*, and in this street, that is not nothing.\"\n\nHe smiles. \"Now you are from here.\"",
+   "audio": "a1-d57-story-rw34-us.mp3",
+   "passage": "On Thursday night, the light in my kitchen dies. I have no *bulb* and no *flashlight*, and the shop downstairs is closed.\n\nI knock at number four. Abu Khaled opens the door.\n\n\"Do you have a bulb?\" I ask. \"Can you *lend* me one? I give it back tomorrow.\"\n\n\"A bulb, no,\" he says. \"But I have a flashlight, and I have a *note* with the shop man's number. He opens for anybody.\"\n\nHe gives me both. I fix the light in ten minutes and write the number on a piece of paper for my kitchen wall.\n\nIn the morning I take the flashlight back and give him a bag of oranges.\n\n\"You do not *owe* me anything,\" he says.\n\n\"I know,\" I say. \"But you did me a *favor*, and in this street, that is not nothing.\"\n\nHe smiles. \"Now you are from here.\"",
    "vocab": [
     {
      "word": "bulb",
@@ -7213,11 +7213,11 @@
      "audio": "a1-d57-w-bulb-us.mp3"
     },
     {
-     "word": "torch",
-     "mark": "torch",
-     "ipa": "/ˈtɔːrtʃ/",
-     "def": "a small light you carry in your hand",
-     "audio": "a1-d57-w-torch-us.mp3"
+     "word": "flashlight",
+     "mark": "flashlight",
+     "ipa": "/ˈflæʃlaɪt/",
+     "def": "a small electric light you carry in your hand",
+     "audio": "a1-d57-w-flashlight-rw34-us.mp3"
     },
     {
      "word": "lend",
@@ -7262,7 +7262,7 @@
     {
      "q": "What does Abu Khaled give him?",
      "options": [
-      "A torch and a note",
+      "A flashlight and a note",
       "A bulb",
       "A candle",
       "A key"
@@ -7285,7 +7285,7 @@
       "Money",
       "A note",
       "A bag of oranges",
-      "A torch"
+      "A flashlight"
      ],
      "answer": 2
     },
@@ -7312,8 +7312,8 @@
    "title": "The School Around the Corner",
    "titleAr": "المدرسة اللي على الناصية",
    "canDo": "تسأل عن مدرسة قريبة وتسجل بيانات.",
-   "audio": "a1-d58-story-us.mp3",
-   "passage": "My son will come to live with me in September, so I need a school. There is one around the corner, and I go in on Monday.\n\nA woman in the office asks me to sit. \"Which *term*?\" she says.\n\n\"September. He is eight.\"\n\n\"We have one place in that class. The *fee* is three thousand a term, and the *uniform* is extra. You must bring *documents*: his birth certificate, your address and two photos.\"\n\n\"Is there anything else?\"\n\n\"You *register* him at the office, then the *head teacher* sees him for ten minutes. Only to talk. Do not worry.\"\n\nI go home and put all the papers in one envelope. My neighbor sees me in the street and says, \"You are putting him in the school here?\"\n\n\"Yes.\"\n\n\"Good,\" she says. \"Then you are staying.\"\n\nI had not thought about it like that. But she is right.",
+   "audio": "a1-d58-story-rw34-us.mp3",
+   "passage": "My son will come to live with me in September, so I need a school. There is one around the corner, and I go in on Monday.\n\nA woman in the office asks me to sit. \"Which *term*?\" she says.\n\n\"September. He is eight.\"\n\n\"We have one place in that class. The *fee* is three thousand a term, and the *uniform* is extra. You must bring *documents*: his birth certificate, your address and two photos.\"\n\n\"Is there anything else?\"\n\n\"You *register* him at the office, then the *principal* sees him for ten minutes. Only to talk. Do not worry.\"\n\nI go home and put all the papers in one envelope. My neighbor sees me in the street and says, \"You are putting him in the school here?\"\n\n\"Yes.\"\n\n\"Good,\" she says. \"Then you are staying.\"\n\nI had not thought about it like that. But she is right.",
    "vocab": [
     {
      "word": "term",
@@ -7351,11 +7351,11 @@
      "audio": "a1-d58-w-register-us.mp3"
     },
     {
-     "word": "head teacher",
-     "mark": "head teacher",
-     "ipa": "/ˌhed ˈtiːtʃər/",
+     "word": "principal",
+     "mark": "principal",
+     "ipa": "/ˈprɪnsəpəl/",
      "def": "the person in charge of a school",
-     "audio": "a1-d58-w-head-teacher-us.mp3"
+     "audio": "a1-d58-w-principal-rw34-us.mp3"
     }
    ],
    "quiz": [
@@ -7395,7 +7395,7 @@
       "The doctor",
       "The neighbor",
       "The office woman",
-      "The head teacher"
+      "The principal"
      ],
      "answer": 3
     },
@@ -7410,7 +7410,7 @@
      "answer": 2
     }
    ],
-   "words": 148
+   "words": 147
   },
   {
    "id": "a1-d59",
