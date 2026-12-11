@@ -55,7 +55,8 @@
   "batch-40-b2-d292-296",
   "batch-41-b2-d297-301",
   "batch-42-b2-d302-306",
-  "batch-43-b2-d307-311"
+  "batch-43-b2-d307-311",
+  "batch-44-b2-d312-316"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -39419,6 +39420,556 @@
     }
    ],
    "words": 485
+  },
+  {
+   "id": "b2-d312",
+   "day": 312,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Informal Economy",
+   "titleAr": "الاقتصاد غير الرسمي",
+   "canDo": "تشرح الاقتصاد غير الرسمي وأسبابه.",
+   "audio": "b2-d312-story.mp3",
+   "passage": "Half the working people in this city are *unregistered*, and that sentence is not a scandal. It is a description of how the place actually feeds itself.\n\nA man who fixes air conditioners from a phone and a bag of tools is *untaxed*, *undeclared*, and completely real. He has customers, he has a reputation, he has a price list in his head. What he does not have is a licence, an office, or a line in any official document. If you asked the ministry, he does not exist. If you asked his street, he is the only person who will come on a Friday.\n\nThe *underground* economy is not the same thing as crime, and the two get confused constantly. Crime is a trade that would be illegal even if it were registered. The informal economy is a trade that would be perfectly legal if the paperwork were affordable. A woman selling bread from her kitchen is not hiding from the law because she is wicked. She is hiding because a shop licence costs more than her monthly *livelihood*, and the licence is not the end of it; it is the beginning of a chain of inspections.\n\n*Taxable* is the word that decides everything. A state that wants the informal economy to become formal has to make formality cheaper than the alternative. Most do the opposite: they make the licence expensive, the inspection frequent, and the fine arbitrary, and then they are surprised that a man prefers to stay invisible.\n\nThere is a cost to being invisible, and the people who pay it are the ones doing the work. No contract means no protection when a customer refuses to pay. No registration means no loan, no insurance, no pension. The man with the bag of tools is free in a way that sounds romantic until he breaks his wrist at forty-five.\n\nThere is one more thing, and it explains why the informal economy grows in a recession rather than shrinking. When a factory closes, forty men do not become unemployed in the official sense; they become self-employed in the informal sense, by the end of the same week, because there is no benefit that arrives fast enough. The statistics then show unemployment falling, which is technically true and completely false, and the minister reads the number and the men read their own hands.\n\nSo the informal economy is not a failure of the poor. It is a rational answer to a system that charges too much for permission. Every government that has actually reduced it did so with one boring move: made the first year of registration free and the first two years of tax tiny. It worked. It always works. It is just not as satisfying as a campaign against the cheats.",
+   "vocab": [
+    {
+     "word": "unregistered",
+     "mark": "unregistered",
+     "ipa": "/ˌʌnˈredʒɪstəd/",
+     "def": "not on any official list",
+     "audio": "b2-d312-w-unregistered.mp3"
+    },
+    {
+     "word": "untaxed",
+     "mark": "untaxed",
+     "ipa": "/ʌnˈtækst/",
+     "def": "not having tax paid on it",
+     "audio": "b2-d312-w-untaxed.mp3"
+    },
+    {
+     "word": "undeclared",
+     "mark": "undeclared",
+     "ipa": "/ˌʌndɪˈkleəd/",
+     "def": "not reported to the authorities",
+     "audio": "b2-d312-w-undeclared.mp3"
+    },
+    {
+     "word": "underground",
+     "mark": "underground",
+     "ipa": "/ˈʌndəɡraʊnd/",
+     "def": "hidden and not officially known",
+     "audio": "b2-d312-w-underground.mp3"
+    },
+    {
+     "word": "livelihood",
+     "mark": "livelihood",
+     "ipa": "/ˈlaɪvlihʊd/",
+     "def": "the way a person earns money to live",
+     "audio": "b2-d312-w-livelihood.mp3"
+    },
+    {
+     "word": "taxable",
+     "mark": "taxable",
+     "ipa": "/ˈtæksəbl/",
+     "def": "able to be taxed by the government",
+     "audio": "b2-d312-w-taxable.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the writer say about half the working people?",
+     "options": [
+      "They are unregistered",
+      "They are unemployed",
+      "They are criminals",
+      "They are rich"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the air conditioner man not have?",
+     "options": [
+      "Customers",
+      "A reputation",
+      "Tools",
+      "A licence"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What is the difference between the underground economy and crime?",
+     "options": [
+      "There is none",
+      "Crime pays better",
+      "The informal trade would be legal if paperwork were affordable",
+      "The informal trade is violent"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What do governments usually do wrong?",
+     "options": [
+      "Make registration free",
+      "Make the licence expensive and the fine arbitrary",
+      "Reduce the tax",
+      "Ignore the problem"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"livelihood\" mean?",
+     "options": [
+      "The way a person earns money to live",
+      "A kind of licence",
+      "A monthly tax",
+      "A shop"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 465
+  },
+  {
+   "id": "b2-d313",
+   "day": 313,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Debt, Dignity and the Small Shopkeeper",
+   "titleAr": "الدين والكرامة والتاجر الصغير",
+   "canDo": "تتكلم عن الدين وكرامة التاجر الصغير.",
+   "audio": "b2-d313-story.mp3",
+   "passage": "A shopkeeper in debt does not look like a man in trouble. He looks like a man who is working, and the trouble is in the drawer, and the drawer is closed.\n\nWhen a small shop falls behind, it falls behind in a particular order. First the rent is late, and the landlord is patient because he wants a tenant more than he wants a fight. Then the *instalment* on the fridge is late, and the company telephones, and the telephone call is polite the first time and less polite the fourth. Then the supplier stops giving credit, and the shelves get thinner, and the customers see the thin shelves before they see anything else.\n\nThe *arrears* accumulate quietly. There is no single day when a business fails; there is a month in which a man does the sum on the back of an invoice and understands that he is working for the bank, the landlord and the supplier, and that his own share is the part that has disappeared.\n\nWhat makes it worse is not the money. It is the *humiliation* of the small conversations: asking a supplier for two more weeks, being asked by a neighbour whether the shop is closing, telling his wife that the school fees will be late. *Shame* in a small business is not a private feeling. It is a public fact, because everybody can see the shelves.\n\nThe *pawn* shop and the gold are the last stage, and everybody in the trade knows it, and the pawnbroker knows it best. When a man brings his wife's bracelet, he is not making a financial decision. He is buying three weeks.\n\nThe *debtors* list in the back of the ledger is the other side of the same story, and it is the thing people forget. The shopkeeper is also a creditor, because he let the neighbours take things on trust for years. When he needed the money, half of them avoided him, not out of cruelty but out of their own shame, and the two shames fed each other, and the street got quieter.\n\nThe bank was the only party that behaved exactly as expected, and that is worth saying because people blame banks for everything. It sent letters, it charged, it did not pretend to be a friend. The supplier was worse, not because he was cruel, but because he had his own *instalment* to pay and his own family, and the two of them had been friends for fifteen years, and the friendship did not survive the second unpaid invoice.\n\nHe closed in 2018. He paid everybody, which took him three years of driving a taxi, and the paying was the thing he was proudest of, and he said it in a way that made it clear the pride had cost him something. I asked whether he would do it again, the shop, and he said yes, but he would never let anybody owe him more than a week.",
+   "vocab": [
+    {
+     "word": "instalment",
+     "mark": "instalment",
+     "ipa": "/ɪnˈstɔːlmənt/",
+     "def": "one of several regular payments",
+     "audio": "b2-d313-w-instalment.mp3"
+    },
+    {
+     "word": "arrears",
+     "mark": "arrears",
+     "ipa": "/əˈrɪəz/",
+     "def": "money that is owed and should have been paid",
+     "audio": "b2-d313-w-arrears.mp3"
+    },
+    {
+     "word": "humiliation",
+     "mark": "humiliation",
+     "ipa": "/hjuːˌmɪliˈeɪʃn/",
+     "def": "the feeling of being made to look foolish",
+     "audio": "b2-d313-w-humiliation.mp3"
+    },
+    {
+     "word": "shame",
+     "mark": "shame",
+     "ipa": "/ʃeɪm/",
+     "def": "the painful feeling of having done wrong",
+     "audio": "b2-d313-w-shame.mp3"
+    },
+    {
+     "word": "pawn",
+     "mark": "pawn",
+     "ipa": "/pɔːn/",
+     "def": "to leave something valuable for money and buy it back later",
+     "audio": "b2-d313-w-pawn.mp3"
+    },
+    {
+     "word": "debtors",
+     "mark": "debtors",
+     "ipa": "/ˈdetəz/",
+     "def": "people who owe money",
+     "audio": "b2-d313-w-debtors.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is late first?",
+     "options": [
+      "The instalment",
+      "The rent",
+      "The supplier",
+      "The school fees"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What do customers notice first?",
+     "options": [
+      "The thin shelves",
+      "The closed drawer",
+      "The late rent",
+      "The telephone calls"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why is shame public in a small business?",
+     "options": [
+      "The bank tells people",
+      "The landlord talks",
+      "The newspaper writes about it",
+      "Everybody can see the shelves"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does bringing a bracelet to the pawn shop really buy?",
+     "options": [
+      "A new fridge",
+      "A loan for a year",
+      "Three weeks",
+      "Nothing"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what are \"arrears\"?",
+     "options": [
+      "Late customers",
+      "Money owed that should have been paid",
+      "Shop debts to banks only",
+      "A kind of instalment"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 495
+  },
+  {
+   "id": "b2-d314",
+   "day": 314,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Price of Water",
+   "titleAr": "سعر المياه",
+   "canDo": "تحلل سعر المياه كموضوع اقتصادي.",
+   "audio": "b2-d314-story.mp3",
+   "passage": "Water is the only thing in a city that everybody needs, that almost nobody can make, and that is priced as if it were free until the day it is not.\n\nThe *utility* charges a small amount per cubic metre and a large amount for being connected. That structure is deliberate: the connection fee is what pays for the network, and the network is the expensive part. The water itself is cheap. The pipes are not.\n\nThe first problem is *leakage*. In some cities a third of the water that enters the system does not reach a tap, and nobody steals most of it. It goes into the ground through pipes that were laid before the people who laid them were born. Fixing it requires digging up roads, and digging up roads requires a budget, and a budget requires a politician to explain why he is spending money on a hole in the ground that nobody can see.\n\nThe second problem is *consumption*. A household uses water for drinking, cooking, washing, and, in the summer, for a tank on the roof that is filled at night because the pressure is too low in the day. Nobody measures the tank. It is the reason a city can lose a fifth of its supply to evaporation and overflow and still have no idea where it went.\n\nThe third problem is the *irrigation* of the fields around the city, which is where most of the water actually goes, and which pays almost nothing for it, because food prices are political. That is the trade a country makes: cheap water for farmers keeps bread cheap in the city, and the *aquifer* pays for it slowly, and an aquifer does not send a bill.\n\n*Desalination* is the answer everybody mentions and nobody wants to pay for. It works. It is also the most expensive water there is, and the expense lands on the same families who are already paying for the tank and the pump and the bottled water they buy because the tap water tastes of the pipes.\n\nThere is one more number that decides everything, and it is not in any bill. It is the price of not having water for two days. A family buys bottles, a restaurant closes, a hospital uses its generator, and the total is enormous, and none of it appears in the utility's accounts. The reason cities do not fix their pipes is that the cost of failure is paid by households and the cost of repair is paid by the budget, and the two accounts never meet.\n\nThe price of water is not really about water. It is about who pays for the invisible parts: the pipe under the road, the water that never arrives, and the field outside the city. When those three are paid for honestly, the price goes up and the supply becomes reliable, and every city that has done it has discovered the same thing: people will pay for water that arrives. They will not pay for water that might.",
+   "vocab": [
+    {
+     "word": "utility",
+     "mark": "utility",
+     "ipa": "/juːˈtɪləti/",
+     "def": "a company that supplies water, gas or electricity",
+     "audio": "b2-d314-w-utility.mp3"
+    },
+    {
+     "word": "leakage",
+     "mark": "leakage",
+     "ipa": "/ˈliːkɪdʒ/",
+     "def": "water escaping from pipes",
+     "audio": "b2-d314-w-leakage.mp3"
+    },
+    {
+     "word": "consumption",
+     "mark": "consumption",
+     "ipa": "/kənˈsʌmpʃn/",
+     "def": "the amount that is used",
+     "audio": "b2-d314-w-consumption.mp3"
+    },
+    {
+     "word": "irrigation",
+     "mark": "irrigation",
+     "ipa": "/ˌɪrɪˈɡeɪʃn/",
+     "def": "supplying water to fields to grow crops",
+     "audio": "b2-d314-w-irrigation.mp3"
+    },
+    {
+     "word": "aquifer",
+     "mark": "aquifer",
+     "ipa": "/ˈækwɪfə(r)/",
+     "def": "a layer of rock that holds underground water",
+     "audio": "b2-d314-w-aquifer.mp3"
+    },
+    {
+     "word": "desalination",
+     "mark": "desalination",
+     "ipa": "/ˌdiːsælɪˈneɪʃn/",
+     "def": "removing salt from sea water to make it drinkable",
+     "audio": "b2-d314-w-desalination.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the expensive part of water supply?",
+     "options": [
+      "The water itself",
+      "The bills",
+      "The network of pipes",
+      "The meters"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why does a city lose a third of its water?",
+     "options": [
+      "People stealing it",
+      "Leakage through old pipes",
+      "Evaporation from the sea",
+      "Bad meters"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why is nobody measuring the tank?",
+     "options": [
+      "It is filled at night when pressure is low",
+      "It is too small",
+      "It is illegal",
+      "It is shared"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why does irrigation pay almost nothing?",
+     "options": [
+      "Farmers refuse to pay",
+      "The water is free",
+      "The state forbids it",
+      "Food prices are political"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"leakage\" mean?",
+     "options": [
+      "Water being stolen",
+      "Water being sold",
+      "Water escaping from pipes",
+      "Water being cleaned"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 507
+  },
+  {
+   "id": "b2-d315",
+   "day": 315,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "A City's Balance Sheet",
+   "titleAr": "ميزانية مدينة",
+   "canDo": "تتكلم عن ميزانية مدينة وبنودها.",
+   "audio": "b2-d315-story.mp3",
+   "passage": "A city has *revenue* and *expenditure* like a shop, and unlike a shop it can borrow for thirty years and call it a plan.\n\nThe revenue is boring and everybody knows it: property fees, business fees, a share of national taxes, parking, fines. The expenditure is where the politics lives. Roads, rubbish, schools, the fire service, the salaries of people who inspect restaurants. And one line that quietly eats the rest: the interest on what the city borrowed in 2009 to build a bridge that everybody now uses and nobody thinks about.\n\n*Borrowing* is not a sin. A *bond* is how a city builds a bridge that will last eighty years without asking today's taxpayers to pay for all of it. The trouble is that borrowing is easy and *prioritise* is hard, and a city that borrows for the bridge and then borrows for the fountain and then borrows for the stadium has not made a mistake in any single decision. It has made a mistake in the order.\n\n*Liabilities* are the part of the balance that nobody campaigns about. A city's real liabilities are not only the loans. They are the pension promises to its employees, the repairs it has postponed for a decade, and the pipes it has decided not to dig up. Those do not appear in the same place as the loans, and they are the reason a city can look healthy for twenty years and then, in one winter, discover that it cannot afford its own water.\n\nThe *expenditure* that gets cut first is always maintenance, because maintenance is the only spending whose success is invisible. A repaired bridge looks like a bridge. A bridge that was not repaired collapses, and by then everybody is available to explain that they had warned about it.\n\nThere is a version of this that fails, and it fails in a way that is worth knowing. A city borrows for a project that everybody can see, opens it with a ceremony, and then discovers that the yearly cost of running it is larger than the yearly cost of building it. A stadium is the classic example: beautiful, photographed, and expensive every single year for forty years. The loan is paid in twenty and the running cost never ends, and the second is the one that quietly removes a school from the following budget.\n\nI have watched one city do this properly, and the method was dull and unpopular. It published a list of every asset it owned, with the year each one would need replacing, and then it raised the water fee by a small amount every year for nine years. Nobody liked it. It was never in the newspaper. And in the tenth year that city was the only one in the region whose taps still worked in August, and no politician claimed the credit, because there was nothing to photograph.",
+   "vocab": [
+    {
+     "word": "revenue",
+     "mark": "revenue",
+     "ipa": "/ˈrevənjuː/",
+     "def": "the money a government or business receives",
+     "audio": "b2-d315-w-revenue.mp3"
+    },
+    {
+     "word": "expenditure",
+     "mark": "expenditure",
+     "ipa": "/ɪkˈspendɪtʃə(r)/",
+     "def": "the money that is spent",
+     "audio": "b2-d315-w-expenditure.mp3"
+    },
+    {
+     "word": "borrowing",
+     "mark": "borrowing",
+     "ipa": "/ˈbɒrəʊɪŋ/",
+     "def": "taking money that must be paid back",
+     "audio": "b2-d315-w-borrowing.mp3"
+    },
+    {
+     "word": "bond",
+     "mark": "bond",
+     "ipa": "/bɒnd/",
+     "def": "a loan to a government that pays interest",
+     "audio": "b2-d315-w-bond.mp3"
+    },
+    {
+     "word": "prioritise",
+     "mark": "prioritise",
+     "ipa": "/praɪˈɒrətaɪz/",
+     "def": "to decide what is most important",
+     "audio": "b2-d315-w-prioritise.mp3"
+    },
+    {
+     "word": "liabilities",
+     "mark": "liabilities",
+     "ipa": "/ˌlaɪəˈbɪlətiz/",
+     "def": "money that must be paid in the future",
+     "audio": "b2-d315-w-liabilities.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the line that quietly eats the rest?",
+     "options": [
+      "Salaries",
+      "Rubbish collection",
+      "Schools",
+      "Interest on old borrowing"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why is borrowing for a bridge not a sin?",
+     "options": [
+      "Interest is low",
+      "It creates jobs",
+      "The bridge will last eighty years",
+      "The state pays"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Which spending gets cut first?",
+     "options": [
+      "Schools",
+      "Maintenance",
+      "The fire service",
+      "Salaries"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why is maintenance cut first?",
+     "options": [
+      "Its success is invisible",
+      "It is not legally required",
+      "It is too expensive",
+      "Nobody uses it"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"expenditure\" mean?",
+     "options": [
+      "The money received",
+      "A loan",
+      "A tax",
+      "The money that is spent"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 482
+  },
+  {
+   "id": "b2-d316",
+   "day": 316,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "Rents, Wages and the Middle Class",
+   "titleAr": "الإيجار والأجر والطبقة الوسطى",
+   "canDo": "تناقش علاقة الإيجار بالأجر والطبقة الوسطى.",
+   "audio": "b2-d316-story.mp3",
+   "passage": "The middle class in this city is not defined by what it earns. It is defined by what it pays before it earns anything at all.\n\nA young family with two salaries and a rent has *disposable* income on paper and none in practice. The rent takes a third. The *childcare* takes another third, and the childcare is not a luxury; it is the reason both of them can work. What is left pays for transport, food, a phone, and the small emergencies that arrive every month with a different name.\n\nThe *middle* of the income distribution is where a country's stability lives, and it is the part that a *rentier* economy quietly eats. When the return on owning a flat is higher than the return on working, capital moves to flats, and the flats get more expensive, and the people who work in the city pay the difference. Nobody decides this. It is what happens when a tax system prefers property to wages, and it happens slowly, and it looks like success for ten years because the buildings go up.\n\nThe *class* that results is not the old middle class. It is a group of people who are well educated, well dressed, and unable to save, and who describe themselves as comfortable because the alternative is to describe themselves as stuck. They are the most *overpriced* consumers in the economy: they pay for the coffee, the school and the flat, and they cannot afford to stop paying for any of the three, which is exactly what makes them reliable.\n\nWhat breaks them is not a crisis. It is one rent increase and one nursery fee at the same time, in a month when the car needs a repair. After that they stop being the middle class and become the careful class, and the careful class does not spend, and the shops feel it first.\n\nThere is a second effect that nobody measures and everybody feels. When a city becomes expensive, the people who make it work stop living in it. The nurse, the teacher, the man who repairs the lifts: they move an hour out and commute, and the commute costs them two hours a day and costs the city a labour force that arrives tired. The middle class is not only the people who are struggling to stay. It is also the people who have already gone and are still counted as residents in the figures.\n\nThe fix is boring and nobody campaigns on it: build enough homes that rent stops rising faster than wages, and make childcare a public service instead of a private bill. Every country that did this has a middle class that saves. Every country that did not has a middle class that looks fine and is one repair away from a different life.",
+   "vocab": [
+    {
+     "word": "disposable",
+     "mark": "disposable",
+     "ipa": "/dɪˈspəʊzəbl/",
+     "def": "money left to spend after essential bills",
+     "audio": "b2-d316-w-disposable.mp3"
+    },
+    {
+     "word": "childcare",
+     "mark": "childcare",
+     "ipa": "/ˈtʃaɪldkeə(r)/",
+     "def": "care for children while parents work",
+     "audio": "b2-d316-w-childcare.mp3"
+    },
+    {
+     "word": "middle",
+     "mark": "middle",
+     "ipa": "/ˈmɪdl/",
+     "def": "the central part of a range",
+     "audio": "b2-d316-w-middle.mp3"
+    },
+    {
+     "word": "rentier",
+     "mark": "rentier",
+     "ipa": "/ˈrɒntieɪ/",
+     "def": "a system where income comes from owning property",
+     "audio": "b2-d316-w-rentier.mp3"
+    },
+    {
+     "word": "class",
+     "mark": "class",
+     "ipa": "/klɑːs/",
+     "def": "a group of people with the same social position",
+     "audio": "b2-d316-w-class.mp3"
+    },
+    {
+     "word": "overpriced",
+     "mark": "overpriced",
+     "ipa": "/ˌəʊvəˈpraɪst/",
+     "def": "costing more than it should",
+     "audio": "b2-d316-w-overpriced.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much of the income does the rent take?",
+     "options": [
+      "A third",
+      "Half",
+      "A fifth",
+      "Two thirds"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why is childcare not a luxury?",
+     "options": [
+      "It is cheap",
+      "The state requires it",
+      "Children need it",
+      "It is the reason both parents can work"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What happens when property earns more than work?",
+     "options": [
+      "Wages rise",
+      "People stop working",
+      "Capital moves to flats and rents rise",
+      "Building stops"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What breaks the middle class?",
+     "options": [
+      "A stock market crash",
+      "One rent increase and one nursery fee at the same time",
+      "A new tax",
+      "A bad holiday"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"disposable\" mean?",
+     "options": [
+      "Money left after essential bills",
+      "Money saved for years",
+      "Money borrowed",
+      "Money paid in tax"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 470
   }
  ]
 }
