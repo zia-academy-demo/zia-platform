@@ -46,7 +46,8 @@
   "batch-104-c1-d336-340",
   "batch-105-c1-d341-345",
   "batch-37-b2-d277-281",
-  "batch-106-c1-d346-350"
+  "batch-106-c1-d346-350",
+  "batch-107-c1-d351-356"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -34570,6 +34571,556 @@
     }
    ],
    "words": 623
+  },
+  {
+   "id": "c1-d351",
+   "day": 351,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Quiet Arithmetic of Trust",
+   "titleAr": "حساب الثقة الهادي",
+   "canDo": "تتكلم عن حساب الثقة الهادي.",
+   "audio": "c1-d351-story.mp3",
+   "passage": "A supplier once sent my father a delivery on a Thursday and took payment on a Tuesday, and my father asked him why he had not waited to be paid first, and the man said that he had been doing business with him for nine years and had never once been made to ask.\n\nThat is the whole of *reliance*, and it is not a feeling. It is an accounting position. In nine years there had been about four hundred small *undertakings*: a promise of a delivery date, a promise of a payment date, a promise to take back a bad batch. Almost every one of them had been kept, and the ones that had not were explained before anybody had to ask.\n\nWhat people miss about trust is that it accumulates in units too small to notice. Nobody writes down that a man answered his phone on a Sunday, or that he rang to say the truck was stuck in traffic before the client had noticed. There is no ledger for it. There is only an *assurance* in the way people speak about a name in a market, and by the time you hear it, it is already old.\n\nThe *stake* in this is not money. It is the ability to move quickly. Two businesses with the same cash and the same stock are not equally fast, because one of them has to check everything and the other does not. Trust is speed. That is its real return, and it is the reason a firm that is trusted can be smaller than a firm that is not and still beat it.\n\nThere is a *discernment* in the market that is close to a *hunch* and is not one. The old men in the trade could tell you within ten minutes of meeting a new supplier whether he would last, and when you asked how they knew, they would say something useless about the eyes. What they were actually reading was a hundred small inconsistencies in the story, most of them too small to name.\n\nI have seen the arithmetic work in reverse. A man I knew took a payment he should not have taken, and it was a small amount, and he kept the business for eleven more years. But something changed in the way people spoke about him, and the change was not moral. It was practical: nobody gave him terms any more, everybody wanted the money first, and a business that has to be paid in advance is a business that has lost its engine.\n\nThe mistake people make is thinking that trust is a virtue that belongs to the person who gives it. It is closer to a piece of equipment that belongs to the market. A market with trust in it does in a morning what a market without it cannot do in a month, and the men who destroy it always believe they are being clever about one transaction.\n\nMy father used to say that a good name is a loan you can never quite repay. I did not understand it at twenty. At fifty I understand that he was not being sentimental; he was describing the cheapest form of capital available to a man with no capital, and the only one that cannot be bought.\n\nThere is a test I use now when I am unsure about somebody, and it is not a clever one. I ask them for something small and inconvenient, early, before there is any reason for them to say yes. The answer tells you almost nothing. What tells you everything is whether they do it, and whether they tell you afterwards that they did it, and whether they mention it a third time in front of other people.",
+   "vocab": [
+    {
+     "word": "reliance",
+     "mark": "reliance",
+     "ipa": "/rɪˈlaɪəns/",
+     "def": "the state of depending on someone",
+     "audio": "c1-d351-w-reliance.mp3"
+    },
+    {
+     "word": "undertaking",
+     "mark": "undertakings",
+     "ipa": "/ˌʌndəˈteɪkɪŋ/",
+     "def": "a promise or task you have agreed to do",
+     "audio": "c1-d351-w-undertaking.mp3"
+    },
+    {
+     "word": "assurance",
+     "mark": "assurance",
+     "ipa": "/əˈʃʊərəns/",
+     "def": "a confident promise that something is true",
+     "audio": "c1-d351-w-assurance.mp3"
+    },
+    {
+     "word": "stake",
+     "mark": "stake",
+     "ipa": "/steɪk/",
+     "def": "the amount you have invested in something",
+     "audio": "c1-d351-w-stake.mp3"
+    },
+    {
+     "word": "discernment",
+     "mark": "discernment",
+     "ipa": "/dɪˈsɜːnmənt/",
+     "def": "the ability to judge things well",
+     "audio": "c1-d351-w-discernment.mp3"
+    },
+    {
+     "word": "hunch",
+     "mark": "hunch",
+     "ipa": "/hʌntʃ/",
+     "def": "a feeling about something without proof",
+     "audio": "c1-d351-w-hunch.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why did the supplier deliver before being paid?",
+     "options": [
+      "He was owed a favour",
+      "The goods were cheap",
+      "He had no choice",
+      "They had done business for nine years without being asked"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the writer say trust is, if not a feeling?",
+     "options": [
+      "A virtue",
+      "A contract",
+      "An accounting position",
+      "A form of advertising"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is the real return on trust?",
+     "options": [
+      "Money",
+      "Speed",
+      "Reputation",
+      "Loyalty"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What happened to the man who took a payment he should not have?",
+     "options": [
+      "Nobody gave him terms any more",
+      "He was taken to court",
+      "He lost his licence",
+      "He left the city"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does the father mean by saying a good name is a loan you can never quite repay?",
+     "options": [
+      "It costs money to maintain",
+      "It has to be repaid to your father",
+      "It is a debt to the market",
+      "It is capital you cannot buy but must keep earning"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 629
+  },
+  {
+   "id": "c1-d353",
+   "day": 353,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Cost of Being Fair",
+   "titleAr": "تمن إنك تكون عادل",
+   "canDo": "تحلل تمن إنك تكون عادل.",
+   "audio": "c1-d353-story.mp3",
+   "passage": "I once had to decide which of two men in my shop would keep his job, and I spent three weeks making the decision, and the fairest thing I did in that time was the thing that cost the business the most money.\n\nBoth of them were good. One was faster and one was more careful, and the shop could only carry one, and the numbers pointed at the fast one. The careful one had a wife and three children and had been there seven years. I gave the careful one the job and lost about four months of output, and I have never been sure that was fair to the customers, who had no idea that they were paying for my *impartiality*.\n\nThis is the part of fairness that nobody discusses. We talk about it as if it were free, a matter of character, something a good man simply has. It is not free. Every fair decision costs somebody something, and the person it usually costs is the one who is not in the room, which is why *partiality* is so tempting: it is cheap, it is quick, and the people it harms are almost never the people you have to face.\n\nI have watched *favouritism* destroy a small company from the inside. It was not the promotions; it was the small daily exceptions. One man was allowed to be late. One man was allowed to lose his temper. Within a year the whole staff had stopped measuring themselves against the rules and started measuring themselves against him, and the best of them left, and the owner could not understand why.\n\nThe *redress* available to the people who stayed was almost nothing. There was no process, no *arbitration*, no written complaint. There was a door and a man behind it, and if the man behind it liked somebody else better, that was the whole of the system. And the *litigation* that eventually came, five years later, was not about money. It was about a woman who wanted somebody, once, to write down what had happened.\n\nWhat I have learned is that fairness is mostly procedural and only occasionally heroic. You do not need to be a good judge; you need to be a predictable one. A rule that is applied to everybody, even a stupid rule, is worth more to a workforce than a wise man who decides each case on its merits, because the wise man has favourites and the rule does not.\n\nThe cost, though, is real and it is paid in a currency that does not appear on any statement. You lose the fast worker. You keep the man whose numbers are worse. You spend three weeks deciding instead of one afternoon. And then, four years later, somebody tells you that the reason the shop never had a strike, never had a lawsuit and never lost its best people is that everybody knew, roughly, what would happen to them.\n\nI would not call that a profit. It is closer to a hedge. You pay a small, certain amount every month against a large, uncertain disaster, and if the disaster never comes you will look like a man who was sentimental with other people's money.\n\nI have thought since about whether I would make the same decision again, and the honest answer is that I do not know, because the man I am now has four more years of numbers and the same amount of sentiment. What I do know is that the four months I lost were recovered inside two years, and the story of that decision is still told in the shop by people who were not there, which is the closest thing to a dividend that fairness ever pays.",
+   "vocab": [
+    {
+     "word": "impartiality",
+     "mark": "impartiality",
+     "ipa": "/ˌɪmˌpɑːʃiˈæləti/",
+     "def": "treating all sides equally, without favour",
+     "audio": "c1-d353-w-impartiality.mp3"
+    },
+    {
+     "word": "partiality",
+     "mark": "partiality",
+     "ipa": "/ˌpɑːʃiˈæləti/",
+     "def": "unfair support for one person or side",
+     "audio": "c1-d353-w-partiality.mp3"
+    },
+    {
+     "word": "favouritism",
+     "mark": "favouritism",
+     "ipa": "/ˈfeɪvərɪtɪzəm/",
+     "def": "giving better treatment to one person unfairly",
+     "audio": "c1-d353-w-favouritism.mp3"
+    },
+    {
+     "word": "redress",
+     "mark": "redress",
+     "ipa": "/rɪˈdres/",
+     "def": "something done to correct a wrong",
+     "audio": "c1-d353-w-redress.mp3"
+    },
+    {
+     "word": "arbitration",
+     "mark": "arbitration",
+     "ipa": "/ˌɑːbɪˈtreɪʃn/",
+     "def": "settling a dispute using a neutral person",
+     "audio": "c1-d353-w-arbitration.mp3"
+    },
+    {
+     "word": "litigation",
+     "mark": "litigation",
+     "ipa": "/ˌlɪtɪˈɡeɪʃn/",
+     "def": "the process of taking a case to court",
+     "audio": "c1-d353-w-litigation.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which man did the writer keep?",
+     "options": [
+      "The fast one",
+      "The careful one with seven years and a family",
+      "Neither",
+      "Both, on half pay"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the decision cost the business?",
+     "options": [
+      "About four months of output",
+      "A large fine",
+      "Two customers",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why is partiality so tempting?",
+     "options": [
+      "It makes the numbers look better",
+      "It is legal",
+      "It rewards hard work",
+      "It is cheap and quick and harms people who are not in the room"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the litigation five years later want?",
+     "options": [
+      "A large payment",
+      "A public apology",
+      "Somebody to write down what had happened",
+      "The owner's resignation"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does the writer call the fair decision instead of a profit?",
+     "options": [
+      "A loss",
+      "A hedge against an uncertain disaster",
+      "A gift",
+      "A rule"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 625
+  },
+  {
+   "id": "c1-d354",
+   "day": 354,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "What a Shopkeeper Knows About People",
+   "titleAr": "التاجر بيعرف إيه عن الناس",
+   "canDo": "تشرح إيه اللي التاجر بيعرفه عن الناس.",
+   "audio": "c1-d354-story.mp3",
+   "passage": "My uncle kept a shop for twenty-six years and he could tell you within a minute whether a customer would buy, and he was wrong perhaps one time in ten, which is a better record than most people who write books about selling.\n\nHe was not a *shrewd* man in the way that word is usually used. He was not clever with words and he did not read anything. What he had was *observation* of a very narrow kind: he knew what a person did with their hands when they were deciding, and he knew that a man who asks the price twice is not going to buy today.\n\nHe was also, by his own admission, *gullible* in one specific direction. He believed any story about a sick child. He was taken in by it perhaps twice a year for two decades, and he knew he was being taken in, and he went on doing it, and when I asked him why he said that the alternative was to become the kind of man who does not believe it, and that he would rather lose the money.\n\nThere is a kind of *persuasion* that shopkeepers use which has nothing to do with talking. He would put the good item near the door and let people touch it. He would say the price and then be quiet, which is the hardest thing in the trade, and he would let the silence do the work that a salesman's *flattery* does badly.\n\nWhat he could not stand was flattery. He said that a customer who flatters you is a customer who is about to ask for something, and he was right about nine times out of ten. The ones who were rude, he said, were often the easiest, because a rude man has already decided and is only waiting to be given a reason to say yes.\n\nHe knew things about the street that no survey would ever capture. He knew which families were doing well by what they bought and when. He knew that a woman buying the cheaper soap for three weeks was probably saving for something. He never once mentioned any of it, and he would have been genuinely offended by the idea of a shop that keeps a record of its customers.\n\nEvery *transaction* was a small piece of information, and he carried about four thousand of them in his head. It is the kind of knowledge that dies with a man, and it dies quietly, and the supermarkets that replace him have the data and none of the understanding, because they know what people bought and not what they were going through.\n\nWhen he closed the shop, three people cried, and none of them were family. He was embarrassed about it and changed the subject. Later he said the strangest thing about that day, which was that he had not realised he had been useful.\n\nI have tried to learn his trick and I cannot. He watched hands; I watch words, and words are what people use when they want to be understood in a particular way. The hands are not like that. A man can tell you a story about his business for ten minutes and his hands will have told you the true version in the first thirty seconds, and I have never learned to read them, and I have stopped pretending that reading people is the same as listening to them.\n\nHe had one more habit that I have never seen in a supermarket. When a customer came in who he knew was having a bad year, he would find a reason to give them something: a box that had been opened, a shirt with a mark, a bag of dates that would not last the week. He would always invent a reason, because he had understood that people can accept a gift but cannot accept charity from a man they see every Tuesday.",
+   "vocab": [
+    {
+     "word": "shrewd",
+     "mark": "shrewd",
+     "ipa": "/ʃruːd/",
+     "def": "good at judging people and situations",
+     "audio": "c1-d354-w-shrewd.mp3"
+    },
+    {
+     "word": "observation",
+     "mark": "observation",
+     "ipa": "/ˌɒbzəˈveɪʃn/",
+     "def": "the act of watching something carefully",
+     "audio": "c1-d354-w-observation.mp3"
+    },
+    {
+     "word": "gullible",
+     "mark": "gullible",
+     "ipa": "/ˈɡʌləbl/",
+     "def": "too ready to believe what people tell you",
+     "audio": "c1-d354-w-gullible.mp3"
+    },
+    {
+     "word": "persuasion",
+     "mark": "persuasion",
+     "ipa": "/pəˈsweɪʒn/",
+     "def": "the act of making someone agree to something",
+     "audio": "c1-d354-w-persuasion.mp3"
+    },
+    {
+     "word": "flattery",
+     "mark": "flattery",
+     "ipa": "/ˈflætəri/",
+     "def": "praise given to get something in return",
+     "audio": "c1-d354-w-flattery.mp3"
+    },
+    {
+     "word": "transaction",
+     "mark": "transaction",
+     "ipa": "/trænˈzækʃn/",
+     "def": "a single act of buying or selling",
+     "audio": "c1-d354-w-transaction.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How often was he wrong about whether a customer would buy?",
+     "options": [
+      "One time in three",
+      "Almost never",
+      "About one time in ten",
+      "Half the time"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did he notice about a person who is deciding?",
+     "options": [
+      "How they speak",
+      "What they do with their hands",
+      "What they wear",
+      "Who they come with"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In what way was he gullible?",
+     "options": [
+      "He believed any story about a sick child",
+      "He believed every price",
+      "He trusted his suppliers",
+      "He gave credit to strangers"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why did he dislike customers who flattered him?",
+     "options": [
+      "He thought they were mocking him",
+      "He did not like compliments",
+      "He could not hear them",
+      "He thought they were about to ask for something"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does the writer say dies with a shopkeeper like him?",
+     "options": [
+      "The shop's accounts",
+      "The customers' names",
+      "Knowledge of the street that no survey captures",
+      "The suppliers' prices"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 660
+  },
+  {
+   "id": "c1-d355",
+   "day": 355,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "Growth, and What It Costs",
+   "titleAr": "النمو وتكلفته",
+   "canDo": "تناقش النمو وتكلفته الحقيقية.",
+   "audio": "c1-d355-story.mp3",
+   "passage": "The year we grew by forty per cent was the worst year of my working life, and it took me another three years to understand why nobody had warned me.\n\nGrowth is presented as a good in itself, like health, and it is not. It is a decision about how much trouble you can carry at once. Every new customer is a new promise, every new promise is a new *outlay*, and the *scaling* that looks like success from the outside is, from the inside, a series of small emergencies that arrive faster than you can solve them.\n\nWhat we did was *overreach* in a way that took eighteen months to show. We took on work we could only do if everything went right, and for one glorious year everything went right, and we mistook the weather for the climate. Then a supplier failed, and a man left, and the whole thing was suddenly being held up by two people who had not slept properly since March.\n\nI have since read that most small businesses fail not because they cannot get customers but because they get them too fast. I believe it. The killer is not the lack of demand. It is the *appetite* for demand before the machine underneath it is ready, and the appetite is always strongest in the year you are being congratulated.\n\nThe *asset* we should have been building was not the customer list. It was the boring middle of the business: the person who answers the phone, the system that does not depend on me remembering something, the second supplier nobody wanted to spend a day finding. None of that shows up in a growth figure and all of it decides whether growth survives.\n\nWhat I would say to anyone being offered a big contract is to ask a different question. Not can we do it, but can we do it twice, in a bad month, with one person ill. If the answer is no, the contract is not growth; it is a loan against your future attention, and the interest is paid in the quality of everything else you were doing.\n\nThe other cost is quieter and it took me longer. A business that grows stops being a place where everybody knows what is happening. We went from nine people to twenty-two and I lost the thing I had liked most about the work, which was that a problem could be solved by two people in a room in an hour. After a certain size, every problem needs a meeting, and every meeting needs a person who was not there.\n\nI am not against growth. I am against the assumption that it is free, and against the *sustainability* language that makes it sound like a moral duty. A business can be small, profitable, boring and thirty years old, and the world will not think it is impressive, and it will still be there when the impressive ones have been sold for parts.\n\nThere is a photograph from that year that I keep, of nine people in a yard at the end of a long day, and two of them are no longer in the business and one of them no longer speaks to me. I do not keep it as a warning. I keep it because it was, in spite of everything, a good year to be in that yard, and because the version of me in the photograph believed that growth was a thing that happened to you rather than a thing you chose, and I would like to be able to tell him what I know now without taking the year away from him.",
+   "vocab": [
+    {
+     "word": "outlay",
+     "mark": "outlay",
+     "ipa": "/ˈaʊtleɪ/",
+     "def": "an amount of money spent on something",
+     "audio": "c1-d355-w-outlay.mp3"
+    },
+    {
+     "word": "scaling",
+     "mark": "scaling",
+     "ipa": "/ˈskeɪlɪŋ/",
+     "def": "making something bigger in size or amount",
+     "audio": "c1-d355-w-scaling.mp3"
+    },
+    {
+     "word": "overreach",
+     "mark": "overreach",
+     "ipa": "/ˌəʊvəˈriːtʃ/",
+     "def": "to try to do more than you are able to",
+     "audio": "c1-d355-w-overreach.mp3"
+    },
+    {
+     "word": "appetite",
+     "mark": "appetite",
+     "ipa": "/ˈæpɪtaɪt/",
+     "def": "a strong desire for something",
+     "audio": "c1-d355-w-appetite.mp3"
+    },
+    {
+     "word": "asset",
+     "mark": "asset",
+     "ipa": "/ˈæset/",
+     "def": "something valuable that a business owns",
+     "audio": "c1-d355-w-asset.mp3"
+    },
+    {
+     "word": "sustainability",
+     "mark": "sustainability",
+     "ipa": "/səˌsteɪnəˈbɪləti/",
+     "def": "the ability to keep going over a long time",
+     "audio": "c1-d355-w-sustainability.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much did the business grow in its worst year?",
+     "options": [
+      "Twenty per cent",
+      "Ten per cent",
+      "Double",
+      "Forty per cent"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the writer say growth actually is?",
+     "options": [
+      "A sign of health",
+      "A measure of skill",
+      "A decision about how much trouble you can carry at once",
+      "A duty"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What made the problems appear eighteen months later?",
+     "options": [
+      "They had hired badly",
+      "They had taken work that only worked if everything went right",
+      "Their prices were too low",
+      "The market changed"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does he say is the boring middle of the business?",
+     "options": [
+      "The systems and people that do not depend on him",
+      "The accounts",
+      "The marketing",
+      "The customer list"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does he mean by calling a big contract a loan against your future attention?",
+     "options": [
+      "It has to be repaid with interest to the bank",
+      "It belongs to the customer",
+      "It stops you growing",
+      "It must be repaid in the quality of everything else you do"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 613
+  },
+  {
+   "id": "c1-d356",
+   "day": 356,
+   "level": "C1",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Contract and the Handshake",
+   "titleAr": "العقد والمصافحة",
+   "canDo": "تفرّق بين العقد والمصافحة.",
+   "audio": "c1-d356-story.mp3",
+   "passage": "The two men had been in business together for eleven years on a handshake, and when they fell out it took four years and a great deal of money to establish what the handshake had meant.\n\nA contract is not a sign of distrust, whatever people say at dinner. It is a sign that two people have understood they will one day be tired, and possibly angry, and that on that day they will need something better than their memories. The *enforceability* of a contract is a service performed for the future versions of two people who are currently friends.\n\nWhat the handshake had was speed and warmth and a certain pride. Both men liked saying they did not need paper. It made them feel like the kind of men who did business with their word, and that feeling was worth something, and it was worth less than the four years.\n\nWhen the argument came, it was not about the big things. It was about a *breach* that neither of them could date, and a payment that one of them was sure had been agreed and the other was sure had never been discussed. There was no *notarised* document, no witness, no minute. There was one sentence, remembered differently by two men, and a great deal of feeling.\n\nThe irony is that a *prudent* man would have written two pages. Not a lawyer's forty, two pages: what each of them puts in, what each of them takes out, and what happens if one of them wants to stop. That document would have taken an afternoon and would have saved them both a decade of friendship and about a hundred thousand pounds.\n\nThe *warrant* for paperwork is not the possibility of dishonesty. It is the certainty of forgetting. Both of them were honest men. Both of them, by the end, believed the other had become a liar, and neither of them could produce a single document to prove otherwise, and the whole thing turned on which of them had the better *credential* in the eyes of a judge who had never met either.\n\nI have heard the argument that a contract cheapens a relationship, that it says you expect trouble. I understand the appeal of that, and I have noticed that it is mostly made by people who have never been in a courtroom. The people who say it loudly are usually the ones whose businesses are small enough to fail quietly.\n\nWhat I do now is simple and unromantic. I write the two pages, I sign them, and then I have lunch with the man and we do not discuss the document again. The paper is not there because I do not trust him. It is there so that neither of us has to be a good man on a bad day.\n\nThe two of them met once more, at a funeral, and shook hands, and somebody who did not know the history said afterwards what a fine thing it was to see old partners still friendly. I was standing close enough to hear what they actually said to each other, which was a sentence about the weather and a sentence about a car, and then a silence that lasted a little too long, and then they went to opposite sides of the room. The handshake had survived. Everything it was supposed to stand for had not.\n\nI have kept my own two-page documents in a drawer for years, and the ones that matter are the ones I never had to take out. That is the whole of what I know about contracts, and it took me a decade and somebody else's ruin to learn it: the value of the paper is not in the day you sign it. It is in the day you do not have to look at it.",
+   "vocab": [
+    {
+     "word": "enforceability",
+     "mark": "enforceability",
+     "ipa": "/ɪnˌfɔːsəˈbɪləti/",
+     "def": "the quality of being able to be made to happen by law",
+     "audio": "c1-d356-w-enforceability.mp3"
+    },
+    {
+     "word": "breach",
+     "mark": "breach",
+     "ipa": "/briːtʃ/",
+     "def": "the breaking of a law or an agreement",
+     "audio": "c1-d356-w-breach.mp3"
+    },
+    {
+     "word": "notarised",
+     "mark": "notarised",
+     "ipa": "/ˈnəʊtəraɪzd/",
+     "def": "officially confirmed by a legal officer",
+     "audio": "c1-d356-w-notarised.mp3"
+    },
+    {
+     "word": "prudent",
+     "mark": "prudent",
+     "ipa": "/ˈpruːdnt/",
+     "def": "careful and sensible about the future",
+     "audio": "c1-d356-w-prudent.mp3"
+    },
+    {
+     "word": "warrant",
+     "mark": "warrant",
+     "ipa": "/ˈwɒrənt/",
+     "def": "a good reason for doing something",
+     "audio": "c1-d356-w-warrant.mp3"
+    },
+    {
+     "word": "credential",
+     "mark": "credential",
+     "ipa": "/krəˈdenʃl/",
+     "def": "a qualification that gives you authority",
+     "audio": "c1-d356-w-credential.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long had the two men worked on a handshake?",
+     "options": [
+      "Eleven years",
+      "Four years",
+      "Twenty years",
+      "Six years"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the writer say a contract is a sign of?",
+     "options": [
+      "That they do not trust each other",
+      "That a lawyer is involved",
+      "That the business is large",
+      "That two people know they will one day be tired and angry"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What was the argument actually about?",
+     "options": [
+      "A large debt",
+      "A customer who left",
+      "A breach neither could date and a payment only one remembered",
+      "A new partner"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How many pages does the writer say a prudent man would write?",
+     "options": [
+      "Forty",
+      "Two",
+      "Ten",
+      "One hundred"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does he say the paper is there for?",
+     "options": [
+      "So that neither of them has to be a good man on a bad day",
+      "So that a lawyer can check the work",
+      "So that the tax office is satisfied",
+      "So that the bank will lend money"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 643
   }
  ]
 }
