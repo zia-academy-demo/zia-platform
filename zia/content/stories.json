@@ -325,42 +325,42 @@
      "mark": "pots",
      "ipa": "/pɒt/",
      "def": "a deep round thing you cook food in",
-     "audio": "a1-d03-w-pot.mp3"
+     "audio": "a1-d03-w-pot-us.mp3"
     },
     {
      "word": "pan",
      "mark": "pan",
      "ipa": "/pæn/",
      "def": "a flat metal thing you cook eggs or meat in",
-     "audio": "a1-d03-w-pan.mp3"
+     "audio": "a1-d03-w-pan-us.mp3"
     },
     {
      "word": "boil",
      "mark": "boils",
      "ipa": "/bɔɪl/",
      "def": "to heat water until it starts to bubble",
-     "audio": "a1-d03-w-boil.mp3"
+     "audio": "a1-d03-w-boil-us.mp3"
     },
     {
      "word": "onion",
      "mark": "onion",
      "ipa": "/ˈʌnjən/",
      "def": "a round vegetable with a strong taste that makes you cry",
-     "audio": "a1-d03-w-onion.mp3"
+     "audio": "a1-d03-w-onion-us.mp3"
     },
     {
      "word": "chop",
      "mark": "chops",
      "ipa": "/tʃɒp/",
      "def": "to cut food into small pieces with a knife",
-     "audio": "a1-d03-w-chop.mp3"
+     "audio": "a1-d03-w-chop-us.mp3"
     },
     {
      "word": "taste",
      "mark": "taste",
      "ipa": "/teɪst/",
      "def": "to put food in your mouth to see if it is good",
-     "audio": "a1-d03-w-taste.mp3"
+     "audio": "a1-d03-w-taste-us.mp3"
     }
    ],
    "quiz": [
@@ -415,7 +415,7 @@
      "answer": 3
     }
    ],
-   "audio": "a1-d03-story.mp3",
+   "audio": "a1-d03-story-us.mp3",
    "words": 127
   },
   {
@@ -2321,7 +2321,7 @@
    "titleAr": "هندسة يوم عادي",
    "canDo": "تحلل شكل يومك وسبب ترتيبه.",
    "audio": "b2-d261-story.mp3",
-   "passage": "My day has a *structure* I did not design. I am on the 7:40 train because the school gate opens at eight and my daughter cannot be left standing there. I eat the same sandwich at one because the canteen closes at half past. I call my mother at six because that is when she is awake and the shop below her flat is quiet.\n\nNone of these decisions were made by me. They were made by a timetable, a head teacher, a cook and a landlord, and I have agreed to all of them *by default*.\n\nMost people I know live like this, and most of the time it is *on autopilot* in the kindest sense: the day carries you, and you are free to think about other things. The trouble starts when the structure stops fitting and nobody notices. You keep catching the 7:40 because you caught it last year, long after your daughter started walking to school with her friends.\n\nI am not arguing for a dramatic *rearrange* of everything. I have tried that, and the result was a month of chaos and a return to the same timetable. What I am arguing for is smaller: once a season, look at the day and ask which parts are *deliberate* and which parts are simply inherited. Then *reclaim* one hour. Not four. One.\n\nLast spring I *cut down on* the two hours of email before lunch, not because email is evil, but because it was the easiest thing to move. I now answer it after three, and the morning has a shape I chose. It is a small *trade-off*: a few people wait longer for a reply. Nobody has died.\n\n\n\nThere is a cost to this kind of editing, and it is not the one people expect. Nobody punishes you for moving your email. What happens is quieter: for two weeks you feel slightly out of step, as if you have missed a bus that everybody else caught, and you keep explaining yourself to people who did not ask. Then it passes, and the hour is yours. The morning is quieter than it was, and the work is exactly the same. I have watched colleagues defend a nine o'clock meeting as if it were a moral principle, and I have defended a few myself. The people who never edit their day are not lazy. They are loyal to a timetable that was never theirs, and loyalty is comfortable.\n\nThe point is not to become the kind of person who optimises every minute and calls it freedom. The point is that an ordinary day is a design, and designs can be edited. You just have to notice whose design it is.",
+   "passage": "My day has a *structure* I did not design. I am on the 7:40 train because the school gate opens at eight and my daughter cannot be left standing there. I eat the same sandwich at one because the canteen closes at half past. I call my mother at six because that is when she is awake and the shop below her flat is quiet.\n\nNone of these decisions were made by me. They were made by a timetable, a head teacher, a cook and a landlord, and I have agreed to all of them *by default*.\n\nMost people I know live like this, and most of the time it is *on autopilot* in the kindest sense: the day carries you, and you are free to think about other things. The trouble starts when the structure stops fitting and nobody notices. You keep catching the 7:40 because you caught it last year, long after your daughter started walking to school with her friends.\n\nI am not arguing for a dramatic *rearrangement* of everything. I have tried that, and the result was a month of chaos and a return to the same timetable. What I am arguing for is smaller: once a season, look at the day and ask which parts are *deliberate* and which parts are simply inherited. Then *reclaim* one hour. Not four. One.\n\nLast spring I *cut down on* the two hours of email before lunch, not because email is evil, but because it was the easiest thing to move. I now answer it after three, and the morning has a shape I chose. It is a small *trade-off*: a few people wait longer for a reply. Nobody has died.\n\n\n\nThere is a cost to this kind of editing, and it is not the one people expect. Nobody punishes you for moving your email. What happens is quieter: for two weeks you feel slightly out of step, as if you have missed a bus that everybody else caught, and you keep explaining yourself to people who did not ask. Then it passes, and the hour is yours. The morning is quieter than it was, and the work is exactly the same. I have watched colleagues defend a nine o'clock meeting as if it were a moral principle, and I have defended a few myself. The people who never edit their day are not lazy. They are loyal to a timetable that was never theirs, and loyalty is comfortable.\n\nThe point is not to become the kind of person who optimises every minute and calls it freedom. The point is that an ordinary day is a design, and designs can be edited. You just have to notice whose design it is.",
    "vocab": [
     {
      "word": "structure",
@@ -2346,7 +2346,7 @@
     },
     {
      "word": "rearrange",
-     "mark": "rearrange",
+     "mark": "rearrangement",
      "ipa": "/ˌriːəˈreɪndʒ/",
      "def": "to change the order or the plan of something",
      "audio": "b2-d261-w-rearrange.mp3"
@@ -2699,42 +2699,42 @@
      "mark": "ticket",
      "ipa": "/ˈtɪkɪt/",
      "def": "the paper you buy to travel or to enter a place",
-     "audio": "a1-d21-w-ticket.mp3"
+     "audio": "a1-d21-w-ticket-us.mp3"
     },
     {
      "word": "return",
      "mark": "return",
      "ipa": "/rɪˈtɜːn/",
      "def": "a ticket that takes you there and back again",
-     "audio": "a1-d21-w-return.mp3"
+     "audio": "a1-d21-w-return-us.mp3"
     },
     {
      "word": "single",
      "mark": "Single",
      "ipa": "/ˈsɪŋɡl/",
      "def": "a ticket for one way only",
-     "audio": "a1-d21-w-single.mp3"
+     "audio": "a1-d21-w-single-us.mp3"
     },
     {
      "word": "book",
      "mark": "book",
      "ipa": "/bʊk/",
      "def": "to keep a seat or room for yourself before you travel",
-     "audio": "a1-d21-w-book.mp3"
+     "audio": "a1-d21-w-book-us.mp3"
     },
     {
      "word": "cash",
      "mark": "cash",
      "ipa": "/kæʃ/",
      "def": "money in notes and coins, not a card",
-     "audio": "a1-d21-w-cash.mp3"
+     "audio": "a1-d21-w-cash-us.mp3"
     },
     {
      "word": "queue",
      "mark": "queue",
      "ipa": "/kjuː/",
      "def": "a line of people waiting for something",
-     "audio": "a1-d21-w-queue.mp3"
+     "audio": "a1-d21-w-queue-us.mp3"
     }
    ],
    "quiz": [
@@ -2789,7 +2789,7 @@
      "answer": 0
     }
    ],
-   "audio": "a1-d21-story.mp3",
+   "audio": "a1-d21-story-us.mp3",
    "words": 128
   },
   {
@@ -3249,42 +3249,42 @@
      "mark": "flight",
      "ipa": "/flaɪt/",
      "def": "a journey in a plane",
-     "audio": "a1-d26-w-flight.mp3"
+     "audio": "a1-d26-w-flight-us.mp3"
     },
     {
      "word": "airport",
      "mark": "airport",
      "ipa": "/ˈeəpɔːt/",
      "def": "the place where planes take off and land",
-     "audio": "a1-d26-w-airport.mp3"
+     "audio": "a1-d26-w-airport-us.mp3"
     },
     {
      "word": "passport",
      "mark": "passport",
      "ipa": "/ˈpɑːspɔːt/",
      "def": "the small book with your photo that you need to travel to another country",
-     "audio": "a1-d26-w-passport.mp3"
+     "audio": "a1-d26-w-passport-us.mp3"
     },
     {
      "word": "boarding pass",
      "mark": "boarding pass",
      "ipa": "/ˈbɔːdɪŋ pɑːs/",
      "def": "the paper that lets you get on the plane",
-     "audio": "a1-d26-w-boarding-pass.mp3"
+     "audio": "a1-d26-w-boarding-pass-us.mp3"
     },
     {
      "word": "luggage",
      "mark": "luggage",
      "ipa": "/ˈlʌɡɪdʒ/",
      "def": "the bags you take with you when you travel",
-     "audio": "a1-d26-w-luggage.mp3"
+     "audio": "a1-d26-w-luggage-us.mp3"
     },
     {
      "word": "gate",
      "mark": "Gate",
      "ipa": "/ɡeɪt/",
      "def": "the door in an airport where you get on the plane",
-     "audio": "a1-d26-w-gate.mp3"
+     "audio": "a1-d26-w-gate-us.mp3"
     }
    ],
    "quiz": [
@@ -3339,7 +3339,7 @@
      "answer": 1
     }
    ],
-   "audio": "a1-d26-story.mp3",
+   "audio": "a1-d26-story-us.mp3",
    "words": 151
   },
   {
@@ -7202,7 +7202,7 @@
    "title": "A Number on the Door",
    "titleAr": "رقم على الباب",
    "canDo": "تسأل جارك عن حاجة محتاجها وتشكره.",
-   "audio": "a1-d57-story.mp3",
+   "audio": "a1-d57-story-us.mp3",
    "passage": "On Thursday night, the light in my kitchen dies. I have no *bulb* and no *torch*, and the shop downstairs is closed.\n\nI knock at number four. Abu Khaled opens the door.\n\n\"Do you have a bulb?\" I ask. \"Can you *lend* me one? I give it back tomorrow.\"\n\n\"A bulb, no,\" he says. \"But I have a torch, and I have a *note* with the shop man's number. He opens for anybody.\"\n\nHe gives me both. I fix the light in ten minutes and write the number on a piece of paper for my kitchen wall.\n\nIn the morning I take the torch back and give him a bag of oranges.\n\n\"You do not *owe* me anything,\" he says.\n\n\"I know,\" I say. \"But you did me a *favour*, and in this street, that is not nothing.\"\n\nHe smiles. \"Now you are from here.\"",
    "vocab": [
     {
@@ -7210,42 +7210,42 @@
      "mark": "bulb",
      "ipa": "/bʌlb/",
      "def": "the glass part of a light that gives the light",
-     "audio": "a1-d57-w-bulb.mp3"
+     "audio": "a1-d57-w-bulb-us.mp3"
     },
     {
      "word": "torch",
      "mark": "torch",
      "ipa": "/tɔːtʃ/",
      "def": "a small light you carry in your hand",
-     "audio": "a1-d57-w-torch.mp3"
+     "audio": "a1-d57-w-torch-us.mp3"
     },
     {
      "word": "lend",
      "mark": "lend",
      "ipa": "/lend/",
      "def": "to give something to someone for a short time",
-     "audio": "a1-d57-w-lend.mp3"
+     "audio": "a1-d57-w-lend-us.mp3"
     },
     {
      "word": "note",
      "mark": "note",
      "ipa": "/nəʊt/",
      "def": "a small piece of paper with writing on it",
-     "audio": "a1-d57-w-note.mp3"
+     "audio": "a1-d57-w-note-us.mp3"
     },
     {
      "word": "owe",
      "mark": "owe",
      "ipa": "/əʊ/",
      "def": "to have to give something back to someone",
-     "audio": "a1-d57-w-owe.mp3"
+     "audio": "a1-d57-w-owe-us.mp3"
     },
     {
      "word": "favour",
      "mark": "favour",
      "ipa": "/ˈfeɪvə(r)/",
      "def": "a kind thing you do to help someone",
-     "audio": "a1-d57-w-favour.mp3"
+     "audio": "a1-d57-w-favour-us.mp3"
     }
    ],
    "quiz": [
@@ -7312,7 +7312,7 @@
    "title": "The School Around the Corner",
    "titleAr": "المدرسة اللي على الناصية",
    "canDo": "تسأل عن مدرسة قريبة وتسجل بيانات.",
-   "audio": "a1-d58-story.mp3",
+   "audio": "a1-d58-story-us.mp3",
    "passage": "My son will come to live with me in September, so I need a school. There is one around the corner, and I go in on Monday.\n\nA woman in the office asks me to sit. \"Which *term*?\" she says.\n\n\"September. He is eight.\"\n\n\"We have one place in that class. The *fee* is three thousand a term, and the *uniform* is extra. You must bring *documents*: his birth certificate, your address and two photos.\"\n\n\"Is there anything else?\"\n\n\"You *register* him at the office, then the *head teacher* sees him for ten minutes. Only to talk. Do not worry.\"\n\nI go home and put all the papers in one envelope. My neighbour sees me in the street and says, \"You are putting him in the school here?\"\n\n\"Yes.\"\n\n\"Good,\" she says. \"Then you are staying.\"\n\nI had not thought about it like that. But she is right.",
    "vocab": [
     {
@@ -7320,42 +7320,42 @@
      "mark": "term",
      "ipa": "/tɜːm/",
      "def": "one of the periods of the school year",
-     "audio": "a1-d58-w-term.mp3"
+     "audio": "a1-d58-w-term-us.mp3"
     },
     {
      "word": "fee",
      "mark": "fee",
      "ipa": "/fiː/",
      "def": "the money you pay for a school or a service",
-     "audio": "a1-d58-w-fee.mp3"
+     "audio": "a1-d58-w-fee-us.mp3"
     },
     {
      "word": "uniform",
      "mark": "uniform",
      "ipa": "/ˈjuːnɪfɔːm/",
      "def": "the special clothes children wear at school",
-     "audio": "a1-d58-w-uniform.mp3"
+     "audio": "a1-d58-w-uniform-us.mp3"
     },
     {
      "word": "documents",
      "mark": "documents",
      "ipa": "/ˈdɒkjumənts/",
      "def": "official papers that prove something",
-     "audio": "a1-d58-w-documents.mp3"
+     "audio": "a1-d58-w-documents-us.mp3"
     },
     {
      "word": "register",
      "mark": "register",
      "ipa": "/ˈredʒɪstə(r)/",
      "def": "to put a name on an official list",
-     "audio": "a1-d58-w-register.mp3"
+     "audio": "a1-d58-w-register-us.mp3"
     },
     {
      "word": "head teacher",
      "mark": "head teacher",
      "ipa": "/ˌhed ˈtiːtʃə(r)/",
      "def": "the person in charge of a school",
-     "audio": "a1-d58-w-head-teacher.mp3"
+     "audio": "a1-d58-w-head-teacher-us.mp3"
     }
    ],
    "quiz": [
@@ -29313,7 +29313,7 @@
    "titleAr": "حياة بتتحسب بالمواصلات",
    "canDo": "تتكلم عن الوقت الضايع في المواصلات.",
    "audio": "b2-d264-story.mp3",
-   "passage": "For six years I spent ninety *minutes* a day in a bus, and I told everybody it was the price of a cheaper flat. That was true, and it was also the least interesting true thing about it.\n\nThe *congestion* on that road had a schedule of its own. At half past six the bridge was clear and the bus was empty. At seven it was full and moving. At half past seven it stopped being a road and became a car park with a view of the river. I learned the difference between leaving at seven and leaving at twenty past seven, and the difference was forty minutes, and I built my life around it, and I did not notice that I had.\n\nWhat I remember most is the *autopilot*. There is a particular state of mind that arrives on the fourth month of a fixed journey, where you get off at your stop and cannot remember a single thing about the journey. You have been *numb* for three quarters of an hour and the body has done the work without you. I used to think this was rest. It is not rest. It is a kind of *drift*, and you can drift for years.\n\nThe *grind* is not the distance. Everybody talks about distance, and distance is measurable and therefore comforting. The grind is the small uncertainty: will this be a normal day or a day with an accident, and if it is a day with an accident, will I be late for the thing I cannot be late for. That uncertainty lives in your shoulders and it never quite leaves, even on the days when the road is clear.\n\nThere is one more thing about that bus, and it is the thing I miss. The same forty people took it every morning, and by the second year we had a silent arrangement: the man with the blue bag stood at the front, the two students sat at the back, and the woman with the flowers had the seat by the window because her stop was the longest. Nobody introduced themselves. We were not friends. We were something older than friends, a small society that had agreed, without a meeting, on how to be together for forty minutes. When I changed jobs and stopped taking that bus, I did not say goodbye to any of them,.\nI did the arithmetic once, honestly, on paper. Ninety minutes a day, five days, forty-eight weeks, six years. It came out at about two thousand hours. Two thousand hours is a year of working days. I had spent a year of working days sitting still, in a place I did not choose, going somewhere I did not want to be, and I had called it the price of a cheaper flat.\n\nIt was a cheaper flat. The flat was fine. I am not sorry about the flat. I am sorry that nobody ever asked me to do that sum before I signed, because I would have paid more rent and I would have been right.",
+   "passage": "For six years I spent ninety *minutes* a day in a bus, and I told everybody it was the price of a cheaper flat. That was true, and it was also the least interesting true thing about it.\n\nThe *congestion* on that road had a schedule of its own. At half past six the bridge was clear and the bus was empty. At seven it was full and moving. At half past seven it stopped being a road and became a car park with a view of the river. I learned the difference between leaving at seven and leaving at twenty past seven, and the difference was forty minutes, and I built my life around it, and I did not notice that I had.\n\nWhat I remember most is the *autopilot*. There is a particular state of mind that arrives in the fourth month of a fixed journey, where you get off at your stop and cannot remember a single thing about the journey. You have been *numb* for three quarters of an hour and the body has done the work without you. I used to think this was rest. It is not rest. It is a kind of *drift*, and you can drift for years.\n\nThe *grind* is not the distance. Everybody talks about distance, and distance is measurable and therefore comforting. The grind is the small uncertainty: will this be a normal day or a day with an accident, and if it is a day with an accident, will I be late for the thing I cannot be late for. That uncertainty lives in your shoulders and it never quite leaves, even on the days when the road is clear.\n\nThere is one more thing about that bus, and it is the thing I miss. The same forty people took it every morning, and by the second year we had a silent arrangement: the man with the blue bag stood at the front, the two students sat at the back, and the woman with the flowers had the seat by the window because her stop was the longest. Nobody introduced themselves. We were not friends. We were something older than friends, a small society that had agreed, without a meeting, on how to be together for forty minutes. When I changed jobs and stopped taking that bus, I did not say goodbye to any of them.\nI did the arithmetic once, honestly, on paper. Ninety minutes a day, five days, forty-eight weeks, six years. It came out at about two thousand hours. Two thousand hours is a year of working days. I had spent a year of working days sitting still, in a place I did not choose, going somewhere I did not want to be, and I had called it the price of a cheaper flat.\n\nIt was a cheaper flat. The flat was fine. I am not sorry about the flat. I am sorry that nobody ever asked me to do that sum before I signed, because I would have paid more rent and I would have been right.",
    "vocab": [
     {
      "word": "minutes",
@@ -29863,7 +29863,7 @@
    "titleAr": "يوم من غير ساعة",
    "canDo": "تتكلم عن يوم من غير ساعة.",
    "audio": "b2-d269-story.mp3",
-   "passage": "I took the *watch* off on a Friday and put it in a drawer, and the first thing I noticed was how often my hand went to my wrist.\n\nThis was not a spiritual experiment. I had read an article about the *timeless* feeling of long holidays and I wanted to know whether it was real or whether people simply say that. So for one day I ate when I was hungry and not before. I did not look at the phone. I did not plan the afternoon in the morning.\n\nThe first three hours were excellent. There is a genuine pleasure in not knowing what time it is, and the pleasure is not mysterious: it is the absence of a small continuous pressure that you had forgotten was there. By eleven I had done three things that had been on a list for a month, and none of them had been on the list for that day.\n\nThen came the *hunger*. It arrived at an hour I could not name, and with it arrived a small panic, because hunger without a clock is not a signal, it is a question. Is this lunch, or is this the middle of the afternoon, and if I eat now, what happens to the evening? I ate. I do not know when.\n\nI went out and walked to the sea and sat on a wall, and the sea did not tell me the time either. There were fishermen and a man selling tea from a box on a bicycle, and I noticed that the tea man had a rhythm that had nothing to do with a clock: he came when the fishermen came in, and he left when they left. His day was organised by events, not by numbers, and it worked perfectly, and he had probably never thought about it in his life.\n\nThe afternoon was harder. Without a schedule the day does not become free; it becomes *wander*, and wandering is pleasant for an hour and then it is tiring, because every decision has to be made from nothing. What should I do now? I do not know. What would I like? I do not know. The clock, it turns out, was answering about forty small questions a day on my behalf, and I had never thanked it.\n\nBy six I had *instinct* instead of a plan. I knew the light was going and I knew I was tired, and those two facts were enough, and it was the calmest hour of the week.\n\nI put the watch back on in the morning. I did not have a revelation. What I have is a smaller and more useful thing: I now know that a few *hours* of unstructured time restores me, and a whole day of it does not. The clock is not the enemy. It is a tool that had quietly become the manager, and once a week I take the manager off and see what the staff do.",
+   "passage": "I took the *watch* off on a Friday and put it in a drawer, and the first thing I noticed was how often my hand went to my wrist.\n\nThis was not a spiritual experiment. I had read an article about the *timeless* feeling of long holidays and I wanted to know whether it was real or whether people simply say that. So for one day I ate when I was hungry and not before. I did not look at the phone. I did not plan the afternoon in the morning.\n\nThe first three hours were excellent. There is a genuine pleasure in not knowing what time it is, and the pleasure is not mysterious: it is the absence of a small continuous pressure that you had forgotten was there. By eleven I had done three things that had been on a list for a month, and none of them had been on the list for that day.\n\nThen came the *hunger*. It arrived at an hour I could not name, and with it arrived a small panic, because hunger without a clock is not a signal, it is a question. Is this lunch, or is this the middle of the afternoon, and if I eat now, what happens to the evening? I ate. I do not know when.\n\nI went out and walked to the sea and sat on a wall, and the sea did not tell me the time either. There were fishermen and a man selling tea from a box on a bicycle, and I noticed that the tea man had a rhythm that had nothing to do with a clock: he came when the fishermen came in, and he left when they left. His day was organised by events, not by numbers, and it worked perfectly, and he had probably never thought about it in his life.\n\nThe afternoon was harder. Without a schedule the day does not become free; it becomes *wandering*, and wandering is pleasant for an hour and then it is tiring, because every decision has to be made from nothing. What should I do now? I do not know. What would I like? I do not know. The clock, it turns out, was answering about forty small questions a day on my behalf, and I had never thanked it.\n\nBy six I had *instinct* instead of a plan. I knew the light was going and I knew I was tired, and those two facts were enough, and it was the calmest hour of the week.\n\nI put the watch back on in the morning. I did not have a revelation. What I have is a smaller and more useful thing: I now know that a few *hours* of unstructured time restores me, and a whole day of it does not. The clock is not the enemy. It is a tool that had quietly become the manager, and once a week I take the manager off and see what the staff do.",
    "vocab": [
     {
      "word": "watch",
@@ -29888,7 +29888,7 @@
     },
     {
      "word": "wander",
-     "mark": "wander",
+     "mark": "wandering",
      "ipa": "/ˈwɒndə(r)/",
      "def": "to move around with no clear direction",
      "audio": "b2-d269-w-wander.mp3"
@@ -40203,7 +40203,7 @@
    "titleAr": "الندرة والحكايات",
    "canDo": "تناقش الندرة والحكايات اللي بتتقال عنها.",
    "audio": "b2-d319-story.mp3",
-   "passage": "Scarcity is a fact. The story people tell about scarcity is a choice, and the two get *confused* every time there is a shortage.\n\nThe fact is simple: there is less of something than people want. The story is what follows: who is to blame, who is hoarding, whether the shortage is real, and whether the price should be allowed to say so. A country can have a genuine shortage of bread and a completely false story about why, and the false story lasts longer than the shortage, because the shortage ends when a ship arrives and the story does not end at all.\n\nThe most common story is that somebody is hiding it. Sometimes somebody is. But a shortage almost always produces the story automatically, because a *narrative* of hidden stock is more satisfying than a *narrative* of bad weather, and because the man who says it is the weather sounds like he is making excuses.\n\nThe second story is the *boom* and *crash* story, and it is the one markets tell about themselves. Prices rise, everybody rushes in, prices fall, everybody is surprised. The bubble is not a mystery; it is what happens when a *generosity* of credit meets a shortage of memory.\n\nThere is a fourth story, and it is the one that people tell after the shortage is over. It says that the shortage was never real, that the shops were full all along, and that somebody panicked. Sometimes this is true. Usually it is not, and it does not matter, because the story's job is not to be accurate. Its job is to make the next shortage easier to deny, and a country that denies its shortages spends a decade being surprised by the same one.\n\nThe third story is the one about *abundance*, and it is the most dangerous because it is the most flattering. It says that we are a rich country, that there is enough, and that anybody who says otherwise is ungrateful. A country can believe this for a decade while its water table drops and its farms get smaller, and the belief is not a lie; it is a memory of a time when it was true.\n\nWhat I have learned is that scarcity is manageable and the story is not. A government can import wheat. It cannot import an explanation that people will accept, and the explanation is what decides whether the queue is calm or ugly. The countries that handle shortages well are not the ones with the most stock. They are the ones where the announcement is believed, and belief is built in the years when there is nothing to announce, by people who are believed about small things first.",
+   "passage": "Scarcity is a fact. The story people tell about scarcity is a choice, and the two get *confused* every time there is a shortage.\n\nThe fact is simple: there is less of something than people want. The story is what follows: who is to blame, who is hoarding, whether the shortage is real, and whether the price should be allowed to say so. A country can have a genuine shortage of bread and a completely false story about why, and the false story lasts longer than the shortage, because the shortage ends when a ship arrives and the story does not end at all.\n\nThe most common story is that somebody is hiding it. Sometimes somebody is. But a shortage almost always produces the story automatically, because a *narrative* of hidden stock is more satisfying than a *narrative* of bad weather, and because the man who says it is the weather sounds like he is making excuses.\n\nThe second story is the *boom* and *crash* story, and it is the one markets tell about themselves. Prices rise, everybody rushes in, prices fall, everybody is surprised. The bubble is not a mystery; it is what happens when a *generosity* of credit meets a shortage of memory.\n\nThe third story is the one about *abundance*, and it is the most dangerous because it is the most flattering. It says that we are a rich country, that there is enough, and that anybody who says otherwise is ungrateful. A country can believe this for a decade while its water table drops and its farms get smaller, and the belief is not a lie; it is a memory of a time when it was true.\n\nThere is a fourth story, and it is the one that people tell after the shortage is over. It says that the shortage was never real, that the shops were full all along, and that somebody panicked. Sometimes this is true. Usually it is not, and it does not matter, because the story's job is not to be accurate. Its job is to make the next shortage easier to deny, and a country that denies its shortages spends a decade being surprised by the same one.\n\nWhat I have learned is that scarcity is manageable and the story is not. A government can import wheat. It cannot import an explanation that people will accept, and the explanation is what decides whether the queue is calm or ugly. The countries that handle shortages well are not the ones with the most stock. They are the ones where the announcement is believed, and belief is built in the years when there is nothing to announce, by people who are believed about small things first.",
    "vocab": [
     {
      "word": "narrative",
