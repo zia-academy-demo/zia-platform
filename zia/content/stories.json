@@ -23,7 +23,8 @@
   "batch-17-a2-d165-174",
   "batch-18-a2-d175-185",
   "batch-19-b1-d186-190",
-  "batch-20-b1-d191-195"
+  "batch-20-b1-d191-195",
+  "batch-21-b1-d196-200"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -22117,6 +22118,556 @@
     }
    ],
    "words": 304
+  },
+  {
+   "id": "b1-d196",
+   "day": 196,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "The Day the Routine Broke",
+   "titleAr": "اليوم اللي اتكسر فيه الروتين",
+   "canDo": "تحكي اليوم اللي اتكسر فيه الروتين.",
+   "audio": "b1-d196-story.mp3",
+   "passage": "The day the routine broke, nothing dramatic happened. There was no accident and no news. The water simply stopped at six in the morning, and stayed stopped for thirty-one hours.\n\nOur building is old and it has one tank, and the tank needs a pump, and the pump needs electricity. When the water is *disrupted*, the whole *sequence* of the day falls apart in a way that nobody expects: no shower, no tea, no washing, no toilet that behaves like a toilet.\n\nBy nine the street was outside. Not in a panic, not in *chaos*: outside, in pyjamas, with buckets, comparing notes. The man from the third floor, who has never said good morning to me in four years, offered me two litres from his own supply. A woman I did not know asked if my children had water to drink.\n\nThe day became *spontaneous* in a way that ordinary days are not. We cooked together in the courtyard on a gas ring. Somebody brought a *siren* of a radio, and somebody else brought bread. The children thought it was a holiday.\n\nMy wife said something that evening that I have thought about since: \"I know all these people's names now, and it took a *collapse* to learn them.\"\n\nAt one in the afternoon the next day the pump started, and the taps made that noise, and everybody clapped, actually clapped, in a building where nobody claps for anything. By six in the evening the street was empty again and the doors were closed. The routine came back, and it came back exactly as it was, and I have never been so glad and so sorry about the same thing. It was an *unplanned* day, and it was the most neighbourly day of the year. I keep the two litres in a bottle in the cupboard now, and I know the name of the man who gave them to me.",
+   "vocab": [
+    {
+     "word": "disrupted",
+     "mark": "disrupted",
+     "ipa": "/dɪsˈrʌptɪd/",
+     "def": "interrupted and stopped from continuing normally",
+     "audio": "b1-d196-w-disrupted.mp3"
+    },
+    {
+     "word": "sequence",
+     "mark": "sequence",
+     "ipa": "/ˈsiːkwəns/",
+     "def": "a series of things in a fixed order",
+     "audio": "b1-d196-w-sequence.mp3"
+    },
+    {
+     "word": "chaos",
+     "mark": "chaos",
+     "ipa": "/ˈkeɪɒs/",
+     "def": "a state of complete disorder",
+     "audio": "b1-d196-w-chaos.mp3"
+    },
+    {
+     "word": "spontaneous",
+     "mark": "spontaneous",
+     "ipa": "/spɒnˈteɪniəs/",
+     "def": "done suddenly, without planning",
+     "audio": "b1-d196-w-spontaneous.mp3"
+    },
+    {
+     "word": "collapse",
+     "mark": "collapse",
+     "ipa": "/kəˈlæps/",
+     "def": "a sudden failure of a system",
+     "audio": "b1-d196-w-collapse.mp3"
+    },
+    {
+     "word": "unplanned",
+     "mark": "unplanned",
+     "ipa": "/ˌʌnˈplænd/",
+     "def": "not arranged before it happened",
+     "audio": "b1-d196-w-unplanned.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What broke the routine?",
+     "options": [
+      "The water stopped",
+      "A power cut",
+      "A storm",
+      "A holiday"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How long was the water off?",
+     "options": [
+      "Twelve hours",
+      "Three days",
+      "One hour",
+      "Thirty-one hours"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the neighbour from the third floor do?",
+     "options": [
+      "Complained",
+      "Left the building",
+      "Offered two litres of water",
+      "Called the municipality"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the writer's wife say?",
+     "options": [
+      "They should move",
+      "It took a collapse to learn the neighbours' names",
+      "The building is dangerous",
+      "The children were frightened"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"spontaneous\" mean?",
+     "options": [
+      "Done suddenly, without planning",
+      "Carefully organised",
+      "Very noisy",
+      "Very long"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 321
+  },
+  {
+   "id": "b1-d197",
+   "day": 197,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "Tea, Sugar, and Silence",
+   "titleAr": "شاي وسكر وسكوت",
+   "canDo": "تتكلم عن عادات الشاي والسكوت في البيت.",
+   "audio": "b1-d197-story.mp3",
+   "passage": "In my parents' house, tea is not a drink. It is a *pause* in the day that everybody accepts without discussing it.\n\nThe *mug* is the same mug. The *biscuit* is the same biscuit, and there are exactly two, and they are not for the children. The *stir* is three times, always three, and then the spoon goes down on the saucer with a small sound that means the tea is ready and the conversation may begin, or may not.\n\nMy parents have been married for forty-one years and they can sit for an hour in that *comfort* without saying anything. As a boy I thought it was boring. I used to fill the *absent* silence with talk about school, football, anything, and my father would listen and say \"mm\", and my mother would say \"drink your tea\".\n\nNow I understand that the silence was the point. It was not empty; it was a room they had built together, and talking in it was optional. When my mother was in hospital for a week, my father made tea at the same time every afternoon, alone, and drank it in the same chair, and did not turn on the television. I asked him why he did it. He said, \"Because it is the time.\"\n\nI have my own house now, and my own tea, and my own three stirs. My children think I am strange. My wife has learned to sit in the silence with me, which took her two years, and which I consider the most romantic thing she has ever done. The silence was never empty. It was the room where two people who had run out of things to say discovered that they did not need to say anything. My mother still makes it at four, and she still does not ask if you want any, because in that house tea is not an offer.",
+   "vocab": [
+    {
+     "word": "pause",
+     "mark": "pause",
+     "ipa": "/pɔːz/",
+     "def": "a short stop before continuing",
+     "audio": "b1-d197-w-pause.mp3"
+    },
+    {
+     "word": "mug",
+     "mark": "mug",
+     "ipa": "/mʌɡ/",
+     "def": "a large cup with a handle",
+     "audio": "b1-d197-w-mug.mp3"
+    },
+    {
+     "word": "biscuit",
+     "mark": "biscuit",
+     "ipa": "/ˈbɪskɪt/",
+     "def": "a small hard sweet cake",
+     "audio": "b1-d197-w-biscuit.mp3"
+    },
+    {
+     "word": "stir",
+     "mark": "stir",
+     "ipa": "/stɜː(r)/",
+     "def": "to move a spoon round in a drink",
+     "audio": "b1-d197-w-stir.mp3"
+    },
+    {
+     "word": "comfort",
+     "mark": "comfort",
+     "ipa": "/ˈkʌmfət/",
+     "def": "a feeling of being relaxed and safe",
+     "audio": "b1-d197-w-comfort.mp3"
+    },
+    {
+     "word": "absent",
+     "mark": "absent",
+     "ipa": "/ˈæbsənt/",
+     "def": "not there",
+     "audio": "b1-d197-w-absent.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many biscuits are there?",
+     "options": [
+      "Three",
+      "Two",
+      "One",
+      "As many as you want"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many times is the tea stirred?",
+     "options": [
+      "Three",
+      "Two",
+      "Four",
+      "Once"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the writer think as a boy?",
+     "options": [
+      "The tea was too sweet",
+      "His parents were ill",
+      "The house was small",
+      "The silence was boring"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did his father do when his mother was in hospital?",
+     "options": [
+      "Stopped drinking tea",
+      "Watched television",
+      "Made tea at the same time alone",
+      "Visited friends"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"absent\" mean?",
+     "options": [
+      "Very loud",
+      "Not there",
+      "Very quiet",
+      "Full of people"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 318
+  },
+  {
+   "id": "b1-d198",
+   "day": 198,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "The Man Who Knew Everyone's Name",
+   "titleAr": "الراجل اللي كان عارف اسم كل واحد",
+   "canDo": "تشرح إزاي حد بيعرف الناس كلهم.",
+   "audio": "b1-d198-story.mp3",
+   "passage": "Abu Tarek is the doorman of a building with ninety flats, and he knows the *names* of everybody in it, including the children, including the ones who moved in last month.\n\nIt is not a *genuine* memory trick. He will tell you himself that he is bad at numbers and worse at dates. What he has is *attention*: he looks at a face for two seconds longer than the rest of us do, and he asks one question, and he remembers the answer because he was actually listening.\n\nHis *nickname* system is his own invention. He does not *recall* a name by repeating it. He attaches it to a thing: Ahmed the third floor, whose mother makes the bread; the woman with the twins, who works nights; the boy whose *faces* he sees at seven with a football under his arm. The name comes back through the thing.\n\nHe says people are lonely in a way that has nothing to do with being alone. Ninety flats, and half of them do not know the name of the person next door. \"I know everybody,\" he says, \"and it costs me nothing. Two seconds and one question.\"\n\nWhen my father died, Abu Tarek came to the funeral. He was not invited, and he had never met my father, and he stood at the back for an hour. Afterwards he said, \"Your father was the man who used to bring you the newspaper on Fridays.\" I had forgotten that. He had not. That is the whole of his method, and I have never managed to copy it. He knows my children's names, my wife's name, and the name of the man who used to bring the newspaper. I do not know his real name. Nobody does. He is Abu Tarek, and that is enough.",
+   "vocab": [
+    {
+     "word": "names",
+     "mark": "names",
+     "ipa": "/neɪmz/",
+     "def": "the words people are called by",
+     "audio": "b1-d198-w-names.mp3"
+    },
+    {
+     "word": "genuine",
+     "mark": "genuine",
+     "ipa": "/ˈdʒenjuɪn/",
+     "def": "real and true, not pretended",
+     "audio": "b1-d198-w-genuine.mp3"
+    },
+    {
+     "word": "attention",
+     "mark": "attention",
+     "ipa": "/əˈtenʃn/",
+     "def": "the act of watching or listening carefully",
+     "audio": "b1-d198-w-attention.mp3"
+    },
+    {
+     "word": "nickname",
+     "mark": "nickname",
+     "ipa": "/ˈnɪkneɪm/",
+     "def": "an informal name people call you",
+     "audio": "b1-d198-w-nickname.mp3"
+    },
+    {
+     "word": "recall",
+     "mark": "recall",
+     "ipa": "/rɪˈkɔːl/",
+     "def": "to remember something",
+     "audio": "b1-d198-w-recall.mp3"
+    },
+    {
+     "word": "faces",
+     "mark": "faces",
+     "ipa": "/ˈfeɪsɪz/",
+     "def": "the front parts of people's heads",
+     "audio": "b1-d198-w-faces.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many flats are in the building?",
+     "options": [
+      "Forty",
+      "Sixty",
+      "Ninety",
+      "Nineteen"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does he say he is bad at?",
+     "options": [
+      "Names",
+      "Numbers and dates",
+      "Faces",
+      "Questions"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How does he remember names?",
+     "options": [
+      "By attaching them to a thing",
+      "By writing them down",
+      "By repeating them",
+      "By asking twice"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why did he come to the funeral?",
+     "options": [
+      "He was invited",
+      "He knew the family",
+      "He was passing",
+      "He remembered the writer's father"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"genuine\" mean?",
+     "options": [
+      "Very clever",
+      "Very old",
+      "Real and true",
+      "Easy to see"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 301
+  },
+  {
+   "id": "b1-d199",
+   "day": 199,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "A Week Without Television",
+   "titleAr": "أسبوع من غير تليفزيون",
+   "canDo": "تحكي أسبوع من غير تليفزيون.",
+   "audio": "b1-d199-story.mp3",
+   "passage": "Our *television* broke on a Sunday, and I decided, in a moment of pride that I would later regret, that we would not repair it for one week.\n\nThe first evening was terrible. The *urge* to switch something on was so strong that I caught myself holding the remote and pointing it at a dead screen. My wife read the same page of a book four times. The children wandered around the flat like two small ghosts looking for a room that had been taken away.\n\nBy the third day something changed. The *boredom* became creative. My son found the *board game* that had been under his bed since Ramadan. My daughter asked her mother a question and then asked three more, and they talked for forty minutes, and I listened from the kitchen and did not interrupt.\n\nBy the fifth day we had a routine that did not involve a screen: dinner, then a walk, then homework, then twenty minutes of reading, then bed at a reasonable hour. It was quiet in a way that our flat has not been quiet since the children were small.\n\nOn the seventh day the repairman came. I paid him, and the television worked, and that evening we watched it for three hours, and it was fine, and I was a little sad. We did not *reconnect* as a family for ever; we reconnected for five days, which is five more than we had. The *imagination* is still there, under the bed, next to the board game, waiting for the next time something breaks. We still have the board game on the shelf, in the place where my son found it, and we play it on Fridays now, badly and with arguments. I am not going to break the television again. I am just going to remember that five days happened.",
+   "vocab": [
+    {
+     "word": "television",
+     "mark": "television",
+     "ipa": "/ˈtelɪvɪʒn/",
+     "def": "the machine you watch programmes on",
+     "audio": "b1-d199-w-television.mp3"
+    },
+    {
+     "word": "urge",
+     "mark": "urge",
+     "ipa": "/ɜːdʒ/",
+     "def": "a strong wish to do something",
+     "audio": "b1-d199-w-urge.mp3"
+    },
+    {
+     "word": "boredom",
+     "mark": "boredom",
+     "ipa": "/ˈbɔːdəm/",
+     "def": "the feeling of having nothing interesting to do",
+     "audio": "b1-d199-w-boredom.mp3"
+    },
+    {
+     "word": "board game",
+     "mark": "board game",
+     "ipa": "/ˈbɔːd ɡeɪm/",
+     "def": "a game played on a flat board with pieces",
+     "audio": "b1-d199-w-board-game.mp3"
+    },
+    {
+     "word": "reconnect",
+     "mark": "reconnect",
+     "ipa": "/ˌriːkəˈnekt/",
+     "def": "to join again after a break",
+     "audio": "b1-d199-w-reconnect.mp3"
+    },
+    {
+     "word": "imagination",
+     "mark": "imagination",
+     "ipa": "/ɪˌmædʒɪˈneɪʃn/",
+     "def": "the ability to create ideas and pictures in your mind",
+     "audio": "b1-d199-w-imagination.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why did the television stay broken?",
+     "options": [
+      "The repairman was away",
+      "They had no money",
+      "It was new",
+      "He decided not to repair it for a week"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What happened on the first evening?",
+     "options": [
+      "They went out",
+      "They played a game",
+      "He pointed the remote at a dead screen",
+      "They slept early"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the son find?",
+     "options": [
+      "A book",
+      "A board game",
+      "The remote",
+      "A football"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How long did the reconnection last?",
+     "options": [
+      "Five days",
+      "A month",
+      "A year",
+      "One evening"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"urge\" mean?",
+     "options": [
+      "A loud noise",
+      "A kind of programme",
+      "A repair",
+      "A strong wish to do something"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 308
+  },
+  {
+   "id": "b1-d200",
+   "day": 200,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الروتين اليومي",
+   "theme_key": "routine",
+   "title": "The Shape of an Ordinary Day",
+   "titleAr": "شكل اليوم العادي",
+   "canDo": "توصف شكل يوم عادي وتحلل مكوناته.",
+   "audio": "b1-d200-story.mp3",
+   "passage": "An *ordinary* day has a *shape*, and most of us never look at it, because we are inside it.\n\nTake a Tuesday. It begins at 6:10 and ends at 11:30, and in between there are *segments* that repeat so exactly that they have become invisible: the kettle, the shoes by the door, the same bus, the same corner, the same three hours of work before the first coffee, the same walk to the lift after lunch.\n\nWhen I started writing the day down, I was surprised by the *rhythm*. It is not flat. There is a peak between 9 and 11, when the mind is clear and the phone is quiet; a low at 3, which no coffee fixes; a second, gentler peak at 7 in the evening, when the house is full and nobody wants anything from me.\n\nIf you *analyse* it like that, you can change one thing without breaking the whole. I moved the difficult work to the 9 to 11 window and the boring work to 3, and my day got easier and nobody noticed, because the shape stayed the same from outside.\n\nThe *average* Tuesday is not memorable, and that is its job. Memory keeps the exceptions: the day the water stopped, the day the television broke, the day my father came home with a bicycle. The ordinary days are the paper the exceptions are written on, and without them there would be nothing to write on at all. I have written down forty ordinary Tuesdays. They are almost the same page, and they are the only record I have of a year that was not a crisis. An ordinary day is not a small thing. It is the thing everything else is measured against, and it deserves the same attention as the crisis, which it almost never gets from anybody, including me, and that is the small tragedy of a life.",
+   "vocab": [
+    {
+     "word": "ordinary",
+     "mark": "ordinary",
+     "ipa": "/ˈɔːdnri/",
+     "def": "normal and not special",
+     "audio": "b1-d200-w-ordinary.mp3"
+    },
+    {
+     "word": "shape",
+     "mark": "shape",
+     "ipa": "/ʃeɪp/",
+     "def": "the form or structure of something",
+     "audio": "b1-d200-w-shape.mp3"
+    },
+    {
+     "word": "segments",
+     "mark": "segments",
+     "ipa": "/ˈseɡmənts/",
+     "def": "the separate parts of something longer",
+     "audio": "b1-d200-w-segments.mp3"
+    },
+    {
+     "word": "rhythm",
+     "mark": "rhythm",
+     "ipa": "/ˈrɪðəm/",
+     "def": "a regular repeated pattern",
+     "audio": "b1-d200-w-rhythm.mp3"
+    },
+    {
+     "word": "analyse",
+     "mark": "analyse",
+     "ipa": "/ˈænəlaɪz/",
+     "def": "to study something carefully to understand it",
+     "audio": "b1-d200-w-analyse.mp3"
+    },
+    {
+     "word": "average",
+     "mark": "average",
+     "ipa": "/ˈævərɪdʒ/",
+     "def": "typical, the usual middle level",
+     "audio": "b1-d200-w-average.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When does the ordinary Tuesday begin?",
+     "options": [
+      "6:10",
+      "7:00",
+      "5:30",
+      "8:00"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "When is the peak between?",
+     "options": [
+      "7 and 9",
+      "1 and 3",
+      "5 and 7",
+      "9 and 11"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did he change?",
+     "options": [
+      "He stopped taking the bus",
+      "He woke earlier",
+      "He moved difficult work to 9-11",
+      "He changed jobs"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why does memory keep the exceptions?",
+     "options": [
+      "They are more important",
+      "Ordinary days are not memorable",
+      "They happen rarely",
+      "They are easier to describe"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"analyse\" mean?",
+     "options": [
+      "To study something carefully",
+      "To remember something",
+      "To change something",
+      "To write something down"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 308
   }
  ]
 }
