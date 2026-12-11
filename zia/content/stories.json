@@ -416,7 +416,7 @@
     }
    ],
    "audio": "a1-d03-story-us.mp3",
-   "words": 127
+   "words": 126
   },
   {
    "id": "a1-d04",
@@ -2790,7 +2790,7 @@
     }
    ],
    "audio": "a1-d21-story-us.mp3",
-   "words": 128
+   "words": 127
   },
   {
    "id": "a1-d22",
@@ -7300,7 +7300,7 @@
      "answer": 1
     }
    ],
-   "words": 141
+   "words": 145
   },
   {
    "id": "a1-d58",
@@ -7960,7 +7960,7 @@
      "answer": 3
     }
    ],
-   "words": 150
+   "words": 148
   },
   {
    "id": "a1-d64",
@@ -8180,7 +8180,7 @@
      "answer": 1
     }
    ],
-   "words": 148
+   "words": 150
   },
   {
    "id": "a1-d66",
@@ -8290,7 +8290,7 @@
      "answer": 2
     }
    ],
-   "words": 139
+   "words": 140
   },
   {
    "id": "a1-d67",
@@ -8730,7 +8730,7 @@
      "answer": 2
     }
    ],
-   "words": 138
+   "words": 139
   },
   {
    "id": "a1-d71",
@@ -8840,7 +8840,7 @@
      "answer": 3
     }
    ],
-   "words": 149
+   "words": 150
   },
   {
    "id": "a1-d72",
@@ -9060,7 +9060,7 @@
      "answer": 1
     }
    ],
-   "words": 152
+   "words": 154
   },
   {
    "id": "a1-d74",
@@ -9170,7 +9170,7 @@
      "answer": 2
     }
    ],
-   "words": 140
+   "words": 143
   },
   {
    "id": "a1-d75",
@@ -9500,7 +9500,7 @@
      "answer": 1
     }
    ],
-   "words": 144
+   "words": 146
   },
   {
    "id": "a1-d78",
@@ -9720,7 +9720,7 @@
      "answer": 3
     }
    ],
-   "words": 139
+   "words": 138
   },
   {
    "id": "a1-d80",
@@ -10490,7 +10490,7 @@
      "answer": 2
     }
    ],
-   "words": 125
+   "words": 124
   },
   {
    "id": "a1-d87",
@@ -10820,7 +10820,7 @@
      "answer": 1
     }
    ],
-   "words": 145
+   "words": 159
   },
   {
    "id": "a1-d90",
@@ -12030,7 +12030,7 @@
      "answer": 0
     }
    ],
-   "words": 133
+   "words": 132
   },
   {
    "id": "a2-d104",
@@ -12470,7 +12470,7 @@
      "answer": 3
     }
    ],
-   "words": 202
+   "words": 203
   },
   {
    "id": "a2-d108",
@@ -13130,7 +13130,7 @@
      "answer": 1
     }
    ],
-   "words": 193
+   "words": 177
   },
   {
    "id": "a2-d114",
@@ -13460,7 +13460,7 @@
      "answer": 0
     }
    ],
-   "words": 194
+   "words": 192
   },
   {
    "id": "a2-d117",
@@ -14340,7 +14340,7 @@
      "answer": 0
     }
    ],
-   "words": 204
+   "words": 203
   },
   {
    "id": "a2-d125",
@@ -14450,7 +14450,7 @@
      "answer": 1
     }
    ],
-   "words": 182
+   "words": 181
   },
   {
    "id": "a2-d126",
@@ -15440,7 +15440,7 @@
      "answer": 2
     }
    ],
-   "words": 194
+   "words": 193
   },
   {
    "id": "a2-d135",
@@ -15770,7 +15770,7 @@
      "answer": 1
     }
    ],
-   "words": 186
+   "words": 188
   },
   {
    "id": "a2-d138",
@@ -16320,7 +16320,7 @@
      "answer": 2
     }
    ],
-   "words": 183
+   "words": 189
   },
   {
    "id": "a2-d143",
@@ -16629,7 +16629,7 @@
      "answer": 3
     },
     {
-     "q": "Why does he top up twice in a week?",
+     "q": "Why does he recharge twice in a week?",
      "options": [
       "The line is bad",
       "He calls friends",
@@ -16695,7 +16695,7 @@
     {
      "word": "varnish",
      "mark": "varnish",
-     "ipa": "/ˈvɑːnɪʃ/",
+     "ipa": "/ˈvɑːrnɪʃ/",
      "def": "the liquid you put on wood to protect it",
      "audio": "a2-d146-w-varnish-rw11-us.mp3"
     },
@@ -16771,57 +16771,57 @@
    "title": "A Friend from the Same Town",
    "titleAr": "صاحب من نفس البلد",
    "canDo": "تعرّف على حد من نفس بلدك.",
-   "audio": "a2-d147-story-rw12-us.mp3",
-   "passage": "I met him at a bus stop, and I knew where he was from in three words, because he said \"good morning\" the way we say it in my *hometown*, with the stress in the wrong place for this city.\n\nIt was an *instant* thing. He is from a village twenty minutes from my *region*, and his cousin knows my uncle, which is a *coincidence* only to people who are not from there.\n\nWe *recognized* each other without ever meeting: the same school jokes, the same food, the same way of saying \"in a minute\" when we mean an hour. His *childhood* and mine were five kilometers apart, and we had both moved four hundred kilometers to be strangers here.\n\nNow we eat together on Fridays. We do not talk about the city much. We talk about people who are still there, and about the road home, and about the road home, and how we will both go back one day.\n\nIf you move to a new city, do this in the first month. Say your town's greeting at a bus stop, to a stranger from your *region*. Ask one question about the road home, take his number, and call it. We eat on Fridays now. A *witness* is worth more than a friend.",
+   "audio": "a2-d147-story-rw15-us.mp3",
+   "passage": "I met him at a bus stop, and I knew where he was from in three words, because he said \"good morning\" the way we say it in my *hometown*, with the stress in the wrong place for this city.\n\nIt was an *instant* thing. He is from a village twenty minutes from my *region*, and his cousin knows my uncle, which is a *coincidence* only to people who are not from there.\n\nWe *recognized* each other without ever meeting: the same school jokes, the same food, the same way of saying \"in a minute\" when we mean an hour. His *childhood* and mine were five kilometers apart, and we had both moved four hundred kilometers to be strangers here.\n\nNow we eat together on Fridays. We do not talk about the city much. We talk about people who are still there, and about the road home, and how we will both go back one day.\n\nIf you move to a new city, do this in the first month. Say your town's greeting at a bus stop, to a stranger from your *region*. Ask one question about the road home, take his number, and call it. We eat on Fridays now. A *witness* is worth more than a friend.",
    "vocab": [
     {
      "word": "hometown",
      "mark": "hometown",
      "ipa": "/ˈhoʊmtaʊn/",
      "def": "the town where you grew up",
-     "audio": "a2-d147-w-hometown-rw12-us.mp3"
+     "audio": "a2-d147-w-hometown-rw15-us.mp3"
     },
     {
      "word": "instant",
      "mark": "instant",
      "ipa": "/ˈɪnstənt/",
      "def": "happening at once",
-     "audio": "a2-d147-w-instant-rw12-us.mp3"
+     "audio": "a2-d147-w-instant-rw15-us.mp3"
     },
     {
      "word": "region",
      "mark": "region",
      "ipa": "/ˈriːdʒən/",
      "def": "a large area of a country",
-     "audio": "a2-d147-w-region-rw12-us.mp3"
+     "audio": "a2-d147-w-region-rw15-us.mp3"
     },
     {
      "word": "coincidence",
      "mark": "coincidence",
      "ipa": "/koʊˈɪnsɪdəns/",
      "def": "when two things happen together by chance",
-     "audio": "a2-d147-w-coincidence-rw12-us.mp3"
+     "audio": "a2-d147-w-coincidence-rw15-us.mp3"
     },
     {
      "word": "recognized",
      "mark": "recognized",
      "ipa": "/ˈrekəɡnaɪzd/",
      "def": "knew someone or something from before",
-     "audio": "a2-d147-w-recognized-rw12-us.mp3"
+     "audio": "a2-d147-w-recognized-rw15-us.mp3"
     },
     {
      "word": "childhood",
      "mark": "childhood",
      "ipa": "/ˈtʃaɪldhʊd/",
      "def": "the time when you were a child",
-     "audio": "a2-d147-w-childhood-rw12-us.mp3"
+     "audio": "a2-d147-w-childhood-rw15-us.mp3"
     }
    ],
    "quiz": [
     {
      "q": "Where did they meet?",
      "options": [
-      "In a café",
+      "In a cafe",
       "At work",
       "At the market",
       "At a bus stop"
@@ -16839,14 +16839,14 @@
      "answer": 2
     },
     {
-     "q": "How many buses did they miss?",
+     "q": "What do they do together now?",
      "options": [
-      "One",
-      "Two",
-      "Three",
-      "None"
+      "Eat on Fridays",
+      "Work together",
+      "Play football",
+      "Study at night"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "q": "How far apart were their childhoods?",
@@ -16863,13 +16863,13 @@
      "options": [
       "A kind of region",
       "A friend from home",
-      "A missed bus",
+      "A long journey",
       "Two things happening together by chance"
      ],
      "answer": 3
     }
    ],
-   "words": 214,
+   "words": 209,
    "theme": "مكان جديد"
   },
   {
@@ -16922,7 +16922,7 @@
     {
      "word": "housewarming",
      "mark": "housewarming",
-     "ipa": "/ˈhaʊswɔːmɪŋ/",
+     "ipa": "/ˈhaʊswɔːrmɪŋ/",
      "def": "a small party when someone moves to a new home",
      "audio": "a2-d148-w-housewarming-rw11-us.mp3"
     }
@@ -17640,7 +17640,7 @@
      "answer": 2
     }
    ],
-   "words": 184
+   "words": 183
   },
   {
    "id": "a2-d155",
@@ -17970,7 +17970,7 @@
      "answer": 1
     }
    ],
-   "words": 190
+   "words": 191
   },
   {
    "id": "a2-d158",
@@ -18520,7 +18520,7 @@
      "answer": 2
     }
    ],
-   "words": 191
+   "words": 184
   },
   {
    "id": "a2-d163",
@@ -18630,7 +18630,7 @@
      "answer": 3
     }
    ],
-   "words": 188
+   "words": 189
   },
   {
    "id": "a2-d164",
@@ -18740,7 +18740,7 @@
      "answer": 0
     }
    ],
-   "words": 184
+   "words": 186
   },
   {
    "id": "a2-d165",
@@ -18850,7 +18850,7 @@
      "answer": 1
     }
    ],
-   "words": 216
+   "words": 219
   },
   {
    "id": "a2-d166",
@@ -18960,7 +18960,7 @@
      "answer": 2
     }
    ],
-   "words": 182
+   "words": 184
   },
   {
    "id": "a2-d167",
@@ -19535,7 +19535,7 @@
      "word": "diesel",
      "mark": "diesel",
      "ipa": "/ˈdiːzl/",
-     "def": "the fuel used in lorries and generators",
+     "def": "the fuel used in trucks and generators",
      "audio": "a2-d172-w-diesel-rw12-us.mp3"
     },
     {
@@ -19689,7 +19689,7 @@
      "answer": 1
     },
     {
-     "q": "When does the queue start in summer?",
+     "q": "When does the line start in summer?",
      "options": [
       "At five",
       "At seven",
@@ -19724,7 +19724,7 @@
       "A deep hole",
       "A long time with no rain",
       "A kind of pump",
-      "A queue"
+      "A line"
      ],
      "answer": 1
     }
@@ -20060,7 +20060,7 @@
      "answer": 0
     }
    ],
-   "words": 189
+   "words": 190
   },
   {
    "id": "a2-d177",
@@ -20422,7 +20422,7 @@
      "word": "cart",
      "mark": "cart",
      "ipa": "/kɑːrt/",
-     "def": "the small cart with wheels for moving goods",
+     "def": "a small vehicle with wheels for moving goods",
      "audio": "a2-d180-w-cart-rw12-us.mp3"
     },
     {
@@ -20492,7 +20492,7 @@
      "q": "In the story, what is an \"auction\"?",
      "options": [
       "A sale where people offer higher prices",
-      "A kind of trolley",
+      "A kind of cart",
       "The morning market",
       "A group of porters"
      ],
@@ -20711,12 +20711,12 @@
     {
      "q": "In the story, what does \"shrank\" mean?",
      "options": [
+      "Became smaller",
       "Became more expensive",
-      "Became cheaper",
       "Stayed the same",
       "Disappeared"
      ],
-     "answer": 2
+     "answer": 0
     }
    ],
    "words": 206,
@@ -20940,7 +20940,7 @@
      "answer": 0
     }
    ],
-   "words": 187
+   "words": 186
   },
   {
    "id": "a2-d185",
@@ -21029,7 +21029,7 @@
      "answer": 3
     },
     {
-     "q": "Why is the water dearer?",
+     "q": "Why is the water more expensive?",
      "options": [
       "It is imported",
       "It is cold",
@@ -21380,7 +21380,7 @@
      "answer": 0
     }
    ],
-   "words": 317
+   "words": 323
   },
   {
    "id": "b1-d189",
@@ -21490,7 +21490,7 @@
      "answer": 1
     }
    ],
-   "words": 304
+   "words": 302
   },
   {
    "id": "b1-d190",
@@ -21710,7 +21710,7 @@
      "answer": 3
     }
    ],
-   "words": 305
+   "words": 307
   },
   {
    "id": "b1-d192",
@@ -22370,7 +22370,7 @@
      "answer": 1
     }
    ],
-   "words": 318
+   "words": 317
   },
   {
    "id": "b1-d198",
@@ -22920,7 +22920,7 @@
      "answer": 2
     }
    ],
-   "words": 302
+   "words": 301
   },
   {
    "id": "b1-d203",
@@ -23470,7 +23470,7 @@
      "answer": 3
     }
    ],
-   "words": 332
+   "words": 331
   },
   {
    "id": "b1-d208",
@@ -23690,7 +23690,7 @@
      "answer": 1
     }
    ],
-   "words": 317
+   "words": 316
   },
   {
    "id": "b1-d210",
@@ -24020,7 +24020,7 @@
      "answer": 0
     }
    ],
-   "words": 307
+   "words": 306
   },
   {
    "id": "b1-d213",
@@ -25230,7 +25230,7 @@
      "answer": 3
     }
    ],
-   "words": 310
+   "words": 309
   },
   {
    "id": "b1-d224",
@@ -25340,7 +25340,7 @@
      "answer": 0
     }
    ],
-   "words": 303
+   "words": 301
   },
   {
    "id": "b1-d225",
@@ -25897,55 +25897,55 @@
    "day": 230,
    "level": "B1",
    "audience": "متوسط",
-   "theme": "مكان جديد",
-   "theme_key": "settling",
+   "theme": "الشغل",
+   "theme_key": "business",
    "title": "The Year I Stopped Apologizing",
    "titleAr": "السنة اللي بطّلت أعتذر",
    "canDo": "تحكي السنة اللي بطلت فيها تعتذر.",
-   "audio": "b1-d230-story.mp3",
-   "passage": "In my first year in that city I said sorry about eleven times a day, and most of the time I had done nothing.\n\nI said sorry when I asked a question. I said sorry when somebody stood on my foot. I said sorry when I needed a form, a chair, a minute of somebody's time. My *politeness* was not a strategy. It was a nervous habit, and it told everybody in the room the same thing: this man does not think he is *entitled* to be here.\n\nA colleague said it to me directly, which took a kind of courage I have since admired. She said, \"You are not *assertive*, and people are starting to think you are not sure of your work. You are sure of your work. So stop apologizing for it.\"\n\nSo I did an experiment. For one week I said sorry only when I had actually done something. It was extremely uncomfortable. Twice I *hesitated* before asking a question that I needed to ask, and both times I asked it anyway, and nothing happened, and the ceiling did not fall.\n\nBy the third week I noticed something else: I had more *respect* in the room and fewer friends on the stairs. That is the price, and I paid it, and I would pay it again. *Politeness* is not the same as smallness. You can be polite and still take up the space you are paying for, and the year I learned that was the year the city stopped being a place I was visiting and became a place I was working in. I still say sorry too much at home, where it is harmless, and my wife says the difference between the two men is the difference between a flat and a street. The city did not change. I changed the way I stood in it, and the city, which had been waiting to see, moved over slightly and let me stand there.",
+   "audio": "b1-d230-story-rw15-us.mp3",
+   "passage": "In my first year in that city I said sorry about eleven times a day, and most of the time I had done nothing.\n\nI said sorry when I asked a question. I said sorry when somebody stood on my foot. I said sorry when I needed a form, a chair, a minute of somebody's time. My *politeness* was not a strategy. It was a nervous habit, and it told everybody in the room the same thing: this man does not think he is *entitled* to be here.\n\nA colleague said it to me directly, which took a kind of courage I have since admired. She said, \"You are not *assertive*, and people are starting to think you are not sure of your work. You are sure of your work. So stop apologizing for it.\"\n\nSo I did an experiment. For one week I said sorry only when I had actually done something. It was extremely uncomfortable. Twice I *hesitated* before asking a question that I needed to ask, and both times I asked it anyway, and nothing happened, and the ceiling did not fall.\n\nBy the third week I noticed something else: I had more *respect* in the room and fewer friends on the stairs. That is the price, and I paid it, and I would pay it again.\n\n*Politeness* is not the same as smallness, and I have three sentences that do the work. Instead of \"Sorry, can I ask a question?\" I say \"I have a question about the report.\" Instead of \"Sorry I am late\" when I am not late, I say nothing at all. And when somebody stands on my foot, I say \"That was my foot\", which is not rude, it is information. In the first week I *hesitated* before every one of them, and nothing fell from the *ceiling*. What I kept was the *respect* and the habit of saying the thing I needed to say.",
    "vocab": [
     {
      "word": "politeness",
      "mark": "politeness",
      "ipa": "/pəˈlaɪtnəs/",
      "def": "good manners and respect for others",
-     "audio": "b1-d230-w-politeness.mp3"
+     "audio": "b1-d230-w-politeness-rw15-us.mp3"
     },
     {
      "word": "entitled",
      "mark": "entitled",
      "ipa": "/ɪnˈtaɪtld/",
      "def": "having the right to something",
-     "audio": "b1-d230-w-entitled.mp3"
+     "audio": "b1-d230-w-entitled-rw15-us.mp3"
     },
     {
      "word": "assertive",
      "mark": "assertive",
-     "ipa": "/əˈsɜːtɪv/",
+     "ipa": "/əˈsɜːrtɪv/",
      "def": "saying clearly what you want or think",
-     "audio": "b1-d230-w-assertive.mp3"
+     "audio": "b1-d230-w-assertive-rw15-us.mp3"
     },
     {
      "word": "hesitated",
      "mark": "hesitated",
      "ipa": "/ˈhezɪteɪtɪd/",
      "def": "stopped for a moment because you were not sure",
-     "audio": "b1-d230-w-hesitated.mp3"
+     "audio": "b1-d230-w-hesitated-rw15-us.mp3"
     },
     {
      "word": "respect",
      "mark": "respect",
      "ipa": "/rɪˈspekt/",
      "def": "the good opinion other people have of you",
-     "audio": "b1-d230-w-respect.mp3"
+     "audio": "b1-d230-w-respect-rw15-us.mp3"
     },
     {
      "word": "ceiling",
      "mark": "ceiling",
      "ipa": "/ˈsiːlɪŋ/",
      "def": "the top inside part of a room",
-     "audio": "b1-d230-w-ceiling.mp3"
+     "audio": "b1-d230-w-ceiling-rw15-us.mp3"
     }
    ],
    "quiz": [
@@ -26000,7 +26000,7 @@
      "answer": 2
     }
    ],
-   "words": 328
+   "words": 323
   },
   {
    "id": "b1-d231",
@@ -26110,7 +26110,7 @@
      "answer": 3
     }
    ],
-   "words": 303
+   "words": 301
   },
   {
    "id": "b1-d232",
@@ -26220,7 +26220,7 @@
      "answer": 0
     }
    ],
-   "words": 335
+   "words": 334
   },
   {
    "id": "b1-d233",
@@ -26232,50 +26232,50 @@
    "title": "The Cost of a Good Employee",
    "titleAr": "تمن موظف شاطر",
    "canDo": "تحسب تمن موظف شاطر.",
-   "audio": "b1-d233-story.mp3",
-   "passage": "A good *employee* costs more than his salary, and a bad one costs far more than that, and most small *businesses* learn this in the most expensive way possible.\n\nLet me do the arithmetic that my uncle did on the back of a paper. He had a man who had worked for him for nine years. He paid him 6,000. Then a competitor offered the man 8,000, and my uncle said no, and the man left.\n\nThe *recruit* who came next cost 5,500 and was cheap in the way that a cheap thing is cheap. He made three mistakes in the first month that my uncle had to fix himself, which is to say that my uncle paid 5,500 for a man and did the work himself. Then a customer left. Then a *supplier* was paid late, twice, because the new man did not understand the system.\n\nBy the fifth month my uncle had spent more than the extra 2,000 a month, and he had lost something that does not appear on any paper: the customers who used to ask for the man by name.\n\nHe tried to *retain* the next one properly. He gave him a written list of what he was responsible for, and a small *retention* payment at the end of the year, and one hour a week where the man could tell him what was wrong. *Turnover* in the shop is now zero for two years. It is the cheapest thing my uncle has ever bought, and it looks like generosity, and it is arithmetic. Two thousand pounds a month is a lot of money and it is not a lot of money, and the difference is whether the man who takes it makes your day shorter or longer. The arithmetic is simple and it is the same in every shop: a good man is expensive, and a bad man is more expensive, and a man who leaves is the most expensive of the three.",
+   "audio": "b1-d233-story-rw15-us.mp3",
+   "passage": "A good *employee* costs more than his salary, and a bad one costs far more than that, and most small *businesses* learn this in the most expensive way possible.\n\nLet me do the arithmetic that my uncle did on the back of a paper. He had a man who had worked for him for nine years. He paid him 6,000. Then a competitor offered the man 8,000, and my uncle said no, and the man left.\n\nThe *recruit* who came next cost 5,500 and was cheap in the way that a cheap thing is cheap. He made three mistakes in the first month that my uncle had to fix himself, which is to say that my uncle paid 5,500 for a man and did the work himself. Then a customer left. Then a *supplier* was paid late, twice, because the new man did not understand the system.\n\nBy the fifth month my uncle had spent more than the extra 2,000 a month, and he had lost something that does not appear on any paper: the customers who used to ask for the man by name.\n\nHe tried to *retain* the next one properly. He gave him a written list of what he was responsible for, and a small *retention* payment at the end of the year, and one hour a week where the man could tell him what was wrong. *Turnover* in the shop is now zero for two years. It is the cheapest thing my uncle has ever bought, and it looks like generosity, and it is arithmetic.\n\nHere is the list he gives now, and it costs less than a replacement. Write down what the man is responsible for, so nobody guesses. Pay a small *retention* amount at the end of the year, in writing, before he asks. Keep one hour a week where he tells you what is broken and you do not defend yourself. And when he leaves anyway, write him a reference, because the next good man will call him. *Turnover* has been zero for two years.",
    "vocab": [
     {
      "word": "employee",
      "mark": "employee",
      "ipa": "/ɪmˈplɔɪiː/",
      "def": "a person who is paid to work for a business",
-     "audio": "b1-d233-w-employee.mp3"
+     "audio": "b1-d233-w-employee-rw15-us.mp3"
     },
     {
      "word": "businesses",
      "mark": "businesses",
      "ipa": "/ˈbɪznəsɪz/",
      "def": "companies that trade",
-     "audio": "b1-d233-w-businesses.mp3"
+     "audio": "b1-d233-w-businesses-rw15-us.mp3"
     },
     {
      "word": "recruit",
      "mark": "recruit",
      "ipa": "/rɪˈkruːt/",
      "def": "to find and take on a new worker",
-     "audio": "b1-d233-w-recruit.mp3"
+     "audio": "b1-d233-w-recruit-rw15-us.mp3"
     },
     {
      "word": "supplier",
      "mark": "supplier",
-     "ipa": "/səˈplaɪə(r)/",
+     "ipa": "/səˈplaɪər/",
      "def": "the business that provides your goods",
-     "audio": "b1-d233-w-supplier.mp3"
+     "audio": "b1-d233-w-supplier-rw15-us.mp3"
     },
     {
      "word": "retain",
      "mark": "retain",
      "ipa": "/rɪˈteɪn/",
      "def": "to keep a worker in your business",
-     "audio": "b1-d233-w-retain.mp3"
+     "audio": "b1-d233-w-retain-rw15-us.mp3"
     },
     {
      "word": "turnover",
      "mark": "Turnover",
-     "ipa": "/ˈtɜːnəʊvə(r)/",
+     "ipa": "/ˈtɜːrnoʊvər/",
      "def": "the rate at which workers leave and are replaced",
-     "audio": "b1-d233-w-turnover.mp3"
+     "audio": "b1-d233-w-turnover-rw15-us.mp3"
     }
    ],
    "quiz": [
@@ -26330,7 +26330,7 @@
      "answer": 1
     }
    ],
-   "words": 329
+   "words": 342
   },
   {
    "id": "b1-d234",
@@ -26440,7 +26440,7 @@
      "answer": 2
     }
    ],
-   "words": 301
+   "words": 299
   },
   {
    "id": "b1-d235",
@@ -26550,7 +26550,7 @@
      "answer": 3
     }
    ],
-   "words": 322
+   "words": 324
   },
   {
    "id": "b1-d236",
@@ -26770,7 +26770,7 @@
      "answer": 1
     }
    ],
-   "words": 311
+   "words": 309
   },
   {
    "id": "b1-d238",
@@ -26880,7 +26880,7 @@
      "answer": 2
     }
    ],
-   "words": 312
+   "words": 311
   },
   {
    "id": "b1-d239",
@@ -27002,50 +27002,50 @@
    "title": "What a Customer Remembers",
    "titleAr": "الزبون بيفتكر إيه",
    "canDo": "تتكلم عن اللي الزبون بيفتكره منك.",
-   "audio": "b1-d240-story.mp3",
-   "passage": "Ask a customer what they remember about a shop and they will not tell you the price. They will tell you one *detail* and one *tone* of voice.\n\nI *tested* this for a month. I asked forty people about shops they liked and shops they had left, and the answers were almost never about the product. One man remembered that the chemist wrote the time of the next dose on the box without being asked. A woman remembered that a shop assistant had said, \"Take your time,\" and then had actually let her take her time. Another remembered a *courtesy* that cost nothing: somebody came out from behind the counter to hand her the bag.\n\nA *review* on the internet says the same thing in fewer words. People write about the *impression*, not the invoice. And the *sincerity* is what they can smell from the door, which is unfair and true: a trained smile is worse than a serious face.\n\nThe shops that survive in my street are not the cheapest. They are the ones where the person behind the counter is the same person every day, in the same mood, with the same small habits. That is consistency, and it is worth more than a discount, and it is much harder to copy.\n\nSo the answer to \"what does the customer remember?\" is simple and slightly frightening: they remember how you were, not what you sold. And they remember it for years, and they tell people, and there is nothing you can do about it afterwards. I have started saying less and listening more when a customer is in front of me, and the shop has not got richer, and it has got easier, and those are not the same thing. I have one shop I have used for eleven years, and I could not tell you the price of anything in it, and I could describe the man's voice exactly.",
+   "audio": "b1-d240-story-rw15-us.mp3",
+   "passage": "Ask a customer what they remember about a shop and they will not tell you the price. They will tell you one *detail* and one *tone* of voice.\n\nI *tested* this for a month. I asked forty people about shops they liked and shops they had left, and the answers were almost never about the product. One man remembered that the chemist wrote the time of the next dose on the box without being asked. A woman remembered that a shop assistant had said, \"Take your time,\" and then had actually let her take her time. Another remembered a *courtesy* that cost nothing: somebody came out from behind the counter to hand her the bag.\n\nA *review* on the internet says the same thing in fewer words. People write about the *impression*, not the invoice. And the *sincerity* is what they can smell from the door, which is unfair and true: a trained smile is worse than a serious face.\n\nThe shops that survive in my street are not the cheapest. They are the ones where the person behind the counter is the same person every day, in the same mood, with the same small habits. That is consistency, and it is worth more than a discount, and it is much harder to copy.\n\nHere is what I do with that, and it is not a training course. I write the customer's name on the receipt when I know it. I come out from behind the counter to hand over the bag. I say \"take your time\" only when I mean it, because *sincerity* is the one thing a customer can hear from the door. And I keep one notebook of the *detail* each regular mentions, the chemist's dose time, the boy's school, the car that needs a part, so that the next first sentence is not about money. The *review* they write is a side effect. The habit is the point.",
    "vocab": [
     {
      "word": "detail",
      "mark": "detail",
      "ipa": "/ˈdiːteɪl/",
      "def": "a small single fact or feature",
-     "audio": "b1-d240-w-detail.mp3"
+     "audio": "b1-d240-w-detail-rw15-us.mp3"
     },
     {
      "word": "tone",
      "mark": "tone",
-     "ipa": "/təʊn/",
+     "ipa": "/toʊn/",
      "def": "the way a voice sounds when somebody speaks",
-     "audio": "b1-d240-w-tone.mp3"
+     "audio": "b1-d240-w-tone-rw15-us.mp3"
     },
     {
      "word": "courtesy",
      "mark": "courtesy",
-     "ipa": "/ˈkɜːtəsi/",
+     "ipa": "/ˈkɜːrtəsi/",
      "def": "polite behavior that shows respect",
-     "audio": "b1-d240-w-courtesy.mp3"
+     "audio": "b1-d240-w-courtesy-rw15-us.mp3"
     },
     {
      "word": "review",
      "mark": "review",
      "ipa": "/rɪˈvjuː/",
      "def": "an opinion written about a business",
-     "audio": "b1-d240-w-review.mp3"
+     "audio": "b1-d240-w-review-rw15-us.mp3"
     },
     {
      "word": "sincerity",
      "mark": "sincerity",
      "ipa": "/sɪnˈserəti/",
      "def": "the quality of being honest and true",
-     "audio": "b1-d240-w-sincerity.mp3"
+     "audio": "b1-d240-w-sincerity-rw15-us.mp3"
     },
     {
      "word": "tested",
      "mark": "tested",
      "ipa": "/ˈtestɪd/",
      "def": "checked to see if it works",
-     "audio": "b1-d240-w-tested.mp3"
+     "audio": "b1-d240-w-tested-rw15-us.mp3"
     }
    ],
    "quiz": [
@@ -27430,7 +27430,7 @@
      "answer": 3
     }
    ],
-   "words": 340
+   "words": 339
   },
   {
    "id": "b1-d244",
@@ -27442,50 +27442,50 @@
    "title": "Closing Time",
    "titleAr": "ساعة القفل",
    "canDo": "تتكلم عن ساعة القفل وضغط الشغل.",
-   "audio": "b1-d244-story.mp3",
-   "passage": "Closing time is eight o'clock, and the last customer leaves at eight twenty, and the shop is *tidy* at nine, and I am home at half past nine, and that last hour is the hardest hour of the day.\n\nIt is not the work. The work is small: *lock up*, count the money, write the day in the book, wipe the tables. It is the *tiredness*, which arrives exactly when the door closes, as if somebody had switched it on.\n\nThe staff have a *last-minute* routine that I have watched for years and never organized. One of them sweeps while another counts, one puts the chairs up, one takes the rubbish out. Nobody gives an instruction. It is a dance with no music, and when a new person joins, they learn it in a week without being taught.\n\n*Endurance* at that hour is a strange thing. I have worked a *shutdown* twice, when we closed for a week to change the floor, and the last night of that week was easier than a normal Tuesday, because there was an end in sight.\n\nWhat I have learned is to leave one thing for the morning. One small task, waiting on the counter, so that the day does not feel like a wall I have to climb again from the bottom. I do not know if it is psychology or superstition. I know that I sleep better, and that the shop opens better, and that a business is not only open hours and closed hours. It is also the twenty minutes between them. The last twenty minutes are mine. The shop is closed, the street is quiet, and there is one small thing on the counter waiting for tomorrow, and I look at it and then I turn off the light.",
+   "audio": "b1-d244-story-rw15-us.mp3",
+   "passage": "Closing time is eight o'clock, and the last customer leaves at eight twenty, and the shop is *tidy* at nine, and I am home at half past nine, and that last hour is the hardest hour of the day.\n\nIt is not the work. The work is small: *lock up*, count the money, write the day in the book, wipe the tables. It is the *tiredness*, which arrives exactly when the door closes, as if somebody had switched it on.\n\nThe staff have a *last-minute* routine that I have watched for years and never organized. One of them sweeps while another counts, one puts the chairs up, one takes the rubbish out. Nobody gives an instruction. It is a dance with no music, and when a new person joins, they learn it in a week without being taught.\n\n*Endurance* at that hour is a strange thing. I have worked a *shutdown* twice, when we closed for a week to change the floor, and the last night of that week was easier than a normal Tuesday, because there was an end in sight.\n\nHere is the routine I would give anybody who closes a shop. Write the six closing jobs on a card and stick it inside a cabinet door, so a new person learns it in a week without being taught. Leave one small job for the morning on purpose, and choose it the night before. Turn the light off before you sit down, not after, because a man who sits down in a closed shop stays twenty minutes longer than he means to. And count the money before the *tiredness* arrives, because the *last-minute* customer comes at eight twenty and always pays in cash, and a mistake in the drawer at nine at night is a mistake you argue with alone in the morning.",
    "vocab": [
     {
      "word": "tidy",
      "mark": "tidy",
      "ipa": "/ˈtaɪdi/",
      "def": "neat and in the right places",
-     "audio": "b1-d244-w-tidy.mp3"
+     "audio": "b1-d244-w-tidy-rw15-us.mp3"
     },
     {
      "word": "lock up",
      "mark": "lock up",
-     "ipa": "/ˌlɒk ˈʌp/",
+     "ipa": "/ˌlɑːk ˈʌp/",
      "def": "to close a building and lock the doors",
-     "audio": "b1-d244-w-lock-up.mp3"
+     "audio": "b1-d244-w-lock-up-rw15-us.mp3"
     },
     {
      "word": "tiredness",
      "mark": "tiredness",
-     "ipa": "/ˈtaɪədnəs/",
+     "ipa": "/ˈtaɪərdnəs/",
      "def": "the state of being tired",
-     "audio": "b1-d244-w-tiredness.mp3"
+     "audio": "b1-d244-w-tiredness-rw15-us.mp3"
     },
     {
      "word": "last-minute",
      "mark": "last-minute",
-     "ipa": "/ˌlɑːst ˈmɪnɪt/",
+     "ipa": "/ˌlæst ˈmɪnɪt/",
      "def": "done at the very end, in a hurry",
-     "audio": "b1-d244-w-last-minute.mp3"
+     "audio": "b1-d244-w-last-minute-rw15-us.mp3"
     },
     {
      "word": "endurance",
      "mark": "Endurance",
-     "ipa": "/ɪnˈdjʊərəns/",
+     "ipa": "/ɪnˈdʊrəns/",
      "def": "the ability to keep going when tired",
-     "audio": "b1-d244-w-endurance.mp3"
+     "audio": "b1-d244-w-endurance-rw15-us.mp3"
     },
     {
      "word": "shutdown",
      "mark": "shutdown",
      "ipa": "/ˈʃʌtdaʊn/",
      "def": "a time when a business stops working completely",
-     "audio": "b1-d244-w-shutdown.mp3"
+     "audio": "b1-d244-w-shutdown-rw15-us.mp3"
     }
    ],
    "quiz": [
@@ -27540,7 +27540,7 @@
      "answer": 0
     }
    ],
-   "words": 300
+   "words": 305
   },
   {
    "id": "b1-d245",
@@ -28207,55 +28207,55 @@
    "day": 251,
    "level": "B1",
    "audience": "متوسط",
-   "theme": "الفلوس",
-   "theme_key": "economics",
+   "theme": "الشغل",
+   "theme_key": "business",
    "title": "A Market in the Morning",
    "titleAr": "سوق في الصبح",
    "canDo": "توصف سوق في الصبح وتشرح حركته.",
-   "audio": "b1-d251-story.mp3",
-   "passage": "The market opens before the street is awake. The first thing that happens is not selling. It is *unloading*: a truck at the end of the *alley*, men carrying crates of tomatoes on their shoulders, and a noise of wood and shouting that sounds like an argument and is actually a schedule.\n\nBy six, every *vendor* has his table. The tables are not equal. The one nearest the entrance costs more to rent, because the woman with the shopping bag sees it first, and the man at the back knows that he is paying less for a worse position and has already planned to shout louder.\n\nThe prices at six are not the prices at nine. At six the goods are fresh and the buyers are professionals, restaurants and small shops, and they buy in quantity and argue about the *markup* with the confidence of people who will come back tomorrow. At nine the amateurs arrive, and the price rises by two pounds and nobody minds, because the morning is a kind of entertainment. The professionals are gone by then, and the ones who are left are shopping with their eyes.\n\nThe *bargaining* is the part that foreigners find strange and that everybody here understands as politeness. You do not accept the first price. You ask about something else first, the *herbs*, the weather, his children. Then you say the price is high. He says it is the same price as yesterday. You put the money down and take the change and both of you have done what the morning requires.\n\nBy noon the good tables are empty and the tired ones are selling what is left at half. The market has a shape, and the shape is time. Nothing in it is a secret and nothing in it is written down, and it works every day without a manager.",
+   "audio": "b1-d251-story-rw15-us.mp3",
+   "passage": "The market opens before the street is awake. The first thing that happens is not selling. It is *unloading*: a truck at the end of the *alley*, men carrying crates of tomatoes on their shoulders, and a noise of wood and shouting that sounds like an argument and is actually a schedule.\n\nBy six, every *vendor* has his table. The tables are not equal. The one nearest the entrance costs more to rent, because the woman with the shopping bag sees it first, and the man at the back knows that he is paying less for a worse position and has already planned to shout louder.\n\nThe prices at six are not the prices at nine. At six the goods are fresh and the buyers are professionals, restaurants and small shops, and they buy in quantity and argue about the *markup* with the confidence of people who will come back tomorrow. At nine the amateurs arrive, and the price rises by two pounds and nobody minds, because the morning is a kind of entertainment. The professionals are gone by then, and the ones who are left are shopping with their eyes.\n\nThe *bargaining* is the part that foreigners find strange and that everybody here understands as politeness. You do not accept the first price. You ask about something else first, the *herbs*, the weather, his children. Then you say the price is high. He says it is the same price as yesterday. You put the money down and take the change and both of you have done what the morning requires.\n\nIf you want to buy well here, come at six with cash and a list, while the professionals are still there and the prices are honest. Come at nine if you want to be entertained and pay two pounds for it. Come at noon if you want half price and will take what is left. And never accept the first price: ask about the *herbs*, the weather, his children, and then say the price is high. It is not a trick, it is the shape of the morning.",
    "vocab": [
     {
      "word": "alley",
      "mark": "alley",
      "ipa": "/ˈæli/",
      "def": "a narrow street between buildings",
-     "audio": "b1-d251-w-alley.mp3"
+     "audio": "b1-d251-w-alley-rw15-us.mp3"
     },
     {
      "word": "unloading",
      "mark": "unloading",
-     "ipa": "/ˌʌnˈləʊdɪŋ/",
+     "ipa": "/ˌʌnˈloʊdɪŋ/",
      "def": "taking goods off a vehicle",
-     "audio": "b1-d251-w-unloading.mp3"
+     "audio": "b1-d251-w-unloading-rw15-us.mp3"
     },
     {
      "word": "vendor",
      "mark": "vendor",
-     "ipa": "/ˈvendə(r)/",
+     "ipa": "/ˈvendər/",
      "def": "a person who sells in the street or a market",
-     "audio": "b1-d251-w-vendor.mp3"
+     "audio": "b1-d251-w-vendor-rw15-us.mp3"
     },
     {
      "word": "markup",
      "mark": "markup",
-     "ipa": "/ˈmɑːkʌp/",
+     "ipa": "/ˈmɑːrkʌp/",
      "def": "the amount added to the cost to make the price",
-     "audio": "b1-d251-w-markup.mp3"
+     "audio": "b1-d251-w-markup-rw15-us.mp3"
     },
     {
      "word": "bargaining",
      "mark": "bargaining",
-     "ipa": "/ˈbɑːɡənɪŋ/",
+     "ipa": "/ˈbɑːrɡənɪŋ/",
      "def": "arguing about a price until you agree",
-     "audio": "b1-d251-w-bargaining.mp3"
+     "audio": "b1-d251-w-bargaining-rw15-us.mp3"
     },
     {
      "word": "herbs",
      "mark": "herbs",
-     "ipa": "/hɜːbz/",
+     "ipa": "/ɜːrbz/",
      "def": "plants used to give food more taste",
-     "audio": "b1-d251-w-herbs.mp3"
+     "audio": "b1-d251-w-herbs-rw15-us.mp3"
     }
    ],
    "quiz": [
@@ -28310,7 +28310,7 @@
      "answer": 3
     }
    ],
-   "words": 310
+   "words": 349
   },
   {
    "id": "b1-d252",
@@ -28432,50 +28432,50 @@
    "title": "Debt with a Friendly Face",
    "titleAr": "دين من حد قريب",
    "canDo": "تتكلم عن دين من حد قريب.",
-   "audio": "b1-d253-story.mp3",
-   "passage": "The hardest loan in the world is the one you take from a relative, because it is the only one with no interest and no *collateral*, and it is the only one that can cost you a family.\n\nMy cousin Ahmed needed a *guarantor* for a car. The bank wanted somebody with a salary and a signature, and his father did not qualify, and so my father signed. That is all he did. He signed a paper and drank tea, and for four years nothing happened, and then Ahmed lost his job and the *installment* was late three times.\n\nThe bank did not shout. Banks never shout. It sent a letter to my father, who is a man of *dignity* and a *check* book, and the letter said that the *obligation* was now his. He paid from the account he keeps for the school fees, and he moved two other things to next month, and he did not tell Ahmed. Ahmed found out in Ramadan, from his mother, and did not come to the house for two months.\n\nNobody was wrong and everybody lost something. Ahmed was not a bad man; he was a man with a car and no work. My father was not a fool; he was a man who believed that a signature on behalf of your brother's son is what a family is. The bank was not cruel; it was doing exactly what the paper said it would do.\n\nThis is why people say, in this country, that you should lend money only to somebody you are willing to lose. It sounds like a joke about friendship. It is a rule about arithmetic: when you lend to a relative, you are not only lending the money, you are putting a price on the relationship, and if the money does not come back, the price gets paid in a currency nobody wanted to use.",
+   "audio": "b1-d253-story-rw15-us.mp3",
+   "passage": "The hardest loan in the world is the one you take from a relative, because it is the only one with no interest and no *collateral*, and it is the only one that can cost you a family.\n\nMy cousin Ahmed needed a *guarantor* for a car. The bank wanted somebody with a salary and a signature, and his father did not qualify, and so my father signed. That is all he did. He signed a paper and drank tea, and for four years nothing happened, and then Ahmed lost his job and the *installment* was late three times.\n\nThe bank did not shout. Banks never shout. It sent a letter to my father, who is a man of *dignity* and a *check* book, and the letter said that the *obligation* was now his. He paid from the account he keeps for the school fees, and he moved two other things to next month, and he did not tell Ahmed. Ahmed found out in Ramadan, from his mother, and did not come to the house for two months.\n\nNobody was wrong and everybody lost something. Ahmed was not a bad man; he was a man with a car and no work. My father was not a fool; he was a man who believed that a signature on behalf of your brother's son is what a family is. The bank was not cruel; it was doing exactly what the paper said it would do.\n\nHere is the rule my father gives now, and it is not about trusting anybody. Write the amount, the date and what happens if the date passes on one paper, and keep a copy, because a paper protects the relationship and not only the money. If you are asked to be a *guarantor*, ask for the size of the *installment* first, and decide whether you could pay it for a year. And if the bank writes to you, tell the borrower the same week. The silence is what cost two months, not the money.",
    "vocab": [
     {
      "word": "collateral",
      "mark": "collateral",
      "ipa": "/kəˈlætərəl/",
      "def": "something you give the bank in case you cannot pay",
-     "audio": "b1-d253-w-collateral.mp3"
+     "audio": "b1-d253-w-collateral-rw15-us.mp3"
     },
     {
      "word": "guarantor",
      "mark": "guarantor",
-     "ipa": "/ˌɡærənˈtɔː(r)/",
+     "ipa": "/ˌɡerənˈtɔːr/",
      "def": "a person who promises to pay another person's debt",
-     "audio": "b1-d253-w-guarantor.mp3"
+     "audio": "b1-d253-w-guarantor-rw15-us.mp3"
     },
     {
      "word": "installment",
      "mark": "installment",
      "ipa": "/ɪnˈstɔːlmənt/",
      "def": "one of several regular payments",
-     "audio": "b1-d253-w-installment.mp3"
+     "audio": "b1-d253-w-installment-rw15-us.mp3"
     },
     {
      "word": "dignity",
      "mark": "dignity",
      "ipa": "/ˈdɪɡnəti/",
      "def": "the quality of deserving respect",
-     "audio": "b1-d253-w-dignity.mp3"
+     "audio": "b1-d253-w-dignity-rw15-us.mp3"
     },
     {
      "word": "check",
      "mark": "check",
      "ipa": "/tʃek/",
      "def": "a printed paper used to pay from a bank account",
-     "audio": "b1-d253-w-cheque.mp3"
+     "audio": "b1-d253-w-check-rw15-us.mp3"
     },
     {
      "word": "obligation",
      "mark": "obligation",
-     "ipa": "/ˌɒblɪˈɡeɪʃn/",
+     "ipa": "/ˌɑːblɪˈɡeɪʃn/",
      "def": "something you must do because you promised",
-     "audio": "b1-d253-w-obligation.mp3"
+     "audio": "b1-d253-w-obligation-rw15-us.mp3"
     }
    ],
    "quiz": [
@@ -28530,7 +28530,7 @@
      "answer": 1
     }
    ],
-   "words": 317
+   "words": 337
   },
   {
    "id": "b1-d254",
@@ -28860,7 +28860,7 @@
      "answer": 0
     }
    ],
-   "words": 306
+   "words": 312
   },
   {
    "id": "b1-d257",
@@ -28872,50 +28872,50 @@
    "title": "The Rich and the Reliable",
    "titleAr": "الغني واللي بيتعتمد عليه",
    "canDo": "تتكلم عن الفرق بين الغني واللي بيعتمد عليه.",
-   "audio": "b1-d257-story.mp3",
-   "passage": "There is a man in our street who is not rich, and everybody borrows from him.\n\nHe is a *dependable* man. If he says nine o'clock, he is there at five to nine. If he says he will bring the van on Thursday, the van is there on Thursday, and if it is not, he telephones on Wednesday to say why. That is the whole of his *wealth*, as far as the street is concerned, and it is worth more than money, because money can be counted and this cannot.\n\nHis brother is the rich one. He has a shop and a car and a *standing* in the neighborhood that he mentions in every conversation. He is *generous* when he is in a good mood, and the street knows it, and the street is careful with him. Nobody asks him for a loan on a bad day. Nobody asks him for anything that has to be repaid on time.\n\nThe man who is *stingy* with his time is trusted with everything. The man who is generous with his money is trusted with nothing important.\n\nI used to think this was unfair. Then I understood that what people are really measuring is not kindness, it is *predictability*, and predictability is a form of insurance. A person who is always late is expensive, even when he is charming. A person who is exactly on time can be planned around, and anything you can plan around can be used, and anything you can use becomes valuable.\n\nMy grandmother gave each of her grandchildren a small monthly *allowance* when we were students, and she gave it on the first Friday, always, for four years. I remember the amount exactly, and I remember that none of us ever worried about it. That is what a reliable person does: he removes worry, and worry has a price, and the price is usually higher than the money.",
+   "audio": "b1-d257-story-rw15-us.mp3",
+   "passage": "There is a man in our street who is not rich, and everybody borrows from him.\n\nHe is a *dependable* man. If he says nine o'clock, he is there at five to nine. If he says he will bring the van on Thursday, the van is there on Thursday, and if it is not, he telephones on Wednesday to say why. That is the whole of his *wealth*, as far as the street is concerned, and it is worth more than money, because money can be counted and this cannot.\n\nHis brother is the rich one. He has a shop and a car and a *standing* in the neighborhood that he mentions in every conversation. He is *generous* when he is in a good mood, and the street knows it, and the street is careful with him. Nobody asks him for a loan on a bad day. Nobody asks him for anything that has to be repaid on time.\n\nThe man who is *stingy* with his time is trusted with everything. The man who is generous with his money is trusted with nothing important.\n\nSo here is what I do with that, and it costs nothing. I say a time and arrive five minutes before it. If I cannot, I telephone the day before, not the hour. I lend the small things, the drill and the van, and I do not lend money I would miss. When I need something I ask the *dependable* man first, because the *standing* he has in the street is worth more than the *wealth* of the brother with the car. My grandmother's *allowance* arrived on the first Friday for four years and nobody ever worried about it, which was the gift, not the money. Predictability is the only currency that does not lose value when you spend it.",
    "vocab": [
     {
      "word": "dependable",
      "mark": "dependable",
      "ipa": "/dɪˈpendəbl/",
      "def": "able to be trusted to do what is promised",
-     "audio": "b1-d257-w-dependable.mp3"
+     "audio": "b1-d257-w-dependable-rw15-us.mp3"
     },
     {
      "word": "wealth",
      "mark": "wealth",
      "ipa": "/welθ/",
      "def": "a large amount of money or valuable things",
-     "audio": "b1-d257-w-wealth.mp3"
+     "audio": "b1-d257-w-wealth-rw15-us.mp3"
     },
     {
      "word": "standing",
      "mark": "standing",
      "ipa": "/ˈstændɪŋ/",
      "def": "the respect people have for you",
-     "audio": "b1-d257-w-standing.mp3"
+     "audio": "b1-d257-w-standing-rw15-us.mp3"
     },
     {
      "word": "generous",
      "mark": "generous",
      "ipa": "/ˈdʒenərəs/",
      "def": "happy to give money or help",
-     "audio": "b1-d257-w-generous.mp3"
+     "audio": "b1-d257-w-generous-rw15-us.mp3"
     },
     {
      "word": "stingy",
      "mark": "stingy",
      "ipa": "/ˈstɪndʒi/",
      "def": "not willing to give or spend",
-     "audio": "b1-d257-w-stingy.mp3"
+     "audio": "b1-d257-w-stingy-rw15-us.mp3"
     },
     {
      "word": "allowance",
      "mark": "allowance",
      "ipa": "/əˈlaʊəns/",
      "def": "a small regular amount of money given to somebody",
-     "audio": "b1-d257-w-allowance.mp3"
+     "audio": "b1-d257-w-allowance-rw15-us.mp3"
     }
    ],
    "quiz": [
@@ -28970,7 +28970,7 @@
      "answer": 1
     }
    ],
-   "words": 320
+   "words": 304
   },
   {
    "id": "b1-d258",
@@ -29190,7 +29190,7 @@
      "answer": 3
     }
    ],
-   "words": 329
+   "words": 330
   },
   {
    "id": "b1-d260",
@@ -29202,50 +29202,50 @@
    "title": "The Village That Shared One Tractor",
    "titleAr": "القرية اللي اتشاركت تراكتور",
    "canDo": "تحلل تكلفة مشتركة وتشرح فايدتها.",
-   "audio": "b1-d260-story.mp3",
-   "passage": "A *tractor* *costs* more than any single family in the village can pay, and every family needs one for about eleven days a year.\n\nThat *sentence* is the whole problem, and the solution took them four years to agree on. Eleven days a year is not enough to justify a machine. Forty families times eleven days is four hundred and forty days, which is more than a year, which means one machine is not enough either, and two machines would be idle for half the season.\n\nThe first attempt was a rich man's tractor, hired by the day. It worked, and it was expensive, and the man who owned it decided the order of the days, and the order of the days decided whose crop was late.\n\nThe second attempt was a *committee* of seven men and a schedule on the wall of the mosque. The *schedule* was fair. It was also wrong within a week, because the weather does not read schedules, and a field that is ready on Tuesday cannot wait until Friday.\n\nThe third attempt is the one that lasted. The families bought the machine together, and they hired one man to drive it, and they paid him a fixed wage rather than a fee per field, so that he had no reason to prefer one family over another. Then they made one rule that sounds small and is not: if the machine breaks down, the repair is paid from a shared box before anybody is paid anything, and the *parts* are ordered by the driver, not by the committee.\n\nThe lesson is not that sharing is beautiful. The lesson is that a shared thing needs a rule for the bad day, not only for the good day, because the good day takes care of itself. Every *breakdown* they survived made the arrangement stronger, and the arrangement is now twelve years old, and the tractor is the third one.",
+   "audio": "b1-d260-story-rw15-us.mp3",
+   "passage": "A *tractor* *costs* more than any single family in the village can pay, and every family needs one for about eleven days a year.\n\nThat *sentence* is the whole problem, and the solution took them four years to agree on. Eleven days a year is not enough to justify a machine. Forty families times eleven days is four hundred and forty days, which is more than a year, which means one machine is not enough either, and two machines would be idle for half the season.\n\nThe first attempt was a rich man's tractor, hired by the day. It worked, and it was expensive, and the man who owned it decided the order of the days, and the order of the days decided whose crop was late.\n\nThe second attempt was a *committee* of seven men and a schedule on the wall of the mosque. The *schedule* was fair. It was also wrong within a week, because the weather does not read schedules, and a field that is ready on Tuesday cannot wait until Friday.\n\nThe third attempt is the one that lasted. The families bought the machine together, and they hired one man to drive it, and they paid him a fixed wage rather than a fee per field, so that he had no reason to prefer one family over another. Then they made one rule that sounds small and is not: if the machine breaks down, the repair is paid from a shared box before anybody is paid anything, and the *parts* are ordered by the driver, not by the committee.\n\nIf you share a machine with other families, write two rules. The first is the bad-day rule: a repair box filled before anybody is paid, and one person allowed to order the *parts* without a meeting. The second is the weather rule: the *schedule* is a plan, not a promise, and the driver decides the order when the field is ready. Sign it and put a copy on the wall. A shared thing without a bad-day rule is a fight waiting for a *breakdown*.",
    "vocab": [
     {
      "word": "tractor",
      "mark": "tractor",
-     "ipa": "/ˈtræktə(r)/",
+     "ipa": "/ˈtræktər/",
      "def": "a farm machine that pulls heavy equipment",
-     "audio": "b1-d260-w-tractor.mp3"
+     "audio": "b1-d260-w-tractor-rw15-us.mp3"
     },
     {
      "word": "costs",
      "mark": "costs",
-     "ipa": "/kɒsts/",
+     "ipa": "/kɔːsts/",
      "def": "the amounts of money needed to pay",
-     "audio": "b1-d260-w-costs.mp3"
+     "audio": "b1-d260-w-costs-rw15-us.mp3"
     },
     {
      "word": "committee",
      "mark": "committee",
      "ipa": "/kəˈmɪti/",
      "def": "a small group chosen to decide something",
-     "audio": "b1-d260-w-committee.mp3"
+     "audio": "b1-d260-w-committee-rw15-us.mp3"
     },
     {
      "word": "schedule",
      "mark": "schedule",
-     "ipa": "/ˈʃedjuːl/",
+     "ipa": "/ˈskedʒuːl/",
      "def": "a plan of times for doing things",
-     "audio": "b1-d260-w-schedule.mp3"
+     "audio": "b1-d260-w-schedule-rw15-us.mp3"
     },
     {
      "word": "sentence",
      "mark": "sentence",
      "ipa": "/ˈsentəns/",
      "def": "a group of words that makes a complete idea",
-     "audio": "b1-d260-w-sentence.mp3"
+     "audio": "b1-d260-w-sentence-rw15-us.mp3"
     },
     {
      "word": "parts",
      "mark": "parts",
-     "ipa": "/pɑːts/",
+     "ipa": "/pɑːrts/",
      "def": "pieces used to repair a machine",
-     "audio": "b1-d260-w-parts.mp3"
+     "audio": "b1-d260-w-parts-rw15-us.mp3"
     }
    ],
    "quiz": [
@@ -29300,7 +29300,7 @@
      "answer": 0
     }
    ],
-   "words": 322
+   "words": 347
   },
   {
    "id": "b2-d264",
@@ -29410,7 +29410,7 @@
      "answer": 0
     }
    ],
-   "words": 514
+   "words": 513
   },
   {
    "id": "b2-d265",
@@ -29630,7 +29630,7 @@
      "answer": 2
     }
    ],
-   "words": 487
+   "words": 488
   },
   {
    "id": "b2-d267",
@@ -30070,7 +30070,7 @@
      "answer": 2
     }
    ],
-   "words": 476
+   "words": 477
   },
   {
    "id": "b2-d271",
@@ -30180,7 +30180,7 @@
      "answer": 3
     }
    ],
-   "words": 480
+   "words": 481
   },
   {
    "id": "c1-d321",
@@ -30510,7 +30510,7 @@
      "answer": 3
     }
    ],
-   "words": 627
+   "words": 630
   },
   {
    "id": "c1-d324",
@@ -30950,7 +30950,7 @@
      "answer": 3
     }
    ],
-   "words": 652
+   "words": 649
   },
   {
    "id": "c1-d328",
@@ -31170,7 +31170,7 @@
      "answer": 1
     }
    ],
-   "words": 653
+   "words": 650
   },
   {
    "id": "c1-d330",
@@ -31280,7 +31280,7 @@
      "answer": 2
     }
    ],
-   "words": 626
+   "words": 627
   },
   {
    "id": "c1-d331",
@@ -31940,7 +31940,7 @@
      "answer": 0
     }
    ],
-   "words": 454
+   "words": 453
   },
   {
    "id": "b2-d273",
@@ -32600,7 +32600,7 @@
      "answer": 1
     }
    ],
-   "words": 635
+   "words": 636
   },
   {
    "id": "c1-d338",
@@ -32710,7 +32710,7 @@
      "answer": 2
     }
    ],
-   "words": 642
+   "words": 643
   },
   {
    "id": "c1-d339",
@@ -32820,7 +32820,7 @@
      "answer": 3
     }
    ],
-   "words": 621
+   "words": 620
   },
   {
    "id": "c1-d340",
@@ -32930,7 +32930,7 @@
      "answer": 0
     }
    ],
-   "words": 613
+   "words": 616
   },
   {
    "id": "c1-d341",
@@ -33260,7 +33260,7 @@
      "answer": 3
     }
    ],
-   "words": 625
+   "words": 622
   },
   {
    "id": "c1-d344",
@@ -33370,7 +33370,7 @@
      "answer": 0
     }
    ],
-   "words": 657
+   "words": 654
   },
   {
    "id": "c1-d345",
@@ -33480,7 +33480,7 @@
      "answer": 1
     }
    ],
-   "words": 623
+   "words": 624
   },
   {
    "id": "b2-d277",
@@ -33810,7 +33810,7 @@
      "answer": 3
     }
    ],
-   "words": 453
+   "words": 454
   },
   {
    "id": "b2-d280",
@@ -34030,7 +34030,7 @@
      "answer": 1
     }
    ],
-   "words": 455
+   "words": 454
   },
   {
    "id": "c1-d346",
@@ -34360,7 +34360,7 @@
      "answer": 0
     }
    ],
-   "words": 654
+   "words": 652
   },
   {
    "id": "c1-d349",
@@ -34470,7 +34470,7 @@
      "answer": 1
     }
    ],
-   "words": 683
+   "words": 685
   },
   {
    "id": "c1-d350",
@@ -34580,7 +34580,7 @@
      "answer": 2
     }
    ],
-   "words": 623
+   "words": 620
   },
   {
    "id": "c1-d351",
@@ -34910,7 +34910,7 @@
      "answer": 2
     }
    ],
-   "words": 660
+   "words": 659
   },
   {
    "id": "c1-d355",
@@ -35020,7 +35020,7 @@
      "answer": 3
     }
    ],
-   "words": 613
+   "words": 612
   },
   {
    "id": "c1-d356",
@@ -35130,7 +35130,7 @@
      "answer": 0
     }
    ],
-   "words": 643
+   "words": 642
   },
   {
    "id": "c1-d357",
@@ -35350,7 +35350,7 @@
      "answer": 2
     }
    ],
-   "words": 631
+   "words": 634
   },
   {
    "id": "c1-d359",
@@ -35460,7 +35460,7 @@
      "answer": 3
     }
    ],
-   "words": 606
+   "words": 608
   },
   {
    "id": "c1-d360",
@@ -35570,7 +35570,7 @@
      "answer": 0
     }
    ],
-   "words": 651
+   "words": 652
   },
   {
    "id": "c1-d361",
@@ -35680,7 +35680,7 @@
      "answer": 1
     }
    ],
-   "words": 657
+   "words": 659
   },
   {
    "id": "b2-d282",
@@ -35790,7 +35790,7 @@
      "answer": 2
     }
    ],
-   "words": 478
+   "words": 479
   },
   {
    "id": "b2-d283",
@@ -36450,7 +36450,7 @@
      "answer": 3
     }
    ],
-   "words": 619
+   "words": 622
   },
   {
    "id": "c1-d364",
@@ -36670,7 +36670,7 @@
      "answer": 1
     }
    ],
-   "words": 618
+   "words": 617
   },
   {
    "id": "b2-d287",
@@ -36890,7 +36890,7 @@
      "answer": 0
     }
    ],
-   "words": 470
+   "words": 471
   },
   {
    "id": "b2-d289",
@@ -37220,7 +37220,7 @@
      "answer": 3
     }
    ],
-   "words": 505
+   "words": 506
   },
   {
    "id": "b2-d292",
@@ -37330,7 +37330,7 @@
      "answer": 0
     }
    ],
-   "words": 453
+   "words": 451
   },
   {
    "id": "b2-d293",
@@ -37440,7 +37440,7 @@
      "answer": 1
     }
    ],
-   "words": 470
+   "words": 471
   },
   {
    "id": "b2-d294",
@@ -37660,7 +37660,7 @@
      "answer": 3
     }
    ],
-   "words": 483
+   "words": 484
   },
   {
    "id": "b2-d296",
@@ -37770,7 +37770,7 @@
      "answer": 0
     }
    ],
-   "words": 482
+   "words": 481
   },
   {
    "id": "b2-d297",
@@ -37990,7 +37990,7 @@
      "answer": 2
     }
    ],
-   "words": 479
+   "words": 481
   },
   {
    "id": "b2-d299",
@@ -38100,7 +38100,7 @@
      "answer": 3
     }
    ],
-   "words": 453
+   "words": 455
   },
   {
    "id": "b2-d300",
@@ -38320,7 +38320,7 @@
      "answer": 1
     }
    ],
-   "words": 482
+   "words": 481
   },
   {
    "id": "b2-d302",
@@ -38540,7 +38540,7 @@
      "answer": 3
     }
    ],
-   "words": 491
+   "words": 490
   },
   {
    "id": "b2-d304",
@@ -38760,7 +38760,7 @@
      "answer": 1
     }
    ],
-   "words": 460
+   "words": 459
   },
   {
    "id": "b2-d306",
@@ -38870,7 +38870,7 @@
      "answer": 2
     }
    ],
-   "words": 490
+   "words": 491
   },
   {
    "id": "b2-d307",
@@ -38980,7 +38980,7 @@
      "answer": 3
     }
    ],
-   "words": 462
+   "words": 459
   },
   {
    "id": "b2-d308",
@@ -39640,7 +39640,7 @@
      "answer": 1
     }
    ],
-   "words": 495
+   "words": 496
   },
   {
    "id": "b2-d314",
@@ -39982,7 +39982,7 @@
    "titleAr": "عيلتين وفرح واحد",
    "canDo": "تحدد سقف ميزانية الفرح مع العيلتين وتفهم العربون اللي مش بيرجع وإلغاء الحجز.",
    "audio": "b2-d317-story-rw11-us.mp3",
-   "passage": "The wedding was set for the end of September, and by the middle of June the two families had already agreed on everything except the number: the hall, the band, the gold, the photographer and the color of the invitations were all settled, in four long meetings that ended without anybody saying the total out loud.\n\nMariam and Hassan wanted a small wedding: one hall, a hundred and twenty guests, a band, and dinner. Mariam's mother wanted three hundred guests, because her family alone was a hundred and forty and you cannot invite half a family. Hassan's father wanted the same hall his brother had used, which was the most expensive in the city and sat four hundred people comfortably and a hundred and twenty sadly.\n\nFor two weeks, every conversation ended the same way. Somebody said a number, somebody else said \"but people will talk,\" and nothing was decided.\n\nThen Hassan did something simple. He took a sheet of paper and wrote the *budget cap* at the top: the total amount the two families could spend without borrowing, which was three hundred thousand pounds. Under it he drew a table with four columns: the hall, the food *per head*, the band, and everything else.\n\nWith the numbers in front of them, the argument changed shape. The expensive hall alone, with dinner for three hundred, came to two hundred and ten thousand, which left ninety thousand for the dress, the photographer, the band, and the gold. The other four things, the dress, the photographer, the band and the gold, came to about a hundred and twenty thousand, so that version of the wedding needed thirty thousand pounds that nobody had. Hassan's father had said from the beginning that he would not borrow for a party.\n\nSo they made three decisions in one evening, and each of them was easier than the argument had been. The *guest list* would be built from the bottom: each family wrote the names of the people they could not imagine the day without, and the number that came out was a hundred and eighty-six. The hall was the second-best one, which sat two hundred and cost half. And the food was chosen per head at a fixed price, with the caterer's *cancellation policy* read out loud before anybody signed anything.\n\nThat reading mattered. The *caterer* wanted a *non-refundable* deposit of forty thousand pounds, and the hall wanted thirty percent at booking. If the date moved, both kept the money. Hassan wrote the two dates on the same sheet: the last day to change the number of guests, and the last day to cancel without losing the deposit.\n\nThe wedding cost two hundred and seventy thousand pounds, including the gold. Nobody borrowed. Mariam's mother got her guests, the hall looked full, and the number on the paper was the one both families had written.",
+   "passage": "The wedding was set for the end of September, and by the middle of June the two families had already agreed on everything except the number: the hall, the band, the gold, the photographer and the color of the invitations were all settled, in four long meetings that ended without anybody saying the total out loud.\n\nMariam and Hassan wanted a small wedding: one hall, a hundred and twenty guests, a band, and dinner. Mariam's mother wanted three hundred guests, because her family alone was a hundred and forty and you cannot invite half a family. Hassan's father wanted the same hall his brother had used, which was the most expensive in the city and sat four hundred people comfortably and a hundred and twenty sadly.\n\nFor two weeks, every conversation ended the same way. Somebody said a number, somebody else said \"but people will talk,\" and nothing was decided.\n\nThen Hassan did something simple. He took a sheet of paper and wrote the *budget cap* at the top: the total amount the two families could spend without borrowing, which was three hundred thousand pounds. Under it he drew a table with four columns: the hall, the food *per head*, the band, and everything else.\n\nWith the numbers in front of them, the argument changed shape. The expensive hall alone, with dinner for three hundred, came to two hundred and ten thousand, which left ninety thousand for everything else. The dress, the photographer, the band and the gold came to about a hundred and twenty thousand, so that version of the wedding needed thirty thousand pounds that nobody had. Hassan's father had said from the beginning that he would not borrow for a party.\n\nSo they made three decisions in one evening, and each of them was easier than the argument had been. The *guest list* would be built from the bottom: each family wrote the names of the people they could not imagine the day without, and the number that came out was a hundred and eighty-six. The hall was the second-best one, which sat two hundred and cost half. And the food was chosen per head at a fixed price, with the caterer's *cancellation policy* read out loud before anybody signed anything.\n\nThat reading mattered. The *caterer* wanted a *non-refundable* deposit of forty thousand pounds, and the hall wanted thirty percent at booking. If the date moved, both kept the money. Hassan wrote the two dates on the same sheet: the last day to change the number of guests, and the last day to cancel without losing the deposit.\n\nThe wedding cost two hundred and seventy thousand pounds, including the gold. Nobody borrowed. Mariam's mother got her guests, the hall looked full, and the number on the paper was the one both families had written.",
    "vocab": [
     {
      "word": "budget cap",
@@ -40079,7 +40079,7 @@
      "answer": 0
     }
    ],
-   "words": 478,
+   "words": 467,
    "theme": "الفلوس"
   },
   {
