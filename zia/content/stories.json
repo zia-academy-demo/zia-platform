@@ -31,7 +31,8 @@
   "batch-25-b1-d216-220",
   "batch-26-b1-d221-225",
   "batch-27-b1-d226-230",
-  "batch-28-b1-d231-235"
+  "batch-28-b1-d231-235",
+  "batch-29-b1-d236-240"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -26522,6 +26523,556 @@
       "The power you have in a negotiation"
      ],
      "answer": 3
+    }
+   ],
+   "words": 322
+  },
+  {
+   "id": "b1-d236",
+   "day": 236,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "A Shop with No Sign",
+   "titleAr": "محل من غير لافتة",
+   "canDo": "تتكلم عن محل من غير لافتة وإزاي بيبيع.",
+   "audio": "b1-d236-story.mp3",
+   "passage": "The shop has no *signboard* and no *awning*, and the paint on the door is *faded* to a colour that has no name, and it is the busiest shop on the street.\n\nIt sells one thing: cheese. Not twelve kinds of cheese. Three, and the third one only on Thursdays. There is no window display, no prices written anywhere, and no young man at the door trying to bring you in.\n\nEvery customer comes because somebody sent them. That is the whole of the marketing: *word of mouth*, *recommendation*, *referral*. A man tells his brother, the brother tells the woman at the school, and the woman comes on a Tuesday with a bag.\n\nI asked the owner, who is seventy and sits on a chair, why he never put up a sign. He said, \"A sign brings people who do not know. I do not have enough cheese for people who do not know.\"\n\nThat sentence took me a year to understand. It is not modesty and it is not laziness. It is a decision about size. He has calculated, in his head, that a sign would bring forty new customers and he could serve perhaps ten of them well, and the other thirty would go away with a bad impression and tell somebody. So the shop stays small, and the street stays loyal, and the paint stays faded, and the cheese is finished by two o'clock every day of the week. I buy cheese there every Thursday, and I have never once been asked for my name, and the man knows exactly which one I want and how much, and that is a kind of relationship that no advertisement can produce. The street knows the shop the way it knows a person, and that is the only kind of fame worth having in a small place.",
+   "vocab": [
+    {
+     "word": "signboard",
+     "mark": "signboard",
+     "ipa": "/ˈsaɪnbɔːd/",
+     "def": "the board above a shop that shows its name",
+     "audio": "b1-d236-w-signboard.mp3"
+    },
+    {
+     "word": "awning",
+     "mark": "awning",
+     "ipa": "/ˈɔːnɪŋ/",
+     "def": "the cover above a shop door that keeps off sun and rain",
+     "audio": "b1-d236-w-awning.mp3"
+    },
+    {
+     "word": "faded",
+     "mark": "faded",
+     "ipa": "/ˈfeɪdɪd/",
+     "def": "having lost its colour over time",
+     "audio": "b1-d236-w-faded.mp3"
+    },
+    {
+     "word": "word of mouth",
+     "mark": "word of mouth",
+     "ipa": "/ˌwɜːd əv ˈmaʊθ/",
+     "def": "information passed from person to person by talking",
+     "audio": "b1-d236-w-word-of-mouth.mp3"
+    },
+    {
+     "word": "recommendation",
+     "mark": "recommendation",
+     "ipa": "/ˌrekəmenˈdeɪʃn/",
+     "def": "a suggestion that something is good",
+     "audio": "b1-d236-w-recommendation.mp3"
+    },
+    {
+     "word": "referral",
+     "mark": "referral",
+     "ipa": "/rɪˈfɜːrəl/",
+     "def": "sending a person to a business you trust",
+     "audio": "b1-d236-w-referral.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the shop sell?",
+     "options": [
+      "Three kinds of cheese",
+      "Bread",
+      "Oil and soap",
+      "Twelve kinds of cheese"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How do customers find the shop?",
+     "options": [
+      "From the sign",
+      "From the window",
+      "From an advertisement",
+      "Somebody sends them"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why does he not put up a sign?",
+     "options": [
+      "He has no money",
+      "The municipality refuses",
+      "He does not have enough cheese",
+      "He is too old"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "When is the cheese finished?",
+     "options": [
+      "By six",
+      "By two o'clock",
+      "In the morning",
+      "It never is"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is \"word of mouth\"?",
+     "options": [
+      "Information passed by talking",
+      "A kind of sign",
+      "A spoken contract",
+      "An advertisement"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 307
+  },
+  {
+   "id": "b1-d237",
+   "day": 237,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Manager Who Listened",
+   "titleAr": "المدير اللي كان بيسمع",
+   "audio": "b1-d237-story.mp3",
+   "canDo": "تشرح إزاي مدير بيسمع الفريق.",
+   "passage": "The new manager did something in her first week that nobody had done in eleven years: she sat in the staff room at the end of the day and asked one question, and then she did not speak for twenty minutes.\n\nThe question was not \"do you have any *feedback*?\" That question has an answer, and the answer is always no. The question was: \"What makes your day harder than it needs to be?\"\n\n*Listening* is a skill that looks like doing nothing, and she did it with a notebook. The first week people said small things: the printer, the coffee, the door that sticks. The third week somebody said the real thing, which was that the *briefing* at nine was useless because nobody had read the numbers, and that the numbers were wrong anyway.\n\nThe *suggestion* she made was not a big reform. She moved the briefing to ten, after the numbers were ready, and she cut it to fifteen minutes, and she did a *one-to-one* with each person once a month. *Morale* went up in a way that is difficult to prove and easy to see. People stopped leaving.\n\nShe told me later that she had learned this in a factory, from a man who had managed three hundred people and could not read. \"He listened,\" she said, \"because he had no other way of finding out what was happening. And then he wrote it down, because a man who listens and does not write is only being polite.\" I have since managed people myself, and I have copied her question word for word, and it works, and I am still surprised every time. I asked her what she wrote in the notebook. She said, \"Everything, and then I read it on Sunday, and most of it is small, and the small things were the whole problem.\"",
+   "vocab": [
+    {
+     "word": "feedback",
+     "mark": "feedback",
+     "ipa": "/ˈfiːdbæk/",
+     "def": "opinions about how something is going",
+     "audio": "b1-d237-w-feedback.mp3"
+    },
+    {
+     "word": "listening",
+     "mark": "Listening",
+     "ipa": "/ˈlɪsnɪŋ/",
+     "def": "paying attention to what somebody says",
+     "audio": "b1-d237-w-listening.mp3"
+    },
+    {
+     "word": "briefing",
+     "mark": "briefing",
+     "ipa": "/ˈbriːfɪŋ/",
+     "def": "a short meeting to give information",
+     "audio": "b1-d237-w-briefing.mp3"
+    },
+    {
+     "word": "suggestion",
+     "mark": "suggestion",
+     "ipa": "/səˈdʒestʃən/",
+     "def": "an idea offered for somebody to consider",
+     "audio": "b1-d237-w-suggestion.mp3"
+    },
+    {
+     "word": "one-to-one",
+     "mark": "one-to-one",
+     "ipa": "/ˌwʌn tə ˈwʌn/",
+     "def": "a meeting between only two people",
+     "audio": "b1-d237-w-one-to-one.mp3"
+    },
+    {
+     "word": "morale",
+     "mark": "Morale",
+     "ipa": "/məˈrɑːl/",
+     "def": "how hopeful and positive a group feels",
+     "audio": "b1-d237-w-morale.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did the manager do in her first week?",
+     "options": [
+      "Changed the schedule",
+      "Asked one question and listened",
+      "Called a long meeting",
+      "Fired somebody"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did she not ask about feedback?",
+     "options": [
+      "That question always gets the answer no",
+      "She was afraid",
+      "It was not allowed",
+      "She already knew"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was the real problem in the third week?",
+     "options": [
+      "The printer was broken",
+      "The coffee was bad",
+      "The door stuck",
+      "The nine o'clock briefing was useless"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did she change?",
+     "options": [
+      "Hired more people",
+      "Closed the staff room",
+      "Moved the briefing to ten and cut it to fifteen minutes",
+      "Changed the numbers"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is \"morale\"?",
+     "options": [
+      "The number of workers",
+      "How hopeful and positive a group feels",
+      "A kind of meeting",
+      "The manager's notebook"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 311
+  },
+  {
+   "id": "b1-d238",
+   "day": 238,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "Contracts and Handshakes",
+   "titleAr": "عقود ومصافحة",
+   "canDo": "تفرّق بين العقد والاتفاق بالكلام.",
+   "audio": "b1-d238-story.mp3",
+   "passage": "In that market, half the business is done with a *handshake*, and the other half is done with a *contract*, and the difference between them is not honesty. It is what happens when somebody dies.\n\nA handshake is *binding* in the sense that matters most: a man who breaks one is finished in the street, and everybody will know by Thursday. But a handshake cannot survive a death, or a son who did not hear it, or a *dispute* that goes to a court where nobody cares about your reputation.\n\nSo the old men do both. They shake hands, and then they write four lines on a paper, and they ask a *witness* to sign it, and the witness is usually a man who was standing there anyway. It is not a legal document. It is a piece of *goodwill* with a date on it.\n\nI learned the value of those four lines in my second year. A supplier died, and his sons found the *terms* of our arrangement in a notebook, in their father's hand, with my name and the price and the words \"until the end of the year\". They honoured it, and I honoured it, and nobody had to *enforce* anything, because the paper did the arguing for us.\n\nA contract is not distrust. It is a message to the future, written by two people who are both alive and both reasonable, and sent to whoever is left when they are not. That is all it is. It is a surprisingly kind thing to do. I have a folder of those four-line papers, and I have never needed one in a court, and I would not do business without them. My father did business with a handshake for forty years and never lost a pound, and he also never had to explain an agreement to a man's sons.",
+   "vocab": [
+    {
+     "word": "binding",
+     "mark": "binding",
+     "ipa": "/ˈbaɪndɪŋ/",
+     "def": "having the power to make you do something",
+     "audio": "b1-d238-w-binding.mp3"
+    },
+    {
+     "word": "dispute",
+     "mark": "dispute",
+     "ipa": "/dɪˈspjuːt/",
+     "def": "a serious disagreement that may go to court",
+     "audio": "b1-d238-w-dispute.mp3"
+    },
+    {
+     "word": "witness",
+     "mark": "witness",
+     "ipa": "/ˈwɪtnəs/",
+     "def": "a person who sees something and can say so",
+     "audio": "b1-d238-w-witness.mp3"
+    },
+    {
+     "word": "goodwill",
+     "mark": "goodwill",
+     "ipa": "/ˌɡʊdˈwɪl/",
+     "def": "the friendly feeling between two businesses",
+     "audio": "b1-d238-w-goodwill.mp3"
+    },
+    {
+     "word": "terms",
+     "mark": "terms",
+     "ipa": "/tɜːmz/",
+     "def": "the conditions of an agreement",
+     "audio": "b1-d238-w-terms.mp3"
+    },
+    {
+     "word": "enforce",
+     "mark": "enforce",
+     "ipa": "/ɪnˈfɔːs/",
+     "def": "to make people obey a rule or agreement",
+     "audio": "b1-d238-w-enforce.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the difference between a handshake and a contract?",
+     "options": [
+      "The price",
+      "The language",
+      "What happens when somebody dies",
+      "The witness"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happens to a man who breaks a handshake?",
+     "options": [
+      "He goes to court",
+      "He is finished in the street",
+      "He pays a fine",
+      "Nothing"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What do the old men write on the paper?",
+     "options": [
+      "Four lines",
+      "A full contract",
+      "A price list",
+      "Nothing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the supplier's sons find?",
+     "options": [
+      "A handshake",
+      "A witness",
+      "A court paper",
+      "A notebook with the terms"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"enforce\" mean?",
+     "options": [
+      "To write an agreement",
+      "To break an agreement",
+      "To make people obey an agreement",
+      "To witness an agreement"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 312
+  },
+  {
+   "id": "b1-d239",
+   "day": 239,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Business That Started in a Kitchen",
+   "titleAr": "المشروع اللي بدأ في مطبخ",
+   "canDo": "تحكي مشروع بدأ في مطبخ بيت.",
+   "audio": "b1-d239-story.mp3",
+   "passage": "The business started in a *kitchen* of four square metres, with one oven and a table that was also the packing table, and it is now in a small factory with nine people and a van.\n\nIt was *homemade* food: one dish, made well, sold to neighbours and then to the neighbours' offices. The first month she made sixty pounds a day. The third month she was cooking until one in the morning and taking *orders* by voice message, and the fourth month her sister came to help and they had their first argument about money.\n\nWhat she did next is the reason it worked. She stopped growing for three months and fixed the boring things instead. She bought proper *packaging*, because a good dish in a bad box looks cheap. She learned the *hygiene* rules properly and paid for the inspection, because one complaint could end everything. She wrote down her recipes in weights and times, so that her sister could cook the same dish and it would be the same dish.\n\nOnly then did she *scale up*. And the *shelf life* of her food is still two days, which is short, which is the whole point, and which is why the van leaves at six in the morning and comes back at nine.\n\nShe says the kitchen taught her the most important business lesson she knows: \"You cannot sell a good product from a dirty room. The room is part of the product, and nobody tells you that when you start.\" She still cooks on Fridays, alone, in the factory kitchen, because she says a woman who stops cooking forgets what she is selling. The factory has a sign now, and she hates it, and she says the sign is for the customers and the kitchen is for her.",
+   "vocab": [
+    {
+     "word": "kitchen",
+     "mark": "kitchen",
+     "ipa": "/ˈkɪtʃɪn/",
+     "def": "the room where food is cooked",
+     "audio": "b1-d239-w-kitchen.mp3"
+    },
+    {
+     "word": "homemade",
+     "mark": "homemade",
+     "ipa": "/ˌhəʊmˈmeɪd/",
+     "def": "made at home, not in a factory",
+     "audio": "b1-d239-w-homemade.mp3"
+    },
+    {
+     "word": "packaging",
+     "mark": "packaging",
+     "ipa": "/ˈpækɪdʒɪŋ/",
+     "def": "the material a product is sold in",
+     "audio": "b1-d239-w-packaging.mp3"
+    },
+    {
+     "word": "hygiene",
+     "mark": "hygiene",
+     "ipa": "/ˈhaɪdʒiːn/",
+     "def": "keeping things clean to stay healthy",
+     "audio": "b1-d239-w-hygiene.mp3"
+    },
+    {
+     "word": "scale up",
+     "mark": "scale up",
+     "ipa": "/ˌskeɪl ˈʌp/",
+     "def": "to make a business bigger",
+     "audio": "b1-d239-w-scale-up.mp3"
+    },
+    {
+     "word": "shelf life",
+     "mark": "shelf life",
+     "ipa": "/ˈʃelf laɪf/",
+     "def": "how long food stays good",
+     "audio": "b1-d239-w-shelf-life.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How big was the first kitchen?",
+     "options": [
+      "Ten square metres",
+      "A whole flat",
+      "Twenty square metres",
+      "Four square metres"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How much did she make a day in the first month?",
+     "options": [
+      "Six hundred",
+      "Twenty pounds",
+      "Sixty pounds",
+      "A hundred"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did she do before scaling up?",
+     "options": [
+      "Bought a van",
+      "Fixed packaging, hygiene and recipes",
+      "Hired nine people",
+      "Opened a shop"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the shelf life of her food?",
+     "options": [
+      "Two days",
+      "A week",
+      "A month",
+      "One day"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"scale up\" mean?",
+     "options": [
+      "To weigh the food",
+      "To raise the price",
+      "To clean the kitchen",
+      "To make a business bigger"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 301
+  },
+  {
+   "id": "b1-d240",
+   "day": 240,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "What a Customer Remembers",
+   "titleAr": "الزبون بيفتكر إيه",
+   "canDo": "تتكلم عن اللي الزبون بيفتكره منك.",
+   "audio": "b1-d240-story.mp3",
+   "passage": "Ask a customer what they remember about a shop and they will not tell you the price. They will tell you one *detail* and one *tone* of voice.\n\nI tested this for a month. I asked forty people about shops they liked and shops they had left, and the answers were almost never about the product. One man remembered that the chemist wrote the time of the next dose on the box without being asked. A woman remembered that a shop assistant had said, \"Take your time,\" and then had actually let her take her time. Another remembered a *courtesy* that cost nothing: somebody came out from behind the counter to hand her the bag.\n\nA *review* on the internet says the same thing in fewer words. People write about the *impression*, not the invoice. And the *sincerity* is what they can smell from the door, which is unfair and true: a trained smile is worse than a serious face.\n\nThe shops that survive in my street are not the cheapest. They are the ones where the person behind the counter is the same person every day, in the same mood, with the same small habits. That is *consistency*, and it is worth more than a discount, and it is much harder to copy.\n\nSo the answer to \"what does the customer remember?\" is simple and slightly frightening: they remember how you were, not what you sold. And they remember it for years, and they tell people, and there is nothing you can do about it afterwards. I have started saying less and listening more when a customer is in front of me, and the shop has not got richer, and it has got easier, and those are not the same thing. I have one shop I have used for eleven years, and I could not tell you the price of anything in it, and I could describe the man's voice exactly.",
+   "vocab": [
+    {
+     "word": "detail",
+     "mark": "detail",
+     "ipa": "/ˈdiːteɪl/",
+     "def": "a small single fact or feature",
+     "audio": "b1-d240-w-detail.mp3"
+    },
+    {
+     "word": "tone",
+     "mark": "tone",
+     "ipa": "/təʊn/",
+     "def": "the way a voice sounds when somebody speaks",
+     "audio": "b1-d240-w-tone.mp3"
+    },
+    {
+     "word": "courtesy",
+     "mark": "courtesy",
+     "ipa": "/ˈkɜːtəsi/",
+     "def": "polite behaviour that shows respect",
+     "audio": "b1-d240-w-courtesy.mp3"
+    },
+    {
+     "word": "review",
+     "mark": "review",
+     "ipa": "/rɪˈvjuː/",
+     "def": "an opinion written about a business",
+     "audio": "b1-d240-w-review.mp3"
+    },
+    {
+     "word": "sincerity",
+     "mark": "sincerity",
+     "ipa": "/sɪnˈserəti/",
+     "def": "the quality of being honest and true",
+     "audio": "b1-d240-w-sincerity.mp3"
+    },
+    {
+     "word": "consistency",
+     "mark": "consistency",
+     "ipa": "/kənˈsɪstənsi/",
+     "def": "doing the same thing the same way every time",
+     "audio": "b1-d240-w-consistency.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many people did he ask?",
+     "options": [
+      "Forty",
+      "Fourteen",
+      "A hundred",
+      "Ten"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the man remember about the chemist?",
+     "options": [
+      "The price",
+      "The shop window",
+      "The queue",
+      "He wrote the time of the next dose on the box"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does a review usually talk about?",
+     "options": [
+      "The invoice",
+      "The address",
+      "The impression",
+      "The owner"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is worse than a serious face?",
+     "options": [
+      "A loud voice",
+      "A trained smile",
+      "A slow queue",
+      "A high price"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"courtesy\" mean?",
+     "options": [
+      "Polite behaviour that shows respect",
+      "A kind of discount",
+      "A written review",
+      "A small detail"
+     ],
+     "answer": 0
     }
    ],
    "words": 322
