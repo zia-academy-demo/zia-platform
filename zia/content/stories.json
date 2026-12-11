@@ -32,7 +32,8 @@
   "batch-26-b1-d221-225",
   "batch-27-b1-d226-230",
   "batch-28-b1-d231-235",
-  "batch-29-b1-d236-240"
+  "batch-29-b1-d236-240",
+  "batch-30-b1-d241-245"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -27076,6 +27077,556 @@
     }
    ],
    "words": 322
+  },
+  {
+   "id": "b1-d241",
+   "day": 241,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Accountant's Advice",
+   "titleAr": "نصيحة المحاسب",
+   "canDo": "تشرح نصيحة محاسب وفايدتها.",
+   "audio": "b1-d241-story.mp3",
+   "passage": "The *accountant* came once a year, looked at my uncle's books, said \"fine\", and took his money. Then my uncle changed accountants, and the new one said something in the first meeting that changed the business.\n\nShe said, \"Your *bookkeeping* is beautiful. Every pound is written. But you do not know your *cash flow*, and that is not the same thing.\"\n\nShe explained it with a paper and a pen. Profit is what is left when you count everything. Cash is what is in the box on Thursday, when the *creditor* comes and the salaries are due. A business can be profitable and still die on a Thursday, and my uncle had been one bad month away from finding that out.\n\nShe did an *audit* of the last two years, which took nine days and cost more than the old man's fee for a decade, and she found three things: two customers who were always late, one *overdraft* he did not need, and a reserve of exactly nothing.\n\nSo he changed two habits. He put money aside every month, before he paid himself, and he wrote down when money comes in and when it goes out, not only how much. It is not an exciting story. It is the story of a shop that is still open, in a street where four others are not. He tells the story himself now, in the shop, to anybody who will listen, and he tells it as if he had thought of the accountant himself, which is what old men do with good advice. A shop is a machine for turning Thursday into Friday, and the accountant was the first person who explained the machine instead of admiring it, and the only one who ever asked to see the box on a Thursday.",
+   "vocab": [
+    {
+     "word": "accountant",
+     "mark": "accountant",
+     "ipa": "/əˈkaʊntənt/",
+     "def": "the person who keeps and checks business money",
+     "audio": "b1-d241-w-accountant.mp3"
+    },
+    {
+     "word": "bookkeeping",
+     "mark": "bookkeeping",
+     "ipa": "/ˈbʊkkiːpɪŋ/",
+     "def": "the job of writing down money in and out",
+     "audio": "b1-d241-w-bookkeeping.mp3"
+    },
+    {
+     "word": "cash flow",
+     "mark": "cash flow",
+     "ipa": "/ˈkæʃ fləʊ/",
+     "def": "the movement of money in and out of a business",
+     "audio": "b1-d241-w-cash-flow.mp3"
+    },
+    {
+     "word": "creditor",
+     "mark": "creditor",
+     "ipa": "/ˈkredɪtə(r)/",
+     "def": "a person or business you owe money to",
+     "audio": "b1-d241-w-creditor.mp3"
+    },
+    {
+     "word": "audit",
+     "mark": "audit",
+     "ipa": "/ˈɔːdɪt/",
+     "def": "an official check of a business's accounts",
+     "audio": "b1-d241-w-audit.mp3"
+    },
+    {
+     "word": "overdraft",
+     "mark": "overdraft",
+     "ipa": "/ˈəʊvədrɑːft/",
+     "def": "money you borrow from your bank without asking each time",
+     "audio": "b1-d241-w-overdraft.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did the new accountant praise?",
+     "options": [
+      "The cash flow",
+      "The bookkeeping",
+      "The shop",
+      "The prices"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the difference she explained?",
+     "options": [
+      "Profit and cash",
+      "Income and tax",
+      "Rent and salaries",
+      "Debt and credit"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How long did the audit take?",
+     "options": [
+      "Two years",
+      "A month",
+      "One day",
+      "Nine days"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How much reserve did he have?",
+     "options": [
+      "Two months",
+      "A thousand pounds",
+      "Nothing",
+      "Nine days of cash"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is an \"overdraft\"?",
+     "options": [
+      "An official check of accounts",
+      "Money borrowed from a bank without asking each time",
+      "Money kept for a problem",
+      "A late payment"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 300
+  },
+  {
+   "id": "b1-d242",
+   "day": 242,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "Growing Too Fast",
+   "titleAr": "نمو أسرع من اللازم",
+   "canDo": "تحكي نمو سريع ومشاكله.",
+   "audio": "b1-d242-story.mp3",
+   "passage": "The order came in March: three times our usual volume, from one customer, for eight months. It was the best news we had ever had and it almost killed the business.\n\n*Expansion* looks like a happy problem. It is not. To make three times the goods you need more workers, more space and more raw material, and you must pay for all of them in the first month, while the customer pays in the second. That gap is *liquidity*, and ours was a *buffer* of about eleven days.\n\nOur *overheads* tripled before our income moved at all. The *capacity* of the workshop was two hundred units a day and we promised six hundred, which meant night shifts, which meant mistakes, which meant a batch rejected in June and a serious conversation in July.\n\nThe *strain* was not on the machines. It was on the two of us who had started the business in a room, and who now spent the whole day on the telephone and had not made anything with our hands for four months.\n\nWe survived because a bank lent us money against the contract, and because we renegotiated the payment terms from sixty days to thirty, and because we said no to the fourth order, which was the hardest sentence I have ever said to a customer. Two years later we are bigger and calmer, and I still say no to things every month, and it still hurts. I have the fourth order in a folder. I did not take it, and the customer went to somebody else, and that somebody else is now three shops smaller than he was. Growth is not a number. It is a decision about how much trouble you can carry at one time, and we found our limit by walking into it.",
+   "vocab": [
+    {
+     "word": "expansion",
+     "mark": "Expansion",
+     "ipa": "/ɪkˈspænʃn/",
+     "def": "the process of a business getting bigger",
+     "audio": "b1-d242-w-expansion.mp3"
+    },
+    {
+     "word": "liquidity",
+     "mark": "liquidity",
+     "ipa": "/lɪˈkwɪdəti/",
+     "def": "how much ready money a business has",
+     "audio": "b1-d242-w-liquidity.mp3"
+    },
+    {
+     "word": "buffer",
+     "mark": "buffer",
+     "ipa": "/ˈbʌfə(r)/",
+     "def": "something that protects you from a shock",
+     "audio": "b1-d242-w-buffer.mp3"
+    },
+    {
+     "word": "overheads",
+     "mark": "overheads",
+     "ipa": "/ˈəʊvəhedz/",
+     "def": "the regular costs of running a business",
+     "audio": "b1-d242-w-overheads.mp3"
+    },
+    {
+     "word": "capacity",
+     "mark": "capacity",
+     "ipa": "/kəˈpæsəti/",
+     "def": "how much a business can produce",
+     "audio": "b1-d242-w-capacity.mp3"
+    },
+    {
+     "word": "strain",
+     "mark": "strain",
+     "ipa": "/streɪn/",
+     "def": "pressure that makes people or things weak",
+     "audio": "b1-d242-w-strain.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much bigger was the order?",
+     "options": [
+      "Twice",
+      "Ten times",
+      "Three times the usual volume",
+      "The same"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "When did the customer pay?",
+     "options": [
+      "In the first month",
+      "In the second month",
+      "Immediately",
+      "At the end of the year"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was the capacity of the workshop?",
+     "options": [
+      "Two hundred units a day",
+      "Six hundred",
+      "Two thousand",
+      "Twenty"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was rejected in June?",
+     "options": [
+      "The contract",
+      "A worker",
+      "The loan",
+      "A batch"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what are \"overheads\"?",
+     "options": [
+      "Extra profits",
+      "Late payments",
+      "The regular costs of running a business",
+      "Night shifts"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 301
+  },
+  {
+   "id": "b1-d243",
+   "day": 243,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Day the Rent Went Up",
+   "titleAr": "يوم ما الإيجار زاد",
+   "canDo": "تتعامل مع زيادة الإيجار.",
+   "audio": "b1-d243-story.mp3",
+   "passage": "The letter came in June and said the rent would go up by forty percent in September, and the shop had been in the same hands for nine years.\n\nMy first reaction was anger, which is expensive and useless. My second was arithmetic. The new rent was above the *benchmark* for that street, but not wildly, and the *footfall* on our corner was better than anywhere else within two streets. So the question was not \"is it fair?\" It was \"can we carry it, and if not, what do we ask for?\"\n\nI asked for a meeting and I did not argue about the number. I asked three questions. How long is the new term? What happens if I *relocate* in the middle of it? And is there any *concession* if I pay a year in advance?\n\nThe answers were useful. The landlord wanted a long *term* more than he wanted the money this year, because he had a *vacancy* upstairs and a bank that was asking questions. So we agreed: thirty percent instead of forty, a four-year term, and two months free at the start of next year while we did the front of the shop.\n\nI did an appraisal of what the shop would be worth in another street, so that I could walk into the meeting knowing my own alternative. I did not want to move. But a man who has not looked at his alternative is not *renegotiating*. He is begging, and landlords can hear the difference from the other side of the city. I keep the letter. It is a good letter to keep, because it reminds me that the first number in a negotiation is almost never the last number, and that anger is a very expensive way to start a conversation. The shop is still there. The rent is higher. The landlord and I greet each other on the stairs, and neither of us mentions June, which is how business is done in a building where both sides have to keep living.",
+   "vocab": [
+    {
+     "word": "benchmark",
+     "mark": "benchmark",
+     "ipa": "/ˈbentʃmɑːk/",
+     "def": "a standard used for comparison",
+     "audio": "b1-d243-w-benchmark.mp3"
+    },
+    {
+     "word": "footfall",
+     "mark": "footfall",
+     "ipa": "/ˈfʊtfɔːl/",
+     "def": "the number of people who pass a shop",
+     "audio": "b1-d243-w-footfall.mp3"
+    },
+    {
+     "word": "relocate",
+     "mark": "relocate",
+     "ipa": "/ˌriːləʊˈkeɪt/",
+     "def": "to move a business to another place",
+     "audio": "b1-d243-w-relocate.mp3"
+    },
+    {
+     "word": "concession",
+     "mark": "concession",
+     "ipa": "/kənˈseʃn/",
+     "def": "something given up to reach agreement",
+     "audio": "b1-d243-w-concession.mp3"
+    },
+    {
+     "word": "term",
+     "mark": "term",
+     "ipa": "/tɜːm/",
+     "def": "the length of an agreement",
+     "audio": "b1-d243-w-term.mp3"
+    },
+    {
+     "word": "vacancy",
+     "mark": "vacancy",
+     "ipa": "/ˈveɪkənsi/",
+     "def": "a place that is empty and available",
+     "audio": "b1-d243-w-vacancy.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much did the rent go up by?",
+     "options": [
+      "Thirty percent",
+      "Ten percent",
+      "Four percent",
+      "Forty percent"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did they finally agree?",
+     "options": [
+      "Forty percent",
+      "No increase",
+      "Thirty percent and a four-year term",
+      "A two-year term"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the landlord want most?",
+     "options": [
+      "The money this year",
+      "A long term",
+      "To sell the building",
+      "A new tenant"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did the writer do an appraisal?",
+     "options": [
+      "To know his alternative before the meeting",
+      "To sell the shop",
+      "To value the stock",
+      "The bank asked him"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is \"footfall\"?",
+     "options": [
+      "The rent per metre",
+      "The size of a shop",
+      "A kind of contract",
+      "The number of people passing a shop"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 340
+  },
+  {
+   "id": "b1-d244",
+   "day": 244,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "Closing Time",
+   "titleAr": "ساعة القفل",
+   "canDo": "تتكلم عن ساعة القفل وضغط الشغل.",
+   "audio": "b1-d244-story.mp3",
+   "passage": "Closing time is eight o'clock, and the last customer leaves at eight twenty, and the shop is *tidy* at nine, and I am home at half past nine, and that last hour is the hardest hour of the day.\n\nIt is not the work. The work is small: *lock up*, count the money, write the day in the book, wipe the tables. It is the *tiredness*, which arrives exactly when the door closes, as if somebody had switched it on.\n\nThe staff have a *last-minute* routine that I have watched for years and never organised. One of them sweeps while another counts, one puts the chairs up, one takes the rubbish out. Nobody gives an instruction. It is a dance with no music, and when a new person joins, they learn it in a week without being taught.\n\n*Endurance* at that hour is a strange thing. I have worked a *shutdown* twice, when we closed for a week to change the floor, and the last night of that week was easier than a normal Tuesday, because there was an end in sight.\n\nWhat I have learned is to leave one thing for the morning. One small task, waiting on the counter, so that the day does not feel like a wall I have to climb again from the bottom. I do not know if it is psychology or superstition. I know that I sleep better, and that the shop opens better, and that a business is not only open hours and closed hours. It is also the twenty minutes between them. The last twenty minutes are mine. The shop is closed, the street is quiet, and there is one small thing on the counter waiting for tomorrow, and I look at it and then I turn off the light.",
+   "vocab": [
+    {
+     "word": "tidy",
+     "mark": "tidy",
+     "ipa": "/ˈtaɪdi/",
+     "def": "neat and in the right places",
+     "audio": "b1-d244-w-tidy.mp3"
+    },
+    {
+     "word": "lock up",
+     "mark": "lock up",
+     "ipa": "/ˌlɒk ˈʌp/",
+     "def": "to close a building and lock the doors",
+     "audio": "b1-d244-w-lock-up.mp3"
+    },
+    {
+     "word": "tiredness",
+     "mark": "tiredness",
+     "ipa": "/ˈtaɪədnəs/",
+     "def": "the state of being tired",
+     "audio": "b1-d244-w-tiredness.mp3"
+    },
+    {
+     "word": "last-minute",
+     "mark": "last-minute",
+     "ipa": "/ˌlɑːst ˈmɪnɪt/",
+     "def": "done at the very end, in a hurry",
+     "audio": "b1-d244-w-last-minute.mp3"
+    },
+    {
+     "word": "endurance",
+     "mark": "Endurance",
+     "ipa": "/ɪnˈdjʊərəns/",
+     "def": "the ability to keep going when tired",
+     "audio": "b1-d244-w-endurance.mp3"
+    },
+    {
+     "word": "shutdown",
+     "mark": "shutdown",
+     "ipa": "/ˈʃʌtdaʊn/",
+     "def": "a time when a business stops working completely",
+     "audio": "b1-d244-w-shutdown.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What time is closing?",
+     "options": [
+      "Eight",
+      "Nine",
+      "Eight twenty",
+      "Ten"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "When does the last customer leave?",
+     "options": [
+      "Eight",
+      "Nine",
+      "Half past nine",
+      "Eight twenty"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What arrives when the door closes?",
+     "options": [
+      "Hunger",
+      "The staff",
+      "Tiredness",
+      "Customers"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does he leave for the morning?",
+     "options": [
+      "The money",
+      "One small task",
+      "The rubbish",
+      "The chairs"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"endurance\" mean?",
+     "options": [
+      "The ability to keep going when tired",
+      "The last hour of work",
+      "A kind of routine",
+      "Closing a shop"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 300
+  },
+  {
+   "id": "b1-d245",
+   "day": 245,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Supplier Who Disappeared",
+   "titleAr": "المورّد اللي اختفى",
+   "canDo": "تحكي مشكلة مع مورّد وتفهم شروط العقد.",
+   "audio": "b1-d245-story.mp3",
+   "passage": "We paid thirty thousand pounds in *advance* to a supplier in March, and in April the telephone number was dead, and in May the office was empty.\n\nI had done what everybody does: I checked that the company existed, I met a man in a café, and I trusted a paper that had a stamp on it. What I had not done was read the *terms* on the back, which said that advance payments are at the buyer's risk and that the seller's *liability* is limited to the value of the goods delivered.\n\nThat sentence is not unusual. It is in almost every contract. It means: if we take your money and disappear, that is your problem.\n\nWe had two options. We could register a *claim* in the *bankruptcy* file and wait two years for eleven percent, or we could go and find the man. My partner found him, in another city, running the same business with a different name, and he did not run: he sat down and said, \"I have no money, but I have stock.\"\n\nWe took the stock, which was worth perhaps eighteen thousand, and we took his *default* as a lesson worth twelve thousand pounds. Since then we pay in stages: a third at order, a third at delivery, a third after thirty days. Every supplier complains. Nobody has disappeared since. And when one of them asks why, I tell them the story, and most of them stop complaining, because everybody in this market has a story like it. The man still works in that city. I see him sometimes at a trade fair. We nod. I do not shake his hand, and he does not offer it, and both of us understand that the nodding is the whole of the relationship now. Twelve thousand pounds is a lot to pay for one sentence on the back of a paper, and it is the cheapest education I have ever had, and I would not recommend it to anybody.",
+   "vocab": [
+    {
+     "word": "advance",
+     "mark": "advance",
+     "ipa": "/ədˈvɑːns/",
+     "def": "paid before the goods arrive",
+     "audio": "b1-d245-w-advance.mp3"
+    },
+    {
+     "word": "terms",
+     "mark": "terms",
+     "ipa": "/tɜːmz/",
+     "def": "the conditions written in an agreement",
+     "audio": "b1-d245-w-terms.mp3"
+    },
+    {
+     "word": "liability",
+     "mark": "liability",
+     "ipa": "/ˌlaɪəˈbɪləti/",
+     "def": "legal responsibility for a loss",
+     "audio": "b1-d245-w-liability.mp3"
+    },
+    {
+     "word": "claim",
+     "mark": "claim",
+     "ipa": "/kleɪm/",
+     "def": "an official request for money you are owed",
+     "audio": "b1-d245-w-claim.mp3"
+    },
+    {
+     "word": "bankruptcy",
+     "mark": "bankruptcy",
+     "ipa": "/ˈbæŋkrʌptsi/",
+     "def": "the legal state of a business with no money left",
+     "audio": "b1-d245-w-bankruptcy.mp3"
+    },
+    {
+     "word": "default",
+     "mark": "default",
+     "ipa": "/dɪˈfɔːlt/",
+     "def": "failing to do what an agreement says",
+     "audio": "b1-d245-w-default.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much did they pay in advance?",
+     "options": [
+      "Three thousand",
+      "Thirty thousand",
+      "Eighteen thousand",
+      "Twelve thousand"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When was the office empty?",
+     "options": [
+      "In May",
+      "In March",
+      "In April",
+      "In June"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the terms on the back say?",
+     "options": [
+      "The seller pays everything",
+      "The buyer can cancel",
+      "There is a guarantee",
+      "Advance payments are at the buyer's risk"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did they take instead of money?",
+     "options": [
+      "A cheque",
+      "A car",
+      "Stock",
+      "Nothing"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what is \"bankruptcy\"?",
+     "options": [
+      "A late payment",
+      "The legal state of a business with no money",
+      "A kind of contract",
+      "An advance payment"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 333
   }
  ]
 }
