@@ -9073,7 +9073,7 @@
    "titleAr": "أول بيعة ليا",
    "canDo": "تحكي أول بيعة عملتها.",
    "audio": "a1-d74-story-us.mp3",
-   "passage": "My first sale was a *stall* of mint and basil outside the market. I was nineteen, and I was very *nervous*.\n\nA woman came and asked, \"How much?\"\n\n\"Five pounds,\" I said. Too fast. She looked at me and walked away.\n\nMy mother, who was watching from the door, said, \"You must let them look first. Then you say the price.\"\n\nThe next woman took a bunch of mint and smelled it. \"Three,\" she said.\n\n\"Four,\" I said. \"It is fresh this morning.\"\n\nWe made a *bargain* at four. She gave me four pounds from her *wallet*, and I put them in my pocket.\n\nIt was only four pounds, and my hands were cold. But I remember it better than any money I made later. My mother gave me a *handshake* like two men in a shop, and I felt tall.",
+   "passage": "My first sale was a *stall* of mint and basil outside the market. I was nineteen, and I was very *nervous*.\n\nA woman came and asked, \"How much?\"\n\n\"Five pounds,\" I said. Too fast. She looked at me and walked away.\n\nMy mother, who was watching from the door, said, \"You must let them look first. Then you say the price.\"\n\nThe next woman took a bunch of mint and smelled it. \"Three,\" she said.\n\n\"Four,\" I said. \"It is fresh this morning.\"\n\nWe made a *bargain* at four. She gave me four pounds in *coins* from her *wallet*, and I put them in my pocket.\n\nIt was only four pounds, and my hands were cold. But I remember it better than any money I made later. My mother gave me a *handshake* like two men in a shop, and I felt tall.",
    "vocab": [
     {
      "word": "stall",
@@ -9105,7 +9105,7 @@
     },
     {
      "word": "coins",
-     "mark": "coin",
+     "mark": "coins",
      "ipa": "/kɔɪnz/",
      "def": "money made of metal",
      "audio": "a1-d74-w-coins-us.mp3"
@@ -10723,7 +10723,7 @@
    "titleAr": "الست اللي بتبيع الدهب",
    "canDo": "تتكلم عن الدهب كحاجة بتتحفظ فيها الفلوس.",
    "audio": "a1-d89-story-us.mp3",
-   "passage": "When my mother needs money, she does not go to the bank first. She goes to the *jeweller* on the main road.\n\nShe puts a *bracelet* on the small glass table. He looks at it through a glass, puts it on a small scale, and says, \"Eight grams. Today the *gold* is 3,200 a gram. I give you 24,000.\"\n\n\"And if I come back in two months?\"\n\n\"You buy it back at the price of that day. If the gold goes up, you pay more. If it goes down, you pay less.\"\n\nShe thinks about the money in the box at home, which buys a little less every year, and about the bracelet, which does not. Gold does not go bad. You cannot *melt* it by mistake. It does not care about the *news*.\n\nShe sells it. \"This is not a *pure* business,\" she says. \"But it is a safe one: gold is always worth something.\"",
+   "passage": "When my mother needs money, she does not go to the bank first. She goes to the *jeweller* on the main road.\n\nShe puts a *bracelet* on the small glass table. He looks at it through a glass, puts it on a small scale, and says, \"Eight grams. Today the *gold* is 3,200 a gram. I give you 24,000.\"\n\n\"And if I come back in two months?\"\n\n\"You buy it back at the price of that day. If the gold goes up, you pay more. If it goes down, you pay less.\"\n\nShe thinks about the *value* of the money in the box at home, which buys a little less every year, and about the bracelet, which does not. Gold does not go bad. You cannot *melt* it by mistake. It does not care about the *news*.\n\nShe sells it. \"This is not a *pure* business,\" she says. \"But it is a safe one: gold is always worth something.\"",
    "vocab": [
     {
      "word": "jeweller",
@@ -15051,7 +15051,7 @@
      "audio": "a2-d131-w-seal-us.mp3"
     },
     {
-     "word": "refuse",
+     "word": "refusal",
      "mark": "refusal",
      "ipa": "/rɪˈfjuːz/",
      "def": "to say no to something",
@@ -16222,7 +16222,7 @@
    "title": "Learning to Ask for Directions",
    "titleAr": "اتعلمت أسأل عن الطريق",
    "canDo": "تسأل عن الاتجاهات من غير ما تتوه.",
-   "audio": "a2-d142-story.mp3",
+   "audio": "a2-d142-story-us.mp3",
    "passage": "In my first month I did not ask anybody for directions. I used my phone, and when my phone was wrong I walked for an hour and told nobody.\n\nThat changed because of a *roundabout*. I stood at it for ten minutes with three roads and no idea, and a man with a newspaper saw me and said, \"Where?\"\n\nHe pointed *past* the bank, said \"the *avenue* after the *crossroads*, then ask again,\" and walked on. I followed his hand and found it in four minutes.\n\nNow I ask everybody. Taxi drivers, shopkeepers, the boys at the corner. I have learned the words that matter: \"*further* down\", \"behind the mosque\", \"the second turn\". I have learned that a man pointing with his whole arm covers more ground than his finger, and that *nearby* is a word about direction, not distance.\n\nMy wife says I ask too much and people think I am lost. I am not lost. I am collecting the city, one question at a time, and the city answers better than the phone. A phone knows the street. A man knows the corner where the street begins.",
    "vocab": [
     {
@@ -16230,42 +16230,42 @@
      "mark": "roundabout",
      "ipa": "/ˈraʊndəbaʊt/",
      "def": "a round place where several roads meet",
-     "audio": "a2-d142-w-roundabout.mp3"
+     "audio": "a2-d142-w-roundabout-us.mp3"
     },
     {
      "word": "past",
      "mark": "past",
      "ipa": "/pɑːst/",
      "def": "beyond something, after it",
-     "audio": "a2-d142-w-past.mp3"
+     "audio": "a2-d142-w-past-us.mp3"
     },
     {
      "word": "avenue",
      "mark": "avenue",
      "ipa": "/ˈævənjuː/",
      "def": "a wide street in a city",
-     "audio": "a2-d142-w-avenue.mp3"
+     "audio": "a2-d142-w-avenue-us.mp3"
     },
     {
      "word": "crossroads",
      "mark": "crossroads",
      "ipa": "/ˈkrɒsrəʊdz/",
      "def": "the place where two roads cross",
-     "audio": "a2-d142-w-crossroads.mp3"
+     "audio": "a2-d142-w-crossroads-us.mp3"
     },
     {
      "word": "further",
      "mark": "further",
      "ipa": "/ˈfɜːðə(r)/",
      "def": "at a greater distance",
-     "audio": "a2-d142-w-further.mp3"
+     "audio": "a2-d142-w-further-us.mp3"
     },
     {
      "word": "nearby",
      "mark": "nearby",
      "ipa": "/ˌnɪəˈbaɪ/",
      "def": "close to here",
-     "audio": "a2-d142-w-nearby.mp3"
+     "audio": "a2-d142-w-nearby-us.mp3"
     }
    ],
    "quiz": [
@@ -17102,7 +17102,7 @@
    "title": "The Landlord's List",
    "titleAr": "قايمة صاحب الشقة",
    "canDo": "تقرا شروط الإيجار وتسأل عن حاجة مش فاهمها.",
-   "audio": "a2-d150-story.mp3",
+   "audio": "a2-d150-story-us.mp3",
    "passage": "When I left the old flat, the landlord came with a paper and a pen, and we walked from room to room like two men looking at a crime.\n\nHe had a list of *conditions*: the *walls*, the doors, the windows, the kitchen. Next to each one there was a line for a number.\n\n\"This mark on the wall,\" he said. \"We deduct fifty.\"\n\n\"That was there before. I have a photograph.\"\n\nHe looked at the photograph and wrote nothing. Then he found a *damage* on the door that I had not seen, and I said, \"Show me the *clause* about normal use.\"\n\nHe read it. He read it twice. Then he said, \"Fine. No money for the door.\"\n\nAt the end he had to *hand back* the *deposit* minus eighty pounds for cleaning, which was fair and which I paid without an argument. I *inspected* the flat myself before I left, and I took eleven photographs, and I learned that a blank line on a paper is not a small thing. It is a door somebody left open, and I will read every line twice from now on.",
    "vocab": [
     {
@@ -17110,42 +17110,42 @@
      "mark": "conditions",
      "ipa": "/kənˈdɪʃnz/",
      "def": "the things written in an agreement that must be true",
-     "audio": "a2-d150-w-conditions.mp3"
+     "audio": "a2-d150-w-conditions-us.mp3"
     },
     {
      "word": "walls",
      "mark": "walls",
      "ipa": "/wɔːlz/",
      "def": "the sides of a room",
-     "audio": "a2-d150-w-walls.mp3"
+     "audio": "a2-d150-w-walls-us.mp3"
     },
     {
      "word": "damage",
      "mark": "damage",
      "ipa": "/ˈdæmɪdʒ/",
      "def": "harm done to something",
-     "audio": "a2-d150-w-damage.mp3"
+     "audio": "a2-d150-w-damage-us.mp3"
     },
     {
      "word": "clause",
      "mark": "clause",
      "ipa": "/klɔːz/",
      "def": "one part of a written agreement",
-     "audio": "a2-d150-w-clause.mp3"
+     "audio": "a2-d150-w-clause-us.mp3"
     },
     {
      "word": "hand back",
      "mark": "hand back",
      "ipa": "/ˌhænd ˈbæk/",
      "def": "to give something back to its owner",
-     "audio": "a2-d150-w-hand-back.mp3"
+     "audio": "a2-d150-w-hand-back-us.mp3"
     },
     {
      "word": "inspected",
      "mark": "inspected",
      "ipa": "/ɪnˈspektɪd/",
      "def": "looked at something carefully to check it",
-     "audio": "a2-d150-w-inspected.mp3"
+     "audio": "a2-d150-w-inspected-us.mp3"
     }
    ],
    "quiz": [
@@ -18422,7 +18422,7 @@
    "title": "A Small Loan and a Big Idea",
    "titleAr": "سلفة صغيرة وفكرة كبيرة",
    "canDo": "تشرح فكرة مشروع صغير وتطلب تمويل.",
-   "audio": "a2-d162-story.mp3",
+   "audio": "a2-d162-story-us.mp3",
    "passage": "My cousin needed *capital* for a small idea: a machine that fills and seals bags of spices. Not a factory. One machine, one room, two workers.\n\nShe made a *pitch* of six pages. Page one: what the machine does. Page two: who buys. Page three: the numbers, including the *repayment* of the loan over two years. Page four: what happens if it fails. Page five and six: photographs of the machine and of the room.\n\nShe took it to three people. The first said no. The second said yes but wanted a *guarantee*, which she did not have. The third was an *investor* who asked one question: \"What is your *risk* if the machine breaks in the first month?\"\n\nShe said, \"I lose the room and the loan, and I go back to my job.\" He liked the answer, because it was honest, and he lent her the money.\n\nThe machine came in March. It broke in April, and she paid for the repair from her own *salary*, and then it worked for two years without one problem. Today she has three of them.",
    "vocab": [
     {
@@ -18430,42 +18430,42 @@
      "mark": "capital",
      "ipa": "/ˈkæpɪtl/",
      "def": "the money you need to start or grow a business",
-     "audio": "a2-d162-w-capital.mp3"
+     "audio": "a2-d162-w-capital-us.mp3"
     },
     {
      "word": "pitch",
      "mark": "pitch",
      "ipa": "/pɪtʃ/",
      "def": "a short talk to persuade someone to give money",
-     "audio": "a2-d162-w-pitch.mp3"
+     "audio": "a2-d162-w-pitch-us.mp3"
     },
     {
      "word": "repayment",
      "mark": "repayment",
      "ipa": "/rɪˈpeɪmənt/",
      "def": "the money you pay back over time",
-     "audio": "a2-d162-w-repayment.mp3"
+     "audio": "a2-d162-w-repayment-us.mp3"
     },
     {
      "word": "guarantee",
      "mark": "guarantee",
      "ipa": "/ˌɡærənˈtiː/",
      "def": "a promise to pay if something goes wrong",
-     "audio": "a2-d162-w-guarantee.mp3"
+     "audio": "a2-d162-w-guarantee-us.mp3"
     },
     {
      "word": "investor",
      "mark": "investor",
      "ipa": "/ɪnˈvestə(r)/",
      "def": "a person who puts money into a business",
-     "audio": "a2-d162-w-investor.mp3"
+     "audio": "a2-d162-w-investor-us.mp3"
     },
     {
      "word": "risk",
      "mark": "risk",
      "ipa": "/rɪsk/",
      "def": "the chance that something bad will happen",
-     "audio": "a2-d162-w-risk.mp3"
+     "audio": "a2-d162-w-risk-us.mp3"
     }
    ],
    "quiz": [
@@ -18752,7 +18752,7 @@
    "title": "The Second Branch",
    "titleAr": "الفرع التاني",
    "canDo": "تتكلم عن فرع جديد وخطته.",
-   "audio": "a2-d165-story.mp3",
+   "audio": "a2-d165-story-us.mp3",
    "passage": "The new *outlet* opens in March, and we have been planning it since August. It is not a big shop. It is a small *site* near the school, twelve square metres, and we will *renovate* it in six weeks.\n\nThe *target* is simple: mothers at two o'clock, when the children come out. That is why we chose the *location*, and it is why the shop will open at one thirty and close at five, which is strange for a shop and normal for this street.\n\nOur *forecast* is modest: 60 percent of the first shop's sales in the first year. If we are wrong, we close it in twelve months and lose the renovation money, which is 40,000 pounds, not the end of the world.\n\nMy partner wants to *supervise* it himself. I said no, and we argued for two days. He is the best seller we have and I cannot lose him from the first shop. So we will train a young man for two months, and my partner will visit on Saturdays, and we will see.\n\nA second shop is not a bigger shop. It is a second set of problems. We have made a list of the things we will not do: no second shop before the first one has a manager who is not me.",
    "vocab": [
     {
@@ -18760,42 +18760,42 @@
      "mark": "outlet",
      "ipa": "/ˈaʊtlet/",
      "def": "a shop that belongs to a business",
-     "audio": "a2-d165-w-outlet.mp3"
+     "audio": "a2-d165-w-outlet-us.mp3"
     },
     {
      "word": "site",
      "mark": "site",
      "ipa": "/saɪt/",
      "def": "the place where a building or shop is",
-     "audio": "a2-d165-w-site.mp3"
+     "audio": "a2-d165-w-site-us.mp3"
     },
     {
      "word": "renovate",
      "mark": "renovate",
      "ipa": "/ˈrenəveɪt/",
      "def": "to repair and improve an old place",
-     "audio": "a2-d165-w-renovate.mp3"
+     "audio": "a2-d165-w-renovate-us.mp3"
     },
     {
      "word": "target",
      "mark": "target",
      "ipa": "/ˈtɑːɡɪt/",
      "def": "the result you are trying to reach",
-     "audio": "a2-d165-w-target.mp3"
+     "audio": "a2-d165-w-target-us.mp3"
     },
     {
      "word": "forecast",
      "mark": "forecast",
      "ipa": "/ˈfɔːkɑːst/",
      "def": "a guess about future numbers",
-     "audio": "a2-d165-w-forecast.mp3"
+     "audio": "a2-d165-w-forecast-us.mp3"
     },
     {
      "word": "supervise",
      "mark": "supervise",
      "ipa": "/ˈsuːpəvaɪz/",
      "def": "to watch and check people's work",
-     "audio": "a2-d165-w-supervise.mp3"
+     "audio": "a2-d165-w-supervise-us.mp3"
     }
    ],
    "quiz": [
@@ -18972,7 +18972,7 @@
    "title": "A Customer Who Paid Late",
    "titleAr": "زبون دفع متأخر",
    "canDo": "تطلب فلوس متأخرة بلطف.",
-   "audio": "a2-d167-story.mp3",
+   "audio": "a2-d167-story-us.mp3",
    "passage": "He owed us 3,200 pounds for six weeks, and he was a good customer, which made it worse.\n\nI did not want to be *gentle* about it. I wanted to be clear. So I wrote one short message: \"The *outstanding* amount is 3,200. Can you pay a *partial* amount this week? I need to pay my own supplier on Sunday.\"\n\nHe answered in one minute: \"I can do 2,000 on Thursday and the rest next week.\"\n\nI said yes and asked him to *remind* me if I forgot to send the receipt. He laughed, and the money came on Thursday.\n\nThe lesson is not about money. It is about giving a man a way to say yes without losing his face. If I had sent a paper with a *deadline* and a *legal* word, he would have found a reason to wait another month, and I would have lost a customer and 3,200 pounds.\n\nI *assure* you that a polite message is not weakness. It is arithmetic. You want the money, not the argument. I have the message on my phone still, and I read it before I write to anybody who owes me money.",
    "vocab": [
     {
@@ -18980,42 +18980,42 @@
      "mark": "gentle",
      "ipa": "/ˈdʒentl/",
      "def": "kind and soft, not hard",
-     "audio": "a2-d167-w-gentle.mp3"
+     "audio": "a2-d167-w-gentle-us.mp3"
     },
     {
      "word": "clear",
      "mark": "clear",
      "ipa": "/klɪə(r)/",
      "def": "easy to understand, with no doubt",
-     "audio": "a2-d167-w-clear.mp3"
+     "audio": "a2-d167-w-clear-us.mp3"
     },
     {
      "word": "outstanding",
      "mark": "outstanding",
      "ipa": "/aʊtˈstændɪŋ/",
      "def": "still not paid",
-     "audio": "a2-d167-w-outstanding.mp3"
+     "audio": "a2-d167-w-outstanding-us.mp3"
     },
     {
      "word": "partial",
      "mark": "partial",
      "ipa": "/ˈpɑːʃl/",
      "def": "only a part, not the whole",
-     "audio": "a2-d167-w-partial.mp3"
+     "audio": "a2-d167-w-partial-us.mp3"
     },
     {
      "word": "remind",
      "mark": "remind",
      "ipa": "/rɪˈmaɪnd/",
      "def": "to make someone remember something",
-     "audio": "a2-d167-w-remind.mp3"
+     "audio": "a2-d167-w-remind-us.mp3"
     },
     {
      "word": "assure",
      "mark": "assure",
      "ipa": "/əˈʃʊə(r)/",
      "def": "to tell someone firmly that something is true",
-     "audio": "a2-d167-w-assure.mp3"
+     "audio": "a2-d167-w-assure-us.mp3"
     }
    ],
    "quiz": [
@@ -19192,7 +19192,7 @@
    "title": "The Price of a Kilo of Meat",
    "titleAr": "سعر كيلو اللحمة",
    "canDo": "تسأل وتجاوب عن أسعار اللحمة والخضار.",
-   "audio": "a2-d169-story.mp3",
+   "audio": "a2-d169-story-us.mp3",
    "passage": "The *butcher* raised the price of *meat* by twenty pounds in one week, and my mother stopped buying it on the same day.\n\n\"Why?\" I asked him.\n\n\"The animal is dearer,\" he said. \"And the *fat* is less this year, so I must cut more away, and what I cut I cannot sell.\"\n\nHe showed me a *bone* on the table and said, \"People want meat with no bone and no fat. But the animal is bone and fat and meat. If I sell only the good part, the rest stays with me.\"\n\nMy mother bought *chicken* instead, which was cheaper, and made a soup with the bones, and told me that her mother did the same in 1992.\n\n\"The price is not the problem,\" she said. \"The problem is that we forget how to cook the cheap parts. Your generation buys the expensive piece and leaves the flavour in the shop.\"\n\nShe is right. The soup was better than the meat. That night I understood that the price of meat is also the price of knowing how to cook. Cheap food is not a shame. It is a skill.",
    "vocab": [
     {
@@ -19200,42 +19200,42 @@
      "mark": "butcher",
      "ipa": "/ˈbʊtʃə(r)/",
      "def": "the person who cuts and sells meat",
-     "audio": "a2-d169-w-butcher.mp3"
+     "audio": "a2-d169-w-butcher-us.mp3"
     },
     {
      "word": "meat",
      "mark": "meat",
      "ipa": "/miːt/",
      "def": "the flesh of an animal used as food",
-     "audio": "a2-d169-w-meat.mp3"
+     "audio": "a2-d169-w-meat-us.mp3"
     },
     {
      "word": "fat",
      "mark": "fat",
      "ipa": "/fæt/",
      "def": "the soft white part of meat",
-     "audio": "a2-d169-w-fat.mp3"
+     "audio": "a2-d169-w-fat-us.mp3"
     },
     {
      "word": "bone",
      "mark": "bone",
      "ipa": "/bəʊn/",
      "def": "the hard white part inside an animal",
-     "audio": "a2-d169-w-bone.mp3"
+     "audio": "a2-d169-w-bone-us.mp3"
     },
     {
      "word": "chicken",
      "mark": "chicken",
      "ipa": "/ˈtʃɪkɪn/",
      "def": "the bird people keep for eggs and meat",
-     "audio": "a2-d169-w-chicken.mp3"
+     "audio": "a2-d169-w-chicken-us.mp3"
     },
     {
      "word": "flavour",
      "mark": "flavour",
      "ipa": "/ˈfleɪvə(r)/",
      "def": "the taste of food",
-     "audio": "a2-d169-w-flavour.mp3"
+     "audio": "a2-d169-w-flavour-us.mp3"
     }
    ],
    "quiz": [
@@ -19302,7 +19302,7 @@
    "title": "Why the Pound Fell",
    "titleAr": "ليه الجنيه وقع",
    "canDo": "تشرح ليه العملة بتنزل بجمل بسيطة.",
-   "audio": "a2-d170-story.mp3",
+   "audio": "a2-d170-story-us.mp3",
    "passage": "My neighbour asked me why the *pound* fell, and I gave him the simple answer: because we buy more than we sell.\n\nWhen a country *imports* more than it sends out, it needs *dollar* to pay for the goods. Everybody wants dollars at the same time, so the dollar becomes expensive, and the pound becomes cheap. That is the whole story.\n\n\"And the *fall* is bad?\" he said.\n\n\"For you, yes, because the bread has wheat from outside. For a *tourist*, no, because his money buys more here than last year.\"\n\nHe thought about it and said, \"So somebody wins.\"\n\n\"Always,\" I said. \"The problem is that the winner and the loser are not in the same street.\"\n\nThe *currency* is not a number in the news. It is the price of everything in the shop, and it is the reason my sister stopped buying the imported medicine and asked the pharmacist for the local one. The news said 8 percent. Her kitchen said 20. My neighbour went home and wrote the numbers on a paper, and the next day he bought the local flour.",
    "vocab": [
     {
@@ -19310,42 +19310,42 @@
      "mark": "pound",
      "ipa": "/paʊnd/",
      "def": "the money of Egypt and some other countries",
-     "audio": "a2-d170-w-pound.mp3"
+     "audio": "a2-d170-w-pound-us.mp3"
     },
     {
      "word": "import",
      "mark": "imports",
      "ipa": "/ɪmˈpɔːt/",
      "def": "to buy goods from another country",
-     "audio": "a2-d170-w-import.mp3"
+     "audio": "a2-d170-w-import-us.mp3"
     },
     {
      "word": "dollar",
      "mark": "dollar",
      "ipa": "/ˈdɒlə(r)/",
      "def": "the money of the United States",
-     "audio": "a2-d170-w-dollar.mp3"
+     "audio": "a2-d170-w-dollar-us.mp3"
     },
     {
      "word": "fall",
      "mark": "fall",
      "ipa": "/fɔːl/",
      "def": "a drop in price or value",
-     "audio": "a2-d170-w-fall.mp3"
+     "audio": "a2-d170-w-fall-us.mp3"
     },
     {
      "word": "tourist",
      "mark": "tourist",
      "ipa": "/ˈtʊərɪst/",
      "def": "a person who visits a country on holiday",
-     "audio": "a2-d170-w-tourist.mp3"
+     "audio": "a2-d170-w-tourist-us.mp3"
     },
     {
      "word": "currency",
      "mark": "currency",
      "ipa": "/ˈkʌrənsi/",
      "def": "the money used in a country",
-     "audio": "a2-d170-w-currency.mp3"
+     "audio": "a2-d170-w-currency-us.mp3"
     }
    ],
    "quiz": [
@@ -19962,7 +19962,7 @@
    "title": "The Shop That Sells on Credit",
    "titleAr": "المحل اللي بيبيع بالآجل",
    "canDo": "تتكلم عن البيع بالتقسيط والآجل.",
-   "audio": "a2-d176-story.mp3",
+   "audio": "a2-d176-story-us.mp3",
    "passage": "The shop sells rice and oil to the whole street on credit, and the whole street is *owing* money to it. The owner writes every name in a book with *chalk* on a board by the door.\n\n\"I am not a bank,\" he says. \"But if I do not sell on credit, my *customer* buys from the man next door.\"\n\nHe has three rules. One: he *vouches* for nobody. If you want credit, you bring a person who knows you and will speak for you. Two: the *tally* is written the same day, in front of you. Three: if you pay late, he does not shout; he gives you *grace* for one month and then he stops the credit, quietly.\n\nIn twenty years he lost 4,000 pounds. He also kept a street of customers who pay him first, before the electricity and sometimes before the rent.\n\n\"Credit is not kindness,\" he says. \"Credit is a rope. It holds you and me together. If it is too long, we both fall.\" He has never once asked a court for money, and he has never once lost a friend to a debt.",
    "vocab": [
     {
@@ -19970,42 +19970,42 @@
      "mark": "owing",
      "ipa": "/ˈəʊɪŋ/",
      "def": "having not yet paid money you should pay",
-     "audio": "a2-d176-w-owing.mp3"
+     "audio": "a2-d176-w-owing-us.mp3"
     },
     {
      "word": "chalk",
      "mark": "chalk",
      "ipa": "/tʃɔːk/",
      "def": "the white stick you write with on a board",
-     "audio": "a2-d176-w-chalk.mp3"
+     "audio": "a2-d176-w-chalk-us.mp3"
     },
     {
      "word": "customer",
      "mark": "customer",
      "ipa": "/ˈbɒrəʊə(r)/",
      "def": "the person who takes money and must pay it back",
-     "audio": "a2-d176-w-borrower.mp3"
+     "audio": "a2-d176-w-borrower-us.mp3"
     },
     {
      "word": "vouches",
      "mark": "vouches",
      "ipa": "/ˈvaʊtʃɪz/",
      "def": "says that someone is honest and can be trusted",
-     "audio": "a2-d176-w-vouches.mp3"
+     "audio": "a2-d176-w-vouches-us.mp3"
     },
     {
      "word": "tally",
      "mark": "tally",
      "ipa": "/ˈtæli/",
      "def": "the record of what somebody owes",
-     "audio": "a2-d176-w-tally.mp3"
+     "audio": "a2-d176-w-tally-us.mp3"
     },
     {
      "word": "grace",
      "mark": "grace",
      "ipa": "/ɡreɪs/",
      "def": "extra time given before a payment is late",
-     "audio": "a2-d176-w-grace.mp3"
+     "audio": "a2-d176-w-grace-us.mp3"
     }
    ],
    "quiz": [
@@ -20072,7 +20072,7 @@
    "title": "Two Jobs, One Salary",
    "titleAr": "شغلانتين وراتب واحد",
    "canDo": "تتكلم عن حد شغال شغلانتين.",
-   "audio": "a2-d177-story.mp3",
+   "audio": "a2-d177-story-us.mp3",
    "passage": "Hany works in a bank from eight to four and drives a taxi from seven to midnight. He is *exhausted* and he is not poor, which is the strange part.\n\n\"Why?\" I asked him.\n\n\"The bank pays one *salary*,\" he said. \"The school of my daughter costs half of it. The flat costs a third. So I have a *commute* of four hours a day and a *freelance* job at night, and I sleep five hours.\"\n\nHe does not complain. He does something worse: he plans. He shows me a paper with a date on it: December 2027. \"The car is finished in 2027. Then I stop the taxi and sleep.\"\n\nHis wife says the *sacrifice* is not the money, it is the dinners he misses and the birthday he came to at eleven o'clock. His *support* comes from her, and from his mother, who cooks for the family three days a week.\n\n\"I am not a hero,\" he says. \"I am a *determined* man with a bad calendar.\" The paper is on the fridge, and the whole family looks at the date more than at the money.",
    "vocab": [
     {
@@ -20080,42 +20080,42 @@
      "mark": "exhausted",
      "ipa": "/ɪɡˈzɔːstɪd/",
      "def": "extremely tired",
-     "audio": "a2-d177-w-exhausted.mp3"
+     "audio": "a2-d177-w-exhausted-us.mp3"
     },
     {
      "word": "commute",
      "mark": "commute",
      "ipa": "/kəˈmjuːt/",
      "def": "the journey to and from work",
-     "audio": "a2-d177-w-commute.mp3"
+     "audio": "a2-d177-w-commute-us.mp3"
     },
     {
      "word": "freelance",
      "mark": "freelance",
      "ipa": "/ˈfriːlɑːns/",
      "def": "working for yourself, job by job",
-     "audio": "a2-d177-w-freelance.mp3"
+     "audio": "a2-d177-w-freelance-us.mp3"
     },
     {
      "word": "sacrifice",
      "mark": "sacrifice",
      "ipa": "/ˈsækrɪfaɪs/",
      "def": "giving up something good for something more important",
-     "audio": "a2-d177-w-sacrifice.mp3"
+     "audio": "a2-d177-w-sacrifice-us.mp3"
     },
     {
      "word": "support",
      "mark": "support",
      "ipa": "/səˈpɔːt/",
      "def": "help you give to another person",
-     "audio": "a2-d177-w-support.mp3"
+     "audio": "a2-d177-w-support-us.mp3"
     },
     {
      "word": "determined",
      "mark": "determined",
      "ipa": "/dɪˌtɜːmɪˈneɪʃn/",
      "def": "the strong will to keep going",
-     "audio": "a2-d177-w-determination.mp3"
+     "audio": "a2-d177-w-determination-us.mp3"
     }
    ],
    "quiz": [
@@ -20512,7 +20512,7 @@
    "title": "The Value of a Good Name",
    "titleAr": "قيمة الاسم الحلو",
    "canDo": "تشرح قيمة اسم المحل عند الناس.",
-   "audio": "a2-d181-story.mp3",
+   "audio": "a2-d181-story-us.mp3",
    "passage": "My uncle's shop has no sign and no advertisement, and people come from three streets away. The *name* is worth more than the paint.\n\nHe says a good name is built from small things. You do not sell old oil. You are *honest* about the weight, even when the customer cannot see the scale. You keep your *word* when the price goes up after you promised it.\n\nOnce a man came back with a bag of rice that had insects in it. It was not my uncle's rice; it was from another shop and the man had forgotten. My uncle gave him a new bag anyway, and said nothing, and the man told twenty people.\n\n\"That cost me forty pounds,\" he says. \"And it *recommended* me to half the neighbourhood.\"\n\nHe does not call it marketing. He calls it *honour*, which is an old word for something very practical: when people *refer* you to their family, you do not need a sign. You need only to be the same man every day, for twenty years, in front of everybody. He says a shop is a name, and a name is a thing you carry, not a thing you paint on a wall.",
    "vocab": [
     {
@@ -20520,42 +20520,42 @@
      "mark": "name",
      "ipa": "/neɪm/",
      "def": "the word people know a shop or person by",
-     "audio": "a2-d181-w-name.mp3"
+     "audio": "a2-d181-w-name-us.mp3"
     },
     {
      "word": "honest",
      "mark": "honest",
      "ipa": "/ˈɒnɪst/",
      "def": "telling the truth, not cheating",
-     "audio": "a2-d181-w-honest.mp3"
+     "audio": "a2-d181-w-honest-us.mp3"
     },
     {
      "word": "word",
      "mark": "word",
      "ipa": "/wɜːd/",
      "def": "a promise you have given",
-     "audio": "a2-d181-w-word.mp3"
+     "audio": "a2-d181-w-word-us.mp3"
     },
     {
      "word": "recommend",
      "mark": "recommended",
      "ipa": "/ˌrekəˈmend/",
      "def": "to tell someone that a place or person is good",
-     "audio": "a2-d181-w-recommend.mp3"
+     "audio": "a2-d181-w-recommend-us.mp3"
     },
     {
      "word": "honour",
      "mark": "honour",
      "ipa": "/ˈɒnə(r)/",
      "def": "the quality of doing what is right",
-     "audio": "a2-d181-w-honour.mp3"
+     "audio": "a2-d181-w-honour-us.mp3"
     },
     {
      "word": "refer",
      "mark": "refer",
      "ipa": "/rɪˈfɜː(r)/",
      "def": "to send someone to another person for help",
-     "audio": "a2-d181-w-refer.mp3"
+     "audio": "a2-d181-w-refer-us.mp3"
     }
    ],
    "quiz": [
@@ -22421,7 +22421,7 @@
      "audio": "b1-d198-w-recall.mp3"
     },
     {
-     "word": "faces",
+     "word": "face",
      "mark": "face",
      "ipa": "/ˈfeɪsɪz/",
      "def": "the front parts of people's heads",
@@ -38223,7 +38223,7 @@
    "titleAr": "تدير ناس عرفوك وانت صغير",
    "canDo": "تدير ناس عرفوك وانت صغير.",
    "audio": "b2-d301-story.mp3",
-   "passage": "The hardest promotion I ever had was in my uncle's workshop, where I became the manager of men who had taught me how to hold a tool.\n\n*Authority* in that room was not given to me by the title. It was *negotiated*, slowly, and I got it wrong for the first three months. I gave instructions in the voice I had heard other managers use, and the men listened politely and did something slightly different, and the slightly different thing was always better, and this went on until I understood what was happening.\n\nThey were not resisting. They were testing whether the boy they remembered was going to be a fool about it. There is a *seniority* in a workshop that has nothing to do with rank and everything to do with the number of years you have been in the cold at six in the morning. I had four years. The oldest man had twenty-nine.\n\nWhat worked, in the end, was *deference* in one direction and decisions in the other. I asked his opinion in front of everybody and then I made the decision myself and I owned it. He did not want my job. He wanted to know that I knew what I did not know, and once that was established, he defended my decisions to the others more fiercely than I ever could.\n\n*Favouritism* was the trap, and I fell into it once. I gave an easy job to a man I liked, and the room went quiet in a particular way, and nothing was said, and the *fairness* of the place was damaged for about a month. In a workshop of nine people, fairness is not an abstraction. It is who gets the job that keeps you indoors in January.\n\nThe first difficult conversation I had to have was with a man of fifty who had been slow for a year and who everybody liked. I delayed it for six weeks, and in those six weeks the others watched me not doing it, and the watching cost me more than the conversation did. When I finally did it, he was not surprised. He had known for a year. He said, in a flat voice, that he had been waiting for somebody to say it, and I understood that the silence I thought was kindness had been a small cruelty, and that he had been carrying it alone.\n\nrespect in that building was a currency that could be spent, and I spent some of it in my first year and it took two years to earn back. Nobody tells you this when you take a management course. The course is about targets and reporting lines, and the workshop is about whether the men will tell you that the machine is making a strange noise, and they will only tell you that if they think you are worth telling.",
+   "passage": "The hardest promotion I ever had was in my uncle's workshop, where I became the manager of men who had taught me how to hold a tool.\n\n*Authority* in that room was not given to me by the title. It was *negotiated*, slowly, and I got it wrong for the first three months. I gave instructions in the voice I had heard other managers use, and the men listened politely and did something slightly different, and the slightly different thing was always better, and this went on until I understood what was happening.\n\nThey were not resisting. They were testing whether the boy they remembered was going to be a fool about it. There is a *seniority* in a workshop that has nothing to do with rank and everything to do with the number of years you have been in the cold at six in the morning. I had four years. The oldest man had twenty-nine.\n\nWhat worked, in the end, was *deference* in one direction and decisions in the other. I asked his opinion in front of everybody and then I made the decision myself and I owned it. He did not want my job. He wanted to know that I knew what I did not know, and once that was established, he defended my decisions to the others more fiercely than I ever could.\n\n*Favouritism* was the trap, and I fell into it once. I gave an easy job to a man I liked, and the room went quiet in a particular way, and nothing was said, and the *fairness* of the place was damaged for about a month. In a workshop of nine people, fairness is not an abstraction. It is who gets the job that keeps you indoors in January.\n\nThe first difficult conversation I had to have was with a man of fifty who had been slow for a year and who everybody liked. I delayed it for six weeks, and in those six weeks the others watched me not doing it, and the watching cost me more than the conversation did. When I finally did it, he was not surprised. He had known for a year. He said, in a flat voice, that he had been waiting for somebody to say it, and I understood that the silence I thought was kindness had been a small cruelty, and that he had been carrying it alone.\n\nRespect in that building was a currency that could be spent, and I spent some of it in my first year and it took two years to earn back. Nobody tells you this when you take a management course. The course is about targets and reporting lines, and the workshop is about whether the men will tell you that the machine is making a strange noise, and they will only tell you that if they think you are worth telling.",
    "vocab": [
     {
      "word": "authority",
