@@ -52,7 +52,8 @@
   "batch-38-b2-d282-286",
   "batch-109-c1-d362-365",
   "batch-39-b2-d287-291",
-  "batch-40-b2-d292-296"
+  "batch-40-b2-d292-296",
+  "batch-41-b2-d297-301"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -37763,6 +37764,556 @@
       "A grammar rule"
      ],
      "answer": 0
+    }
+   ],
+   "words": 482
+  },
+  {
+   "id": "b2-d297",
+   "day": 297,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Economics of Trust",
+   "titleAr": "اقتصاد الثقة",
+   "canDo": "تناقش اقتصاد الثقة في السوق.",
+   "audio": "b2-d297-story.mp3",
+   "passage": "My father bought a car from a man he had never met, in a street, with no paper and no receipt, and the man said he could pay next month.\n\nThat sentence describes an entire economy, and it is not a small one. The *credibility* of that man was not a document. It was eleven years of a shop that opened at seven and a *trustworthy* record of paying his own suppliers on the first of the month. Everybody in that street knew it. My father did not need to check, because the street had already checked, and the checking had happened so slowly that nobody could point to the moment it was done.\n\nThis is what an *honesty* system looks like when it is not enforced by anything. It is cheaper than a bank and faster than a court, and it runs on a currency that has no name: the *integrity* of people who intend to be in the same place next year.\n\nWhat breaks it is not crime. It is anonymity. The moment a market gets big enough that a man can cheat and move, the system collapses, and you get lawyers, deposits, contracts and a *slander* law. All of those are substitutes for the thing that used to be free, which is knowing where somebody lives.\n\nA *testimonial* is the modern, written version of the same thing: a stranger saying that a stranger is all right. We pay for these now. We read reviews before we choose a restaurant, and the review is a small piece of borrowed trust, and the borrowing works until people learn to fake it, and then it stops working, and we invent something else.\n\nThere is a number that shows how much trust is worth, and it is the difference between two prices. A man with a good name pays his supplier in thirty days because the supplier knows the money is coming. A man with a bad name pays in advance, in cash, or pays more. That difference is the interest rate of reputation, and it is invisible on any invoice, and every trader in the market can quote it from memory without being able to explain where the number comes from.\n\nThe thing I find funny is that everybody in business says trust is everything and then builds a system that assumes nobody can be trusted. Both are true. The contract exists because trust is fragile, and the deal happens because trust is present. A man who only has one of those two things either gets robbed or never signs anything, and both of them are ways of not doing business. The interesting companies are the ones where the two things are in the same room: a handshake, and a contract in the drawer that nobody has needed yet.",
+   "vocab": [
+    {
+     "word": "credibility",
+     "mark": "credibility",
+     "ipa": "/ˌkredəˈbɪləti/",
+     "def": "the quality of being believed",
+     "audio": "b2-d297-w-credibility.mp3"
+    },
+    {
+     "word": "trustworthy",
+     "mark": "trustworthy",
+     "ipa": "/ˈtrʌstwɜːði/",
+     "def": "able to be relied on to be honest",
+     "audio": "b2-d297-w-trustworthy.mp3"
+    },
+    {
+     "word": "honesty",
+     "mark": "honesty",
+     "ipa": "/ˈɒnəsti/",
+     "def": "the quality of telling the truth",
+     "audio": "b2-d297-w-honesty.mp3"
+    },
+    {
+     "word": "integrity",
+     "mark": "integrity",
+     "ipa": "/ɪnˈteɡrəti/",
+     "def": "the quality of doing the right thing",
+     "audio": "b2-d297-w-integrity.mp3"
+    },
+    {
+     "word": "slander",
+     "mark": "slander",
+     "ipa": "/ˈslɑːndə(r)/",
+     "def": "saying untrue things that damage a person's name",
+     "audio": "b2-d297-w-slander.mp3"
+    },
+    {
+     "word": "testimonial",
+     "mark": "testimonial",
+     "ipa": "/ˌtestɪˈməʊniəl/",
+     "def": "a statement saying how good something is",
+     "audio": "b2-d297-w-testimonial.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How did the father buy the car?",
+     "options": [
+      "From a dealer",
+      "From a man he had never met, with no paper",
+      "From his cousin",
+      "At an auction"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was the seller's credibility based on?",
+     "options": [
+      "Eleven years of a shop that paid on time",
+      "A bank guarantee",
+      "A written contract",
+      "His family name"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What breaks the system of trust?",
+     "options": [
+      "High prices",
+      "Too many shops",
+      "Bad weather",
+      "Anonymity"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the writer say a testimonial is?",
+     "options": [
+      "A legal document",
+      "A kind of deposit",
+      "A stranger saying a stranger is all right",
+      "A receipt"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"integrity\" mean?",
+     "options": [
+      "Having a lot of money",
+      "The quality of doing the right thing",
+      "Being well known",
+      "Signing a contract"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 469
+  },
+  {
+   "id": "b2-d298",
+   "day": 298,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "A Small Empire of Bread",
+   "titleAr": "إمبراطورية صغيرة من العيش",
+   "canDo": "تحكي إمبراطورية صغيرة من العيش.",
+   "audio": "b2-d298-story.mp3",
+   "passage": "Hassan started with one oven and a *shipping* arrangement that was a bicycle, and twenty-two years later he has four *branch* shops and a name that people say without knowing it is a business.\n\nThe first shop was not a plan. It was a man who could not find work and a cousin who lent him the deposit. What he had was one thing that is very hard to copy: he was in the shop at four in the morning for eleven years, and the bread was the same every day, and the sameness was the product.\n\nThe *franchise* question came in 2015 and he said no. I asked him why, and his answer was not about money. He said a franchise is a promise he would be making on behalf of people he had not met, and he cannot promise that a stranger in another city will be at his oven at four. He was right, and it cost him a great deal, and he is still right.\n\nHe took an *apprentice* instead, a boy of sixteen who had been hanging around the shop, and then another, and the apprentices are how the branches happened. Each one worked three years, learned the whole thing, and was given a share in a new shop rather than a wage. The *trademark* is his father's handwriting and he registered it in 2011, mostly because a lawyer told him to, and it has never been used in an argument.\n\nThe *courier* came later, and it changed the arithmetic. Bread sold in the shop has one price. Bread delivered has another, and the other price is where the profit is, and the profit is where the trouble is, because a delivery that arrives cold is a customer who does not come back.\n\nThe bad year was 2016, when the price of flour doubled in eight weeks and he did not raise the price of bread for a month, because he had promised the street a price and the promise was the business. He lost money on every loaf and told nobody. He said afterwards that the month cost him a year of profit and bought him ten years of customers, and I asked whether he had done that arithmetic at the time or afterwards, and he laughed and said afterwards, definitely afterwards.\n\nWhat he has built is not an empire in the way a businessman would use the word. There are no investors. There is a man, four shops, six apprentices and a name. He told me once that the whole thing could end in a year if he stopped going in at four, and I asked whether that frightened him, and he said no, it is just true. That is not modesty. It is a correct understanding of what he actually owns, which is not the shops. It is the habit of getting up.",
+   "vocab": [
+    {
+     "word": "shipping",
+     "mark": "shipping",
+     "ipa": "/ˈʃɪpɪŋ/",
+     "def": "the sending of goods from one place to another",
+     "audio": "b2-d298-w-shipping.mp3"
+    },
+    {
+     "word": "branch",
+     "mark": "branch",
+     "ipa": "/brɑːntʃ/",
+     "def": "one of the shops of the same business",
+     "audio": "b2-d298-w-branch.mp3"
+    },
+    {
+     "word": "franchise",
+     "mark": "franchise",
+     "ipa": "/ˈfræntʃaɪz/",
+     "def": "the right to sell a company's products under its name",
+     "audio": "b2-d298-w-franchise.mp3"
+    },
+    {
+     "word": "apprentice",
+     "mark": "apprentice",
+     "ipa": "/əˈprentɪs/",
+     "def": "a young person learning a trade from a skilled worker",
+     "audio": "b2-d298-w-apprentice.mp3"
+    },
+    {
+     "word": "trademark",
+     "mark": "trademark",
+     "ipa": "/ˈtreɪdmɑːk/",
+     "def": "the name or sign that belongs to one business",
+     "audio": "b2-d298-w-trademark.mp3"
+    },
+    {
+     "word": "courier",
+     "mark": "courier",
+     "ipa": "/ˈkʊriə(r)/",
+     "def": "a person or company that delivers goods",
+     "audio": "b2-d298-w-courier.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many branches does Hassan have?",
+     "options": [
+      "Two",
+      "Six",
+      "Four",
+      "Eleven"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why did he refuse the franchise in 2015?",
+     "options": [
+      "The money was too little",
+      "He could not promise a stranger would be at the oven at four",
+      "He did not trust lawyers",
+      "His son refused"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did he give the apprentices instead of a wage?",
+     "options": [
+      "A share in a new shop",
+      "A bicycle",
+      "A certificate",
+      "Free bread"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where is the profit, according to the story?",
+     "options": [
+      "In the shop",
+      "In the trademark",
+      "In the apprentices",
+      "In delivery"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is a \"franchise\"?",
+     "options": [
+      "A kind of oven",
+      "A delivery company",
+      "The right to sell under a company's name",
+      "A share of profit"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 479
+  },
+  {
+   "id": "b2-d299",
+   "day": 299,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "When a Partnership Ends",
+   "titleAr": "لما الشراكة تخلص",
+   "canDo": "تحلل نهاية شراكة وسببها.",
+   "audio": "b2-d299-story.mp3",
+   "passage": "Two men built a company for nine years and then stopped speaking in a room in a lawyer's office, and the *breakup* took four months and cost more than the first three years of the business.\n\nThey were not enemies. That is the part people get wrong. They were two people who had agreed about everything in 2011 and about almost nothing in 2019, and the difference was not a fight. It was *equity*: one had put in the money and one had put in the years, and both of them believed, honestly and completely, that their contribution was the one that had made it work.\n\nThe *shareholder* agreement had been written by a friend of the family in one afternoon, and it said what happens if somebody dies and nothing about what happens if somebody wants out. That sentence, or its absence, is the reason there was a *lawsuit* and not a conversation.\n\n*Arbitration* was attempted. It failed in a week, because arbitration works when both sides want a number, and these two wanted a verdict. One of them wanted to be told he had been right for nine years. No arbitration can give that.\n\nThe *settlement* was ugly and fair, in the way that settlements are: the man with the money kept the name, the man with the years kept the clients, and both of them lost something they could not replace. Six years later they greet each other in the street, and the greeting is warm and short and completely finished.\n\nThere was a third person in that company, and nobody thought about her until the end. She was the one who kept the files, and she knew where everything was, and when the two men stopped talking she became the only channel between them. Both of them started treating her as a spy for the other side, which is what happens to the person in the middle of any war, and she left in the fourth month. The company lost more from her leaving than from the settlement. Nobody put her in the agreement either.\n\nWhat I learned from watching it is that a partnership is not a friendship with a bank account. It is a marriage with an exit clause, and the exit clause is the part that decides whether the friendship survives. The mistake was not trusting each other. The mistake was believing that trust made the paper unnecessary, and the paper is exactly what you write when you still like each other, in an afternoon, while the business is still small enough to fit on one page, because the day you need it you will not be able to agree on anything, including the wording of the paper.",
+   "vocab": [
+    {
+     "word": "breakup",
+     "mark": "breakup",
+     "ipa": "/ˈbreɪkʌp/",
+     "def": "the end of a partnership or relationship",
+     "audio": "b2-d299-w-breakup.mp3"
+    },
+    {
+     "word": "equity",
+     "mark": "equity",
+     "ipa": "/ˈekwəti/",
+     "def": "the share of a company that you own",
+     "audio": "b2-d299-w-equity.mp3"
+    },
+    {
+     "word": "shareholder",
+     "mark": "shareholder",
+     "ipa": "/ˈʃeəhəʊldə(r)/",
+     "def": "a person who owns part of a company",
+     "audio": "b2-d299-w-shareholder.mp3"
+    },
+    {
+     "word": "lawsuit",
+     "mark": "lawsuit",
+     "ipa": "/ˈlɔːsuːt/",
+     "def": "a case taken to a court to settle a disagreement",
+     "audio": "b2-d299-w-lawsuit.mp3"
+    },
+    {
+     "word": "arbitration",
+     "mark": "arbitration",
+     "ipa": "/ˌɑːbɪˈtreɪʃn/",
+     "def": "settling a disagreement using a neutral person",
+     "audio": "b2-d299-w-arbitration.mp3"
+    },
+    {
+     "word": "settlement",
+     "mark": "settlement",
+     "ipa": "/ˈsetlmənt/",
+     "def": "an official agreement that ends a disagreement",
+     "audio": "b2-d299-w-settlement.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long did the breakup take?",
+     "options": [
+      "Nine years",
+      "Two weeks",
+      "A year",
+      "Four months"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What was the real difference between them?",
+     "options": [
+      "They argued about staff",
+      "They wanted different products",
+      "One put in money, one put in years",
+      "One moved abroad"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why did arbitration fail?",
+     "options": [
+      "It was too expensive",
+      "They wanted a verdict, not a number",
+      "The lawyer refused",
+      "The contract forbade it"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the settlement give each of them?",
+     "options": [
+      "One kept the name, one kept the clients",
+      "Both kept half the money",
+      "Both kept the name",
+      "Neither kept anything"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"arbitration\" mean?",
+     "options": [
+      "Going to court",
+      "Signing a contract",
+      "Selling shares",
+      "Settling a disagreement with a neutral person"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 453
+  },
+  {
+   "id": "b2-d300",
+   "day": 300,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "The Price of Reputation",
+   "titleAr": "تمن السمعة",
+   "canDo": "تتكلم عن تمن السمعة.",
+   "audio": "b2-d300-story.mp3",
+   "passage": "A company I worked for spent more on a *campaign* to fix its name than it had spent on the problem that damaged the name, and the campaign did not work.\n\nThe problem was a small one, and it was true. A supplier had been paid late three times, and the supplier told two other suppliers, and within a year the company was known as the one that pays late. There was no *scandal*. There was no story in the newspaper. There was a *rumour*, which is cheaper and faster and much harder to kill.\n\nThe *publicity* response was classic: a *logo* refresh, a new slogan, an *endorsement* from a man whose face everybody knew and whose opinion nobody needed. All of it was aimed at customers. The customers did not care. The customers had never heard the rumour, because the rumour was circulating in a small market of people who sell things to each other, and that market is the one that decides whether a company can operate.\n\nThis is the thing about reputation that people learn late: it does not live with your customers. It lives with your suppliers, your ex-employees, and the drivers who deliver for you. Those people talk to each other, and they have no reason to protect you, and one bad year travels faster than ten good ones.\n\nWhat would have fixed it was dull. Pay on time. Telephone the man and tell him why, when you know you cannot. The cost of that is nothing, and the cost of not doing it is a campaign, a logo, and a man with a famous face saying something nobody believes.\n\nThere is a reverse case that proves the rule, and it is the reason I still believe the whole thing is manageable. A small printer I know lost his biggest customer in 2018 and did not lose a single supplier, because he telephoned each one, told them exactly what had happened, and asked for ninety days instead of thirty. All of them gave it. He told me the calls took an afternoon and were the worst afternoon of his year, and he also said that the calls were the only reason he still has a business. Nobody teaches this. It is not in any book, and it is worth more than the book.\n\nI have watched the same pattern in three companies. The reputation is built in the boring transactions that nobody photographs, and it is spent in public, and the spending is always sudden and always a surprise to the people who spent it. A good name takes a decade and one bad quarter can take it, and the only insurance is a habit, and habits are not available for purchase.",
+   "vocab": [
+    {
+     "word": "campaign",
+     "mark": "campaign",
+     "ipa": "/kæmˈpeɪn/",
+     "def": "a planned series of actions to get a result",
+     "audio": "b2-d300-w-campaign.mp3"
+    },
+    {
+     "word": "scandal",
+     "mark": "scandal",
+     "ipa": "/ˈskændl/",
+     "def": "an event that shocks people publicly",
+     "audio": "b2-d300-w-scandal.mp3"
+    },
+    {
+     "word": "rumour",
+     "mark": "rumour",
+     "ipa": "/ˈruːmə(r)/",
+     "def": "a story people repeat that may not be true",
+     "audio": "b2-d300-w-rumour.mp3"
+    },
+    {
+     "word": "publicity",
+     "mark": "publicity",
+     "ipa": "/pʌbˈlɪsəti/",
+     "def": "attention given to something by the media",
+     "audio": "b2-d300-w-publicity.mp3"
+    },
+    {
+     "word": "logo",
+     "mark": "logo",
+     "ipa": "/ˈləʊɡəʊ/",
+     "def": "the printed design that identifies a company",
+     "audio": "b2-d300-w-logo.mp3"
+    },
+    {
+     "word": "endorsement",
+     "mark": "endorsement",
+     "ipa": "/ɪnˈdɔːsmənt/",
+     "def": "a public statement that you support something",
+     "audio": "b2-d300-w-endorsement.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What had damaged the company's name?",
+     "options": [
+      "Paying a supplier late three times",
+      "A bad product",
+      "A public scandal",
+      "A lawsuit"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who did the campaign target?",
+     "options": [
+      "Suppliers",
+      "Drivers",
+      "Ex-employees",
+      "Customers"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Where does reputation really live?",
+     "options": [
+      "With customers",
+      "In the newspapers",
+      "With suppliers and ex-employees",
+      "In the logo"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What would have fixed it?",
+     "options": [
+      "A new slogan",
+      "Paying on time and explaining when he could not",
+      "A famous face",
+      "A cheaper price"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"endorsement\" mean?",
+     "options": [
+      "A public statement of support",
+      "A kind of contract",
+      "A payment",
+      "A design"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 457
+  },
+  {
+   "id": "b2-d301",
+   "day": 301,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "البيزنس",
+   "theme_key": "business",
+   "title": "Managing People Who Knew You as a Boy",
+   "titleAr": "تدير ناس عرفوك وانت صغير",
+   "canDo": "تدير ناس عرفوك وانت صغير.",
+   "audio": "b2-d301-story.mp3",
+   "passage": "The hardest promotion I ever had was in my uncle's workshop, where I became the manager of men who had taught me how to hold a tool.\n\n*Authority* in that room was not given to me by the title. It was negotiated, slowly, and I got it wrong for the first three months. I gave instructions in the voice I had heard other managers use, and the men listened politely and did something slightly different, and the slightly different thing was always better, and this went on until I understood what was happening.\n\nThey were not resisting. They were testing whether the boy they remembered was going to be a fool about it. There is a *seniority* in a workshop that has nothing to do with rank and everything to do with the number of years you have been in the cold at six in the morning. I had four years. The oldest man had twenty-nine.\n\nWhat worked, in the end, was *deference* in one direction and decisions in the other. I asked his opinion in front of everybody and then I made the decision myself and I owned it. He did not want my job. He wanted to know that I knew what I did not know, and once that was established, he defended my decisions to the others more fiercely than I ever could.\n\n*Favouritism* was the trap, and I fell into it once. I gave an easy job to a man I liked, and the room went quiet in a particular way, and nothing was said, and the *fairness* of the place was damaged for about a month. In a workshop of nine people, fairness is not an abstraction. It is who gets the job that keeps you indoors in January.\n\nThe first difficult conversation I had to have was with a man of fifty who had been slow for a year and who everybody liked. I delayed it for six weeks, and in those six weeks the others watched me not doing it, and the watching cost me more than the conversation did. When I finally did it, he was not surprised. He had known for a year. He said, in a flat voice, that he had been waiting for somebody to say it, and I understood that the silence I thought was kindness had been a small cruelty, and that he had been carrying it alone.\n\n*Respect* in that building was a currency that could be spent, and I spent some of it in my first year and it took two years to earn back. Nobody tells you this when you take a management course. The course is about targets and reporting lines, and the workshop is about whether the men will tell you that the machine is making a strange noise, and they will only tell you that if they think you are worth telling.",
+   "vocab": [
+    {
+     "word": "authority",
+     "mark": "authority",
+     "ipa": "/ɔːˈθɒrəti/",
+     "def": "the power to give orders and make decisions",
+     "audio": "b2-d301-w-authority.mp3"
+    },
+    {
+     "word": "seniority",
+     "mark": "seniority",
+     "ipa": "/ˌsiːniˈɒrəti/",
+     "def": "the state of having worked somewhere longest",
+     "audio": "b2-d301-w-seniority.mp3"
+    },
+    {
+     "word": "deference",
+     "mark": "deference",
+     "ipa": "/ˈdefərəns/",
+     "def": "polite respect for someone older or more experienced",
+     "audio": "b2-d301-w-deference.mp3"
+    },
+    {
+     "word": "favouritism",
+     "mark": "favouritism",
+     "ipa": "/ˈfeɪvərɪtɪzəm/",
+     "def": "treating one person better than others unfairly",
+     "audio": "b2-d301-w-favouritism.mp3"
+    },
+    {
+     "word": "fairness",
+     "mark": "fairness",
+     "ipa": "/ˈfeənəs/",
+     "def": "treating everybody by the same rules",
+     "audio": "b2-d301-w-fairness.mp3"
+    },
+    {
+     "word": "respect",
+     "mark": "respect",
+     "ipa": "/rɪˈspekt/",
+     "def": "the good opinion that you earn from people",
+     "audio": "b2-d301-w-respect.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where did the writer become a manager?",
+     "options": [
+      "In a bank",
+      "In his uncle's workshop",
+      "In a shop",
+      "In a school"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many years had the oldest man been there?",
+     "options": [
+      "Twenty-nine",
+      "Twenty",
+      "Four",
+      "Nine"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the oldest man want to know?",
+     "options": [
+      "That he would get a raise",
+      "That the hours would change",
+      "That the tools were new",
+      "That the writer knew what he did not know"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What happened after the writer showed favouritism?",
+     "options": [
+      "The man was fired",
+      "Nothing changed",
+      "The fairness of the place was damaged for a month",
+      "The men complained to his uncle"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"seniority\" mean?",
+     "options": [
+      "Having the highest rank",
+      "Having worked somewhere longest",
+      "Earning the most",
+      "Being the oldest person"
+     ],
+     "answer": 1
     }
    ],
    "words": 482
