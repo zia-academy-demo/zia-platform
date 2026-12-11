@@ -50,7 +50,8 @@
   "batch-107-c1-d351-356",
   "batch-108-c1-d357-361",
   "batch-38-b2-d282-286",
-  "batch-109-c1-d362-365"
+  "batch-109-c1-d362-365",
+  "batch-39-b2-d287-291"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -36664,6 +36665,556 @@
     }
    ],
    "words": 618
+  },
+  {
+   "id": "b2-d287",
+   "day": 287,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاستقرار",
+   "theme_key": "settling",
+   "title": "Learning to Speak Like a Local",
+   "titleAr": "إزاي تتعلم تتكلم زي أهل البلد",
+   "canDo": "تشرح إزاي بتتعلم تتكلم زي أهل البلد.",
+   "audio": "b2-d287-story.mp3",
+   "passage": "I could read a newspaper in that language two years before I could order a sandwich without being asked to repeat myself, and the reason is that nobody teaches you the *slang*.\n\nA language course gives you the words for a train station and a hospital. It does not give you the six ways people say yes without saying yes, or the *idiom* a man uses when he thinks you are being stupid, or the small noises that mean continue, I am listening. I learned those from a barber who talked for forty minutes and never asked me a question I could answer in one word.\n\nThe *intonation* is the hardest part and the most useful. In my language a question goes up at the end. In that city a question often goes down, and a sentence that goes up is a kind of challenge. I spent months being polite in a way that sounded rude, and nobody told me, because people are kind about accents and cruel about meaning.\n\nI tried to *mimic* the neighbours, and I was bad at it, and the badness helped. A person who tries and fails is treated better than a person who does not try. That is not a small thing; it is the whole of it. The *mumble* of a man who has lived in a place for thirty years is not a sound you can copy. But the attempt is a message, and the message is: I know I sound wrong and I am doing it anyway.\n\n*Gossip* was my best teacher. Sitting in a shop while two women discussed a third, I learned more in an hour than in a week of lessons, because gossip uses the language people actually speak when they are not being careful. I did not repeat any of it. I did, however, learn how to say that something is not my business, which is a sentence I have used in every country since.\n\nThere is a stage before all of this that nobody warns you about, and it is the stage where you are fluent enough to be understood and not fluent enough to be interesting. You can explain a problem at work and you cannot make a joke. For about a year I was a serious person in that language, because seriousness was the only register I could reach. People thought I was shy. I was not shy. I was a man with a vocabulary of nine hundred words trying to be funny in a room where everybody else had thirty thousand.\n\nThe day a man asked me for directions and did not notice I was a foreigner, I felt something I have not felt since about any exam. It was not pride. It was the end of a performance. I had been playing the part of a person who lives there, and for about eleven seconds I had simply been one.",
+   "vocab": [
+    {
+     "word": "slang",
+     "mark": "slang",
+     "ipa": "/slæŋ/",
+     "def": "very informal words used by a group",
+     "audio": "b2-d287-w-slang.mp3"
+    },
+    {
+     "word": "idiom",
+     "mark": "idiom",
+     "ipa": "/ˈɪdiəm/",
+     "def": "a phrase whose meaning is not obvious from its words",
+     "audio": "b2-d287-w-idiom.mp3"
+    },
+    {
+     "word": "intonation",
+     "mark": "intonation",
+     "ipa": "/ˌɪntəˈneɪʃn/",
+     "def": "the rise and fall of the voice in speech",
+     "audio": "b2-d287-w-intonation.mp3"
+    },
+    {
+     "word": "mimic",
+     "mark": "mimic",
+     "ipa": "/ˈmɪmɪk/",
+     "def": "to copy the way someone speaks or moves",
+     "audio": "b2-d287-w-mimic.mp3"
+    },
+    {
+     "word": "mumble",
+     "mark": "mumble",
+     "ipa": "/ˈmʌmbl/",
+     "def": "to speak quietly and unclearly",
+     "audio": "b2-d287-w-mumble.mp3"
+    },
+    {
+     "word": "gossip",
+     "mark": "gossip",
+     "ipa": "/ˈɡɒsɪp/",
+     "def": "talk about other people's private lives",
+     "audio": "b2-d287-w-gossip.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What could the writer do two years before ordering a sandwich?",
+     "options": [
+      "Write letters",
+      "Give a speech",
+      "Watch films",
+      "Read a newspaper"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Who taught him the small noises of the language?",
+     "options": [
+      "A teacher",
+      "His neighbour",
+      "A barber",
+      "A shopkeeper"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why did he sound rude while being polite?",
+     "options": [
+      "He used long words",
+      "He used the wrong intonation",
+      "He spoke too fast",
+      "He spoke too quietly"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why was gossip his best teacher?",
+     "options": [
+      "It uses the language people really speak",
+      "It was easy to understand",
+      "It was written down",
+      "It was slow"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"idiom\" mean?",
+     "options": [
+      "A formal greeting",
+      "A grammar rule",
+      "An accent",
+      "A phrase whose meaning is not obvious from its words"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 488
+  },
+  {
+   "id": "b2-d288",
+   "day": 288,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاستقرار",
+   "theme_key": "settling",
+   "title": "The Bureaucracy of Becoming Someone",
+   "titleAr": "ورق وإجراءات عشان تبقى حد",
+   "canDo": "تحكي رحلة ورق وإجراءات لإثبات وجودك.",
+   "audio": "b2-d288-story.mp3",
+   "passage": "To become a person in a new country you need a paper, and to get the paper you need another paper, and the second paper is issued by an office that closes at two.\n\nI spent seven months on a residence file. In that time I learned that *permits* are not really about permission. They are about evidence, and evidence is a chain, and any weak link in the chain sends you back to the beginning, where the queue is longer than it was in March.\n\nThe *ministry* building had four floors and one working lift, and the *extension* I needed was on the third floor, and the man who signed it was on the second, and he was on the second only on Tuesdays. I do not think anybody designed this. It is what happens when a system grows for sixty years and nobody is allowed to remove anything.\n\nA *refusal* arrives as a sentence with no explanation, and the sentence is shorter than the form you filled in to get it. You are allowed to *appeal*, and the appeal is a different office, and the different office requires a copy of the refusal, which you must obtain from the first office, which requires an appointment.\n\nThere is a particular tiredness that comes from this, and it is not the tiredness of work. It is the tiredness of being processed. For seven months I was a file number in four different systems, and each system asked me to prove something the last one already knew, and none of them could see the others. A *rejection* of an *appeal* is final in theory and not in practice, which means you try again with a different paper, and the paper is not the point; the paper is the language the machine speaks.\n\nWhat I learned, and it took a year, is that the system is not hostile. It is a machine that runs on patience and paper, and the people inside it are mostly kind and completely without power. The woman at window 6 told me, on my fourth visit, exactly which *permits* I was missing, in a low voice, with her hand over the paper, and that small act of unofficial help saved me two months. She could not do it officially. She did it anyway, and she did it for everybody, and I have never forgotten her.\n\nI got the residence in the end. It arrived in an envelope that was thinner than the forms I had submitted, and I sat in the car and looked at it and felt nothing at all, which surprised me. Then I understood: I had not been fighting for a card. I had been fighting to stop being a question. The card did not make me somebody. It only stopped other people from asking.",
+   "vocab": [
+    {
+     "word": "permits",
+     "mark": "permits",
+     "ipa": "/ˈpɜːmɪts/",
+     "def": "official papers allowing you to do something",
+     "audio": "b2-d288-w-permits.mp3"
+    },
+    {
+     "word": "ministry",
+     "mark": "ministry",
+     "ipa": "/ˈmɪnɪstri/",
+     "def": "a government department",
+     "audio": "b2-d288-w-ministry.mp3"
+    },
+    {
+     "word": "extension",
+     "mark": "extension",
+     "ipa": "/ɪkˈstenʃn/",
+     "def": "an extra period of time allowed",
+     "audio": "b2-d288-w-extension.mp3"
+    },
+    {
+     "word": "refusal",
+     "mark": "refusal",
+     "ipa": "/rɪˈfjuːzl/",
+     "def": "the act of saying no to a request",
+     "audio": "b2-d288-w-refusal.mp3"
+    },
+    {
+     "word": "appeal",
+     "mark": "appeal",
+     "ipa": "/əˈpiːl/",
+     "def": "a formal request to change a decision",
+     "audio": "b2-d288-w-appeal.mp3"
+    },
+    {
+     "word": "rejection",
+     "mark": "rejection",
+     "ipa": "/rɪˈdʒekʃn/",
+     "def": "the act of refusing to accept something",
+     "audio": "b2-d288-w-rejection.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long did the writer spend on a residence file?",
+     "options": [
+      "Seven months",
+      "Seven weeks",
+      "Two years",
+      "One month"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "On which floor was the man who signed the extension?",
+     "options": [
+      "The third, every day",
+      "The fourth",
+      "The ground floor",
+      "The second, on Tuesdays"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What must you obtain to make an appeal?",
+     "options": [
+      "A new photograph",
+      "A lawyer",
+      "A copy of the refusal",
+      "A stamp"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the woman at window 6 do?",
+     "options": [
+      "Refused to help",
+      "Told him quietly which permits were missing",
+      "Gave him a form",
+      "Called her manager"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what is an \"appeal\"?",
+     "options": [
+      "A formal request to change a decision",
+      "A kind of permit",
+      "A new application",
+      "A payment"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 470
+  },
+  {
+   "id": "b2-d289",
+   "day": 289,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاستقرار",
+   "theme_key": "settling",
+   "title": "Two Homes and No Home",
+   "titleAr": "وطنين ومفيش وطن",
+   "canDo": "تتكلم عن وطنين ومفيش وطن.",
+   "audio": "b2-d289-story.mp3",
+   "passage": "My aunt has lived in two countries for thirty years, and she says the strangest thing about it is that she is never completely at home in either, and never completely away.\n\nShe has a *dual* life in the plainest sense: two sets of papers, two kitchens, two sets of friends who have never met. When she is here she is the one who left, and people ask her questions about a place they have never seen, and she answers carefully, because the answers will be repeated. When she is there she is the one from here, and the questions are different, and equally tiring.\n\nA *torn* feeling is what people expect her to describe, and it is not what she describes. She says it is closer to being slightly *neither*. Not unhappy. Not divided. Just permanently one step outside the room, in both rooms, which has made her an excellent listener and a difficult guest.\n\nThe *identity* question is the one that tires her most, because it is asked by people who already know the answer they want. Are you from here or from there? The question assumes a person is one thing. She has tried answering honestly and she has tried answering simply, and the simple answer works better, and she gives the simple answer now, and she does not feel dishonest about it, because the *motherland* is not a fact about a person. It is a fact about a passport and a set of memories.\n\nThere is a *hyphen* in the way she describes herself, and she puts it there deliberately. It is a small piece of punctuation that does an enormous amount of work: it says both, it says in that order, and it says do not make me choose.\n\nHer children have a word for it that I like. They say they are from here and they are also from there, and they say it in that order, and they do not apologise for the order. The older one went back at eighteen and lasted four months and came home and said the place was a holiday, not a life. He was not being disloyal. He was being accurate, and accuracy is what the second generation has that the first one cannot afford.\n\nWhat I have learned from her is that a person can be loyal to two places without betraying either, and that the loyalty is not a feeling but a set of practices. She telephones her mother every day. She votes here. She sends money there. She goes back every summer and complains about the heat and means none of it.\n\nShe told me once that home is not a place you return to. It is a place you keep returning to, and the returning is the home. I did not understand that sentence for years. I understand it now, and I wish I did not, because it means the ache is not a problem to be solved. It is the address.",
+   "vocab": [
+    {
+     "word": "dual",
+     "mark": "dual",
+     "ipa": "/ˈdjuːəl/",
+     "def": "having two parts or two of something",
+     "audio": "b2-d289-w-dual.mp3"
+    },
+    {
+     "word": "torn",
+     "mark": "torn",
+     "ipa": "/tɔːn/",
+     "def": "pulled in two directions at once",
+     "audio": "b2-d289-w-torn.mp3"
+    },
+    {
+     "word": "neither",
+     "mark": "neither",
+     "ipa": "/ˈnaɪðə(r)/",
+     "def": "not one and not the other",
+     "audio": "b2-d289-w-neither.mp3"
+    },
+    {
+     "word": "identity",
+     "mark": "identity",
+     "ipa": "/aɪˈdentəti/",
+     "def": "who a person is",
+     "audio": "b2-d289-w-identity.mp3"
+    },
+    {
+     "word": "motherland",
+     "mark": "motherland",
+     "ipa": "/ˈmʌðəlænd/",
+     "def": "the country where you were born",
+     "audio": "b2-d289-w-motherland.mp3"
+    },
+    {
+     "word": "hyphen",
+     "mark": "hyphen",
+     "ipa": "/ˈhaɪfn/",
+     "def": "the short line that joins two words",
+     "audio": "b2-d289-w-hyphen.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long has the aunt lived in two countries?",
+     "options": [
+      "Thirteen years",
+      "Thirty years",
+      "Three years",
+      "All her life"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does she say the feeling is closer to?",
+     "options": [
+      "Being slightly neither",
+      "Being torn",
+      "Being lost",
+      "Being free"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why does the identity question tire her?",
+     "options": [
+      "It is asked in two languages",
+      "She cannot answer it",
+      "It is rude",
+      "The asker already knows the answer they want"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does she say home is?",
+     "options": [
+      "A house you own",
+      "A passport",
+      "A place you keep returning to",
+      "A childhood memory"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"dual\" mean?",
+     "options": [
+      "Being divided by law",
+      "Having two parts",
+      "Being uncertain",
+      "Having no home"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 499
+  },
+  {
+   "id": "b2-d290",
+   "day": 290,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاستقرار",
+   "theme_key": "settling",
+   "title": "The Neighbour Who Became Family",
+   "titleAr": "الجار اللي بقى عيلة",
+   "canDo": "تحكي جار بقى زي العيلة.",
+   "audio": "b2-d290-story.mp3",
+   "passage": "Umm Samir lived on the third floor for thirty-one years, and for the first four of those years we were only neighbours.\n\nNeighbours means a nod on the stairs and a conversation about the weather that lasts exactly as long as the lift takes. Then my father was in *hospital* for eleven days, and she cooked. She cooked every day for eleven days and sent it up with her son, and on the fourth day I tried to give her money and she looked at me as if I had said something in a foreign language.\n\nThat is the beginning of the arrangement, and it is worth describing precisely, because people talk about neighbourhood as a feeling and it is not. It is a set of *cooking* duties. She cooked when we were ill. We cooked when her sister died. When she broke her wrist, my mother did her shopping for six weeks, and the *grocer* on the corner started putting her order aside without being asked, because he had seen it before.\n\nDuring her sister's *funeral*, the whole building went. Nobody organised it. The *condolence* was held in the stairwell because the flat was too small, and the men stood outside in the street, and it rained, and nobody left.\n\n*Vigil* is the word for the part nobody talks about: the three nights when somebody should be awake in the flat, and somebody always was. Not because she asked. Because the building has an unspoken rota, and the rota is made of people who have been in the same position and remember it.\n\nThe building has changed since. Two flats are empty and one is rented to students who are polite and never cook. I am not going to pretend that this is a decline; the street is cleaner than it was and the lift works. What has gone is a set of small obligations that nobody was paying for, and it turns out that a lot of what people call community was actually unpaid labour performed by women who were at home in the afternoon.\n\nWhen she died, in 2019, her son found in her kitchen drawer a list in her handwriting of every family in the building, with the dates of their illnesses and their children's names. She had been keeping it for twenty years. Nobody had asked her to. There is no institution that would have asked her to, and no budget line that would have paid for it, and the street worked better because that list existed.\n\nI live in another city now, and I know two of my neighbours by name. That is not a criticism of the city and it is not nostalgia. It is an arithmetic that everybody makes: the building where I live now has thirty flats and a lift and no stairwell to stand in, and a list like hers would need somebody who is at home in the afternoon. Nobody is. So we nod, and the lift takes eight seconds, and that is the whole of what we are to each other.",
+   "vocab": [
+    {
+     "word": "hospital",
+     "mark": "hospital",
+     "ipa": "/ˈhɒspɪtl/",
+     "def": "a place where ill people are treated",
+     "audio": "b2-d290-w-hospital.mp3"
+    },
+    {
+     "word": "cooking",
+     "mark": "cooking",
+     "ipa": "/ˈkʊkɪŋ/",
+     "def": "preparing food with heat",
+     "audio": "b2-d290-w-cooking.mp3"
+    },
+    {
+     "word": "grocer",
+     "mark": "grocer",
+     "ipa": "/ˈɡrəʊsə(r)/",
+     "def": "a shopkeeper who sells food and household goods",
+     "audio": "b2-d290-w-grocer.mp3"
+    },
+    {
+     "word": "funeral",
+     "mark": "funeral",
+     "ipa": "/ˈfjuːnərəl/",
+     "def": "the ceremony after someone dies",
+     "audio": "b2-d290-w-funeral.mp3"
+    },
+    {
+     "word": "condolence",
+     "mark": "condolence",
+     "ipa": "/kənˈdəʊləns/",
+     "def": "words or visits expressing sympathy for a death",
+     "audio": "b2-d290-w-condolence.mp3"
+    },
+    {
+     "word": "vigil",
+     "mark": "vigil",
+     "ipa": "/ˈvɪdʒɪl/",
+     "def": "a period of staying awake to watch over someone",
+     "audio": "b2-d290-w-vigil.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long had Umm Samir lived on the third floor?",
+     "options": [
+      "Thirteen years",
+      "Twenty years",
+      "Thirty-one years",
+      "Six years"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why did she cook for eleven days?",
+     "options": [
+      "It was Ramadan",
+      "The writer's father was in hospital",
+      "Her son was ill",
+      "She was paid to"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where was the condolence held?",
+     "options": [
+      "In the stairwell",
+      "In the mosque",
+      "In her flat",
+      "In the street"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did her son find in the kitchen drawer?",
+     "options": [
+      "Money",
+      "Old photographs",
+      "A letter to him",
+      "A list of every family and their illnesses"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"vigil\" mean?",
+     "options": [
+      "A funeral prayer",
+      "A kind of meal",
+      "A period of staying awake to watch over someone",
+      "A building meeting"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 513
+  },
+  {
+   "id": "b2-d291",
+   "day": 291,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الاستقرار",
+   "theme_key": "settling",
+   "title": "What a Street Remembers",
+   "titleAr": "الشارع بيفتكر إيه",
+   "canDo": "تشرح إيه اللي الشارع بيفتكره.",
+   "audio": "b2-d291-story.mp3",
+   "passage": "The *shopfront* on the corner has been four businesses in twenty years, and the street still calls it by the name of the first one.\n\nThat is the whole mechanism. A street does not remember events; it remembers names attached to places, and the names outlive the paint. The pharmacy is still \"under the doctor's\" although the doctor died in 2008 and the pharmacy is now a phone shop. The *choir* that used to meet above the bakery is remembered by two women, and when they go, it will not be remembered at all, and nobody will notice the loss because there is nothing to see.\n\nI have been thinking about this since the *obituary* of a man I never met. He was ninety-one, and the notice listed his children and his work, and then, at the end, a sentence that stopped me: \"He was the last of the men who built the wall at the end of the street.\" Nobody in that street under fifty knows who built the wall. It is just a wall. But for one day, in a newspaper, a wall was a thing that men had built together, and one of them had been alive until Tuesday.\n\n*Remembrance* in a neighbourhood is not official. There is no *plaque*, and if there were a plaque the street would laugh at it. It is carried in the way people say a name: \"the shop of Abu Nabil\", said by people who never met Abu Nabil. It is carried in a *mourning* that lasts three days and then becomes a fact: that family lost their son, be careful with them.\n\nThere is one more thing, and it is the reason I started thinking about this at all. My mother can walk down that street and tell you, at every doorway, who lived there in 1985 and what happened to them. It is not a story she tells on purpose. It comes out while we are walking, in the way people give directions: turn left at the shop where the man used to sell the good bread. The street she is describing has not existed for thirty years, and she is standing in it, and I am standing in the new one, and we are holding hands and looking at different places.\n\nA city remembers differently. A city remembers with streets and statues and a decision by a committee, and the decision is always about somebody important. A street remembers with gossip, which is unreliable and unfair and the only archive that most lives will ever have.\n\nI know that when my mother's generation goes, half of this street will go with them, and the buildings will stay, and the names will be replaced by numbers on a delivery app. I am not writing this to be sad about it. I am writing it because the archive is closing, and nobody is copying anything down, and the loss will be quiet and total and it will look, from the outside, like nothing happening at all.",
+   "vocab": [
+    {
+     "word": "shopfront",
+     "mark": "shopfront",
+     "ipa": "/ˈʃɒpfrʌnt/",
+     "def": "the front of a shop facing the street",
+     "audio": "b2-d291-w-shopfront.mp3"
+    },
+    {
+     "word": "choir",
+     "mark": "choir",
+     "ipa": "/ˈkwaɪə(r)/",
+     "def": "a group of people who sing together",
+     "audio": "b2-d291-w-choir.mp3"
+    },
+    {
+     "word": "obituary",
+     "mark": "obituary",
+     "ipa": "/əˈbɪtʃuəri/",
+     "def": "a notice in a newspaper about someone who has died",
+     "audio": "b2-d291-w-obituary.mp3"
+    },
+    {
+     "word": "remembrance",
+     "mark": "remembrance",
+     "ipa": "/rɪˈmembrəns/",
+     "def": "the act of remembering someone or something",
+     "audio": "b2-d291-w-remembrance.mp3"
+    },
+    {
+     "word": "plaque",
+     "mark": "plaque",
+     "ipa": "/plæk/",
+     "def": "a flat sign on a wall to remember a person or event",
+     "audio": "b2-d291-w-plaque.mp3"
+    },
+    {
+     "word": "mourning",
+     "mark": "mourning",
+     "ipa": "/ˈmɔːnɪŋ/",
+     "def": "the period of sadness after a death",
+     "audio": "b2-d291-w-mourning.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many businesses has the shopfront been?",
+     "options": [
+      "Two",
+      "Six",
+      "One",
+      "Four"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the street remember?",
+     "options": [
+      "Dates",
+      "Events",
+      "Names attached to places",
+      "Buildings"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the obituary say about the man?",
+     "options": [
+      "He owned the shop",
+      "He was the last of the men who built the wall",
+      "He was a doctor",
+      "He sang in the choir"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How does a city remember, according to the writer?",
+     "options": [
+      "With streets, statues and committees",
+      "With gossip",
+      "With shop names",
+      "With photographs"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"mourning\" mean?",
+     "options": [
+      "A ceremony in a mosque",
+      "A newspaper notice",
+      "A family meeting",
+      "The period of sadness after a death"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 505
   }
  ]
 }
