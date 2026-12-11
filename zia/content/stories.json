@@ -36,7 +36,8 @@
   "batch-30-b1-d241-245",
   "batch-31-b1-d246-250",
   "batch-32-b1-d251-255",
-  "batch-33-b1-d256-260"
+  "batch-33-b1-d256-260",
+  "batch-34-b2-d264-266"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -29280,6 +29281,336 @@
     }
    ],
    "words": 322
+  },
+  {
+   "id": "b2-d264",
+   "day": 264,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الروتين",
+   "theme_key": "routine",
+   "title": "A Life Measured in Commutes",
+   "titleAr": "حياة بتتحسب بالمواصلات",
+   "canDo": "تتكلم عن الوقت الضايع في المواصلات.",
+   "audio": "b2-d264-story.mp3",
+   "passage": "For six years I spent ninety *minutes* a day in a bus, and I told everybody it was the price of a cheaper flat. That was true, and it was also the least interesting true thing about it.\n\nThe *congestion* on that road had a schedule of its own. At half past six the bridge was clear and the bus was empty. At seven it was full and moving. At half past seven it stopped being a road and became a car park with a view of the river. I learned the difference between leaving at seven and leaving at twenty past seven, and the difference was forty minutes, and I built my life around it, and I did not notice that I had.\n\nWhat I remember most is the *autopilot*. There is a particular state of mind that arrives on the fourth month of a fixed journey, where you get off at your stop and cannot remember a single thing about the journey. You have been *numb* for three quarters of an hour and the body has done the work without you. I used to think this was rest. It is not rest. It is a kind of *drift*, and you can drift for years.\n\nThe *grind* is not the distance. Everybody talks about distance, and distance is measurable and therefore comforting. The grind is the small uncertainty: will this be a normal day or a day with an accident, and if it is a day with an accident, will I be late for the thing I cannot be late for. That uncertainty lives in your shoulders and it never quite leaves, even on the days when the road is clear.\n\nThere is one more thing about that bus, and it is the thing I miss. The same forty people took it every morning, and by the second year we had a silent arrangement: the man with the blue bag stood at the front, the two students sat at the back, and the woman with the flowers had the seat by the window because her stop was the longest. Nobody introduced themselves. We were not friends. We were something older than friends, a small society that had agreed, without a meeting, on how to be together for forty minutes. When I changed jobs and stopped taking that bus, I did not say goodbye to any of them,.\nI did the arithmetic once, honestly, on paper. Ninety minutes a day, five days, forty-eight weeks, six years. It came out at about two thousand hours. Two thousand hours is a year of working days. I had spent a year of working days sitting still, in a place I did not choose, going somewhere I did not want to be, and I had called it the price of a cheaper flat.\n\nIt was a cheaper flat. The flat was fine. I am not sorry about the flat. I am sorry that nobody ever asked me to do that sum before I signed, because I would have paid more rent and I would have been right.",
+   "vocab": [
+    {
+     "word": "minutes",
+     "mark": "minutes",
+     "ipa": "/ˈmɪnɪts/",
+     "def": "units of time, sixty to an hour",
+     "audio": "b2-d264-w-minutes.mp3"
+    },
+    {
+     "word": "congestion",
+     "mark": "congestion",
+     "ipa": "/kənˈdʒestʃən/",
+     "def": "roads so full of traffic that nothing moves",
+     "audio": "b2-d264-w-congestion.mp3"
+    },
+    {
+     "word": "autopilot",
+     "mark": "autopilot",
+     "ipa": "/ˈɔːtəpaɪlət/",
+     "def": "doing something without thinking about it",
+     "audio": "b2-d264-w-autopilot.mp3"
+    },
+    {
+     "word": "numb",
+     "mark": "numb",
+     "ipa": "/nʌm/",
+     "def": "unable to feel anything",
+     "audio": "b2-d264-w-numb.mp3"
+    },
+    {
+     "word": "drift",
+     "mark": "drift",
+     "ipa": "/drɪft/",
+     "def": "to move slowly without a clear purpose",
+     "audio": "b2-d264-w-drift.mp3"
+    },
+    {
+     "word": "grind",
+     "mark": "grind",
+     "ipa": "/ɡraɪnd/",
+     "def": "long hard work that never seems to end",
+     "audio": "b2-d264-w-grind.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long did the writer spend in a bus each day?",
+     "options": [
+      "Ninety minutes",
+      "Forty minutes",
+      "Two hours",
+      "Half an hour"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was the difference between leaving at seven and twenty past seven?",
+     "options": [
+      "Ten minutes",
+      "Nothing",
+      "An hour",
+      "Forty minutes"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the writer say the autopilot state really is?",
+     "options": [
+      "A good rest",
+      "A useful habit",
+      "A kind of drift, not rest",
+      "A way to read"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the honest arithmetic come to?",
+     "options": [
+      "About two hundred hours",
+      "About two thousand hours",
+      "About a thousand hours",
+      "About five hundred hours"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"congestion\" mean?",
+     "options": [
+      "Roads so full that nothing moves",
+      "A long journey",
+      "A kind of bus",
+      "Bad weather"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 514
+  },
+  {
+   "id": "b2-d265",
+   "day": 265,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الروتين",
+   "theme_key": "routine",
+   "title": "The Quiet Tyranny of Routine",
+   "titleAr": "الروتين اللي بيحكم من غير ما تحس",
+   "canDo": "تناقش سيطرة الروتين على حياتك.",
+   "audio": "b2-d265-story.mp3",
+   "passage": "Routine is not the enemy. I want to say that clearly, because the fashionable thing is to complain about it, and the fashionable thing is wrong.\n\nA *repetitive* life is what makes a life possible. The same coffee, the same walk, the same order of the morning: these are not prisons, they are scaffolding. Nobody has the energy to invent a Tuesday from nothing. The people who despise routine are usually people whose routine is being paid for by somebody else.\n\nSo the *monotonous* days are not the problem. The problem is the *obedience* they quietly ask for.\n\nHere is what I mean. A routine is a set of decisions you made once and then stopped making. That is its whole value, and it is also its danger, because a decision you have stopped making is a decision you are no longer examining. You do not choose to spend every Friday at your mother's house; you stopped choosing some years ago, and now the choosing happens without you, and if somebody asked you why, you would say because it is Friday.\n\n*Predictability* is a fine thing to give other people and a dangerous thing to give yourself. The world can rely on you; that is a virtue. But when you rely on the world to be exactly as it was, you have handed your *spontaneity* to a calendar.\n\nThere is a second cost, and it is harder to see. A routine makes you excellent at one day and blind to the others. The man who has done the same job for fifteen years is not lazy; he is fast, and the speed came from not looking. That is exactly what you want in an emergency and exactly what you do not want in a life, because the world changes its shape slowly, and a person who is not looking will be told about the change by somebody else, in a meeting, with a form.\nI know a man who took a different route home every Thursday for a year, on purpose, with no reason. He said it was to keep the map alive. I thought it was a silly hobby. Then his shop closed, and he was the only person in the street who did not fall apart, and he told me that the Thursday walks were why: he had practiced, once a week, the small act of not doing the obvious thing, and the muscle was there when he needed it.\n\nI am not recommending chaos. I am recommending that you keep one door unlocked. The *chores* will survive either way; they always do. The part of you that can choose something else needs a little exercise, or it will not answer when you call it.",
+   "vocab": [
+    {
+     "word": "repetitive",
+     "mark": "repetitive",
+     "ipa": "/rɪˈpetətɪv/",
+     "def": "happening again and again in the same way",
+     "audio": "b2-d265-w-repetitive.mp3"
+    },
+    {
+     "word": "monotonous",
+     "mark": "monotonous",
+     "ipa": "/məˈnɒtənəs/",
+     "def": "boring because it never changes",
+     "audio": "b2-d265-w-monotonous.mp3"
+    },
+    {
+     "word": "obedience",
+     "mark": "obedience",
+     "ipa": "/əˈbiːdiəns/",
+     "def": "doing what you are told without question",
+     "audio": "b2-d265-w-obedience.mp3"
+    },
+    {
+     "word": "predictability",
+     "mark": "predictability",
+     "ipa": "/prɪˌdɪktəˈbɪləti/",
+     "def": "the quality of always happening the same way",
+     "audio": "b2-d265-w-predictability.mp3"
+    },
+    {
+     "word": "spontaneity",
+     "mark": "spontaneity",
+     "ipa": "/ˌspɒntəˈneɪəti/",
+     "def": "doing things suddenly, without planning",
+     "audio": "b2-d265-w-spontaneity.mp3"
+    },
+    {
+     "word": "chores",
+     "mark": "chores",
+     "ipa": "/tʃɔːz/",
+     "def": "small regular jobs around the house",
+     "audio": "b2-d265-w-chores.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the writer call routine in the second paragraph?",
+     "options": [
+      "A prison",
+      "Scaffolding",
+      "A fashion",
+      "A hobby"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is a routine, according to the writer?",
+     "options": [
+      "Decisions you stopped making",
+      "A plan for the week",
+      "A form of rest",
+      "A kind of work"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who does the writer say can afford to despise routine?",
+     "options": [
+      "Rich people only",
+      "Nobody",
+      "Students",
+      "People whose routine is paid for by somebody else"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the man do every Thursday?",
+     "options": [
+      "Closed his shop",
+      "Visited his mother",
+      "Took a different route home",
+      "Walked to work"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"spontaneity\" mean?",
+     "options": [
+      "Keeping a strict timetable",
+      "Doing things suddenly, without planning",
+      "Being reliable",
+      "Working hard"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 457
+  },
+  {
+   "id": "b2-d266",
+   "day": 266,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الروتين",
+   "theme_key": "routine",
+   "title": "Sundays at the Family House",
+   "titleAr": "جمعة العيلة يوم الحد",
+   "canDo": "توصف جمعة العيلة وترتيبها.",
+   "audio": "b2-d266-story.mp3",
+   "passage": "Every Sunday the family gathers at my *aunt*'s flat, and every Sunday it is the same flat, the same food, and a different argument.\n\nThe *gathering* is not optional and nobody has ever said so. My *uncle* arrives at two and leaves at five, and in between he sits in the same chair and asks the same three questions about work. My *cousin* Rania brings her children and a box of sweets and spends most of the afternoon in the kitchen, not because she is asked to but because the kitchen is where the real conversation happens and she knows it.\n\nMy aunt does not sit down until everybody has eaten. This is not a rule anybody wrote; it is the way she holds the room. If she sat down, the afternoon would end. She knows this, and she has been standing up for thirty years, and last year her knee stopped agreeing with her, and the Sunday after the operation the whole family came and cooked, and she cried in the kitchen doorway and told everybody to sit down and eat, and nobody could make her sit.\n\nThe food is the same every week and this is deliberate. There is a *leftover* pot at the end that everybody takes home in a plastic box, and the box is returned the following Sunday, empty, and the returning of the box is how you say thank you without saying anything.\n\nThere is a geography to the flat that everybody learned as children and nobody has ever redrawn. The good chair is by the window. The corner near the door is for whoever is in trouble with somebody. The balcony is for the men who want to smoke and say the things they will not say in the room. If a stranger came in, he would see a small flat with too many chairs. What is actually there is a map of who is allowed to be comfortable, and it has not changed since 1994, and I am not sure anybody could change it now even if they wanted to.\nThe *affection* in that flat is real and it is also slightly formal, like a coat you wear on a visit. We do not talk about anything difficult until after the tea, and then we talk about it for ten minutes and stop, and the stopping is part of the arrangement. Nobody has ever named the arrangement. It works, and it has survived two deaths, one divorce, a bankruptcy and a serious argument about a piece of land that lasted eleven months.\n\nI used to find Sundays heavy. Now I find them restful, and I notice that I am the one asking the same three questions about work. The seat my uncle sits in has been empty for two years. I sit in it now, and I ask his questions, and the room answers them the way it always did.",
+   "vocab": [
+    {
+     "word": "aunt",
+     "mark": "aunt",
+     "ipa": "/ɑːnt/",
+     "def": "the sister of your father or mother",
+     "audio": "b2-d266-w-aunt.mp3"
+    },
+    {
+     "word": "gathering",
+     "mark": "gathering",
+     "ipa": "/ˈɡæðərɪŋ/",
+     "def": "a meeting of a group of people",
+     "audio": "b2-d266-w-gathering.mp3"
+    },
+    {
+     "word": "uncle",
+     "mark": "uncle",
+     "ipa": "/ˈʌŋkl/",
+     "def": "the brother of your father or mother",
+     "audio": "b2-d266-w-uncle.mp3"
+    },
+    {
+     "word": "cousin",
+     "mark": "cousin",
+     "ipa": "/ˈkʌzn/",
+     "def": "the child of your aunt or uncle",
+     "audio": "b2-d266-w-cousin.mp3"
+    },
+    {
+     "word": "leftover",
+     "mark": "leftover",
+     "ipa": "/ˈleftəʊvə(r)/",
+     "def": "food that was not eaten at the meal",
+     "audio": "b2-d266-w-leftover.mp3"
+    },
+    {
+     "word": "affection",
+     "mark": "affection",
+     "ipa": "/əˈfekʃn/",
+     "def": "a feeling of liking and caring",
+     "audio": "b2-d266-w-affection.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When does the family gather?",
+     "options": [
+      "Every Friday",
+      "Once a month",
+      "Every Sunday",
+      "At Ramadan"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why does Rania spend the afternoon in the kitchen?",
+     "options": [
+      "She is asked to cook",
+      "That is where the real conversation is",
+      "She dislikes the sitting room",
+      "She is not allowed to sit"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why does the aunt not sit down?",
+     "options": [
+      "If she sat down the afternoon would end",
+      "There is no chair",
+      "She prefers standing",
+      "She is still cooking"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does returning the empty box mean?",
+     "options": [
+      "The food was bad",
+      "You want more",
+      "You are late",
+      "Thank you"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"affection\" mean?",
+     "options": [
+      "A formal rule",
+      "A family argument",
+      "A feeling of liking and caring",
+      "A kind of food"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 487
   }
  ]
 }
