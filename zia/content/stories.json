@@ -37774,110 +37774,110 @@
    "day": 297,
    "level": "B2",
    "audience": "متقدم",
-   "theme": "الشغل",
-   "theme_key": "business",
-   "title": "The Economics of Trust",
-   "titleAr": "اقتصاد الثقة",
-   "canDo": "تناقش اقتصاد الثقة في السوق.",
-   "audio": "b2-d297-story.mp3",
-   "passage": "My father bought a car from a man he had never met, in a street, with no paper and no receipt, and the man said he could pay next month.\n\nThat sentence describes an entire economy, and it is not a small one. The *credibility* of that man was not a document. It was eleven years of a shop that opened at seven and a *trustworthy* record of paying his own suppliers on the first of the month. Everybody in that street knew it. My father did not need to check, because the street had already checked, and the checking had happened so slowly that nobody could point to the moment it was done.\n\nThis is what an *honesty* system looks like when it is not enforced by anything. It is cheaper than a bank and faster than a court, and it runs on a currency that has no name: the *integrity* of people who intend to be in the same place next year.\n\nWhat breaks it is not crime. It is anonymity. The moment a market gets big enough that a man can cheat and move, the system collapses, and you get lawyers, deposits, contracts and a *slander* law. All of those are substitutes for the thing that used to be free, which is knowing where somebody lives.\n\nA *testimonial* is the modern, written version of the same thing: a stranger saying that a stranger is all right. We pay for these now. We read reviews before we choose a restaurant, and the review is a small piece of borrowed trust, and the borrowing works until people learn to fake it, and then it stops working, and we invent something else.\n\nThere is a number that shows how much trust is worth, and it is the difference between two prices. A man with a good name pays his supplier in thirty days because the supplier knows the money is coming. A man with a bad name pays in advance, in cash, or pays more. That difference is the interest rate of reputation, and it is invisible on any invoice, and every trader in the market can quote it from memory without being able to explain where the number comes from.\n\nThe thing I find funny is that everybody in business says trust is everything and then builds a system that assumes nobody can be trusted. Both are true. The contract exists because trust is fragile, and the deal happens because trust is present. A man who only has one of those two things either gets robbed or never signs anything, and both of them are ways of not doing business. The interesting companies are the ones where the two things are in the same room: a handshake, and a contract in the drawer that nobody has needed yet.",
+   "theme_key": "economics",
+   "title": "Half Up Front",
+   "titleAr": "نص المبلغ قبل الشغل",
+   "canDo": "تتفق على دفعة مقدمة وجدول دفعات مع مقاول، وتدفع الأخير بعد ما تفحص الشغل.",
+   "audio": "b2-d297-story-rw5-us.mp3",
+   "passage": "Nadia's kitchen was falling apart. The cabinet door over the sink hung by one hinge, and the leak under the sink had already stained the ceiling of the apartment below. The neighbor who recommended her contractor also warned her about him: \"He is good, but he is always short of money. Do not give him everything at the start.\" She found out what that meant on a Tuesday, when he walked around the kitchen for ten minutes and said, \"Forty-five thousand pounds. I can start Sunday.\"\n\n\"Fine,\" she said. \"What do you need from me?\"\n\n\"Thirty thousand up front. Materials.\"\n\nShe had heard this before. Her brother had paid a carpenter twenty thousand up front two years ago and had spent four months looking at a half-finished wardrobe. So she did not say yes and she did not say no. She asked him to sit down and she took out a notebook.\n\n\"I will pay you a *retainer* of ten thousand today,\" she said. \"That covers your first materials order. After that, we do it in *milestones*. When the old cabinets are out and the new ones are delivered, you get fifteen thousand. When the tiles are done and the plumbing holds, another fifteen. The last five thousand stays with me until I have gone through the kitchen with you and written a *punch list* of everything that is not right.\"\n\nHe looked at her for a moment. \"And if I need more for materials?\"\n\n\"Then you send me an *itemized* invoice. Every item, every price, and the receipt for the big ones. I am not paying a number without lines under it.\"\n\nHe agreed, mostly because she was calm and specific and because the job was worth having. The work took nineteen days. Twice he asked for money early, and twice she opened the notebook and pointed at the schedule. On day seventeen she walked through the kitchen with the same notebook and found nine things: a drawer that stuck, a tile cut badly near the door, a socket that did not work, a handle put on the wrong side. That was the punch list. He fixed seven of them the next morning and argued about the other two until she showed him the tile.\n\nShe paid the last five thousand when the list was empty, and she asked him to write one line on the receipt about *workmanship*: one year, if a joint opens or a cabinet drops, he comes back. He wrote it and signed it, and then he laughed and said she should teach a course.\n\nThe *final payment* is the only thing you have that a contractor wants, she told me later. Spend it slowly.",
    "vocab": [
     {
-     "word": "credibility",
-     "mark": "credibility",
-     "ipa": "/ˌkredəˈbɪləti/",
-     "def": "the quality of being believed",
-     "audio": "b2-d297-w-credibility.mp3"
+     "word": "retainer",
+     "mark": "retainer",
+     "ipa": "/rɪˈteɪnər/",
+     "def": "money paid in advance to hold someone's work",
+     "audio": "b2-d297-w-retainer-rw5-us.mp3"
     },
     {
-     "word": "trustworthy",
-     "mark": "trustworthy",
-     "ipa": "/ˈtrʌstwɜːði/",
-     "def": "able to be relied on to be honest",
-     "audio": "b2-d297-w-trustworthy.mp3"
+     "word": "milestone",
+     "mark": "milestones",
+     "ipa": "/ˈmaɪlstoʊn/",
+     "def": "a stage of a job that is finished and checked",
+     "audio": "b2-d297-w-milestone-rw5-us.mp3"
     },
     {
-     "word": "honesty",
-     "mark": "honesty",
-     "ipa": "/ˈɒnəsti/",
-     "def": "the quality of telling the truth",
-     "audio": "b2-d297-w-honesty.mp3"
+     "word": "punch list",
+     "mark": "punch list",
+     "ipa": "/ˈpʌntʃ lɪst/",
+     "def": "a list of small faults to fix before a job is accepted",
+     "audio": "b2-d297-w-punch-list-rw5-us.mp3"
     },
     {
-     "word": "integrity",
-     "mark": "integrity",
-     "ipa": "/ɪnˈteɡrəti/",
-     "def": "the quality of doing the right thing",
-     "audio": "b2-d297-w-integrity.mp3"
+     "word": "itemized",
+     "mark": "itemized",
+     "ipa": "/ˈaɪtəmaɪzd/",
+     "def": "showing every charge separately",
+     "audio": "b2-d297-w-itemized-rw5-us.mp3"
     },
     {
-     "word": "slander",
-     "mark": "slander",
-     "ipa": "/ˈslɑːndə(r)/",
-     "def": "saying untrue things that damage a person's name",
-     "audio": "b2-d297-w-slander.mp3"
+     "word": "workmanship",
+     "mark": "workmanship",
+     "ipa": "/ˈwɜːrkmənʃɪp/",
+     "def": "how well a job has been done by hand",
+     "audio": "b2-d297-w-workmanship-rw5-us.mp3"
     },
     {
-     "word": "testimonial",
-     "mark": "testimonial",
-     "ipa": "/ˌtestɪˈməʊniəl/",
-     "def": "a statement saying how good something is",
-     "audio": "b2-d297-w-testimonial.mp3"
+     "word": "final payment",
+     "mark": "final payment",
+     "ipa": "/ˈfaɪnl ˈpeɪmənt/",
+     "def": "the last part of the money, paid at the end",
+     "audio": "b2-d297-w-final-payment-rw5-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "How did the father buy the car?",
+     "q": "How much did the contractor want before starting?",
      "options": [
-      "From a dealer",
-      "From a man he had never met, with no paper",
-      "From his cousin",
-      "At an auction"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "What was the seller's credibility based on?",
-     "options": [
-      "Eleven years of a shop that paid on time",
-      "A bank guarantee",
-      "A written contract",
-      "His family name"
+      "Thirty thousand pounds",
+      "Ten thousand pounds",
+      "Forty-five thousand pounds",
+      "Five thousand pounds"
      ],
      "answer": 0
     },
     {
-     "q": "What breaks the system of trust?",
+     "q": "What did Nadia offer as a retainer?",
      "options": [
-      "High prices",
-      "Too many shops",
-      "Bad weather",
-      "Anonymity"
+      "Ten thousand pounds",
+      "Fifteen thousand pounds",
+      "Thirty thousand pounds",
+      "Nothing"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "What does the writer say a testimonial is?",
+     "q": "What did she ask for when he needed more materials money?",
      "options": [
-      "A legal document",
-      "A kind of deposit",
-      "A stranger saying a stranger is all right",
-      "A receipt"
+      "An itemized invoice with receipts",
+      "A new contract",
+      "A discount",
+      "A written apology"
      ],
-     "answer": 2
+     "answer": 0
     },
     {
-     "q": "In the story, what does \"integrity\" mean?",
+     "q": "Why did she hold back the last five thousand pounds?",
      "options": [
-      "Having a lot of money",
-      "The quality of doing the right thing",
-      "Being well known",
-      "Signing a contract"
+      "Until the punch list was finished",
+      "Until he bought new tools",
+      "Until the neighbor agreed",
+      "Until the ceiling was painted"
      ],
-     "answer": 1
+     "answer": 0
+    },
+    {
+     "q": "What does \"workmanship\" mean in the story?",
+     "options": [
+      "How well the job was done",
+      "The price of the materials",
+      "The number of workers",
+      "The day the work starts"
+     ],
+     "answer": 0
     }
    ],
-   "words": 469
+   "words": 450,
+   "theme": "الفلوس"
   },
   {
    "id": "b2-d298",
@@ -39094,440 +39094,440 @@
    "day": 309,
    "level": "B2",
    "audience": "متقدم",
-   "theme": "الفلوس",
-   "theme_key": "economics",
-   "title": "The Anatomy of Inflation",
-   "titleAr": "تشريح التضخم",
-   "canDo": "تشرح مكونات التضخم خطوة بخطوة.",
-   "audio": "b2-d309-story.mp3",
-   "passage": "Inflation is not one thing happening. It is four things happening at once, and they feed each other, and that is why it is so hard to stop.\n\nThe first is a *shock* to something people cannot avoid. Fuel, or bread, or the price of the *staple* that every kitchen in the country buys. When that price rises, it rises for everybody on the same day, and there is nothing anybody can do except pay.\n\nThe second is the *spiral* that starts when workers ask for more and employers give it and pass the cost on. This is not greed on either side. It is two people in the same building trying not to be the one who loses, and the losing happens in the middle, in the price of the thing they both buy.\n\nThe third is expectation, and it is the strangest of the four. If everybody believes prices will rise, everybody buys now, and the buying now pushes prices up, and the belief is proven true. That is why a central bank will say a sentence about the future and the sentence does real work. It is not a prediction. It is a small attempt to change what people will do next month.\n\nThe fourth is *core* inflation, which is a word economists use to sound calm. It means inflation with food and energy taken out, and it exists because those two things jump around and hide the trend. The trouble is that food and energy are the only two things a poor family actually spends money on, so the calm number and the family's number are not the same number, and the family knows it.\n\n*Purchasing* power is the thing that is really being measured. A wage that stays the same while prices rise by twenty percent is a wage cut of twenty percent, and nobody had to sign anything for it to happen, and nobody apologized. *Affordability* is not a percentage. It is a specific woman standing in a shop doing arithmetic and putting something back.\n\nThere is one more part of the anatomy that nobody explains, and it is the part that decides how long it lasts. Inflation ends when people stop expecting it, and people stop expecting it when they see a month that is the same as the last month. That is why the first good month matters more than the tenth. A government that announces success in the first good month and is wrong in the second has done more damage than one that says nothing, because the announcement is now part of the expectation, and expectation was the thing being managed.\n\nThe word overpriced is what people say, and it is not accurate. The bread is not overpriced. The money is worth less. That distinction matters, because a shopkeeper who is accused of greed is a man with his own flour bill, and a country that blames shopkeepers for inflation will spend a year being angry at the wrong people.",
+   "theme_key": "offices",
+   "title": "The Bill With Two Numbers",
+   "titleAr": "فاتورة فيها رقمين",
+   "canDo": "تطلب فاتورة مفصلة من المستشفى وتفهم الفرق بين اللي دفعه التأمين واللي عليك.",
+   "audio": "b2-d309-story-rw5-us.mp3",
+   "passage": "Kareem's mother had her gallbladder out on a Thursday morning. The surgery went well, she was home by Saturday, and everybody was relieved. Then the bill arrived, and nobody was relieved anymore.\n\nThe hospital wanted 41,000 pounds. The insurance company said the surgery was covered. Kareem read the paper four times and could not make the two numbers meet. There was a line for \"hospital services,\" a line for \"physician,\" a line for \"anesthesia,\" and a line at the bottom called \"patient responsibility: 9,300.\" That last number was the *out-of-pocket* part, the part the family had to find in the same month as the surgery.\n\nHe called the insurance company first. He was on hold for forty-one minutes, listened to the same three songs, and finally got a woman who gave him a reference number before she said anything else. \"Keep that number,\" she told him. \"Every time you call us, give it first. It saves you ten minutes.\"\n\nThen he called the hospital's billing office and asked for an itemized bill. \"The one you sent me has four lines for a three-day stay,\" he said. \"I want every charge: the room, the lab work, the medication, the surgeon, the anesthesiologist, the supplies.\"\n\nThe woman on the phone said it would take a week. It took nine days, and it came as five pages.\n\nOn page three he found the problem. The anesthesiologist was listed as out-of-network, which is why a large part of the cost had fallen on him. He called the insurance company again, gave the reference number, and a very patient man explained three things. First, the *deductible* for the year had not been fully paid, so the first part of the bill was his by design. Second, the *copay* for the surgery was a fixed 1,500 pounds, and that had already been counted. Third, the anesthesia charge might be corrected, because the hospital was *in-network* and the anesthesiologist worked for the hospital that day.\n\n\"Ask them to resubmit it,\" the man said. \"And ask them to check whether *prior authorization* was on file for the anesthesia. If it was, they cannot bill you as out-of-network for it.\"\n\nKareem wrote an email with those two sentences in it, attached the five pages, and copied the reference number at the top. Three weeks later the total he owed dropped from 9,300 to 3,100 pounds. He paid it and kept the receipt.\n\nHe also learned one useful word for next time: *reimbursement*. If he ever pays a bill himself because the paperwork is slow, that is the form that gets the money back, and it has to be sent within a certain number of days, which is the part everybody forgets.",
    "vocab": [
     {
-     "word": "shock",
-     "mark": "shock",
-     "ipa": "/ʃɒk/",
-     "def": "a sudden event that has a strong effect",
-     "audio": "b2-d309-w-shock.mp3"
+     "word": "out-of-pocket",
+     "mark": "out-of-pocket",
+     "ipa": "/ˌaʊt əv ˈpɑːkɪt/",
+     "def": "money you pay yourself, not the insurance company",
+     "audio": "b2-d309-w-out-of-pocket-rw5-us.mp3"
     },
     {
-     "word": "staple",
-     "mark": "staple",
-     "ipa": "/ˈsteɪpl/",
-     "def": "a basic food that people buy regularly",
-     "audio": "b2-d309-w-staple.mp3"
+     "word": "deductible",
+     "mark": "deductible",
+     "ipa": "/dɪˈdʌktəbl/",
+     "def": "the amount you pay yourself before insurance starts paying",
+     "audio": "b2-d309-w-deductible-rw5-us.mp3"
     },
     {
-     "word": "spiral",
-     "mark": "spiral",
-     "ipa": "/ˈspaɪrəl/",
-     "def": "a situation that keeps getting worse by itself",
-     "audio": "b2-d309-w-spiral.mp3"
+     "word": "copay",
+     "mark": "copay",
+     "ipa": "/ˈkoʊpeɪ/",
+     "def": "a fixed small amount you pay for a medical service",
+     "audio": "b2-d309-w-copay-rw5-us.mp3"
     },
     {
-     "word": "core",
-     "mark": "core",
-     "ipa": "/kɔː(r)/",
-     "def": "the central part with the changeable parts removed",
-     "audio": "b2-d309-w-core.mp3"
+     "word": "in-network",
+     "mark": "in-network",
+     "ipa": "/ˌɪn ˈnetwɜːrk/",
+     "def": "working with your insurance company at agreed prices",
+     "audio": "b2-d309-w-in-network-rw5-us.mp3"
     },
     {
-     "word": "purchasing",
-     "mark": "purchasing",
-     "ipa": "/ˈpɜːtʃəsɪŋ/",
-     "def": "buying something",
-     "audio": "b2-d309-w-purchasing.mp3"
+     "word": "prior authorization",
+     "mark": "prior authorization",
+     "ipa": "/ˈpraɪər ˌɔːθərəˈzeɪʃn/",
+     "def": "permission from insurance before a treatment happens",
+     "audio": "b2-d309-w-prior-authorization-rw5-us.mp3"
     },
     {
-     "word": "affordability",
-     "mark": "affordability",
-     "ipa": "/əˌfɔːdəˈbɪləti/",
-     "def": "how easy something is for people to pay for",
-     "audio": "b2-d309-w-affordability.mp3"
+     "word": "reimbursement",
+     "mark": "reimbursement",
+     "ipa": "/ˌriːɪmˈbɜːrsmənt/",
+     "def": "money paid back to you for something you paid for",
+     "audio": "b2-d309-w-reimbursement-rw5-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "How many things does the writer say are happening at once?",
+     "q": "How much did the hospital first ask for?",
      "options": [
-      "Two",
-      "Four",
-      "Three",
-      "Six"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "What starts the spiral?",
-     "options": [
-      "Workers asking for more and employers passing on the cost",
-      "Shops raising prices",
-      "The government printing money",
-      "Farmers"
+      "41,000 pounds",
+      "9,300 pounds",
+      "3,100 pounds",
+      "1,500 pounds"
      ],
      "answer": 0
     },
     {
-     "q": "Why does expectation matter?",
+     "q": "Why did part of the bill fall on Kareem?",
      "options": [
-      "It changes the weather",
-      "It affects only the rich",
-      "It is not real",
-      "Belief makes people buy now, which raises prices"
+      "The anesthesiologist was listed as out-of-network",
+      "The surgery was not covered at all",
+      "He forgot to pay the copay",
+      "The hospital closed the file"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "What is core inflation?",
+     "q": "What is a copay?",
      "options": [
-      "The lowest inflation of the year",
-      "Inflation in the capital city",
-      "Inflation with food and energy removed",
-      "The average of all prices"
+      "A fixed amount you pay for a service",
+      "The full price of the surgery",
+      "Money paid back to you",
+      "A monthly insurance bill"
      ],
-     "answer": 2
+     "answer": 0
     },
     {
-     "q": "In the story, what does \"staple\" mean?",
+     "q": "What did the insurance man tell him to ask for?",
      "options": [
-      "A kind of shop",
-      "A basic food people buy regularly",
-      "A tax on food",
-      "A price index"
+      "A resubmission and proof of prior authorization",
+      "A different hospital",
+      "A refund of the copay",
+      "A new insurance policy"
      ],
-     "answer": 1
+     "answer": 0
+    },
+    {
+     "q": "What did the total he owed drop to?",
+     "options": [
+      "3,100 pounds",
+      "9,300 pounds",
+      "41,000 pounds",
+      "1,500 pounds"
+     ],
+     "answer": 0
     }
    ],
-   "words": 500
+   "words": 452,
+   "theme": "الحكومة والورق"
   },
   {
    "id": "b2-d310",
    "day": 310,
    "level": "B2",
    "audience": "متقدم",
-   "theme": "الفلوس",
-   "theme_key": "economics",
-   "title": "Who Pays When the Currency Falls",
-   "titleAr": "مين بيتحمل تمن نزول العملة",
-   "canDo": "تحلل مين بيتحمل تمن نزول العملة.",
-   "audio": "b2-d310-story.mp3",
-   "passage": "When the currency falls, the newspaper says the country has become more *competitive*, and the man on the bus says nothing, because he is doing the *arithmetic* in his head.\n\nThe *importer* pays first. Everything he sells arrived on a ship and was paid for in another currency, and the price he paid last month is not the price he will pay next month, and he has a shop full of goods bought at the old rate and a decision to make about whether to sell them at the old price or the new one. Most of them choose something in between and feel dishonest about it, and they are not dishonest; they are translating.\n\nThe *exporter* is supposed to win, and sometimes does, and the winning takes a year. In the first months his costs are local and his revenue is foreign, so the arithmetic is in his favour. But his machines are imported, his materials are imported, and by the second year the advantage has been eaten by exactly the thing that created it.\n\nThe *pensioner* pays in a way nobody writes about. A pension fixed in local money, in a country where the medicine is imported, loses value quietly every month, and the loss never appears as a decision by anybody. There is no announcement. There is a woman at a pharmacy counter counting coins.\n\nA *remittance* is the other side of it. The man working abroad sends money home, and the same amount of foreign currency now becomes more local money, and for one year his family is better off, and the neighborhood notices, and two more young men leave. That is the trap: the fall makes leaving more attractive at exactly the moment the country needs people to stay.\n\nThe shock is not the number in the newspaper. The shock is the month when a shop changes its price twice, and the *traveler* who comes back from abroad finds that the country he left is cheaper than the one he arrived in, and the two facts sit in the same sentence and do not fit.\n\nThere is one more group, and they are the ones who cannot move anything. A man with a small business and a loan in foreign currency watches the number every morning in a way that is not financial. He is not calculating profit. He is calculating how many months he has. The loan was taken in a currency he does not earn, and the gap between the two is now the whole of his life, and no newspaper will interview him, because he is not an economist and his story has no number in it that anybody can use.\n\nWhat I have learned is that a currency is not a scoreboard. It is a distribution: somebody gains, somebody loses, and the losing is usually quiet and the gaining is usually loud. A government that only listens to the loud part will be surprised in about eighteen months.",
+   "theme_key": "offices",
+   "title": "The Form With Nine Boxes",
+   "titleAr": "الورقة اللي فيها تسع خانات",
+   "canDo": "تجمع أوراق التسجيل في مدرسة جديدة من أول زيارة وتاخد قائمة مكتوبة بدل ما ترجع تاني.",
+   "audio": "b2-d310-story-rw5-us.mp3",
+   "passage": "Hala moved to a new apartment in September, which meant her daughter Lina had to change schools in the middle of the year. Hala went to the school office on a Monday with a folder and came back on Thursday, on Sunday, and again the following Tuesday, because each visit she was told about one more paper she did not have.\n\nThe first visit, the man at the desk said, \"Bring the *enrollment* form and her *transcript* from the old school.\" The second visit, the woman at the same desk said the transcript was fine but the *immunization* record had to be stamped by a doctor, not a photocopy of the card. The third visit, a third person asked for *proof of address*: a lease or a utility bill in the parent's name, dated in the last three months. Hala's lease was in her husband's name, and the electricity bill was still in the landlord's.\n\nThe transcript was its own small story. The old school's office said they would send it sealed, which meant Hala could not carry it herself, and the sealed envelope took eleven days to arrive. She went in person, waited two hours behind a long line of parents with the same problem, and came out with an envelope stamped across the flap. The woman at the counter told her to photograph the envelope before she opened it, in case the school later said the papers never arrived.\n\nThen she went home and did something she should have done on day one. She wrote a message to the school's registration office and asked one question: \"Please send me the complete list of documents for enrollment, in writing, including anything needed from the previous school and anything needed for the address.\"\n\nThe answer came the same evening, and it had nine boxes. A *birth certificate*. Previous school's transcript, sealed. Immunization record, stamped. Proof of address. Two photos. The father's ID and hers. A transfer letter from the old school. And a deposit toward the *tuition*, which was 400 pounds and which nobody had mentioned in three visits.\n\nHala made copies of everything twice, put the nine things in one envelope in the order of the list, and went back on a Wednesday morning. She was out in twenty-five minutes. Lina started the next Sunday and came home happy, which made the four visits feel like a bad dream.\n\nShe told me the lesson in one sentence: ask for the list before you ask for anything else, and ask for it in writing so the list does not grow every time a different person stands behind the desk. She keeps the nine-box list in her phone now, with the date on it, for the next time somebody in the family changes schools.",
    "vocab": [
     {
-     "word": "importer",
-     "mark": "importer",
-     "ipa": "/ɪmˈpɔːtə(r)/",
-     "def": "a person or company that buys goods from abroad",
-     "audio": "b2-d310-w-importer.mp3"
+     "word": "enrollment",
+     "mark": "enrollment",
+     "ipa": "/ɪnˈroʊlmənt/",
+     "def": "the act of joining a school officially",
+     "audio": "b2-d310-w-enrollment-rw5-us.mp3"
     },
     {
-     "word": "exporter",
-     "mark": "exporter",
-     "ipa": "/ɪkˈspɔːtə(r)/",
-     "def": "a person or company that sells goods abroad",
-     "audio": "b2-d310-w-exporter.mp3"
+     "word": "transcript",
+     "mark": "transcript",
+     "ipa": "/ˈtrænskrɪpt/",
+     "def": "an official record of a student's grades",
+     "audio": "b2-d310-w-transcript-rw5-us.mp3"
     },
     {
-     "word": "competitive",
-     "mark": "competitive",
-     "ipa": "/kəmˈpetətɪv/",
-     "def": "able to do as well as others",
-     "audio": "b2-d310-w-competitive.mp3"
+     "word": "immunization",
+     "mark": "immunization",
+     "ipa": "/ˌɪmjənəˈzeɪʃn/",
+     "def": "a record of the vaccines a person has had",
+     "audio": "b2-d310-w-immunization-rw5-us.mp3"
     },
     {
-     "word": "pensioner",
-     "mark": "pensioner",
-     "ipa": "/ˈpenʃənə(r)/",
-     "def": "a person who receives a pension",
-     "audio": "b2-d310-w-pensioner.mp3"
+     "word": "proof of address",
+     "mark": "proof of address",
+     "ipa": "/pruːf əv əˈdres/",
+     "def": "a document showing where you live",
+     "audio": "b2-d310-w-proof-of-address-rw5-us.mp3"
     },
     {
-     "word": "remittance",
-     "mark": "remittance",
-     "ipa": "/rɪˈmɪtns/",
-     "def": "money sent home by someone working abroad",
-     "audio": "b2-d310-w-remittance.mp3"
+     "word": "tuition",
+     "mark": "tuition",
+     "ipa": "/tuˈɪʃn/",
+     "def": "the money you pay a school for teaching",
+     "audio": "b2-d310-w-tuition-rw5-us.mp3"
     },
     {
-     "word": "arithmetic",
-     "mark": "arithmetic",
-     "ipa": "/əˈrɪθmətɪk/",
-     "def": "working with numbers",
-     "audio": "b2-d310-w-arithmetic.mp3"
+     "word": "birth certificate",
+     "mark": "birth certificate",
+     "ipa": "/bɜːrθ sərˈtɪfɪkət/",
+     "def": "an official paper recording when and where someone was born",
+     "audio": "b2-d310-w-birth-certificate-rw5-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "Who pays first when the currency falls?",
+     "q": "Why did Hala go to the school four times?",
      "options": [
-      "The exporter",
-      "The pensioner",
-      "The importer",
-      "The government"
-     ],
-     "answer": 2
-    },
-    {
-     "q": "How long does the exporter's advantage last?",
-     "options": [
-      "Five years",
-      "About a year",
-      "A month",
-      "Forever"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "How does the pensioner lose?",
-     "options": [
-      "Quietly, month by month",
-      "In one announcement",
-      "Through a tax rise",
-      "By losing savings"
+      "Each visit she learned about another document",
+      "The school was closed",
+      "Lina was sick",
+      "She lost the folder"
      ],
      "answer": 0
     },
     {
-     "q": "What is the trap of remittances?",
+     "q": "What was wrong with the immunization record?",
      "options": [
-      "The money is taxed",
-      "Banks refuse them",
-      "Families spend it",
-      "Leaving becomes more attractive"
+      "It had to be stamped by a doctor",
+      "It was too old",
+      "It was in English",
+      "It was missing a page"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "In the story, what is a \"remittance\"?",
+     "q": "Why was proof of address difficult for her?",
      "options": [
-      "A bank fee",
-      "A kind of pension",
-      "Money sent home by someone working abroad",
-      "A tax on imports"
+      "The lease and the utility bill were in other names",
+      "She had just moved abroad",
+      "She had no electricity",
+      "The school lost it"
      ],
-     "answer": 2
+     "answer": 0
+    },
+    {
+     "q": "What did she do that fixed the problem?",
+     "options": [
+      "Asked for the complete list in writing",
+      "Complained to the principal",
+      "Paid someone to help",
+      "Changed schools again"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How much was the tuition deposit?",
+     "options": [
+      "400 pounds",
+      "900 pounds",
+      "40 pounds",
+      "Nothing"
+     ],
+     "answer": 0
     }
    ],
-   "words": 497
+   "words": 463,
+   "theme": "الحكومة والورق"
   },
   {
    "id": "b2-d311",
    "day": 311,
    "level": "B2",
    "audience": "متقدم",
-   "theme": "الفلوس",
    "theme_key": "economics",
-   "title": "Subsidies and Their Shadows",
-   "titleAr": "الدعم وظلاله",
-   "canDo": "تناقش الدعم وآثاره الجانبية.",
-   "audio": "b2-d311-story.mp3",
-   "passage": "Every subsidy has a *shadow*, and the shadow is the thing that grows in the place where the price is not allowed to tell the truth.\n\nThe argument for a subsidy is simple and, in a poor country, unanswerable: bread must be cheap because people must eat. Nobody who has stood in that queue argues with the principle. The fiscal cost is real but it is also a choice a country can make, and many do, for decades.\n\nThe shadow is what happens next. When a price is fixed below the cost, somebody must decide who gets the difference, and that decision is made by a *rationing* system, and every rationing system is a set of rules that a determined person can bend. The bending is not always *corruption* in the way people mean. Often it is a *profiteer* with a lorry and a cousin, and often it is a shopkeeper who sells the good flour to a bakery at the market price because otherwise he cannot pay his own rent.\n\nThe *dependency* is the part that takes twenty years to see. A farmer who can sell wheat at a guaranteed price has no reason to improve the yield, and a baker who is paid the same for the same loaf has no reason to bake a better one, and after a generation you have a system where everybody is protected and nobody is good at anything.\n\nThe *deficit* arrives last and it arrives suddenly, because the number is small per family and enormous per country, and it grows with the population, and every government that has tried to touch it has discovered the same thing: the subsidy is not an economic instrument any more. It is a promise, and promises have their own budget.\n\nThere is a version that works, and it is boring and it is expensive. Give the money to the family and let the price float. It costs more in the first two years, it is harder to explain on television, and it does not create a class of people whose living depends on the bending. The countries that did this spent a decade being criticised and ended up with shops that had flour on the shelf and farmers who could name their own price. The countries that did not are still having the same argument, in the same month, every year, with the same sentences.\n\nWhat I would say to somebody designing one is not to abolish it. It is to design the exit at the same time as the entrance. A subsidy without a plan for the day it ends is not a policy. It is a loan from the future, taken out by people who will not be in the room when it is repaid, and the repayment is always made by the poorest, because they are the ones who cannot buy their way around a broken system.",
+   "title": "The Box I Sent Back",
+   "titleAr": "الكرتونة اللي رجعتها",
+   "canDo": "ترجع منتج اشتريته أونلاين صح: تحتفظ بالكرتونة وتصوّر العيب وتستخدم ليبل الإرجاع قبل آخر ميعاد.",
+   "audio": "b2-d311-story-rw5-us.mp3",
+   "passage": "I bought a coffee machine online for 6,400 pounds. It arrived in a big box with the picture of the machine on the front, and inside it was the machine, a plastic scoop, a paper manual in three languages, and a small card with the *order number* printed on it. I put the card in a drawer and threw the outer box in the trash, because the trash truck was coming.\n\nThree weeks later the machine started leaking from the bottom. Not a little. A puddle on the counter every morning, and once on the floor.\n\nI went to the website and found the return page, and this is where I learned three things the hard way.\n\nFirst: the *return window* was thirty days from delivery, and I was on day twenty-two, so I was still inside it, but only just. Second: the item had to come back in its original packaging, and I had thrown the box away. Third: there was a *restocking fee* of fifteen percent if the item came back used, which was 960 pounds, and that fee could be avoided only if the machine was *defective* and I could show it.\n\nSo I did the following. I filmed the leak on my phone, thirty seconds, with the machine running and the puddle growing. I opened the chat on the website and asked the agent to confirm in writing that a defective item could come back without the original box. He wrote one sentence: \"If the item is *damaged*, packaging is not required.\" I took a screenshot of that sentence and kept it, which turned out to be the most useful thing I did all month.\n\nI also learned that the return page had a phone number, and that a person on the phone can approve things the form will not. I called, gave the order number, and the woman on the line opened the return for me while I was talking to her.\n\nI found a box at the supermarket that was almost the right size, and I wrapped the machine in two towels so the trip would not make the damage worse and give them an argument. I printed the *return label* from the website, which was free because the item was defective, and I taped it on. Inside I put a note with the order number, my phone number, and one line: \"Leaking from the base, see video, requesting an *exchange*, not a refund.\"\n\nThe machine reached their warehouse in five days. On day nine I got an email saying the fee was canceled and a new machine was on its way. It arrived and it does not leak.\n\nMy sister bought a blender the same month and kept the box for two months, folded and slid behind the sofa. I used to laugh at her. I do not laugh anymore.",
    "vocab": [
     {
-     "word": "shadow",
-     "mark": "shadow",
-     "ipa": "/ˈʃædəʊ/",
-     "def": "a dark area made by something blocking light",
-     "audio": "b2-d311-w-shadow.mp3"
+     "word": "order number",
+     "mark": "order number",
+     "ipa": "/ˈɔːrdər ˈnʌmbər/",
+     "def": "the reference code for something you bought",
+     "audio": "b2-d311-w-order-number-rw5-us.mp3"
     },
     {
-     "word": "rationing",
-     "mark": "rationing",
-     "ipa": "/ˈræʃənɪŋ/",
-     "def": "limiting how much each person can buy",
-     "audio": "b2-d311-w-rationing.mp3"
+     "word": "return window",
+     "mark": "return window",
+     "ipa": "/rɪˈtɜːrn ˈwɪndoʊ/",
+     "def": "the period when you are allowed to send something back",
+     "audio": "b2-d311-w-return-window-rw5-us.mp3"
     },
     {
-     "word": "corruption",
-     "mark": "corruption",
-     "ipa": "/kəˈrʌpʃn/",
-     "def": "dishonest use of power for money",
-     "audio": "b2-d311-w-corruption.mp3"
+     "word": "restocking fee",
+     "mark": "restocking fee",
+     "ipa": "/ˌriːˈstɑːkɪŋ fiː/",
+     "def": "a charge kept when you return an item",
+     "audio": "b2-d311-w-restocking-fee-rw5-us.mp3"
     },
     {
-     "word": "profiteer",
-     "mark": "profiteer",
-     "ipa": "/ˌprɒfɪˈtɪə(r)/",
-     "def": "someone who makes unfair profit from a shortage",
-     "audio": "b2-d311-w-profiteer.mp3"
+     "word": "defective",
+     "mark": "defective",
+     "ipa": "/dɪˈfektɪv/",
+     "def": "broken or not working as it should",
+     "audio": "b2-d311-w-defective-rw5-us.mp3"
     },
     {
-     "word": "dependency",
-     "mark": "dependency",
-     "ipa": "/dɪˈpendənsi/",
-     "def": "the state of needing something in order to continue",
-     "audio": "b2-d311-w-dependency.mp3"
+     "word": "return label",
+     "mark": "return label",
+     "ipa": "/rɪˈtɜːrn ˈleɪbl/",
+     "def": "a printed address slip for sending a parcel back",
+     "audio": "b2-d311-w-return-label-rw5-us.mp3"
     },
     {
-     "word": "deficit",
-     "mark": "deficit",
-     "ipa": "/ˈdefɪsɪt/",
-     "def": "the amount by which spending is more than income",
-     "audio": "b2-d311-w-deficit.mp3"
+     "word": "damaged",
+     "mark": "damaged",
+     "ipa": "/ˈdæmɪdʒd/",
+     "def": "harmed so that it no longer works properly",
+     "audio": "b2-d311-w-damaged-rw5-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "What is the shadow of a subsidy?",
+     "q": "How much did the coffee machine cost?",
      "options": [
-      "The tax that pays for it",
-      "The queue at the shop",
-      "The cost of bread",
-      "What grows where the price cannot tell the truth"
-     ],
-     "answer": 3
-    },
-    {
-     "q": "What does a fixed price below cost require?",
-     "options": [
-      "A new tax",
-      "A foreign loan",
-      "A rationing system",
-      "A bigger harvest"
-     ],
-     "answer": 2
-    },
-    {
-     "q": "Why does dependency take twenty years to see?",
-     "options": [
-      "The rules change slowly",
-      "Nobody has a reason to improve",
-      "People forget",
-      "Prices rise"
-     ],
-     "answer": 1
-    },
-    {
-     "q": "Who pays when the deficit is repaid?",
-     "options": [
-      "The poorest",
-      "The government",
-      "The farmers",
-      "The importers"
+      "6,400 pounds",
+      "960 pounds",
+      "3,000 pounds",
+      "640 pounds"
      ],
      "answer": 0
     },
     {
-     "q": "In the story, what does \"deficit\" mean?",
+     "q": "Why was the return difficult?",
      "options": [
-      "A kind of subsidy",
-      "A limit on buying",
-      "A promise to farmers",
-      "Spending more than income"
+      "He had thrown away the original box",
+      "He had lost the machine",
+      "He bought it in a shop",
+      "He had no order number"
      ],
-     "answer": 3
+     "answer": 0
+    },
+    {
+     "q": "What is a restocking fee?",
+     "options": [
+      "A charge kept when you return an item",
+      "The delivery cost",
+      "A discount for paying early",
+      "The price of the box"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did he do to avoid the fee?",
+     "options": [
+      "Filmed the leak to prove the machine was defective",
+      "Paid the fee in cash",
+      "Called the police",
+      "Sent it back used"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did he ask for instead of his money back?",
+     "options": [
+      "A replacement machine",
+      "A discount",
+      "A refund and a gift",
+      "A repair"
+     ],
+     "answer": 0
     }
    ],
-   "words": 485
+   "words": 477,
+   "theme": "الفلوس"
   },
   {
    "id": "b2-d312",
    "day": 312,
    "level": "B2",
    "audience": "متقدم",
-   "theme": "الفلوس",
-   "theme_key": "economics",
-   "title": "The Informal Economy",
-   "titleAr": "الاقتصاد غير الرسمي",
-   "canDo": "تشرح الاقتصاد غير الرسمي وأسبابه.",
-   "audio": "b2-d312-story.mp3",
-   "passage": "Half the working people in this city are *unregistered*, and that sentence is not a scandal. It is a description of how the place actually feeds itself.\n\nA man who fixes air conditioners from a phone and a bag of tools is *untaxed*, *undeclared*, and completely real. He has customers, he has a reputation, he has a price list in his head. What he does not have is a license, an office, or a line in any official document. If you asked the ministry, he does not exist. If you asked his street, he is the only person who will come on a Friday.\n\nThe *underground* economy is not the same thing as crime, and the two get confused constantly. Crime is a trade that would be illegal even if it were registered. The informal economy is a trade that would be perfectly legal if the paperwork were affordable. A woman selling bread from her kitchen is not hiding from the law because she is wicked. She is hiding because a shop license costs more than her monthly *livelihood*, and the license is not the end of it; it is the beginning of a chain of inspections.\n\n*Taxable* is the word that decides everything. A state that wants the informal economy to become formal has to make formality cheaper than the alternative. Most do the opposite: they make the license expensive, the inspection frequent, and the fine arbitrary, and then they are surprised that a man prefers to stay invisible.\n\nThere is a cost to being invisible, and the people who pay it are the ones doing the work. No contract means no protection when a customer refuses to pay. No registration means no loan, no insurance, no pension. The man with the bag of tools is free in a way that sounds romantic until he breaks his wrist at forty-five.\n\nThere is one more thing, and it explains why the informal economy grows in a recession rather than shrinking. When a factory closes, forty men do not become unemployed in the official sense; they become self-employed in the informal sense, by the end of the same week, because there is no benefit that arrives fast enough. The statistics then show unemployment falling, which is technically true and completely false, and the minister reads the number and the men read their own hands.\n\nSo the informal economy is not a failure of the poor. It is a rational answer to a system that charges too much for permission. Every government that has actually reduced it did so with one boring move: made the first year of registration free and the first two years of tax tiny. It worked. It always works. It is just not as satisfying as a campaign against the cheats.",
+   "theme_key": "business",
+   "title": "Two Offers, One Table",
+   "titleAr": "عرضين وجدول واحد",
+   "canDo": "تقارن عرضين شغل على ورقة واحدة بالراتب الصافي والبدلات والإجازات بدل ما تختار بالشعور.",
+   "audio": "b2-d312-story-rw5-us.mp3",
+   "passage": "Omar got two job offers in the same week, and for three days he could not sleep. One was from a logistics company in Alexandria, the other from a software firm that let him work from home three days a week. He liked the second one more. He was afraid he was choosing with his feelings.\n\nSo he did what his cousin, an accountant, told him to do: he asked both companies for the same written *breakdown*, and he put it all in one table on a sheet of paper he kept in his wallet.\n\nOffer A, the logistics company: 28,000 pounds a month *gross*, private medical insurance for him and his wife, a company phone, and a *sign-on bonus* of one month's pay after the first three months. Thirteen days of *paid time off*.\n\nOffer B, the software firm: 26,000 gross, medical insurance for him only, a *relocation* allowance of 15,000 because the office was in another city and he would need to visit twice a month, twenty days of paid time off, and a yearly review with a number attached to it.\n\nThe table changed the decision. The insurance for his wife was worth about 9,000 a year, which was more than the 2,000 a month difference in salary. The extra seven days of paid time off were worth something too, but the relocation allowance would mostly go to train tickets. When he wrote the numbers down, the two offers were much closer than they had felt at two in the morning.\n\nHe also asked one question that neither company had answered in the letter: how much the monthly insurance payment would be taken out of his salary, and whether the yearly review had a minimum or only a hope. The logistics company said the review depended on performance. The software firm sent a page with two numbers on it, one for a good year and one for a normal one. That page told him more about the two places than the interviews had.\n\nThen he worked out the *net pay* for both offers, because gross is a nice number that nobody actually receives. After tax and insurance, the difference was 1,400 a month, not 2,000.\n\nThen he did one more thing, which he says was the real lesson. He went back to the software firm and told them the truth: he wanted the job, and he needed the family medical insurance to say yes. He was nervous for two days. They came back with the insurance added, and he took it.\n\nHe told me the numbers did not decide for him. They only showed him where he was free to ask. \"Before the table, I thought I was choosing between 28 and 26,\" he said. \"After it, I was choosing between two packages, and one of them had room in it.\"",
    "vocab": [
     {
-     "word": "unregistered",
-     "mark": "unregistered",
-     "ipa": "/ˌʌnˈredʒɪstəd/",
-     "def": "not on any official list",
-     "audio": "b2-d312-w-unregistered.mp3"
+     "word": "gross",
+     "mark": "gross",
+     "ipa": "/ɡroʊs/",
+     "def": "the amount before tax and other payments are taken out",
+     "audio": "b2-d312-w-gross-rw5-us.mp3"
     },
     {
-     "word": "untaxed",
-     "mark": "untaxed",
-     "ipa": "/ʌnˈtækst/",
-     "def": "not having tax paid on it",
-     "audio": "b2-d312-w-untaxed.mp3"
+     "word": "sign-on bonus",
+     "mark": "sign-on bonus",
+     "ipa": "/ˈsaɪn ɑːn ˈboʊnəs/",
+     "def": "extra money paid for accepting a job",
+     "audio": "b2-d312-w-sign-on-bonus-rw5-us.mp3"
     },
     {
-     "word": "undeclared",
-     "mark": "undeclared",
-     "ipa": "/ˌʌndɪˈkleəd/",
-     "def": "not reported to the authorities",
-     "audio": "b2-d312-w-undeclared.mp3"
+     "word": "paid time off",
+     "mark": "paid time off",
+     "ipa": "/peɪd taɪm ɔːf/",
+     "def": "days you can be away from work and still be paid",
+     "audio": "b2-d312-w-paid-time-off-rw5-us.mp3"
     },
     {
-     "word": "underground",
-     "mark": "underground",
-     "ipa": "/ˈʌndəɡraʊnd/",
-     "def": "hidden and not officially known",
-     "audio": "b2-d312-w-underground.mp3"
+     "word": "relocation",
+     "mark": "relocation",
+     "ipa": "/ˌriːloʊˈkeɪʃn/",
+     "def": "moving to a new place for work",
+     "audio": "b2-d312-w-relocation-rw5-us.mp3"
     },
     {
-     "word": "livelihood",
-     "mark": "livelihood",
-     "ipa": "/ˈlaɪvlihʊd/",
-     "def": "the way a person earns money to live",
-     "audio": "b2-d312-w-livelihood.mp3"
+     "word": "net pay",
+     "mark": "net pay",
+     "ipa": "/net peɪ/",
+     "def": "the money you actually receive after tax",
+     "audio": "b2-d312-w-net-pay-rw5-us.mp3"
     },
     {
-     "word": "taxable",
-     "mark": "taxable",
-     "ipa": "/ˈtæksəbl/",
-     "def": "able to be taxed by the government",
-     "audio": "b2-d312-w-taxable.mp3"
+     "word": "breakdown",
+     "mark": "breakdown",
+     "ipa": "/ˈbreɪkdaʊn/",
+     "def": "a list that separates the parts of a total",
+     "audio": "b2-d312-w-breakdown-rw5-us.mp3"
     }
    ],
    "quiz": [
     {
-     "q": "What does the writer say about half the working people?",
+     "q": "What did Omar ask both companies for?",
      "options": [
-      "They are unregistered",
-      "They are unemployed",
-      "They are criminals",
-      "They are rich"
+      "A written breakdown of the offer",
+      "More vacation",
+      "A higher salary",
+      "A company car"
      ],
      "answer": 0
     },
     {
-     "q": "What does the air conditioner man not have?",
+     "q": "What did Offer A pay each month?",
      "options": [
-      "Customers",
-      "A reputation",
-      "Tools",
-      "A license"
+      "28,000 pounds gross",
+      "26,000 pounds gross",
+      "15,000 pounds",
+      "9,000 pounds"
      ],
-     "answer": 3
+     "answer": 0
     },
     {
-     "q": "What is the difference between the underground economy and crime?",
+     "q": "Why was the insurance important?",
      "options": [
-      "There is none",
-      "Crime pays better",
-      "The informal trade would be legal if paperwork were affordable",
-      "The informal trade is violent"
+      "It covered his wife and was worth about 9,000 a year",
+      "It was the cheapest part of the offer",
+      "It replaced the salary",
+      "It came with a phone"
      ],
-     "answer": 2
+     "answer": 0
     },
     {
-     "q": "What do governments usually do wrong?",
+     "q": "What did he ask the software firm to change?",
      "options": [
-      "Make registration free",
-      "Make the license expensive and the fine arbitrary",
-      "Reduce the tax",
-      "Ignore the problem"
+      "Add family medical insurance",
+      "Raise the salary by 2,000",
+      "Remove probation",
+      "Give him a car"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
-     "q": "In the story, what does \"livelihood\" mean?",
+     "q": "What does \"gross\" mean here?",
      "options": [
-      "The way a person earns money to live",
-      "A kind of license",
-      "A monthly tax",
-      "A shop"
+      "The pay before tax is taken out",
+      "The pay after tax",
+      "The yearly bonus",
+      "The total of all benefits"
      ],
      "answer": 0
     }
    ],
-   "words": 465
+   "words": 474,
+   "theme": "الشغل"
   },
   {
    "id": "b2-d313",
