@@ -2210,7 +2210,7 @@
    "title": "A Sunday with My Grandmother",
    "titleAr": "حد مع ست الكل",
    "canDo": "تحكي يوم مع حد من عيلتك ووصف البيت.",
-   "audio": "a2-d103-story-rw41-us.mp3",
+   "audio": "a2-d103-story-rw42-us.mp3",
    "passage": "Every other Sunday I *spend* the day at my grandmother's apartment. It is small, on the ground floor, and it smells like *kettle* steam and old wood. There is a photograph of my grandfather on the wall, and a clock that is always ten minutes fast.\n\nShe wakes up at five, but she waits for me to arrive before she makes breakfast. \"Sit,\" she says, and points at the chair near the window. Then she opens the *cabinet* and takes out everything she needs.\n\nHer *recipe* for the beans is not written anywhere. She says it out loud while she cooks, and I write it in my phone. Every time, it is a little different.\n\n\"You are not writing it right,\" she tells me.\n\n\"Then say it again, Grandma.\"\n\nAfter breakfast we watch an old movie. She falls *asleep* in the middle, and I put a blanket on her. When she wakes up, she says, \"I was not asleep. I was listening.\"\n\nAt four, my uncle arrives with his children. The apartment gets loud, and she becomes a different person: a *grown-up* who gives orders and counts heads. I make the tea and stay until it gets dark.",
    "vocab": [
     {
@@ -12482,8 +12482,8 @@
    "title": "The Night Guard's Chair",
    "titleAr": "كرسي حارس الليل",
    "canDo": "تتكلم عن شغل الحراسة والورديات.",
-   "audio": "a2-d108-story-rw39-us.mp3",
-   "passage": "Uncle Sabry is a night guard in a factory. He starts at ten and finishes at six. He wears a *badge* with his name and a *whistle* that he has never used.\n\nHis job is *rounds*: he walks around the building four times a night and writes the time in a *logbook*. If he writes 2:15, he was at the gate at 2:15. If he writes 2:15 twice, somebody will ask him why.\n\nOn Fridays he brings his own tea in a small flask, because the machine in the guard room has been broken since 2021.\n\nHe carries a *radio* and a flashlight. The radio plays music until midnight, then the station changes to talk about the next day's prices, and he turns it off.\n\n\"Do you get *sleepy*?\" I ask.\n\n\"At three, always,\" he says. \"I stand up and walk. If I sit, I sleep. That is why the chair is there and I do not use it.\"\n\nThe chair by the gate is old and comfortable. He says it is a test: the man who sits in it is the man who loses the job. In eleven years he has seen four men sit in that chair.",
+   "audio": "a2-d108-story-rw42-us.mp3",
+   "passage": "Uncle Sabry is a night guard in a factory. He starts at ten and finishes at six. He wears a *badge* with his name and a *whistle* that he has never used.\n\nHis job is *rounds*: he walks around the building four times a night and writes the time in a *logbook*. If he writes 2:15, he was at the gate at 2:15. If he writes 2:15 twice, somebody will ask him why.\n\nOn Fridays he brings his own tea in a small thermos, because the machine in the guard room has been broken since 2021.\n\nHe carries a *radio* and a flashlight. The radio plays music until midnight, then the station changes to talk about the next day's prices, and he turns it off.\n\n\"Do you get *sleepy*?\" I ask.\n\n\"At three, always,\" he says. \"I stand up and walk. If I sit, I sleep. That is why the chair is there and I do not use it.\"\n\nThe chair by the gate is old and comfortable. He says it is a test: the man who sits in it is the man who loses the job. In eleven years he has seen four men sit in that chair.",
    "vocab": [
     {
      "word": "badge",
@@ -12922,8 +12922,8 @@
    "title": "The Boy Who Delivers Water",
    "titleAr": "الولد اللي بيوصّل المية",
    "canDo": "تتكلم عن شغل توصيل ومواعيده.",
-   "audio": "a2-d112-story-rw39-us.mp3",
-   "passage": "Every morning at seven, a boy called Ali comes to our *apartment* with two big *bottles* of water. He rings the *doorbell* with his elbow because his hands are full.\n\nHe is fifteen and he has forty apartments on his route. He knows which ones want water on Monday and which on Thursday. He knows who pays at the end of the month and who pays nothing.\n\n\"You are early today,\" I say.\n\n\"The *supply* came at five,\" he says. \"When the water comes late, I finish at nine at night.\"\n\nHe does not use the elevator. He says the elevator is slower than his legs, and anyway he needs the *refill* money for his sister's school.\n\nIn summer, when everybody is *thirsty*, he takes a hose and fills bottles in the courtyard for the children, free. \"I do not sell water to children,\" he says.\n\nHe says he wants to be a mechanic one day, and he already knows the name of every part of a motorbike.\n\nOne day he came with a small notebook and asked me to write my name. \"For the new building,\" he said. \"Two more floors. I will be there at six.\"",
+   "audio": "a2-d112-story-rw42-us.mp3",
+   "passage": "Every morning at seven, a boy called Ali comes to our *apartment* with two big *bottles* of water. He rings the *doorbell* with his elbow because his hands are full.\n\nHe is fifteen and he has forty apartments on his route. He knows which ones want water on Monday and which on Thursday. He knows who pays at the end of the month and who pays nothing.\n\n\"You are early today,\" I say.\n\n\"The *supply* came at five,\" he says. \"When the water comes late, I finish at nine at night.\"\n\nHe does not use the elevator. He says the elevator is slower than his legs, and anyway he needs the *refill* money for his sister's school.\n\nIn summer, when everybody is *thirsty*, he takes a hose and fills bottles in the courtyard for the children, free. \"I do not sell water to children,\" he says.\n\nHe says he wants to be a mechanic one day, and he already knows the name of every part of a motorcycle.\n\nOne day he came with a small notebook and asked me to write my name. \"For the new building,\" he said. \"Two more floors. I will be there at six.\"",
    "vocab": [
     {
      "word": "apartment",
@@ -13555,7 +13555,7 @@
       "The color",
       "The price",
       "The collar and the crease",
-      "The cupboard"
+      "The cabinet"
      ],
      "answer": 2
     },
@@ -15232,8 +15232,8 @@
    "title": "A Seat by the Window, Please",
    "titleAr": "مكان جنب الشباك لو سمحت",
    "canDo": "تختار مكانك في القطر وتطلب تغييره.",
-   "audio": "a2-d133-story.mp3",
-   "passage": "I always ask for a seat by the window, and I am always given a seat *facing* *backwards* next to the toilet. This is the law of *trains*.\n\nThis time I *reserved* early. The man at the desk showed me the map of the coach on his screen and said, \"This one, by the window, with a table.\" I said yes before he finished the sentence.\n\nWhen I got on, a woman was sitting in my seat. She had a baby, three bags, and the face of a person who has not slept. She said, \"I am sorry, I need the table for the milk.\"\n\nWhat do you say to that? I said, \"No problem,\" and took her seat, which was in the middle, with no *legroom* and no *plug* for the phone.\n\nTwo hours later she sent her older son to bring me a sandwich. Then she moved the baby and said, \"Sit here for the last hour. I do not need the table now.\"\n\nSo I got my window for one hour, at sunset, and it was enough. The best seat on a train is the one somebody gives you.",
+   "audio": "a2-d133-story-rw42-us.mp3",
+   "passage": "I always ask for a seat by the window, and I am always given a seat *facing* *backward* next to the restroom. This is the law of *trains*.\n\nThis time I *reserved* early. The man at the desk showed me the map of the car on his screen and said, \"This one, by the window, with a table.\" I said yes before he finished the sentence.\n\nWhen I got on, a woman was sitting in my seat. She had a baby, three bags, and the face of a person who has not slept. She said, \"I am sorry, I need the table for the milk.\"\n\nWhat do you say to that? I said, \"No problem,\" and took her seat, which was in the middle, with no *legroom* and no *plug* for the phone.\n\nTwo hours later she sent her older son to bring me a sandwich. Then she moved the baby and said, \"Sit here for the last hour. I do not need the table now.\"\n\nSo I got my window for one hour, at sunset, and it was enough. The best seat on a train is the one somebody gives you.",
    "vocab": [
     {
      "word": "facing",
@@ -15243,11 +15243,11 @@
      "audio": "a2-d133-w-facing.mp3"
     },
     {
-     "word": "backwards",
-     "mark": "backwards",
-     "ipa": "/ˈbækwədz/",
+     "word": "backward",
+     "mark": "backward",
+     "ipa": "/ˈbækwərd/",
      "def": "in the direction behind you",
-     "audio": "a2-d133-w-backwards.mp3"
+     "audio": "a2-d133-w-backward-rw42-us.mp3"
     },
     {
      "word": "reserved",
@@ -15283,7 +15283,7 @@
      "q": "What seat is he always given?",
      "options": [
       "By the window",
-      "Facing backwards near the toilet",
+      "Facing backward near the restroom",
       "At a table",
       "In first class"
      ],
@@ -15449,11 +15449,11 @@
    "audience": "ما بعد المبتدئ",
    "theme": "مكان جديد",
    "theme_key": "settling",
-   "title": "The Flat with the Broken Door",
+   "title": "The Apartment with the Broken Door",
    "titleAr": "الشقة اللي بابها مكسور",
    "canDo": "تشتكي من عطل في الشقة وتطلب تصليح.",
-   "audio": "a2-d135-story.mp3",
-   "passage": "The flat was cheap, and now I know why. The door does not close, the window has *rust* on the frame, and one wall is *moldy* from the rain.\n\nI called the *landlady* on the second day. She said, \"The *lease* says the small repairs are yours.\"\n\n\"A door is not a small repair.\"\n\n\"Then read the *lease*,\" she said, and hung up.\n\nSo I read it. She was right about small repairs, and wrong about the door, because the door is written on page two as the owner's work.\n\nI bought a *hammer* and a box of *nails* and fixed the window myself, badly. Then I sent her a photograph of the door and a photograph of page two, and said, \"This one is yours.\"\n\nThe carpenter came on Friday. He fixed the door in an hour and did not speak once. The deposit stayed where it was, and the wall is still moldy, but the door closes now, and that is a start. In this city, a door that closes is a whole philosophy, and I am learning the language one hinge at a time.",
+   "audio": "a2-d135-story-rw42-us.mp3",
+   "passage": "The apartment was cheap, and now I know why. The door does not close, the window has *rust* on the frame, and one wall is *moldy* from the rain.\n\nI called the *landlady* on the second day. She said, \"The *lease* says the small repairs are yours.\"\n\n\"A door is not a small repair.\"\n\n\"Then read the *lease*,\" she said, and hung up.\n\nSo I read it. She was right about small repairs, and wrong about the door, because the door is written on page two as the owner's work.\n\nI bought a *hammer* and a box of *nails* and fixed the window myself, badly. Then I sent her a photograph of the door and a photograph of page two, and said, \"This one is yours.\"\n\nThe carpenter came on Friday. He fixed the door in an hour and did not speak once. The deposit stayed where it was, and the wall is still moldy, but the door closes now, and that is a start. In this city, a door that closes is a whole philosophy, and I am learning the language one hinge at a time.",
    "vocab": [
     {
      "word": "rust",
@@ -15500,10 +15500,10 @@
    ],
    "quiz": [
     {
-     "q": "What is wrong with the flat?",
+     "q": "What is wrong with the apartment?",
      "options": [
       "There is no water",
-      "The lift is broken",
+      "The elevator is broken",
       "It is too small",
       "The door does not close"
      ],
@@ -15735,7 +15735,7 @@
       "The joint",
       "The pipe",
       "The tank",
-      "The tap"
+      "The faucet"
      ],
      "answer": 0
     },
@@ -15892,8 +15892,8 @@
    "title": "The First Winter Alone",
    "titleAr": "أول شتا لوحدي",
    "canDo": "تتكلم عن أول شتا في مكان جديد.",
-   "audio": "a2-d139-story.mp3",
-   "passage": "My first winter alone taught me three things: a *draft* is a person, *heating* is a language, and *boots* are not shoes.\n\nI came from a city where winter means a jacket. Here, winter means a *jumper*, then a second jumper, then a coat over both. The flat had a *radiator* in every room, and I did not understand how they worked, so I kept the small one on and the big one off, and I was cold for eleven days.\n\nA neighbor heard me coughing in the corridor and knocked. She looked at the radiator, turned a small key, and said one word: \"Air.\"\n\nThen she showed me how to put a *scarf* around my neck at night, which I thought was a joke, and how to put a towel at the bottom of the door for the draft.\n\nI bought boots in the second week. Real boots, heavy, ugly, warm. My feet have never been so happy in their life.\n\nIn March I took the towel away from the door and felt like a man who had won something small and important.",
+   "audio": "a2-d139-story-rw42-us.mp3",
+   "passage": "My first winter alone taught me three things: a *draft* is a person, *heating* is a language, and *boots* are not shoes.\n\nI came from a city where winter means a jacket. Here, winter means a *sweater*, then a second sweater, then a coat over both. The apartment had a *radiator* in every room, and I did not understand how they worked, so I kept the small one on and the big one off, and I was cold for eleven days.\n\nA neighbor heard me coughing in the corridor and knocked. She looked at the radiator, turned a small key, and said one word: \"Air.\"\n\nThen she showed me how to put a *scarf* around my neck at night, which I thought was a joke, and how to put a towel at the bottom of the door for the draft.\n\nI bought boots in the second week. Real boots, heavy, ugly, warm. My feet have never been so happy in their life.\n\nIn March I took the towel away from the door and felt like a man who had won something small and important.",
    "vocab": [
     {
      "word": "draft",
@@ -15917,11 +15917,11 @@
      "audio": "a2-d139-w-radiator.mp3"
     },
     {
-     "word": "jumper",
-     "mark": "jumper",
-     "ipa": "/ˈdʒʌmpər/",
+     "word": "sweater",
+     "mark": "sweater",
+     "ipa": "/ˈswetər/",
      "def": "a warm knitted piece of clothing for the top",
-     "audio": "a2-d139-w-jumper.mp3"
+     "audio": "a2-d139-w-sweater-rw42-us.mp3"
     },
     {
      "word": "boots",
@@ -15983,7 +15983,7 @@
      "q": "In the story, what is a \"draft\"?",
      "options": [
       "A kind of radiator",
-      "A warm jumper",
+      "A warm sweater",
       "A towel",
       "Cold air coming through a gap"
      ],
@@ -16112,8 +16112,8 @@
    "title": "The Neighbor Who Cooked Too Much",
    "titleAr": "الجار اللي بيطبخ كتير",
    "canDo": "تتعامل مع جار بيجيب لك أكل.",
-   "audio": "a2-d141-story.mp3",
-   "passage": "The woman on the second floor *cooks* for eight people and lives alone. This is a problem only for me, because she brings the extra food down to my door.\n\nOn Tuesday it was a *saucepan* of rice with vegetables. On Thursday it was soup, still hot, with a cloth around the *stove* pot so it would not burn my hands.\n\nI tried to say no, *politely*, twice. She did not hear me. You cannot refuse food from a woman who has already carried it down two floors, and you cannot offer money, because money is an insult and she will tell the whole building.\n\nSo I eat what she gives me and I give back the empty pot with something inside: fruit, sweets, a *helping* of my mother's recipe when my mother sends me the spices.\n\nLast week I asked her why she does it. She said, \"I cook for eight because I do not know how to cook for one. You eat it because you do not know how to cook at all. It is a good *tub* for both of us.\" I did not correct the word. It was the truest sentence of the month.",
+   "audio": "a2-d141-story-rw42-us.mp3",
+   "passage": "The woman on the second floor *cooks* for eight people and lives alone. This is a problem only for me, because she brings the extra food down to my door.\n\nOn Tuesday it was a *saucepan* of rice with vegetables. On Thursday it was soup, still hot, with a cloth around the *stove* pot so it would not burn my hands.\n\nI tried to say no, *politely*, twice. She did not hear me. You cannot refuse food from a woman who has already carried it down two floors, and you cannot offer money, because money is an insult and she will tell the whole building.\n\nSo I eat what she gives me and I give back the empty pot with something inside: fruit, candy, a *helping* of my mother's recipe when my mother sends me the spices.\n\nLast week I asked her why she does it. She said, \"I cook for eight because I do not know how to cook for one. You eat it because you do not know how to cook at all. It is a good *tub* for both of us.\" I did not correct the word. It was the truest sentence of the month.",
    "vocab": [
     {
      "word": "saucepan",
@@ -16194,7 +16194,7 @@
      "options": [
       "Money",
       "A new pot",
-      "The empty pot with fruit or sweets",
+      "The empty pot with fruit or candy",
       "Nothing"
      ],
      "answer": 2
@@ -16222,15 +16222,15 @@
    "title": "Learning to Ask for Directions",
    "titleAr": "اتعلمت أسأل عن الطريق",
    "canDo": "تسأل عن الاتجاهات من غير ما تتوه.",
-   "audio": "a2-d142-story-us.mp3",
-   "passage": "In my first month I did not ask anybody for directions. I used my phone, and when my phone was wrong I walked for an hour and told nobody.\n\nThat changed because of a *roundabout*. I stood at it for ten minutes with three roads and no idea, and a man with a newspaper saw me and said, \"Where?\"\n\nHe pointed *past* the bank, said \"the *avenue* after the *crossroads*, then ask again,\" and walked on. I followed his hand and found it in four minutes.\n\nNow I ask everybody. Taxi drivers, shopkeepers, the boys at the corner. I have learned the words that matter: \"*further* down\", \"behind the mosque\", \"the second turn\". I have learned that a man pointing with his whole arm covers more ground than his finger, and that *nearby* is a word about direction, not distance.\n\nMy wife says I ask too much and people think I am lost. I am not lost. I am collecting the city, one question at a time, and the city answers better than the phone. A phone knows the street. A man knows the corner where the street begins.",
+   "audio": "a2-d142-story-rw42-us.mp3",
+   "passage": "In my first month I did not ask anybody for directions. I used my phone, and when my phone was wrong I walked for an hour and told nobody.\n\nThat changed because of a *traffic circle*. I stood at it for ten minutes with three roads and no idea, and a man with a newspaper saw me and said, \"Where?\"\n\nHe pointed *past* the bank, said \"the *avenue* after the *crossroads*, then ask again,\" and walked on. I followed his hand and found it in four minutes.\n\nNow I ask everybody. Taxi drivers, shopkeepers, the boys at the corner. I have learned the words that matter: \"*further* down\", \"behind the mosque\", \"the second turn\". I have learned that a man pointing with his whole arm covers more ground than his finger, and that *nearby* is a word about direction, not distance.\n\nMy wife says I ask too much and people think I am lost. I am not lost. I am collecting the city, one question at a time, and the city answers better than the phone. A phone knows the street. A man knows the corner where the street begins.",
    "vocab": [
     {
-     "word": "roundabout",
-     "mark": "roundabout",
-     "ipa": "/ˈraʊndəbaʊt/",
+     "word": "traffic circle",
+     "mark": "traffic circle",
+     "ipa": "/ˈtræfɪk ˌsɜːrkl/",
      "def": "a round place where several roads meet",
-     "audio": "a2-d142-w-roundabout-us.mp3"
+     "audio": "a2-d142-w-traffic-circle-rw42-us.mp3"
     },
     {
      "word": "past",
@@ -16283,7 +16283,7 @@
      "q": "Where did he stand for ten minutes?",
      "options": [
       "At a station",
-      "At a roundabout",
+      "At a traffic circle",
       "At a crossroads",
       "At a bank"
      ],
@@ -16320,7 +16320,7 @@
      "answer": 2
     }
    ],
-   "words": 189
+   "words": 190
   },
   {
    "id": "a2-d143",
@@ -16332,8 +16332,8 @@
    "title": "The Office on the Third Floor",
    "titleAr": "المكتب في الدور التالت",
    "canDo": "تتعامل مع مكتب في شركة وتعرف تروح فين.",
-   "audio": "a2-d143-story.mp3",
-   "passage": "My first day in the new *office* took forty minutes and three wrong doors.\n\nThe building has one *pass* for visitors, and the man at the desk gave me a paper that said third floor. The lift has buttons for floors 1, 2, 4 and 5, because the button for 3 has been broken since the summer, which everybody knows except visitors.\n\nSo I went to the fourth floor and walked down one. I opened a door and found a *photocopier* and a man who said, \"Not here,\" without looking up.\n\nThe second door was the canteen. The third was right. A *colleague* from the second floor saw me in the corridor and showed me the door. A woman showed me a chair and said the *director* would come in ten minutes, and he came in twenty-five, and he was kind about it.\n\nThe *interview* was short. He asked three questions and then talked about the city for fifteen minutes, which I later learned is how people here decide if they like you.\n\nI got the job. On Monday I will take the lift to the fourth floor and walk down one, like everybody else.",
+   "audio": "a2-d143-story-rw42-us.mp3",
+   "passage": "My first day in the new *office* took forty minutes and three wrong doors.\n\nThe building has one *pass* for visitors, and the man at the desk gave me a paper that said third floor. The elevator has buttons for floors 1, 2, 4 and 5, because the button for 3 has been broken since the summer, which everybody knows except visitors.\n\nSo I went to the fourth floor and walked down one. I opened a door and found a *photocopier* and a man who said, \"Not here,\" without looking up.\n\nThe second door was the canteen. The third was right. A *colleague* from the second floor saw me in the corridor and showed me the door. A woman showed me a chair and said the *director* would come in ten minutes, and he came in twenty-five, and he was kind about it.\n\nThe *interview* was short. He asked three questions and then talked about the city for fifteen minutes, which I later learned is how people here decide if they like you.\n\nI got the job. On Monday I will take the elevator to the fourth floor and walk down one, like everybody else.",
    "vocab": [
     {
      "word": "office",
@@ -16390,7 +16390,7 @@
      "answer": 3
     },
     {
-     "q": "Why could he not take the lift to the third floor?",
+     "q": "Why could he not take the elevator to the third floor?",
      "options": [
       "The lift is old",
       "He had no pass",
@@ -17102,8 +17102,8 @@
    "title": "The Landlord's List",
    "titleAr": "قايمة صاحب الشقة",
    "canDo": "تقرا شروط الإيجار وتسأل عن حاجة مش فاهمها.",
-   "audio": "a2-d150-story-us.mp3",
-   "passage": "When I left the old flat, the landlord came with a paper and a pen, and we walked from room to room like two men looking at a crime.\n\nHe had a list of *conditions*: the *walls*, the doors, the windows, the kitchen. Next to each one there was a line for a number.\n\n\"This mark on the wall,\" he said. \"We deduct fifty.\"\n\n\"That was there before. I have a photograph.\"\n\nHe looked at the photograph and wrote nothing. Then he found a *damage* on the door that I had not seen, and I said, \"Show me the *clause* about normal use.\"\n\nHe read it. He read it twice. Then he said, \"Fine. No money for the door.\"\n\nAt the end he had to *hand back* the deposit minus eighty pounds for cleaning, which was fair and which I paid without an argument. I *inspected* the flat myself before I left, and I took eleven photographs, and I learned that a blank line on a paper is not a small thing. It is a door somebody left open, and I will read every line twice from now on.",
+   "audio": "a2-d150-story-rw42-us.mp3",
+   "passage": "When I left the old apartment, the landlord came with a paper and a pen, and we walked from room to room like two men looking at a crime.\n\nHe had a list of *conditions*: the *walls*, the doors, the windows, the kitchen. Next to each one there was a line for a number.\n\n\"This mark on the wall,\" he said. \"We deduct fifty.\"\n\n\"That was there before. I have a photograph.\"\n\nHe looked at the photograph and wrote nothing. Then he found a *damage* on the door that I had not seen, and I said, \"Show me the *clause* about normal use.\"\n\nHe read it. He read it twice. Then he said, \"Fine. No money for the door.\"\n\nAt the end he had to *hand back* the deposit minus eighty pounds for cleaning, which was fair and which I paid without an argument. I *inspected* the apartment myself before I left, and I took eleven photographs, and I learned that a blank line on a paper is not a small thing. It is a door somebody left open, and I will read every line twice from now on.",
    "vocab": [
     {
      "word": "conditions",
@@ -18702,7 +18702,7 @@
     {
      "q": "Why did they close?",
      "options": [
-      "For a holiday",
+      "For a vacation",
       "Because of the weather",
       "Because they were ill",
       "For maintenance"
@@ -19082,8 +19082,8 @@
    "title": "Two Men and One Calculator",
    "titleAr": "راجلين وآلة حاسبة",
    "canDo": "تتفق على شغل مع حد وتقسموا الحساب.",
-   "audio": "a2-d168-story.mp3",
-   "passage": "My friend and I *painted* flats together for two years, and we never had an argument about money. We had a *calculator* instead.\n\nThe rule was simple and it was *equal*: the money for the job goes into an *account* on the same day, and at the end of the month we *settle up*. Materials first, then the *percentage* for the man who found the job, then the rest in two.\n\nWhen one of us worked more days, we counted the days, not the effort. When a customer paid late, we waited together.\n\nOnce I found the job and he did nine days of work. The percentage rule gave me more money than him, and I did not feel good about it. I said, \"Take the same as me this time.\" He said, \"No. Next month I will find the job, and then you will be quiet.\"\n\nHe found the job in October. We are still friends, and we still use the calculator, and the calculator has never once been wrong about us. Money is not the thing that ends a partnership; the silence about money is, and we have never been silent.",
+   "audio": "a2-d168-story-rw42-us.mp3",
+   "passage": "My friend and I *painted* apartments together for two years, and we never had an argument about money. We had a *calculator* instead.\n\nThe rule was simple and it was *equal*: the money for the job goes into an *account* on the same day, and at the end of the month we *settle up*. Materials first, then the *percentage* for the man who found the job, then the rest in two.\n\nWhen one of us worked more days, we counted the days, not the effort. When a customer paid late, we waited together.\n\nOnce I found the job and he did nine days of work. The percentage rule gave me more money than him, and I did not feel good about it. I said, \"Take the same as me this time.\" He said, \"No. Next month I will find the job, and then you will be quiet.\"\n\nHe found the job in October. We are still friends, and we still use the calculator, and the calculator has never once been wrong about us. Money is not the thing that ends a partnership; the silence about money is, and we have never been silent.",
    "vocab": [
     {
      "word": "painted",
@@ -19175,7 +19175,7 @@
       "To pay what each person owes",
       "To argue about money",
       "To find a job",
-      "To paint a flat"
+      "To paint an apartment"
      ],
      "answer": 0
     }
