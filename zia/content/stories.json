@@ -44,7 +44,8 @@
   "batch-103-c1-d331-335",
   "batch-36-b2-d272-276",
   "batch-104-c1-d336-340",
-  "batch-105-c1-d341-345"
+  "batch-105-c1-d341-345",
+  "batch-37-b2-d277-281"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -33468,6 +33469,556 @@
     }
    ],
    "words": 623
+  },
+  {
+   "id": "b2-d277",
+   "day": 277,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "What We Carry",
+   "titleAr": "اللي بنشيله معانا",
+   "canDo": "تشرح إيه اللي بنشيله معانا في السفر.",
+   "audio": "b2-d277-story.mp3",
+   "passage": "I packed for a week once and came home with four things I never touched, and one thing I had carried for six years without using.\n\nThe thing was a small *wheeled* bag that my father bought for a trip he did not take. I do not know why I took it. It was heavy and it did not roll well on anything that was not a smooth floor, and every station had stairs. I carried it up four flights in one town and along a beach in another, and I complained about it twice a day, and I never once considered leaving it in a room.\n\nThat is the first thing to say about *practical* decisions: they are rarely made by the part of us that is good at arithmetic. I had a *sentimental* attachment to a bag, and I paid for it in sweat, and if you asked me at the time I would have given you a reason about the wheels, and the reason would have been completely reasonable, and it would have been invented after the decision was already made.\n\n*keepsakes* are the same trade in a different direction. I have bought three things in my life that I still look at: a *token* from a fair in a small town, a stone from a beach, and a book in a language I cannot read. Everything else is gone. The shops sell the same objects in every country, and the object is not the memory; the object is a receipt for the memory, and most receipts end up in a drawer.\n\nThere is one more thing in the bag that weighs nothing and takes up no space. It is the list of things you promised to bring back. My mother wanted a particular kind of soap. A colleague wanted a magnet for his fridge. My nephew wanted a football shirt in the right size, which was sold out in every shop I entered, and I spent two afternoons on it, and he wore it once. The list is a set of small obligations, and carrying them is the part of a trip that nobody photographs.\n\nThe *burden* is not only physical. We carry an idea of the trip, and the idea is heavier than the suitcase. It says we must see the famous thing, eat the correct dish, and have a feeling at sunset. When the feeling does not arrive, we buy something.\n\nNow I travel with a bag I could carry for a kilometre, and I buy one object per trip, and the object has to be small enough to fit in a pocket. That is not a philosophy. It is a rule I made after paying an airline for eleven kilos of things I did not need, twice, in the same year.",
+   "vocab": [
+    {
+     "word": "wheeled",
+     "mark": "wheeled",
+     "ipa": "/wiːld/",
+     "def": "having wheels on the bottom",
+     "audio": "b2-d277-w-wheeled.mp3"
+    },
+    {
+     "word": "practical",
+     "mark": "practical",
+     "ipa": "/ˈpræktɪkl/",
+     "def": "useful and sensible in real situations",
+     "audio": "b2-d277-w-practical.mp3"
+    },
+    {
+     "word": "sentimental",
+     "mark": "sentimental",
+     "ipa": "/ˌsentɪˈmentl/",
+     "def": "connected with feelings rather than reason",
+     "audio": "b2-d277-w-sentimental.mp3"
+    },
+    {
+     "word": "keepsakes",
+     "mark": "keepsakes",
+     "ipa": "/ˈkiːpseɪks/",
+     "def": "small objects kept to remember a time",
+     "audio": "b2-d277-w-keepsakes.mp3"
+    },
+    {
+     "word": "token",
+     "mark": "token",
+     "ipa": "/ˈtəʊkən/",
+     "def": "a small object that represents something else",
+     "audio": "b2-d277-w-token.mp3"
+    },
+    {
+     "word": "burden",
+     "mark": "burden",
+     "ipa": "/ˈbɜːdn/",
+     "def": "a heavy load you have to carry",
+     "audio": "b2-d277-w-burden.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many things did the writer never touch?",
+     "options": [
+      "One",
+      "Four",
+      "Six",
+      "Eleven"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who bought the small wheeled bag?",
+     "options": [
+      "His father",
+      "His mother",
+      "He did",
+      "A friend"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the writer say a bought object really is?",
+     "options": [
+      "A useful tool",
+      "A gift",
+      "A burden",
+      "A receipt for a memory"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What rule did he make?",
+     "options": [
+      "Never buy anything",
+      "Always check a bag",
+      "One small object per trip",
+      "Travel with two bags"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"burden\" mean?",
+     "options": [
+      "A small gift",
+      "A heavy load you have to carry",
+      "A kind of bag",
+      "A memory"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 468
+  },
+  {
+   "id": "b2-d278",
+   "day": 278,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Guidebook and the Truth",
+   "titleAr": "دليل السفر والحقيقة",
+   "canDo": "تقارن بين دليل السفر والحقيقة.",
+   "audio": "b2-d278-story.mp3",
+   "passage": "The *guidebook* said the *viewpoint* above the town was the best in the region, and it was right, and it was also the worst hour of the week.\n\nWe went in *peak* season, which is the phrase people use to mean the time when everybody goes. There were four buses. There was a man selling cold drinks at three times the price of the shop fifty metres below, and there was a queue for the *viewpoint* itself, a railing with a view and a line of people waiting to stand in front of it.\n\nMy *phrasebook* was useless in that moment. I had learned how to ask for a table and how to say thank you, and I did not have a sentence for the thing I actually wanted to say, which was: is there another place, not in the book, where I can stand and look at this without forty people in front of me.\n\nThat sentence is the whole of travel, and no book can give it to you, because the book's job is to tell you what is worth seeing, and the moment a thing is in the book, the seeing of it becomes an *overcrowded* event. This is not a complaint about other tourists. I am one. We are all one. The book is not wrong and the crowd is not wrong; the arithmetic is simply against the private experience the book promised.\n\nSo on the fourth day we did the opposite. We took a bus to a *seaside* town that had two pages in the guide and one restaurant, and we sat on a wall and ate bread and cheese and watched a man repair a boat. It cost a fifth of the day before it. Nobody was waiting behind us. I did not take a photograph, because there was nothing to photograph that would look like anything.\n\nThere was a man at the bus station who undid the whole week in one sentence. He asked where we were going, and when I told him, he made a face and said the town was for the buses. Then he wrote three names on the back of a receipt, all of them villages within an hour, and told me which one had the better market. None of those names was in the book. One of them was the best day of the trip, and I have never been able to find it again on any map I have looked at since, and I am not certain I have spelled it correctly.\n\nThe truth the guidebook cannot print is that the best hours are usually the ones nobody recommended, and that you cannot plan them, you can only leave room for them. A week with nothing booked is a risk. A week with everything booked is a schedule. Somewhere between those two is the only travelling I have ever enjoyed.",
+   "vocab": [
+    {
+     "word": "guidebook",
+     "mark": "guidebook",
+     "ipa": "/ˈɡaɪdbʊk/",
+     "def": "a book that tells travellers about a place",
+     "audio": "b2-d278-w-guidebook.mp3"
+    },
+    {
+     "word": "viewpoint",
+     "mark": "viewpoint",
+     "ipa": "/ˈvjuːpɔɪnt/",
+     "def": "a place where you can see a wide view",
+     "audio": "b2-d278-w-viewpoint.mp3"
+    },
+    {
+     "word": "peak",
+     "mark": "peak",
+     "ipa": "/piːk/",
+     "def": "the busiest or highest point",
+     "audio": "b2-d278-w-peak.mp3"
+    },
+    {
+     "word": "phrasebook",
+     "mark": "phrasebook",
+     "ipa": "/ˈfreɪzbʊk/",
+     "def": "a small book of useful sentences in another language",
+     "audio": "b2-d278-w-phrasebook.mp3"
+    },
+    {
+     "word": "overcrowded",
+     "mark": "overcrowded",
+     "ipa": "/ˌəʊvəˈkraʊdɪd/",
+     "def": "filled with too many people",
+     "audio": "b2-d278-w-overcrowded.mp3"
+    },
+    {
+     "word": "seaside",
+     "mark": "seaside",
+     "ipa": "/ˈsiːsaɪd/",
+     "def": "the area next to the sea",
+     "audio": "b2-d278-w-seaside.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did the guidebook say about the viewpoint?",
+     "options": [
+      "It was closed",
+      "It was expensive",
+      "It was the best in the region",
+      "It was far away"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How many buses were there?",
+     "options": [
+      "Two",
+      "Four",
+      "Ten",
+      "None"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What sentence did the phrasebook not have?",
+     "options": [
+      "Is there another place not in the book",
+      "How much is this",
+      "Where is the station",
+      "Can I have a table"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did they do on the fourth day?",
+     "options": [
+      "Climbed the viewpoint again",
+      "Stayed in the hotel",
+      "Bought a new guidebook",
+      "Took a bus to a small seaside town"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what does \"peak\" mean?",
+     "options": [
+      "The top of a hill",
+      "The cheapest time",
+      "The busiest point",
+      "The end of a season"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 483
+  },
+  {
+   "id": "b2-d279",
+   "day": 279,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "An Airport as a Small City",
+   "titleAr": "المطار كأنه مدينة صغيرة",
+   "canDo": "توصف مطار كأنه مدينة صغيرة.",
+   "audio": "b2-d279-story.mp3",
+   "passage": "An airport has a pharmacy, a place to sleep, a place to eat badly, a place to pray, and a *kiosk* that sells the same newspaper as the one at home. It has districts. It has a *connection* problem nobody solves and a *cancellation* announcement that turns four hundred people into a crowd with no leader.\n\nWhat it does not have is residents, and that changes everything.\n\nIn a real city, the people who work there live there, and the living keeps the place honest. In an airport, everybody is either leaving or serving somebody who is leaving, and both groups are on their best behaviour in a way that is slightly false. The cleaner is polite because the job requires it. The passenger is polite because he is afraid of missing something.\n\nThe *emergency* procedures are the most visible thing about the place. There are signs for exits, for assembly, for fire, and a man who tells you not to leave your bag. All of it is serious and none of it is about you. An airport is designed around the fact that a hundred thousand people will do the same thing today, and the design has no room for a person.\n\nI once spent nine hours in one, and I learned the geography the way you learn a village. Gate 12 is quiet in the afternoon. The seats near the *arrivals* door are cold. The café on the upper level is empty at four and full at five, because a flight lands at ten past. The *escalator* in the middle is the border between the two halves, and one half is for people with a ticket and the other is for people waiting for them.\n\nI slept there once, properly, on a row of three seats with a jacket over my face. It was not comfortable and it was not unpleasant, and what I remember is the sound: the floor polisher at two in the morning, and a woman on the telephone two rows away telling somebody that she would land at six. Nobody asked her to be quiet. In a city, a person on the telephone at two in the morning is a nuisance. In an airport, she is the only human sound in a building designed for movement.\n\nThe one thing I always forget to pack is an *adapter*, and I have bought the same adapter in four countries, and it is never the right one, and I now own a small collection of wrong adapters that will never work anywhere. That collection is the most honest record of my travelling that I have. No photographs, no stories. Just four plugs from four countries that do not fit each other.",
+   "vocab": [
+    {
+     "word": "kiosk",
+     "mark": "kiosk",
+     "ipa": "/ˈkiːɒsk/",
+     "def": "a small shop in a public place",
+     "audio": "b2-d279-w-kiosk.mp3"
+    },
+    {
+     "word": "connection",
+     "mark": "connection",
+     "ipa": "/kəˈnekʃn/",
+     "def": "a flight you take after another one",
+     "audio": "b2-d279-w-connection.mp3"
+    },
+    {
+     "word": "cancellation",
+     "mark": "cancellation",
+     "ipa": "/ˌkænsəˈleɪʃn/",
+     "def": "a decision that something planned will not happen",
+     "audio": "b2-d279-w-cancellation.mp3"
+    },
+    {
+     "word": "emergency",
+     "mark": "emergency",
+     "ipa": "/ɪˈmɜːdʒənsi/",
+     "def": "a sudden dangerous situation needing fast action",
+     "audio": "b2-d279-w-emergency.mp3"
+    },
+    {
+     "word": "arrivals",
+     "mark": "arrivals",
+     "ipa": "/əˈraɪvlz/",
+     "def": "the part of an airport where planes come in",
+     "audio": "b2-d279-w-arrivals.mp3"
+    },
+    {
+     "word": "escalator",
+     "mark": "escalator",
+     "ipa": "/ˈeskəleɪtə(r)/",
+     "def": "moving stairs in a public building",
+     "audio": "b2-d279-w-escalator.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does an airport NOT have, according to the writer?",
+     "options": [
+      "A pharmacy",
+      "A place to pray",
+      "A newspaper",
+      "Residents"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why is everybody polite in an airport?",
+     "options": [
+      "It is the law",
+      "The staff are kind",
+      "The job requires it, or they fear missing something",
+      "There are signs asking for it"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is the escalator described as?",
+     "options": [
+      "The fastest way up",
+      "The border between the two halves",
+      "The quietest place",
+      "A meeting point"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why is the café full at five?",
+     "options": [
+      "A flight lands at ten past",
+      "It closes at five",
+      "The staff change shift",
+      "It is the cheapest hour"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what is a \"connection\"?",
+     "options": [
+      "A phone signal",
+      "A door between gates",
+      "A kind of ticket",
+      "A flight you take after another one"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 453
+  },
+  {
+   "id": "b2-d280",
+   "day": 280,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "Traveling with Someone You Love",
+   "titleAr": "السفر مع حد بتحبه",
+   "canDo": "تتكلم عن السفر مع حد بتحبه.",
+   "audio": "b2-d280-story.mp3",
+   "passage": "You do not know a person until you have missed a train with them.\n\n*companionship* on a trip is not the same as love, and it is not the same as friendship. It is a small, practical agreement about how to spend eight hours in a place neither of you knows, and it is tested by things that have nothing to do with feeling: who carries the map, who decides when to eat, who is willing to ask a stranger for directions.\n\nThe *friction* arrives on the second day, always. On the first day you are both being polite. On the second day somebody is hungry and does not say so, and the other one wants to see one more thing, and a small *irritation* starts that has no object and no name. If you are unlucky, it becomes a *sulk*, and a sulk in a foreign city is expensive, because it takes two people who are paying for a hotel and turns them into two people walking separately in the same street.\n\nThe couples who travel well are not the ones who never argue. They are the ones who have an agreement about the small things in advance, and the agreement is usually ugly and specific: we eat at one, we do not do two museums in a day, and if one of us needs an hour alone, nobody takes it personally. My wife and I have a rule that whoever is tired wins. It sounds unfair and it works, because tiredness is not negotiable and the other person can always come back tomorrow.\n\nWe took one trip where everything went wrong: a missed connection, a hotel that had lost the booking, and a bag that arrived a day late. We were too tired to argue, and being too tired turned out to be a kind of peace. We ate bread on a step at eleven at night and laughed at a man's dog, and it is the trip we talk about. The good trips we have taken since, with everything on time, we barely mention.\n\nWhat saves a trip is not *harmony*. It is a quick *apology* and a willingness to be wrong about a restaurant. The couples who come home angry are usually angry about something that happened at four in the afternoon on the fourth day, when both of them were hungry and neither of them said it.\n\nI have travelled with a friend and come back with a better friend, and I have travelled with a friend and come back with an acquaintance. The difference was never the place. It was whether we could say, out loud, that we wanted different things that afternoon, without either of us hearing it as a verdict on the whole relationship.",
+   "vocab": [
+    {
+     "word": "companionship",
+     "mark": "companionship",
+     "ipa": "/kəmˈpænjənʃɪp/",
+     "def": "the state of being with someone as company",
+     "audio": "b2-d280-w-companionship.mp3"
+    },
+    {
+     "word": "friction",
+     "mark": "friction",
+     "ipa": "/ˈfrɪkʃn/",
+     "def": "small disagreements that create bad feeling",
+     "audio": "b2-d280-w-friction.mp3"
+    },
+    {
+     "word": "irritation",
+     "mark": "irritation",
+     "ipa": "/ˌɪrɪˈteɪʃn/",
+     "def": "the feeling of being annoyed",
+     "audio": "b2-d280-w-irritation.mp3"
+    },
+    {
+     "word": "sulk",
+     "mark": "sulk",
+     "ipa": "/sʌlk/",
+     "def": "to be silent and bad-tempered because you are upset",
+     "audio": "b2-d280-w-sulk.mp3"
+    },
+    {
+     "word": "apology",
+     "mark": "apology",
+     "ipa": "/əˈpɒlədʒi/",
+     "def": "words saying you are sorry",
+     "audio": "b2-d280-w-apology.mp3"
+    },
+    {
+     "word": "harmony",
+     "mark": "harmony",
+     "ipa": "/ˈhɑːməni/",
+     "def": "a peaceful situation with no disagreement",
+     "audio": "b2-d280-w-harmony.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the writer say you do not know until you miss a train with someone?",
+     "options": [
+      "A person",
+      "A city",
+      "A timetable",
+      "A language"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "When does the friction arrive?",
+     "options": [
+      "On the first day",
+      "After a week",
+      "Never",
+      "On the second day"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why is a sulk expensive in a foreign city?",
+     "options": [
+      "It costs money",
+      "It wastes tickets",
+      "It turns two people into two people walking separately",
+      "It ruins the hotel"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is the writer's rule with his wife?",
+     "options": [
+      "Whoever pays decides",
+      "Whoever is tired wins",
+      "Never argue in public",
+      "Always eat at one"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"friction\" mean?",
+     "options": [
+      "Small disagreements that create bad feeling",
+      "A kind of transport",
+      "A physical force only",
+      "Loud argument"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 462
+  },
+  {
+   "id": "b2-d281",
+   "day": 281,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "السفر",
+   "theme_key": "travel",
+   "title": "The Geography of Homesickness",
+   "titleAr": "جغرافيا الغربة",
+   "canDo": "تشرح إحساس الغربة وأنت بعيد.",
+   "audio": "b2-d281-story.mp3",
+   "passage": "Homesickness is not a feeling about a place. It is a feeling about a version of yourself that the place keeps for you.\n\nThe first week abroad is easy. You are *rooted* in nothing, which is uncomfortable and also light. You can be anybody for seven days. Then the small things start to matter: the bread, the way people say good morning, the sound of a language you do not have to work at. None of it is important, and all of it together is the difference between being comfortable and being in *exile* from your own ordinary life.\n\nI sent *postcards* for the first month, which is a strange thing to do now, and the postcards were not for the people at home. They were for me. I was writing down that I had been somewhere, because being somewhere and having proof of it are not the same when nobody around you can confirm who you are.\n\nThere is a *misunderstanding* that people abroad have about us, and it is not their fault, and correcting it every day is exhausting. You become a representative of a country at breakfast. You explain your religion, your politics, your family arrangements, and after three weeks you are tired of being a small embassy and you want to be a man buying bread.\n\nThe The first month I telephoned home every Sunday, and the calls got shorter, not longer, and that is how it works: the first call is an hour, the fourth is twenty minutes, and by the eighth you are talking about the weather because there is nothing to report and the nothing is the point. The day I stopped calling on a schedule was the day the place became a life rather than an interruption of one.\n\nThe *harmony* comes later, and it comes by accident. It is the evening when you cook something from home badly, in a kitchen that does not have the right pan, and a neighbour knocks and asks what it is, and you give him a plate. That is the whole of it. You are not *uprooted* any more; you have put down a root that is thinner than the old one but yours.\n\nPeople say the second year is easier. I think the second year is when you stop comparing. In the first year every difference is a loss. In the second year the differences become the furniture of your life, and you stop noticing that the chairs are the wrong height, and one day you are homesick for the new place in the way you were once homesick for the old one, which is the strangest homesickness of all and the only one that means you have arrived.",
+   "vocab": [
+    {
+     "word": "rooted",
+     "mark": "rooted",
+     "ipa": "/ˈruːtɪd/",
+     "def": "firmly settled in a place",
+     "audio": "b2-d281-w-rooted.mp3"
+    },
+    {
+     "word": "exile",
+     "mark": "exile",
+     "ipa": "/ˈeksaɪl/",
+     "def": "being away from your own country for a long time",
+     "audio": "b2-d281-w-exile.mp3"
+    },
+    {
+     "word": "postcards",
+     "mark": "postcards",
+     "ipa": "/ˈpəʊstkɑːdz/",
+     "def": "cards with a picture, sent by post",
+     "audio": "b2-d281-w-postcards.mp3"
+    },
+    {
+     "word": "misunderstanding",
+     "mark": "misunderstanding",
+     "ipa": "/ˌmɪsʌndəˈstændɪŋ/",
+     "def": "a failure to understand something correctly",
+     "audio": "b2-d281-w-misunderstanding.mp3"
+    },
+    {
+     "word": "harmony",
+     "mark": "harmony",
+     "ipa": "/ˈhɑːməni/",
+     "def": "a peaceful situation with no disagreement",
+     "audio": "b2-d281-w-harmony.mp3"
+    },
+    {
+     "word": "uprooted",
+     "mark": "uprooted",
+     "ipa": "/ʌpˈruːtɪd/",
+     "def": "moved away from everything familiar",
+     "audio": "b2-d281-w-uprooted.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the writer say homesickness is really about?",
+     "options": [
+      "The weather",
+      "A version of yourself the place keeps",
+      "The food",
+      "The language"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did he send postcards?",
+     "options": [
+      "They were proof for himself",
+      "For his mother",
+      "To make friends",
+      "Because it was cheap"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does he call himself at breakfast?",
+     "options": [
+      "A tourist",
+      "A neighbour",
+      "A guest",
+      "A small embassy"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How does harmony arrive?",
+     "options": [
+      "Through learning the language",
+      "By moving house",
+      "By accident, through a shared plate of food",
+      "By going home"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"uprooted\" mean?",
+     "options": [
+      "Digging in a garden",
+      "Moved away from everything familiar",
+      "Losing a job",
+      "Travelling for work"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 455
   }
  ]
 }
