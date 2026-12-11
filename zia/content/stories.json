@@ -37,7 +37,8 @@
   "batch-31-b1-d246-250",
   "batch-32-b1-d251-255",
   "batch-33-b1-d256-260",
-  "batch-34-b2-d264-266"
+  "batch-34-b2-d264-266",
+  "batch-35-b2-d267-271"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -29611,6 +29612,556 @@
     }
    ],
    "words": 487
+  },
+  {
+   "id": "b2-d267",
+   "day": 267,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الروتين",
+   "theme_key": "routine",
+   "title": "What Repetition Teaches",
+   "titleAr": "التكرار بيعلم إيه",
+   "canDo": "تشرح إيه اللي التكرار بيعلمه.",
+   "audio": "b2-d267-story.mp3",
+   "passage": "My father taught me to drive in an empty car park on Friday mornings, and for the first three weeks he would not let me leave it.\n\nI thought he was being difficult. I could drive. I had driven on the road with my uncle and I had not hit anything. What I did not have was *practice* in the sense he meant, which is not the same as experience. Experience is what happens to you. Practice is what you choose to repeat until it stops being a decision.\n\nSo we went round the same four corners for an hour, and he said nothing, and I got bored, and boredom was the point. By the fourth Friday I could reverse into a space while talking about something else. That is *mastery* in its smallest form: the moment a difficult thing becomes available to you while your attention is somewhere else. It is not a *muscle* in your arm. It is a *muscle* in the way you stop spending thought on the wrong things.\n\nThe *drill* looks stupid from outside. A *rehearsal* looks even stupider, because everybody knows it is not the real thing. But the whole value of a rehearsal is that it is not the real thing: you are allowed to fail, and failing in a room with no consequences is the only way to find out what you actually do under pressure, as opposed to what you intend to do.\n\nBy the sixth week my father let me drive to the market. On the way back a boy on a bicycle came out between two parked cars, and I stopped. I did not think about stopping. I did not have time to think. My foot had already done it, because four Fridays of the same corner had put it there.\n\nA friend of mine plays the oud, and he told me something that sounds like a contradiction until you have tried it. He said the scale is the boring part and the scale is the whole thing. For two years he played the same scale for twenty minutes before he was allowed to play a song, and his teacher would stop him if he went fast, because speed in a scale is a way of hiding a mistake. Slow is where you find out whether you actually know the shape. He is not a patient man. He is a man who accepted that the *drill* was the price, and that the price is paid in advance, in a room, alone, where nobody claps.\n\nThat is what repetition teaches, and it teaches nothing else. It does not make you wise. It does not make you interesting. It makes a small number of actions *automatic*, so that when the moment arrives, the *automatic* part is already finished and your mind is free for the part that is actually difficult. Everything else people say about discipline is a story told afterwards.",
+   "vocab": [
+    {
+     "word": "practice",
+     "mark": "practice",
+     "ipa": "/ˈpræktɪs/",
+     "def": "doing something again and again to get better",
+     "audio": "b2-d267-w-practice.mp3"
+    },
+    {
+     "word": "mastery",
+     "mark": "mastery",
+     "ipa": "/ˈmɑːstəri/",
+     "def": "great skill in something",
+     "audio": "b2-d267-w-mastery.mp3"
+    },
+    {
+     "word": "muscle",
+     "mark": "muscle",
+     "ipa": "/ˈmʌsl/",
+     "def": "body tissue that produces movement",
+     "audio": "b2-d267-w-muscle.mp3"
+    },
+    {
+     "word": "drill",
+     "mark": "drill",
+     "ipa": "/drɪl/",
+     "def": "a repeated exercise to build a skill",
+     "audio": "b2-d267-w-drill.mp3"
+    },
+    {
+     "word": "rehearsal",
+     "mark": "rehearsal",
+     "ipa": "/rɪˈhɜːsl/",
+     "def": "a practice before a real performance",
+     "audio": "b2-d267-w-rehearsal.mp3"
+    },
+    {
+     "word": "automatic",
+     "mark": "automatic",
+     "ipa": "/ˌɔːtəˈmætɪk/",
+     "def": "done without thinking",
+     "audio": "b2-d267-w-automatic.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where did the father teach driving?",
+     "options": [
+      "A main road",
+      "A market",
+      "A driving school",
+      "An empty car park"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How does the writer define practice?",
+     "options": [
+      "What happens to you",
+      "Driving on the road",
+      "What you repeat until it stops being a decision",
+      "Listening to advice"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happened by the fourth Friday?",
+     "options": [
+      "He passed a test",
+      "He could reverse while talking about something else",
+      "He drove to the market",
+      "He stopped going"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why is a rehearsal useful?",
+     "options": [
+      "You are allowed to fail",
+      "It is the real thing",
+      "It is shorter",
+      "It impresses people"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"automatic\" mean?",
+     "options": [
+      "Done by a machine",
+      "Done slowly",
+      "Done with help",
+      "Done without thinking"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 490
+  },
+  {
+   "id": "b2-d268",
+   "day": 268,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الروتين",
+   "theme_key": "routine",
+   "title": "The Last Regular Customer",
+   "titleAr": "آخر زبون وفيّ",
+   "canDo": "تحكي عن زبون وفيّ لآخر يوم.",
+   "audio": "b2-d268-story.mp3",
+   "passage": "The shop closed in March, and the last week was not about money. There was no money left to be about.\n\nIt was a small place, half hardware, half *custom*: keys cut, a few tools, batteries, and an old man at the back who mended umbrellas. The building was sold in October and the new owner wanted a phone shop, and there is nothing you can say to that, because a phone shop pays more rent than a shop that sells three screws to a man on a Tuesday.\n\nMr Farid came in every Thursday for nineteen years. He bought one bar of soap and the newspaper, and he stood at the counter for eleven minutes, and the eleven minutes were the real purchase. He had been a *faithful* customer in the old sense, which is not about spending. It is about a relationship that survives the shop changing its prices, its owner and its stock, because what he was buying was not soap.\n\nThere were others, and this is what a shop like that actually is. The woman who came for a battery and stayed to talk about her son. The two builders who bought screws and never enough screws. The boy who came for one key and came back three years later with a car. A shop of that size is not a business with customers; it is a *custom* built out of small debts that nobody counts, and the counting was never the point. When the new owner took the building he bought the shelves and the stock and the address, and he did not buy the eleven minutes, and there was no line in the contract where they could have been written down.\n\nIn the last week he came every day. He did not buy more. He brought his own chair on the Wednesday and sat by the door and told everybody who came in that this shop was here before any of them, which was true. He was not sentimental about it. He was doing something more precise: he was making sure the closing was witnessed.\n\nMy *retirement* is not what this was, but people said the word, and I let them. The shop was not a career; it was a room I had kept open. The *farewell* was on the Saturday, and about forty people came, and somebody brought a cake, and Mr Farid did not stay for the cake. He shook my hand, said thank you in the formal way, and walked home.\n\nA month later I saw him outside the new phone shop, standing still, looking at the window. He told me he does not need a phone. He has a *pension* and a radio and a daughter in Alexandria. He was not looking at the phones. He was standing where the eleven minutes used to be, and I understood then that I had not only closed a shop. I had closed a small room in a man's week, and there was no *tribute* anybody could give that would put it back.",
+   "vocab": [
+    {
+     "word": "custom",
+     "mark": "custom",
+     "ipa": "/ˈkʌstəm/",
+     "def": "the regular business given by a customer",
+     "audio": "b2-d268-w-custom.mp3"
+    },
+    {
+     "word": "faithful",
+     "mark": "faithful",
+     "ipa": "/ˈfeɪθfl/",
+     "def": "always staying with the same person or place",
+     "audio": "b2-d268-w-faithful.mp3"
+    },
+    {
+     "word": "retirement",
+     "mark": "retirement",
+     "ipa": "/rɪˈtaɪəmənt/",
+     "def": "the time when you stop working for good",
+     "audio": "b2-d268-w-retirement.mp3"
+    },
+    {
+     "word": "farewell",
+     "mark": "farewell",
+     "ipa": "/ˌfeəˈwel/",
+     "def": "an occasion of saying goodbye",
+     "audio": "b2-d268-w-farewell.mp3"
+    },
+    {
+     "word": "tribute",
+     "mark": "tribute",
+     "ipa": "/ˈtrɪbjuːt/",
+     "def": "something said or done to show respect",
+     "audio": "b2-d268-w-tribute.mp3"
+    },
+    {
+     "word": "pension",
+     "mark": "pension",
+     "ipa": "/ˈpenʃn/",
+     "def": "money paid regularly after you stop working",
+     "audio": "b2-d268-w-pension.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When did the shop close?",
+     "options": [
+      "March",
+      "October",
+      "Saturday",
+      "January"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Mr Farid buy every Thursday?",
+     "options": [
+      "Tools and batteries",
+      "Keys",
+      "A cake",
+      "Soap and the newspaper"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the writer say Mr Farid was really buying?",
+     "options": [
+      "Cheap soap",
+      "News",
+      "Eleven minutes of company",
+      "Advice"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why did Mr Farid come every day in the last week?",
+     "options": [
+      "To buy more things",
+      "To make sure the closing was witnessed",
+      "To complain",
+      "To sell his chair"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"custom\" mean?",
+     "options": [
+      "The regular business a customer gives",
+      "A tradition",
+      "A kind of shop",
+      "A tax"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 510
+  },
+  {
+   "id": "b2-d269",
+   "day": 269,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الروتين",
+   "theme_key": "routine",
+   "title": "A Day Without a Clock",
+   "titleAr": "يوم من غير ساعة",
+   "canDo": "تتكلم عن يوم من غير ساعة.",
+   "audio": "b2-d269-story.mp3",
+   "passage": "I took the *watch* off on a Friday and put it in a drawer, and the first thing I noticed was how often my hand went to my wrist.\n\nThis was not a spiritual experiment. I had read an article about the *timeless* feeling of long holidays and I wanted to know whether it was real or whether people simply say that. So for one day I ate when I was hungry and not before. I did not look at the phone. I did not plan the afternoon in the morning.\n\nThe first three hours were excellent. There is a genuine pleasure in not knowing what time it is, and the pleasure is not mysterious: it is the absence of a small continuous pressure that you had forgotten was there. By eleven I had done three things that had been on a list for a month, and none of them had been on the list for that day.\n\nThen came the *hunger*. It arrived at an hour I could not name, and with it arrived a small panic, because hunger without a clock is not a signal, it is a question. Is this lunch, or is this the middle of the afternoon, and if I eat now, what happens to the evening? I ate. I do not know when.\n\nI went out and walked to the sea and sat on a wall, and the sea did not tell me the time either. There were fishermen and a man selling tea from a box on a bicycle, and I noticed that the tea man had a rhythm that had nothing to do with a clock: he came when the fishermen came in, and he left when they left. His day was organised by events, not by numbers, and it worked perfectly, and he had probably never thought about it in his life.\n\nThe afternoon was harder. Without a schedule the day does not become free; it becomes *wander*, and wandering is pleasant for an hour and then it is tiring, because every decision has to be made from nothing. What should I do now? I do not know. What would I like? I do not know. The clock, it turns out, was answering about forty small questions a day on my behalf, and I had never thanked it.\n\nBy six I had *instinct* instead of a plan. I knew the light was going and I knew I was tired, and those two facts were enough, and it was the calmest hour of the week.\n\nI put the watch back on in the morning. I did not have a revelation. What I have is a smaller and more useful thing: I now know that a few *hours* of unstructured time restores me, and a whole day of it does not. The clock is not the enemy. It is a tool that had quietly become the manager, and once a week I take the manager off and see what the staff do.",
+   "vocab": [
+    {
+     "word": "watch",
+     "mark": "watch",
+     "ipa": "/wɒtʃ/",
+     "def": "a small clock worn on the wrist",
+     "audio": "b2-d269-w-watch.mp3"
+    },
+    {
+     "word": "timeless",
+     "mark": "timeless",
+     "ipa": "/ˈtaɪmləs/",
+     "def": "not affected by the passing of time",
+     "audio": "b2-d269-w-timeless.mp3"
+    },
+    {
+     "word": "hunger",
+     "mark": "hunger",
+     "ipa": "/ˈhʌŋɡə(r)/",
+     "def": "the feeling that you need food",
+     "audio": "b2-d269-w-hunger.mp3"
+    },
+    {
+     "word": "wander",
+     "mark": "wander",
+     "ipa": "/ˈwɒndə(r)/",
+     "def": "to move around with no clear direction",
+     "audio": "b2-d269-w-wander.mp3"
+    },
+    {
+     "word": "instinct",
+     "mark": "instinct",
+     "ipa": "/ˈɪnstɪŋkt/",
+     "def": "a natural feeling that tells you what to do",
+     "audio": "b2-d269-w-instinct.mp3"
+    },
+    {
+     "word": "hours",
+     "mark": "hours",
+     "ipa": "/ˈaʊəz/",
+     "def": "periods of sixty minutes",
+     "audio": "b2-d269-w-hours.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Where did the writer put the watch?",
+     "options": [
+      "In a bag",
+      "In a drawer",
+      "On the table",
+      "He sold it"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did he do the experiment?",
+     "options": [
+      "To test whether the timeless feeling is real",
+      "To save time",
+      "Because it broke",
+      "On a doctor's advice"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What happened at eleven?",
+     "options": [
+      "He fell asleep",
+      "He went out",
+      "He ate lunch",
+      "He did three things that had waited a month"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why was the afternoon harder?",
+     "options": [
+      "He was hungry",
+      "He had no money",
+      "Every decision had to be made from nothing",
+      "It rained"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"instinct\" mean?",
+     "options": [
+      "A plan written down",
+      "A natural feeling that tells you what to do",
+      "A kind of clock",
+      "A habit from childhood"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 499
+  },
+  {
+   "id": "b2-d270",
+   "day": 270,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الروتين",
+   "theme_key": "routine",
+   "title": "The Ritual of the Morning Paper",
+   "titleAr": "طقس الجرنان الصبح",
+   "canDo": "توصف طقس صباحي وسبب أهميته.",
+   "audio": "b2-d270-story.mp3",
+   "passage": "My grandfather read the *newspaper* standing up, in the doorway, before he sat down for anything.\n\nThe *subscription* was in his name for forty-one years, and the man who brought it came on a bicycle and threw it onto the *doorstep* with a particular sound that I could still identify from the third floor. In winter it arrived in the dark. He would open the door, pick it up, and stand there in the cold for four or five minutes, reading the front page, and only then would the day be allowed to begin.\n\nIt was not about the news. He used to say that the news was the same news, and he was right; a man of seventy had seen the same stories with different names. What he was doing was closer to a *crossword* than to journalism: a fixed set of moves that proved the machinery still worked. The paper folded a certain way. The *editorial* page came second. The obituaries came last, and he read them first, which he said was the only honest page in the *print*.\n\nWhen the delivery stopped for two weeks in 1994 because of a strike, he did not complain. He walked to the kiosk and bought one, and he read it standing at the kitchen window, and the family understood that the standing up was not a habit. It was the thing itself.\n\nOn Sundays there was a second paper, the heavy one, and the rule was that nobody was allowed to take a section before he had finished with it. My mother learned to read the magazine last. My aunt, who did not live with us, used to arrive at ten on Sunday specifically to read the magazine, and she would sit on the balcony with it and a glass of tea, and the two of them would not speak for an hour, in the same small flat, each with a section of the same paper. I did not understand as a child why this counted as visiting. I understand it now: they were in the same room, doing the same quiet thing, and that is what most family life actually consists of.\n\nHe died in 2011. The subscription ran for another three months because nobody had the heart to cancel it, and the man on the bicycle kept throwing the paper onto the doorstep of a flat where nobody was standing in the doorway. I was the one who finally telephoned. I remember apologising to a stranger for something that was nobody's fault, and then sitting on the stairs with the last unopened paper in my hands, and understanding that a ritual is a promise you make to yourself about the shape of a day, and that when the person goes, the shape stays in the house for a while, like a coat on a hook.",
+   "vocab": [
+    {
+     "word": "newspaper",
+     "mark": "newspaper",
+     "ipa": "/ˈnjuːzpeɪpə(r)/",
+     "def": "printed sheets with news, sold daily",
+     "audio": "b2-d270-w-newspaper.mp3"
+    },
+    {
+     "word": "subscription",
+     "mark": "subscription",
+     "ipa": "/səbˈskrɪpʃn/",
+     "def": "an arrangement to receive something regularly and pay for it",
+     "audio": "b2-d270-w-subscription.mp3"
+    },
+    {
+     "word": "doorstep",
+     "mark": "doorstep",
+     "ipa": "/ˈdɔːstep/",
+     "def": "the step in front of the door of a house",
+     "audio": "b2-d270-w-doorstep.mp3"
+    },
+    {
+     "word": "crossword",
+     "mark": "crossword",
+     "ipa": "/ˈkrɒswɜːd/",
+     "def": "a word puzzle printed in a newspaper",
+     "audio": "b2-d270-w-crossword.mp3"
+    },
+    {
+     "word": "editorial",
+     "mark": "editorial",
+     "ipa": "/ˌedɪˈtɔːriəl/",
+     "def": "the page where the paper gives its opinion",
+     "audio": "b2-d270-w-editorial.mp3"
+    },
+    {
+     "word": "print",
+     "mark": "print",
+     "ipa": "/prɪnt/",
+     "def": "words produced on paper by a machine",
+     "audio": "b2-d270-w-print.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How did the grandfather read the paper?",
+     "options": [
+      "Sitting at the table",
+      "In the kitchen",
+      "Standing in the doorway",
+      "In bed"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How long was the subscription in his name?",
+     "options": [
+      "Fourteen years",
+      "Forty-one years",
+      "Three months",
+      "Ten years"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which page did he read first?",
+     "options": [
+      "The obituaries",
+      "The editorial",
+      "The front page",
+      "The crossword"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What happened in 1994?",
+     "options": [
+      "He died",
+      "The paper changed",
+      "He cancelled",
+      "The delivery stopped for two weeks"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is a \"subscription\"?",
+     "options": [
+      "A single copy",
+      "A written opinion",
+      "An arrangement to receive something regularly",
+      "A kind of puzzle"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 476
+  },
+  {
+   "id": "b2-d271",
+   "day": 271,
+   "level": "B2",
+   "audience": "متقدم",
+   "theme": "الروتين",
+   "theme_key": "routine",
+   "title": "Two Neighbours and a Shared Wall",
+   "titleAr": "جارين وحيطة واحدة",
+   "canDo": "تحلل علاقة جارين بينهم حيطة واحدة.",
+   "audio": "b2-d271-story.mp3",
+   "passage": "The *boundary* between our flat and the one next door is a wall of about twenty centimetres, and in eleven years we have never agreed about what it is for.\n\nFor me it is a wall. For the man next door it is a drum. He hangs things on it, and his things are heavy, and the hooks go in at ten at night. I have never complained, because I have done my own arithmetic: he is a good neighbour in every way that is expensive, and noise is cheap.\n\nBy good I mean specific. When the water was cut for two days he carried a bucket up four flights for my mother without being asked. When my car would not start he pushed it in the sun for twenty minutes and refused money. That is *property* in the older sense: not the flat, but the claim you have on the people around you, and his claim on us is real and it was paid for in full years ago.\n\nThe *tolerance* is not a virtue I chose. It is a calculation. A wall between two flats carries three things: noise, smell and information. You can complain about the first two. The third is the one that decides how you will live, because a person who complains about noise stops hearing anything, and then nobody tells him that his mother is ill or that the lift is broken.\n\nThere is a *grudge* in the building, on the third floor, between two families who have not spoken since 2016. It started with a *hedge* on the roof garden and it has cost them both far more than the hedge. Neither of them can now be helped by the other, and in a building with one lift and no doorman, being unable to be helped by the person next door is a real cost, paid in small amounts, forever.\n\nI have thought about that grudge more than it deserves, because it is a small example of a large thing. Two families, one roof, one lift, and a disagreement that could have been settled with a conversation and a pair of garden scissors. Instead it became a system: they park carefully, they do not lend, they do not ask, and they have built, without ever deciding to, a wall of their own, thicker than the one between my flat and his. The *boundary* they were defending stopped being a hedge a long time ago.\n\nI met the man on the *stairwell* last week, and he told me he is putting up a shelf on Sunday, and asked whether eleven in the morning was all right. I said it was. This is the whole of the agreement: he asks, I say yes, and the wall stays a wall, and neither of us has to find out what it is like when it becomes something else.",
+   "vocab": [
+    {
+     "word": "boundary",
+     "mark": "boundary",
+     "ipa": "/ˈbaʊndri/",
+     "def": "the line where one thing ends and another begins",
+     "audio": "b2-d271-w-boundary.mp3"
+    },
+    {
+     "word": "property",
+     "mark": "property",
+     "ipa": "/ˈprɒpəti/",
+     "def": "the things you own, such as a flat or land",
+     "audio": "b2-d271-w-property.mp3"
+    },
+    {
+     "word": "tolerance",
+     "mark": "tolerance",
+     "ipa": "/ˈtɒlərəns/",
+     "def": "the ability to accept something you dislike",
+     "audio": "b2-d271-w-tolerance.mp3"
+    },
+    {
+     "word": "grudge",
+     "mark": "grudge",
+     "ipa": "/ɡrʌdʒ/",
+     "def": "a bad feeling kept for a long time after a small hurt",
+     "audio": "b2-d271-w-grudge.mp3"
+    },
+    {
+     "word": "hedge",
+     "mark": "hedge",
+     "ipa": "/hedʒ/",
+     "def": "a line of low bushes used as a border",
+     "audio": "b2-d271-w-hedge.mp3"
+    },
+    {
+     "word": "stairwell",
+     "mark": "stairwell",
+     "ipa": "/ˈsteəwel/",
+     "def": "the space in a building where the stairs are",
+     "audio": "b2-d271-w-stairwell.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How thick is the wall between the flats?",
+     "options": [
+      "About a metre",
+      "About ten centimetres",
+      "Two metres",
+      "About twenty centimetres"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Why has the writer never complained about the noise?",
+     "options": [
+      "He cannot hear it",
+      "The landlord forbids it",
+      "The neighbour is good in expensive ways",
+      "He makes noise too"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the neighbour do when the water was cut?",
+     "options": [
+      "Called the council",
+      "Carried a bucket up four flights",
+      "Left the building",
+      "Fixed the pipes"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the grudge on the third floor start with?",
+     "options": [
+      "A hedge on the roof garden",
+      "A parking space",
+      "A broken lift",
+      "A late payment"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"tolerance\" mean?",
+     "options": [
+      "Agreeing completely",
+      "Ignoring a person",
+      "Moving away",
+      "Accepting something you dislike"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 480
   }
  ]
 }
