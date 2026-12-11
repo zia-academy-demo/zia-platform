@@ -33,7 +33,8 @@
   "batch-27-b1-d226-230",
   "batch-28-b1-d231-235",
   "batch-29-b1-d236-240",
-  "batch-30-b1-d241-245"
+  "batch-30-b1-d241-245",
+  "batch-31-b1-d246-250"
  ],
  "ui": {
   "section": "مكتبة القصص",
@@ -27627,6 +27628,556 @@
     }
    ],
    "words": 333
+  },
+  {
+   "id": "b1-d246",
+   "day": 246,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Price of Bread in Winter",
+   "titleAr": "سعر العيش في الشتا",
+   "canDo": "تشرح ليه سعر العيش بيتغير في الشتا.",
+   "audio": "b1-d246-story.mp3",
+   "passage": "Bread does not get dearer in winter because people are colder. It gets dearer because of three things that happen quietly between November and February.\n\nThe first is *demand*. In winter, people eat more bread. Not much more, but enough. The same shop that sells two hundred loaves in July sells two hundred and forty in January, and the *seasonal* change arrives before anybody has planned for it.\n\nThe second is the *mill* and the *wheat*. The harvest is finished by October, and the wheat that is left is stored, and storage costs money: rent, insurance, a man to watch it. The flour that comes out of the mill in February has been paid for twice.\n\nThe third is the thing that nobody in the shop will say out loud, which is that a baker knows exactly how much the street can pay. He does not raise the price in July because people have money for other things. In winter, when the street is spending on gas and blankets and school, he raises it by a pound, and nobody argues, because bread is not the thing you argue about.\n\nI watched this happen in one shop for six years, because the baker was my uncle and I carried the trays. He kept a notebook, not a computer, and in the notebook the price of a loaf went from one pound to one twenty-five in a single winter, then stayed for two years, then went to one seventy-five. When I asked him how he decided, he said he did not decide. He said he looked at what was in the drawer on Thursday and what had to go out on Sunday, and the price was the difference.\n\nNone of this is a scandal. It is arithmetic, and a little weather, and a little of the way people are. The scandal is that the cheapest, most *affordable* food in the country is also the one whose price nobody can *demand* an explanation for. Ask about meat and you get an argument. Ask about bread and you get a *shrug*.",
+   "vocab": [
+    {
+     "word": "demand",
+     "mark": "demand",
+     "ipa": "/dɪˈmɑːnd/",
+     "def": "how much people want to buy",
+     "audio": "b1-d246-w-demand.mp3"
+    },
+    {
+     "word": "seasonal",
+     "mark": "seasonal",
+     "ipa": "/ˈsiːzənl/",
+     "def": "happening at a particular time of year",
+     "audio": "b1-d246-w-seasonal.mp3"
+    },
+    {
+     "word": "mill",
+     "mark": "mill",
+     "ipa": "/mɪl/",
+     "def": "the place where grain is ground into flour",
+     "audio": "b1-d246-w-mill.mp3"
+    },
+    {
+     "word": "wheat",
+     "mark": "wheat",
+     "ipa": "/wiːt/",
+     "def": "the plant whose grain makes flour",
+     "audio": "b1-d246-w-wheat.mp3"
+    },
+    {
+     "word": "affordable",
+     "mark": "affordable",
+     "ipa": "/əˈfɔːdəbl/",
+     "def": "cheap enough for people to pay",
+     "audio": "b1-d246-w-affordable.mp3"
+    },
+    {
+     "word": "shrug",
+     "mark": "shrug",
+     "ipa": "/ʃrʌɡ/",
+     "def": "a movement of the shoulders meaning I do not know",
+     "audio": "b1-d246-w-shrug.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many loaves does the shop sell in July?",
+     "options": [
+      "Two hundred and forty",
+      "Four hundred",
+      "Two hundred",
+      "A hundred"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why does stored wheat cost more?",
+     "options": [
+      "It gets heavier",
+      "Storage costs money",
+      "It is imported",
+      "The mill closes"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When does the baker raise the price?",
+     "options": [
+      "In winter",
+      "In July",
+      "Every month",
+      "When the mill asks"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the writer say is the scandal?",
+     "options": [
+      "Bread is too cheap",
+      "Wheat is imported",
+      "The mill is old",
+      "Nobody can demand an explanation for the price of bread"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is \"demand\"?",
+     "options": [
+      "How much something costs",
+      "The time of year",
+      "How much people want to buy",
+      "A kind of wheat"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 349
+  },
+  {
+   "id": "b1-d247",
+   "day": 247,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "A Country's Currency",
+   "titleAr": "عملة البلد",
+   "canDo": "تتكلم عن عملة بلدك وعلاقتها بالأسعار.",
+   "audio": "b1-d247-story.mp3",
+   "passage": "My father kept a paper from 1996 in his wallet for years, a receipt for a shirt. It cost eleven pounds. The same shirt, in the same shop, cost four hundred when I was twenty-five, and the shirt was not better.\n\nWhat changed was not the shirt. It was the *currency*, and the way a country's money can become *volatile* without anybody deciding that it should.\n\nA *banknote* is a promise. It says: this paper is worth something, and everybody in this market agrees. When enough people stop believing it at the same time, the promise gets cheaper, and everything that comes from outside gets dearer, because you must *convert* your money to buy it. A *tariff* on an *export* is a decision. A fall in the currency is a mood.\n\nSome countries peg their money to another one, which is a way of borrowing somebody else's promise. It works until it does not, and when it does not, it happens in a weekend. I have a friend whose family kept their savings in the local money for thirty years and moved them into dollars in the last week of a good month, by luck, because his mother did not like the news. They were not clever. They were early.\n\nThe *fluctuation* is what ordinary people feel, and it is the reason a shopkeeper changes the price of something twice in a month and looks embarrassed about it. He is not being greedy. He is translating. Every price in the shop is a sentence in another language, and the exchange rate is the dictionary, and the dictionary is rewritten every morning before he opens.\n\nMy father still has that receipt. He does not keep it to complain. He keeps it because it is the only proof he has that a shirt he bought when he was young cost less than a meal costs now, and because when his grandchildren do not believe him, he can take it out of his wallet and put it on the table.",
+   "vocab": [
+    {
+     "word": "banknote",
+     "mark": "banknote",
+     "ipa": "/ˈbæŋknəʊt/",
+     "def": "a piece of paper money",
+     "audio": "b1-d247-w-banknote.mp3"
+    },
+    {
+     "word": "volatile",
+     "mark": "volatile",
+     "ipa": "/ˈvɒlətaɪl/",
+     "def": "changing suddenly and unpredictably",
+     "audio": "b1-d247-w-volatile.mp3"
+    },
+    {
+     "word": "convert",
+     "mark": "convert",
+     "ipa": "/kənˈvɜːt/",
+     "def": "to change money from one currency to another",
+     "audio": "b1-d247-w-convert.mp3"
+    },
+    {
+     "word": "tariff",
+     "mark": "tariff",
+     "ipa": "/ˈtærɪf/",
+     "def": "a tax on goods coming into a country",
+     "audio": "b1-d247-w-tariff.mp3"
+    },
+    {
+     "word": "export",
+     "mark": "export",
+     "ipa": "/ˈekspɔːt/",
+     "def": "goods sold to another country",
+     "audio": "b1-d247-w-export.mp3"
+    },
+    {
+     "word": "fluctuation",
+     "mark": "fluctuation",
+     "ipa": "/ˌflʌktʃuˈeɪʃn/",
+     "def": "a change up and down in price",
+     "audio": "b1-d247-w-fluctuation.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What did the shirt cost in 1996?",
+     "options": [
+      "Four hundred",
+      "Forty",
+      "A hundred",
+      "Eleven pounds"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What does the writer say a currency is?",
+     "options": [
+      "A law",
+      "A tax",
+      "A promise",
+      "A kind of export"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why do imported goods get dearer?",
+     "options": [
+      "They are better",
+      "You must convert your money to buy them",
+      "There is a tariff on everything",
+      "Shops are greedy"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does pegging a currency mean?",
+     "options": [
+      "Fixing it to another currency",
+      "Printing more of it",
+      "Banning imports",
+      "Lowering taxes"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In the story, what does \"volatile\" mean?",
+     "options": [
+      "Very strong",
+      "Very old",
+      "Very cheap",
+      "Changing suddenly and unpredictably"
+     ],
+     "answer": 3
+    }
+   ],
+   "words": 337
+  },
+  {
+   "id": "b1-d248",
+   "day": 248,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Man Who Trusted the Numbers",
+   "titleAr": "الراجل اللي كان بيثق في الأرقام",
+   "audio": "b1-d248-story.mp3",
+   "canDo": "تحكي عن حد بيثق في الأرقام.",
+   "passage": "My friend Nabil trusts *statistics* the way other people trust a doctor. If the paper says the average family spends a third of its income on food, Nabil will repeat it at dinner, and he will be slightly annoyed if you question it.\n\nI am *sceptical*, and this has cost me two arguments and one dinner. Not because I think the numbers are lies. Because I think they are true in a way that does not help.\n\nAn average is a very strange object. If nine families spend a fifth of their income on food and one family spends everything it has, the average is respectable and the tenth family is hungry. The *data* is correct. The sentence built on it is not. The *median* is quieter and more honest: line the families up from richest to poorest and take the one in the middle. Nobody quotes the median at dinner, because it does not make a good sentence.\n\nI once watched Nabil use a *spreadsheet* to prove that a shop could not be losing money. The spreadsheet was *accurate*. Every number in it came from a real invoice. It did not know that the owner was paying a man in cash, or that a third of the stock was going bad at the back. When the shop closed, Nabil was genuinely shocked, and then he did something I admired: he kept the spreadsheet, and he wrote on the top of it, in pen: \"Ask what is not in here.\"\n\nThat is the whole of economics, as far as I can tell. The numbers are not the truth. They are the projection of somebody who was standing in one place, and you should always ask where he was standing, and who he could not see. The question is never whether the figure is right. The question is what the person who made it was able to count.",
+   "vocab": [
+    {
+     "word": "statistics",
+     "mark": "statistics",
+     "ipa": "/stəˈtɪstɪks/",
+     "def": "facts shown as numbers",
+     "audio": "b1-d248-w-statistics.mp3"
+    },
+    {
+     "word": "sceptical",
+     "mark": "sceptical",
+     "ipa": "/ˈskeptɪkl/",
+     "def": "not easily convinced that something is true",
+     "audio": "b1-d248-w-sceptical.mp3"
+    },
+    {
+     "word": "median",
+     "mark": "median",
+     "ipa": "/ˈmiːdiən/",
+     "def": "the middle number in a list of figures",
+     "audio": "b1-d248-w-median.mp3"
+    },
+    {
+     "word": "data",
+     "mark": "data",
+     "ipa": "/ˈdeɪtə/",
+     "def": "the facts and numbers collected about something",
+     "audio": "b1-d248-w-data.mp3"
+    },
+    {
+     "word": "spreadsheet",
+     "mark": "spreadsheet",
+     "ipa": "/ˈspredʃiːt/",
+     "def": "the computer page of rows and numbers",
+     "audio": "b1-d248-w-spreadsheet.mp3"
+    },
+    {
+     "word": "accurate",
+     "mark": "accurate",
+     "ipa": "/ˈækjərət/",
+     "def": "correct in every detail",
+     "audio": "b1-d248-w-accurate.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does Nabil trust?",
+     "options": [
+      "Statistics",
+      "His doctor",
+      "Newspapers",
+      "His friends"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why is the writer sceptical?",
+     "options": [
+      "The numbers are lies",
+      "He does not understand them",
+      "He does not like Nabil",
+      "The numbers are true but do not help"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What is strange about an average?",
+     "options": [
+      "It is always wrong",
+      "It is hard to calculate",
+      "It can hide one family in trouble",
+      "It changes every day"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did Nabil write on the spreadsheet?",
+     "options": [
+      "The shop is closed",
+      "Ask what is not in here",
+      "I was wrong",
+      "The numbers are accurate"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the story, what does \"accurate\" mean?",
+     "options": [
+      "Correct in every detail",
+      "Very useful",
+      "Very large",
+      "Easy to read"
+     ],
+     "answer": 0
+    }
+   ],
+   "words": 317
+  },
+  {
+   "id": "b1-d249",
+   "day": 249,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "What Inflation Does to a Family",
+   "titleAr": "التضخم بيعمل إيه في عيلة",
+   "canDo": "تشرح تأثير التضخم على عيلة.",
+   "audio": "b1-d249-story.mp3",
+   "passage": "Inflation is not a number in the news. It is a series of small *downgrades* that a family makes without a meeting, and after two years nobody remembers the first one. The family does not decide to be poorer. It decides, forty times, to buy something slightly worse.\n\nIt goes like this. First the brand goes. Then the quantity goes, quietly, while the price stays. Then the meat becomes chicken, and the chicken becomes lentils, and the lentils become a bigger pot with more bread. Then the taxi becomes the bus, and the bus becomes a walk for one stop, and then for two.\n\nEach step is *adjustable* and each step is survivable, and that is exactly why it works. No single decision is a crisis. The *index* says eight percent and the family has *eroded* eleven, because the index measures a *cutback* basket and the family has a different basket. The index also weighs things a family does not buy every week, and it does not weigh the thing the family actually does: the small taxi at midnight when a child has a fever.\n\nMy mother had a rule that I did not understand as a child: she never changed the quality of the bread, whatever else changed. Rice could be cheaper, oil could be cheaper, tea could be weaker. The bread stayed. I asked her about it years later and she said, \"The bread is what the children notice. Everything else, they think it is normal.\"\n\nThat is the most economic sentence anybody in my family has ever said. A household *threshold* is not money. It is the one thing you decide not to touch, so that the rest of the shrinking has somewhere to stop. A family with no such line does not notice inflation. It just slowly becomes a poorer family, in the same flat, with the same chairs.",
+   "vocab": [
+    {
+     "word": "downgrades",
+     "mark": "downgrades",
+     "ipa": "/ˈdaʊnɡreɪdz/",
+     "def": "changes to something of lower quality",
+     "audio": "b1-d249-w-downgrades.mp3"
+    },
+    {
+     "word": "adjustable",
+     "mark": "adjustable",
+     "ipa": "/əˈdʒʌstəbl/",
+     "def": "able to be changed to fit",
+     "audio": "b1-d249-w-adjustable.mp3"
+    },
+    {
+     "word": "index",
+     "mark": "index",
+     "ipa": "/ˈɪndeks/",
+     "def": "a number that shows how prices have changed",
+     "audio": "b1-d249-w-index.mp3"
+    },
+    {
+     "word": "eroded",
+     "mark": "eroded",
+     "ipa": "/ɪˈrəʊdɪd/",
+     "def": "slowly worn away",
+     "audio": "b1-d249-w-eroded.mp3"
+    },
+    {
+     "word": "cutback",
+     "mark": "cutback",
+     "ipa": "/ˈkʌtbæk/",
+     "def": "a reduction in what you spend",
+     "audio": "b1-d249-w-cutback.mp3"
+    },
+    {
+     "word": "threshold",
+     "mark": "threshold",
+     "ipa": "/ˈθreʃhəʊld/",
+     "def": "the level where something starts or stops",
+     "audio": "b1-d249-w-threshold.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the first thing that goes?",
+     "options": [
+      "The bread",
+      "The brand",
+      "The tea",
+      "The flat"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why does the process work quietly?",
+     "options": [
+      "Each step is survivable",
+      "Nobody notices prices",
+      "The government hides it",
+      "Shops do not change prices"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why is the family's real inflation higher than the index?",
+     "options": [
+      "The index is wrong",
+      "The family buys more",
+      "The index is old",
+      "The index uses a different basket"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "What did the mother never change?",
+     "options": [
+      "The rice",
+      "The oil",
+      "The bread",
+      "The tea"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the story, what does \"cutback\" mean?",
+     "options": [
+      "An increase in price",
+      "A reduction in spending",
+      "A kind of index",
+      "A larger pot"
+     ],
+     "answer": 1
+    }
+   ],
+   "words": 313
+  },
+  {
+   "id": "b1-d250",
+   "day": 250,
+   "level": "B1",
+   "audience": "متوسط",
+   "theme": "الاقتصاد",
+   "theme_key": "economics",
+   "title": "The Subsidy and the Shopkeeper",
+   "titleAr": "الدعم والتاجر",
+   "canDo": "تتكلم عن الدعم ودور التاجر فيه.",
+   "audio": "b1-d250-story.mp3",
+   "passage": "The government *subsidises* bread, and the shopkeeper sells it, and between those two sentences there is a whole economy that nobody explains to students.\n\nThe idea is simple. The state pays part of the cost, so that the loaf costs the family less than it costs to make. The *regulation* says the shop must sell it at the fixed price, to anybody who asks, and the shop receives a *quota* of subsidised flour each month.\n\nThe problem is the word *eligible*. Who is eligible? Everybody, in theory. In practice the shopkeeper knows his street, and he knows that the man from the other neighbourhood comes at six in the morning to buy forty loaves for his own shop. So the *distort* begins: a little flour goes into better bread and is sold at a market price; a little goes home with a cousin; a little is sold to a *voucher* holder who is not on the list.\n\nI am not describing a criminal. I am describing a man with a fixed quota and a rising cost, who has to decide every morning which rule he can keep and which one he must bend to stay open. Some of them steal. Most of them do arithmetic in their head, and lose a little, and look tired. \n\nThere is one more thing that nobody writes down. The subsidised loaf is the cheapest thing in the shop, so the poorest people in the street come for it, and they come early. The shop at six in the morning is the only place in the neighbourhood where the whole street stands in the same line. A policy designed to make bread cheap also, by accident, made a small public square.\n\nThe subsidy is not the problem and the shopkeeper is not the villain. The problem is that a policy designed on a paper in a ministry has to be carried out by a man standing behind a counter at six in the morning, with forty people in front of him, and the paper does not know his name.",
+   "vocab": [
+    {
+     "word": "subsidises",
+     "mark": "subsidises",
+     "ipa": "/ˈsʌbsɪdaɪzɪz/",
+     "def": "pays part of the cost so the price stays low",
+     "audio": "b1-d250-w-subsidises.mp3"
+    },
+    {
+     "word": "regulation",
+     "mark": "regulation",
+     "ipa": "/ˌreɡjuˈleɪʃn/",
+     "def": "an official rule about how something is done",
+     "audio": "b1-d250-w-regulation.mp3"
+    },
+    {
+     "word": "quota",
+     "mark": "quota",
+     "ipa": "/ˈkwəʊtə/",
+     "def": "a fixed amount somebody is allowed",
+     "audio": "b1-d250-w-quota.mp3"
+    },
+    {
+     "word": "eligible",
+     "mark": "eligible",
+     "ipa": "/ˈelɪdʒəbl/",
+     "def": "allowed to receive something",
+     "audio": "b1-d250-w-eligible.mp3"
+    },
+    {
+     "word": "distort",
+     "mark": "distort",
+     "ipa": "/dɪˈstɔːt/",
+     "def": "to change something so it is no longer correct",
+     "audio": "b1-d250-w-distort.mp3"
+    },
+    {
+     "word": "voucher",
+     "mark": "voucher",
+     "ipa": "/ˈvaʊtʃə(r)/",
+     "def": "a paper you exchange for goods",
+     "audio": "b1-d250-w-voucher.mp3"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Who pays part of the cost of bread?",
+     "options": [
+      "The shopkeeper",
+      "The mill",
+      "The state",
+      "The customer"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does the regulation say?",
+     "options": [
+      "The shop must bake its own bread",
+      "The shop must sell at a fixed price",
+      "Only families can buy",
+      "The shop keeps the subsidy"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the shop receive each month?",
+     "options": [
+      "A quota of subsidised flour",
+      "Money in cash",
+      "A voucher",
+      "A new licence"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does the man from the other neighbourhood do?",
+     "options": [
+      "Sells flour",
+      "Complains to the ministry",
+      "Works for the shop",
+      "Buys forty loaves for his own shop"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "In the story, what is a \"quota\"?",
+     "options": [
+      "A kind of voucher",
+      "An official price",
+      "A fixed amount somebody is allowed",
+      "A tax on flour"
+     ],
+     "answer": 2
+    }
+   ],
+   "words": 344
   }
  ]
 }
