@@ -30,7 +30,7 @@
 <meta name="twitter:description" content="{{ og_desc }}">
 <meta name="twitter:image" content="{{ asset_base }}/static/og-image.png">
 {% block jsonld %}{% endblock %}
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261212b"></head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261212e"></head>
 <body class="role-{{ me.role if me else 'guest' }}">
 {% macro flashes() %}{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, t in msgs %}<div class="flash {{ c }}" role="status">{{ t }}</div>{% endfor %}{% endwith %}{% endmacro %}
 {% if me %}

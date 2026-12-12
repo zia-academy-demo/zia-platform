@@ -456,7 +456,7 @@ Notify students ||| ابعت إشعار للطلاب
 Offer ends on (optional) ||| العرض بينتهي يوم (اختياري)
 Offers ||| العروض
 Offers & prices ||| العروض والأسعار
-Offline ||| أوفلاين — فرع المنصورة
+Offline ||| أوفلاين
 Offline or online ||| أوفلاين ولا أونلاين
 Old price (crossed out) ||| السعر القديم (متشطّب)
 One to one with your instructor ||| واحد لواحد مع المدرس
