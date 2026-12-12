@@ -107,6 +107,7 @@ Enter an Egyptian mobile number, like 01012345678. ||| اكتب رقم موبا�
 An Egyptian mobile number, like 01012345678. We use it to contact you. ||| رقم موبايل مصري، زي 01012345678. هنكلمك عليه.
 Email (optional) ||| الإيميل (اختياري)
 How did you hear about us? ||| عرفنا منين؟
+How they found us ||| عرفنا منين؟
 A friend, Facebook, Google... ||| صاحبك، فيسبوك، جوجل...
 Tell us how you heard about us. ||| قولنا عرفت عننا منين.
 Customer service agent ||| موظف خدمة العملاء
