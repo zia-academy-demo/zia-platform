@@ -114,8 +114,10 @@ STAGE_TAGS = [("booked", "Booked", "حاجز"), ("deferred", "Deferred", "مؤج
 
 # The words this row carried before the standing was narrowed to these three. They stay on the students list so a
 # filter he already had does not disappear from the row; nothing is stored under them any more, so they count zero.
+# "Last Level" is not among them: the last level is computed from the booking now, so a stored word for it can never
+# be right, and the chip sat beside the computed one reading zero.
 LEGACY_STAGE_TAGS = [("waiting", "waiting", "waiting"), ("relevel", "Re-level", "Re-level"),
-                     ("visitor", "Visitor", "Visitor"), ("last_level", "Last Level", "Last Level")]
+                     ("visitor", "Visitor", "Visitor")]
 STAGE_FILTERS = STAGE_TAGS + LEGACY_STAGE_TAGS
 
 # The student status, in the owner's own five words. This is the only status a student has: the old
