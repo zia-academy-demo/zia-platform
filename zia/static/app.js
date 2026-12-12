@@ -394,20 +394,37 @@ document.addEventListener('change', function (e) {
 (function () {
   var ar = document.documentElement.lang === 'ar';
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function text(el) {
     var v = el.value || '';
     if (!v) return '';
     if (el.dataset.dtShow === 't') return v.slice(0, 5);
     var p = v.split('-');
+    if (el.dataset.dtShow === 'mo') {
+      // a month field stores YYYY-MM; it reads as the month's own name and the year, in the interface language
+      if (p.length !== 2) return v;
+      var i = parseInt(p[1], 10) - 1;
+      if (!(i >= 0 && i < 12)) return v;
+      return (ar ? MONTHS_AR[i] : MONTHS_EN[i]) + ' ' + p[0];
+    }
     if (p.length !== 3) return v;
     return ar ? (p[2] + '/' + p[1] + '/' + p[0]) : (p[1] + '/' + p[2] + '/' + p[0]);
   }
   function paint(el) {
     var t = (document.activeElement === el) ? '' : text(el);
     if (!t) { el.classList.remove('dt-shown'); el.style.backgroundImage = ''; return; }
-    var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + (12 + t.length * 8) + "' height='18'>"
-      + "<text x='0' y='14' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='14' fill='#2b1520'>"
-      + t + "</text></svg>";
+    var w = 16 + t.length * 8;
+    var esc = t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    // the drawn text is anchored to the side the text starts from, so it always ends up next to the field's
+    // own padding and away from the calendar icon, in Arabic and in English
+    var rtl = (document.documentElement.getAttribute('dir') || '').toLowerCase() === 'rtl';
+    // in a right-to-left page the text starts at the right edge of the drawing and runs leftwards
+    var pos = rtl ? ("x='" + (w - 2) + "' text-anchor='start' direction='rtl'")
+                  : "x='0' text-anchor='start'";
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + w + "' height='18'>"
+      + "<text " + pos + " y='14' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='14' fill='#2b1520'>"
+      + esc + "</text></svg>";
     el.style.backgroundImage = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
     el.classList.add('dt-shown');
   }

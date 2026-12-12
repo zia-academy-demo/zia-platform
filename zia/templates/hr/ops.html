@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><div><h1>{{ _('Operations') }}</h1><div class="muted">{{ _('The admins, sales and the call center: what each one did today and how they are doing.') }}</div></div>
 <a class="btn" href="{{ url_for('hr_leaderboard', month=month) }}">{{ _('Leaderboard') }}</a></div>
-<form method="get" class="row gap"><label>{{ _('Month') }}<input type="month" name="month" value="{{ month }}" onchange="this.form.submit()"></label></form>
+<form method="get" class="row gap"><label>{{ _('Month') }}<input type="month" name="month" data-dt-show="mo" value="{{ month }}" onchange="this.form.submit()"></label></form>
 <div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Job') }}</th><th>{{ _('Today') }}</th><th>{{ _('Collected today') }}</th><th>{{ _('Follow-ups today') }}</th><th>{{ _('Last action') }}</th><th>{{ _('What he did today') }}</th><th>{{ _('Score') }}</th><th>{{ _('Evaluation') }}</th></tr></thead><tbody>
 {% for r in rows %}<tr><td><a href="{{ url_for('hr_person', uid=r.id, month=month) }}">{{ r.name }}</a></td>
 <td>{{ _(r.job|capitalize) if r.job else _(r.role|capitalize) }}</td>

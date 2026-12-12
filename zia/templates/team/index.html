@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><div><h1>{{ _('Team') }}</h1><div class="muted">{{ _('Instructors') if kind == 'teacher' else _('Admins') }} · <span>{{ month|mo }}</span></div></div>
 <div class="row gap">{% if me.role in ('owner', 'admin', 'management') %}<a class="btn" href="{{ url_for('team_home', team='admin' if kind == 'teacher' else 'teacher') }}">{{ _('The other team') }}</a>{% endif %}<a class="btn" href="{{ url_for('team_permissions', team=kind) }}">{{ _('Permissions') }}</a></div></div>
-<form method="get" class="row gap" style="margin:0 0 10px"><input type="hidden" name="team" value="{{ kind }}"><label class="small">{{ _('Month') }} <input type="month" name="month" value="{{ month }}" onchange="this.form.submit()"></label></form>
+<form method="get" class="row gap" style="margin:0 0 10px"><input type="hidden" name="team" value="{{ kind }}"><label class="small">{{ _('Month') }} <input type="month" name="month" data-dt-show="mo" value="{{ month }}" onchange="this.form.submit()"></label></form>
 <div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th>
 {% if kind == 'teacher' %}<th>{{ _('Groups') }}</th><th>{{ _('Lectures') }}</th><th>{{ _('Attendance') }}</th><th>{{ _('Rating') }}</th><th>{{ _('Late') }}</th><th>{{ _('Materials') }}</th>
 {% else %}<th>{{ _('Registrations') }}</th><th>{{ _('Actions') }}</th><th>{{ _('Last action') }}</th>{% endif %}

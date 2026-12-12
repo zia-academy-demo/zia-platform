@@ -16,7 +16,7 @@
 </div>
 <div class="card"><h2>{{ _('Evaluation') }}</h2>
 <form method="post" action="{{ url_for('team_home', team=kind, month=month) }}" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="uid" value="{{ p.id }}">
-<label class="small">{{ _('Month') }} <input type="month" name="month" value="{{ month }}"></label>
+<label class="small">{{ _('Month') }} <input type="month" name="month" data-dt-show="mo" value="{{ month }}"></label>
 <label class="small">{{ _('Score') }} <input name="score" type="number" min="0" max="20" value="{{ f.ev.score if f.ev else 0 }}" style="max-width:70px"></label>
 <input name="note" value="{{ f.ev.note if f.ev else '' }}" placeholder="{{ _('Note') }}" maxlength="200" style="min-width:220px">
 <button class="btn">{{ _('Save') }}</button></form>

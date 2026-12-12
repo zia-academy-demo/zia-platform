@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><div><h1>{{ _('The team') }}</h1><div class="muted">{{ _('What each one taught, how they are doing, and what the month costs.') }}</div></div>
 <div class="row gap"><a class="btn" href="{{ url_for('hr_leaderboard', month=month) }}">{{ _('Leaderboard') }}</a><a class="btn" href="{{ url_for('hr_payroll', month=month) }}">{{ _('Payroll') }}</a></div></div>
-<form method="get" class="row gap"><label>{{ _('Month') }}<input type="month" name="month" value="{{ month }}" onchange="this.form.submit()"></label></form>
+<form method="get" class="row gap"><label>{{ _('Month') }}<input type="month" name="month" data-dt-show="mo" value="{{ month }}" onchange="this.form.submit()"></label></form>
 <div class="stats"><div class="stat"><span>{{ _('On the team') }}</span><b>{{ team }}</b></div>
 <div class="stat"><span>{{ _('Instructors') }}</span><b>{{ teachers }}</b></div>
 <div class="stat"><span>{{ _('Payroll this month') }}</span><b>{{ money(total) }}</b></div>
