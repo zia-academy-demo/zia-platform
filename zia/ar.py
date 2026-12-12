@@ -1660,6 +1660,21 @@ held by ||| عمله
 The video he made ||| الفيديو اللي عمله
 What did you tell him in the meeting? ||| قولت له إيه في الاجتماع؟
 Record the meeting ||| سجّل الاجتماع
+New booking entry ||| تسجيل حجز جديد
+For a student who has just messaged and paid nothing yet. The account above recalculates from what you save here. ||| لطالب لسه باعت ومعملش أي دفع. الحساب اللي فوق بيتحسب من اللي هتحفظه هنا.
+What did he book? ||| حجز إيه؟
+Private group ||| بريفيت جروب
+Or pick it from the price list ||| أو اختاره من قائمة الأسعار
+Type it myself ||| هكتبه بنفسي
+The typed total wins. The list only fills it when the field is empty. ||| المكتوب بالإيد هو اللي بيتحسب. القائمة بتملاه بس لو الخانة فاضية.
+The actual price ||| السعر الفعلي
+No discount ||| مفيش خصم
+How is he paying? ||| الدفع إزاي؟
+Number of installments ||| عدد الأقساط
+The actual price is what counts: the discount is the difference between it and the total. Nothing is marked paid here; payments are approved on the payments screen. ||| السعر الفعلي هو اللي بيتحسب: الخصم هو الفرق بينه وبين الإجمالي. مفيش دفع بيتسجل هنا؛ الدفعات بتتوافق عليها من شاشة المدفوعات.
+Enter the total price. ||| اكتب السعر الإجمالي.
+The actual price cannot be more than the total. ||| السعر الفعلي مش ممكن يزيد عن الإجمالي.
+The booking is saved. The account above now shows it. ||| الحجز اتحفظ، والحساب اللي فوق بقى بيظهره.
 """
 
 AR = {}
