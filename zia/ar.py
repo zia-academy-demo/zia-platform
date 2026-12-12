@@ -742,7 +742,7 @@ online ||| أونلاين
 at the academy ||| في الأكاديمية
 Level %s ||| المستوى %s
 Online and offline ||| أونلاين وأوفلاين
-Small groups, excellent instructors. Free placement test, and start in the right group for you. ||| مجموعات صغيرة، مدرسين ممتازين. اختبار تحديد مستوى مجاني، وابدأ في المجموعة المناسبة لك.
+Small groups, experienced instructors. Free placement test, and start in the right group for you. ||| مجموعات صغيرة، مدرسين خبرة. اختبار تحديد مستوى مجاني، وابدأ في المجموعة المناسبة لك.
 Just you with the instructor ||| لوحدك مع المدرس
 From registration to your first lecture ||| من التسجيل لحد أول محاضرة
 We add you to your group. ||| بنضيفك لمجموعتك
