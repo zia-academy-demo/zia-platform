@@ -1748,6 +1748,19 @@ Your instructor chat ||| محادثة مع مدرس
 due follow-up reminders ||| تنبيهات متابعات مستحقة
 exam links sent ||| لينكات امتحان اتبعتت
 groups started ||| مجموعات اتفعلت
+Congratulations! Your result is ready (%s) and your certificate can be downloaded. ||| مبروك! نتيجتك جاهزة (%s) والشهادة تقدر تنزّلها.
+%s asked for a one-to-one meeting. Choose a slot and an instructor. ||| %s طلب اجتماع فردي. اختار ميعاد ومدرس.
+Your free trial lecture was cancelled. We will offer you another time. ||| محاضرتك التجريبية المجانية اتلغت. هنعرضلك ميعاد تاني.
+New one-to-one meeting: %s on %s. Open Intro meetings to send the Zoom link. ||| اجتماع فردي جديد: %s يوم %s. افتح اجتماعات التعريف وابعت لينك الزوم.
+New content for session %s of %s is ready: recording, material and task. ||| محتوى المحاضرة %s في %s بقى جاهز: التسجيل والمادة والتاسك.
+Your one-to-one meeting is on %s with %s. Join here: %s ||| اجتماعك الفردي يوم %s مع %s. ادخل من هنا: %s
+Your instructor %s sent you feedback after the meeting. Open My Course to read it. ||| المدرس %s بعتلك تقييم بعد الاجتماع. افتح كورسك تقراه.
+%s submitted the task of session %s (%s). ||| %s سلّم تاسك المحاضرة %s (%s).
+Your meeting with %s starts in about 30 minutes (%s). ||| اجتماعك مع %s هيبدأ بعد حوالي 30 دقيقة (%s).
+Reminder: you have a meeting with %s tomorrow (%s). ||| تذكير: عندك اجتماع مع %s بكرة (%s).
+Your level exam for %s is open. Solve it now. ||| امتحان آخر المستوى بتاع %s فتح. حلّه دلوقتي.
+%s submitted the level exam (%s). ||| %s سلّم امتحان آخر المستوى (%s).
+%s starts in 1 hour (%s). Join: %s ||| %s هتبدأ كمان ساعة (%s). ادخل من هنا: %s
 """
 
 AR = {}

@@ -538,3 +538,54 @@ document.querySelectorAll('select[data-mode-src]').forEach(function (sel) {
   sel.addEventListener('change', sync);
   sync();
 });
+
+// The browser writes its own "please fill out this field" in its own language, which is how an English
+// sentence ends up on an Arabic form. Every field that fails validation gets the page's own words.
+(function () {
+  var ar = (document.documentElement.lang || 'ar').slice(0, 2) === 'ar';
+  var words = ar ? {
+    valueMissing: 'املأ الخانة دي.',
+    email: 'اكتب بريد إلكتروني صح.',
+    typeMismatch: 'الصيغة مش مظبوطة.',
+    patternMismatch: 'الصيغة مش مظبوطة.',
+    tooShort: 'النص قصير، اكتب حروف أكتر.',
+    tooLong: 'النص طويل، اختصره شوية.',
+    rangeUnderflow: 'الرقم أقل من المسموح.',
+    rangeOverflow: 'الرقم أكبر من المسموح.',
+    stepMismatch: 'الرقم مش مظبوط.',
+    badInput: 'اكتب قيمة صح.',
+    file: 'الملف مش مقبول.'
+  } : {
+    valueMissing: 'Please fill out this field.',
+    email: 'Enter a valid email address.',
+    typeMismatch: 'Check the format of this field.',
+    patternMismatch: 'Check the format of this field.',
+    tooShort: 'This text is too short.',
+    tooLong: 'This text is too long.',
+    rangeUnderflow: 'This number is too small.',
+    rangeOverflow: 'This number is too big.',
+    stepMismatch: 'This number does not fit.',
+    badInput: 'Enter a valid value.',
+    file: 'This file is not accepted.'
+  };
+  document.addEventListener('invalid', function (e) {
+    var el = e.target;
+    if (!el || !el.validity) return;
+    var v = el.validity, m = '';
+    if (v.valueMissing) m = words.valueMissing;
+    else if (v.typeMismatch) m = (el.type === 'email') ? words.email : words.typeMismatch;
+    else if (v.patternMismatch) m = words.patternMismatch;
+    else if (v.tooShort) m = words.tooShort;
+    else if (v.tooLong) m = words.tooLong;
+    else if (v.rangeUnderflow) m = words.rangeUnderflow;
+    else if (v.rangeOverflow) m = words.rangeOverflow;
+    else if (v.stepMismatch) m = words.stepMismatch;
+    else if (v.badInput) m = words.badInput;
+    if (m) el.setCustomValidity(m);
+  }, true);
+  function clear(e) {
+    if (e.target && e.target.setCustomValidity) e.target.setCustomValidity('');
+  }
+  document.addEventListener('input', clear, true);
+  document.addEventListener('change', clear, true);
+})();
