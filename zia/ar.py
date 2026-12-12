@@ -413,7 +413,7 @@ Message log ||| سجل الرسائل
 Message sent to ||| الرسالة اتبعتت لـ
 Messages appear in the in-site notifications. WhatsApp will be added later. ||| الرسائل بتظهر في إشعارات الموقع. وواتساب هيتضاف بعدين.
 Messages go to the in-site notifications now. WhatsApp sending will be connected later. ||| الرسائل بتروح لإشعارات الموقع دلوقتي. وإرسال واتساب هيتوصل بعدين.
-Messages this week ||| رسائل الأسبوع ده
+Messages this week ||| رسائل المنصة آخر 7 أيام
 Method ||| الطريقة
 Minimum to start ||| أقل عدد علشان نبدأ
 Mode ||| النوع
@@ -533,7 +533,7 @@ Question ||| السؤال
 Question added. ||| اتضاف السؤال.
 Questions ||| الأسئلة
 questions ||| سؤال
-Read ||| اتقرأ
+Read ||| اتقرأت
 Read-only view. Only the admin can approve payments. ||| للعرض بس. الأدمن بس هو اللي بيعتمد المدفوعات.
 Reading ||| قراءة
 Ready for a group ||| جاهز لمجموعة
@@ -643,7 +643,7 @@ The meeting link was sent to all students in the group. ||| لينك الاجت�
 The student has not taken the test yet. ||| الطالب لسه ماعملش الاختبار.
 The system opens follow-ups automatically: 2+ absences, unpaid level, finished level (renewal). Contact the student, log what happened, then resolve. ||| السيستم بيفتح المتابعات لوحده: غياب مرتين أو أكتر، مستوى مش مدفوع، مستوى خلص (تجديد). كلّم الطالب، وسجّل اللي حصل، وبعدين خلّص المتابعة.
 The system opens follow-ups by itself in five cases: two absences or more in the current level, a level payment still short, a finished level (renewal), a placement test waiting for a call, and any follow-up you add yourself. Contact the student, log what happened, then resolve. ||| السيستم بيفتح المتابعات لوحده في خمس حالات: غياب مرتين أو أكتر في المستوى الحالي، مستوى لسه مش مدفوع كامل، مستوى خلص (تجديد)، اختبار تحديد المستوى خلص ومستني مكالمة، ومتابعة تفتحها انت بإيدك. كلّم الطالب، وسجّل اللي حصل، وبعدين خلّص المتابعة.
-The system runs these checks every 10 minutes: class reminders, sending the exam link at the exam session time, absence follow-ups, unpaid follow-ups, and starting groups that reached their minimum. ||| السيستم بيعمل الفحوصات دي كل 10 دقايق: تذكير بالمحاضرات، وإرسال لينك الامتحان في ميعاد محاضرة الامتحان، ومتابعة الغياب، ومتابعة اللي مادفعش، وبدء المجموعات اللي وصلت للحد الأدنى.
+The system runs these checks every 10 minutes: class reminders, sending the exam link at the exam session time, absence follow-ups, unpaid follow-ups, and starting groups that reached their minimum. ||| السيستم بيشغّل الفحوصات دي لوحده كل 10 دقايق (وكمان أول ما حد يفتح أي صفحة لو عدّى 9 دقايق): تذكير بالمحاضرة قبلها بـ24 ساعة وقبلها بساعة، لينك الامتحان في ميعاد محاضرة الامتحان، متابعة الغياب، متابعة اللي لسه مدفعش، تفعيل المجموعات اللي وصلت للحد الأدنى، وتنبيه بأي متابعة ميعادها النهاردة.
 The teacher already has a session at that time. ||| المدرس عنده محاضرة في الميعاد ده.
 These prices show on the public home page. Leave a "was" price empty to hide it. ||| الأسعار دي بتظهر في الصفحة الرئيسية للموقع. سيب السعر القديم فاضي لو مش عايز يظهر.
 This email is already registered. Sign in instead. ||| الإيميل ده مسجل قبل كده. ادخل بيه.
@@ -662,7 +662,7 @@ Transfer reference ||| رقم التحويل
 Type ||| النوع
 Unknown level. ||| مستوى مش معروف.
 Unpaid ||| مش مدفوع
-Unread ||| ماتقراش
+Unread ||| لسه ماتقرتش
 Upload a file or paste a link starting with http. ||| ارفع ملف أو الصق لينك يبدأ بـ http.
 Upload material ||| ارفع مادة
 Upload payment screenshot ||| ارفع صورة الدفع
@@ -1479,7 +1479,7 @@ No WhatsApp sender is connected yet, so the WhatsApp part will be recorded and n
 These people have no usable WhatsApp number and will get no WhatsApp message: ||| دول ماعندهمش رقم واتساب صالح ومش هيوصلهم واتساب:
 There is nobody in this audience. ||| مفيش حد في الجمهور ده.
 Send now ||| ابعت دلوقتي
-WhatsApp sent this week ||| واتساب اتبعت الأسبوع ده
+WhatsApp sent this week ||| رسائل واتساب اتبعتت آخر 7 أيام
 WhatsApp is switched off in the integrations page, so nothing leaves the site. ||| واتساب مقفول في صفحة التكاملات، فمفيش حاجة بتخرج برة الموقع.
 WhatsApp is switched on but no sender is connected yet, so WhatsApp messages are recorded and not delivered. ||| واتساب شغال بس لسه مفيش مرسل متوصل، فالرسائل بتتسجل ومش بتتبعت.
 WhatsApp is connected and messages go out through the academy number. ||| واتساب متوصل والرسائل بتخرج من رقم الأكاديمية.
@@ -1745,6 +1745,9 @@ Amount paid ||| دفع كام
 Bank account ||| حساب بنكى
 Pick 3 time slots. ||| اختار 3 مواعيد.
 Your instructor chat ||| محادثة مع مدرس
+due follow-up reminders ||| تنبيهات متابعات مستحقة
+exam links sent ||| لينكات امتحان اتبعتت
+groups started ||| مجموعات اتفعلت
 """
 
 AR = {}

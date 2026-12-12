@@ -2080,7 +2080,16 @@ def register(app):
             if a == "run":
                 r = S.run_checks(db)
                 commit()
-                flash_(tr(g.lang, "Checks done:") + " %d %s, %d %s, %d %s" % (r["reminders"], tr(g.lang, "reminders"), r["absences"], tr(g.lang, "absence follow-ups"), r["unpaid"], tr(g.lang, "unpaid follow-ups")))
+                # every count the run produced, so a click never leaves the question "did anything happen?" open
+                done = [
+                    "%s: %d" % (tr(g.lang, "reminders"), r.get("reminders", 0)),
+                    "%s: %d" % (tr(g.lang, "absence follow-ups"), r.get("absences", 0)),
+                    "%s: %d" % (tr(g.lang, "unpaid follow-ups"), r.get("unpaid", 0)),
+                    "%s: %d" % (tr(g.lang, "due follow-up reminders"), r.get("followups_due", 0)),
+                    "%s: %d" % (tr(g.lang, "exam links sent"), r.get("exams", 0)),
+                    "%s: %d" % (tr(g.lang, "groups started"), r.get("activated", 0)),
+                ]
+                flash_(tr(g.lang, "Checks done:") + " " + " · ".join(done))
                 return redirect(url_for("admin_automation"))
             if a in ("preview", "broadcast"):
                 form = {"audience": request.form.get("audience", "all"),
