@@ -1652,6 +1652,14 @@ Your placement chat with %s is on %s at %s. ||| محادثة تحديد المس
 Placement chat with %s is on %s at %s. ||| محادثة تحديد المستوى مع %s يوم %s الساعة %s.
 The time ||| الساعة
 A later step is recorded while an earlier one is missing, so the line stops there. Check the record. ||| فيه خطوة متسجلة بعد خطوة لسه ماحصلتش، فالسكة بتقف عندها. راجع السجل.
+First meeting ||| الاجتماع الأول
+Second meeting ||| الاجتماع التاني
+on ||| بتاريخ
+at ||| الساعة
+held by ||| عمله
+The video he made ||| الفيديو اللي عمله
+What did you tell him in the meeting? ||| قولت له إيه في الاجتماع؟
+Record the meeting ||| سجّل الاجتماع
 """
 
 AR = {}

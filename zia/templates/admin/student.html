@@ -119,7 +119,7 @@
 {% for e in enr %}<div class="li"><div class="row"><b>{{ lvl(e.lnum) }}</b>{{ m.badge(e.status) }}</div><div class="small muted">{{ e.gname or '—' }} · {{ _('Payment') }}: {{ m.badge(e.pay) }}{% if e.att and e.att.pct is not none %} · {{ _('Attendance') }} {{ e.att.pct }}%{% endif %}</div></div>{% endfor %}</div>
 
 {# 9 — the running record: every note, who wrote it, when, and who may read it #}
-{% include '_record.html' %}
+{% set meetings_readonly = true %}{% include '_record.html' %}
 
 {# 10 — his data #}
 <div class="card"><h3>{{ _('Profile') }}</h3>

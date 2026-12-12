@@ -2258,8 +2258,17 @@ def register(app):
                 d["roles_label"] = note_audience_label(n)
                 d["roles_open"] = "student" in note_role_set(n)
                 rows.append(d)
-        o2o = q("""SELECT o.*, t.name tname FROM one_to_ones o LEFT JOIN users t ON t.id=o.teacher_id
-                   WHERE o.student_id=? ORDER BY o.date, o.slot""", (sid,), db=db)
+        o2o = []
+        for o in q("""SELECT o.*, t.name tname FROM one_to_ones o LEFT JOIN users t ON t.id=o.teacher_id
+                      WHERE o.student_id=? ORDER BY o.date, o.slot""", (sid,), db=db):
+            d = dict(o)
+            # the video the instructor made for this meeting, when there is one: the meeting note carries it
+            d["video_nid"] = None
+            if d.get("note"):
+                v = q("""SELECT id FROM student_notes WHERE student_id=? AND kind='meeting' AND body=?
+                          ORDER BY id DESC LIMIT 1""", (sid, d["note"]), one=True, db=db)
+                d["video_nid"] = v["id"] if v else None
+            o2o.append(d)
         return rows, o2o
 
     def level_run(level_id, count):
