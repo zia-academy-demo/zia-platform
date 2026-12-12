@@ -219,7 +219,7 @@ Attendance ||| الحضور
 Attendance saved. ||| اتحفظ الحضور.
 Audio ||| صوت
 Audio not working? Show the text ||| الصوت مش شغال؟ اعرض النص
-Automation ||| الأتمتة
+Automation ||| التشغيل التلقائى
 Average attendance ||| متوسط الحضور
 Back ||| رجوع
 Best value ||| الأوفر
