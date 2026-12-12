@@ -74,8 +74,8 @@ h1{font-weight:800;color:var(--p2)}
 .stat{border-top:3px solid var(--gold)}
 /* public site */
 .pub-top{position:sticky;top:0;z-index:40;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.pub-top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 18px}
-.pub-top nav{display:flex;flex-wrap:nowrap;gap:2px;margin-inline-start:0;min-width:0;overflow-x:auto;scrollbar-width:none}.pub-top nav::-webkit-scrollbar{display:none}.pub-top nav a{padding:8px clamp(3px,.32vw,6px);border-radius:99px;color:var(--tx);font-weight:600;font-size:clamp(12.5px,.92vw,13px);white-space:nowrap}.pub-top nav a:hover{background:var(--soft);text-decoration:none}
+.pub-top .in{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 18px}
+.pub-top nav{display:flex;flex-wrap:nowrap;gap:2px;margin-inline-start:0;min-width:0;overflow-x:auto;scrollbar-width:none}.pub-top nav::-webkit-scrollbar{display:none}.pub-top nav a{padding:8px clamp(4px,.5vw,9px);border-radius:99px;color:var(--tx);font-weight:600;font-size:clamp(14px,1.01vw,14.5px);white-space:nowrap}.pub-top nav a:hover{background:var(--soft);text-decoration:none}
 .pub-wrap{min-height:60vh}
 .pub-foot{background:var(--p2);color:#f6dbe5;margin-top:0}.pub-foot .in{max-width:1180px;margin:0 auto;padding:30px 18px;display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:center}
 .pub-foot a{color:#fff;text-decoration:underline}
@@ -278,6 +278,8 @@ section[id]{scroll-margin-top:84px}
 [dir=rtl] .pub-top .grow{order:3}
 [dir=rtl] .pub-top .h-auth{order:4}
 /* Below this width the nine links no longer fit on one row, so they move into the menu button the phone layout already uses. */
+/* Narrower desktop windows: the links close ranks instead of shrinking, so they stay on one row down to the menu breakpoint. */
+@media (max-width:1299px){.pub-top nav{gap:0}}
 @media (max-width:1239px){.pub-top nav{display:none}.pub-top .pubmenu{display:block}}
 .pub-foot a[href^=tel]{display:inline-block;padding:8px 0}
 .wa-fab{transition:transform .25s ease,opacity .25s ease}
