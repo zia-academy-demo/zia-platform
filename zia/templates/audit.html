@@ -9,6 +9,6 @@
 </form>
 {% if today_rows %}<div class="stats">{% for r in today_rows %}<a class="stat" href="{{ url_for('audit_log', uid=r.user_id) }}"><span style="color:{{ r.color or '#7e1337' }}">{{ r.name }}</span><b>{{ r.n }}</b></a>{% endfor %}</div>{% endif %}
 <div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('When') }}</th><th>{{ _('Who') }}</th><th>{{ _('What') }}</th><th>{{ _('Detail') }}</th></tr></thead><tbody>
-{% for r in rows %}<tr><td class="en small">{{ r.at }}</td><td><span style="color:{{ r.ucolor }}">{{ r.uname or '—' }}</span></td><td>{{ r.label }}</td><td class="small muted en">{{ r.detail or '' }}</td></tr>
+{% for r in rows %}<tr><td class="en small">{{ r.at|dt }}</td><td><span style="color:{{ r.ucolor }}">{{ r.uname or '—' }}</span></td><td>{{ r.label }}</td><td class="small muted en">{{ r.detail or '' }}</td></tr>
 {% else %}<tr><td colspan="4" class="muted">{{ _('Nothing recorded for this filter.') }}</td></tr>{% endfor %}</tbody></table></div></div>
 {% endblock %}

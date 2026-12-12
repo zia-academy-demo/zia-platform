@@ -4,7 +4,7 @@
 <div class="stats mini">
 <div class="stat"><span>{{ _('Sheets') }}</span><b>{{ sheets|length }}</b></div>
 <div class="stat"><span>{{ _('Rows') }}</span><b>{{ total }}</b></div>
-<div class="stat"><span>{{ _('Generated') }}</span><b style="font-size:16px">{{ now.strftime('%Y-%m-%d %H:%M') }}</b></div>
+<div class="stat"><span>{{ _('Generated') }}</span><b style="font-size:16px">{{ now|dt }}</b></div>
 </div>
 <div class="card"><h3>{{ _('What is inside') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Sheet') }}</th><th>{{ _('Rows') }}</th></tr></thead><tbody>
 {% for name, n in sheets %}<tr><td>{{ name }}</td><td>{{ n }}</td></tr>{% endfor %}

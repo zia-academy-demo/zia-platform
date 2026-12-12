@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% block body %}
-<div class="page-h"><div><h1>{{ _('Dashboard') }}</h1><div class="muted">{{ _('Academy overview') }} · {{ today }}</div></div><a class="btn" href="{{ url_for('export_csv', what='payments') }}">{{ _('Export payments') }} CSV</a></div>
+<div class="page-h"><div><h1>{{ _('Dashboard') }}</h1><div class="muted">{{ _('Academy overview') }} · {{ today|d }}</div></div><a class="btn" href="{{ url_for('export_csv', what='payments') }}">{{ _('Export payments') }} CSV</a></div>
 <div class="stats">
 <div class="stat"><span>{{ _('Students') }}</span><b>{{ tot.students }}</b></div>
 <div class="stat"><span>{{ _('Instructors') }}</span><b>{{ tot.instructors }}</b></div>

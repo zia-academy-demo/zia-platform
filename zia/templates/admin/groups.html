@@ -17,7 +17,7 @@
 <div class="row small"><span>{{ _('Enrolled') }}</span><b>{{ (_('%s of %s student') if r.capacity|int == 1 else _('%s of %s students'))|format(r.used, r.capacity) }}</b></div>
 <div class="bar"><i style="width: {{ (100*r.used/r.capacity)|round|int }}%"></i></div>
 <div class="small muted">{{ _('Starts') }} <span class="en">{{ r.start_date|d }}</span> · {{ r.held }}/10 {{ _('sessions held') }}</div>
-<div class="small muted">{{ _('Ends') }} <span class="en">{{ r.end_date or '—' }}</span></div></a>
+<div class="small muted">{{ _('Ends') }} <span class="en">{{ r.end_date|d if r.end_date else '—' }}</span></div></a>
 {% else %}<p class="muted">{{ _('No groups yet.') }}</p>{% endfor %}</div>
 <aside class="card"><h3>{{ _('Waiting list') }} ({{ wait|length }})</h3>
 {% for w in wait %}<div class="li"><b>{{ w.name }}</b><div class="muted small">{{ lvl(w.lnum) }} · {{ _('Payment pending') if w.status=='pending_payment' else _('Waiting for a seat') }}</div></div>{% else %}<p class="muted">{{ _('Nobody is waiting.') }}</p>{% endfor %}</aside></div>

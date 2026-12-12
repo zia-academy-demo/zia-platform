@@ -12,7 +12,7 @@
 <div class="stat"><span>{{ _('Registered on') }}</span><b class="en" style="font-size:17px">{{ (u.created_at or '')|d }}</b></div>
 <div class="stat"><span>{{ _('How did you hear about us?') }}</span><b style="font-size:17px">{{ u.hear_about or '—' }}</b></div>
 <div class="stat"><span>{{ _('Customer service agent') }}</span><b style="font-size:17px">{{ who(u.cs_agent) if u.cs_agent else '—' }}</b></div>
-<div class="stat"><span>{{ _('Booked on') }}</span><b class="en" style="font-size:17px">{{ u.booked_at or '—' }}</b></div>
+<div class="stat"><span>{{ _('Booked on') }}</span><b class="en" style="font-size:17px">{{ u.booked_at|d if u.booked_at else '—' }}</b></div>
 </div>
 
 {# 2 — where he is in the journey #}
@@ -74,7 +74,7 @@
 <div class="stat"><span>{{ _('Value') }}</span><b>{{ money(a.money.net) }}</b><small>{% if a.money.discount %}{{ _('after a discount of') }} {{ money(a.money.discount) }}{% else %}{{ _('no discount') }}{% endif %}</small></div>
 <div class="stat"><span>{{ _('Paid') }}</span><b>{{ money(a.money.paid) }}</b></div>
 <div class="stat"><span>{{ _('The rest') }}</span><b>{{ money(a.money.balance) }}</b></div>
-<div class="stat"><span>{{ _('Installments') }}</span><b>{{ a.inst|length }}</b><small>{{ a.inst[0].due_date if a.inst else '—' }}</small></div></div>
+<div class="stat"><span>{{ _('Installments') }}</span><b>{{ a.inst|length }}</b><small>{{ a.inst[0].due_date|d if a.inst else '—' }}</small></div></div>
 {% if a.inst %}<div class="tablewrap"><table><thead><tr><th>#</th><th>{{ _('Due date') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Paid') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>
 {% for i in a.inst %}<tr><td>{{ i.position }}</td><td class="en">{{ i.due_date|d }}</td><td>{{ money(i.amount) }}</td><td>{{ money(i.paid_part) }}</td>
 <td>{% if i.state=='paid' %}{{ m.badge('approved') }}{% elif i.state=='late' %}<span class="badge b-pending">{{ _('Late') }} {{ i.days_late }} {{ _('days') }}</span>{% else %}{{ m.badge('pending') }}{% endif %}</td>

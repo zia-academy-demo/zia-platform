@@ -230,6 +230,32 @@ def register(app):
         """The date alone, in the interface language's day/month order."""
         return _dt(value, "%d/%m/%Y" if g.get("lang", "ar") == "ar" else "%m/%d/%Y")
 
+    @app.template_filter("mo")
+    def _mo(value):
+        """A stored YYYY-MM month shown as a month name in the interface language."""
+        s = str(value or "").strip()
+        m = re.match(r"^(\d{4})-(\d{2})$", s)
+        if not m or not 1 <= int(m.group(2)) <= 12:
+            return s
+        names = (["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+                 if g.get("lang", "ar") == "ar" else
+                 ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"])
+        return "%s %s" % (names[int(m.group(2)) - 1], m.group(1))
+
+    @app.template_filter("sl")
+    def _sl(value):
+        """A stored "YYYY-MM-DD HH:MM" slot (student-suggested meeting or trial time) shown in the
+        interface language's day/month order. Anything unreadable comes back untouched."""
+        s = str(value or "").strip()
+        if not s:
+            return ""
+        try:
+            d = datetime.fromisoformat(s)
+        except ValueError:
+            return s
+        fmt = "%d/%m/%Y %H:%M" if g.get("lang", "ar") == "ar" else "%m/%d/%Y %H:%M"
+        return d.strftime(fmt)
+
     @app.context_processor
     def inject():
         lang = g.get("lang", "ar")

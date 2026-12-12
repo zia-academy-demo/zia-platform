@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% block body %}
 <p class="small"><a href="{{ url_for('hr_home', month=month) }}">← {{ _('The team') }}</a></p>
-<div class="page-h"><div><h1>{{ _('Payroll') }} · {{ month }}</h1><div class="muted">{{ _('Computed from the sessions each one actually taught. Posting it puts it in the expenses, once.') }}</div></div></div>
+<div class="page-h"><div><h1>{{ _('Payroll') }} · {{ month|mo }}</h1><div class="muted">{{ _('Computed from the sessions each one actually taught. Posting it puts it in the expenses, once.') }}</div></div></div>
 <form method="get" class="row gap"><label>{{ _('Month') }}<input type="month" name="month" value="{{ month }}" onchange="this.form.submit()"></label></form>
 <div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Pay') }}</th><th>{{ _('Lectures') }}</th><th>{{ _('Hours') }}</th><th>{{ _('Amount') }}</th><th></th></tr></thead><tbody>
 {% for r in rows %}<tr><td><a href="{{ url_for('hr_person', uid=r.id, month=month) }}">{{ r.name }}</a></td>

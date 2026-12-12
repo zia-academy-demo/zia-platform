@@ -50,6 +50,61 @@ ACTION_AR = {
 }
 
 
+ACTION_EN = {
+    "login": "Sign-in",
+    "registered": "Account registered",
+    "owners_created": "Owner account created",
+    "password_changed": "Password changed",
+    "password_reset": "Password reset",
+    "placement_started": "Placement test started",
+    "placement_done": "Placement test finished",
+    "group_created": "Group created",
+    "group_activated": "Group activated",
+    "group_completed": "Group finished",
+    "group_cancelled": "Group cancelled",
+    "student_created": "Student added",
+    "interview_level": "Level set after the interview",
+    "enrollment_plan": "Instalment plan",
+    "payment_recorded": "Payment recorded",
+    "payment_approved": "Payment approved",
+    "payment_rejected": "Payment rejected",
+    "expense_added": "Expense recorded",
+    "expense_recorded": "Expense recorded",
+    "hr_pay_set": "Pay details edited",
+    "attendance": "Attendance",
+    "expense_deleted": "Expense deleted",
+    "student_note": "Note added",
+    "stage_set": "Student stage",
+    "broadcast": "Group message",
+    "offers_saved": "Offers edited",
+    "zoom_settings": "Zoom settings",
+    "user_created": "User created",
+    "user_edited": "User edited",
+    "teacher_message": "Message to a group",
+    "attendance_saved": "Attendance recorded",
+    "session_cancelled": "Lecture cancelled",
+    "session_student_off": "Student excused from a lecture",
+    "session_cancel_undone": "Cancellation undone",
+    "makeup_set": "Makeup lecture set",
+    "hr_evaluation": "Evaluation",
+    "ops_evaluation": "Operations manager evaluation",
+    "payroll_posted": "Payroll posted",
+    "lead_added": "Lead added",
+    "lead_stage": "Lead moved",
+    "viewed_course": "Lecture opened",
+}
+
+
+def label(action, lang=None):
+    """The action name in the interface language; unknown actions fall back to the stored key."""
+    if lang is None:
+        try:
+            lang = g.get("lang", "ar")
+        except Exception:
+            lang = "ar"
+    return (ACTION_EN if lang == "en" else ACTION_AR).get(action, action)
+
+
 def pick(uid):
     """The same account always gets the same colour."""
     try:
@@ -123,7 +178,7 @@ def rows(db, uid=None, start=None, end=None, limit=400, students=False):
     out = []
     for r in db.execute(sql, args).fetchall():
         d = dict(r)
-        d["label"] = ACTION_AR.get(d["action"], d["action"])
+        d["label"] = label(d["action"])
         d["ucolor"] = d.get("ucolor") or pick(d.get("user_id"))
         out.append(d)
     return out
@@ -149,7 +204,7 @@ def today_actions(db, day=None):
     out = {}
     for r in db.execute("""SELECT user_id, action, COUNT(*) n FROM audit WHERE date(at)=? AND user_id IS NOT NULL
                            GROUP BY user_id, action ORDER BY n DESC""", (day,)).fetchall():
-        out.setdefault(r["user_id"], []).append((ACTION_AR.get(r["action"], r["action"]), r["n"]))
+        out.setdefault(r["user_id"], []).append((label(r["action"]), r["n"]))
     return out
 
 
@@ -170,5 +225,5 @@ def register_audit(app, ns):
         end = clean(request.args.get("end"), 10) or ""
         students = request.args.get("students") == "1"
         return render_template("audit.html", rows=rows(db, uid, start, end, students=students or bool(uid)),
-                               people=people(db), uid=uid, start=start, end=end, actions=ACTION_AR,
+                               people=people(db), uid=uid, start=start, end=end, actions=(ACTION_EN if g.get("lang", "ar") == "en" else ACTION_AR),
                                students=students, today_rows=today_by_user(db))

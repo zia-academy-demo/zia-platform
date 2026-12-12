@@ -13,7 +13,7 @@
 <div class="card">
   <div class="row"><b>{{ _('Free trial lecture') }}</b><span class="grow"></span><span class="badge b-pending">{{ _('Requested') }}</span></div>
   <p class="muted">{{ _('The academy sets the final time and the instructor.') }}</p>
-  {% if req.slot_list %}<p class="small">{{ _('Suggested times') }}: {% for s in req.slot_list %}<span class="en">{{ s }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  {% if req.slot_list %}<p class="small">{{ _('Suggested times') }}: {% for s in req.slot_list %}<span class="en">{{ s|sl }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
   {% if req.when_text %}<p class="small">{{ req.when_text }}</p>{% endif %}
 </div>
 {% else %}

@@ -28,7 +28,7 @@
 <p class="muted small">{{ _('A student keeps the price recorded at his enrollment. A new price applies from its own date and never goes back and changes an old account.') }}</p>
 
 <h3>{{ _('Offers') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('What') }}</th><th>{{ _('The price') }}</th><th>{{ _('Applies from') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>
-{% for o in offers %}<tr><td>{{ o.label }}{% if o.level_number %}<div class="muted small">{{ _('Starts at level') }} {{ o.level_number }}</div>{% endif %}</td><td>{{ money(o.amount) }} EGP</td><td class="en">{{ o.effective_from }}</td>
+{% for o in offers %}<tr><td>{{ o.label }}{% if o.level_number %}<div class="muted small">{{ _('Starts at level') }} {{ o.level_number }}</div>{% endif %}</td><td>{{ money(o.amount) }} EGP</td><td class="en">{{ o.effective_from|d }}</td>
 <td>{% if o.active %}<span class="badge b-active">{{ _('Active') }}</span>{% else %}<span class="badge">{{ _('Stopped') }}</span>{% endif %}</td>
 <td><form method="post" action="{{ url_for('price_list') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="offer_off"><input type="hidden" name="oid" value="{{ o.id }}">
 <button class="btn small">{{ _('Stop this offer') if o.active else _('Bring it back') }}</button></form></td></tr>
@@ -47,7 +47,7 @@
 <button class="btn">{{ _('Save') }}</button></form>
 
 <h3>{{ _('The change history') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('When') }}</th><th>{{ _('Who') }}</th><th>{{ _('What') }}</th></tr></thead><tbody>
-{% for h in hist %}<tr><td class="en small">{{ h.created_at|dt }}</td><td>{{ who(h.created_by) }}</td><td class="small">{% if h.key.startswith('level:') %}{{ _('Level') }} {{ h.key.split(':')[1] }}{% else %}{{ pname(h.key, h.key) }}{% endif %} · {{ money(h.amount) }} EGP · {{ h.effective_from }}</td></tr>
+{% for h in hist %}<tr><td class="en small">{{ h.created_at|dt }}</td><td>{{ who(h.created_by) }}</td><td class="small">{% if h.key.startswith('level:') %}{{ _('Level') }} {{ h.key.split(':')[1] }}{% else %}{{ pname(h.key, h.key) }}{% endif %} · {{ money(h.amount) }} EGP · {{ h.effective_from|d }}</td></tr>
 {% else %}<tr><td colspan="3" class="muted">—</td></tr>{% endfor %}</tbody></table></div>
 </div>
 {% endblock %}

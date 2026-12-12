@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% block body %}
-<div class="page-h"><div><h1>{{ _('Operations dashboard') }}</h1><div class="muted">{{ today }}</div></div>
+<div class="page-h"><div><h1>{{ _('Operations dashboard') }}</h1><div class="muted">{{ today|d }}</div></div>
 <a class="btn" href="{{ url_for('ops_home') }}">{{ _('Operations') }}</a></div>
 <div class="stats">
 <a class="stat" href="{{ url_for('admin_groups') }}"><b>{{ running }}</b><span>{{ _('Groups running') }}</span></a>
