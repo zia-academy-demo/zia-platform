@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 41
+SCHEMA_VERSION = 42
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -315,6 +315,8 @@ def init_schema(db):
         _migrate_40(db)
     if ver < 41:
         _migrate_41(db)
+    if ver < 42:
+        _migrate_42(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -392,6 +394,16 @@ def _migrate_41(db):
         for col in ("method", "from_acct", "to_acct"):
             if col in cols:
                 db.execute("UPDATE %s SET %s='bank' WHERE %s='instapay'" % (table, col, col))
+
+
+def _migrate_42(db):
+    """A notification can carry a picture or a video: the file sits beside the message so the student sees it in
+    the bell without leaving the platform."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(messages)")]
+    for col, ddl in (("attachment", "TEXT DEFAULT ''"), ("attachment_name", "TEXT DEFAULT ''"),
+                     ("attachment_mime", "TEXT DEFAULT ''"), ("attachment_size", "INTEGER DEFAULT 0")):
+        if col not in cols:
+            db.execute("ALTER TABLE messages ADD COLUMN %s %s" % (col, ddl))
 
 
 def _create_indexes(db):

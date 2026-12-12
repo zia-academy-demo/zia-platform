@@ -1761,6 +1761,17 @@ Reminder: you have a meeting with %s tomorrow (%s). ||| تذكير: عندك ا�
 Your level exam for %s is open. Solve it now. ||| امتحان آخر المستوى بتاع %s فتح. حلّه دلوقتي.
 %s submitted the level exam (%s). ||| %s سلّم امتحان آخر المستوى (%s).
 %s starts in 1 hour (%s). Join: %s ||| %s هتبدأ كمان ساعة (%s). ادخل من هنا: %s
+Choose students ||| اختار طلاب
+Leave out ||| استثني ناس
+left out ||| مستثنيين
+Who gets it ||| هيوصل لمين
+Attachment ||| مرفق
+Attachment: a picture or a video, up to 20 MB. The message can be left empty then. ||| مرفق: صورة أو فيديو، لحد 20 ميجا. ساعتها ممكن تسيب الرسالة فاضية.
+A picture or a video only: png, jpg, webp, gif, mp4, mov or webm. ||| صور وفيديوهات بس: png أو jpg أو webp أو gif أو mp4 أو mov أو webm.
+The file is bigger than 20 MB. ||| الملف أكبر من 20 ميجا.
+Write a message, or attach a picture or a video. ||| اكتب رسالة، أو حط صورة أو فيديو.
+Left out on purpose: %d. ||| مستثنيين بالقصد: %d.
+A new attachment from the academy. ||| مرفق جديد من الأكاديمية.
 """
 
 AR = {}

@@ -2069,12 +2069,17 @@ def register(app):
         return redirect(url_for("admin_followups", status=request.args.get("status", "open")))
 
     # messages (in-site notifications to students)
+    BULK_EXT = {"png", "jpg", "jpeg", "webp", "gif", "mp4", "mov", "webm"}
+    BULK_MAX = 20 * 1024 * 1024          # 20 MB: a picture or a short video, nothing bigger
+
     @app.route("/admin/automation", methods=["GET", "POST"])
     @need("admin")
     def admin_automation():
         db = get_db()
         preview = None
-        form = {"audience": "all", "student_id": "", "group_id": "", "channel": "platform", "body": ""}
+        form = {"audience": "all", "student_id": "", "student_ids": [], "group_id": "", "channel": "platform",
+                "body": "", "exclude": [], "attachment": "", "attachment_name": "", "attachment_mime": "",
+                "attachment_size": 0}
         if request.method == "POST":
             a = request.form.get("action")
             if a == "run":
@@ -2092,16 +2097,41 @@ def register(app):
                 flash_(tr(g.lang, "Checks done:") + " " + " · ".join(done))
                 return redirect(url_for("admin_automation"))
             if a in ("preview", "broadcast"):
-                form = {"audience": request.form.get("audience", "all"),
-                        "student_id": request.form.get("student_id", ""),
-                        "group_id": request.form.get("group_id", ""),
-                        "channel": request.form.get("channel", "platform"),
-                        "body": clean(request.form.get("body"), 500)}
-                if form["audience"] not in ("all", "student", "group"):
+                form["audience"] = request.form.get("audience", "all")
+                if form["audience"] not in ("all", "pick", "group"):
                     form["audience"] = "all"
+                form["student_ids"] = [to_int(x) for x in request.form.getlist("student_ids") if to_int(x)]
+                form["group_id"] = request.form.get("group_id", "")
+                form["channel"] = request.form.get("channel", "platform")
                 if form["channel"] not in ("platform", "whatsapp", "both"):
                     form["channel"] = "platform"
+                form["body"] = clean(request.form.get("body"), 500)
+                form["exclude"] = [to_int(x) for x in request.form.getlist("exclude") if to_int(x)]
+                up = request.files.get("file")
+                if up and up.filename:
+                    ext = up.filename.rsplit(".", 1)[-1].lower() if "." in up.filename else ""
+                    data = up.read()
+                    up.stream.seek(0)
+                    if ext not in BULK_EXT:
+                        flash_(tr(g.lang, "A picture or a video only: png, jpg, webp, gif, mp4, mov or webm."), "err")
+                        return redirect(url_for("admin_automation"))
+                    if len(data) > BULK_MAX:
+                        flash_(tr(g.lang, "The file is bigger than 20 MB."), "err")
+                        return redirect(url_for("admin_automation"))
+                    if data:
+                        # saved now, carried to the send by a hidden field, so the preview shows the real file
+                        form["attachment"] = save_upload(up, BULK_EXT, "bulk")
+                        form["attachment_name"] = clean(up.filename, 120)
+                        form["attachment_mime"] = up.mimetype or ""
+                        form["attachment_size"] = len(data)
+                else:
+                    form["attachment"] = clean(request.form.get("attachment"), 80)
+                    form["attachment_name"] = clean(request.form.get("attachment_name"), 120)
+                    form["attachment_mime"] = clean(request.form.get("attachment_mime"), 60)
+                    form["attachment_size"] = to_int(request.form.get("attachment_size"))
                 people = broadcast_recipients(db, form)
+                gone = set(form["exclude"])
+                people = [u for u in people if u["id"] not in gone]
                 ready = [u for u in people if S.wa_number(u["phone"])]
                 missing = [u for u in people if not S.wa_number(u["phone"])]
                 preview = {"people": people, "ready": ready, "missing": missing,
@@ -2109,8 +2139,8 @@ def register(app):
                            "wa_ready": bool(get_setting("whatsapp_token", "", db=db) and get_setting("whatsapp_phone_id", "", db=db))}
                 if a == "broadcast":
                     body = form["body"]
-                    if not body:
-                        flash_(tr(g.lang, "Write a message first."), "err")
+                    if not body and not form["attachment"]:
+                        flash_(tr(g.lang, "Write a message, or attach a picture or a video."), "err")
                         return redirect(url_for("admin_automation"))
                     if not people:
                         flash_(tr(g.lang, "There is nobody in this audience."), "err")
@@ -2122,10 +2152,14 @@ def register(app):
                     for u in people:
                         if ch == "whatsapp" and u["id"] not in wa_ids:
                             continue
-                        m = S.send_message(db, u["id"], "broadcast", body, link="/notifications",
-                                           wa=u["id"] in wa_ids, inapp=(ch in ("platform", "both")))
+                        m = S.send_message(db, u["id"], "broadcast", body or tr(u["lang"], "A new attachment from the academy."),
+                                           link="/notifications", wa=u["id"] in wa_ids, inapp=(ch in ("platform", "both")))
                         if not m:
                             continue
+                        if form["attachment"]:
+                            ex("""UPDATE messages SET attachment=?, attachment_name=?, attachment_mime=?, attachment_size=?
+                                  WHERE id=?""", (form["attachment"], form["attachment_name"], form["attachment_mime"],
+                                                  form["attachment_size"], m))
                         if ch in ("platform", "both"):
                             sent_site += 1
                         if u["id"] in wa_ids:
@@ -2134,10 +2168,12 @@ def register(app):
                             statuses[st] = statuses.get(st, 0) + 1
                             if st == "sent":
                                 sent_wa += 1
-                    audit(g.user["id"], "broadcast", "%s/%s: %d site, %d whatsapp, %d no number" % (
-                        form["audience"], ch, sent_site, sent_wa, len(missing)))
+                    audit(g.user["id"], "broadcast", "%s/%s: %d site, %d whatsapp, %d excluded, %d no number" % (
+                        form["audience"], ch, sent_site, sent_wa, len(form["exclude"]), len(missing)))
                     commit()
                     msg = tr(g.lang, "Sent on the platform to %d and on WhatsApp to %d.") % (sent_site, sent_wa)
+                    if form["exclude"]:
+                        msg += " " + tr(g.lang, "Left out on purpose: %d.") % len(form["exclude"])
                     if ch in ("whatsapp", "both") and missing:
                         msg += " " + tr(g.lang, "%d had no usable WhatsApp number and got no WhatsApp message.") % len(missing)
                     if ch in ("whatsapp", "both") and not preview["wa_on"]:
@@ -2161,8 +2197,36 @@ def register(app):
                                groups=q("SELECT id,name FROM groups WHERE status IN ('forming','active') ORDER BY name"),
                                students=q("SELECT id,name,phone FROM users WHERE role='student' AND active=1 ORDER BY name"))
 
+    @app.route("/files/bulk/<path:name>")
+    @need("admin")
+    def bulk_file(name):
+        """The file picked in the bulk form, shown before it is sent. Only files this form saved."""
+        if not name.startswith("bulk-"):
+            abort(404)
+        return send_from_directory(app.config["UPLOAD_DIR"], name)
+
+    @app.route("/files/message/<int:mid>")
+    @need()
+    def message_file(mid):
+        """The picture or the video on a notification: the student who got it, or the staff who sent it."""
+        m = q("SELECT * FROM messages WHERE id=?", (mid,), one=True)
+        if not m or not m["attachment"]:
+            abort(404)
+        staff = ("owner", "admin", "ops", "supervisor", "teacher", "management", "accountant")
+        if g.user["id"] != m["student_id"] and g.user["role"] not in staff:
+            abort(403)
+        return send_from_directory(app.config["UPLOAD_DIR"], m["attachment"],
+                                   download_name=m["attachment_name"] or m["attachment"])
+
     def broadcast_recipients(db, form):
         """The people a bulk message goes to: everyone active, one student, or the members of one group."""
+        if form["audience"] == "pick":
+            ids = [to_int(x) for x in (form.get("student_ids") or []) if to_int(x)]
+            if not ids:
+                return []
+            marks = ",".join("?" * len(ids))
+            return q("SELECT * FROM users WHERE role='student' AND active=1 AND id IN (%s) ORDER BY name" % marks,
+                     tuple(ids), db=db)
         if form["audience"] == "student":
             sid = to_int(form.get("student_id"), 0)
             return q("SELECT * FROM users WHERE id=? AND role='student'", (sid,), db=db)

@@ -7,41 +7,52 @@
 {% elif not wa_ready %}<p class="small">{{ _('WhatsApp is switched on but no sender is connected yet, so WhatsApp messages are recorded and not delivered.') }}</p>
 {% else %}<p class="small">{{ _('WhatsApp is connected and messages go out through the academy number.') }}</p>{% endif %}</div>
 
-<div class="card" style="max-width:720px"><h3>{{ _('Bulk message') }}</h3>
-<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="preview">
+<div class="card" style="max-width:820px"><h3>{{ _('Bulk message') }}</h3>
+<form method="post" enctype="multipart/form-data" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="preview">
 <div class="grid2">
 <label>{{ _('To') }}<select name="audience">
 <option value="all" {{ 'selected' if form.audience=='all' }}>{{ _('All active students') }}</option>
-<option value="student" {{ 'selected' if form.audience=='student' }}>{{ _('One student') }}</option>
+<option value="pick" {{ 'selected' if form.audience=='pick' }}>{{ _('Choose students') }}</option>
 <option value="group" {{ 'selected' if form.audience=='group' }}>{{ _('One group') }}</option></select></label>
 <label>{{ _('Channel') }}<select name="channel">
 <option value="platform" {{ 'selected' if form.channel=='platform' }}>{{ _('The platform only') }}</option>
 <option value="whatsapp" {{ 'selected' if form.channel=='whatsapp' }}>{{ _('WhatsApp only') }}</option>
 <option value="both" {{ 'selected' if form.channel=='both' }}>{{ _('Platform and WhatsApp') }}</option></select></label></div>
-<label>{{ _('Student') }}<select name="student_id"><option value="">{{ _('Choose a student') }}</option>{% for st in students %}<option value="{{ st.id }}" {{ 'selected' if form.student_id|string==st.id|string }}>{{ st.name }}{% if st.phone %} · {{ st.phone }}{% endif %}</option>{% endfor %}</select></label>
+<label>{{ _('Choose students') }}<select name="student_ids" multiple size="5">{% for st in students %}<option value="{{ st.id }}" {{ 'selected' if st.id in form.student_ids }}>{{ st.name }}{% if st.phone %} · {{ st.phone }}{% endif %}</option>{% endfor %}</select></label>
 <label>{{ _('Group') }}<select name="group_id"><option value="">{{ _('Choose a group') }}</option>{% for g in groups %}<option value="{{ g.id }}" {{ 'selected' if form.group_id|string==g.id|string }}>{{ g.name }}</option>{% endfor %}</select></label>
-<label>{{ _('Message') }}<textarea name="body" rows="3" maxlength="500" required>{{ form.body }}</textarea></label>
+<label>{{ _('Leave out') }}<select name="exclude" multiple size="5">{% for st in students %}<option value="{{ st.id }}" {{ 'selected' if st.id in form.exclude }}>{{ st.name }}{% if st.phone %} · {{ st.phone }}{% endif %}</option>{% endfor %}</select></label>
+<label>{{ _('Message') }}<textarea name="body" rows="3" maxlength="500">{{ form.body }}</textarea></label>
+<label>{{ _('Attachment: a picture or a video, up to 20 MB. The message can be left empty then.') }}<input type="file" name="file" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/quicktime,video/webm"></label>
+{% if form.attachment %}<div class="row gap wrap"><input type="hidden" name="attachment" value="{{ form.attachment }}"><input type="hidden" name="attachment_name" value="{{ form.attachment_name }}"><input type="hidden" name="attachment_mime" value="{{ form.attachment_mime }}"><input type="hidden" name="attachment_size" value="{{ form.attachment_size }}">
+<span class="badge">{{ form.attachment_name }} · {% if form.attachment_size >= 1048576 %}{{ (form.attachment_size / 1048576)|round(1) }} MB{% else %}{{ (form.attachment_size / 1024)|round(0)|int }} KB{% endif %}</span>
+{% if (form.attachment_mime or '').startswith('image/') %}<img src="{{ url_for('bulk_file', name=form.attachment) }}" alt="" style="max-width:180px;border-radius:10px">
+{% elif (form.attachment_mime or '').startswith('video/') %}<video src="{{ url_for('bulk_file', name=form.attachment) }}" controls style="max-width:220px;border-radius:10px"></video>{% endif %}</div>{% endif %}
 <button class="btn">{{ _('Show me who will get it') }}</button></form>
-
 {% if preview %}<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
 <h3>{{ _('Before you send') }}</h3>
 <div class="row gap wrap"><span class="badge">{{ preview.people|length }} {{ _('recipients') }}</span>
 <span class="badge b-present">{{ preview.ready|length }} {{ _('with a WhatsApp number') }}</span>
+{% if form.exclude %}<span class="badge b-late">{{ form.exclude|length }} {{ _('left out') }}</span>{% endif %}
 {% if preview.missing %}<span class="badge b-late">{{ preview.missing|length }} {{ _('without a usable WhatsApp number') }}</span>{% endif %}</div>
+<div class="small" style="margin-top:8px"><b>{{ _('Who gets it') }}:</b> {% for u in preview.people[:40] %}{{ u.name }}{% if not loop.last %} · {% endif %}{% endfor %}{% if preview.people|length > 40 %} · {{ _('and %d more') % (preview.people|length - 40) }}{% endif %}{% if not preview.people %}—{% endif %}</div>
 {% if form.channel in ('whatsapp','both') and not preview.wa_on %}<p class="small">{{ _('WhatsApp is switched off, so the WhatsApp part will not go out.') }}</p>{% endif %}
 {% if form.channel in ('whatsapp','both') and preview.wa_on and not preview.wa_ready %}<p class="small">{{ _('No WhatsApp sender is connected yet, so the WhatsApp part will be recorded and not delivered.') }}</p>{% endif %}
 {% if preview.missing and form.channel in ('whatsapp','both') %}<p class="small">{{ _('These people have no usable WhatsApp number and will get no WhatsApp message:') }} {{ preview.missing[:20]|map(attribute='name')|join('، ') }}{% if preview.missing|length > 20 %} {{ _('and %d more') % (preview.missing|length - 20) }}{% endif %}</p>{% endif %}
 {% if not preview.people %}<p class="muted">{{ _('There is nobody in this audience.') }}</p>{% else %}
 <form method="post" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="action" value="broadcast">
-<input type="hidden" name="audience" value="{{ form.audience }}"><input type="hidden" name="student_id" value="{{ form.student_id }}">
+<input type="hidden" name="audience" value="{{ form.audience }}">
+{% for sid in form.student_ids %}<input type="hidden" name="student_ids" value="{{ sid }}">{% endfor %}
 <input type="hidden" name="group_id" value="{{ form.group_id }}"><input type="hidden" name="channel" value="{{ form.channel }}">
+{% for sid in form.exclude %}<input type="hidden" name="exclude" value="{{ sid }}">{% endfor %}
 <input type="hidden" name="body" value="{{ form.body }}">
+<input type="hidden" name="attachment" value="{{ form.attachment }}"><input type="hidden" name="attachment_name" value="{{ form.attachment_name }}">
+<input type="hidden" name="attachment_mime" value="{{ form.attachment_mime }}"><input type="hidden" name="attachment_size" value="{{ form.attachment_size }}">
 <button class="btn primary">{{ _('Send now') }}</button>
 <span class="small muted">{{ {'platform': _('The platform only'), 'whatsapp': _('WhatsApp only'), 'both': _('Platform and WhatsApp')}[form.channel] }}</span></form>
 {% endif %}</div>{% endif %}</div>
 
 <div class="card"><h3>{{ _('Message log') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('When') }}</th><th>{{ _('Student') }}</th><th>{{ _('Type') }}</th><th>{{ _('Message') }}</th><th>{{ _('Channel') }}</th><th>{{ _('Status') }}</th></tr></thead><tbody>
-{% for x in msgs %}<tr><td class="small">{{ x.created_at|dt }}</td><td>{{ x.name }}</td><td>{{ x.kind }}</td><td>{{ x.body }}</td>
+{% for x in msgs %}<tr><td class="small">{{ x.created_at|dt }}</td><td>{{ x.name }}</td><td>{{ x.kind }}</td><td>{{ x.body }}{% if x.attachment %} <span class="badge">{{ _('Attachment') }}: {{ x.attachment_name }}</span>{% endif %}</td>
 <td class="small">{% if x.via=='whatsapp' %}{{ _('WhatsApp') }}{% elif x.via=='both' %}{{ _('Platform and WhatsApp') }}{% else %}{{ _('The platform') }}{% endif %}{% if x.wa_status %} · {{ x.wa_status }}{% endif %}</td>
 <td>{{ _('Read') if x.read_at else _('Unread') }}</td></tr>{% else %}<tr><td colspan="6" class="muted">—</td></tr>{% endfor %}</tbody></table></div></div>
 {% endblock %}
