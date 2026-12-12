@@ -1387,6 +1387,10 @@ The offer saves the price it was sold at. The level is yours to pick; the offer 
 The student came back ||| الطالب عاد
 Levels he covered before and booked again. His last level is the repeated one. ||| مستويات خدها قبل كده وحجزها تاني. آخره مستوى هو المستوى المتكرر.
 Repeated level ||| المستوى المتكرر
+Last level of the package ||| آخر مستوى في الباقة
+Price from the list ||| السعر من القائمة
+Type the total yourself, or pick one from the list and the field locks to that price. ||| اكتب السعر بنفسك، أو اختاره من القائمة فيتقفل على السعر اللي اخترته.
+Package finished ||| الباقة خلصت
 Repeat ||| تكرار
 Last level ||| آخر ليفل
 Levels booked ||| عدد المستويات

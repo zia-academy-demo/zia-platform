@@ -875,11 +875,30 @@ def register(app):
         return note
 
     # ======================= ADMIN (owners and admins) =======================
+    def level_state_of(cur_num, seq, pkg, enr_num):
+        """Where the student stands against the levels he booked, derived from the record and never picked by hand.
+        His run is the booking's level sequence, or the subscription's levels when the booking predates that field.
+        "last" means he is on the final level of what he bought; "done" means he has gone past it and is due a renewal.
+        A one-level booking carries no "last" marker: it would light on every single-level student and say nothing."""
+        nums = [int(x) for x in (seq or "").split(",") if x.strip().isdigit()]
+        if not nums and enr_num:
+            nums = list(range(enr_num, enr_num + max(1, int(pkg or 1))))
+        if not (cur_num and nums):
+            return ""
+        if cur_num > nums[-1]:
+            return "done"
+        if cur_num == nums[-1] and len(nums) > 1:
+            return "last"
+        return ""
+
     def student_rows(search="", level="", status="", ct="", mode="", stage="", course="", tag=""):
         sql = """SELECT u.*, s.level_id, s.status sstatus, s.hear_about, s.placement_score, s.course_type, s.mode, s.stage,
                  s.stage_tag, s.stage_tag_level, s.stage_tag_note, s.stage_tag_at, s.stage_tag_by, l.number lnum,
                  (SELECT e.status FROM enrollments e WHERE e.student_id=u.id ORDER BY e.id DESC LIMIT 1) estatus,
                  (SELECT e.id FROM enrollments e WHERE e.student_id=u.id ORDER BY e.id DESC LIMIT 1) eid,
+                 (SELECT b.level_sequence FROM bookings b WHERE b.student_id=u.id ORDER BY b.id DESC LIMIT 1) bseq,
+                 (SELECT e.package_levels FROM enrollments e WHERE e.student_id=u.id ORDER BY e.id DESC LIMIT 1) pkg,
+                 (SELECT el.number FROM enrollments e JOIN levels el ON el.id=e.level_id WHERE e.student_id=u.id ORDER BY e.id DESC LIMIT 1) enrnum,
                  (SELECT g.name FROM enrollments e JOIN groups g ON g.id=e.group_id WHERE e.student_id=u.id AND e.status='active' LIMIT 1) gname,
                  (SELECT g.id FROM enrollments e JOIN groups g ON g.id=e.group_id WHERE e.student_id=u.id AND e.status='active' LIMIT 1) gid
                  FROM users u JOIN students s ON s.user_id=u.id LEFT JOIN levels l ON l.id=s.level_id WHERE u.role='student'"""
@@ -918,6 +937,7 @@ def register(app):
         back = {r["student_id"]: r["s"] for r in q("SELECT student_id, SUM(amount) s FROM refunds GROUP BY student_id")}
         last = {r["student_id"]: r["d"] for r in q("SELECT student_id, MAX(paid_at) d FROM payments WHERE status='approved' GROUP BY student_id")}
         for r in rows:
+            r["level_state"] = level_state_of(r.get("lnum"), r.get("bseq"), r.get("pkg"), r.get("enrnum"))
             r["paid"] = paid.get(r["id"], 0) - back.get(r["id"], 0)
             r["remain"] = max(0, net.get(r["id"], 0) - r["paid"])
             r["last_pay"] = last.get(r["id"]) or ""
@@ -1331,6 +1351,9 @@ def register(app):
                                offers=q("SELECT * FROM offers WHERE active=1 ORDER BY label"),
                                price_presets=price_presets,
                                booking=bk, repeats=repeats,
+                               level_state=level_state_of(u["lnum"], bk["level_sequence"] if bk else "",
+                                                          enr[0]["package_levels"] if enr else 1,
+                                                          enr[0]["lnum"] if enr else None),
                                booking_seq=[int(x) for x in (bk["level_sequence"] or "").split(",") if x.isdigit()] if bk else [],
                                staff_list=q("""SELECT id, name, role FROM users WHERE active=1 AND role IN
                                                ('owner','admin','management','ops','supervisor','sales') ORDER BY name"""),

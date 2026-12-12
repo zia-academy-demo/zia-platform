@@ -107,10 +107,10 @@ LISTENING = [
 ]
 ESSAY_PROMPT = "Write 5 to 8 sentences in English: tell us about yourself and why you want to learn English. If you can, also describe a place you like."
 
-# The student stages, exactly the words the academy uses in its sheet. key, English, Arabic.
-STAGE_TAGS = [("waiting", "waiting", "waiting"), ("deferred", "Deferred", "المؤجلين"),
-              ("relevel", "Re-level", "Re-level"), ("visitor", "Visitor", "Visitor"),
-              ("last_level", "Last Level", "Last Level")]
+# The three standings the office keeps on a student. They say where he stands, not what level he is on:
+# the level lives in the field beside this one. The words he used: حاجز، مؤجل، امتحان.
+STAGE_TAGS = [("booked", "Booked", "حاجز"), ("deferred", "Deferred", "مؤجل"),
+              ("exam", "Exam", "امتحان")]
 
 # The student status, in the owner's own five words. This is the only status a student has: the old
 # active / paused / left is gone, and every student who was on one of them was moved to a booking in migration 21.

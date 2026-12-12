@@ -613,3 +613,4 @@ html[lang=en] input[type=month].dt-empty{background-image:url("data:image/svg+xm
 input[data-dt-show].dt-shown::-webkit-datetime-edit{color:transparent}
 input[data-dt-show].dt-shown{background-repeat:no-repeat;background-position:left 10px center}
 html[dir=rtl] input[data-dt-show].dt-shown{background-position:right 34px center}
+input.price-locked{background:#f1f2f7;color:var(--p2);cursor:not-allowed}

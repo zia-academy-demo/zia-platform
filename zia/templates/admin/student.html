@@ -3,7 +3,7 @@
 <p class="small"><a href="{{ url_for('admin_students') }}">← {{ _('Students') }}</a></p>
 
 {# 1 — who is this, and what the office needs at a glance #}
-<div class="page-h"><div><h1>{{ u.name }} <span class="badge b-active" style="vertical-align:middle">{{ st_name(u.sstatus) }}</span></h1><div class="muted">{{ lvl(u.lnum) if u.lnum else '' }} · {{ ct_name(u.course_type) }} · {{ _('Online') if u.mode=='online' else _('Offline') }} · <span class="en">{{ u.phone }} {{ u.email or '' }}</span></div></div>
+<div class="page-h"><div><h1>{{ u.name }} <span class="badge b-active" style="vertical-align:middle">{{ st_name(u.sstatus) }}</span></h1><div class="muted">{{ lvl(u.lnum) if u.lnum else '' }}{% if level_state %} <span class="badge b-pending" style="vertical-align:middle">{{ _('Last level of the package') if level_state=='last' else _('Package finished') }}</span>{% endif %} · {{ ct_name(u.course_type) }} · {{ _('Online') if u.mode=='online' else _('Offline') }} · <span class="en">{{ u.phone }} {{ u.email or '' }}</span></div></div>
 <div class="row gap">{% if u.phone %}<a class="btn" target="_blank" rel="noopener" href="{{ wa_link(u.phone, '') }}">WhatsApp</a>{% endif %}
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" data-confirm="{{ _('Reset password?') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="reset"><button class="btn">{{ _('Reset password') }}</button></form></div></div>
 
@@ -110,9 +110,10 @@
 <label>{{ _('What did he book?') }}<select name="book_kind">{% for n in [1,2,3] %}<option value="{{ n }}">{{ lvcount(n) }}</option>{% endfor %}<option value="private">{{ _('Private session') }}</option><option value="private_group">{{ _('Private group') }}</option></select></label>
 <label>{{ _('Starting level') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if u.level_id==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label></div>
 <div class="grid2">
-<label>{{ _('Total price') }}<input name="total_price" type="number" min="0" step="1" inputmode="numeric"></label>
-<label>{{ _('Or pick it from the price list') }}<select name="total_preset"><option value="">{{ _('Type it myself') }}</option>{% for p in price_presets %}<option value="{{ p.amount }}">{{ p.label }} · {{ money(p.amount) }}</option>{% endfor %}{% for o in offers %}<option value="{{ o.amount }}">{{ o.label }} · {{ money(o.amount) }}</option>{% endfor %}</select></label></div>
-<p class="muted small">{{ _('The typed total wins. The list only fills it when the field is empty.') }}</p>
+<label>{{ _('Total price') }}<input name="total_price" type="number" min="0" step="1" inputmode="numeric" data-price-field></label>
+<label>{{ _('Or pick it from the price list') }}<select name="total_preset" data-price-source><option value="">{{ _('Type it myself') }}</option>{% for p in price_presets %}<option value="{{ p.amount }}" data-label="{{ p.label }} · {{ money(p.amount) }}">{{ p.label }} · {{ money(p.amount) }}</option>{% endfor %}{% for o in offers %}<option value="{{ o.amount }}" data-label="{{ o.label }} · {{ money(o.amount) }}">{{ o.label }} · {{ money(o.amount) }}</option>{% endfor %}</select></label></div>
+<p class="muted small" data-price-note hidden>{{ _('Price from the list') }}: <b></b></p>
+<p class="muted small">{{ _('Type the total yourself, or pick one from the list and the field locks to that price.') }}</p>
 <div class="grid2">
 <label>{{ _('Discount') }}<input name="discount" type="number" min="0" step="1" value="0"></label>
 <label>{{ _('The actual price') }}<input name="actual_price" type="number" min="0" step="1" inputmode="numeric"></label></div>

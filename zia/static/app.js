@@ -442,3 +442,49 @@ document.addEventListener('change', function (e) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* the booking card's total: typed freely, or taken from the price list and locked to that entry */
+(function () {
+  var field = document.querySelector('[data-price-field]');
+  var src = document.querySelector('[data-price-source]');
+  var note = document.querySelector('[data-price-note]');
+  if (!field || !src) return;
+  function show(label) {
+    if (!note) return;
+    note.hidden = false;
+    var b = note.querySelector('b');
+    if (b) b.textContent = label;
+  }
+  function hide() { if (note) { note.hidden = true; var b = note.querySelector('b'); if (b) b.textContent = ''; } }
+  function lock(label) {
+    field.readOnly = true;
+    field.classList.add('price-locked');
+    show(label);
+  }
+  function unlock(clear) {
+    field.readOnly = false;
+    field.classList.remove('price-locked');
+    if (clear) field.value = '';
+    hide();
+  }
+  function chosen() {
+    var o = src.options[src.selectedIndex];
+    return o ? (o.getAttribute('data-label') || o.textContent || '').trim() : '';
+  }
+  src.addEventListener('change', function () {
+    if (!src.value) { unlock(true); field.focus(); return; }
+    field.value = src.value;
+    lock(chosen());
+  });
+  // while the price comes from the list the field cannot be edited, so the number cannot drift from it
+  field.addEventListener('keydown', function (e) {
+    if (field.readOnly && e.key !== 'Tab' && e.key !== 'Shift') e.preventDefault();
+  });
+  field.addEventListener('input', function () {
+    // while the price comes from the list the field holds that number and nothing else
+    if (field.readOnly) { if (String(field.value) !== String(src.value)) field.value = src.value; return; }
+    // a hand-typed price is no longer the list's price, so the list goes back to "type it myself"
+    if (src.value && String(field.value) !== String(src.value)) { src.value = ''; hide(); }
+  });
+  if (src.value) { field.value = src.value; lock(chosen()); }
+})();
