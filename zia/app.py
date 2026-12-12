@@ -1296,6 +1296,22 @@ def register(app):
         open_groups = q("""SELECT g.*, l.number lnum, (SELECT COUNT(*) FROM enrollments e WHERE e.group_id=g.id AND e.status='active') used
                            FROM groups g JOIN levels l ON l.id=g.level_id WHERE g.status IN ('forming','active')
                            ORDER BY (g.level_id=?) DESC, (g.course_type=?) DESC, g.start_date""", (u["level_id"], u["course_type"]))
+        # the journey line: each step from the record that proves it, read as one sequence
+        _raw = [True,
+                att is not None,
+                bool(u["interview_level_id"]),
+                any(e.get("group_id") for e in enr)]
+        journey_steps, _gap = [], False
+        for _f in _raw:
+            _done = _f and not _gap
+            if not _done:
+                _gap = True
+            journey_steps.append(_done)
+        journey_now = journey_steps.index(False) if False in journey_steps else -1
+        journey_skipped = [i for i, f in enumerate(_raw) if f and not journey_steps[i]]
+        journey_proven = sum(1 for f in journey_steps if f) - 1
+        _order = ["registered", "tested", "interviewed", "placed"]
+        journey_claim = _order.index(u["stage"]) if u["stage"] in _order else -1
         return render_template("admin/student.html", u=u, enr=enr, accounts=enr, today=S.today().isoformat(), att=att, per=per, open_groups=open_groups, levels=q("SELECT * FROM levels ORDER BY number"),
                                pays=q("SELECT p.*, l.number lnum FROM payments p LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id WHERE p.student_id=? ORDER BY p.id DESC", (sid,)),
                                fups=[dict(x, note=follow_note(x["note"], g.lang)) for x in q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,))],
@@ -1314,6 +1330,9 @@ def register(app):
                                pfee=q("SELECT * FROM payments WHERE student_id=? AND channel='placement' ORDER BY id DESC",
                                       (sid,), one=True),
                                statuses=C.STATUSES, old_statuses=C.OLD_STATUSES,
+                               journey=journey_steps, journey_now=journey_now,
+                               journey_skipped=journey_skipped, journey_proven=journey_proven,
+                               journey_claim=journey_claim,
                                admin_notes=q("""SELECT n.*, a.name aname FROM student_notes n LEFT JOIN users a ON a.id=n.author_id
                                                  WHERE n.student_id=? AND n.kind='admin' ORDER BY n.id DESC""", (sid,)),
                                teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"),

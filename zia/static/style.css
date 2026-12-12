@@ -607,3 +607,9 @@ html[lang=en] input[type=month].dt-empty{background-image:url("data:image/svg+xm
 .notelog .note{background:var(--soft);border-inline-start:3px solid var(--p);border-radius:8px;padding:9px 12px;font-size:14px}
 .notelog .note-h{font-size:12.5px;color:var(--mu);margin-bottom:3px}
 .notelog .note-old{background:#fff;border:1px dashed var(--line);border-inline-start:3px dashed #cbb9c1}
+/* a filled date or time field shows the interface language's own form (dd/mm/yyyy, 24-hour HH:MM)
+   while the field keeps its type and the value it posts. The native text is hidden and the
+   localised text is drawn in its place; focusing the field brings the native control back. */
+input[data-dt-show].dt-shown::-webkit-datetime-edit{color:transparent}
+input[data-dt-show].dt-shown{background-repeat:no-repeat;background-position:left 11px center}
+html[dir=rtl] input[data-dt-show].dt-shown{background-position:right 11px center}

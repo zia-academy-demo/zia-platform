@@ -14,18 +14,12 @@
 <div class="stat"><span>{{ _('Booked on') }}</span><b class="en" style="font-size:17px">{{ u.booked_at|d if u.booked_at else '—' }}</b></div>
 </div>
 
-{# 2 — where he is in the journey. Each step is read from the record that proves it,
-      never from the stored stage field, so a step only reads as done when something happened. #}
-{% set did_test = att is not none %}
-{% set did_chat = u.interview_level_id is not none %}
-{% set did_group = enr|selectattr('group_id')|list|length > 0 %}
-{% set flags = [true, did_test, did_chat, did_group] %}
-{% set ns = namespace(now=-1) %}{% for f in flags %}{% if not f and ns.now < 0 %}{% set ns.now = loop.index0 %}{% endif %}{% endfor %}
-<div class="tracker">{% for lab in [_('Registered'),_('Placement test'),_('Instructor chat'),_('In a group')] %}{% set done = flags[loop.index0] %}<div class="t {{ 'done' if done else ('now' if loop.index0 == ns.now else 'later') }}"><b>{{ loop.index }}</b> · {{ lab }}</div>{% endfor %}</div>
+{# 2 — where he is in the journey. Each step is proved by its own record, and the line is read as one
+      sequence: a step cannot read as done while a step before it has not happened. #}
+<div class="tracker">{% for lab in [_('Registered'),_('Placement test'),_('Instructor chat'),_('In a group')] %}<div class="t {{ 'done' if journey[loop.index0] else ('now' if loop.index0 == journey_now else 'later') }}"><b>{{ loop.index }}</b> · {{ lab }}</div>{% endfor %}</div>
 <div class="tracker-key"><span><i class="k k-done"></i>{{ _('Done') }}</span><span><i class="k k-now"></i>{{ _('Where he is now') }}</span><span><i class="k k-later"></i>{{ _('Not reached yet') }}</span></div>
-{% set claim = ['registered','tested','interviewed','placed'].index(u.stage) if u.stage in ['registered','tested','interviewed','placed'] else -1 %}
-{% set proven = (flags|select|list|length) - 1 %}
-{% if claim > proven %}<p class="small muted">{{ _('The file still records a later step than the records show. Check the stage.') }}</p>{% endif %}
+{% if journey_skipped %}<p class="small muted">{{ _('A later step is recorded while an earlier one is missing, so the line stops there. Check the record.') }}</p>{% endif %}
+{% if journey_claim > journey_proven %}<p class="small muted">{{ _('The file still records a later step than the records show. Check the stage.') }}</p>{% endif %}
 
 {# 3 — the admin note: an append-only log. A new note is added, never overwritten. #}
 {% if me.role in note_staff_roles %}
@@ -36,7 +30,7 @@
 <button class="btn small">{{ _('Save the note') }}</button></form>
 {% if admin_notes or u.notes %}
 <div class="notelog">
-{% for n in admin_notes %}<div class="note"><div class="note-h"><b>{{ n.aname or _('The office') }}</b> · <span class="en">{{ n.created_at|dt }}</span></div><div>{{ n.body }}</div></div>{% endfor %}
+{% for n in admin_notes %}<div class="note" data-nid="{{ n.id }}"><div class="note-h"><b>{{ n.aname or _('The office') }}</b> · <span class="en">{{ n.created_at|dt }}</span></div><div>{{ n.body }}</div></div>{% endfor %}
 {% if u.notes %}<div class="note note-old"><div class="note-h muted">{{ _('Older note') }} · {{ _('before the log') }}</div><div>{{ u.notes }}</div></div>{% endif %}
 </div>
 {% endif %}
@@ -54,8 +48,8 @@
 <div class="card"><h3>{{ _('Instructor chat (10 to 15 minutes)') }}</h3>
 {% set iw = u.interview_when or '' %}
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}
-<div class="grid2"><label>{{ _('When') }}<input type="date" name="interview_date" value="{{ iw[:10] if iw|length >= 10 else '' }}"></label>
-<label>{{ _('The time') }}<input type="time" name="interview_time" value="{{ iw[11:16] if iw|length >= 16 else '' }}"></label></div>
+<div class="grid2"><label>{{ _('When') }}<input type="date" name="interview_date" data-dt-show="d" value="{{ iw[:10] if iw|length >= 10 else '' }}"></label>
+<label>{{ _('The time') }}<input type="time" name="interview_time" data-dt-show="t" value="{{ iw[11:16] if iw|length >= 16 else '' }}"></label></div>
 <label>{{ _('The instructor who will hold it') }}<select name="interview_teacher_id"><option value="">{{ _('Choose the instructor') }}</option>{% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if u.interview_teacher_id==t.id }}>{{ t.name }}</option>{% endfor %}</select></label>
 <div class="row gap"><button class="btn primary" name="action" value="interview_send">{{ _('Send the appointment') }}</button></div></form>
 {% if u.interview_when %}<p class="small muted">{{ _('Recorded appointment') }}: <span class="en">{{ u.interview_when|sl }}</span>{% if u.interview_teacher_id %} · {{ who(u.interview_teacher_id) }}{% endif %}</p>{% endif %}

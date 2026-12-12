@@ -389,3 +389,39 @@ document.addEventListener('change', function (e) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+/* a filled date or time field draws its value in the interface language's form:
+   dd/mm/yyyy and a 24-hour time in Arabic, mm/dd/yyyy in English. The value posted never changes. */
+(function () {
+  var ar = document.documentElement.lang === 'ar';
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function text(el) {
+    var v = el.value || '';
+    if (!v) return '';
+    if (el.dataset.dtShow === 't') return v.slice(0, 5);
+    var p = v.split('-');
+    if (p.length !== 3) return v;
+    return ar ? (p[2] + '/' + p[1] + '/' + p[0]) : (p[1] + '/' + p[2] + '/' + p[0]);
+  }
+  function paint(el) {
+    var t = (document.activeElement === el) ? '' : text(el);
+    if (!t) { el.classList.remove('dt-shown'); el.style.backgroundImage = ''; return; }
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + (12 + t.length * 8) + "' height='18'>"
+      + "<text x='0' y='14' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='14' fill='#2b1520'>"
+      + t + "</text></svg>";
+    el.style.backgroundImage = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+    el.classList.add('dt-shown');
+  }
+  function wire(el) {
+    if (el.dataset.dtPainted) return;
+    el.dataset.dtPainted = '1';
+    ['input', 'change', 'focus', 'blur'].forEach(function (ev) {
+      el.addEventListener(ev, function () { setTimeout(function () { paint(el); }, 0); });
+    });
+    paint(el);
+  }
+  function init() {
+    Array.prototype.forEach.call(document.querySelectorAll('input[data-dt-show]'), wire);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
