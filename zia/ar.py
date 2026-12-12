@@ -696,7 +696,7 @@ You have no groups yet. ||| لسه مفيش عندك مجموعات.
 You save ||| وفّرت
 Your class is live ||| محاضرتك شغالة دلوقتي
 Your essay is reviewed by an instructor. It is not scored by the computer. ||| المقال بيراجعه إنستراكتور. الكمبيوتر مابيصححوش.
-Your exam was submitted. Your instructor will share the result. ||| الامتحان اتسلّم. الإنستراكتور هيعرّفك النتيجة.
+Your exam was submitted. Your instructor will share the result. ||| الامتحان اتسلّم. المدرس هيعرّفك النتيجة.
 Your group ||| مجموعتك
 Your final exam is open ||| امتحانك النهائي اتفتح
 Your path ||| طريقك
@@ -754,7 +754,7 @@ online ||| أونلاين
 at the academy ||| في الأكاديمية
 Level %s ||| المستوى %s
 Online and offline ||| أونلاين وأوفلاين
-Small groups, experienced instructors. Free placement test, and start in the right group for you. ||| مجموعات صغيرة، إنستراكتورز خبرة. اختبار تحديد مستوى مجاني، وابدأ في المجموعة المناسبة لك.
+Small groups, experienced instructors. Free placement test, and start in the right group for you. ||| مجموعات صغيرة، مدرسين خبرة. اختبار تحديد مستوى مجاني، وابدأ في المجموعة المناسبة لك.
 Just you with the instructor ||| لوحدك مع الإنستراكتور
 From registration to your first lecture ||| من التسجيل لحد أول محاضرة
 We add you to your group. ||| بنضيفك لمجموعتك
@@ -773,7 +773,7 @@ Reading questions ||| أسئلة القراءة
 Listening questions ||| أسئلة الاستماع
 Writing ||| الكتابة
 Your schedule is being arranged now. ||| جاري تظبيط المواعيد دلوقتي
-The academy will contact you for a short chat with an instructor, then add you to a group. ||| الأكاديمية هتكلمك لمحادثة قصيرة مع إنستراكتور، وبعدها هنضيفك لمجموعة.
+The academy will contact you for a short chat with an instructor, then add you to a group. ||| الأكاديمية هتكلمك لمحادثة قصيرة مع مدرس، وبعدها هنضيفك لمجموعة.
 The academy will contact you for a short chat with an instructor, then add you to a group. You will get a notification here. ||| الأكاديمية هتكلمك لمحادثة قصيرة مع إنستراكتور، وبعدها هنضيفك لمجموعة. وهيجيلك إشعار هنا.
 Instructor chat (10 to 15 minutes) ||| المحادثة مع الإنستراكتور (من 10 لـ 15 دقيقة)
 Offline group: the class is at the academy, no meeting link. ||| مجموعة أوفلاين: المحاضرة في الأكاديمية، من غير لينك اجتماع.
@@ -933,7 +933,7 @@ Zoom will create the meeting automatically. ||| الزوم هيعمل الاجت
 answer is waiting for the instructor to correct it. ||| إجابة مستنية تصحيح الإنستراكتور.
 One-to-one meetings ||| الاجتماعات الفردية
 Two one-to-one meetings between the instructor and the student, after lecture 3 and after lecture 8. ||| اجتماعين فرديين بين الإنستراكتور والطالب، بعد المحاضرة 3 وبعد المحاضرة 8.
-Two one-to-one meetings with the instructor, after lecture 3 and after lecture 8. ||| اجتماعين فرديين مع الإنستراكتور، بعد المحاضرة 3 وبعد المحاضرة 8.
+Two one-to-one meetings with the instructor, after lecture 3 and after lecture 8. ||| اجتماعين فرديين مع المدرس، بعد المحاضرة 3 وبعد المحاضرة 8.
 Meeting ||| الاجتماع
 after lecture ||| بعد المحاضرة
 Held ||| اتعمل
@@ -950,7 +950,7 @@ Video (optional) ||| فيديو (اختياري)
 Who can read it ||| مين يقدر يقراها
 Instructors and the student ||| الإنستراكتورز والطالب
 My evaluations ||| تقييماتي
-What your instructors wrote ||| اللي الإنستراكتورز كتبوه
+What your instructors wrote ||| اللي المدرسين كتبوه
 Nothing here yet. ||| لسه مفيش حاجة هنا.
 Students ||| الطلاب
 Search by name or phone ||| دوّر بالاسم أو التليفون
@@ -1744,6 +1744,7 @@ Still open ||| لسه مفتوحة
 Amount paid ||| دفع كام
 Bank account ||| حساب بنكى
 Pick 3 time slots. ||| اختار 3 مواعيد.
+Your instructor chat ||| محادثة مع مدرس
 """
 
 AR = {}

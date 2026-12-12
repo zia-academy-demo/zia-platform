@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% block body %}
 <h1>{{ _('My Course') }}</h1>
 {% set stage = st.stage if st else 'registered' %}{% set order = ['registered','tested','interviewed','placed'] %}{% set cur = order.index(stage) %}
-<div class="tracker">{% for lab in [_('Registered'),_('Placement test'),_('Instructor chat'),_('In a group')] %}<div class="t {{ 'done' if loop.index0 < cur else ('now' if loop.index0 == cur else '') }}">{{ loop.index }} · {{ lab }}</div>{% endfor %}</div>
+<div class="tracker">{% for lab in [_('Registered'),_('Placement test'),_('Your instructor chat'),_('In a group')] %}<div class="t {{ 'done' if loop.index0 < cur else ('now' if loop.index0 == cur else '') }}">{{ loop.index }} · {{ lab }}</div>{% endfor %}</div>
 {% if result and result.complete and not result.passed %}<div class="flash warn">{{ _('Your final result') }}: <b>{{ result.total|round(1) }}</b> {{ _('out of 100') }} · <span class="pill-fail"><bdi>{{ result.letter }}</bdi> · {{ _('Fail') }}</span></div>{% endif %}
 {% for c in certs %}<div class="livebox" style="background:linear-gradient(135deg,#fdf3d0,#fff);color:var(--tx);border:1px solid var(--line)"><div><b>{{ _('Your certificate is ready') }}</b><div class="small">{{ c.gname }} · <bdi>{{ c.letter }}</bdi></div></div><a class="btn gold" href="{{ url_for('certificate', uid=me.id, gid=c.gid) }}" target="_blank" rel="noopener">{{ _('Download the certificate') }}</a></div>{% endfor %}
 {% if stage in ['registered','tested'] %}<a class="card" href="{{ url_for('student_meeting') }}" style="display:block"><h3 style="margin:0">{{ _('Book your one-to-one meeting') }}</h3></a>{% endif %}
