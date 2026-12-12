@@ -145,12 +145,12 @@ Only the owner can delete a note. ||| الحذف للمالك بس.
 Delete ||| امسح
 Delete this note? ||| تمسح الملاحظة دي؟
 The note was deleted. ||| الملاحظة اتمسحت.
-No group for this level yet ||| مفيش جروب للمستوى ده لسه
-Open a new group for this level ||| افتح جروب جديد للمستوى ده
+No group for this level yet ||| مفيش مجموعة للمستوى ده لسه
+Open a new group for this level ||| افتح مجموعة جديدة للمستوى ده
 The status in the old system ||| الحالة في النظام القديم
 At least 8 characters. ||| 8 حروف أو أرقام على الأقل.
 The test has 5 short parts: grammar, vocabulary, reading, listening and writing. ||| الاختبار 5 أجزاء قصيرة: قواعد، مفردات، قراءة، استماع، وكتابة.
-After the test you see your suggested level. The academy then contacts you for a short chat with an instructor, and you join a group. ||| بعد الاختبار بتشوف مستواك المقترح، وبعدها الأكاديمية بتكلمك لمحادثة قصيرة مع مدرس، وبعدها بتنضم لمجموعة.
+After the test you see your suggested level. The academy then contacts you for a short chat with an instructor, and you join a group. ||| بعد الاختبار بتشوف مستواك المقترح، وبعدها الأكاديمية بتكلمك لمحادثة قصيرة مع إنستراكتور، وبعدها بتنضم لمجموعة.
 Prefer to ask first? Message us on WhatsApp. ||| عايز تسأل الأول؟ كلمنا على واتساب.
 Hello Zia Academy, I want to book a course. ||| أهلاً زيا أكاديمي، عايز أحجز كورس.
 Hello Zia Academy, I want to arrange my lecture times. ||| أهلاً زيا أكاديمي، عايز أنسق مواعيد المحاضرات.
@@ -168,7 +168,7 @@ Skills ||| المهارات
 Zia Academy on Facebook ||| أكاديمية زيا على فيسبوك
 Zia Academy on Instagram ||| أكاديمية زيا على إنستجرام
 Zia Academy on Google: location and reviews ||| أكاديمية زيا على جوجل: الموقع والتقييمات
-A 10 to 15 minute Zoom chat confirms your level. ||| مكالمة زوم من 10 لـ 15 دقيقة مع مدرس بتأكد مستواك.
+A 10 to 15 minute Zoom chat confirms your level. ||| مكالمة زوم من 10 لـ 15 دقيقة مع إنستراكتور بتأكد مستواك.
 A group meets exactly %d days a week. ||| المجموعة بتتقابل %d أيام بالظبط في الأسبوع.
 A group meets exactly 2 days a week. ||| المجموعة بتتقابل يومين بالظبط في الأسبوع.
 A group needs at least one student to start. ||| المجموعة محتاجة طالب واحد على الأقل علشان تبدأ.
@@ -242,7 +242,7 @@ On hold: the lecture belongs to nobody for now. Then choose one of the two: ||| 
 The lecture moves to the next scheduled day and every lecture after it shifts with it, and the numbering follows. The number of lectures stays the same. ||| المحاضرة تتنقل لأقرب يوم في الجدول وكل اللي بعدها يتزحزح معاها، والترقيم بيتظبط عليها. عدد المحاضرات ما بيتغيرش.
 Compensation: this lecture only is given at the time you pick, then the group goes back to its normal schedule. The numbering does not change. ||| التعويض: المحاضرة دي بس بتتعمل في الوقت اللي تختاره، وبعدها المجموعة ترجع لجدولها الطبيعي. الترقيم ما بيتغيرش.
 The session is on hold: it is out of everyone's schedule until you defer it or compensate it. ||| المحاضرة اتحطت على إيقاف مؤقت: خرجت من جدول الكل لحد ما تأجلها أو تعوضها.
-This session is on hold: it is out of the students and the instructor schedule until you defer it or compensate it. ||| المحاضرة دي موقوفة مؤقتاً: خارجة من جدول الطلبة والمدرس لحد ما تأجلها أو تعوضها.
+This session is on hold: it is out of the students and the instructor schedule until you defer it or compensate it. ||| المحاضرة دي موقوفة مؤقتاً: خارجة من جدول الطلاب والإنستراكتور لحد ما تأجلها أو تعوضها.
 The session is back in its place. ||| المحاضرة رجعت لمكانها.
 Compensated: this lecture only moved to %s. The rest of the schedule and the numbering stay as they are. ||| اتعوضت: المحاضرة دي بس اتنقلت لـ %s. باقي الجدول والترقيم زي ما هما.
 Compensated: moved here from %s. ||| تعويض: اتنقلت هنا من %s.
@@ -255,14 +255,14 @@ Capacity must be at least 1. ||| العدد الأقصى لازم يكون 1 ع�
 Cash ||| كاش
 Change password ||| تغيير كلمة السر
 Change the schedule (sessions will be regenerated): ||| غيّر المواعيد (المحاضرات هتتعمل من جديد):
-Chat with an instructor ||| اتكلم مع مدرس
+Chat with an instructor ||| اتكلم مع إنستراكتور
 Checks done: ||| الفحص خلص:
 Choose a course type. ||| اختار نوع الكورس.
 Choose a different password. ||| اختار كلمة سر تانية.
 Choose a level. ||| اختار مستوى.
 Choose a student enrollment. ||| اختار تسجيل الطالب.
 Choose online or offline. ||| اختار أونلاين ولا أوفلاين.
-Choose the level the instructor reported. ||| اختار المستوى اللي قاله المدرس.
+Choose the level the instructor reported. ||| اختار المستوى اللي قاله الإنستراكتور.
 Chat with us on WhatsApp ||| كلمنا على واتساب
 Close ||| قفل
 Completed ||| خلص
@@ -321,7 +321,7 @@ Enter your name. ||| اكتب اسمك.
 Enter your name and a valid phone number. ||| اكتب اسمك ورقم تليفون صح.
 Essay ||| المقال
 Essay review note ||| ملاحظة على المقال
-Every course type is available as a group or as private sessions. ||| كل نوع كورس متاح جروب أو برايفت.
+Every course type is available as a group or as private sessions. ||| كل نوع كورس متاح مجموعة أو برايفت.
 Every level is 10 sessions. The 10th session is the final exam. ||| كل مستوى 10 محاضرات. المحاضرة العاشرة هي الامتحان النهائي.
 Excused ||| بعذر
 Exam sent ||| الامتحان اتبعت
@@ -352,21 +352,21 @@ Go to my course ||| روح للكورس بتاعي
 Grammar ||| جرامر
 Grammar and vocabulary questions ||| أسئلة الجرامر والمفردات
 Grammar, vocabulary, reading, listening and a short essay. ||| جرامر، مفردات، قراءة، استماع ومقال قصير.
-Group ||| جروب
-Group and private ||| جروب وبرايفت
+Group ||| مجموعة
+Group and private ||| مجموعة وبرايفت
 Group created. 10 sessions were scheduled. ||| اتعملت المجموعة. واتجدولت 10 محاضرات.
 Group fill rate ||| نسبة امتلاء المجموعات
-Group is closed. ||| المجموعة مقفولة.
+Group is closed. ||| المجموعة مقفولةة.
 Group is full. ||| المجموعة مكتملة.
 Group level does not match the student's level. ||| مستوى المجموعة مش زي مستوى الطالب.
 Group name ||| اسم المجموعة
 Group name is required. ||| لازم تكتب اسم المجموعة.
 Group not found. ||| المجموعة مش موجودة.
-Group or private ||| جروب أو برايفت
-Group price from ||| سعر الجروب من
-Group, 1 level ||| جروب، مستوى واحد
-Group, 2 levels ||| جروب، مستويين
-Group, 3 levels ||| جروب، 3 مستويات
+Group or private ||| مجموعة أو برايفت
+Group price from ||| سعر المجموعة من
+Group, 1 level ||| مجموعة، مستوى واحد
+Group, 2 levels ||| مجموعة، مستويين
+Group, 3 levels ||| مجموعة، 3 مستويات
 Groups ||| المجموعات
 How do you want to study? ||| عايز تذاكر إزاي؟
 How it works ||| بنشتغل إزاي
@@ -374,10 +374,10 @@ If a student is marked absent, the admin and the student are notified right away
 In a group ||| في مجموعة
 In person ||| وش لوش
 Instructions for students ||| تعليمات للطلاب
-Instructor chat ||| الكلام مع المدرس
-Instructor chat (Zoom, 10 to 15 minutes) ||| الكلام مع المدرس (زوم، من 10 لـ 15 دقيقة)
-Instructor chat done ||| خلّص الكلام مع المدرس
-Instructor notes ||| ملاحظات المدرس
+Instructor chat ||| الكلام مع الإنستراكتور
+Instructor chat (Zoom, 10 to 15 minutes) ||| الكلام مع الإنستراكتور (زوم، من 10 لـ 15 دقيقة)
+Instructor chat done ||| خلّص الكلام مع الإنستراكتور
+Instructor notes ||| ملاحظات الإنستراكتور
 Invalid method. ||| طريقة غلط.
 Join class ||| ادخل المحاضرة
 Join your group ||| انضم لمجموعتك
@@ -391,7 +391,7 @@ Lectures attended ||| المحاضرات اللي حضرتها
 Left ||| سابوا
 Level ||| المستوى
 Final Exam ||| امتحان نهائي
-Level reported by the instructor ||| المستوى اللي قاله المدرس
+Level reported by the instructor ||| المستوى اللي قاله الإنستراكتور
 Levels ||| المستويات
 Levels & exams ||| إعداد المستويات
 Limited offer ||| عرض لفترة محدودة
@@ -451,7 +451,7 @@ No sessions yet. ||| لسه مفيش محاضرات.
 No student with this phone number. ||| مفيش طالب بالرقم ده.
 No students found. ||| مفيش طلاب.
 No students in this group yet. ||| لسه مفيش طلاب في المجموعة دي.
-No teacher ||| مفيش مدرس
+No teacher ||| مفيش إنستراكتور
 No upcoming sessions. ||| مفيش محاضرات جاية.
 Nobody at risk. ||| مفيش حد في خطر.
 Nobody is waiting. ||| مفيش حد في الانتظار.
@@ -469,7 +469,7 @@ Offers & prices ||| العروض والأسعار
 Offline ||| أوفلاين
 Offline or online ||| أوفلاين ولا أونلاين
 Old price (crossed out) ||| السعر القديم (متشطّب)
-One to one with your instructor ||| واحد لواحد مع المدرس
+One to one with your instructor ||| واحد لواحد مع الإنستراكتور
 Online ||| أونلاين
 Online and in-person ||| أونلاين ووش لوش
 Online and offline ||| أونلاين وأوفلاين
@@ -568,9 +568,9 @@ Role ||| الدور
 Run scheduled checks ||| شغّل الفحص دلوقتي
 Save ||| حفظ
 Save attendance ||| احفظ الحضور
-Save the instructor level ||| احفظ مستوى المدرس
+Save the instructor level ||| احفظ مستوى الإنستراكتور
 Saved. ||| اتحفظ.
-Saved. The student's level is now the instructor's level. ||| اتحفظ. مستوى الطالب دلوقتي هو المستوى اللي قاله المدرس.
+Saved. The student's level is now the instructor's level. ||| اتحفظ. مستوى الطالب دلوقتي هو المستوى اللي قاله الإنستراكتور.
 Schedule ||| المواعيد
 Scheduled ||| مجدولة
 Score ||| الدرجة
@@ -593,7 +593,7 @@ Sign in ||| دخول
 Sign in to your Zia Academy account ||| سجّل دخولك لحسابك في Zia Academy
 Sign in with your email or phone number ||| ادخل بالإيميل أو رقم التليفون
 Sign out ||| خروج
-Small groups, real instructors, clear levels from the first step up. Take a free placement test, meet your instructor on Zoom, and start in the right group. ||| مجموعات صغيرة، مدرسين حقيقيين، ومستويات واضحة من أول خطوة. اعمل اختبار تحديد مستوى مجاني، وقابل مدرسك على زوم، وابدأ في المجموعة المناسبة ليك.
+Small groups, real instructors, clear levels from the first step up. Take a free placement test, meet your instructor on Zoom, and start in the right group. ||| مجموعات صغيرة، إنستراكتورز حقيقيين، ومستويات واضحة من أول خطوة. اعمل اختبار تحديد مستوى مجاني، وقابل إنستراكتورك على زوم، وابدأ في المجموعة المناسبة ليك.
 Speak English ||| اتكلم إنجليزي
 Staff ||| الموظفين
 Stage ||| المرحلة
@@ -617,7 +617,7 @@ Students ||| الطلاب
 Students at risk ||| طلاب في خطر
 Students by level ||| الطلاب حسب المستوى
 Students in groups ||| طلاب في مجموعات
-Students take the test right after they register. Grammar, vocabulary, reading and listening are scored automatically by CEFR step (a step is passed with 60% correct). The essay is reviewed by an instructor. The score is a suggestion: the final level comes from the instructor chat. ||| الطلاب بيعملوا الاختبار بعد التسجيل على طول. الجرامر والمفردات والقراءة والاستماع بيتصححوا أوتوماتيك على حسب مرحلة CEFR (المرحلة بتتعدّى بـ 60% صح). المقال بيراجعه مدرس. النتيجة اقتراح بس: المستوى النهائي بييجي من كلام المدرس.
+Students take the test right after they register. Grammar, vocabulary, reading and listening are scored automatically by CEFR step (a step is passed with 60% correct). The essay is reviewed by an instructor. The score is a suggestion: the final level comes from the instructor chat. ||| الطلاب بيعملوا الاختبار بعد التسجيل على طول. الجرامر والمفردات والقراءة والاستماع بيتصححوا أوتوماتيك على حسب مرحلة CEFR (المرحلة بتتعدّى بـ 60% صح). المقال بيراجعه إنستراكتور. النتيجة اقتراح بس: المستوى النهائي بييجي من كلام الإنستراكتور.
 Submit exam ||| سلّم الامتحان
 Submit test ||| سلّم الاختبار
 Submit the exam? You cannot change your answers. ||| تسلّم الامتحان؟ مش هتقدر تغيّر إجاباتك.
@@ -626,13 +626,13 @@ Suggested level ||| المستوى المقترح
 Suggested starting level ||| مستوى البداية المقترح
 Take the free placement test ||| اعمل اختبار تحديد المستوى المجاني
 Take the placement test so we can find your level. ||| اعمل اختبار تحديد المستوى علشان نعرف مستواك.
-Teacher ||| مدرس
+Teacher ||| إنستراكتور
 Temporary password ||| كلمة السر المؤقتة
 Test done ||| خلّص الاختبار
 Tested ||| عمل الاختبار
-Tested, need instructor chat ||| عمل الاختبار ومحتاج كلام مع المدرس
+Tested, need instructor chat ||| عمل الاختبار ومحتاج كلام مع الإنستراكتور
 Thank you ||| شكرًا
-The academy will contact you for a 10 to 15 minute Zoom chat with an instructor, then add you to a group. You will get a notification here. ||| الأكاديمية هتكلمك لمكالمة زوم من 10 لـ 15 دقيقة مع مدرس، وبعدها هنضيفك لمجموعة. هيوصلك إشعار هنا.
+The academy will contact you for a 10 to 15 minute Zoom chat with an instructor, then add you to a group. You will get a notification here. ||| الأكاديمية هتكلمك لمكالمة زوم من 10 لـ 15 دقيقة مع إنستراكتور، وبعدها هنضيفك لمجموعة. هيوصلك إشعار هنا.
 The academy will contact you for a short Zoom chat, then add you to a group. ||| الأكاديمية هتكلمك لمكالمة زوم قصيرة، وبعدها هنضيفك لمجموعة.
 The academy will contact you on WhatsApp to confirm your level and group. ||| الأكاديمية هتكلمك على واتساب علشان نأكد المستوى والمجموعة.
 The exam is not open yet. ||| الامتحان لسه ماتفتحش.
@@ -644,7 +644,7 @@ The student has not taken the test yet. ||| الطالب لسه ماعملش ا�
 The system opens follow-ups automatically: 2+ absences, unpaid level, finished level (renewal). Contact the student, log what happened, then resolve. ||| السيستم بيفتح المتابعات لوحده: غياب مرتين أو أكتر، مستوى مش مدفوع، مستوى خلص (تجديد). كلّم الطالب، وسجّل اللي حصل، وبعدين خلّص المتابعة.
 The system opens follow-ups by itself in five cases: two absences or more in the current level, a level payment still short, a finished level (renewal), a placement test waiting for a call, and any follow-up you add yourself. Contact the student, log what happened, then resolve. ||| السيستم بيفتح المتابعات لوحده في خمس حالات: غياب مرتين أو أكتر في المستوى الحالي، مستوى لسه مش مدفوع كامل، مستوى خلص (تجديد)، اختبار تحديد المستوى خلص ومستني مكالمة، ومتابعة تفتحها انت بإيدك. كلّم الطالب، وسجّل اللي حصل، وبعدين خلّص المتابعة.
 The system runs these checks every 10 minutes: class reminders, sending the exam link at the exam session time, absence follow-ups, unpaid follow-ups, and starting groups that reached their minimum. ||| السيستم بيعمل الفحوصات دي كل 10 دقايق: تذكير بالمحاضرات، وإرسال لينك الامتحان في ميعاد محاضرة الامتحان، ومتابعة الغياب، ومتابعة اللي مادفعش، وبدء المجموعات اللي وصلت للحد الأدنى.
-The teacher already has a session at that time. ||| المدرس عنده محاضرة في الميعاد ده.
+The teacher already has a session at that time. ||| الإنستراكتور عنده محاضرة في الميعاد ده.
 These prices show on the public home page. Leave a "was" price empty to hide it. ||| الأسعار دي بتظهر في الصفحة الرئيسية للموقع. سيب السعر القديم فاضي لو مش عايز يظهر.
 This email is already registered. Sign in instead. ||| الإيميل ده مسجل قبل كده. ادخل بيه.
 This email is already used. ||| الإيميل ده مستخدم قبل كده.
@@ -678,14 +678,14 @@ Welcome back ||| أهلًا بيك تاني
 What Zia gives you ||| إيه اللي Zia بتديهولك
 What happened? ||| إيه اللي حصل؟
 When ||| إمتى
-When connected, "Start meeting" in a group creates a Zoom meeting and sends the link to the students. Until then the instructor pastes a link. ||| لما يتوصل، زرار "ابدأ الاجتماع" في المجموعة بيعمل اجتماع زوم ويبعت اللينك للطلاب. لحد وقتها المدرس بيلصق اللينك.
+When connected, "Start meeting" in a group creates a Zoom meeting and sends the link to the students. Until then the instructor pastes a link. ||| لما يتوصل، زرار "ابدأ الاجتماع" في المجموعة بيعمل اجتماع زوم ويبعت اللينك للطلاب. لحد وقتها الإنستراكتور بيلصق اللينك.
 Where ||| فين
 Write a message first. ||| اكتب رسالة الأول.
 Write the question (and at least 2 options for a multiple-choice question). ||| اكتب السؤال (واختيارين على الأقل لو اختيار من متعدد).
 Writing ||| كتابة
 Written ||| الكتابي
 Written answer ||| إجابة كتابية
-Written answer, reviewed by the instructor ||| إجابة كتابية، المدرس هو اللي بيراجعها
+Written answer, reviewed by the instructor ||| إجابة كتابية، الإنستراكتور هو اللي بيراجعها
 Wrong email, phone or password. ||| الإيميل أو التليفون أو كلمة السر غلط.
 You already submitted this exam. ||| إنت سلّمت الامتحان ده قبل كده.
 You are on the waiting list. We will seat you as soon as a group opens. ||| إنت في قائمة الانتظار. هنحطك في أول مجموعة تفتح.
@@ -695,8 +695,8 @@ You do not have access to this page. ||| مفيش عندك صلاحية للصف
 You have no groups yet. ||| لسه مفيش عندك مجموعات.
 You save ||| وفّرت
 Your class is live ||| محاضرتك شغالة دلوقتي
-Your essay is reviewed by an instructor. It is not scored by the computer. ||| المقال بيراجعه مدرس. الكمبيوتر مابيصححوش.
-Your exam was submitted. Your instructor will share the result. ||| الامتحان اتسلّم. المدرس هيعرّفك النتيجة.
+Your essay is reviewed by an instructor. It is not scored by the computer. ||| المقال بيراجعه إنستراكتور. الكمبيوتر مابيصححوش.
+Your exam was submitted. Your instructor will share the result. ||| الامتحان اتسلّم. الإنستراكتور هيعرّفك النتيجة.
 Your group ||| مجموعتك
 Your final exam is open ||| امتحانك النهائي اتفتح
 Your path ||| طريقك
@@ -734,7 +734,7 @@ Menu ||| القائمة
 Bad request ||| طلب غلط
 Page not found. ||| الصفحة مش موجودة.
 Welcome to %s! Your first session is on %s. ||| أهلًا بيك في %s! أول محاضرة ليك يوم %s.
-We missed you in %s (session %s). Is everything okay? Please tell your instructor why, and try to catch up on the material so you stay on track. ||| وحشتنا في %s (المحاضرة %s). كل حاجة تمام؟ قول لمدرسك إيه السبب، وحاول تعوّض المادة علشان ماتتأخرش.
+We missed you in %s (session %s). Is everything okay? Please tell your instructor why, and try to catch up on the material so you stay on track. ||| وحشتنا في %s (المحاضرة %s). كل حاجة تمام؟ قول لإنستراكتورك إيه السبب، وحاول تعوّض المادة علشان ماتتأخرش.
 %s was absent. Level %s, group %s, session %s. ||| %s كان غايب. المستوى %s، المجموعة %s، المحاضرة %s.
 %s starts in 1 hour (%s). ||| %s هتبدأ كمان ساعة (%s).
  Join: %s ||| ، اللينك: %s
@@ -754,15 +754,15 @@ online ||| أونلاين
 at the academy ||| في الأكاديمية
 Level %s ||| المستوى %s
 Online and offline ||| أونلاين وأوفلاين
-Small groups, experienced instructors. Free placement test, and start in the right group for you. ||| مجموعات صغيرة، مدرسين خبرة. اختبار تحديد مستوى مجاني، وابدأ في المجموعة المناسبة لك.
-Just you with the instructor ||| لوحدك مع المدرس
+Small groups, experienced instructors. Free placement test, and start in the right group for you. ||| مجموعات صغيرة، إنستراكتورز خبرة. اختبار تحديد مستوى مجاني، وابدأ في المجموعة المناسبة لك.
+Just you with the instructor ||| لوحدك مع الإنستراكتور
 From registration to your first lecture ||| من التسجيل لحد أول محاضرة
 We add you to your group. ||| بنضيفك لمجموعتك
 Grammar, vocabulary, reading, listening and a short essay. ||| جرامر، كلمات، قراءة، استماع ومقال قصير.
 Following-up system ||| نظام المتابعة
 Online course ||| الكورس الأونلاين
 Offline course ||| الكورس الأوفلاين
-What our students say ||| الطلبة بيقولوا إيه عننا
+What our students say ||| الطلاب بيقولوا إيه عننا
 Real reviews from our Google page. ||| تقييمات حقيقية من صفحتنا على جوجل.
 Feedback ||| التقييمات
 from our students' Google reviews ||| من تقييمات طلابنا على جوجل
@@ -773,23 +773,23 @@ Reading questions ||| أسئلة القراءة
 Listening questions ||| أسئلة الاستماع
 Writing ||| الكتابة
 Your schedule is being arranged now. ||| جاري تظبيط المواعيد دلوقتي
-The academy will contact you for a short chat with an instructor, then add you to a group. ||| الأكاديمية هتكلمك لمحادثة قصيرة مع مدرس، وبعدها هنضيفك لمجموعة.
-The academy will contact you for a short chat with an instructor, then add you to a group. You will get a notification here. ||| الأكاديمية هتكلمك لمحادثة قصيرة مع مدرس، وبعدها هنضيفك لمجموعة. وهيجيلك إشعار هنا.
-Instructor chat (10 to 15 minutes) ||| المحادثة مع المدرس (من 10 لـ 15 دقيقة)
-Offline group: the class is at the academy, no meeting link. ||| جروب أوفلاين: المحاضرة في الأكاديمية، من غير لينك اجتماع.
-Message the students ||| ابعت رسالة للطلبة
-All students in the group ||| كل الطلبة في الجروب
+The academy will contact you for a short chat with an instructor, then add you to a group. ||| الأكاديمية هتكلمك لمحادثة قصيرة مع إنستراكتور، وبعدها هنضيفك لمجموعة.
+The academy will contact you for a short chat with an instructor, then add you to a group. You will get a notification here. ||| الأكاديمية هتكلمك لمحادثة قصيرة مع إنستراكتور، وبعدها هنضيفك لمجموعة. وهيجيلك إشعار هنا.
+Instructor chat (10 to 15 minutes) ||| المحادثة مع الإنستراكتور (من 10 لـ 15 دقيقة)
+Offline group: the class is at the academy, no meeting link. ||| مجموعة أوفلاين: المحاضرة في الأكاديمية، من غير لينك اجتماع.
+Message the students ||| ابعت رسالة للطلاب
+All students in the group ||| كل الطلاب في المجموعة
 Send ||| ابعت
 Message sent. ||| الرسالة اتبعتت.
-Message from your instructor %s: ||| رسالة من المدرس %s:
-Instructors ||| المدرسين
-Teacher supervision ||| إشراف مدرسين
-Choose an instructor ||| اختار مدرس
-Number of groups ||| عدد الجروبات
+Message from your instructor %s: ||| رسالة من الإنستراكتور %s:
+Instructors ||| الإنستراكتورز
+Teacher supervision ||| إشراف إنستراكتورز
+Choose an instructor ||| اختار إنستراكتور
+Number of groups ||| عدد المجموعات
 Session number ||| رقم المحاضرة
 Start date ||| تاريخ البداية
 End date ||| تاريخ النهاية
-Instructor ||| المدرس
+Instructor ||| الإنستراكتور
 Bookings ||| الحجوزات
 Approved payments this month (EGP) ||| المدفوعات المقبولة الشهر ده (جنيه)
 Today ||| النهاردة
@@ -797,18 +797,18 @@ Created an account today ||| عملوا حساب النهاردة
 Viewed the details today ||| شافوا التفاصيل النهاردة
 Started the placement test today ||| بدأوا اختبار تحديد المستوى النهاردة
 Finished the placement test today ||| خلصوا اختبار تحديد المستوى النهاردة
-Booked a group today ||| حجزوا جروب النهاردة
+Booked a group today ||| حجزوا مجموعة النهاردة
 Every student, step by step ||| كل طالب وصل لفين
 Where they are ||| وصل لفين
 Last activity ||| آخر نشاط
-Groups per instructor ||| الجروبات لكل مدرس
-No instructors yet. ||| لسه مفيش مدرسين.
+Groups per instructor ||| المجموعات لكل إنستراكتور
+No instructors yet. ||| لسه مفيش إنستراكتورز.
 Account only ||| عمل حساب بس
 Viewed the details ||| شاف التفاصيل
 Started the test ||| بدأ الاختبار
 Finished the test ||| خلّص الاختبار
-Instructor chat done ||| خلّص المحادثة مع المدرس
-In a group ||| في جروب
+Instructor chat done ||| خلّص المحادثة مع الإنستراكتور
+In a group ||| في مجموعة
 Answer ||| الإجابة
 Answer the questions of this session. The result appears right after you submit. ||| جاوب على أسئلة المحاضرة دي. النتيجة بتظهر على طول بعد ما تبعت.
 Assigned ||| متعين
@@ -819,7 +819,7 @@ Book my meeting ||| احجز ميعادي
 Book my one-to-one meeting ||| احجز اجتماعك الفردي
 Certificate ||| الشهادة
 Choose a day ||| اختار يوم
-Choose a slot and an instructor. ||| اختار ميعاد ومدرس.
+Choose a slot and an instructor. ||| اختار ميعاد وإنستراكتور.
 Commitment ||| الالتزام
 Confirmed time ||| الميعاد المؤكد
 Correct answers ||| تصحيح الإجابات
@@ -831,7 +831,7 @@ Done ||| تم
 Download the certificate ||| نزّل الشهادة
 Every student is scored out of 100. Attendance and the written test fill in automatically; type the rest. The certificate is issued automatically when the total is a pass and every part is filled. ||| كل طالب بيتقيّم من 100. الحضور والامتحان التحريري بيتحسبوا لوحدهم، والباقي تكتبه بنفسك. الشهادة بتطلع لوحدها لما المجموع يبقى ناجح وكل الأجزاء مكتملة.
 Feedback form ||| فورم التقييم
-Feedback from your instructor ||| تقييم المدرس
+Feedback from your instructor ||| تقييم الإنستراكتور
 Feedback sent to the student. ||| التقييم اتبعت للطالب.
 Fill the title and a link starting with http. ||| اكتب العنوان ولينك يبدأ بـ http.
 Fixed material links ||| لينكات المواد الثابتة
@@ -894,12 +894,12 @@ Speaking ||| التحدث
 Start the task ||| ابدأ الواجب
 Stop ||| وقف
 Strengths and weaknesses ||| نقاط القوة والضعف
-Students ask for a one-to-one meeting and pick 3 slots. Choose a slot and the instructor, and the instructor gets a notification to send the Zoom link. ||| الطالب بيطلب اجتماع فردي وبيختار 3 مواعيد. اختار ميعاد ومدرس، والمدرس هيوصله إشعار يبعت فيه لينك الزوم.
+Students ask for a one-to-one meeting and pick 3 slots. Choose a slot and the instructor, and the instructor gets a notification to send the Zoom link. ||| الطالب بيطلب اجتماع فردي وبيختار 3 مواعيد. اختار ميعاد وإنستراكتور، والإنستراكتور هيوصله إشعار يبعت فيه لينك الزوم.
 Submit the task ||| ابعت الواجب
 Submit the task? You cannot change your answers. ||| تبعث الواجب؟ مش هتقدر تغيّر إجاباتك.
 Submitted. Your result is below. ||| اتبعت. نتيجتك تحت.
-The academy will contact you to confirm one of them, then an instructor sends you the meeting link. ||| الأكاديمية هتتواصل معاك تأكد واحد منهم، وبعدها المدرس هيبعتلك لينك الاجتماع.
-The instructor has not shared the content of this session yet. ||| المدرس لسه مابعتش محتوى المحاضرة دي.
+The academy will contact you to confirm one of them, then an instructor sends you the meeting link. ||| الأكاديمية هتتواصل معاك تأكد واحد منهم، وبعدها الإنستراكتور هيبعتلك لينك الاجتماع.
+The instructor has not shared the content of this session yet. ||| الإنستراكتور لسه مابعتش محتوى المحاضرة دي.
 The lectures will be uploaded soon. ||| المحاضرات هتترفع قريب.
 The link was sent to the student. ||| اللينك اتبعت للطالب.
 The material ||| المادة
@@ -910,12 +910,12 @@ The students see the recording, the material and the task inside the session as 
 The task ||| الواجب
 The task and quiz of this session are open to the students ||| واجب وكويز المحاضرة دي مفتوحين للطلاب
 The times you chose ||| المواعيد اللي اخترتها
-These links appear in the feedback form the instructor sends after the one-to-one meeting. ||| اللينكات دي بتظهر في فورم التقييم اللي المدرس بيبعته بعد الاجتماع الفردي.
+These links appear in the feedback form the instructor sends after the one-to-one meeting. ||| اللينكات دي بتظهر في فورم التقييم اللي الإنستراكتور بيبعته بعد الاجتماع الفردي.
 Total ||| المجموع
-Upload the questions of each level and each session. Multiple choice and listening are corrected automatically. Writing is corrected by the instructor. Speaking: the student records their voice. ||| ارفع أسئلة كل مستوى وكل محاضرة. الاختيار من متعدد والاستماع بيتصححوا لوحدهم. الكتابة بيصححها المدرس. التحدث: الطالب بيسجل صوته.
+Upload the questions of each level and each session. Multiple choice and listening are corrected automatically. Writing is corrected by the instructor. Speaking: the student records their voice. ||| ارفع أسئلة كل مستوى وكل محاضرة. الاختيار من متعدد والاستماع بيتصححوا لوحدهم. الكتابة بيصححها الإنستراكتور. التحدث: الطالب بيسجل صوته.
 Watch ||| اتفرج
 Watch the session recording ||| اتفرج على تسجيل المحاضرة
-Watch the two free recorded lectures, then book your one-to-one meeting with an instructor. ||| اتفرج على المحاضرتين المجانيين، وبعدين احجز اجتماعك الفردي مع مدرس.
+Watch the two free recorded lectures, then book your one-to-one meeting with an instructor. ||| اتفرج على المحاضرتين المجانيين، وبعدين احجز اجتماعك الفردي مع إنستراكتور.
 What to work on ||| تشتغل على إيه
 WhatsApp ||| واتساب
 Write the feedback first. ||| اكتب التقييم الأول.
@@ -930,17 +930,17 @@ Your recording is ready. You can listen to it or record again. ||| تسجيلك 
 Your request ||| طلبك
 Your result ||| نتيجتك
 Zoom will create the meeting automatically. ||| الزوم هيعمل الاجتماع لوحده.
-answer is waiting for the instructor to correct it. ||| إجابة مستنية تصحيح المدرس.
+answer is waiting for the instructor to correct it. ||| إجابة مستنية تصحيح الإنستراكتور.
 One-to-one meetings ||| الاجتماعات الفردية
-Two one-to-one meetings between the instructor and the student, after lecture 3 and after lecture 8. ||| اجتماعين فرديين بين المدرس والطالب، بعد المحاضرة 3 وبعد المحاضرة 8.
-Two one-to-one meetings with the instructor, after lecture 3 and after lecture 8. ||| اجتماعين فرديين مع المدرس، بعد المحاضرة 3 وبعد المحاضرة 8.
+Two one-to-one meetings between the instructor and the student, after lecture 3 and after lecture 8. ||| اجتماعين فرديين بين الإنستراكتور والطالب، بعد المحاضرة 3 وبعد المحاضرة 8.
+Two one-to-one meetings with the instructor, after lecture 3 and after lecture 8. ||| اجتماعين فرديين مع الإنستراكتور، بعد المحاضرة 3 وبعد المحاضرة 8.
 Meeting ||| الاجتماع
 after lecture ||| بعد المحاضرة
 Held ||| اتعمل
 Missed ||| ماحصلش
 No one-to-one meetings yet. ||| لسه مفيش اجتماعات فردية.
 Student record ||| سجل الطالب
-Everything the instructors wrote about this student, from the placement test to today. ||| كل حاجة المدرسين كتبوها عن الطالب ده، من اختبار تحديد المستوى لحد النهاردة.
+Everything the instructors wrote about this student, from the placement test to today. ||| كل حاجة الإنستراكتورز كتبوها عن الطالب ده، من اختبار تحديد المستوى لحد النهاردة.
 Admins and management only ||| للإدارة والمنيجمنت بس
 Visible to the student ||| الطالب بيشوفها
 Open the video ||| افتح الفيديو
@@ -948,9 +948,9 @@ No notes yet. ||| لسه مفيش ملاحظات.
 Write the evaluation here ||| اكتب التقييم هنا
 Video (optional) ||| فيديو (اختياري)
 Who can read it ||| مين يقدر يقراها
-Instructors and the student ||| المدرسين والطالب
+Instructors and the student ||| الإنستراكتورز والطالب
 My evaluations ||| تقييماتي
-What your instructors wrote ||| اللي المدرسين كتبوه
+What your instructors wrote ||| اللي الإنستراكتورز كتبوه
 Nothing here yet. ||| لسه مفيش حاجة هنا.
 Students ||| الطلاب
 Search by name or phone ||| دوّر بالاسم أو التليفون
@@ -959,11 +959,11 @@ Open the record ||| افتح السجل
 No groups yet. ||| لسه مفيش مجموعات.
 Write the note or add a video first. ||| اكتب الملاحظة أو ضيف فيديو الأول.
 File type not allowed. ||| نوع الملف مش مسموح.
-Your instructor added a new evaluation to your record. ||| المدرس ضاف تقييم جديد على سجلك.
+Your instructor added a new evaluation to your record. ||| الإنستراكتور ضاف تقييم جديد على سجلك.
 One-to-one meeting with %s tomorrow at %s. ||| عندك اجتماع فردي مع %s بكرة الساعة %s.
-One-to-one meeting with the instructor tomorrow at %s (%s). ||| اجتماع فردي مع المدرس بكرة الساعة %s (%s).
+One-to-one meeting with the instructor tomorrow at %s (%s). ||| اجتماع فردي مع الإنستراكتور بكرة الساعة %s (%s).
 One-to-one meeting with %s in an hour at %s. ||| فاضل ساعة على الاجتماع الفردي مع %s الساعة %s.
-One-to-one meeting with the instructor in an hour at %s (%s). ||| فاضل ساعة على الاجتماع الفردي مع المدرس الساعة %s (%s).
+One-to-one meeting with the instructor in an hour at %s (%s). ||| فاضل ساعة على الاجتماع الفردي مع الإنستراكتور الساعة %s (%s).
 No students yet. ||| لسه مفيش طلاب.
 meeting_request ||| طلب اجتماع
 or type a time ||| أو اكتب ميعاد
@@ -976,7 +976,7 @@ Not free ||| مش مجانية
 Free ||| مجانية
 Free trial lectures ||| المحاضرات التجريبية المجانية
 Ask for a free trial lecture ||| اطلب محاضرة تجريبية مجانية
-The academy sets the final time and the instructor. ||| الأكاديمية هي اللي بتحدد الميعاد النهائي والمدرس.
+The academy sets the final time and the instructor. ||| الأكاديمية هي اللي بتحدد الميعاد النهائي والإنستراكتور.
 Pick a time or write when it suits you. ||| اختار ميعاد أو اكتب اللي يناسبك.
 Sent. The academy will confirm the time with you. ||| اتبعت. الأكاديمية هتكلمك تأكدلك الميعاد.
 You already have a free trial lecture request. ||| عندك طلب محاضرة تجريبية مجانية بالفعل.
@@ -1002,7 +1002,7 @@ Trial lectures to arrange ||| محاضرات تجريبية محتاجة ترت�
 Your free trial lecture ||| محاضرتك التجريبية المجانية
 No free trial lecture yet. ||| لسه مفيش محاضرة تجريبية.
 Quiz questions ||| أسئلة الكويزات
-Waiting for the instructor to correct ||| مستنية تصحيح المدرس
+Waiting for the instructor to correct ||| مستنية تصحيح الإنستراكتور
 Intro meetings to arrange ||| اجتماعات تعريف محتاجة ترتيب
 Articles ||| مقالات
 Practical notes on learning English, for adults and for parents. ||| ملاحظات عملية عن تعلم الإنجليزية، للكبار وللآباء والأمهات.
@@ -1183,9 +1183,9 @@ Account not found. ||| الحساب مش موجود.
 Cancel or postpone this session ||| إلغاء أو تأجيل المحاضرة
 This session moved here from %s. ||| المحاضرة دي اتنقلت هنا من %s.
 Cancel this session? The lectures after it move one slot, so nobody loses a lecture. ||| تلغي المحاضرة دي؟ اللي بعدها هيتزحزح مكان واحد، ومحدش هيخسر محاضرة.
-Why? (instructor cancelled, postponed…) ||| السبب؟ (المدرس اعتذر، تأجيل…)
+Why? (instructor cancelled, postponed…) ||| السبب؟ (الإنستراكتور اعتذر، تأجيل…)
 Why? ||| السبب؟
-Cancel the whole session ||| إلغاء المحاضرة للجروب كله
+Cancel the whole session ||| إلغاء المحاضرة للمجموعة كله
 The lecture moves to the next scheduled day and every lecture after it shifts with it. The number of lectures stays the same. ||| المحاضرة تتنقل لأقرب يوم في الجدول، وكل اللي بعدها يتزحزح معاها. عدد المحاضرات ما بيتغيرش.
 One student only ||| طالب واحد بس
 The student is excused from this lecture and gets a make-up after the last one, so their count stays honest. ||| الطالب يتعذر عن المحاضرة دي وياخد تعويضية بعد آخر محاضرة، وعدده يفضل صح.
@@ -1193,7 +1193,7 @@ What moved ||| اللي اتزحزح
 moved from %s ||| اتأجلت من %s
 From ||| من
 Reason ||| السبب
-The whole group ||| الجروب كله
+The whole group ||| المجموعة كله
 Undone ||| اتلغى
 Undo ||| تراجع
 Make-up sessions ||| محاضرات تعويضية
@@ -1206,9 +1206,9 @@ Undone: the session is back on %s. ||| اترجع: المحاضرة رجعت ي�
 This session was already held, it cannot be cancelled. ||| المحاضرة دي اتاخدت خلاص، مش هينفع تتلغي.
 This session was already held. Mark the student absent instead. ||| المحاضرة دي اتاخدت خلاص. سجل الطالب غايب بدل كده.
 This session does not exist. ||| المحاضرة دي مش موجودة.
-This group does not exist. ||| الجروب ده مش موجود.
+This group does not exist. ||| المجموعة ده مش موجود.
 Nothing to undo. ||| مفيش حاجة تترجع.
-Only a whole-session cancellation can be undone. ||| التراجع بيبقى لإلغاء المحاضرة للجروب كله بس.
+Only a whole-session cancellation can be undone. ||| التراجع بيبقى لإلغاء المحاضرة للمجموعة كله بس.
 Undo the newest cancellation first. ||| اترجّع آخر إلغاء الأول.
 This make-up session does not exist. ||| المحاضرة التعويضية دي مش موجودة.
 Session %s moved from %s to %s. The lectures after it moved with it, so you take all of them. ||| المحاضرة %s اتنقلت من %s لـ %s. اللي بعدها اتزحزح معاها، فهتاخدهم كلهم.
@@ -1385,7 +1385,7 @@ Pick who can read it. ||| اختار مين يقدر يقراها.
 Only management sets this. ||| الإدارة بس اللي بتحدد مين يقراها.
 Starts at level ||| بيبدأ من مستوى
 Role: student ||| طالب
-Role: teacher ||| مدرس
+Role: teacher ||| إنستراكتور
 Role: admin ||| أدمن
 Role: supervisor ||| سوبر فايزر
 Role: ops ||| تشغيل
@@ -1407,7 +1407,7 @@ Last level ||| آخر ليفل
 Levels booked ||| عدد المستويات
 Paid so far ||| دفع كام
 Group note ||| نوت
-Group notes ||| نوت الجروب
+Group notes ||| نوت المجموعة
 Add a group note ||| ضيف نوت
 Add a note ||| ضيف النوت
 Only management, admin and operations write and read these notes. ||| النوت ده بيكتبه ويقراه المالك والأدمن والتشغيل بس.
@@ -1416,9 +1416,9 @@ No notes yet. ||| مفيش نوت لسه.
 Accountant ||| المحاسب
 Offline groups ||| أوفلاين
 Online groups ||| أونلاين
-Total groups worked on ||| إجمالي الجروبات اللي اشتغل عليها
+Total groups worked on ||| إجمالي المجموعات اللي اشتغل عليها
 Since the beginning ||| من الأول
-Groups running now ||| عدد الجروبات الشغالة
+Groups running now ||| عدد المجموعات الشغالة
 Period ||| الفترة
 Levels taught ||| المستويات اللي درّسها
 %s of %s students ||| %s من %s طلاب
@@ -1436,7 +1436,7 @@ Book your one-to-one meeting ||| احجز اجتماعك الفردي
 Before you start, let us talk a little 👋 ||| قبل ما تبدأ، خلينا نتكلم شوية 👋
 Book your meeting ||| احجز اجتماعك
 Oral Placement Test ||| تحديد المستوى الشفوى
-Teachers ||| مدرسين
+Teachers ||| إنستراكتورز
 Review the questions before saving ||| راجع الأسئلة قبل الحفظ
 The file was read and the questions below were taken from it. Check each question, fix anything wrong, delete what does not belong, then save. Nothing reaches the students before you press save. ||| الملف اتقرأ والأسئلة اللي تحت اتاخدت منه. راجع كل سؤال، صلّح اللي غلط، امسح اللي مش من الأسئلة، وبعدين احفظ. مفيش حاجة بتوصل للطلاب قبل ما تدوس حفظ.
 Session quiz ||| كويز المحاضرة
@@ -1466,7 +1466,7 @@ The platform only ||| المنصة بس
 WhatsApp only ||| واتساب بس
 Platform and WhatsApp ||| المنصة وواتساب
 One student ||| طالب واحد
-One group ||| مجموعة واحدة
+One group ||| مجموعة واحدةة
 Choose a student ||| اختار طالب
 Choose a group ||| اختار مجموعة
 Show me who will get it ||| وريني مين هيوصله
@@ -1520,7 +1520,7 @@ The password must be at least 8 characters. ||| كلمة السر لازم 8 ح�
 Starting password (leave it empty and the platform makes one) ||| كلمة سر مبدئية (سيبها فاضية والمنصة تعمل واحدة)
 Recorded ||| اتسجل
 Team ||| الفريق
-Instructors ||| المدرسين
+Instructors ||| الإنستراكتورز
 Admins ||| الأدمنز
 The other team ||| الفريق التاني
 Rating ||| التقييم
@@ -1532,9 +1532,9 @@ Actions ||| الحركات
 Last action ||| آخر حركة
 Permissions ||| الصلاحيات
 Inactive ||| موقوف
-Move to another instructor ||| نقله لمدرس تاني
-The group moved to another instructor. ||| المجموعة اتنقلت لمدرس تاني.
-Choose an active instructor. ||| اختار مدرس شغال.
+Move to another instructor ||| نقله لإنستراكتور تاني
+The group moved to another instructor. ||| المجموعة اتنقلت لإنستراكتور تاني.
+Choose an active instructor. ||| اختار إنستراكتور شغال.
 Who can do what ||| مين يقدر يعمل إيه
 This is what the platform allows today. ||| ده اللي المنصة بتسمح بيه دلوقتي.
 The evaluation is saved. ||| التقييم اتسجل.
@@ -1553,7 +1553,7 @@ role_admin ||| أدمن
 role_management ||| إدارة
 role_supervisor ||| مشرف
 role_ops ||| تشغيل
-role_teacher ||| مدرس
+role_teacher ||| إنستراكتور
 role_accountant ||| محاسب
 Groups: the group page, hold, defer and compensate ||| المجموعات: صفحة المجموعة، الإيقاف والتأجيل والتعويض
 Groups: create, edit, add and remove students ||| المجموعات: إنشاء وتعديل وزيادة ومسح طلاب
@@ -1564,7 +1564,7 @@ Students: the list and the student profile ||| الطلاب: القائمة وم
 Money: payments, receivables and payroll ||| الفلوس: المدفوعات والمتأخرات والرواتب
 The students' phone numbers and the money on the group page ||| أرقام تليفونات الطلاب والفلوس في صفحة المجموعة
 Accounts: create, roles, passwords ||| الحسابات: إنشاء وأدوار وكلمات سر
-Instructor analytics and evaluations ||| تحليلات وتقييمات المدرسين
+Instructor analytics and evaluations ||| تحليلات وتقييمات الإنستراكتورز
 Admin analytics and evaluations ||| تحليلات وتقييمات الأدمنز
 The movement log ||| سجل الحركات
 Sales, leads and follow-ups ||| المبيعات والعملاء والمتابعات
@@ -1590,7 +1590,7 @@ Private, one level ||| مستوى واحد برايفت
 Free lecture ||| محاضرة مجانية
 Placement test, free ||| اختبار تحديد المستوى مجاني
 Home tracker questions ||| أسئلة هوم تراكر
-The home tracker runs for lectures 1 to 8; lectures 9 and 10 have none. Pick the level and the lecture, then add the questions one by one or upload them from a file. Multiple choice and listening are corrected automatically. Writing is corrected by the instructor. Speaking: the student records their voice. ||| الهوم تراكر للمحاضرات من ١ لـ ٨ بس؛ المحاضرة ٩ و١٠ مفيش لهم هوم تراكر. اختار المستوى والمحاضرة، وبعدين ضيف الأسئلة سؤال سؤال أو ارفعها من ملف. الاختيار من متعدد والاستماع بيتصححوا أوتوماتيك. الكتابة بيصححها المدرس. التحدث: الطالب بيسجل صوته.
+The home tracker runs for lectures 1 to 8; lectures 9 and 10 have none. Pick the level and the lecture, then add the questions one by one or upload them from a file. Multiple choice and listening are corrected automatically. Writing is corrected by the instructor. Speaking: the student records their voice. ||| الهوم تراكر للمحاضرات من ١ لـ ٨ بس؛ المحاضرة ٩ و١٠ مفيش لهم هوم تراكر. اختار المستوى والمحاضرة، وبعدين ضيف الأسئلة سؤال سؤال أو ارفعها من ملف. الاختيار من متعدد والاستماع بيتصححوا أوتوماتيك. الكتابة بيصححها الإنستراكتور. التحدث: الطالب بيسجل صوته.
 Audio for this question ||| الصوت بتاع السؤال ده
 Save the audio ||| احفظ الصوت
 Pick the audio file first. ||| اختار ملف الصوت الأول.
@@ -1612,7 +1612,7 @@ Six options kept ||| ست اختيارات محفوظة
 Nothing is ready to save yet: every question still needs its text, and a choice question needs its options and the correct one. ||| لسه مفيش سؤال جاهز للحفظ: كل سؤال محتاج نصه، وسؤال الاختيار محتاج اختياراته والإجابة الصح.
 Placement test results ||| نتيجة اختبار تحديد المستوى
 No placement questions yet. ||| لسه مفيش أسئلة لاختبار تحديد المستوى.
-There is one placement test for everybody, so there is no level to pick. Grammar and vocabulary are scored automatically by CEFR step (a step is passed with 60% correct); the essay is reviewed by an instructor. Add the questions one by one, or upload them from a file and check them before saving. ||| فيه اختبار تحديد مستوى واحد للكل، فمفيش مستوى تختاره. القواعد والمفردات بيتصححوا أوتوماتيك على حسب خطوة الـ CEFR (الخطوة بتتعدي بـ ٦٠٪ صح)، والمقال بيراجعه مدرس. ضيف الأسئلة سؤال سؤال، أو ارفعها من ملف وراجعها قبل الحفظ.
+There is one placement test for everybody, so there is no level to pick. Grammar and vocabulary are scored automatically by CEFR step (a step is passed with 60% correct); the essay is reviewed by an instructor. Add the questions one by one, or upload them from a file and check them before saving. ||| فيه اختبار تحديد مستوى واحد للكل، فمفيش مستوى تختاره. القواعد والمفردات بيتصححوا أوتوماتيك على حسب خطوة الـ CEFR (الخطوة بتتعدي بـ ٦٠٪ صح)، والمقال بيراجعه إنستراكتور. ضيف الأسئلة سؤال سؤال، أو ارفعها من ملف وراجعها قبل الحفظ.
 Our branch is in Mansoura ||| فرعنا في المنصورة
 Mansoura branch ||| فرع المنصورة
 Free development plan ||| خطة تطوير مجانية
@@ -1640,7 +1640,7 @@ Exam average ||| متوسط الامتحانات
 For example: pays late, prefers mornings, a brother is enrolled too ||| مثلاً: بيتأخر في الدفع، بيفضل الصبح، وأخوه معانا كمان
 Last saved by the office ||| آخر حفظ من المكتب
 My payments ||| مدفوعاتي
-One standing note the office sees every time it opens the student. It is not shown to the student or to the instructor. ||| ملاحظة ثابتة المكتب بيشوفها كل مرة يفتح الطالب. مش بتظهر للطالب ولا للمدرس.
+One standing note the office sees every time it opens the student. It is not shown to the student or to the instructor. ||| ملاحظة ثابتة المكتب بيشوفها كل مرة يفتح الطالب. مش بتظهر للطالب ولا للإنستراكتور.
 Part-time is per hour and the hours are the session length: a group session is 2 hours, a private one 1.5. Full-time and admin carry a monthly salary. ||| الدوام الجزئي بالساعة، والساعات هي طول المحاضرة: محاضرة المجموعة ساعتين، والفردية ساعة ونص. الدوام الكامل والإداري ليهم مرتب شهري.
 Save the note ||| احفظ الملاحظة
 Staff only ||| للمكتب فقط
@@ -1658,12 +1658,12 @@ The note is added to the log. ||| الملاحظة اتضافت للسجل.
 Older note ||| ملاحظة قديمة
 before the log ||| من قبل السجل
 The office ||| المكتب
-The instructor who will hold it ||| المدرس اللي هيعملها
-Choose the instructor ||| اختار المدرس
+The instructor who will hold it ||| الإنستراكتور اللي هيعملها
+Choose the instructor ||| اختار الإنستراكتور
 Send the appointment ||| ابعت الموعد
 Recorded appointment ||| الموعد المسجّل
-Choose the instructor, the day and the time first. ||| اختار المدرس واليوم والساعة الأول.
-The appointment reached the student and the instructor. ||| الموعد وصل للطالب وللمدرس.
+Choose the instructor, the day and the time first. ||| اختار الإنستراكتور واليوم والساعة الأول.
+The appointment reached the student and the instructor. ||| الموعد وصل للطالب وللإنستراكتور.
 Your placement chat with %s is on %s at %s. ||| محادثة تحديد المستوى مع %s يوم %s الساعة %s.
 Placement chat with %s is on %s at %s. ||| محادثة تحديد المستوى مع %s يوم %s الساعة %s.
 The time ||| الساعة
@@ -1679,7 +1679,7 @@ Record the meeting ||| سجّل الاجتماع
 New booking entry ||| تسجيل حجز جديد
 For a student who has just messaged and paid nothing yet. The account above recalculates from what you save here. ||| لطالب لسه باعت ومعملش أي دفع. الحساب اللي فوق بيتحسب من اللي هتحفظه هنا.
 What did he book? ||| حجز إيه؟
-Private group ||| بريفيت جروب
+Private group ||| بريفيت مجموعة
 Or pick it from the price list ||| أو اختاره من قائمة الأسعار
 Type it myself ||| هكتبه بنفسي
 The typed total wins. The list only fills it when the field is empty. ||| المكتوب بالإيد هو اللي بيتحسب. القائمة بتملاه بس لو الخانة فاضية.
@@ -1695,14 +1695,14 @@ Scroll the table for the rest of the columns ||| اسحب الجدول لبقي�
 Move the table left ||| حرك الجدول لليسار
 Move the table right ||| حرك الجدول لليمين
 
-Students ||| الطلبة
+Students ||| الطلاب
 Pick one student or more. Hold Ctrl to pick more than one. ||| اختار طالب واحد أو أكتر — اضغط Ctrl عشان تختار أكتر من واحد.
 The session is full, so the rest were not added. ||| الجلسة اتملت، فالباقى مضافش.
 
 Join here: ||| لينك الحضور:
 Send the link ||| ابعت اللينك
 This session has no online link. ||| الجلسة دى ملهاش لينك أونلاين.
-The link was sent to the students on this session. ||| اللينك اتبعت للطلبة اللى على الجلسة.
+The link was sent to the students on this session. ||| اللينك اتبعت للطلاب اللى على الجلسة.
 
 Your free trial lecture is set: %s, %s–%s (%s). ||| محاضرتك التجريبية المجانية اتحددت: %s الساعة %s–%s (%s).
 Your free trial lecture is set: %s, %s–%s (%s).%s ||| محاضرتك التجريبية المجانية اتحددت: %s الساعة %s–%s (%s).%s
@@ -1713,7 +1713,7 @@ Save the link ||| احفظ اللينك
 Paste the link starting with http. ||| الصق اللينك يبدأ بـ http.
 
 Search by name or phone ||| ابحث بالاسم أو رقم التليفون
-All groups ||| كل الجروبات
+All groups ||| كل المجموعات
 Mine ||| عندى
 Unassigned ||| مش مسندة
 Due ||| مستحق
@@ -1721,14 +1721,14 @@ Assigned to ||| مسندة لـ
 Nobody ||| مش مسندة لحد
 Students found ||| الطلاب اللي لقيتهم
 Open a follow-up ||| افتح متابعة
-Group actions ||| إجراءات الجروب
-Open a follow-up for every student in the group ||| افتح متابعة لكل طلبة الجروب
+Group actions ||| إجراءات المجموعة
+Open a follow-up for every student in the group ||| افتح متابعة لكل طلاب المجموعة
 Log a contact for the whole group ||| سجّل تواصل جماعى
-Resolve the group follow-ups ||| اقفل متابعات الجروب
-Message to the whole group ||| رسالة لكل طلبة الجروب
+Resolve the group follow-ups ||| اقفل متابعات المجموعة
+Message to the whole group ||| رسالة لكل طلاب المجموعة
 Send to all (in-site notification) ||| ابعت للكل (إشعار جوه المنصة)
 Nothing leaves the site: the message lands in each student bell inside the platform. WhatsApp is not connected yet. ||| مفيش حاجة بتخرج بره المنصة: الرسالة بتوصل في جرس كل طالب جوه المنصة. الواتساب لسه مش متوصل.
-Pick a group first. ||| اختار الجروب الأول.
+Pick a group first. ||| اختار المجموعة الأول.
 Follow-ups opened: %d. ||| اتفتحت متابعات: %d.
 Follow-ups updated: %d. ||| اتحدّثت متابعات: %d.
 Messages delivered inside the platform: %d. ||| رسايل وصلت جوه المنصة: %d.
