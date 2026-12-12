@@ -17,6 +17,16 @@ Cash back ||| كاش
 Keep it as credit ||| يتحول لرصيد
 The reason ||| السبب
 Record the refund ||| سجل المرتجع
+Refunds ||| المرتجعات
+Record a refund ||| سجل مرتجع
+The refunds ||| المرتجعات المسجلة
+The student ||| الطالب
+Choose the student ||| اختار الطالب
+Every student ||| كل الطلاب
+Both ||| الاتنين
+records ||| سجل
+No refunds recorded yet. ||| مفيش مرتجعات متسجلة لحد دلوقتي.
+A refund is its own record: money handed back, or kept with the academy as credit. It does not change what the student paid, what he still owes, or his installments. ||| المرتجع بيتسجل لوحده: فلوس رجعت للطالب، أو فضلت مع الأكاديمية كرصيد. مش بيغيّر اللي الطالب دفعه، ولا اللي عليه، ولا الأقساط.
 The refund is recorded. ||| المرتجع اتسجل.
 A refund cannot be more than what was actually paid. ||| المرتجع مش ممكن يزيد عن اللي اتدفع فعلًا.
 Choose cash or credit. ||| اختار كاش أو رصيد.

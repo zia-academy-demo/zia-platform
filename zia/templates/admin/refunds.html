@@ -1,0 +1,26 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Refunds') }}</h1>
+<div class="muted small">{{ _('A refund is its own record: money handed back, or kept with the academy as credit. It does not change what the student paid, what he still owes, or his installments.') }}</div></div></div>
+
+<div class="card"><h3>{{ _('Record a refund') }}</h3>
+<form method="post" action="{{ url_for('admin_refund_new') }}" class="row gap" style="flex-wrap:wrap">{{ m.csrf_in() }}<input type="hidden" name="_once" value="{{ once() }}">
+<label>{{ _('The student') }}<select name="sid" required><option value="">{{ _('Choose the student') }}</option>{% for s in students %}<option value="{{ s.id }}" {{ 'selected' if sid==s.id }}>{{ s.name }} · {{ s.phone }}</option>{% endfor %}</select></label>
+<label>{{ _('Amount') }}<input name="amount" type="number" min="1" style="max-width:110px"></label>
+<label>{{ _('Cash back or credit') }}<select name="kind"><option value="cash">{{ _('Cash back') }}</option><option value="credit">{{ _('Keep it as credit') }}</option></select></label>
+<label>{{ _('Method') }}<select name="method"><option value="cash">{{ _('Cash') }}</option><option value="instapay">InstaPay</option><option value="wallet">{{ _('Wallet') }}</option></select></label>
+<label>{{ _('The reason') }}<input name="reason" maxlength="200"></label>
+<label>{{ _('Date') }}<input type="date" name="date" data-dt-show="d" value="{{ today }}"></label>
+<button class="btn">{{ _('Record the refund') }}</button></form></div>
+
+<div class="card"><h3>{{ _('The refunds') }}</h3>
+<form method="get" action="{{ url_for('admin_refunds') }}" class="row gap" style="flex-wrap:wrap;align-items:end">
+<label>{{ _('The student') }}<select name="sid"><option value="">{{ _('Every student') }}</option>{% for s in students %}<option value="{{ s.id }}" {{ 'selected' if sid==s.id }}>{{ s.name }} · {{ s.phone }}</option>{% endfor %}</select></label>
+<label>{{ _('Cash back or credit') }}<select name="kind"><option value="">{{ _('Both') }}</option><option value="cash" {{ 'selected' if kind=='cash' }}>{{ _('Cash back') }}</option><option value="credit" {{ 'selected' if kind=='credit' }}>{{ _('Credit') }}</option></select></label>
+<button class="btn small">{{ _('Show') }}</button></form>
+{% if chosen %}<p class="small muted">{{ chosen.name }} · <span class="en">{{ chosen.phone }}</span> · {{ _('Credit with the academy') }}: <b>{{ money(credit) }} {{ _('EGP') }}</b></p>{% endif %}
+{% if rows %}<div class="tablewrap"><table><thead><tr><th>{{ _('Date') }}</th><th>{{ _('The student') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Cash back or credit') }}</th><th>{{ _('Method') }}</th><th>{{ _('The reason') }}</th><th>{{ _('Recorded by') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td class="en">{{ r.date|d }}</td><td><a href="{{ url_for('admin_student', sid=r.student_id) }}">{{ r.uname or '—' }}</a></td><td>{{ money(r.amount) }} {{ _('EGP') }}</td><td>{{ _('Cash back') if r.kind=='cash' else _('Credit') }}</td><td>{{ method_ar(r.method) }}</td><td>{{ r.reason or '—' }}</td><td>{{ r.byname or '—' }}</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="small"><b>{{ _('Total') }}: {{ money(total) }} {{ _('EGP') }}</b> · {{ rows|length }} {{ _('records') }}</p>
+{% else %}<p class="muted">{{ _('No refunds recorded yet.') }}</p>{% endif %}</div>
+{% endblock %}

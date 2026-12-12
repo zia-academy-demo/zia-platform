@@ -340,8 +340,9 @@ def enrollment_money(db, eid):
     e = q("SELECT * FROM enrollments WHERE id=?", (eid,), one=True, db=db)
     if not e:
         return {"price": 0, "discount": 0, "net": 0, "paid": 0, "balance": 0}
+    # what he paid is what the payments say. A refund is its own record: it is money handed back, not a payment
+    # that never happened, so it leaves the paid figure, the balance and the installments exactly where they are.
     paid = q("SELECT COALESCE(SUM(amount),0) s FROM payments WHERE enrollment_id=? AND status='approved'", (eid,), one=True, db=db)["s"]
-    paid -= q("SELECT COALESCE(SUM(amount),0) s FROM refunds WHERE enrollment_id=?", (eid,), one=True, db=db)["s"]
     credit = e["credit"] if "credit" in e.keys() else 0
     net = max(0, (e["price"] or 0) - (e["discount"] or 0) - (credit or 0))
     out = {"price": e["price"] or 0, "discount": e["discount"] or 0, "credit": credit or 0, "net": net,
@@ -367,8 +368,6 @@ def enrollment_money_map(db, eids):
     rows = {r["id"]: r for r in q("SELECT * FROM enrollments WHERE id IN (%s)" % marks, args, db=db)}
     paid = {r["eid"]: r["s"] for r in q("""SELECT enrollment_id eid, COALESCE(SUM(amount),0) s FROM payments
                                            WHERE status='approved' AND enrollment_id IN (%s) GROUP BY enrollment_id""" % marks, args, db=db)}
-    back = {r["eid"]: r["s"] for r in q("""SELECT enrollment_id eid, COALESCE(SUM(amount),0) s FROM refunds
-                                           WHERE enrollment_id IN (%s) GROUP BY enrollment_id""" % marks, args, db=db)}
     out = {}
     for eid in eids:
         e = rows.get(eid)
@@ -377,7 +376,7 @@ def enrollment_money_map(db, eids):
             continue
         credit = e["credit"] if "credit" in e.keys() else 0
         net = max(0, (e["price"] or 0) - (e["discount"] or 0) - (credit or 0))
-        p_ = paid.get(eid, 0) - back.get(eid, 0)
+        p_ = paid.get(eid, 0)
         out[eid] = {"price": e["price"] or 0, "discount": e["discount"] or 0, "credit": credit or 0,
                     "net": net, "paid": p_, "balance": max(0, net - p_)}
     return out
@@ -389,7 +388,8 @@ def credit_balance(db, student_id):
 
 
 def refund(db, student_id, enrollment_id, amount, kind, method, reason, user_id=None, day=None):
-    """Money back to the student, or kept as credit with the academy. Either way it comes off what he has paid."""
+    """Money back to the student, or kept as credit with the academy. It stands on its own: it does not lower
+    what he has paid, raise what he still owes, or move an installment. Credit is a recorded number, never spent."""
     amount = check_money(amount)
     if kind not in ("cash", "credit"):
         raise ValueError("Choose cash or credit.")

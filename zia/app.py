@@ -930,15 +930,14 @@ def register(app):
             sql += " AND s.stage_tag=?"
             args.append(tag)
         rows = [dict(r) for r in q(sql + " ORDER BY u.created_at DESC, u.name", args)]
-        # the same money figures the stage list used: enrolment price less discount and credit, less approved payments plus refunds
+        # the same money figures the stage list used: enrolment price less discount and credit, less approved payments
         net = {r["student_id"]: r["s"] for r in q("""SELECT student_id,
                     SUM(MAX(0, price-COALESCE(discount,0)-COALESCE(credit,0))) s FROM enrollments GROUP BY student_id""")}
         paid = {r["student_id"]: r["s"] for r in q("SELECT student_id, SUM(amount) s FROM payments WHERE status='approved' GROUP BY student_id")}
-        back = {r["student_id"]: r["s"] for r in q("SELECT student_id, SUM(amount) s FROM refunds GROUP BY student_id")}
         last = {r["student_id"]: r["d"] for r in q("SELECT student_id, MAX(paid_at) d FROM payments WHERE status='approved' GROUP BY student_id")}
         for r in rows:
             r["level_state"] = level_state_of(r.get("lnum"), r.get("bseq"), r.get("pkg"), r.get("enrnum"))
-            r["paid"] = paid.get(r["id"], 0) - back.get(r["id"], 0)
+            r["paid"] = paid.get(r["id"], 0)
             r["remain"] = max(0, net.get(r["id"], 0) - r["paid"])
             r["last_pay"] = last.get(r["id"]) or ""
         return rows
@@ -1244,7 +1243,7 @@ def register(app):
         f = dict(q=a.get("q", ""), level=a.get("level", ""), status=a.get("status", ""), ct=a.get("ct", ""), mode=a.get("mode", ""),
                  stage=a.get("stage", ""), course=a.get("course", ""))
         counts = {"all": 0, "none": 0}
-        for k, _en, _ar in C.STAGE_TAGS:
+        for k, _en, _ar in C.STAGE_FILTERS:
             counts[k] = 0
         for r in q("""SELECT COALESCE(s.stage_tag,'') t, COUNT(*) c FROM users u JOIN students s ON s.user_id=u.id
                       GROUP BY 1"""):
@@ -1252,7 +1251,7 @@ def register(app):
             counts["all"] += r["c"]
         return render_template("admin/students.html",
                                rows=student_rows(f["q"], f["level"], f["status"], f["ct"], f["mode"], f["stage"], f["course"], tag),
-                               f=f, tag=tag, counts=counts, tags=C.STAGE_TAGS,
+                               f=f, tag=tag, counts=counts, tags=C.STAGE_FILTERS,
                                levels=q("SELECT * FROM levels ORDER BY number"), statuses=C.STATUSES)
 
     @app.route("/admin/students/new", methods=["POST"])
@@ -1344,9 +1343,6 @@ def register(app):
                                fups=[dict(x, note=follow_note(x["note"], g.lang)) for x in q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,))],
                                msgs=q("SELECT * FROM messages WHERE student_id=? AND via!='whatsapp' ORDER BY id DESC LIMIT 10", (sid,)),
                                notes=rec[0], o2o=rec[1],
-                               refunds=q("""SELECT r.*, u.name uname FROM refunds r LEFT JOIN users u ON u.id=r.by_user
-                                            WHERE r.student_id=? ORDER BY r.id DESC""", (sid,)),
-                               credit=S.credit_balance(get_db(), sid),
                                can_note=False, is_admin=True, next_url=request.path, stage_tags=C.STAGE_TAGS,
                                offers=q("SELECT * FROM offers WHERE active=1 ORDER BY label"),
                                price_presets=price_presets,
@@ -1725,15 +1721,46 @@ def register(app):
             flash_(tr(g.lang, str(ex_)), "err")
         return redirect(url_for("admin_payments"))
 
+    @app.route("/admin/refunds")
+    @need("admin", "management", "ops")
+    def admin_refunds():
+        """The refunds stand on their own page. A refund is a record of money handed back or kept as credit:
+        it does not move what the student paid, what he still owes, or his installments."""
+        db = get_db()
+        sid = to_int(request.args.get("sid"))
+        kind = request.args.get("kind", "")
+        sql = """SELECT r.*, u.name uname, u.phone uphone, au.name byname FROM refunds r
+                 LEFT JOIN users u ON u.id=r.student_id LEFT JOIN users au ON au.id=r.by_user WHERE 1=1"""
+        args = []
+        if sid:
+            sql += " AND r.student_id=?"
+            args.append(sid)
+        if kind in ("cash", "credit"):
+            sql += " AND r.kind=?"
+            args.append(kind)
+        rows = q(sql + " ORDER BY r.date DESC, r.id DESC", tuple(args))
+        chosen = q("SELECT id, name, phone FROM users WHERE id=?", (sid,), one=True) if sid else None
+        return render_template("admin/refunds.html", rows=rows, total=sum(r["amount"] for r in rows),
+                               students=q("""SELECT u.id, u.name, u.phone FROM users u JOIN students s ON s.user_id=u.id
+                                             WHERE u.role='student' ORDER BY u.name"""),
+                               sid=sid, kind=kind, chosen=chosen,
+                               credit=S.credit_balance(db, sid) if sid else None,
+                               today=S.today().isoformat())
+
     @app.route("/admin/refunds/new", methods=["POST"])
     @need("admin", "management", "ops")
     def admin_refund_new():
         f = request.form
+        _sid = to_int(f.get("sid"))
         if not claim_once(f.get("_once")):
             flash_(tr(g.lang, "This refund was already recorded."), "err")
-            return redirect(url_for("admin_payments"))
+            return redirect(url_for("admin_refunds", sid=_sid) if _sid else url_for("admin_refunds"))
         sid = to_int(f.get("sid"))
+        # a refund belongs to the student, not to a form on one page: his latest enrollment is the one it hangs on
         eid = to_int(f.get("eid")) or None
+        if not eid and sid:
+            row = q("SELECT id FROM enrollments WHERE student_id=? ORDER BY id DESC LIMIT 1", (sid,), one=True)
+            eid = row["id"] if row else None
         try:
             if not sid:
                 raise ValueError("Choose the student.")
@@ -1745,7 +1772,7 @@ def register(app):
         except ValueError as e:
             get_db().rollback()
             flash_(tr(g.lang, str(e)), "err")
-        return redirect(url_for("admin_student", sid=sid) if sid else url_for("admin_payments"))
+        return redirect(url_for("admin_refunds", sid=sid) if sid else url_for("admin_refunds"))
 
     @app.route("/admin/payments/<int:pid>/<act>", methods=["POST"])
     @need("admin")

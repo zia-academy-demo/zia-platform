@@ -112,6 +112,12 @@ ESSAY_PROMPT = "Write 5 to 8 sentences in English: tell us about yourself and wh
 STAGE_TAGS = [("booked", "Booked", "حاجز"), ("deferred", "Deferred", "مؤجل"),
               ("exam", "Exam", "امتحان")]
 
+# The words this row carried before the standing was narrowed to these three. They stay on the students list so a
+# filter he already had does not disappear from the row; nothing is stored under them any more, so they count zero.
+LEGACY_STAGE_TAGS = [("waiting", "waiting", "waiting"), ("relevel", "Re-level", "Re-level"),
+                     ("visitor", "Visitor", "Visitor"), ("last_level", "Last Level", "Last Level")]
+STAGE_FILTERS = STAGE_TAGS + LEGACY_STAGE_TAGS
+
 # The student status, in the owner's own five words. This is the only status a student has: the old
 # active / paused / left is gone, and every student who was on one of them was moved to a booking in migration 21.
 STATUSES = (("booking", "Booking", "حجز"), ("visitor", "Visitor", "زائر"), ("refund", "Refund", "استرد"),

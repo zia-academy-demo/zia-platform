@@ -55,6 +55,8 @@ def money_out(db, month=None):
         extra = " AND substr(e.date,1,7)=?"
         args.append(month)
     r = q("SELECT COALESCE(SUM(e.amount),0) s, COUNT(*) c FROM expenses e WHERE 1=1" + extra, tuple(args), one=True, db=db)
+    # a cash refund is money that left the business, so it is out of the books the same way an expense is.
+    # a credit refund never left: it stays with the academy, so it is not money out anywhere.
     ref = q("SELECT COALESCE(SUM(amount),0) s, COUNT(*) c FROM refunds WHERE kind='cash'" +
             (" AND substr(date,1,7)=?" if month else ""), tuple(args), one=True, db=db)
     return r["s"] + ref["s"], r["c"] + ref["c"]
@@ -101,6 +103,8 @@ def account_balances(db, day=None):
         out[r["method"]] = out.get(r["method"], 0) + r["s"]
     for r in q("SELECT method, COALESCE(SUM(amount),0) s FROM expenses GROUP BY method", db=db):
         out[r["method"]] = out.get(r["method"], 0) - r["s"]
+    for r in q("SELECT method, COALESCE(SUM(amount),0) s FROM refunds WHERE kind='cash' GROUP BY method", db=db):
+        out[r["method"]] = out.get(r["method"], 0) - r["s"]
     for r in q("SELECT from_acct, to_acct, amount FROM transfers", db=db):
         out[r["from_acct"]] = out.get(r["from_acct"], 0) - r["amount"]
         out[r["to_acct"]] = out.get(r["to_acct"], 0) + r["amount"]
@@ -113,9 +117,12 @@ def day_cash(db, day):
     inn = q("""SELECT COALESCE(SUM(amount),0) s FROM payments WHERE status='approved' AND method='cash' AND paid_at<=?""",
             (day,), one=True, db=db)["s"]
     out = q("SELECT COALESCE(SUM(amount),0) s FROM expenses WHERE method='cash' AND date<=?", (day,), one=True, db=db)["s"]
+    # cash handed back to a student leaves the drawer exactly like an expense paid in cash
+    back = q("""SELECT COALESCE(SUM(amount),0) s FROM refunds
+                WHERE kind='cash' AND method='cash' AND date<=?""", (day,), one=True, db=db)["s"]
     tin = q("SELECT COALESCE(SUM(amount),0) s FROM transfers WHERE to_acct='cash' AND date<=?", (day,), one=True, db=db)["s"]
     tout = q("SELECT COALESCE(SUM(amount),0) s FROM transfers WHERE from_acct='cash' AND date<=?", (day,), one=True, db=db)["s"]
-    return to_int_setting(db, "opening_balance", 0) + inn - out + tin - tout
+    return to_int_setting(db, "opening_balance", 0) + inn - out - back + tin - tout
 
 
 def register_finance(app, ns):
@@ -157,6 +164,9 @@ def register_finance(app, ns):
                          UNION ALL
                          SELECT 'out', e.date, e.amount, e.method, e.receipt_no, 'expense', e.category, 0, NULL, e.id
                          FROM expenses e
+                         UNION ALL
+                         SELECT 'out', r.date, r.amount, r.method, '', 'refund', u.name, 0, NULL, r.id
+                         FROM refunds r JOIN users u ON u.id=r.student_id WHERE r.kind='cash'
                          ORDER BY d DESC LIMIT 12""", db=db)
         return render_template("finance/home.html", month=this, payments_in=pin, payments_n=pn, private_in=sin, private_n=sn,
                                total_in=total_in, total_out=total_out, net=total_in - total_out, cash=cash,
