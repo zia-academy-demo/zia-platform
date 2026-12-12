@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 36
+SCHEMA_VERSION = 37
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -303,6 +303,8 @@ def init_schema(db):
         _migrate_35(db)
     if ver < 36:
         _migrate_36(db)
+    if ver < 37:
+        _migrate_37(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -851,3 +853,11 @@ def set_setting(key, value, db=None):
 
 def audit(user_id, action, detail="", db=None):
     ex("INSERT INTO audit(user_id,action,detail) VALUES(?,?,?)", (user_id, action, detail), db=db)
+
+def _migrate_37(db):
+    """Schema 37: the placement chat records which instructor will hold it, so the appointment can reach
+    that instructor as well as the student. Empty on every student written before it."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(students)")]
+    if "interview_teacher_id" not in cols:
+        db.execute("ALTER TABLE students ADD COLUMN interview_teacher_id INTEGER")
+        db.commit()

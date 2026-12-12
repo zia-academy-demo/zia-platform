@@ -1635,6 +1635,22 @@ Your level exam is open ||| امتحان مستواك مفتوح
 Yes ||| أيوه
 lead ||| ليد
 Placement results ||| نتائج تحديد المستوى
+Where he is now ||| هو واقف فين دلوقتي
+Not reached yet ||| لسه موصلش
+The file still records a later step than the records show. Check the stage. ||| الملف لسه مسجّل خطوة أبعد من اللي السجلات بتقوله. راجع المرحلة.
+The note is added to the log. ||| الملاحظة اتضافت للسجل.
+Older note ||| ملاحظة قديمة
+before the log ||| من قبل السجل
+The office ||| المكتب
+The instructor who will hold it ||| المدرس اللي هيعملها
+Choose the instructor ||| اختار المدرس
+Send the appointment ||| ابعت الموعد
+Recorded appointment ||| الموعد المسجّل
+Choose the instructor, the day and the time first. ||| اختار المدرس واليوم والساعة الأول.
+The appointment reached the student and the instructor. ||| الموعد وصل للطالب وللمدرس.
+Your placement chat with %s is on %s at %s. ||| محادثة تحديد المستوى مع %s يوم %s الساعة %s.
+Placement chat with %s is on %s at %s. ||| محادثة تحديد المستوى مع %s يوم %s الساعة %s.
+The time ||| الساعة
 """
 
 AR = {}

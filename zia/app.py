@@ -100,6 +100,9 @@ def start_background(app):
     threading.Thread(target=loop, daemon=True).start()
 
 
+NOTE_STAFF_ROLES = ("owner", "admin", "ops")   # who reads and writes the admin note log
+
+
 def register(app):
     def run_checks_once():
         """PythonAnywhere stops idle workers, so the background thread above can die and never come back. The
@@ -1260,7 +1263,7 @@ def register(app):
     def admin_student(sid):
         db = get_db()
         u = q("""SELECT u.*, s.level_id, s.notes, s.status sstatus, s.placement_score, s.course_type, s.mode, s.format, s.stage,
-                 s.interview_when, s.interview_notes, s.interview_level_id, s.stage_tag, s.stage_tag_level, s.stage_tag_note,
+                 s.interview_when, s.interview_notes, s.interview_level_id, s.interview_teacher_id, s.stage_tag, s.stage_tag_level, s.stage_tag_note,
                  s.stage_tag_at, s.stage_tag_by, s.hear_about, s.status_prev, s.cs_agent, s.booked_at,
                  s.contract_signed, s.contract_at, s.contract_by, l.number lnum FROM users u JOIN students s ON s.user_id=u.id
                  LEFT JOIN levels l ON l.id=s.level_id WHERE u.id=?""", (sid,), one=True)
@@ -1306,11 +1309,15 @@ def register(app):
                                booking=bk, repeats=repeats,
                                booking_seq=[int(x) for x in (bk["level_sequence"] or "").split(",") if x.isdigit()] if bk else [],
                                staff_list=q("""SELECT id, name, role FROM users WHERE active=1 AND role IN
-                                               ('owner','admin','management','ops','supervisor') ORDER BY name"""),
+                                               ('owner','admin','management','ops','supervisor','sales') ORDER BY name"""),
                                fee=PR.current(get_db(), "placement") or 0,
                                pfee=q("SELECT * FROM payments WHERE student_id=? AND channel='placement' ORDER BY id DESC",
                                       (sid,), one=True),
-                               statuses=C.STATUSES, old_statuses=C.OLD_STATUSES)
+                               statuses=C.STATUSES, old_statuses=C.OLD_STATUSES,
+                               admin_notes=q("""SELECT n.*, a.name aname FROM student_notes n LEFT JOIN users a ON a.id=n.author_id
+                                                 WHERE n.student_id=? AND n.kind='admin' ORDER BY n.id DESC""", (sid,)),
+                               teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"),
+                               note_staff_roles=NOTE_STAFF_ROLES)
 
     @app.route("/admin/students/<int:sid>/stage", methods=["POST"])
     @need("admin", "management", "ops")
@@ -1338,6 +1345,17 @@ def register(app):
         a = f.get("action", "save")
         if not q("SELECT 1 FROM students WHERE user_id=?", (sid,), one=True):
             abort(404)
+        if a == "note_add":
+            if g.user["role"] not in NOTE_STAFF_ROLES:
+                abort(403)
+            body = clean(f.get("note"), 1000)
+            if body:
+                ex("""INSERT INTO student_notes(student_id,author_id,audience,audience_roles,kind,body)
+                      VALUES(?,?,?,?,?,?)""", (sid, g.user["id"], "admin", ",".join(NOTE_STAFF_ROLES), "admin", body))
+                audit(g.user["id"], "student_note", "%s" % sid)
+                commit()
+                flash_(tr(g.lang, "The note is added to the log."))
+            return redirect(url_for("admin_student", sid=sid))
         if a == "reset":
             pw = new_password()
             ex("UPDATE users SET password_hash=?, must_change_password=1 WHERE id=?", (generate_password_hash(pw), sid))
@@ -1349,12 +1367,43 @@ def register(app):
             if not lv:
                 flash_(tr(g.lang, "Choose the level the instructor reported."), "err")
             else:
-                ex("UPDATE students SET interview_when=?, interview_notes=?, interview_level_id=?, level_id=?, stage=CASE WHEN stage='placed' THEN 'placed' ELSE 'interviewed' END WHERE user_id=?",
-                   (clean(f.get("interview_when"), 60), clean(f.get("interview_notes"), 1000), lv["id"], lv["id"], sid))
+                # the admin sets the day and the time as two fields; the block keeps them as one stored value
+                day = clean(f.get("interview_date"), 10)
+                clock = clean(f.get("interview_time"), 5)
+                when = ("%s %s" % (day, clock)).strip() if (day or clock) else clean(f.get("interview_when"), 60)
+                ex("""UPDATE students SET interview_when=?, interview_level_id=?, interview_teacher_id=?, level_id=?,
+                      stage=CASE WHEN stage='placed' THEN 'placed' ELSE 'interviewed' END WHERE user_id=?""",
+                   (when, lv["id"], to_int(f.get("interview_teacher_id")) or None, lv["id"], sid))
                 S.resolve_followups(get_db(), sid, ("placement",))
                 audit(g.user["id"], "interview_level", "%d:%d" % (sid, lv["number"]))
                 commit()
                 flash_(tr(g.lang, "Saved. The student's level is now the instructor's level."))
+        elif a == "interview_send":
+            th = q("SELECT * FROM users WHERE id=? AND role='teacher' AND active=1",
+                   (to_int(f.get("interview_teacher_id")),), one=True)
+            day = clean(f.get("interview_date"), 10)
+            clock = clean(f.get("interview_time"), 5)
+            if not (th and day and clock):
+                flash_(tr(g.lang, "Choose the instructor, the day and the time first."), "err")
+            else:
+                when = "%s %s" % (day, clock)
+                ex("UPDATE students SET interview_when=?, interview_teacher_id=? WHERE user_id=?", (when, th["id"], sid))
+                stu = q("SELECT id, name, lang FROM users WHERE id=?", (sid,), one=True)
+
+                def nice(lang):
+                    try:
+                        d = datetime.strptime(day, "%Y-%m-%d")
+                    except ValueError:
+                        return day
+                    return d.strftime("%d/%m/%Y" if (lang or "ar") == "ar" else "%m/%d/%Y")
+
+                S.send_message(get_db(), sid, "interview", "Your placement chat with %s is on %s at %s.",
+                               args=(th["name"], nice(stu["lang"]), clock))
+                S.send_message(get_db(), th["id"], "interview", "Placement chat with %s is on %s at %s.",
+                               args=(stu["name"], nice(th["lang"]), clock))
+                audit(g.user["id"], "interview", "%s sent %s %s to %s" % (sid, day, clock, th["id"]))
+                commit()
+                flash_(tr(g.lang, "The appointment reached the student and the instructor."))
         elif a == "essay_note":
             ex("UPDATE placement_attempts SET essay_note=? WHERE id=?", (clean(f.get("essay_note"), 1000), to_int(f.get("aid"))))
             commit()
@@ -1466,8 +1515,9 @@ def register(app):
             else:
                 ex("UPDATE users SET name=?, phone=?, email=? WHERE id=?", (name, phone, email or None, sid))
                 st = f.get("status") if f.get("status") in C.STATUS_KEYS else "booking"
-                ex("UPDATE students SET notes=?, status=?, course_type=?, mode=? WHERE user_id=?",
-                   (clean(f.get("notes"), 1000), st, ct if ct in C.CT_KEYS else "general", mode if mode in C.MODES else "online", sid))
+                # the note is an append-only log now (note_add); this save leaves the old single field alone
+                ex("UPDATE students SET status=?, course_type=?, mode=? WHERE user_id=?",
+                   (st, ct if ct in C.CT_KEYS else "general", mode if mode in C.MODES else "online", sid))
                 commit()
                 flash_(tr(g.lang, "Saved."))
         return redirect(url_for("admin_student", sid=sid))

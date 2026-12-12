@@ -1,7 +1,6 @@
 {% extends 'base.html' %}{% block body %}
 {% macro st_name(k) %}{% for kk,en,ar in statuses %}{% if kk==k %}{{ ar if lang=='ar' else en }}{% endif %}{% endfor %}{% endmacro %}
 <p class="small"><a href="{{ url_for('admin_students') }}">← {{ _('Students') }}</a></p>
-{% set order = ['registered','tested','interviewed','placed'] %}{% set cur = order.index(u.stage) %}
 
 {# 1 — who is this, and what the office needs at a glance #}
 <div class="page-h"><div><h1>{{ u.name }} <span class="badge b-active" style="vertical-align:middle">{{ st_name(u.sstatus) }}</span></h1><div class="muted">{{ lvl(u.lnum) if u.lnum else '' }} · {{ ct_name(u.course_type) }} · {{ _('Online') if u.mode=='online' else _('Offline') }} · <span class="en">{{ u.phone }} {{ u.email or '' }}</span></div></div>
@@ -15,18 +14,34 @@
 <div class="stat"><span>{{ _('Booked on') }}</span><b class="en" style="font-size:17px">{{ u.booked_at|d if u.booked_at else '—' }}</b></div>
 </div>
 
-{# 2 — where he is in the journey #}
-<div class="tracker">{% for lab in [_('Registered'),_('Placement test'),_('Instructor chat'),_('In a group')] %}<div class="t {{ 'done' if loop.index0 < cur else ('now' if loop.index0 == cur else '') }}">{{ loop.index }} · {{ lab }}</div>{% endfor %}</div>
+{# 2 — where he is in the journey. Each step is read from the record that proves it,
+      never from the stored stage field, so a step only reads as done when something happened. #}
+{% set did_test = att is not none %}
+{% set did_chat = u.interview_level_id is not none %}
+{% set did_group = enr|selectattr('group_id')|list|length > 0 %}
+{% set flags = [true, did_test, did_chat, did_group] %}
+{% set ns = namespace(now=-1) %}{% for f in flags %}{% if not f and ns.now < 0 %}{% set ns.now = loop.index0 %}{% endif %}{% endfor %}
+<div class="tracker">{% for lab in [_('Registered'),_('Placement test'),_('Instructor chat'),_('In a group')] %}{% set done = flags[loop.index0] %}<div class="t {{ 'done' if done else ('now' if loop.index0 == ns.now else 'later') }}"><b>{{ loop.index }}</b> · {{ lab }}</div>{% endfor %}</div>
+<div class="tracker-key"><span><i class="k k-done"></i>{{ _('Done') }}</span><span><i class="k k-now"></i>{{ _('Where he is now') }}</span><span><i class="k k-later"></i>{{ _('Not reached yet') }}</span></div>
+{% set claim = ['registered','tested','interviewed','placed'].index(u.stage) if u.stage in ['registered','tested','interviewed','placed'] else -1 %}
+{% set proven = (flags|select|list|length) - 1 %}
+{% if claim > proven %}<p class="small muted">{{ _('The file still records a later step than the records show. Check the stage.') }}</p>{% endif %}
 
-{# 3 — the one standing note the office reads every time #}
+{# 3 — the admin note: an append-only log. A new note is added, never overwritten. #}
+{% if me.role in note_staff_roles %}
 <div class="card" style="border:2px solid var(--p1)"><h3>{{ _('Admin note') }} <span class="badge b-pending">{{ _('Staff only') }}</span></h3>
 <p class="muted small">{{ _('One standing note the office sees every time it opens the student. It is not shown to the student or to the instructor.') }}</p>
-<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="save">
-<input type="hidden" name="name" value="{{ u.name }}"><input type="hidden" name="email" value="{{ u.email or '' }}"><input type="hidden" name="phone" value="{{ u.phone }}">
-<input type="hidden" name="course_type" value="{{ u.course_type }}"><input type="hidden" name="mode" value="{{ u.mode }}"><input type="hidden" name="status" value="{{ u.sstatus }}">
-<textarea name="notes" rows="2" maxlength="1000" placeholder="{{ _('For example: pays late, prefers mornings, a brother is enrolled too') }}">{{ u.notes }}</textarea>
+<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="note_add">
+<textarea name="note" rows="2" maxlength="1000" placeholder="{{ _('For example: pays late, prefers mornings, a brother is enrolled too') }}"></textarea>
 <button class="btn small">{{ _('Save the note') }}</button></form>
-{% if u.notes %}<p class="small muted">{{ _('Last saved by the office') }} · {{ today }}</p>{% endif %}</div>
+{% if admin_notes or u.notes %}
+<div class="notelog">
+{% for n in admin_notes %}<div class="note"><div class="note-h"><b>{{ n.aname or _('The office') }}</b> · <span class="en">{{ n.created_at|dt }}</span></div><div>{{ n.body }}</div></div>{% endfor %}
+{% if u.notes %}<div class="note note-old"><div class="note-h muted">{{ _('Older note') }} · {{ _('before the log') }}</div><div>{{ u.notes }}</div></div>{% endif %}
+</div>
+{% endif %}
+</div>
+{% endif %}
 
 {# 4 — the placement test and the instructor chat: the level he arrives at #}
 <div class="two-col"><div class="card"><h3>{{ _('Placement test') }}</h3>
@@ -37,10 +52,14 @@
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="essay_note"><input type="hidden" name="aid" value="{{ att.id }}"><label>{{ _('Essay review note') }}<textarea name="essay_note" rows="2">{{ att.essay_note }}</textarea></label><button class="btn small">{{ _('Save') }}</button></form>
 {% else %}<p class="muted">{{ _('The student has not taken the test yet.') }}</p>{% endif %}</div>
 <div class="card"><h3>{{ _('Instructor chat (10 to 15 minutes)') }}</h3>
-<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="interview">
-<label>{{ _('When') }}<input name="interview_when" value="{{ u.interview_when or '' }}"></label>
-<label>{{ _('Level reported by the instructor') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if (u.interview_level_id or u.level_id)==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label>
-<label>{{ _('Instructor notes') }}<textarea name="interview_notes" rows="2">{{ u.interview_notes or '' }}</textarea></label><button class="btn primary">{{ _('Save the instructor level') }}</button></form></div></div>
+{% set iw = u.interview_when or '' %}
+<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}
+<div class="grid2"><label>{{ _('When') }}<input type="date" name="interview_date" value="{{ iw[:10] if iw|length >= 10 else '' }}"></label>
+<label>{{ _('The time') }}<input type="time" name="interview_time" value="{{ iw[11:16] if iw|length >= 16 else '' }}"></label></div>
+<label>{{ _('The instructor who will hold it') }}<select name="interview_teacher_id"><option value="">{{ _('Choose the instructor') }}</option>{% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if u.interview_teacher_id==t.id }}>{{ t.name }}</option>{% endfor %}</select></label>
+<div class="row gap"><button class="btn primary" name="action" value="interview_send">{{ _('Send the appointment') }}</button></div></form>
+{% if u.interview_when %}<p class="small muted">{{ _('Recorded appointment') }}: <span class="en">{{ u.interview_when|sl }}</span>{% if u.interview_teacher_id %} · {{ who(u.interview_teacher_id) }}{% endif %}</p>{% endif %}
+</div></div>
 
 {# 5 — what we promised him: the offer, the level, who booked it #}
 <div class="card"><h3>{{ _('The booking') }}</h3>
@@ -49,13 +68,13 @@
 <span class="muted"> · {{ booking.booked_at or booking.created_at|d }}{% if booking.cs_name %} · {{ _('Booked by') }} {{ booking.cs_name }}{% endif %} · {{ _('Recorded by') }} {{ who(booking.created_by) }}</span></p>
 {% if booking_seq %}<p class="muted small">{{ _('This booking covers') }}: {% for n in booking_seq %}{{ lvl(n) }}{% if not loop.last %} → {% endif %}{% endfor %}</p>{% endif %}
 {% if me.role in ('admin','owner') %}<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="row gap" style="flex-wrap:wrap;align-items:end">{{ m.csrf_in() }}<input type="hidden" name="action" value="booking_edit"><input type="hidden" name="bid" value="{{ booking.id }}">
-<label>{{ _('The level booked') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if booking.level_id==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label>
+<label>{{ _('Starting level') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if booking.level_id==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label>
 <label>{{ _('Package') }}<select name="levels">{% for n in [1,2,3] %}<option value="{{ n }}" {{ 'selected' if n==booking.levels }}>{{ lvcount(n) }}</option>{% endfor %}</select></label>
 <button class="btn small">{{ _('Edit the booking') }}</button></form>{% endif %}{% endif %}
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="booking">
 <div class="grid2">
 <label>{{ _('The offer') }}<select name="offer_id"><option value="">{{ _('No offer') }}</option>{% for o in offers %}<option value="{{ o.id }}" {{ 'selected' if enr and enr[0].offer_id==o.id }}>{{ o.label }} · {{ money(o.amount) }}</option>{% endfor %}</select></label>
-<label>{{ _('The level booked') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if u.level_id==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label></div>
+<label>{{ _('Starting level') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if u.level_id==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label></div>
 <p class="muted small">{{ _('The offer saves the price it was sold at. The level is yours to pick; the offer start level is only a suggestion.') }}</p>
 <div class="grid2">
 <label>{{ _('Booked by') }}<select name="cs_agent"><option value="">—</option>{% for p in staff_list %}<option value="{{ p.id }}" {{ 'selected' if u.cs_agent==p.id }}>{{ p.name }}</option>{% endfor %}</select></label>
