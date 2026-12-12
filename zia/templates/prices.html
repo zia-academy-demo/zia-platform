@@ -4,7 +4,7 @@
 {% for key, label, amount in rows %}<tr><td>{{ label }}</td>
 <td><form method="post" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="action" value="price"><input type="hidden" name="key" value="{{ key }}"><input type="hidden" name="label" value="{{ label }}">
 <input name="amount" type="number" min="0" value="{{ amount if amount is not none else 0 }}" style="max-width:120px"></td>
-<td><input type="date" name="effective_from" value="{{ today }}"></td>
+<td><input type="date" name="effective_from" value="{{ today }}" data-dt-show="d"></td>
 <td><button class="btn small">{{ _('Save the price') }}</button></form></td></tr>{% endfor %}</tbody></table></div>
 <p class="muted small">{{ _('A student keeps the price recorded at his enrollment. A new price applies from its own date and never goes back and changes an old account.') }}</p></div>
 
@@ -19,7 +19,7 @@
 <label>{{ _('Levels') }}<input name="levels" type="number" min="1" max="14" value="2" style="max-width:80px"></label>
 <label>{{ _('Level') }}<select name="level_number"><option value="">—</option>{% for l in levels %}<option value="{{ l.number }}">{{ lvl(l) }}</option>{% endfor %}</select></label>
 <label>{{ _('The price') }}<input name="amount" type="number" min="1" style="max-width:120px"></label>
-<label>{{ _('Applies from') }}<input type="date" name="effective_from" value="{{ today }}"></label>
+<label>{{ _('Applies from') }}<input type="date" name="effective_from" value="{{ today }}" data-dt-show="d"></label>
 <button class="btn primary">{{ _('Add an offer') }}</button></form></div>
 
 <div class="card"><h3>{{ _('Placement test fee') }}</h3>

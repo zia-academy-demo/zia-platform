@@ -5,7 +5,7 @@
 <div class="small">{% for s in r.slot_list %}<span class="badge">{{ s|sl }}</span> {% endfor %}</div>
 {% if r.status != 'done' %}<form method="post" action="{{ url_for('admin_meeting_assign', rid=r.id) }}" class="row gap" style="margin-top:8px">{{ m.csrf_in() }}
 <select name="slot">{% for s in r.slot_list %}<option value="{{ s }}" {{ 'selected' if r.chosen==s }}>{{ s|sl }}</option>{% endfor %}</select>
-<input type="date" name="cdate" style="width:150px"><input type="time" name="ctime" style="width:110px">
+<input type="date" name="cdate" style="width:150px" data-dt-show="d"><input type="time" name="ctime" style="width:110px" data-dt-show="t">
 <select name="teacher" required><option value="">{{ _('Instructor') }}</option>{% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if r.instructor_id==t.id }}>{{ t.name }}</option>{% endfor %}</select>
 <button class="btn primary small">{{ _('Assign') }}</button></form>{% else %}<div class="small muted">{{ r.chosen|sl }}{% if r.tname %} · {{ r.tname }}{% endif %}{% if r.join_url %} · <a href="{{ r.join_url }}" target="_blank" rel="noopener">{{ _('Link') }}</a>{% endif %}</div>{% endif %}
 </div>{% else %}<p class="muted">{{ _('No requests yet.') }}</p>{% endfor %}</div>

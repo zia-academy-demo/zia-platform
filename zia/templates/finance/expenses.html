@@ -6,7 +6,7 @@
 <td><form method="post" data-confirm="{{ _('Delete this expense?') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="eid" value="{{ r.id }}"><button class="btn small danger">{{ _('Delete') }}</button></form></td></tr>{% else %}<tr><td colspan="9" class="muted">{{ _('No expenses this month.') }}</td></tr>{% endfor %}</tbody>
 {% if rows %}<tfoot><tr><th colspan="6">{{ _('Total') }}</th><th>{{ money(total) }}</th><th colspan="2"></th></tr></tfoot>{% endif %}</table></div></div>
 {% call m.modal('newe', _('Record an expense')) %}<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="new">
-<div class="grid2"><label>{{ _('Date') }}<input type="date" name="date" value="{{ today }}" required></label><label>{{ _('Amount') }} (EGP)<input type="number" name="amount" min="1" required></label></div>
+<div class="grid2"><label>{{ _('Date') }}<input type="date" name="date" value="{{ today }}" required data-dt-show="d"></label><label>{{ _('Amount') }} (EGP)<input type="number" name="amount" min="1" required></label></div>
 <div class="grid2"><label>{{ _('Type') }}<select name="category">{% for c in cats %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select></label><label>{{ _('Method') }}<select name="method">{% for m2 in methods %}<option value="{{ m2 }}">{{ method_ar(m2) }}</option>{% endfor %}</select></label></div>
 <label>{{ _('Description') }}<input name="description" required maxlength="200"></label>
 <div class="grid2"><label>{{ _('Vendor') }}<input name="vendor" maxlength="80"></label><label>{{ _('Receipt number') }}<input name="receipt_no" maxlength="40" dir="ltr"></label></div>

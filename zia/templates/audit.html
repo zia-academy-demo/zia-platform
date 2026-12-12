@@ -2,8 +2,8 @@
 <div class="page-h"><div><h1>{{ _('The movement log') }}</h1><div class="muted">{{ _('Every action on the platform with the name of the account that did it, in that person\'s own colour.') }}</div></div></div>
 <form method="get" class="row gap">
 <label>{{ _('The person') }}<select name="uid" onchange="this.form.submit()"><option value="">{{ _('Everyone') }}</option>{% for p in people %}<option value="{{ p.id }}" {{ 'selected' if uid==p.id }}>{{ p.name }}</option>{% endfor %}</select></label>
-<label>{{ _('From') }}<input type="date" name="start" value="{{ start }}"></label>
-<label>{{ _('To') }}<input type="date" name="end" value="{{ end }}"></label>
+<label>{{ _('From') }}<input type="date" name="start" value="{{ start }}" data-dt-show="d"></label>
+<label>{{ _('To') }}<input type="date" name="end" value="{{ end }}" data-dt-show="d"></label>
 <label class="row gap"><input type="checkbox" name="students" value="1" {{ 'checked' if students }} onchange="this.form.submit()"> {{ _('Students too') }}</label>
 <button class="btn">{{ _('Show') }}</button>
 </form>

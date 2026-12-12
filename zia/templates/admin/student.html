@@ -72,7 +72,7 @@
 <p class="muted small">{{ _('The offer saves the price it was sold at. The level is yours to pick; the offer start level is only a suggestion.') }}</p>
 <div class="grid2">
 <label>{{ _('Booked by') }}<select name="cs_agent"><option value="">—</option>{% for p in staff_list %}<option value="{{ p.id }}" {{ 'selected' if u.cs_agent==p.id }}>{{ p.name }}</option>{% endfor %}</select></label>
-<label>{{ _('Booked on') }}<input type="date" name="booked_at" value="{{ u.booked_at or '' }}"></label></div>
+<label>{{ _('Booked on') }}<input type="date" name="booked_at" data-dt-show="d" value="{{ u.booked_at or '' }}"></label></div>
 <button class="btn primary">{{ _('Save the booking') }}</button></form></div>
 
 {# 5b — the student came back: a level he already covered, booked again #}
@@ -98,7 +98,7 @@
 <label>{{ _('Discount') }}<input name="discount" type="number" value="{{ a.money.discount }}" style="max-width:100px"></label>
 <label>{{ _('The reason for the discount') }}<input name="discount_reason" value="{{ a.discount_reason or '' }}" maxlength="200" placeholder="{{ _('Scholarship, a brother, a special case') }}"></label>
 <label>{{ _('Split into') }}<select name="parts">{% for n in [1,2,3,4,5] %}<option value="{{ n }}">{{ n }}</option>{% endfor %}</select></label>
-<label>{{ _('First due') }}<input type="date" name="first_due" value="{{ a.inst[0].due_date if a.inst else today }}"></label>
+<label>{{ _('First due') }}<input type="date" name="first_due" data-dt-show="d" value="{{ a.inst[0].due_date if a.inst else today }}"></label>
 <button class="btn">{{ _('Save the plan') }}</button></form>
 {% if a.money.discount %}<p class="small">{% if a.discount_approved_by %}<span class="badge b-active">{{ _('Approved') }}</span> {{ who(a.discount_approved_by) }}{% if a.discount_reason %} · {{ a.discount_reason }}{% endif %}{% else %}<span class="badge b-pending">{{ _('Waiting for approval') }}</span>{% if a.discount_reason %} · {{ a.discount_reason }}{% endif %}{% if me.role in ('owner','management') %}<form method="post" action="{{ url_for('admin_approve_discount', eid=a.id) }}" style="display:inline">{{ m.csrf_in() }}<button class="btn small">{{ _('Approve it') }}</button></form>{% endif %}{% endif %}</p>{% endif %}</div>{% endfor %}
 
@@ -129,7 +129,7 @@
 <div class="card"><h3>{{ _('The contract') }} {% if u.contract_signed %}<span class="badge b-active">{{ _('Signed') }}</span>{% else %}<span class="badge b-pending">{{ _('Not signed yet') }}</span>{% endif %}</h3>
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="contract">
 <label class="chk"><input type="checkbox" name="signed" value="1" {{ 'checked' if u.contract_signed }}> {{ _('He read the contract and signed it') }}</label>
-<label>{{ _('Signed on') }}<input type="date" name="contract_at" value="{{ u.contract_at or today }}"></label>
+<label>{{ _('Signed on') }}<input type="date" name="contract_at" data-dt-show="d" value="{{ u.contract_at or today }}"></label>
 <button class="btn">{{ _('Record the signature') }}</button></form>
 {% if u.contract_signed %}<p class="small muted">{{ _('Recorded by') }} {{ who(u.contract_by) if u.contract_by else '—' }} · <span class="en">{{ u.contract_at|d }}</span></p>{% endif %}</div>
 
@@ -171,7 +171,7 @@
 <label>{{ _('Cash back or credit') }}<select name="kind"><option value="cash">{{ _('Cash back') }}</option><option value="credit">{{ _('Keep it as credit') }}</option></select></label>
 <label>{{ _('Method') }}<select name="method"><option value="cash">{{ _('Cash') }}</option><option value="instapay">InstaPay</option><option value="wallet">{{ _('Wallet') }}</option></select></label>
 <label>{{ _('The reason') }}<input name="reason" maxlength="200"></label>
-<label>{{ _('Date') }}<input type="date" name="date" value="{{ today }}"></label>
+<label>{{ _('Date') }}<input type="date" name="date" data-dt-show="d" value="{{ today }}"></label>
 <button class="btn">{{ _('Record the refund') }}</button></form>
 {% for r in refunds %}<div class="li row"><span>{{ money(r.amount) }} EGP · {{ r.date|d }} · {{ _('Cash back') if r.kind=='cash' else _('Credit') }}</span><span class="muted small">{{ r.reason or '' }}</span><span class="grow"></span>{{ who(r.by_user) }}</div>{% endfor %}</div>
 

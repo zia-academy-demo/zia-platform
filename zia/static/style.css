@@ -611,5 +611,5 @@ html[lang=en] input[type=month].dt-empty{background-image:url("data:image/svg+xm
    while the field keeps its type and the value it posts. The native text is hidden and the
    localised text is drawn in its place; focusing the field brings the native control back. */
 input[data-dt-show].dt-shown::-webkit-datetime-edit{color:transparent}
-input[data-dt-show].dt-shown{background-repeat:no-repeat;background-position:left 34px center}
+input[data-dt-show].dt-shown{background-repeat:no-repeat;background-position:left 10px center}
 html[dir=rtl] input[data-dt-show].dt-shown{background-position:right 34px center}

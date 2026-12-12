@@ -14,9 +14,9 @@
 <label>{{ _('Rate') }}<input name="rate" type="number" value="{{ u.rate or 0 }}"></label></div>
 <p class="muted small">{{ _('Part-time is per hour and the hours are the session length: a group session is 2 hours, a private one 1.5. Full-time and admin carry a monthly salary.') }}</p>
 <div class="grid2"><label>{{ _('Job') }}<select name="job"><option value=""></option>{% for j in jobs %}<option value="{{ j }}" {{ 'selected' if u.job==j }}>{{ _('Instructor') if j=='instructor' else _('Admin') }}</option>{% endfor %}</select></label>
-<label>{{ _('Started on') }}<input type="date" name="start_date" value="{{ u.start_date or '' }}"></label></div>
+<label>{{ _('Started on') }}<input type="date" name="start_date" value="{{ u.start_date or '' }}" data-dt-show="d"></label></div>
 <div class="grid2"><label>{{ _('Vodafone Cash') }}<input name="voda_cash" dir="ltr" value="{{ u.voda_cash or '' }}"></label><label>{{ _('InstaPay') }}<input name="instapay" dir="ltr" value="{{ u.instapay or '' }}"></label></div>
-<div class="grid2"><label>{{ _('Teaches up to') }}<input name="upto" value="{{ u.upto or '' }}"></label><label>{{ _('Date of birth') }}<input type="date" name="dob" value="{{ u.dob or '' }}"></label></div>
+<div class="grid2"><label>{{ _('Teaches up to') }}<input name="upto" value="{{ u.upto or '' }}"></label><label>{{ _('Date of birth') }}<input type="date" name="dob" value="{{ u.dob or '' }}" data-dt-show="d"></label></div>
 <button class="btn primary">{{ _('Save') }}</button></form>{% else %}
 <div class="li">{{ _('Pay') }}: {% if pay.kind=='monthly' %}{{ _('Monthly') }} {{ money(pay.amount) }}{% else %}{{ money(u.rate) }} / {{ _('hour') }} · {{ pay.hours }} {{ _('hours') }} = {{ money(pay.amount) }}{% endif %}</div>{% endif %}
 <div class="li">{{ _('This month') }}: {% if pay.kind=='monthly' %}{{ money(pay.amount) }}{% else %}{{ pay.sessions }} {{ _('sessions') }} · {{ pay.hours }} {{ _('hours') }} · <b>{{ money(pay.amount) }}</b>{% endif %}</div></div>

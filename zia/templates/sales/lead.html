@@ -6,7 +6,7 @@
 <form method="post" class="stack">{{ m.csrf_in() }}
 <label>{{ _('Stage') }}<select name="stage">{% for s in stages %}<option value="{{ s }}" {{ 'selected' if s==lead.stage }}>{{ stage_ar[s] }}</option>{% endfor %}</select></label>
 <label>{{ _('Lost reason') }}<select name="reason"><option value=""></option>{% for r in reasons %}<option value="{{ r }}" {{ 'selected' if r==lead.lost_reason }}>{{ r }}</option>{% endfor %}</select></label>
-<label>{{ _('Next action') }}<input type="date" name="next_action_at" value="{{ lead.next_action_at or today }}"></label>
+<label>{{ _('Next action') }}<input type="date" name="next_action_at" value="{{ lead.next_action_at or today }}" data-dt-show="d"></label>
 <label>{{ _('Note') }}<textarea name="note" rows="2" maxlength="200"></textarea></label>
 <button class="btn primary">{{ _('Save') }}</button></form>
 <p class="muted small">{{ _('The journey') }}: {{ _('lead') }} ← {{ _('Placement') }} ← Visitor ← waiting ← {{ _('Registered') }}</p></div>

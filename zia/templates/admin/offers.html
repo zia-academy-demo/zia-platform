@@ -7,7 +7,7 @@
 <form method="post" class="stack">{{ m.csrf_in() }}
 {% for key,lab in [('price_group_1',_('Group, 1 level')),('price_group_2',_('Group, 2 levels')),('price_group_3',_('Group, 3 levels')),('price_private',_('Private'))] %}
 <div class="grid2"><label>{{ lab }} ({{ _('EGP') }})<input name="{{ key }}" value="{{ v[key] }}" inputmode="numeric"></label><label>{{ _('Old price (crossed out)') }}<input name="{{ key }}_was" value="{{ v[key ~ '_was'] }}" inputmode="numeric"></label></div>{% endfor %}
-<label>{{ _('Offer ends on (optional)') }}<input type="date" name="offer_ends" value="{{ v.offer_ends }}"></label>
+<label>{{ _('Offer ends on (optional)') }}<input type="date" name="offer_ends" value="{{ v.offer_ends }}" data-dt-show="d"></label>
 <label>{{ _('Contact phone shown on the site') }}<input name="contact_phone" value="{{ v.contact_phone }}" dir="ltr"></label>
 <button class="btn primary">{{ _('Save') }}</button></form>
 <p class="muted small">{{ _('Saving a price in the price book below updates the group prices here on its own.') }}</p>
@@ -23,7 +23,7 @@
 {% for key, label, amount in rows %}<tr><td>{{ pname(key, label) }}</td>
 <td><form method="post" class="row gap" action="{{ url_for('price_list') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="price"><input type="hidden" name="key" value="{{ key }}"><input type="hidden" name="label" value="{{ label }}">
 <input name="amount" type="number" min="0" value="{{ amount if amount is not none else 0 }}" style="max-width:120px"></td>
-<td><input type="date" name="effective_from" value="{{ today }}"></td>
+<td><input type="date" name="effective_from" value="{{ today }}" data-dt-show="d"></td>
 <td><button class="btn small">{{ _('Save the price') }}</button></form></td></tr>{% endfor %}</tbody></table></div>
 <p class="muted small">{{ _('A student keeps the price recorded at his enrollment. A new price applies from its own date and never goes back and changes an old account.') }}</p>
 
@@ -37,7 +37,7 @@
 <label>{{ _('What') }}<input name="label" maxlength="80" placeholder="2 levels 1,600"></label>
 <label>{{ _('Levels') }}<input name="levels" type="number" min="1" max="14" value="2" style="max-width:80px"></label>
 <label>{{ _('The price') }}<input name="amount" type="number" min="1" style="max-width:120px"></label>
-<label>{{ _('Applies from') }}<input type="date" name="effective_from" value="{{ today }}"></label>
+<label>{{ _('Applies from') }}<input type="date" name="effective_from" value="{{ today }}" data-dt-show="d"></label>
 <button class="btn primary">{{ _('Add an offer') }}</button></form>
 
 <h3>{{ _('Placement test fee') }}</h3>

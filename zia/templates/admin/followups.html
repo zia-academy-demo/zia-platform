@@ -8,7 +8,7 @@
 {% for l in r.log %}<div class="small muted li">{{ l.at|dt }} · {{ l.channel }} · {{ l.note }}{% if l.uname %} ({{ l.uname }}){% endif %}</div>{% endfor %}
 {% if r.status!='resolved' %}<form method="post" action="{{ url_for('admin_followup_log', fid=r.id, status=f.status) }}" class="row gap wrap">{{ m.csrf_in() }}
 <select name="channel"><option value="whatsapp">WhatsApp</option><option value="call">{{ _('Call') }}</option><option value="in_person">{{ _('In person') }}</option></select>
-<input name="note" placeholder="{{ _('What happened?') }}" class="grow"><input type="date" name="next_action_at" title="{{ _('Next action') }}">
+<input name="note" placeholder="{{ _('What happened?') }}" class="grow"><input type="date" name="next_action_at" title="{{ _('Next action') }}" data-dt-show="d">
 <button class="btn small">{{ _('Log contact') }}</button><button class="btn small primary" name="resolve" value="1">{{ _('Log and resolve') }}</button></form>{% endif %}</div>
 {% else %}<div class="card muted">{{ _('Nothing to follow up. Nice.') }}</div>{% endfor %}
 {% call m.modal('newf', _('Add follow-up')) %}<form method="post" action="{{ url_for('admin_followup_new') }}" class="stack">{{ m.csrf_in() }}

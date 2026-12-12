@@ -13,7 +13,7 @@
 <label>{{ _('Student and level') }}<select name="eid" required>{% for o in opts %}<option value="{{ o.eid }}">{{ o.name }} · {{ lvl(o.lnum) }} · {{ money(o.price) }} EGP</option>{% endfor %}</select></label>
 <div class="grid2"><label>{{ _('Amount') }} (EGP)<input type="number" name="amount" min="1" required></label>
 <label>{{ _('Method') }}<select name="method"><option value="cash">{{ _('Cash') }}</option><option value="instapay">InstaPay</option><option value="wallet">{{ _('Wallet') }}</option></select></label></div>
-<div class="grid2"><label>{{ _('Date') }}<input type="date" name="paid_at" value="{{ today }}"></label><label>{{ _('Receipt number') }}<input name="receipt_no" maxlength="40" dir="ltr" placeholder="{{ _('The number on the paper receipt') }}"></label></div>
+<div class="grid2"><label>{{ _('Date') }}<input type="date" name="paid_at" value="{{ today }}" data-dt-show="d"></label><label>{{ _('Receipt number') }}<input name="receipt_no" maxlength="40" dir="ltr" placeholder="{{ _('The number on the paper receipt') }}"></label></div>
 <div class="grid2"><label>{{ _('Reference') }}<input name="reference" maxlength="80"></label><label></label></div>
 <p class="muted small">{{ _('Recording a payment marks it approved and seats the student in a group of that level, or on the waiting list.') }}</p>
 <button class="btn primary">{{ _('Mark as paid') }}</button></form>{% endcall %}

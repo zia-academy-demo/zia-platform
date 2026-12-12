@@ -29,6 +29,6 @@
 {% if not sessions|selectattr('status','equalto','held')|list %}<hr><p class="muted small">{{ _('Change the schedule (sessions will be regenerated):') }}</p>
 <label>{{ _('Days') }}</label>{{ m.dayset(g_.days) }}
 <label>{{ _('First session date') }}{{ startpicker(g_.start_date) }}</label>
-<div class="grid2"><label>{{ _('Start') }}<input type="time" name="start_time" value="{{ g_.start_time }}"></label><label>{{ _('End') }}<input type="time" name="end_time" value="{{ g_.end_time }}"></label></div>{% endif %}
+<div class="grid2"><label>{{ _('Start') }}<input type="time" name="start_time" value="{{ g_.start_time }}" data-dt-show="t"></label><label>{{ _('End') }}<input type="time" name="end_time" value="{{ g_.end_time }}" data-dt-show="t"></label></div>{% endif %}
 <button class="btn primary">{{ _('Save') }}</button></form>{% endcall %}{% endif %}
 {% endblock %}

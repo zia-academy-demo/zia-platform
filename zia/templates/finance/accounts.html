@@ -11,13 +11,13 @@
 <div class="grid2"><label>{{ _('From') }}<select name="from_acct">{% for key, label in accounts %}<option value="{{ key }}">{{ _(label) }}</option>{% endfor %}</select></label>
 <label>{{ _('To') }}<select name="to_acct">{% for key, label in accounts %}<option value="{{ key }}" {{ 'selected' if key=='instapay' }}>{{ _(label) }}</option>{% endfor %}</select></label></div>
 <div class="grid2"><label>{{ _('Amount') }} (EGP)<input type="number" name="amount" min="1" required></label>
-<label>{{ _('Date') }}<input type="date" name="date" value="{{ today }}"></label></div>
+<label>{{ _('Date') }}<input type="date" name="date" value="{{ today }}" data-dt-show="d"></label></div>
 <label>{{ _('Note') }}<input name="note" maxlength="200"></label>
 <button class="btn primary">{{ _('Move it') }}</button></form>
 <p class="muted small">{{ _('A move is not income and not an expense: the money stays with the academy, it just sits somewhere else.') }}</p></div>
 
 <div class="card"><h3>{{ _('The daily cash close') }}</h3>
-<form method="get" class="row gap"><label>{{ _('The day') }}<input type="date" name="date" value="{{ day }}" onchange="this.form.submit()"></label></form>
+<form method="get" class="row gap"><label>{{ _('The day') }}<input type="date" name="date" value="{{ day }}" onchange="this.form.submit()" data-dt-show="d"></label></form>
 <p>{{ _('The drawer should hold') }}: <b>{{ money(expected) }} EGP</b></p>
 <form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="close"><input type="hidden" name="date" value="{{ day }}">
 <div class="grid2"><label>{{ _('What was counted') }} (EGP)<input type="number" name="counted" value="{{ closed.counted if closed else expected }}"></label>
