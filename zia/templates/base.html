@@ -1,5 +1,6 @@
 {% import '_m.html' as m with context %}<!doctype html>
-<html lang="{{ lang }}" dir="{{ dir }}"><head><meta charset="utf-8">
+<html lang="{{ lang }}" dir="{{ dir }}" translate="no"><head><meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{{ meta_title }}{% endblock %}</title>
 <link rel="icon" href="{{ url_for('static', filename='icon.png') }}">
@@ -31,7 +32,7 @@
 <meta name="twitter:image" content="{{ asset_base }}/static/og-image.png">
 {% block jsonld %}{% endblock %}
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261212l"></head>
-<body class="role-{{ me.role if me else 'guest' }}">
+<body class="role-{{ me.role if me else 'guest' }}" translate="no">
 {% macro flashes() %}{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, t in msgs %}<div class="flash {{ c }}" role="status">{{ t }}</div>{% endfor %}{% endwith %}{% endmacro %}
 {% if me %}
 <div class="shell">

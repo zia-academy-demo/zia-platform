@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 39
+SCHEMA_VERSION = 40
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -165,6 +165,7 @@ CREATE TABLE IF NOT EXISTS intro_requests(
   id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, slots TEXT NOT NULL DEFAULT '[]',
   status TEXT NOT NULL DEFAULT 'requested' CHECK(status IN ('requested','assigned','scheduled','done')),
   chosen TEXT DEFAULT '', instructor_id INTEGER REFERENCES users(id), join_url TEXT DEFAULT '', feedback TEXT DEFAULT '',
+  fee INTEGER NOT NULL DEFAULT 0, fee_method TEXT NOT NULL DEFAULT '', fee_at TEXT, fee_by INTEGER REFERENCES users(id),
   created_at TEXT NOT NULL DEFAULT (datetime('now')), done_at TEXT);
 CREATE TABLE IF NOT EXISTS session_material(
   session_id INTEGER PRIMARY KEY REFERENCES sessions(id) ON DELETE CASCADE, recording_url TEXT DEFAULT '', material_url TEXT DEFAULT '',
@@ -310,6 +311,8 @@ def init_schema(db):
         _migrate_38(db)
     if ver < 39:
         _migrate_39(db)
+    if ver < 40:
+        _migrate_40(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -344,6 +347,16 @@ def _migrate_39(db):
                       ("الدفع مش كامل.", "Level payment is not complete."),
                       ("2 غياب في المستوى الحالي.", "2 absences in the current level.")):
         db.execute("UPDATE followups SET note=? WHERE trim(note)=?", (good, bad))
+
+
+def _migrate_40(db):
+    """The one-to-one meeting can be paid: the amount the student handed over, how, and who recorded it. A free
+    meeting keeps 0 and shows no money field anywhere."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(intro_requests)")]
+    for col, ddl in (("fee", "INTEGER NOT NULL DEFAULT 0"), ("fee_method", "TEXT NOT NULL DEFAULT ''"),
+                     ("fee_at", "TEXT"), ("fee_by", "INTEGER")):
+        if col not in cols:
+            db.execute("ALTER TABLE intro_requests ADD COLUMN %s %s" % (col, ddl))
 
 
 def _create_indexes(db):

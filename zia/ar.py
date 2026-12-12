@@ -1741,6 +1741,7 @@ Reason: the placement test is waiting for a call. ||| السبب: اختبار �
 Reason: opened by hand. ||| السبب: متابعة مفتوحة بإيدك.
 A follow-up was assigned to you: %s. ||| اتسندتلك متابعة: %s.
 Still open ||| لسه مفتوحة
+Amount paid ||| دفع كام
 """
 
 AR = {}

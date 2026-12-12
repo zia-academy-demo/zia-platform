@@ -497,6 +497,7 @@ def register_r3(app, H):
             rows.append(dd)
         paid = {r["student_id"] for r in q("SELECT DISTINCT student_id FROM payments WHERE status='approved'")}
         return render_template("r3/admin_meetings.html", rows=rows, paid=paid, links=get_setting("feedback_links", ""),
+                               show_money=g.user["role"] in ("owner", "admin", "ops"),
                                files=q("SELECT * FROM feedback_files ORDER BY id"),
                                teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"))
 
@@ -525,6 +526,17 @@ def register_r3(app, H):
             flash_(tr(g.lang, "Choose a slot and an instructor."), "err")
             return redirect(url_for("admin_meetings"))
         ex("UPDATE intro_requests SET instructor_id=?, chosen=?, status=CASE WHEN status='requested' THEN 'assigned' ELSE status END WHERE id=?", (t["id"], slot, rid))
+        # the fee goes down the same payments path as the rest of the money, so it lands in the accounts and
+        # shows in the student's payments. Only the owner, an admin or ops may set it; a free meeting has none.
+        if g.user["role"] in ("owner", "admin", "ops") and not r["free"]:
+            fee = to_int(request.form.get("fee"))
+            if fee > 0 and not r["fee"]:      # the fee is recorded once; saving the form again cannot charge twice
+                method = request.form.get("fee_method") if request.form.get("fee_method") in ("cash", "instapay", "wallet") else "cash"
+                ex("INSERT INTO payments(student_id,enrollment_id,amount,method,status,note,paid_at,reviewed_by,channel)"
+                   " VALUES(?,NULL,?,?,'approved',?,?,?,'meeting')",
+                   (r["student_id"], fee, method, "Intro meeting fee", S.today().isoformat(), g.user["id"]))
+                ex("UPDATE intro_requests SET fee=?, fee_method=?, fee_at=datetime('now'), fee_by=? WHERE id=?",
+                   (fee, method, g.user["id"], rid))
         S.send_message(db(), t["id"], "meeting_assigned", "New one-to-one meeting: %s on %s. Open Intro meetings to send the Zoom link.", args=(r["sname"], slot), link="/teacher/meetings")
         S.send_message(db(), r["student_id"], "meeting_set", "Your one-to-one meeting is set: %s with %s.", args=(slot, t["name"]), link="/student/meeting")
         audit(g.user["id"], "meeting_assigned", str(rid))
