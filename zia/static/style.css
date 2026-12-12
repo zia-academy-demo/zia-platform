@@ -74,8 +74,8 @@ h1{font-weight:800;color:var(--p2)}
 .stat{border-top:3px solid var(--gold)}
 /* public site */
 .pub-top{position:sticky;top:0;z-index:40;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.pub-top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:8px 18px}
-.pub-top nav{display:flex;flex-wrap:wrap;gap:4px;margin-inline-start:18px}.pub-top nav a{padding:8px 12px;border-radius:99px;color:var(--tx);font-weight:600;font-size:14.5px;white-space:nowrap}.pub-top nav a:hover{background:var(--soft);text-decoration:none}
+.pub-top .in{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 18px}
+.pub-top nav{display:flex;flex-wrap:nowrap;gap:2px;margin-inline-start:0;min-width:0;overflow-x:auto;scrollbar-width:none}.pub-top nav::-webkit-scrollbar{display:none}.pub-top nav a{padding:8px clamp(5px,.45vw,9px);border-radius:99px;color:var(--tx);font-weight:600;font-size:clamp(13px,1.05vw,14px);white-space:nowrap}.pub-top nav a:hover{background:var(--soft);text-decoration:none}
 .pub-wrap{min-height:60vh}
 .pub-foot{background:var(--p2);color:#f6dbe5;margin-top:0}.pub-foot .in{max-width:1180px;margin:0 auto;padding:30px 18px;display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:center}
 .pub-foot a{color:#fff;text-decoration:underline}
@@ -262,9 +262,23 @@ section[id]{scroll-margin-top:84px}
 .pubmenu .pm .pm-reg:hover{background:#5c0e29;color:#fff}
 .pubmenu .pm .pm-close{justify-self:end;background:#fff;border:1px solid #e6d3dc;border-radius:8px;width:36px;height:36px;color:#7e1337;font-size:16px;cursor:pointer;order:-1}
 .pubmenu .pm a[aria-current=true]{background:#fdf0f5;color:#7e1337;box-shadow:inset 3px 0 0 #7e1337}
-@media (min-width:1200px){.pub-top nav{gap:2px;margin-inline-start:10px}.pub-top nav a{padding:8px 8px}}
+
 .pub-top nav a[aria-current=true]{color:#7e1337;font-weight:800}
 .pub-top a.lang{display:inline-flex;align-items:center;min-height:40px}
+/* Header placement is fixed physically in both languages: language, sign in and register at the far left in that order,
+   the logo at the far right. Only the order values flip, so the two directions are not mirror images of each other. */
+.pub-top .h-auth{order:1;display:flex;align-items:center;gap:6px;direction:ltr}
+.pub-top nav{order:2}
+.pub-top .pubmenu{order:2}
+.pub-top .grow{order:3}
+.pub-top .h-logo{order:4;display:flex;align-items:center}
+[dir=rtl] .pub-top .h-logo{order:1}
+[dir=rtl] .pub-top nav{order:2}
+[dir=rtl] .pub-top .pubmenu{order:2}
+[dir=rtl] .pub-top .grow{order:3}
+[dir=rtl] .pub-top .h-auth{order:4}
+/* Below this width the nine links no longer fit on one row, so they move into the menu button the phone layout already uses. */
+@media (max-width:1239px){.pub-top nav{display:none}.pub-top .pubmenu{display:block}}
 .pub-foot a[href^=tel]{display:inline-block;padding:8px 0}
 .wa-fab{transition:transform .25s ease,opacity .25s ease}
 .wa-fab.away{transform:translateY(120px);opacity:0;pointer-events:none}
