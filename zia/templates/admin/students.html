@@ -5,6 +5,8 @@
 <a class="btn {{ 'primary' if not tag }}" href="{{ url_for('admin_students') }}">{{ _('All') }} · {{ counts.all }}</a>
 {% for k,en,ar_ in tags %}<a class="btn {{ 'primary' if tag==k }}" href="{{ url_for('admin_students', tag=k) }}">{{ ar_ if lang=='ar' else en }} · {{ counts[k] }}</a>{% endfor %}
 <a class="btn {{ 'primary' if tag=='none' }}" href="{{ url_for('admin_students', tag='none') }}">{{ _('Students with no stage recorded') }} · {{ counts.none }}</a>
+<a class="btn {{ 'primary' if lstate=='last' }}" href="{{ url_for('admin_students', last='last') }}">{{ _('Last level of the package') }} · {{ lvl_counts.last }}</a>
+<a class="btn {{ 'primary' if lstate=='done' }}" href="{{ url_for('admin_students', last='done') }}">{{ _('Package finished') }} · {{ lvl_counts.done }}</a>
 </div>
 <form class="filters" method="get"><input type="hidden" name="tag" value="{{ tag }}"><input name="q" value="{{ f.q }}" placeholder="{{ _('Search name, phone, email') }}">
 <select name="level" data-autosubmit><option value="">{{ _('All levels') }}</option>{% for l in levels %}<option value="{{ l.number }}" {{ 'selected' if f.level==l.number|string }}>{{ lvl(l) }}</option>{% endfor %}</select>

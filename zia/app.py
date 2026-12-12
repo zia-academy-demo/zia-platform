@@ -878,8 +878,8 @@ def register(app):
     def level_state_of(cur_num, seq, pkg, enr_num):
         """Where the student stands against the levels he booked, derived from the record and never picked by hand.
         His run is the booking's level sequence, or the subscription's levels when the booking predates that field.
-        "last" means he is on the final level of what he bought; "done" means he has gone past it and is due a renewal.
-        A one-level booking carries no "last" marker: it would light on every single-level student and say nothing."""
+        "last" means he is on the final level of what he bought, and a one-level booking is on its last level from
+        the day it starts; "done" means he has gone past it and is due a renewal."""
         nums = [int(x) for x in (seq or "").split(",") if x.strip().isdigit()]
         if not nums and enr_num:
             nums = list(range(enr_num, enr_num + max(1, int(pkg or 1))))
@@ -887,11 +887,25 @@ def register(app):
             return ""
         if cur_num > nums[-1]:
             return "done"
-        if cur_num == nums[-1] and len(nums) > 1:
+        if cur_num == nums[-1]:
             return "last"
         return ""
 
-    def student_rows(search="", level="", status="", ct="", mode="", stage="", course="", tag=""):
+    def level_state_counts():
+        """How many students sit on the last level of what they booked, and how many have gone past it."""
+        out = {"last": 0, "done": 0}
+        for r in q("""SELECT l.number lnum,
+                      (SELECT b.level_sequence FROM bookings b WHERE b.student_id=s.user_id ORDER BY b.id DESC LIMIT 1) bseq,
+                      (SELECT e.package_levels FROM enrollments e WHERE e.student_id=s.user_id ORDER BY e.id DESC LIMIT 1) pkg,
+                      (SELECT el.number FROM enrollments e JOIN levels el ON el.id=e.level_id WHERE e.student_id=s.user_id ORDER BY e.id DESC LIMIT 1) enrnum
+                      FROM students s JOIN users u ON u.id=s.user_id LEFT JOIN levels l ON l.id=s.level_id
+                      WHERE u.role='student'"""):
+            st = level_state_of(r["lnum"], r["bseq"], r["pkg"], r["enrnum"])
+            if st:
+                out[st] += 1
+        return out
+
+    def student_rows(search="", level="", status="", ct="", mode="", stage="", course="", tag="", lstate=""):
         sql = """SELECT u.*, s.level_id, s.status sstatus, s.hear_about, s.placement_score, s.course_type, s.mode, s.stage,
                  s.stage_tag, s.stage_tag_level, s.stage_tag_note, s.stage_tag_at, s.stage_tag_by, l.number lnum,
                  (SELECT e.status FROM enrollments e WHERE e.student_id=u.id ORDER BY e.id DESC LIMIT 1) estatus,
@@ -940,6 +954,8 @@ def register(app):
             r["paid"] = paid.get(r["id"], 0)
             r["remain"] = max(0, net.get(r["id"], 0) - r["paid"])
             r["last_pay"] = last.get(r["id"]) or ""
+        if lstate in ("last", "done"):
+            rows = [r for r in rows if r.get("level_state") == lstate]
         return rows
 
     JOURNEY = ["Account only", "Viewed the details", "Started the test", "Finished the test", "Instructor chat done", "In a group"]
@@ -1240,6 +1256,7 @@ def register(app):
     def admin_students():
         a = request.args
         tag = a.get("tag", "")
+        lstate = a.get("last", "")
         f = dict(q=a.get("q", ""), level=a.get("level", ""), status=a.get("status", ""), ct=a.get("ct", ""), mode=a.get("mode", ""),
                  stage=a.get("stage", ""), course=a.get("course", ""))
         counts = {"all": 0, "none": 0}
@@ -1250,8 +1267,8 @@ def register(app):
             counts[r["t"] or "none"] = r["c"]
             counts["all"] += r["c"]
         return render_template("admin/students.html",
-                               rows=student_rows(f["q"], f["level"], f["status"], f["ct"], f["mode"], f["stage"], f["course"], tag),
-                               f=f, tag=tag, counts=counts, tags=C.STAGE_FILTERS,
+                               rows=student_rows(f["q"], f["level"], f["status"], f["ct"], f["mode"], f["stage"], f["course"], tag, lstate),
+                               f=f, tag=tag, lstate=lstate, lvl_counts=level_state_counts(), counts=counts, tags=C.STAGE_FILTERS,
                                levels=q("SELECT * FROM levels ORDER BY number"), statuses=C.STATUSES)
 
     @app.route("/admin/students/new", methods=["POST"])
