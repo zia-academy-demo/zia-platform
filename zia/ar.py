@@ -1690,6 +1690,10 @@ The actual price is what counts: the discount is the difference between it and t
 Enter the total price. ||| اكتب السعر الإجمالي.
 The actual price cannot be more than the total. ||| السعر الفعلي مش ممكن يزيد عن الإجمالي.
 The booking is saved. The account above now shows it. ||| الحجز اتحفظ، والحساب اللي فوق بقى بيظهره.
+Scroll the table for the rest of the columns ||| اسحب الجدول لبقية الأعمدة
+Move the table left ||| حرك الجدول لليسار
+Move the table right ||| حرك الجدول لليمين
+
 """
 
 AR = {}

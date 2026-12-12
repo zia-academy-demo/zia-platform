@@ -107,24 +107,14 @@ LISTENING = [
 ]
 ESSAY_PROMPT = "Write 5 to 8 sentences in English: tell us about yourself and why you want to learn English. If you can, also describe a place you like."
 
-# The three standings the office keeps on a student. They say where he stands, not what level he is on:
-# the level lives in the field beside this one. The words he used: حاجز، مؤجل، امتحان.
-STAGE_TAGS = [("booked", "Booked", "حاجز"), ("deferred", "Deferred", "مؤجل"),
-              ("exam", "Exam", "امتحان")]
-
-# The words this row carried before the standing was narrowed to these three. They stay on the students list so a
-# filter he already had does not disappear from the row; nothing is stored under them any more, so they count zero.
-# "Last Level" is not among them: the last level is computed from the booking now, so a stored word for it can never
-# be right, and the chip sat beside the computed one reading zero.
-LEGACY_STAGE_TAGS = [("waiting", "waiting", "waiting"), ("relevel", "Re-level", "Re-level"),
-                     ("visitor", "Visitor", "Visitor")]
-STAGE_FILTERS = STAGE_TAGS + LEGACY_STAGE_TAGS
-
-# The student status, in the owner's own five words. This is the only status a student has: the old
-# active / paused / left is gone, and every student who was on one of them was moved to a booking in migration 21.
+# The student's standing, in the owner's own six words. The status and the stage both offer these same six, because he
+# wants both fields to carry them. The level he is on lives beside them and is never one of these words.
 STATUSES = (("booking", "Booking", "حجز"), ("visitor", "Visitor", "زائر"), ("refund", "Refund", "استرد"),
-            ("invite", "Invite", "دعوة"), ("free_session", "Free session", "سيشن مجانية"))
+            ("invite", "Invite", "دعوة"), ("deferred", "Deferred", "مؤجل"), ("waiting", "Waiting", "انتظار"))
 STATUS_KEYS = tuple(k for k, _en, _ar in STATUSES)
+
+# The stage offers the same six words. An empty stage means nobody recorded one, and the screen says so.
+STAGE_TAGS = list(STATUSES)
 
 # The three words the platform used before the owner's five. Kept only to show a migrated student where he came from.
 OLD_STATUSES = (("active", "Active", "شغال"), ("paused", "Paused", "مؤقتاً"), ("left", "Left", "سابه"))

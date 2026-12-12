@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 37
+SCHEMA_VERSION = 38
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -305,6 +305,8 @@ def init_schema(db):
         _migrate_36(db)
     if ver < 37:
         _migrate_37(db)
+    if ver < 38:
+        _migrate_38(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -482,7 +484,10 @@ def _migrate_21(db):
     if "'booking'" not in sql:
         db.commit()
         db.execute("PRAGMA foreign_keys=OFF")
-        new = sql.replace("CREATE TABLE students", "CREATE TABLE students_new", 1)
+        # the stored text may quote the name ("students"), as the live database does
+        new = sql.replace('CREATE TABLE "students"', "CREATE TABLE students_new", 1)
+        if new == sql:
+            new = sql.replace("CREATE TABLE students", "CREATE TABLE students_new", 1)
         new = re.sub(r"CHECK\s*\(status IN\s*\([^)]*\)\)",
                      "CHECK(status IN ('booking','visitor','refund','invite','free_session'))", new, count=1)
         new = new.replace("DEFAULT 'active'", "DEFAULT 'booking'")
@@ -861,3 +866,39 @@ def _migrate_37(db):
     if "interview_teacher_id" not in cols:
         db.execute("ALTER TABLE students ADD COLUMN interview_teacher_id INTEGER")
         db.commit()
+
+
+def _migrate_38(db):
+    """Schema 38: the status and the stage carry the same six words (حجز، زائر، استرد، دعوة، مؤجل، انتظار). The status
+    column has a CHECK on the old five, and SQLite cannot alter a CHECK, so the table is rebuilt. A free session, which
+    is no longer one of the six, becomes a booking so no student loses his row, and every stage value that is not one
+    of the six is carried to the nearest of them: a booked or a re-levelled student is a booking, a student at the exam
+    stage is waiting, and "last level" is no longer stored because the booking now proves it."""
+    sql = db.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='students'").fetchone()[0]
+    if "'deferred'" not in sql:
+        db.commit()
+        db.execute("PRAGMA foreign_keys=OFF")
+        # the stored text may quote the name ("students"), as the live database does
+        new = sql.replace('CREATE TABLE "students"', "CREATE TABLE students_new", 1)
+        if new == sql:
+            new = sql.replace("CREATE TABLE students", "CREATE TABLE students_new", 1)
+        new = re.sub(r"CHECK\s*\(status IN\s*\([^)]*\)\)",
+                     "CHECK(status IN ('booking','visitor','refund','invite','deferred','waiting'))", new, count=1)
+        db.executescript(new + ";")
+        names = [r[1] for r in db.execute("PRAGMA table_info(students)")]
+        cols_now = ", ".join('"%s"' % c for c in names)
+        pick = []
+        for c in names:
+            if c == "status":
+                pick.append("CASE WHEN status='free_session' THEN 'booking' ELSE status END")
+            else:
+                pick.append('"%s"' % c)
+        db.execute("INSERT INTO students_new (%s) SELECT %s FROM students" % (cols_now, ", ".join(pick)))
+        db.execute("DROP TABLE students")
+        db.execute("ALTER TABLE students_new RENAME TO students")
+        db.commit()
+        db.execute("PRAGMA foreign_keys=ON")
+    # a stage word that is not one of the six moves to the nearest of them, so nothing a student holds is dropped
+    for old, new_tag in (("booked", "booking"), ("relevel", "booking"), ("exam", "waiting"), ("last_level", "")):
+        db.execute("UPDATE students SET stage_tag=? WHERE stage_tag=?", (new_tag, old))
+    db.commit()

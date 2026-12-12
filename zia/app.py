@@ -1259,16 +1259,19 @@ def register(app):
         lstate = a.get("last", "")
         f = dict(q=a.get("q", ""), level=a.get("level", ""), status=a.get("status", ""), ct=a.get("ct", ""), mode=a.get("mode", ""),
                  stage=a.get("stage", ""), course=a.get("course", ""))
-        counts = {"all": 0, "none": 0}
-        for k, _en, _ar in C.STAGE_FILTERS:
+        # The filter row is the same six words the status field holds, and the counts are read from that field,
+        # so the chips add up to the total. "none" is the separate count of students with no stage recorded.
+        counts = {"all": 0}
+        for k, _en, _ar in C.STATUSES:
             counts[k] = 0
-        for r in q("""SELECT COALESCE(s.stage_tag,'') t, COUNT(*) c FROM users u JOIN students s ON s.user_id=u.id
+        for r in q("""SELECT COALESCE(s.status,'') t, COUNT(*) c FROM users u JOIN students s ON s.user_id=u.id
                       GROUP BY 1"""):
-            counts[r["t"] or "none"] = r["c"]
+            counts[r["t"]] = counts.get(r["t"], 0) + r["c"]
             counts["all"] += r["c"]
+
         return render_template("admin/students.html",
                                rows=student_rows(f["q"], f["level"], f["status"], f["ct"], f["mode"], f["stage"], f["course"], tag, lstate),
-                               f=f, tag=tag, lstate=lstate, lvl_counts=level_state_counts(), counts=counts, tags=C.STAGE_FILTERS,
+                               f=f, tag=tag, lstate=lstate, lvl_counts=level_state_counts(), counts=counts,
                                levels=q("SELECT * FROM levels ORDER BY number"), statuses=C.STATUSES)
 
     @app.route("/admin/students/new", methods=["POST"])

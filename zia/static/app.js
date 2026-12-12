@@ -488,3 +488,38 @@ document.addEventListener('change', function (e) {
   });
   if (src.value) { field.value = src.value; lock(chosen()); }
 })();
+
+// A table wider than the screen: the bar under it carries the arrows that move it, and it stays at the
+// foot of the card while the page scrolls, so the hidden columns on either side are always reachable.
+document.querySelectorAll('[data-hscroll-nav]').forEach(function (nav) {
+  var box = nav.parentNode.querySelector('[data-hscroll]');
+  if (!box) return;
+  function step() { return Math.max(240, Math.round(box.clientWidth * 0.75)); }
+  function move(dir) {
+    var before = box.scrollLeft;
+    box.scrollLeft = before + dir * step();
+    if (box.scrollLeft === before) box.scrollLeft = before - dir * step();
+  }
+  function sync() {
+    var max = box.scrollWidth - box.clientWidth;
+    if (max < 2) { nav.hidden = true; return; }
+    nav.hidden = false;
+    var rtl = getComputedStyle(box).direction === 'rtl';
+    var x = Math.abs(box.scrollLeft);
+    var atLeft = rtl ? Math.abs(x - max) < 2 : x < 2;
+    var atRight = rtl ? x < 2 : Math.abs(x - max) < 2;
+    var lb = nav.querySelector('[data-hscroll-dir="-1"]');
+    var rb = nav.querySelector('[data-hscroll-dir="1"]');
+    if (lb) lb.disabled = atLeft;
+    if (rb) rb.disabled = atRight;
+  }
+  nav.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-hscroll-dir]');
+    if (!b) return;
+    move(parseInt(b.getAttribute('data-hscroll-dir'), 10));
+    setTimeout(sync, 60);
+  });
+  box.addEventListener('scroll', sync);
+  window.addEventListener('resize', sync);
+  sync();
+});

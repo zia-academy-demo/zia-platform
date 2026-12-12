@@ -2,9 +2,8 @@
 {% macro st_name(k) %}{% for kk,en,ar in statuses %}{% if kk==k %}{{ ar if lang=='ar' else en }}{% endif %}{% endfor %}{% endmacro %}
 <div class="page-h"><h1>{{ _('Students') }}</h1><button class="btn primary" data-open="news">＋ {{ _('Add student') }}</button></div>
 <div class="filters">
-<a class="btn {{ 'primary' if not tag and not lstate }}" href="{{ url_for('admin_students') }}">{{ _('All') }} · {{ counts.all }}</a>
-{% for k,en,ar_ in tags %}<a class="btn {{ 'primary' if tag==k }}" href="{{ url_for('admin_students', tag=k) }}">{{ ar_ if lang=='ar' else en }} · {{ counts[k] }}</a>{% endfor %}
-<a class="btn {{ 'primary' if tag=='none' }}" href="{{ url_for('admin_students', tag='none') }}">{{ _('Students with no stage recorded') }} · {{ counts.none }}</a>
+<a class="btn {{ 'primary' if not f.status and not lstate }}" href="{{ url_for('admin_students') }}">{{ _('All') }} · {{ counts.all }}</a>
+{% for k,en,ar_ in statuses %}<a class="btn {{ 'primary' if f.status==k }}" href="{{ url_for('admin_students', status=k) }}">{{ ar_ if lang=='ar' else en }} · {{ counts[k] }}</a>{% endfor %}
 <a class="btn {{ 'primary' if lstate=='last' }}" href="{{ url_for('admin_students', last='last') }}">{{ _('Last level of the package') }} · {{ lvl_counts.last }}</a>
 <a class="btn {{ 'primary' if lstate=='done' }}" href="{{ url_for('admin_students', last='done') }}">{{ _('Package finished') }} · {{ lvl_counts.done }}</a>
 </div>
@@ -16,9 +15,9 @@
 <input name="course" value="{{ f.course }}" placeholder="{{ _('Course name') }}">
 <select name="status" data-autosubmit><option value="">{{ _('All statuses') }}</option>{% for k,en,ar in C.STATUSES %}<option value="{{ k }}" {{ 'selected' if f.status==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select><button class="btn">{{ _('Search') }}</button>
 <a class="btn" href="{{ url_for('export_csv', what='students') }}">CSV</a></form>
-<div class="card"><div class="tablewrap"><table class="grid-table"><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Course type') }}</th><th>{{ _('Online') }} / {{ _('Offline') }}</th><th>{{ _('Status') }}</th><th>{{ _('Level') }}</th><th>{{ _('How they found us') }}</th><th>{{ _('Joined on') }}</th><th>{{ _('Last payment on') }}</th><th>{{ _('Paid so far') }}</th><th>{{ _('Still to pay') }}</th></tr></thead><tbody>
+<div class="card"><div class="tablewrap" data-hscroll><table class="grid-table"><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Course type') }}</th><th>{{ _('Online') }} / {{ _('Offline') }}</th><th>{{ _('Status') }}</th><th>{{ _('Level') }}</th><th>{{ _('How they found us') }}</th><th>{{ _('Joined on') }}</th><th>{{ _('Last payment on') }}</th><th>{{ _('Paid so far') }}</th><th>{{ _('Still to pay') }}</th></tr></thead><tbody>
 {% for r in rows %}<tr><td><a href="{{ url_for('admin_student', sid=r.id) }}">{{ r.name }}</a></td><td class="en">{{ r.phone or '—' }}</td><td>{{ ct_name(r.course_type) }}</td><td>{{ _('Online') if r.mode=='online' else _('Offline') }}</td><td>{{ st_name(r.sstatus) }}</td><td>{{ lvl(r.lnum) if r.lnum else '—' }}{% if r.level_state %} <span class="badge b-pending">{{ _('Last level of the package') if r.level_state=='last' else _('Package finished') }}</span>{% endif %}</td><td>{{ r.hear_about or '' }}</td><td class="en">{{ r.created_at|d if r.created_at else '—' }}</td><td class="en">{{ r.last_pay|d if r.last_pay else '—' }}</td><td>{{ money(r.paid) }}</td><td>{{ money(r.remain) }}</td></tr>
-{% else %}<tr><td colspan="12" class="muted">{{ _('No students found.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% else %}<tr><td colspan="11" class="muted">{{ _('No students found.') }}</td></tr>{% endfor %}</tbody></table></div><div class="hscroll-nav" data-hscroll-nav><button type="button" class="hs-btn" data-hscroll-dir="-1" aria-label="{{ _('Move the table left') }}" title="{{ _('Move the table left') }}">&#8249;</button><span class="hs-hint" dir="auto">{{ _('Scroll the table for the rest of the columns') }}</span><button type="button" class="hs-btn" data-hscroll-dir="1" aria-label="{{ _('Move the table right') }}" title="{{ _('Move the table right') }}">&#8250;</button></div></div>
 {% call m.modal('news', _('Add student')) %}
 <form method="post" action="{{ url_for('admin_student_new') }}" class="stack">{{ m.csrf_in() }}
 <label>{{ _('Full name') }}<input name="name" required maxlength="80"></label>
