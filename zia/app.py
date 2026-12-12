@@ -820,8 +820,9 @@ def register(app):
         return send_from_directory(app.config["UPLOAD_DIR"], p["proof_file"])
 
     # ======================= ADMIN (owners and admins) =======================
-    def student_rows(search="", level="", status="", ct="", mode="", stage="", course=""):
-        sql = """SELECT u.*, s.level_id, s.status sstatus, s.hear_about, s.placement_score, s.course_type, s.mode, s.stage, l.number lnum,
+    def student_rows(search="", level="", status="", ct="", mode="", stage="", course="", tag=""):
+        sql = """SELECT u.*, s.level_id, s.status sstatus, s.hear_about, s.placement_score, s.course_type, s.mode, s.stage,
+                 s.stage_tag, s.stage_tag_level, s.stage_tag_note, s.stage_tag_at, s.stage_tag_by, l.number lnum,
                  (SELECT e.status FROM enrollments e WHERE e.student_id=u.id ORDER BY e.id DESC LIMIT 1) estatus,
                  (SELECT e.id FROM enrollments e WHERE e.student_id=u.id ORDER BY e.id DESC LIMIT 1) eid,
                  (SELECT g.name FROM enrollments e JOIN groups g ON g.id=e.group_id WHERE e.student_id=u.id AND e.status='active' LIMIT 1) gname,
@@ -849,7 +850,23 @@ def register(app):
         if course:
             sql += " AND EXISTS (SELECT 1 FROM enrollments e JOIN groups g ON g.id=e.group_id WHERE e.student_id=u.id AND e.status='active' AND g.name LIKE ?)"
             args.append("%" + course + "%")
-        return q(sql + " ORDER BY u.created_at DESC, u.name", args)
+        if tag == "none":
+            sql += " AND COALESCE(s.stage_tag,'')=''"
+        elif tag:
+            sql += " AND s.stage_tag=?"
+            args.append(tag)
+        rows = [dict(r) for r in q(sql + " ORDER BY u.created_at DESC, u.name", args)]
+        # the same money figures the stage list used: enrolment price less discount and credit, less approved payments plus refunds
+        net = {r["student_id"]: r["s"] for r in q("""SELECT student_id,
+                    SUM(MAX(0, price-COALESCE(discount,0)-COALESCE(credit,0))) s FROM enrollments GROUP BY student_id""")}
+        paid = {r["student_id"]: r["s"] for r in q("SELECT student_id, SUM(amount) s FROM payments WHERE status='approved' GROUP BY student_id")}
+        back = {r["student_id"]: r["s"] for r in q("SELECT student_id, SUM(amount) s FROM refunds GROUP BY student_id")}
+        last = {r["student_id"]: r["d"] for r in q("SELECT student_id, MAX(paid_at) d FROM payments WHERE status='approved' GROUP BY student_id")}
+        for r in rows:
+            r["paid"] = paid.get(r["id"], 0) - back.get(r["id"], 0)
+            r["remain"] = max(0, net.get(r["id"], 0) - r["paid"])
+            r["last_pay"] = last.get(r["id"]) or ""
+        return rows
 
     JOURNEY = ["Account only", "Viewed the details", "Started the test", "Finished the test", "Instructor chat done", "In a group"]
 
@@ -1143,36 +1160,25 @@ def register(app):
         return back("index")
 
     # student stages
-    def student_stage_rows(tag=""):
-        sql = """SELECT u.id, u.name, u.phone, s.stage_tag, s.stage_tag_level, s.stage_tag_note, s.stage_tag_at,
-                        s.stage_tag_by, s.status sstatus, l.number lnum
-                 FROM users u JOIN students s ON s.user_id=u.id LEFT JOIN levels l ON l.id=s.level_id
-                 WHERE 1=1"""
-        args = []
-        if tag == "none":
-            sql += " AND COALESCE(s.stage_tag,'')=''"
-        elif tag:
-            sql += " AND s.stage_tag=?"
-            args.append(tag)
-        rows = [dict(r) for r in q(sql + " ORDER BY u.name", tuple(args))]
-        net = {r["student_id"]: r["s"] for r in q("""SELECT student_id,
-                    SUM(MAX(0, price-COALESCE(discount,0)-COALESCE(credit,0))) s FROM enrollments GROUP BY student_id""")}
-        paid = {r["student_id"]: r["s"] for r in q("SELECT student_id, SUM(amount) s FROM payments WHERE status='approved' GROUP BY student_id")}
-        back = {r["student_id"]: r["s"] for r in q("SELECT student_id, SUM(amount) s FROM refunds GROUP BY student_id")}
-        for r in rows:
-            r["paid"] = paid.get(r["id"], 0) - back.get(r["id"], 0)
-            r["remain"] = max(0, net.get(r["id"], 0) - r["paid"])
-        return rows
-
     # students
     @app.route("/admin/students")
     @need("admin", "ops")
     def admin_students():
         a = request.args
+        tag = a.get("tag", "")
         f = dict(q=a.get("q", ""), level=a.get("level", ""), status=a.get("status", ""), ct=a.get("ct", ""), mode=a.get("mode", ""),
                  stage=a.get("stage", ""), course=a.get("course", ""))
-        return render_template("admin/students.html", rows=student_rows(f["q"], f["level"], f["status"], f["ct"], f["mode"], f["stage"], f["course"]),
-                               f=f, levels=q("SELECT * FROM levels ORDER BY number"), statuses=C.STATUSES)
+        counts = {"all": 0, "none": 0}
+        for k, _en, _ar in C.STAGE_TAGS:
+            counts[k] = 0
+        for r in q("""SELECT COALESCE(s.stage_tag,'') t, COUNT(*) c FROM users u JOIN students s ON s.user_id=u.id
+                      GROUP BY 1"""):
+            counts[r["t"] or "none"] = r["c"]
+            counts["all"] += r["c"]
+        return render_template("admin/students.html",
+                               rows=student_rows(f["q"], f["level"], f["status"], f["ct"], f["mode"], f["stage"], f["course"], tag),
+                               f=f, tag=tag, counts=counts, tags=C.STAGE_TAGS,
+                               levels=q("SELECT * FROM levels ORDER BY number"), statuses=C.STATUSES)
 
     @app.route("/admin/students/new", methods=["POST"])
     @need("admin")
@@ -1253,20 +1259,6 @@ def register(app):
                                pfee=q("SELECT * FROM payments WHERE student_id=? AND channel='placement' ORDER BY id DESC",
                                       (sid,), one=True),
                                statuses=C.STATUSES, old_statuses=C.OLD_STATUSES)
-
-    @app.route("/admin/stages")
-    @need("admin", "management", "ops")
-    def admin_stages():
-        tag = request.args.get("tag", "")
-        counts = {"all": 0, "none": 0}
-        for k, _en, _ar in C.STAGE_TAGS:
-            counts[k] = 0
-        for r in q("""SELECT COALESCE(s.stage_tag,'') t, COUNT(*) c FROM users u JOIN students s ON s.user_id=u.id
-                      GROUP BY 1"""):
-            counts[r["t"] or "none"] = r["c"]
-            counts["all"] += r["c"]
-        return render_template("admin/stages.html", rows=student_stage_rows(tag), tag=tag, counts=counts,
-                               tags=C.STAGE_TAGS)
 
     @app.route("/admin/students/<int:sid>/stage", methods=["POST"])
     @need("admin", "management", "ops")

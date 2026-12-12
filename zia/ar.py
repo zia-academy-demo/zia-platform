@@ -1614,6 +1614,9 @@ Save email ||| احفظ الإيميل
 Optional. Add an email and you can sign in with it as well as your phone. Leave it empty to remove it. ||| اختيارى. ضيف إيميل وتقدر تدخل بيه زي رقم التليفون. سيبها فاضية لو عايز تشيله.
 The two emails do not match. ||| الإيميلين مش زي بعض.
 Your email is saved. ||| الإيميل اتحفظ.
+Joined on ||| بدأ إمتى
+Last payment on ||| تاريخ آخر دفع
+Still to pay ||| فاضل كام
 """
 
 AR = {}
