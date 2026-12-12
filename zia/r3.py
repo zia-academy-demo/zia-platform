@@ -487,7 +487,7 @@ def register_r3(app, H):
 
     # ---------------- admin: meeting requests, free lectures, quiz questions ----------------
     @app.route("/admin/meetings")
-    @need("admin")
+    @need("admin", "supervisor")
     def admin_meetings():
         rows = []
         for r in q("""SELECT r.*, u.name sname, u.phone, t.name tname FROM intro_requests r JOIN users u ON u.id=r.student_id
@@ -502,7 +502,7 @@ def register_r3(app, H):
                                teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"))
 
     @app.route("/admin/meetings/<int:rid>/free", methods=["POST"])
-    @need("admin")
+    @need("admin", "supervisor")
     def admin_meeting_free(rid):
         r = q("SELECT * FROM intro_requests WHERE id=?", (rid,), one=True)
         if not r:
@@ -514,7 +514,7 @@ def register_r3(app, H):
         return redirect(url_for("admin_meetings"))
 
     @app.route("/admin/meetings/<int:rid>/assign", methods=["POST"])
-    @need("admin")
+    @need("admin", "supervisor")
     def admin_meeting_assign(rid):
         r = q("SELECT r.*, u.name sname FROM intro_requests r JOIN users u ON u.id=r.student_id WHERE r.id=?", (rid,), one=True)
         t = q("SELECT * FROM users WHERE id=? AND role='teacher' AND active=1", (to_int(request.form.get("teacher")),), one=True)
