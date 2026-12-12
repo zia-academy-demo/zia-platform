@@ -1698,6 +1698,14 @@ Students ||| الطلبة
 Pick one student or more. Hold Ctrl to pick more than one. ||| اختار طالب واحد أو أكتر — اضغط Ctrl عشان تختار أكتر من واحد.
 The session is full, so the rest were not added. ||| الجلسة اتملت، فالباقى مضافش.
 
+Join here: ||| لينك الحضور:
+Send the link ||| ابعت اللينك
+This session has no online link. ||| الجلسة دى ملهاش لينك أونلاين.
+The link was sent to the students on this session. ||| اللينك اتبعت للطلبة اللى على الجلسة.
+
+Your free trial lecture is set: %s, %s–%s (%s). ||| محاضرتك التجريبية المجانية اتحددت: %s الساعة %s–%s (%s).
+Your free trial lecture is set: %s, %s–%s (%s).%s ||| محاضرتك التجريبية المجانية اتحددت: %s الساعة %s–%s (%s).%s
+
 """
 
 AR = {}

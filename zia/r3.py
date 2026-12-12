@@ -379,8 +379,9 @@ def register_r3(app, H):
                     ex("""INSERT INTO trial_requests(student_id,level,when_text,slots,note,status,session_id,decided_at)
                           VALUES(?,?,?,?,?,'scheduled',?,datetime('now'))""", (st, "", "", "[]", "", sid_))
                 added += 1
-                S.send_message(db(), st, "trial_set", "Your free trial lecture is set: %s, %s–%s (%s).",
-                               args=(f["date"], f["start_time"], f["end_time"], where), link="/student/trial")
+                S.send_message(db(), st, "trial_set", "Your free trial lecture is set: %s, %s–%s (%s).%s",
+                               args=(f["date"], f["start_time"], f["end_time"], where, _join_note(f.get("online_link"), mode)),
+                               link="/student/trial")
             if len(picked) > added:
                 flash_(tr(g.lang, "The session is full, so the rest were not added."), "err")
             audit(g.user["id"], "trial_session_created", str(sid_))
@@ -389,6 +390,35 @@ def register_r3(app, H):
         except ValueError as e:
             get_db().rollback()
             flash_(tr(g.lang, str(e)), "err")
+        return redirect(url_for("admin_trial"))
+
+    def _join_note(link, mode):
+        """The link rides in the same message the student already gets, so nothing new has to be set up."""
+        link = clean(link, 300)
+        if mode == "online" and link:
+            return " " + tr(g.lang, "Join here:") + " " + link
+        return ""
+
+    @app.route("/admin/trial/session/<int:sid>/send-link", methods=["POST"])
+    @need("admin", "supervisor", "ops")
+    def admin_trial_send_link(sid):
+        """Sends the online link again to every student on the session."""
+        s_ = q("SELECT * FROM trial_sessions WHERE id=?", (sid,), one=True)
+        if not s_:
+            abort(404)
+        if s_["mode"] != "online" or not (s_["online_link"] or "").strip():
+            flash_(tr(g.lang, "This session has no online link."), "err")
+            return redirect(url_for("admin_trial"))
+        n = 0
+        for r in q("SELECT student_id FROM trial_requests WHERE session_id=? AND status='scheduled'", (sid,)):
+            S.send_message(db(), r["student_id"], "trial_link",
+                           "Your free trial lecture is set: %s, %s–%s (%s).%s",
+                           args=(s_["date"], s_["start_time"], s_["end_time"], tr(g.lang, "Online"),
+                                 _join_note(s_["online_link"], "online")), link="/student/trial")
+            n += 1
+        commit()
+        audit(g.user["id"], "trial_link_sent", "%s %d" % (sid, n))
+        flash_(tr(g.lang, "The link was sent to the students on this session."))
         return redirect(url_for("admin_trial"))
 
     @app.route("/admin/trial/<int:rid>/assign", methods=["POST"])
