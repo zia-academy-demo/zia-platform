@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 42
+SCHEMA_VERSION = 43
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -317,6 +317,8 @@ def init_schema(db):
         _migrate_41(db)
     if ver < 42:
         _migrate_42(db)
+    if ver < 43:
+        _migrate_43(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -404,6 +406,30 @@ def _migrate_42(db):
                      ("attachment_mime", "TEXT DEFAULT ''"), ("attachment_size", "INTEGER DEFAULT 0")):
         if col not in cols:
             db.execute("ALTER TABLE messages ADD COLUMN %s %s" % (col, ddl))
+
+
+def _migrate_43(db):
+    """Notifications written before their Arabic text existed: an English body on an Arabic account is replaced
+    by the Arabic the reader should have had. Only the known system sentences are touched, never a message a
+    person typed."""
+    fixes = (
+        ("asked for a one-to-one meeting. Choose a slot and an instructor.", "طلب اجتماع فردي. اختار ميعاد ومدرس."),
+        ("Your free trial lecture was cancelled. We will offer you another time.", "محاضرتك التجريبية المجانية اتلغت. هنعرضلك ميعاد تاني."),
+        ("New one-to-one meeting:", "اجتماع فردي جديد:"),
+        ("Open Intro meetings to send the Zoom link.", "افتح اجتماعات التعريف وابعت لينك الزوم."),
+    )
+    import re as _re
+    arabic = _re.compile(r"[\u0600-\u06FF]")
+    latin = _re.compile(r"[A-Za-z]")
+    for row in db.execute("SELECT id, body FROM messages").fetchall():
+        body = row[1] or ""
+        if not latin.search(body) or arabic.search(body):
+            continue
+        new = body
+        for en, ar in fixes:
+            new = new.replace(en, ar)
+        if new != body and arabic.search(new):      # a person's name may stay as it is; the sentence does not
+            db.execute("UPDATE messages SET body=? WHERE id=?", (new, row[0]))
 
 
 def _create_indexes(db):
