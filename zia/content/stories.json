@@ -4898,7 +4898,7 @@
           "word": "post office",
           "mark": "post office",
           "ipa": "/ˌpoʊst ˈɔːfɪs/",
-          "def": "the place where you send letters and parcels",
+          "def": "the place where you send letters and packages",
           "audio": "a1-d46-w-post-office.mp3"
         },
         {
@@ -23042,8 +23042,8 @@
       "title": "Seven Hours in a Waiting Room",
       "titleAr": "سبع ساعات في صالة انتظار",
       "canDo": "تتكلم عن ساعات انتظار في مكان عام.",
-      "audio": "b1-d204-story-rw45-us.mp3",
-      "passage": "The *waiting* room had forty seats, one *vending machine*, a screen with no sound, and a clock that was eleven minutes fast.\n\nI was there for seven hours, because of *delays* that were announced one hour at a time, which is the cruelest way to delay somebody. The *announcements* came in a calm voice that said \"we apologize for the inconvenience\" so often that the words stopped meaning anything and became a kind of music.\n\nBy the second hour people had started to talk to each other, which is what happens in waiting rooms. By the third hour we knew each other's destinations. By the fourth hour a man had shown us photographs of his grandchildren and a woman had explained, in detail, why she would never fly with that company again.\n\nThe *lounge* became a small society with rules. The seats near the plug were for phones, not for people. The *vending machine* was robbed of everything except two packets of chips, and those were left because they were a flavor nobody wanted, and by the sixth hour even that flavor looked acceptable.\n\nI learned something about being *restless*: it does not help. The plane comes when it comes, and the seven hours pass either way, and the only difference is whether you spend them being angry at a clock that is eleven minutes fast. I read ninety pages of a book I had been carrying for a year. I would not have read it at home. That is not a defense of delays. It is only what happened. The book was about a man walking across a country, which is a slow thing, and I read it in the slowest room in the airport, and the two slow things suited each other. Seven hours is a long time, and I have had shorter vacations that I remember less.",
+      "audio": "b1-d204-story-rw53-us.mp3",
+      "passage": "The *waiting* room had forty seats, one *vending machine*, a screen with no sound, and a clock that was eleven minutes fast.\n\nI was there for seven hours, because of *delays* that were announced one hour at a time, which is the cruelest way to delay somebody. The *announcements* came in a calm voice that said \"we apologize for the inconvenience\" so often that the words stopped meaning anything and became a kind of music.\n\nBy the second hour people had started to talk to each other, which is what happens in waiting rooms. By the third hour we knew each other's destinations. By the fourth hour a man had shown us photographs of his grandchildren and a woman had explained, in detail, why she would never fly with that company again.\n\nThe *lounge* became a small society with rules. The seats near the plug were for phones, not for people. The *vending machine* was robbed of everything except two bags of chips, and those were left because they were a flavor nobody wanted, and by the sixth hour even that flavor looked acceptable.\n\nI learned something about being *restless*: it does not help. The plane comes when it comes, and the seven hours pass either way, and the only difference is whether you spend them being angry at a clock that is eleven minutes fast. I read ninety pages of a book I had been carrying for a year. I would not have read it at home. That is not a defense of delays. It is only what happened. The book was about a man walking across a country, which is a slow thing, and I read it in the slowest room in the airport, and the two slow things suited each other. Seven hours is a long time, and I have had shorter vacations that I remember less.",
       "vocab": [
         {
           "word": "waiting",
@@ -23123,7 +23123,7 @@
           "q": "What was left in the vending machine?",
           "options": [
             "Nothing",
-            "Two packets of chips",
+            "Two bags of chips",
             "Water",
             "Chocolate"
           ],
