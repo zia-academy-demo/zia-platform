@@ -981,6 +981,88 @@ def check_unpaid(db):
     return n
 
 
+FOLLOWUP_REASONS = {
+    "absence": "Reason: absences in the current level.",
+    "unpaid": "Reason: the level payment is not complete.",
+    "renewal": "Reason: the level is finished (renewal).",
+    "placement": "Reason: the placement test is waiting for a call.",
+    "manual": "Reason: opened by hand.",
+}
+
+
+def open_followups_count(db):
+    """The number on the sidebar: every follow-up still open or only contacted."""
+    return q("SELECT COUNT(*) c FROM followups WHERE status!='resolved'", one=True, db=db)["c"]
+
+
+def check_followups_due(db, at=None):
+    """A follow-up whose next step date has arrived comes back to the top of the list and rings the bell once.
+    Nothing leaves the site: the notification goes to whoever owns the follow-up, or to the admins when it has no
+    owner. It is sent once per next-step date, so moving the date forward asks again and leaving it alone does not."""
+    day = (at or now()).strftime("%Y-%m-%d")
+    n = 0
+    rows = q("""SELECT f.id, f.kind, f.assigned_to, f.next_action_at, u.name FROM followups f JOIN users u ON u.id=f.student_id
+                WHERE f.status!='resolved' AND COALESCE(f.next_action_at,'')!=''
+                  AND substr(f.next_action_at,1,10)<=?
+                  AND (f.reminded_at IS NULL OR f.reminded_at < f.next_action_at)""", (day,), db=db)
+    for r in rows:
+        ex("UPDATE followups SET reminded_at=? WHERE id=?", (now().strftime("%Y-%m-%d %H:%M:%S"), r["id"]), db=db)
+        if r["assigned_to"]:
+            targets = [r["assigned_to"]]
+        else:
+            targets = [x["id"] for x in q("SELECT id FROM users WHERE role IN ('owner','admin') AND active=1", db=db)]
+        for uid in targets:
+            u = q("SELECT lang FROM users WHERE id=?", (uid,), one=True, db=db)
+            if not u:
+                continue
+            body = tr(u["lang"], "A follow-up is due: %s.") % r["name"]
+            reason = FOLLOWUP_REASONS.get(r["kind"], "")
+            if reason:
+                body += " " + tr(u["lang"], reason)
+            if send_message(db, uid, "followup_due", body, dedupe="fudue-%d-%s" % (r["id"], day), wa=False, link="/admin/followups"):
+                n += 1
+    return n
+
+
+def open_followups_for(db, student_ids, kind, note="", user_id=None, assigned_to=None):
+    """The same follow-up for a whole group in one go. A student who already has it open is skipped, never doubled."""
+    made = 0
+    for sid in student_ids:
+        had = q("SELECT id FROM followups WHERE student_id=? AND kind=? AND status!='resolved'", (sid, kind), one=True, db=db)
+        fid = open_followup(db, sid, kind, note, user_id)
+        if assigned_to:
+            ex("UPDATE followups SET assigned_to=? WHERE id=?", (assigned_to, fid), db=db)
+        if not had:
+            made += 1
+    return made
+
+
+def log_contact_for(db, followup_ids, channel, note, user_id, next_action_at=None, resolve=False):
+    """One log entry per follow-up, from the group form: the same words recorded against each student."""
+    n = 0
+    for fid in followup_ids:
+        if not q("SELECT 1 FROM followups WHERE id=?", (fid,), one=True, db=db):
+            continue
+        if note:
+            ex("INSERT INTO followup_log(followup_id,channel,note,user_id) VALUES(?,?,?,?)", (fid, channel, note, user_id), db=db)
+            ex("UPDATE followups SET status='contacted', last_contact_at=datetime('now'), next_action_at=? WHERE id=? AND status!='resolved'",
+               (next_action_at or None, fid), db=db)
+        if resolve:
+            ex("UPDATE followups SET status='resolved', resolved_at=datetime('now') WHERE id=?", (fid,), db=db)
+        n += 1
+    return n
+
+
+def message_students_in_site(db, student_ids, body):
+    """A message to a whole group that stays inside the platform: it lands in each student's bell. WhatsApp is not
+    connected, so nothing is handed outside and no send is attempted."""
+    n = 0
+    for sid in student_ids:
+        if send_message(db, sid, "admin_note", body, wa=False, inapp=True):
+            n += 1
+    return n
+
+
 def run_checks(db, at=None):
     """The scheduler job: activate groups, open follow-ups, queue 24h/1h reminders."""
     at = at or now()
@@ -1017,6 +1099,7 @@ def run_checks(db, at=None):
                 out["exams"] += 1
             except ValueError:
                 pass
+    out["followups_due"] = check_followups_due(db, at)
     out["one_to_one_made"] = ensure_all_one_to_ones(db)
     out["one_to_one_reminders"] = one_to_one_reminders(db, at)
     from . import r3

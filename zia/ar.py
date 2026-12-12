@@ -1435,7 +1435,7 @@ Download ||| نزّل
 Book your one-to-one meeting ||| احجز اجتماعك الفردي
 Before you start, let us talk a little 👋 ||| قبل ما تبدأ، خلينا نتكلم شوية 👋
 Book your meeting ||| احجز اجتماعك
-Oral placement meeting ||| تحديد المستوى الشفوي
+Oral Placement Test ||| تحديد المستوى الشفوى
 Teachers ||| مدرسين
 Review the questions before saving ||| راجع الأسئلة قبل الحفظ
 The file was read and the questions below were taken from it. Check each question, fix anything wrong, delete what does not belong, then save. Nothing reaches the students before you press save. ||| الملف اتقرأ والأسئلة اللي تحت اتاخدت منه. راجع كل سؤال، صلّح اللي غلط، امسح اللي مش من الأسئلة، وبعدين احفظ. مفيش حاجة بتوصل للطلاب قبل ما تدوس حفظ.
@@ -1712,6 +1712,35 @@ Paste the link ||| الصق اللينك
 Save the link ||| احفظ اللينك
 Paste the link starting with http. ||| الصق اللينك يبدأ بـ http.
 
+Search by name or phone ||| ابحث بالاسم أو رقم التليفون
+All groups ||| كل الجروبات
+Mine ||| عندى
+Unassigned ||| مش مسندة
+Due ||| مستحق
+Assigned to ||| مسندة لـ
+Nobody ||| مش مسندة لحد
+Students found ||| الطلاب اللي لقيتهم
+Open a follow-up ||| افتح متابعة
+Group actions ||| إجراءات الجروب
+Open a follow-up for every student in the group ||| افتح متابعة لكل طلبة الجروب
+Log a contact for the whole group ||| سجّل تواصل جماعى
+Resolve the group follow-ups ||| اقفل متابعات الجروب
+Message to the whole group ||| رسالة لكل طلبة الجروب
+Send to all (in-site notification) ||| ابعت للكل (إشعار جوه المنصة)
+Nothing leaves the site: the message lands in each student bell inside the platform. WhatsApp is not connected yet. ||| مفيش حاجة بتخرج بره المنصة: الرسالة بتوصل في جرس كل طالب جوه المنصة. الواتساب لسه مش متوصل.
+Pick a group first. ||| اختار الجروب الأول.
+Follow-ups opened: %d. ||| اتفتحت متابعات: %d.
+Follow-ups updated: %d. ||| اتحدّثت متابعات: %d.
+Messages delivered inside the platform: %d. ||| رسايل وصلت جوه المنصة: %d.
+Write the message first. ||| اكتب الرسالة الأول.
+A follow-up is due: %s. ||| متابعة مستحقة: %s.
+Reason: absences in the current level. ||| السبب: غياب في المستوى الحالي.
+Reason: the level payment is not complete. ||| السبب: دفع المستوى لسه مش كامل.
+Reason: the level is finished (renewal). ||| السبب: المستوى خلص (تجديد).
+Reason: the placement test is waiting for a call. ||| السبب: اختبار تحديد المستوى مستني مكالمة.
+Reason: opened by hand. ||| السبب: متابعة مفتوحة بإيدك.
+A follow-up was assigned to you: %s. ||| اتسندتلك متابعة: %s.
+Still open ||| لسه مفتوحة
 """
 
 AR = {}

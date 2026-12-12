@@ -303,6 +303,14 @@ def register(app):
             n, c = A.who(uid)
             return Markup('<span class="who" style="color:%s">%s</span>' % (c, escape(n)))
 
+        def fup_count():
+            """The number beside Follow-ups in the sidebar: everything still open or only contacted."""
+            if not g.get("user") or g.user["role"] not in ("owner", "admin", "ops", "management"):
+                return 0
+            if getattr(g, "_fup_count", None) is None:
+                g._fup_count = S.open_followups_count(get_db())
+            return g._fup_count
+
         def unread():
             if not g.get("user"):
                 return 0
@@ -319,7 +327,7 @@ def register(app):
         return dict(_=_, csrf=csrf, lang=lang, L=LANDING.get(lang, LANDING["en"]),
                     meta_title=info["title"], meta_description=info["description"],
                     robots_meta=seo.robots_meta(), asset_base=request.url_root.rstrip("/"),
-                    canonical=canon, alternates=seo.alternates(request.path) if canon else [], ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
+                    canonical=canon, alternates=seo.alternates(request.path) if canon else [], ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, fup_count=fup_count, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
                     me=g.get("user"), who=who, once=once, wa_link=S.wa_link, money=lambda v: "{:,}".format(int(v or 0)), today=S.today().isoformat())
 
     MONTH_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
@@ -1915,6 +1923,10 @@ def register(app):
     def admin_followups():
         st = request.args.get("status", "open")
         kind = request.args.get("kind", "")
+        who = request.args.get("who", "all")
+        grp = to_int(request.args.get("group"))
+        term = clean(request.args.get("q"), 60)
+        today = S.today().isoformat()
         sql = "SELECT f.*, u.name, u.phone FROM followups f JOIN users u ON u.id=f.student_id WHERE 1=1"
         args = []
         if st == "open":
@@ -1925,17 +1937,50 @@ def register(app):
         if kind:
             sql += " AND f.kind=?"
             args.append(kind)
+        if who == "mine":
+            sql += " AND f.assigned_to=?"
+            args.append(g.user["id"])
+        elif who == "none":
+            sql += " AND f.assigned_to IS NULL"
+        if term:
+            digits = "".join(ch for ch in term if ch.isdigit())
+            if digits:
+                sql += " AND (u.phone LIKE ? OR u.name LIKE ?)"
+                args += ["%" + digits + "%", "%" + term + "%"]
+            else:
+                sql += " AND u.name LIKE ?"
+                args.append("%" + term + "%")
+        if grp:
+            sql += " AND f.student_id IN (SELECT student_id FROM enrollments WHERE group_id=? AND status='active')"
+            args.append(grp)
+        staff = q("""SELECT id, name, role FROM users WHERE role IN ('owner','admin','ops','supervisor','teacher') AND active=1
+                     ORDER BY name""")
+        names = {x["id"]: x["name"] for x in staff}
         rows = []
-        for r in q(sql + " ORDER BY f.status='resolved', f.created_at DESC", args):
+        for r in q(sql + " ORDER BY f.status='resolved', (COALESCE(f.next_action_at,'')!='' AND substr(f.next_action_at,1,10)<=?), f.created_at DESC",
+                   args + [today]):
             d = dict(r)
             d["note"] = follow_note(d.get("note"), g.lang)
+            d["due"] = bool((d.get("next_action_at") or "")[:10] and d["next_action_at"][:10] <= today and d["status"] != "resolved")
+            d["assignee"] = names.get(d.get("assigned_to") or 0, "")
             d["log"] = q("SELECT l.*, u.name uname FROM followup_log l LEFT JOIN users u ON u.id=l.user_id WHERE followup_id=? ORDER BY l.id DESC", (r["id"],))
             tmpl = {"absence": "Hi %s, we missed you in your last sessions. Is everything okay?",
                     "unpaid": "Hi %s, your level payment is still pending. Can we help?",
                     "renewal": "Hi %s, congratulations on finishing your level! Ready for the next one?"}.get(r["kind"], "Hi %s,")
             d["wa"] = S.wa_link(r["phone"], tr(g.lang, tmpl) % r["name"].split()[0])
             rows.append(d)
-        return render_template("admin/followups.html", rows=rows, f=dict(status=st, kind=kind),
+        matches = []
+        if term:
+            digits = "".join(ch for ch in term if ch.isdigit())
+            if digits:
+                matches = q("SELECT id, name, phone FROM users WHERE role='student' AND (phone LIKE ? OR name LIKE ?) ORDER BY name LIMIT 8",
+                            ("%" + digits + "%", "%" + term + "%"))
+            else:
+                matches = q("SELECT id, name, phone FROM users WHERE role='student' AND name LIKE ? ORDER BY name LIMIT 8",
+                            ("%" + term + "%",))
+        return render_template("admin/followups.html", rows=rows, matches=matches, staff=staff,
+                               groups=q("SELECT id, name FROM groups WHERE status IN ('forming','active') ORDER BY name"),
+                               f=dict(status=st, kind=kind, who=who, group=grp, q=term),
                                students=q("SELECT u.id,u.name FROM users u JOIN students s ON s.user_id=u.id ORDER BY u.name"))
 
     @app.route("/admin/followups/new", methods=["POST"])
@@ -1946,6 +1991,65 @@ def register(app):
             S.open_followup(get_db(), sid, "manual", clean(request.form.get("note"), 300), g.user["id"])
             commit()
         return redirect(url_for("admin_followups"))
+
+    @app.route("/admin/followups/<int:fid>/assign", methods=["POST"])
+    @need("admin")
+    def admin_followup_assign(fid):
+        if not q("SELECT 1 FROM followups WHERE id=?", (fid,), one=True):
+            abort(404)
+        to = to_int(request.form.get("assigned_to"))
+        if to and not q("""SELECT 1 FROM users WHERE id=? AND active=1
+                           AND role IN ('owner','admin','ops','supervisor','teacher')""", (to,), one=True):
+            to = None
+        ex("UPDATE followups SET assigned_to=? WHERE id=?", (to or None, fid))
+        if to:
+            row = q("SELECT u.name FROM followups f JOIN users u ON u.id=f.student_id WHERE f.id=?", (fid,), one=True)
+            u = q("SELECT lang FROM users WHERE id=?", (to,), one=True)
+            S.send_message(get_db(), to, "followup_assigned",
+                           tr(u["lang"], "A follow-up was assigned to you: %s.") % (row["name"] if row else ""),
+                           wa=False, link="/admin/followups")
+        audit(g.user["id"], "followup_assign", "%d:%s" % (fid, to or 0))
+        commit()
+        return redirect(url_for("admin_followups", status=request.args.get("status", "open"),
+                                kind=request.args.get("kind", ""), who=request.args.get("who", "all"),
+                                group=request.args.get("group", ""), q=request.args.get("q", "")))
+
+    @app.route("/admin/followups/bulk", methods=["POST"])
+    @need("admin")
+    def admin_followups_bulk():
+        """The group actions. Nothing is sent outside the platform: a message lands in each student's bell."""
+        db = get_db()
+        grp = to_int(request.form.get("group"))
+        act = request.form.get("act")
+        back = dict(status=request.args.get("status", "open"), kind=request.args.get("kind", ""),
+                    who=request.args.get("who", "all"), group=grp or "", q=request.args.get("q", ""))
+        if not grp:
+            flash_(tr(g.lang, "Pick a group first."))
+            return redirect(url_for("admin_followups", **back))
+        ids = [x["student_id"] for x in q("SELECT student_id FROM enrollments WHERE group_id=? AND status='active'", (grp,))]
+        if act == "open":
+            kind = request.form.get("kind") if request.form.get("kind") in ("absence", "unpaid", "renewal", "placement", "manual") else "manual"
+            made = S.open_followups_for(db, ids, kind, clean(request.form.get("note"), 300), g.user["id"],
+                                        to_int(request.form.get("assigned_to")) or None)
+            commit()
+            flash_(tr(g.lang, "Follow-ups opened: %d.") % made)
+        elif act in ("log", "resolve"):
+            fids = [x["id"] for x in q("""SELECT f.id FROM followups f JOIN enrollments e ON e.student_id=f.student_id
+                                          WHERE e.group_id=? AND e.status='active' AND f.status!='resolved'""", (grp,))]
+            n = S.log_contact_for(db, fids, request.form.get("channel") if request.form.get("channel") in ("whatsapp", "call", "in_person") else "whatsapp",
+                                  clean(request.form.get("log_note"), 300), g.user["id"],
+                                  clean(request.form.get("next_action_at"), 10) or None, resolve=(act == "resolve"))
+            commit()
+            flash_(tr(g.lang, "Follow-ups updated: %d.") % n)
+        elif act == "message":
+            body = clean(request.form.get("body"), 500)
+            if body:
+                n = S.message_students_in_site(db, ids, body)
+                commit()
+                flash_(tr(g.lang, "Messages delivered inside the platform: %d.") % n)
+            else:
+                flash_(tr(g.lang, "Write the message first."))
+        return redirect(url_for("admin_followups", **back))
 
     @app.route("/admin/followups/<int:fid>/log", methods=["POST"])
     @need("admin")

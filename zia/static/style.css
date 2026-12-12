@@ -614,3 +614,11 @@ input[data-dt-show].dt-shown::-webkit-datetime-edit{color:transparent}
 input[data-dt-show].dt-shown{background-repeat:no-repeat;background-position:left 10px center}
 html[dir=rtl] input[data-dt-show].dt-shown{background-position:right 34px center}
 input.price-locked{background:#f1f2f7;color:var(--p2);cursor:not-allowed}
+
+/* the open follow-ups count beside the menu item, and the due badge on a card */
+.navcount{display:inline-block;min-width:18px;padding:1px 5px;margin-inline-start:6px;border-radius:9px;background:#c62828;color:#fff;font-size:11px;line-height:16px;text-align:center}
+.badge.b-due{background:#fde2e1;color:#a12222}
+
+/* the follow-up card rows: the pickers keep their natural width, the free-text fields take the rest */
+.fu-row select,.fu-row input[type=date]{width:auto;min-width:130px}
+.fu-row .grow{flex:1;min-width:160px}

@@ -1,12 +1,43 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><h1>{{ _('Follow-ups') }}</h1><button class="btn" data-open="newf">＋ {{ _('Add follow-up') }}</button></div>
-<form class="filters" method="get"><select name="status" data-autosubmit>{% for s,l in [('open','Open'),('contacted','Contacted'),('resolved','Resolved'),('all','All')] %}<option value="{{ s }}" {{ 'selected' if f.status==s }}>{{ _(l) }}</option>{% endfor %}</select>
-<select name="kind" data-autosubmit><option value="">{{ _('All reasons') }}</option>{% for k in ['absence','unpaid','renewal','placement','manual'] %}<option value="{{ k }}" {{ 'selected' if f.kind==k }}>{{ _(k|capitalize) }}</option>{% endfor %}</select></form>
+<form class="filters" method="get">
+<input name="q" value="{{ f.q }}" placeholder="{{ _('Search by name or phone') }}" class="grow" style="min-width:180px">
+<select name="status" data-autosubmit>{% for s,l in [('open','Still open'),('contacted','Contacted'),('resolved','Resolved'),('all','All')] %}<option value="{{ s }}" {{ 'selected' if f.status==s }}>{{ _(l) }}</option>{% endfor %}</select>
+<select name="kind" data-autosubmit><option value="">{{ _('All reasons') }}</option>{% for k in ['absence','unpaid','renewal','placement','manual'] %}<option value="{{ k }}" {{ 'selected' if f.kind==k }}>{{ _(k|capitalize) }}</option>{% endfor %}</select>
+<select name="who" data-autosubmit>{% for s,l in [('all','All'),('mine','Mine'),('none','Unassigned')] %}<option value="{{ s }}" {{ 'selected' if f.who==s }}>{{ _(l) }}</option>{% endfor %}</select>
+<select name="group" data-autosubmit><option value="">{{ _('All groups') }}</option>{% for g in groups %}<option value="{{ g.id }}" {{ 'selected' if f.group==g.id }}>{{ g.name }}</option>{% endfor %}</select>
+<button class="btn small">{{ _('Search') }}</button></form>
 <p class="muted small">{{ _('The system opens follow-ups by itself in five cases: two absences or more in the current level, a level payment still short, a finished level (renewal), a placement test waiting for a call, and any follow-up you add yourself. Contact the student, log what happened, then resolve.') }}</p>
-{% for r in rows %}<div class="card"><div class="row"><div><b><a href="{{ url_for('admin_student', sid=r.student_id) }}">{{ r.name }}</a></b> <span class="badge b-{{ r.kind }}">{{ _(r.kind|capitalize) }}</span> {{ m.badge(r.status) }}<div class="muted small">{{ r.note }}{% if r.last_contact_at %} · {{ _('Last contact') }}: {{ r.last_contact_at|dt }}{% endif %}{% if r.next_action_at %} · {{ _('Next') }}: {{ r.next_action_at|dt }}{% endif %}</div></div>
+{% if matches %}<div class="card"><div class="muted small">{{ _('Students found') }}</div>
+<div class="row gap wrap">{% for s in matches %}<form method="post" action="{{ url_for('admin_followup_new') }}" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="student_id" value="{{ s.id }}"><span>{{ s.name }}{% if s.phone %} · <bdi>{{ s.phone }}</bdi>{% endif %}</span><button class="btn small">{{ _('Open a follow-up') }}</button></form>{% endfor %}</div></div>{% endif %}
+{% if f.group %}<form method="post" action="{{ url_for('admin_followups_bulk', status=f.status, kind=f.kind, who=f.who, group=f.group, q=f.q) }}" class="card stack">{{ m.csrf_in() }}
+<h3>{{ _('Group actions') }}</h3>
+<div class="row gap wrap fu-row">
+<select name="kind">{% for k in ['manual','absence','unpaid','renewal','placement'] %}<option value="{{ k }}">{{ _(k|capitalize) }}</option>{% endfor %}</select>
+<input name="note" placeholder="{{ _('Note') }}" class="grow">
+<select name="assigned_to"><option value="">{{ _('Nobody') }}</option>{% for s in staff %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select>
+<button class="btn small" name="act" value="open">{{ _('Open a follow-up for every student in the group') }}</button>
+</div>
+<div class="row gap wrap fu-row">
+<select name="channel"><option value="whatsapp">WhatsApp</option><option value="call">{{ _('Call') }}</option><option value="in_person">{{ _('In person') }}</option></select>
+<input name="log_note" placeholder="{{ _('What happened?') }}" class="grow">
+<input type="date" name="next_action_at" title="{{ _('Next action') }}" data-dt-show="d">
+<button class="btn small" name="act" value="log">{{ _('Log a contact for the whole group') }}</button>
+<button class="btn small" name="act" value="resolve">{{ _('Resolve the group follow-ups') }}</button>
+</div>
+<div class="row gap wrap fu-row">
+<input name="body" placeholder="{{ _('Message to the whole group') }}" class="grow" maxlength="500">
+<button class="btn small" name="act" value="message">{{ _('Send to all (in-site notification)') }}</button>
+</div>
+<p class="muted small">{{ _('Nothing leaves the site: the message lands in each student bell inside the platform. WhatsApp is not connected yet.') }}</p>
+</form>{% endif %}
+{% for r in rows %}<div class="card"><div class="row"><div><b><a href="{{ url_for('admin_student', sid=r.student_id) }}">{{ r.name }}</a></b> <span class="badge b-{{ r.kind }}">{{ _(r.kind|capitalize) }}</span> <span class="badge b-{{ r.status }}">{{ _({'open':'Still open','contacted':'Contacted','resolved':'Resolved'}[r.status]) }}</span>{% if r.due %} <span class="badge b-due">{{ _('Due') }}</span>{% endif %}{% if r.phone %} <span class="muted small"><bdi>{{ r.phone }}</bdi></span>{% endif %}<div class="muted small">{{ r.note }}{% if r.last_contact_at %} · {{ _('Last contact') }}: {{ r.last_contact_at|dt }}{% endif %}{% if r.next_action_at %} · {{ _('Next') }}: {{ r.next_action_at|dt }}{% endif %} · {{ _('Assigned to') }}: {{ r.assignee or '—' }}</div></div>
 {% if r.wa %}<a class="btn small" href="{{ r.wa }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}</div>
+<form method="post" action="{{ url_for('admin_followup_assign', fid=r.id, status=f.status, kind=f.kind, who=f.who, group=f.group or '', q=f.q) }}" class="row gap fu-row">{{ m.csrf_in() }}
+<select name="assigned_to"><option value="">{{ _('Nobody') }}</option>{% for s in staff %}<option value="{{ s.id }}" {{ 'selected' if r.assigned_to==s.id }}>{{ s.name }}</option>{% endfor %}</select>
+<button class="btn small">{{ _('Assign') }}</button></form>
 {% for l in r.log %}<div class="small muted li">{{ l.at|dt }} · {{ l.channel }} · {{ l.note }}{% if l.uname %} ({{ l.uname }}){% endif %}</div>{% endfor %}
-{% if r.status!='resolved' %}<form method="post" action="{{ url_for('admin_followup_log', fid=r.id, status=f.status) }}" class="row gap wrap">{{ m.csrf_in() }}
+{% if r.status!='resolved' %}<form method="post" action="{{ url_for('admin_followup_log', fid=r.id, status=f.status) }}" class="row gap wrap fu-row">{{ m.csrf_in() }}
 <select name="channel"><option value="whatsapp">WhatsApp</option><option value="call">{{ _('Call') }}</option><option value="in_person">{{ _('In person') }}</option></select>
 <input name="note" placeholder="{{ _('What happened?') }}" class="grow"><input type="date" name="next_action_at" title="{{ _('Next action') }}" data-dt-show="d">
 <button class="btn small">{{ _('Log contact') }}</button><button class="btn small primary" name="resolve" value="1">{{ _('Log and resolve') }}</button></form>{% endif %}</div>

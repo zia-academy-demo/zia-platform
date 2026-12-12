@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 38
+SCHEMA_VERSION = 39
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -110,6 +110,7 @@ CREATE TABLE IF NOT EXISTS followups(
   kind TEXT NOT NULL CHECK(kind IN ('absence','unpaid','renewal','placement','manual')),
   status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','contacted','resolved')),
   note TEXT DEFAULT '', last_contact_at TEXT, next_action_at TEXT, created_by INTEGER REFERENCES users(id),
+  assigned_to INTEGER REFERENCES users(id), reminded_at TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now')), resolved_at TEXT);
 CREATE TABLE IF NOT EXISTS followup_log(
   id INTEGER PRIMARY KEY, followup_id INTEGER NOT NULL REFERENCES followups(id) ON DELETE CASCADE,
@@ -307,6 +308,8 @@ def init_schema(db):
         _migrate_37(db)
     if ver < 38:
         _migrate_38(db)
+    if ver < 39:
+        _migrate_39(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -326,6 +329,21 @@ CREATE INDEX IF NOT EXISTS ix_msg_student ON messages(student_id, read_at);
 CREATE INDEX IF NOT EXISTS ix_audit_user_at ON audit(user_id, at);
 CREATE INDEX IF NOT EXISTS ix_audit_at ON audit(at);
 """
+
+
+def _migrate_39(db):
+    """A follow-up gets an owner and a due reminder, and the notes the system writes stop drifting: any older
+    Arabic wording of a system note is folded back onto the one canonical text the screen translates."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(followups)")]
+    if "assigned_to" not in cols:
+        db.execute("ALTER TABLE followups ADD COLUMN assigned_to INTEGER")
+    if "reminded_at" not in cols:
+        db.execute("ALTER TABLE followups ADD COLUMN reminded_at TEXT")
+    for bad, good in (("دفع المستوى ليس مش كامل", "Level payment is not complete."),
+                      ("دفع المستوى مش كامل.", "Level payment is not complete."),
+                      ("الدفع مش كامل.", "Level payment is not complete."),
+                      ("2 غياب في المستوى الحالي.", "2 absences in the current level.")):
+        db.execute("UPDATE followups SET note=? WHERE trim(note)=?", (good, bad))
 
 
 def _create_indexes(db):
