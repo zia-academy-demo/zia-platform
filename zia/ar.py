@@ -1694,6 +1694,10 @@ Scroll the table for the rest of the columns ||| اسحب الجدول لبقي�
 Move the table left ||| حرك الجدول لليسار
 Move the table right ||| حرك الجدول لليمين
 
+Students ||| الطلبة
+Pick one student or more. Hold Ctrl to pick more than one. ||| اختار طالب واحد أو أكتر — اضغط Ctrl عشان تختار أكتر من واحد.
+The session is full, so the rest were not added. ||| الجلسة اتملت، فالباقى مضافش.
+
 """
 
 AR = {}

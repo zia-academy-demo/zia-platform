@@ -16,10 +16,12 @@
 
 {% call m.modal('newsess', _('Add a trial session')) %}
 <form method="post" action="{{ url_for('admin_trial_session_new') }}" class="stack">{{ m.csrf_in() }}
+<label>{{ _('Students') }}<select name="student_ids" multiple size="6">{% for s in students %}<option value="{{ s.id }}">{{ s.name }}{% if s.phone %} · {{ s.phone }}{% endif %}</option>{% endfor %}</select></label>
+<p class="small muted">{{ _('Pick one student or more. Hold Ctrl to pick more than one.') }}</p>
 <div class="grid2"><label>{{ _('Teacher') }}<select name="teacher_id">{% for t in teachers %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select></label>
-<label>{{ _('Offline or online') }}<select name="mode"><option value="online">{{ _('Online') }}</option><option value="offline">{{ _('Offline') }}</option></select></label></div>
+<label>{{ _('Offline or online') }}<select name="mode" data-mode-src><option value="online">{{ _('Online') }}</option><option value="offline">{{ _('Offline') }}</option></select></label></div>
 <div class="grid3"><label>{{ _('Date') }}<input type="date" name="date" required data-dt-show="d"></label><label>{{ _('Start') }}<input type="time" name="start_time" value="18:00" required data-dt-show="t"></label><label>{{ _('End') }}<input type="time" name="end_time" value="19:00" required data-dt-show="t"></label></div>
-<div class="grid2"><label>{{ _('Location') }}<select name="location"><option value="فرع المنصورة">فرع المنصورة</option></select></label><label>{{ _('Capacity') }}<input type="number" name="capacity" value="6" min="1" max="50"></label></div>
-<div class="grid2"><label>{{ _('Online link') }}<input name="online_link" maxlength="300"></label><label>{{ _('Note') }}<input name="note" maxlength="300" placeholder="{{ _('For example: trial lecture for A1 beginners') }}"></label></div>
+<div class="grid2"><label data-mode-when="offline">{{ _('Location') }}<select name="location"><option value="فرع المنصورة">فرع المنصورة</option></select></label><label>{{ _('Capacity') }}<input type="number" name="capacity" value="6" min="1" max="50"></label></div>
+<div class="grid2"><label data-mode-when="online">{{ _('Online link') }}<input name="online_link" maxlength="300"></label><label>{{ _('Note') }}<input name="note" maxlength="300" placeholder="{{ _('For example: trial lecture for A1 beginners') }}"></label></div>
 <button class="btn primary">{{ _('Save') }}</button></form>{% endcall %}
 {% endblock %}

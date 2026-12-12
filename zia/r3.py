@@ -334,7 +334,9 @@ def register_r3(app, H):
                                   WHERE r.session_id=? AND r.status='scheduled' ORDER BY u.name""", (s_["id"],))
             sessions.append(dd)
         return render_template("r3/admin_trial.html", rows=rows, sessions=sessions,
-                               teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"))
+                               teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"),
+                               students=q("""SELECT u.id, u.name, u.phone FROM users u
+                                             WHERE u.role='student' AND u.active=1 ORDER BY u.name"""))
 
     @app.route("/admin/trial/session/new", methods=["POST"])
     @need("admin", "supervisor", "ops")
@@ -354,6 +356,33 @@ def register_r3(app, H):
                 where = loc or tr(g.lang, "Offline") if mode == "offline" else tr(g.lang, "Online")
                 S.send_message(db(), t, "trial_session", "You have a free trial lecture on %s, %s–%s (%s).",
                                args=(f["date"], f["start_time"], f["end_time"], where), link="/teacher/schedule")
+            # the students picked in the form go on this session: a student with a request already
+            # waiting has that request attached, and one with none gets a request that is already set,
+            # so the session and the student's own page say the same thing.
+            picked = []
+            for raw in f.getlist("student_ids"):
+                v = to_int(raw)
+                if v and v not in picked:
+                    picked.append(v)
+            cap = max(1, to_int(f.get("capacity"), 6))
+            where = (loc or tr(g.lang, "Offline")) if mode == "offline" else tr(g.lang, "Online")
+            added = 0
+            for st in picked:
+                if added >= cap:
+                    break
+                wait = q("SELECT id FROM trial_requests WHERE student_id=? AND status='requested' ORDER BY id DESC LIMIT 1",
+                         (st,), one=True)
+                if wait:
+                    ex("UPDATE trial_requests SET session_id=?, status='scheduled', decided_at=datetime('now') WHERE id=?",
+                       (sid_, wait["id"]))
+                else:
+                    ex("""INSERT INTO trial_requests(student_id,level,when_text,slots,note,status,session_id,decided_at)
+                          VALUES(?,?,?,?,?,'scheduled',?,datetime('now'))""", (st, "", "", "[]", "", sid_))
+                added += 1
+                S.send_message(db(), st, "trial_set", "Your free trial lecture is set: %s, %s–%s (%s).",
+                               args=(f["date"], f["start_time"], f["end_time"], where), link="/student/trial")
+            if len(picked) > added:
+                flash_(tr(g.lang, "The session is full, so the rest were not added."), "err")
             audit(g.user["id"], "trial_session_created", str(sid_))
             commit()
             flash_(tr(g.lang, "Saved."))

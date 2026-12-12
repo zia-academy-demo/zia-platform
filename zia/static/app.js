@@ -523,3 +523,18 @@ document.querySelectorAll('[data-hscroll-nav]').forEach(function (nav) {
   window.addEventListener('resize', sync);
   sync();
 });
+
+// The place only means something when the session is offline, and the link only when it is online:
+// each field shows for the mode it belongs to. A hidden field still submits, so a stored place is
+// kept and comes back when the mode goes back to offline.
+document.querySelectorAll('select[data-mode-src]').forEach(function (sel) {
+  var scope = sel.closest('form') || document;
+  function sync() {
+    scope.querySelectorAll('[data-mode-when]').forEach(function (el) {
+      var want = (el.getAttribute('data-mode-when') || '').split(',');
+      el.style.display = want.indexOf(sel.value) >= 0 ? '' : 'none';
+    });
+  }
+  sel.addEventListener('change', sync);
+  sync();
+});

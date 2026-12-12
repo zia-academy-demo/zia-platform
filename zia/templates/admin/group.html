@@ -22,10 +22,10 @@
 <form method="post" action="{{ url_for('admin_group_edit', gid=g_.id) }}" class="stack">{{ m.csrf_in() }}
 <label>{{ _('Group name') }}<input name="name" value="{{ g_.name }}" required></label>
 <div class="grid2"><label>{{ _('Teacher') }}<select name="teacher_id"><option value="">—</option>{% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if t.id==g_.teacher_id }}>{{ t.name }}</option>{% endfor %}</select></label>
-<label>{{ _('Offline or online') }}<select name="mode"><option value="offline" {{ 'selected' if g_.mode=='offline' }}>{{ _('Offline') }}</option><option value="online" {{ 'selected' if g_.mode=='online' }}>{{ _('Online') }}</option></select></label></div>
+<label>{{ _('Offline or online') }}<select name="mode" data-mode-src><option value="offline" {{ 'selected' if g_.mode=='offline' }}>{{ _('Offline') }}</option><option value="online" {{ 'selected' if g_.mode=='online' }}>{{ _('Online') }}</option></select></label></div>
 <label>{{ _('Course type') }}<select name="course_type">{% for k,en,ar in course_types %}<option value="{{ k }}" {{ 'selected' if g_.course_type==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select></label>
 <div class="grid2"><label>{{ _('Capacity') }}<input type="number" name="capacity" value="{{ g_.capacity }}" min="1"></label><label>{{ _('Minimum to start') }}<input type="number" name="min_students" value="{{ g_.min_students }}" min="1"></label></div>
-<label>{{ _('Location') }}<input name="location" value="{{ g_.location }}"></label><label>{{ _('Online link') }}<input name="online_link" value="{{ g_.online_link }}"></label>
+<label data-mode-when="offline">{{ _('Location') }}<input name="location" value="{{ g_.location }}"></label><label data-mode-when="online">{{ _('Online link') }}<input name="online_link" value="{{ g_.online_link }}"></label>
 {% if not sessions|selectattr('status','equalto','held')|list %}<hr><p class="muted small">{{ _('Change the schedule (sessions will be regenerated):') }}</p>
 <label>{{ _('Days') }}</label>{{ m.dayset(g_.days) }}
 <label>{{ _('First session date') }}{{ startpicker(g_.start_date) }}</label>
