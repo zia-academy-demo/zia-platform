@@ -6,8 +6,9 @@
 {% else %}<tr><td colspan="8" class="muted">{{ _('No compensatory lectures yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
 {% call m.modal('newpr', _('Add a compensatory lecture')) %}
 <form method="post" action="{{ url_for('admin_private_new') }}" class="stack">{{ m.csrf_in() }}
-<div class="grid2"><label>{{ _('Student') }}<select name="student_id">{% for s in students %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
-<label>{{ _('Teacher') }}<select name="teacher_id">{% for t in teachers %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select></label></div>
+<label>{{ _('Students') }}<select name="student_ids" multiple size="6">{% for s in students %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
+<p class="small muted">{{ _('Pick one student or more. Hold Ctrl to pick more than one.') }}</p>
+<label>{{ _('Teacher') }}<select name="teacher_id">{% for t in teachers %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select></label>
 <div class="grid3"><label>{{ _('Date') }}<input type="date" name="date" value="{{ today }}" required data-dt-show="d"></label><label>{{ _('Start') }}<input type="time" name="start_time" value="16:00" required data-dt-show="t"></label><label>{{ _('End') }}<input type="time" name="end_time" value="17:00" required data-dt-show="t"></label></div>
 <div class="grid2"><label>{{ _('Mode') }}<select name="mode" data-mode-src><option value="offline">{{ _('Offline') }}</option><option value="online">{{ _('Online') }}</option></select></label><label data-mode-when="offline">{{ _('Location') }}<select name="location"><option value="فرع المنصورة">فرع المنصورة</option></select></label></div>
 <div class="grid2"><label>{{ _('Amount') }} (EGP)<input type="number" name="price" min="1" required></label><label>{{ _('Note') }}<input type="text" name="note" maxlength="300"></label></div>

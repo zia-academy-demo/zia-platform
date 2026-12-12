@@ -1853,26 +1853,43 @@ def register(app):
                           AND s.start_time<? AND s.end_time>?""", (t, f["date"], f["end_time"], f["start_time"]), one=True)
             if clash or clash2:
                 raise ValueError("The teacher already has a session at that time.")
-            sid = to_int(f.get("student_id"))
+            # one lecture, one row per student picked, so the count on the list is the number of
+            # students who actually have it
+            picked = []
+            for raw in f.getlist("student_ids"):
+                v = to_int(raw)
+                if v and v not in picked:
+                    picked.append(v)
+            one = to_int(f.get("student_id"))
+            if one and one not in picked:
+                picked.append(one)
+            if not picked:
+                raise ValueError("Choose a student.")
             mode = "online" if f.get("mode") == "online" else "offline"
             loc = clean(f.get("location"), 120) if mode == "offline" else ""
-            ex("INSERT INTO private_sessions(student_id,teacher_id,mode,location,date,start_time,end_time,price,paid,note) VALUES(?,?,?,?,?,?,?,?,?,?)",
-               (sid, t, mode, loc, f["date"], f["start_time"], f["end_time"],
-                max(0, to_int(f.get("price"))), 1 if f.get("paid") else 0, clean(f.get("note"), 300)))
+            price, paid = max(0, to_int(f.get("price"))), 1 if f.get("paid") else 0
+            note = clean(f.get("note"), 300)
+            for st in picked:
+                ex("INSERT INTO private_sessions(student_id,teacher_id,mode,location,date,start_time,end_time,price,paid,note) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                   (st, t, mode, loc, f["date"], f["start_time"], f["end_time"], price, paid, note))
             commit()
-            # the instructor and the student both get the session, with its place, the moment it is recorded
+            # the instructor gets the lecture once with everyone on it, and each student gets his own
             db_ = get_db()
-            srow = q("SELECT name FROM users WHERE id=?", (sid,), one=True)
+            names = []
+            for st in picked:
+                row = q("SELECT name FROM users WHERE id=?", (st,), one=True)
+                names.append(row["name"] if row else "")
             trow = q("SELECT name FROM users WHERE id=?", (t,), one=True)
             where = loc or tr(g.lang, "Offline") if mode == "offline" else tr(g.lang, "Online")
             S.send_message(db_, t, "compensatory",
                            "Compensatory lecture with %s on %s, %s–%s (%s). It counts in your lectures.",
-                           args=(srow["name"] if srow else "", f["date"], f["start_time"], f["end_time"], where),
+                           args=("، ".join(n for n in names if n), f["date"], f["start_time"], f["end_time"], where),
                            link="/teacher/schedule")
-            S.send_message(db_, sid, "compensatory",
-                           "Your compensatory lecture is set: %s, %s–%s (%s) with %s.",
-                           args=(f["date"], f["start_time"], f["end_time"], where, trow["name"] if trow else ""),
-                           link="/student/schedule")
+            for st in picked:
+                S.send_message(db_, st, "compensatory",
+                               "Your compensatory lecture is set: %s, %s–%s (%s) with %s.",
+                               args=(f["date"], f["start_time"], f["end_time"], where, trow["name"] if trow else ""),
+                               link="/student/schedule")
             commit()
             flash_(tr(g.lang, "Compensatory lecture added."))
         except ValueError as e:
