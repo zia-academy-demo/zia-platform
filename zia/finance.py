@@ -6,9 +6,9 @@ from flask import abort, g, redirect, render_template, request, url_for
 from . import services as S
 from .db import audit, ex, get_db, get_setting, q, set_setting
 
-METHODS = ("cash", "instapay", "wallet")
-EXPENSE_METHODS = ("cash", "instapay", "wallet", "transfer", "card")
-METHOD_AR = {"cash": "كاش", "instapay": "إنستاباي", "wallet": "محفظة", "transfer": "تحويل", "card": "فيزا/كارت", "visa": "فيزا"}
+METHODS = ("cash", "bank", "wallet")
+EXPENSE_METHODS = ("cash", "bank", "wallet", "transfer", "card")
+METHOD_AR = {"cash": "كاش", "bank": "حساب بنكى", "wallet": "محفظة", "transfer": "تحويل", "card": "فيزا/كارت", "visa": "فيزا"}
 CATEGORIES = ["إيجار", "مرتبات", "كهربا ومياه", "إنترنت", "صيانة", "دعاية وإعلانات", "مستلزمات", "مواصلات", "مصاريف بنكية", "أخرى"]
 
 
@@ -93,7 +93,7 @@ def to_int_setting(db, key, default=0):
         return default
 
 
-ACCOUNTS = (("cash", "Cash"), ("instapay", "Bank / InstaPay"), ("wallet", "Wallet"), ("card", "Card"))
+ACCOUNTS = (("cash", "Cash"), ("bank", "Bank account"), ("wallet", "Wallet"), ("card", "Card"))
 
 
 def account_balances(db, day=None):

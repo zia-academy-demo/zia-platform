@@ -1793,7 +1793,7 @@ def register(app):
             if not sid:
                 raise ValueError("Choose the student.")
             S.refund(get_db(), sid, eid, to_int(f.get("amount")), f.get("kind", "cash"),
-                     f.get("method") if f.get("method") in ("cash", "instapay", "wallet") else "cash",
+                     f.get("method") if f.get("method") in ("cash", "bank", "wallet") else "cash",
                      clean(f.get("reason"), 200), g.user["id"], f.get("date") or None)
             commit()
             flash_(tr(g.lang, "The refund is recorded."))
@@ -2245,7 +2245,7 @@ def register(app):
             return redirect(url_for("admin_placement"))
         credited = 1 if f.get("credit") == "1" else 0
         pid = S.add_payment(get_db(), uid, None, amount,
-                            f.get("method") if f.get("method") in ("cash", "instapay", "wallet") else "cash",
+                            f.get("method") if f.get("method") in ("cash", "bank", "wallet") else "cash",
                             "approved", clean(f.get("reference"), 80), "", g.user["id"], f.get("paid_at") or None,
                             "placement fee", receipt_no=clean(f.get("receipt_no"), 40), channel="placement")
         q("UPDATE payments SET credit_package=? WHERE id=?", (credited, pid))

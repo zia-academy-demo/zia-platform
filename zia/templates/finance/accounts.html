@@ -9,7 +9,7 @@
 <div class="card"><h3>{{ _('Move money between the accounts') }}</h3>
 <form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="transfer">
 <div class="grid2"><label>{{ _('From') }}<select name="from_acct">{% for key, label in accounts %}<option value="{{ key }}">{{ _(label) }}</option>{% endfor %}</select></label>
-<label>{{ _('To') }}<select name="to_acct">{% for key, label in accounts %}<option value="{{ key }}" {{ 'selected' if key=='instapay' }}>{{ _(label) }}</option>{% endfor %}</select></label></div>
+<label>{{ _('To') }}<select name="to_acct">{% for key, label in accounts %}<option value="{{ key }}" {{ 'selected' if key=='bank' }}>{{ _(label) }}</option>{% endfor %}</select></label></div>
 <div class="grid2"><label>{{ _('Amount') }} (EGP)<input type="number" name="amount" min="1" required></label>
 <label>{{ _('Date') }}<input type="date" name="date" value="{{ today }}" data-dt-show="d"></label></div>
 <label>{{ _('Note') }}<input name="note" maxlength="200"></label>

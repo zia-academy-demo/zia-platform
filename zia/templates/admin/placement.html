@@ -6,7 +6,7 @@
 <form method="post" action="{{ url_for('placement_fee') }}" class="row gap" style="flex-wrap:wrap">{{ m.csrf_in() }}
 <label>{{ _('Student') }}<select name="uid" required>{% for s in students %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
 <label>{{ _('Amount') }}<input name="amount" type="number" min="1" value="{{ fee or '' }}" style="max-width:110px"></label>
-<label>{{ _('Method') }}<select name="method"><option value="cash">{{ _('Cash') }}</option><option value="instapay">InstaPay</option><option value="wallet">{{ _('Wallet') }}</option></select></label>
+<label>{{ _('Method') }}<select name="method"><option value="cash">{{ _('Cash') }}</option><option value="bank">{{ _('Bank account') }}</option><option value="wallet">{{ _('Wallet') }}</option></select></label>
 <label>{{ _('Receipt number') }}<input name="receipt_no" maxlength="40" dir="ltr" style="max-width:120px"></label>
 <label>{{ _('Date') }}<input type="date" name="paid_at" value="{{ today }}" data-dt-show="d"></label>
 <label class="row gap"><input type="checkbox" name="credit" value="1" {{ 'checked' if credit_default=='1' }}> {{ _('Credited against the subscription') }}</label>

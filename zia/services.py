@@ -12,7 +12,7 @@ from .db import q, ex, get_setting, audit
 from .i18n import tr
 
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-METHODS = ["cash", "instapay", "wallet"]
+METHODS = ["cash", "bank", "wallet"]
 LEVELS = len(C.LEVELS)
 LECTURES = 10
 WEEKS = 5

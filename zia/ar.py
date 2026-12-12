@@ -1742,6 +1742,8 @@ Reason: opened by hand. ||| السبب: متابعة مفتوحة بإيدك.
 A follow-up was assigned to you: %s. ||| اتسندتلك متابعة: %s.
 Still open ||| لسه مفتوحة
 Amount paid ||| دفع كام
+Bank account ||| حساب بنكى
+Pick 3 time slots. ||| اختار 3 مواعيد.
 """
 
 AR = {}

@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 40
+SCHEMA_VERSION = 41
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS installments(
 CREATE TABLE IF NOT EXISTS payments(
   id INTEGER PRIMARY KEY, enrollment_id INTEGER REFERENCES enrollments(id) ON DELETE SET NULL,
   student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, amount INTEGER NOT NULL,
-  method TEXT NOT NULL CHECK(method IN ('cash','instapay','wallet')),
+  method TEXT NOT NULL CHECK(method IN ('cash','wallet','bank')),
   status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')),
   reference TEXT DEFAULT '', proof_file TEXT DEFAULT '', note TEXT DEFAULT '', paid_at TEXT NOT NULL,
   reviewed_by INTEGER REFERENCES users(id), created_at TEXT NOT NULL DEFAULT (datetime('now')));
@@ -313,6 +313,8 @@ def init_schema(db):
         _migrate_39(db)
     if ver < 40:
         _migrate_40(db)
+    if ver < 41:
+        _migrate_41(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -357,6 +359,39 @@ def _migrate_40(db):
                      ("fee_at", "TEXT"), ("fee_by", "INTEGER")):
         if col not in cols:
             db.execute("ALTER TABLE intro_requests ADD COLUMN %s %s" % (col, ddl))
+
+
+def _migrate_41(db):
+    """The money moves in three ways and no more: cash, wallet, or a bank account. InstaPay was a fourth name for a
+    bank transfer, so every row that says instapay becomes bank and the payments CHECK is rebuilt around the three.
+    No amount, date or student changes; only the name of the method."""
+    sql = db.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='payments'").fetchone()[0]
+    if "instapay" in sql:
+        db.commit()
+        db.execute("PRAGMA foreign_keys=OFF")
+        new = sql.replace('CREATE TABLE "payments"', "CREATE TABLE payments_new", 1)
+        if new == sql:
+            new = sql.replace("CREATE TABLE payments", "CREATE TABLE payments_new", 1)
+        new = new.replace("CHECK(method IN ('cash','instapay','wallet'))", "CHECK(method IN ('cash','wallet','bank'))")
+        db.executescript(new + ";")
+        names = [r[1] for r in db.execute("PRAGMA table_info(payments)")]
+        cols_now = ", ".join('"%s"' % c for c in names)
+        pick = []
+        for c in names:
+            if c == "method":
+                pick.append("CASE WHEN method='instapay' THEN 'bank' ELSE method END")
+            else:
+                pick.append('"%s"' % c)
+        db.execute("INSERT INTO payments_new (%s) SELECT %s FROM payments" % (cols_now, ", ".join(pick)))
+        db.execute("DROP TABLE payments")
+        db.execute("ALTER TABLE payments_new RENAME TO payments")
+        db.commit()
+        db.execute("PRAGMA foreign_keys=ON")
+    for table in ("expenses", "refunds", "transfers"):
+        cols = [r[1] for r in db.execute("PRAGMA table_info(%s)" % table)]
+        for col in ("method", "from_acct", "to_acct"):
+            if col in cols:
+                db.execute("UPDATE %s SET %s='bank' WHERE %s='instapay'" % (table, col, col))
 
 
 def _create_indexes(db):

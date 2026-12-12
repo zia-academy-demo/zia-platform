@@ -7,7 +7,7 @@
 <label>{{ _('The student') }}<select name="sid" required><option value="">{{ _('Choose the student') }}</option>{% for s in students %}<option value="{{ s.id }}" {{ 'selected' if sid==s.id }}>{{ s.name }} · {{ s.phone }}</option>{% endfor %}</select></label>
 <label>{{ _('Amount') }}<input name="amount" type="number" min="1" style="max-width:110px"></label>
 <label>{{ _('Cash back or credit') }}<select name="kind"><option value="cash">{{ _('Cash back') }}</option><option value="credit">{{ _('Keep it as credit') }}</option></select></label>
-<label>{{ _('Method') }}<select name="method"><option value="cash">{{ _('Cash') }}</option><option value="instapay">InstaPay</option><option value="wallet">{{ _('Wallet') }}</option></select></label>
+<label>{{ _('Method') }}<select name="method"><option value="cash">{{ _('Cash') }}</option><option value="bank">{{ _('Bank account') }}</option><option value="wallet">{{ _('Wallet') }}</option></select></label>
 <label>{{ _('The reason') }}<input name="reason" maxlength="200"></label>
 <label>{{ _('Date') }}<input type="date" name="date" data-dt-show="d" value="{{ today }}"></label>
 <button class="btn">{{ _('Record the refund') }}</button></form></div>

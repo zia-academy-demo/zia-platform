@@ -235,19 +235,18 @@ def register_r3(app, H):
         d_ = db()
         req = q("SELECT r.*, t.name tname FROM intro_requests r LEFT JOIN users t ON t.id=r.instructor_id WHERE r.student_id=? ORDER BY r.id DESC LIMIT 1", (g.user["id"],), one=True)
         if request.method == "POST" and not req:
-            slots, days_seen = [], set()
+            slots = []
             for i in (1, 2, 3):
                 dd, tt = request.form.get("d%d" % i, ""), request.form.get("t%d" % i, "")
                 try:
                     dt = datetime.strptime(dd + " " + tt, "%Y-%m-%d %H:%M")
                 except ValueError:
                     break
-                if dt.date() <= S.today() or dd in days_seen:
+                if dt.date() <= S.today():
                     break
-                days_seen.add(dd)
                 slots.append(dd + " " + tt)
             if len(slots) != 3:
-                flash_(tr(g.lang, "Pick 3 time slots on 3 different days."), "err")
+                flash_(tr(g.lang, "Pick 3 time slots."), "err")
                 return redirect(url_for("student_meeting"))
             ex("INSERT INTO intro_requests(student_id,slots) VALUES(?,?)", (g.user["id"], json.dumps(slots)), db=d_)
             S.notify_staff(d_, "meeting_request", "%s asked for a one-to-one meeting. Choose a slot and an instructor.", args=(g.user["name"],),
@@ -281,7 +280,7 @@ def register_r3(app, H):
             if req and req["status"] in ("requested", "scheduled"):
                 flash_(tr(g.lang, "You already have a free trial lecture request."), "err")
                 return redirect(url_for("student_trial"))
-            slots, days_seen = [], set()
+            slots = []
             for i in (1, 2, 3):
                 dd, tt = request.form.get("d%d" % i, ""), request.form.get("t%d" % i, "")
                 if not dd or not tt:
@@ -290,13 +289,12 @@ def register_r3(app, H):
                     dt = datetime.strptime(dd + " " + tt, "%Y-%m-%d %H:%M")
                 except ValueError:
                     continue
-                if dt.date() <= S.today() or dd in days_seen:
+                if dt.date() <= S.today():
                     continue
-                days_seen.add(dd)
                 slots.append(dd + " " + tt)
             when_text = clean(request.form.get("when_text"), 200)
             if len(slots) != 3:
-                flash_(tr(g.lang, "Pick 3 time slots on 3 different days."), "err")
+                flash_(tr(g.lang, "Pick 3 time slots."), "err")
                 return redirect(url_for("student_trial"))
             ex("INSERT INTO trial_requests(student_id,level,when_text,slots,note) VALUES(?,?,?,?,?)",
                (g.user["id"], clean(request.form.get("level"), 40), when_text, json.dumps(slots),
@@ -531,7 +529,7 @@ def register_r3(app, H):
         if g.user["role"] in ("owner", "admin", "ops") and not r["free"]:
             fee = to_int(request.form.get("fee"))
             if fee > 0 and not r["fee"]:      # the fee is recorded once; saving the form again cannot charge twice
-                method = request.form.get("fee_method") if request.form.get("fee_method") in ("cash", "instapay", "wallet") else "cash"
+                method = request.form.get("fee_method") if request.form.get("fee_method") in ("cash", "bank", "wallet") else "cash"
                 ex("INSERT INTO payments(student_id,enrollment_id,amount,method,status,note,paid_at,reviewed_by,channel)"
                    " VALUES(?,NULL,?,?,'approved',?,?,?,'meeting')",
                    (r["student_id"], fee, method, "Intro meeting fee", S.today().isoformat(), g.user["id"]))
