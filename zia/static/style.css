@@ -74,8 +74,8 @@ h1{font-weight:800;color:var(--p2)}
 .stat{border-top:3px solid var(--gold)}
 /* public site */
 .pub-top{position:sticky;top:0;z-index:40;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.pub-top .in{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 18px}
-.pub-top nav{display:flex;flex-wrap:nowrap;gap:2px;margin-inline-start:0;min-width:0;overflow-x:auto;scrollbar-width:none}.pub-top nav::-webkit-scrollbar{display:none}.pub-top nav a{padding:8px clamp(4px,.5vw,9px);border-radius:99px;color:var(--tx);font-weight:600;font-size:clamp(14px,1.01vw,14.5px);white-space:nowrap}.pub-top nav a:hover{background:var(--soft);text-decoration:none}
+.pub-top .in{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 18px;position:relative}
+.pub-top nav{display:flex;flex-wrap:nowrap;gap:2px;margin-inline-start:0;min-width:0;overflow-x:auto;scrollbar-width:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.pub-top nav::-webkit-scrollbar{display:none}.pub-top nav a{padding:8px clamp(4px,.45vw,6px);border-radius:99px;color:var(--tx);font-weight:600;font-size:clamp(14px,1.01vw,14.5px);white-space:nowrap}.pub-top nav a:hover{background:var(--soft);text-decoration:none}
 .pub-wrap{min-height:60vh}
 .pub-foot{background:var(--p2);color:#f6dbe5;margin-top:0}.pub-foot .in{max-width:1180px;margin:0 auto;padding:30px 18px;display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:center}
 .pub-foot a{color:#fff;text-decoration:underline}
@@ -267,18 +267,20 @@ section[id]{scroll-margin-top:84px}
 .pub-top a.lang{display:inline-flex;align-items:center;min-height:40px}
 /* Header placement is fixed physically in both languages: language, sign in and register at the far left in that order,
    the logo at the far right. Only the order values flip, so the two directions are not mirror images of each other. */
-.pub-top .h-auth{order:1;display:flex;align-items:center;gap:6px;direction:ltr}
+.pub-top .h-auth{order:1;display:flex;align-items:center;gap:5px;direction:ltr}
 .pub-top nav{order:2}
 .pub-top .pubmenu{order:2}
-.pub-top .grow{order:3}
 .pub-top .h-logo{order:4;display:flex;align-items:center}
+.pub-top .h-auth .btn{padding-left:13px;padding-right:13px}
 [dir=rtl] .pub-top .h-logo{order:1}
 [dir=rtl] .pub-top nav{order:2}
 [dir=rtl] .pub-top .pubmenu{order:2}
-[dir=rtl] .pub-top .grow{order:3}
 [dir=rtl] .pub-top .h-auth{order:4}
 /* Below this width the nine links no longer fit on one row, so they move into the menu button the phone layout already uses. */
 /* Narrower desktop windows: the links close ranks instead of shrinking, so they stay on one row down to the menu breakpoint. */
+/* Below the width where a row-centred link group would touch the account controls, the links take the middle of the space
+   between the two ends instead: same row, same order, no overlap. */
+@media (max-width:1439px){.pub-top nav{position:static;left:auto;top:auto;transform:none;margin-inline:auto}}
 @media (max-width:1299px){.pub-top nav{gap:0}}
 @media (max-width:1239px){.pub-top nav{display:none}.pub-top .pubmenu{display:block}}
 .pub-foot a[href^=tel]{display:inline-block;padding:8px 0}
