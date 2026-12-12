@@ -370,3 +370,22 @@ document.addEventListener('change', function (e) {
     });
   });
 })();
+
+/* empty date and month fields: show a hint in the interface language instead of the
+   browser's own placeholder (the CSS draws it; this only keeps the class in step) */
+(function () {
+  function sync(el) { el.classList.toggle('dt-empty', !el.value && document.activeElement !== el); }
+  function wire(el) {
+    if (el.dataset.dtHint) return;
+    el.dataset.dtHint = '1';
+    ['input', 'change', 'focus', 'blur'].forEach(function (ev) {
+      el.addEventListener(ev, function () { setTimeout(function () { sync(el); }, 0); });
+    });
+    sync(el);
+  }
+  function init() {
+    Array.prototype.forEach.call(document.querySelectorAll('input[type=date],input[type=month]'), wire);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
