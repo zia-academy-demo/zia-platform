@@ -2995,12 +2995,49 @@ def register(app):
             d = start + timedelta(days=i)
             items = [dict(kind="group", title=r["gname"], start=r["start_time"], end=r["end_time"], mode=r["mode"], gid=r["group_id"]) for r in
                      q("""SELECT s.*, g.name gname, g.mode FROM sessions s JOIN groups g ON g.id=s.group_id WHERE g.teacher_id=? AND s.date=? AND s.status!='cancelled' AND s.on_hold=0""", (g.user["id"], d.isoformat()))]
-            items += [dict(kind="trial", title=r["note"] or "", start=r["start_time"], end=r["end_time"], mode=r["mode"], location=r["location"]) for r in
+            items += [dict(kind="trial", oid=r["id"], link=r["online_link"] or "", title=r["note"] or "", start=r["start_time"], end=r["end_time"], mode=r["mode"], location=r["location"]) for r in
                       q("SELECT * FROM trial_sessions WHERE teacher_id=? AND date=? AND status='scheduled'", (g.user["id"], d.isoformat()))]
-            items += [dict(kind="private", title=r["sname"], start=r["start_time"], end=r["end_time"], mode=r["mode"], location=r["location"]) for r in
+            items += [dict(kind="private", oid=r["id"], link=(r["location"] or "") if r["mode"] == "online" else "", title=r["sname"], start=r["start_time"], end=r["end_time"], mode=r["mode"], location=r["location"]) for r in
                       q("""SELECT p.*, u.name sname FROM private_sessions p JOIN users u ON u.id=p.student_id WHERE p.teacher_id=? AND p.date=? AND p.status='scheduled'""", (g.user["id"], d.isoformat()))]
             days.append((d, sorted(items, key=lambda x: x["start"])))
         return render_template("teacher/schedule.html", days=days, off=off)
+
+    @app.route("/teacher/link/<kind>/<int:oid>", methods=["POST"])
+    @need("teacher", "admin")
+    def teacher_set_link(kind, oid):
+        """The instructor gives the class, so the instructor puts the link on it. Saving it tells the students."""
+        link = clean(request.form.get("link"), 300)
+        if link and not link.startswith(("http://", "https://")):
+            flash_(tr(g.lang, "Paste the link starting with http."), "err")
+            return redirect(url_for("teacher_schedule"))
+        db_ = get_db()
+        note = (" " + tr(g.lang, "Join here:") + " " + link) if link else ""
+        if kind == "trial":
+            s_ = q("SELECT * FROM trial_sessions WHERE id=? AND teacher_id=?", (oid, g.user["id"]), one=True)
+            if not s_ or s_["mode"] != "online":
+                abort(404)
+            ex("UPDATE trial_sessions SET online_link=? WHERE id=?", (link, oid))
+            for r in q("SELECT student_id FROM trial_requests WHERE session_id=? AND status='scheduled'", (oid,)):
+                S.send_message(db_, r["student_id"], "trial_link",
+                               "Your free trial lecture is set: %s, %s–%s (%s).%s",
+                               args=(s_["date"], s_["start_time"], s_["end_time"], tr(g.lang, "Online"), note),
+                               link="/student/trial")
+        elif kind == "private":
+            p_ = q("SELECT * FROM private_sessions WHERE id=? AND teacher_id=?", (oid, g.user["id"]), one=True)
+            if not p_ or p_["mode"] != "online":
+                abort(404)
+            ex("UPDATE private_sessions SET location=? WHERE id=?", (link, oid))
+            if link:
+                S.send_message(db_, p_["student_id"], "compensatory",
+                               "Your compensatory lecture is set: %s, %s–%s (%s).%s",
+                               args=(p_["date"], p_["start_time"], p_["end_time"], tr(g.lang, "Online"), note),
+                               link="/student/schedule")
+        else:
+            abort(404)
+        commit()
+        audit(g.user["id"], "session_link_set", "%s %s" % (kind, oid))
+        flash_(tr(g.lang, "Saved."))
+        return redirect(url_for("teacher_schedule"))
 
     @app.route("/teacher/materials")
     @need("teacher")

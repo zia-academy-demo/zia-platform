@@ -1706,6 +1706,11 @@ The link was sent to the students on this session. ||| اللينك اتبعت �
 Your free trial lecture is set: %s, %s–%s (%s). ||| محاضرتك التجريبية المجانية اتحددت: %s الساعة %s–%s (%s).
 Your free trial lecture is set: %s, %s–%s (%s).%s ||| محاضرتك التجريبية المجانية اتحددت: %s الساعة %s–%s (%s).%s
 
+Your compensatory lecture is set: %s, %s–%s (%s).%s ||| محاضرتك التعويضية اتحددت: %s الساعة %s–%s (%s).%s
+Paste the link ||| الصق اللينك
+Save the link ||| احفظ اللينك
+Paste the link starting with http. ||| الصق اللينك يبدأ بـ http.
+
 """
 
 AR = {}

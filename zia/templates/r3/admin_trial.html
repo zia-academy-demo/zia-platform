@@ -22,6 +22,6 @@
 <label>{{ _('Offline or online') }}<select name="mode" data-mode-src><option value="online">{{ _('Online') }}</option><option value="offline">{{ _('Offline') }}</option></select></label></div>
 <div class="grid3"><label>{{ _('Date') }}<input type="date" name="date" required data-dt-show="d"></label><label>{{ _('Start') }}<input type="time" name="start_time" value="18:00" required data-dt-show="t"></label><label>{{ _('End') }}<input type="time" name="end_time" value="19:00" required data-dt-show="t"></label></div>
 <div class="grid2"><label data-mode-when="offline">{{ _('Location') }}<select name="location"><option value="فرع المنصورة">فرع المنصورة</option></select></label><label>{{ _('Capacity') }}<input type="number" name="capacity" value="6" min="1" max="50"></label></div>
-<div class="grid2"><label data-mode-when="online">{{ _('Online link') }}<input name="online_link" maxlength="300"></label><label>{{ _('Note') }}<input name="note" maxlength="300" placeholder="{{ _('For example: trial lecture for A1 beginners') }}"></label></div>
+<label>{{ _('Note') }}<input name="note" maxlength="300" placeholder="{{ _('For example: trial lecture for A1 beginners') }}"></label>
 <button class="btn primary">{{ _('Save') }}</button></form>{% endcall %}
 {% endblock %}
