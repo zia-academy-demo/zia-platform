@@ -1320,7 +1320,7 @@ def register(app):
                                refunds=q("""SELECT r.*, u.name uname FROM refunds r LEFT JOIN users u ON u.id=r.by_user
                                             WHERE r.student_id=? ORDER BY r.id DESC""", (sid,)),
                                credit=S.credit_balance(get_db(), sid),
-                               can_note=True, is_admin=True, next_url=request.path, stage_tags=C.STAGE_TAGS,
+                               can_note=False, is_admin=True, next_url=request.path, stage_tags=C.STAGE_TAGS,
                                offers=q("SELECT * FROM offers WHERE active=1 ORDER BY label"),
                                booking=bk, repeats=repeats,
                                booking_seq=[int(x) for x in (bk["level_sequence"] or "").split(",") if x.isdigit()] if bk else [],
@@ -2348,7 +2348,7 @@ def register(app):
         prepare_record(sid)
         notes, o2o = record_for(sid, "teacher")
         return render_template("teacher/student.html", u=u, notes=notes, o2o=o2o, groups=groups_with_attendance(sid),
-                               can_note=True, is_admin=False, next_url=request.path)
+                               can_note=False, is_admin=False, next_url=request.path)
 
     @app.route("/management/students")
     @need("management")
@@ -2372,7 +2372,7 @@ def register(app):
                                can_note=True, is_admin=True, next_url=request.path)
 
     @app.route("/students/<int:sid>/note", methods=["POST"])
-    @need("teacher", "admin", "management")
+    @need("teacher")
     def student_note_add(sid):
         role = g.user["role"]
         if not student_profile(sid):
