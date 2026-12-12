@@ -4,7 +4,7 @@
 {% if req and req.status == 'scheduled' %}
 <div class="card">
   <div class="row"><b>{{ _('Free trial lecture') }}</b><span class="grow"></span><span class="badge b-active">{{ _('Booked') }}</span></div>
-  <p><b><span class="en">{{ req.sdate }} · {{ req.sstart }}–{{ req.send_ }}</span></b></p>
+  <p><b><span class="en">{{ req.sdate|d }} · {{ req.sstart }}–{{ req.send_ }}</span></b></p>
   <p class="muted">{{ req.tname or '' }} · {{ _('Online') if req.smode=='online' else (req.slocation or _('Offline')) }}</p>
   {% if req.smode == 'online' and req.slink %}<p><a class="btn" href="{{ req.slink }}" target="_blank" rel="noopener">{{ _('Join') }}</a></p>{% endif %}
   <p class="muted small">{{ _('You can bring a friend, or come on your own.') }}</p>

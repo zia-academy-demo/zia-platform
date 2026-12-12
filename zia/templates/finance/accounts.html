@@ -24,15 +24,15 @@
 <label>{{ _('Difference') }}<input value="{{ (closed.counted - closed.expected) if closed else 0 }}" disabled></label></div>
 <label>{{ _('Note') }}<input name="note" maxlength="200" value="{{ closed.note if closed else '' }}"></label>
 <button class="btn primary">{{ _('Close the day') }}</button></form>
-{% if closed %}<p class="small">{{ _('Closed by') }} {{ who(closed.by_user) }} · {{ closed.created_at }}</p>{% endif %}</div>
+{% if closed %}<p class="small">{{ _('Closed by') }} {{ who(closed.by_user) }} · {{ closed.created_at|dt }}</p>{% endif %}</div>
 </div>
 
 <div class="card"><h3>{{ _('Recent closes') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('The day') }}</th><th>{{ _('The drawer should hold') }}</th><th>{{ _('Counted') }}</th><th>{{ _('Difference') }}</th><th>{{ _('Closed by') }}</th><th>{{ _('Note') }}</th></tr></thead><tbody>
-{% for c in closes %}<tr><td class="en">{{ c.date }}</td><td>{{ money(c.expected) }}</td><td>{{ money(c.counted) }}</td>
+{% for c in closes %}<tr><td class="en">{{ c.date|d }}</td><td>{{ money(c.expected) }}</td><td>{{ money(c.counted) }}</td>
 <td>{% set d = c.counted - c.expected %}{% if d == 0 %}<span class="badge b-active">0</span>{% else %}<b style="color:#a8321e">{{ money(d) }}</b>{% endif %}</td>
 <td>{{ who(c.by_user) }}</td><td class="small">{{ c.note or '—' }}</td></tr>{% else %}<tr><td colspan="6" class="muted">{{ _('Nothing closed yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
 
 <div class="card"><h3>{{ _('Money moved between the accounts') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Date') }}</th><th>{{ _('From') }}</th><th>{{ _('To') }}</th><th>{{ _('Amount') }}</th><th>{{ _('By') }}</th><th>{{ _('Note') }}</th></tr></thead><tbody>
-{% for t in transfers %}<tr><td class="en">{{ t.date }}</td><td>{{ method_ar(t.from_acct) }}</td><td>{{ method_ar(t.to_acct) }}</td><td>{{ money(t.amount) }}</td><td>{{ who(t.by_user) }}</td><td class="small">{{ t.note or '—' }}</td></tr>
+{% for t in transfers %}<tr><td class="en">{{ t.date|d }}</td><td>{{ method_ar(t.from_acct) }}</td><td>{{ method_ar(t.to_acct) }}</td><td>{{ money(t.amount) }}</td><td>{{ who(t.by_user) }}</td><td class="small">{{ t.note or '—' }}</td></tr>
 {% else %}<tr><td colspan="6" class="muted">{{ _('Nothing moved yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
 {% endblock %}

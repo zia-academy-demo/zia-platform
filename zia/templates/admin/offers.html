@@ -47,7 +47,7 @@
 <button class="btn">{{ _('Save') }}</button></form>
 
 <h3>{{ _('The change history') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('When') }}</th><th>{{ _('Who') }}</th><th>{{ _('What') }}</th></tr></thead><tbody>
-{% for h in hist %}<tr><td class="en small">{{ h.created_at }}</td><td>{{ who(h.created_by) }}</td><td class="small">{% if h.key.startswith('level:') %}{{ _('Level') }} {{ h.key.split(':')[1] }}{% else %}{{ pname(h.key, h.key) }}{% endif %} · {{ money(h.amount) }} EGP · {{ h.effective_from }}</td></tr>
+{% for h in hist %}<tr><td class="en small">{{ h.created_at|dt }}</td><td>{{ who(h.created_by) }}</td><td class="small">{% if h.key.startswith('level:') %}{{ _('Level') }} {{ h.key.split(':')[1] }}{% else %}{{ pname(h.key, h.key) }}{% endif %} · {{ money(h.amount) }} EGP · {{ h.effective_from }}</td></tr>
 {% else %}<tr><td colspan="3" class="muted">—</td></tr>{% endfor %}</tbody></table></div>
 </div>
 {% endblock %}

@@ -9,6 +9,6 @@
 <label>{{ _('Next action') }}<input type="date" name="next_action_at" value="{{ lead.next_action_at or today }}"></label>
 <label>{{ _('Note') }}<textarea name="note" rows="2" maxlength="200"></textarea></label>
 <button class="btn primary">{{ _('Save') }}</button></form>
-<p class="muted small">{{ _('The journey') }}: ليد ← تحديد المستوى ← Visitor ← waiting ← مسجل</p></div>
+<p class="muted small">{{ _('The journey') }}: {{ _('lead') }} ← {{ _('Placement') }} ← Visitor ← waiting ← {{ _('Registered') }}</p></div>
 <div class="card"><h3>{{ _('What happened') }}</h3>{% for e in events %}<div class="li"><b>{{ stage_ar.get(e.stage, e.stage) }}</b> <small class="muted">{{ e.at }}{% if e.byname %} · {{ e.byname }}{% endif %}</small>{% if e.note %}<div class="small">{{ e.note }}</div>{% endif %}</div>{% else %}<p class="muted">—</p>{% endfor %}</div></div>
 {% endblock %}

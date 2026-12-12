@@ -209,11 +209,14 @@ def register(app):
         return "1 level" if n == 1 else "%d levels" % n
 
     @app.template_filter("dt")
-    def _dt(value, fmt="%Y-%m-%d %H:%M"):
-        """Stored times are UTC; the office reads them in Cairo."""
+    def _dt(value, fmt=None):
+        """Stored times are UTC; the office reads them in Cairo. With no format the day/month order
+        follows the interface language: day first in Arabic, month first in English."""
         s = str(value or "").strip()
         if not s:
             return ""
+        if fmt is None:
+            fmt = "%d/%m/%Y %H:%M" if g.get("lang", "ar") == "ar" else "%m/%d/%Y %H:%M"
         try:
             d = datetime.fromisoformat(s)
         except ValueError:
@@ -221,6 +224,11 @@ def register(app):
         if d.tzinfo is None:
             d = d.replace(tzinfo=timezone.utc)
         return d.astimezone(cairo_tz).strftime(fmt)
+
+    @app.template_filter("d")
+    def _d(value):
+        """The date alone, in the interface language's day/month order."""
+        return _dt(value, "%d/%m/%Y" if g.get("lang", "ar") == "ar" else "%m/%d/%Y")
 
     @app.context_processor
     def inject():
@@ -819,6 +827,24 @@ def register(app):
             abort(403)
         return send_from_directory(app.config["UPLOAD_DIR"], p["proof_file"])
 
+    def follow_note(note, lang):
+        """The notes the system writes itself follow the interface language; a note a person typed stays as typed."""
+        n = (note or "").strip()
+        if lang != "ar" or not n:
+            return note
+        fixed = {"Level payment is not complete.": "دفع المستوى لسه مش كامل.",
+                 "Placement test done. Book the instructor chat.": "اختبار تحديد المستوى خلص. احجز المحادثة مع المدرس.",
+                 "Placement test done. Book the instructor chat on Zoom.": "اختبار تحديد المستوى خلص. احجز المحادثة مع المدرس على زوم."}
+        if n in fixed:
+            return fixed[n]
+        m = re.match(r"^(\d+) absences in the current level\.$", n)
+        if m:
+            return "%s غياب في المستوى الحالي." % m.group(1)
+        m = re.match(r"^Finished level (\d+)\. Next: level (\d+)\.$", n)
+        if m:
+            return "خلص المستوى %s. اللي بعده: المستوى %s." % (m.group(1), m.group(2))
+        return note
+
     # ======================= ADMIN (owners and admins) =======================
     def student_rows(search="", level="", status="", ct="", mode="", stage="", course="", tag=""):
         sql = """SELECT u.*, s.level_id, s.status sstatus, s.hear_about, s.placement_score, s.course_type, s.mode, s.stage,
@@ -1243,7 +1269,7 @@ def register(app):
                            ORDER BY (g.level_id=?) DESC, (g.course_type=?) DESC, g.start_date""", (u["level_id"], u["course_type"]))
         return render_template("admin/student.html", u=u, enr=enr, accounts=enr, today=S.today().isoformat(), att=att, per=per, open_groups=open_groups, levels=q("SELECT * FROM levels ORDER BY number"),
                                pays=q("SELECT p.*, l.number lnum FROM payments p LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id WHERE p.student_id=? ORDER BY p.id DESC", (sid,)),
-                               fups=q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,)),
+                               fups=[dict(x, note=follow_note(x["note"], g.lang)) for x in q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,))],
                                msgs=q("SELECT * FROM messages WHERE student_id=? AND via!='whatsapp' ORDER BY id DESC LIMIT 10", (sid,)),
                                notes=rec[0], o2o=rec[1],
                                refunds=q("""SELECT r.*, u.name uname FROM refunds r LEFT JOIN users u ON u.id=r.by_user
@@ -1642,6 +1668,7 @@ def register(app):
         rows = []
         for r in q(sql + " ORDER BY f.status='resolved', f.created_at DESC", args):
             d = dict(r)
+            d["note"] = follow_note(d.get("note"), g.lang)
             d["log"] = q("SELECT l.*, u.name uname FROM followup_log l LEFT JOIN users u ON u.id=l.user_id WHERE followup_id=? ORDER BY l.id DESC", (r["id"],))
             tmpl = {"absence": "Hi %s, we missed you in your last sessions. Is everything okay?",
                     "unpaid": "Hi %s, your level payment is still pending. Can we help?",

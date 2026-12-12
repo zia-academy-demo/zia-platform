@@ -6,7 +6,7 @@
 <label class="row gap"><input type="checkbox" name="missing" value="1" {{ 'checked' if missing }} onchange="this.form.submit()"> {{ _('Without a receipt number') }}</label>
 </form>
 <div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Date') }}</th><th>{{ _('Student') }}</th><th>{{ _('Level') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Method') }}</th><th>{{ _('Source') }}</th><th>{{ _('Status') }}</th><th>{{ _('Receipt number') }}</th><th>{{ _('Recorded by') }}</th><th>{{ _('Still owed') }}</th></tr></thead><tbody>
-{% for r in rows %}<tr><td>{{ r.paid_at }}</td><td>{{ r.name }}</td><td>{{ lvl(r.lnum) if r.lnum else '—' }}</td><td>{{ money(r.amount) }}</td><td>{{ method_ar(r.method) }}</td>
+{% for r in rows %}<tr><td>{{ r.paid_at|d }}</td><td>{{ r.name }}</td><td>{{ lvl(r.lnum) if r.lnum else '—' }}</td><td>{{ money(r.amount) }}</td><td>{{ method_ar(r.method) }}</td>
 <td>{% if r.channel=='online' %}{{ _('Online') }}{% elif r.channel=='registration' %}{{ _('Online registration') }}{% else %}{{ _('At the desk') }}{% endif %}</td>
 <td>{{ m.badge(r.status) }}</td>
 <td><form method="post" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="pid" value="{{ r.id }}"><input type="hidden" name="next" value="{{ request.full_path }}">

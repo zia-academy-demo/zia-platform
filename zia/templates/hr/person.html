@@ -27,5 +27,5 @@
 <button class="btn primary">{{ _('Save the evaluation') }}</button></form>{% else %}<p class="muted">{{ st.eval_note or _('Not evaluated yet.') }}</p>{% endif %}
 {% if evals %}<div class="tablewrap"><table><thead><tr><th>{{ _('Month') }}</th><th>{{ _('Score') }}</th><th>{{ _('Note') }}</th><th>{{ _('By') }}</th></tr></thead><tbody>
 {% for e in evals %}<tr><td>{{ e.month }}</td><td>{{ e.score }}/20</td><td>{{ e.note }}</td><td>{{ who(e.by_user) }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}</div></div>
-<div class="card"><h3>{{ _('Groups') }}</h3>{% for gr in groups %}<div class="li row"><span>{{ gr.name }} · {{ lvl(gr.lnum) }}</span><span class="grow"></span><span class="muted small">{{ gr.start_date }}</span></div>{% else %}<p class="muted">—</p>{% endfor %}</div>
+<div class="card"><h3>{{ _('Groups') }}</h3>{% for gr in groups %}<div class="li row"><span>{{ gr.name }} · {{ lvl(gr.lnum) }}</span><span class="grow"></span><span class="muted small">{{ gr.start_date|d }}</span></div>{% else %}<p class="muted">—</p>{% endfor %}</div>
 {% endblock %}

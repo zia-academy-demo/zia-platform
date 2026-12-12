@@ -41,7 +41,7 @@
 {% endif %}</div>{% endif %}</div>
 
 <div class="card"><h3>{{ _('Message log') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('When') }}</th><th>{{ _('Student') }}</th><th>{{ _('Type') }}</th><th>{{ _('Message') }}</th><th>{{ _('Channel') }}</th><th>{{ _('Status') }}</th></tr></thead><tbody>
-{% for x in msgs %}<tr><td class="small">{{ x.created_at }}</td><td>{{ x.name }}</td><td>{{ x.kind }}</td><td>{{ x.body }}</td>
+{% for x in msgs %}<tr><td class="small">{{ x.created_at|dt }}</td><td>{{ x.name }}</td><td>{{ x.kind }}</td><td>{{ x.body }}</td>
 <td class="small">{% if x.via=='whatsapp' %}{{ _('WhatsApp') }}{% elif x.via=='both' %}{{ _('Platform and WhatsApp') }}{% else %}{{ _('The platform') }}{% endif %}{% if x.wa_status %} · {{ x.wa_status }}{% endif %}</td>
 <td>{{ _('Read') if x.read_at else _('Unread') }}</td></tr>{% else %}<tr><td colspan="6" class="muted">—</td></tr>{% endfor %}</tbody></table></div></div>
 {% endblock %}

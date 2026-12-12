@@ -5,5 +5,5 @@
 <div class="row gap wrap presets">{% for a,b in C.DAY_PAIRS %}<button type="button" class="btn small" data-preset="{{ a }},{{ b }}">{{ day(a) }} + {{ day(b) }}</button>{% endfor %}</div>
 <div class="row gap wrap daychips">{% for i in range(7) %}<label class="chk"><input type="checkbox" name="days" value="{{ i }}" {{ 'checked' if (i|string) in chosen.split(',') }}> <span>{{ day(i) }}</span></label>{% endfor %}</div>
 <p class="muted small">{{ _('Pick one or two days a week. The buttons above fill in the usual pairs.') }}</p></div>{% endmacro %}
-{% macro entered(s) %}{% if s.started_at %}{{ s.entered_at }}{{ ' · ' ~ _('late') if s.late }}{% elif s.attendance_done %}{{ _('Attendance marked') }}{% elif s.ended %}{{ _('Did not enter') }}{% else %}—{% endif %}{% endmacro %}
+{% macro entered(s) %}{% if s.started_at %}{{ s.entered_at|dt }}{{ ' · ' ~ _('late') if s.late }}{% elif s.attendance_done %}{{ _('Attendance marked') }}{% elif s.ended %}{{ _('Did not enter') }}{% else %}—{% endif %}{% endmacro %}
 {% macro att(s) %}{% if s.attendance_done %}{{ s.att_p or 0 }}/{{ s.att_n or 0 }}{% elif s.ended %}{{ _('not marked') }}{% else %}—{% endif %}{% endmacro %}

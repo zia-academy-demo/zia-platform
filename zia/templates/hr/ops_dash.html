@@ -12,6 +12,6 @@
 {% for s in today_sessions %}<tr><td class="en">{{ s.start_time }}–{{ s.end_time }}</td><td><a href="{{ url_for('admin_group', gid=s.gid) }}">{{ s.gname }}</a></td><td>{{ s.tname or '—' }}</td><td>#{{ s.number }}{% if s.kind=='exam' %} · {{ _('Final Exam') }}{% endif %}</td><td>{% if s.marked %}{{ _('Recorded') }}{% else %}<span class="pill-gold">{{ _('Attendance not recorded') }}</span>{% endif %}</td></tr>
 {% else %}<tr><td colspan="5" class="muted">{{ _('Nothing scheduled today.') }}</td></tr>{% endfor %}</tbody></table></div></div>
 <div class="card"><h3>{{ _('Attendance not recorded') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Date') }}</th><th>{{ _('Session') }}</th><th>{{ _('Group') }}</th><th>{{ _('Instructor') }}</th></tr></thead><tbody>
-{% for s in missing %}<tr><td class="en">{{ s.date }}</td><td>#{{ s.number }} <span class="muted small en">{{ s.start_time }}–{{ s.end_time }}</span></td><td><a href="{{ url_for('admin_group', gid=s.gid) }}">{{ s.gname }}</a></td><td>{{ s.tname or '—' }}</td></tr>
+{% for s in missing %}<tr><td class="en">{{ s.date|d }}</td><td>#{{ s.number }} <span class="muted small en">{{ s.start_time }}–{{ s.end_time }}</span></td><td><a href="{{ url_for('admin_group', gid=s.gid) }}">{{ s.gname }}</a></td><td>{{ s.tname or '—' }}</td></tr>
 {% else %}<tr><td colspan="4" class="muted">{{ _('All sessions have attendance recorded.') }}</td></tr>{% endfor %}</tbody></table></div></div>
 {% endblock %}

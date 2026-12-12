@@ -1617,6 +1617,23 @@ Your email is saved. ||| الإيميل اتحفظ.
 Joined on ||| بدأ إمتى
 Last payment on ||| تاريخ آخر دفع
 Still to pay ||| فاضل كام
+Add the questions from a file ||| ضيف الأسئلة من ملف
+Admin note ||| ملاحظة الإدارة
+Exam average ||| متوسط الامتحانات
+For example: pays late, prefers mornings, a brother is enrolled too ||| مثلاً: بيتأخر في الدفع، بيفضل الصبح، وأخوه معانا كمان
+Last saved by the office ||| آخر حفظ من المكتب
+My payments ||| مدفوعاتي
+One standing note the office sees every time it opens the student. It is not shown to the student or to the instructor. ||| ملاحظة ثابتة المكتب بيشوفها كل مرة يفتح الطالب. مش بتظهر للطالب ولا للمدرس.
+Part-time is per hour and the hours are the session length: a group session is 2 hours, a private one 1.5. Full-time and admin carry a monthly salary. ||| الدوام الجزئي بالساعة، والساعات هي طول المحاضرة: محاضرة المجموعة ساعتين، والفردية ساعة ونص. الدوام الكامل والإداري ليهم مرتب شهري.
+Save the note ||| احفظ الملاحظة
+Staff only ||| للمكتب فقط
+This session moved here from %s ||| المحاضرة دي اتنقلت هنا من %s
+Upload the exam as a PDF, a Word file or a text file. I read it and show you every question on a review page; nothing is saved until you press save. ||| ارفع الامتحان PDF أو Word أو ملف نص. أنا بقراه وبعرض عليك كل سؤال في صفحة مراجعة، ومفيش حاجة بتتحفظ غير لما تدوس حفظ.
+Upload the placement test as a PDF, a Word file or a text file. I read it and show you every question on a review page; nothing is saved until you press save. ||| ارفع امتحان تحديد المستوى PDF أو Word أو ملف نص. أنا بقراه وبعرض عليك كل سؤال في صفحة مراجعة، ومفيش حاجة بتتحفظ غير لما تدوس حفظ.
+Your level exam is open ||| امتحان مستواك مفتوح
+Yes ||| أيوه
+lead ||| ليد
+Placement results ||| نتائج تحديد المستوى
 """
 
 AR = {}
@@ -1624,3 +1641,6 @@ for _line in _RAW.split("\n"):
     if " ||| " in _line:
         _k, _v = _line.split(" ||| ", 1)
         AR[_k] = _v
+
+
+

@@ -12,7 +12,7 @@
 <label class="row gap"><input type="checkbox" name="due" value="1" {{ 'checked' if due }} onchange="this.form.submit()"> {{ _('Due now') }}</label></form>
 <div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Source') }}</th><th>{{ _('Taken by') }}</th><th>{{ _('Stage') }}</th><th>{{ _('Next action') }}</th><th>{{ _('Days in stage') }}</th><th>{{ _('Lost reason') }}</th></tr></thead><tbody>
 {% for r in rows %}<tr><td><a href="{{ url_for('sales_lead', lid=r.id) }}">{{ r.name }}</a></td><td class="en">{{ r.phone }}</td><td>{{ r.source or '—' }}</td><td>{{ r.ownername or '—' }}</td>
-<td>{{ stage_ar[r.stage] }}</td><td class="en">{% if r.next_action_at %}{{ r.next_action_at }}{% if r.next_action_at <= today %} <span class="badge b-pending">{{ _('now') }}</span>{% endif %}{% else %}—{% endif %}</td>
+<td>{{ stage_ar[r.stage] }}</td><td class="en">{% if r.next_action_at %}{{ r.next_action_at|dt }}{% if r.next_action_at <= today %} <span class="badge b-pending">{{ _('now') }}</span>{% endif %}{% else %}—{% endif %}</td>
 <td>{{ r.days }}</td><td>{{ r.lost_reason or '—' }}</td></tr>{% else %}<tr><td colspan="8" class="muted">{{ _('No leads yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
 {% if sees_all %}<div class="two-col"><div class="card"><h3>{{ _('By source') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Source') }}</th><th>{{ _('Leads') }}</th><th>{{ _('Registered') }}</th><th>{{ _('Conversion') }}</th></tr></thead><tbody>
 {% for r in src %}<tr><td>{{ r.src }}</td><td>{{ r.n }}</td><td>{{ r.won or 0 }}</td><td>{{ ((100*(r.won or 0)/r.n)|round|int) if r.n else 0 }}%</td></tr>{% endfor %}</tbody></table></div></div>

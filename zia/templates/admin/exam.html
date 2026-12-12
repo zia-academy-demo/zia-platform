@@ -26,5 +26,5 @@
 <input type="hidden" name="kind" value="exam"><input type="hidden" name="level" value="{{ lv['id'] }}"><input type="hidden" name="no" value="0">
 <label>{{ _('The file') }}<input type="file" name="file" accept="application/pdf,.pdf,.docx,.txt" required></label>
 <button class="btn primary">{{ _('Upload and review') }}</button></form>
-{% for i in imports %}<div class="li small"><a href="{{ url_for('q_import_review', iid=i.id) }}">{{ i.filename }}</a> · {{ i.status }} · {{ i.created_at }}</div>{% endfor %}</div>
+{% for i in imports %}<div class="li small"><a href="{{ url_for('q_import_review', iid=i.id) }}">{{ i.filename }}</a> · {{ i.status }} · {{ i.created_at|dt }}</div>{% endfor %}</div>
 {% endblock %}

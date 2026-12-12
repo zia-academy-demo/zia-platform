@@ -1,4 +1,4 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><h1>{{ _('Payments') }}</h1><a class="btn" href="{{ url_for('export_csv', what='payments') }}">CSV</a></div>
 <div class="card"><p class="muted small">{{ _('Read-only view. Only the admin can approve payments.') }}</p><div class="tablewrap"><table><thead><tr><th>{{ _('Student') }}</th><th>{{ _('Level') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Method') }}</th><th>{{ _('Date') }}</th><th>{{ _('Status') }}</th></tr></thead><tbody>
-{% for p in rows %}<tr><td>{{ p.name }}</td><td>{{ lvl(p.lnum) if p.lnum else '—' }}</td><td>{{ money(p.amount) }} EGP</td><td>{{ 'InstaPay' if p.method=='instapay' else _(p.method|capitalize) }}</td><td>{{ p.paid_at }}</td><td>{{ m.badge(p.status) }}</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}
+{% for p in rows %}<tr><td>{{ p.name }}</td><td>{{ lvl(p.lnum) if p.lnum else '—' }}</td><td>{{ money(p.amount) }} EGP</td><td>{{ 'InstaPay' if p.method=='instapay' else _(p.method|capitalize) }}</td><td>{{ p.paid_at|d }}</td><td>{{ m.badge(p.status) }}</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

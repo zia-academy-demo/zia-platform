@@ -1,6 +1,6 @@
 <div class="card"><h3>{{ _('One-to-one meetings') }}</h3>
 <p class="muted small">{{ _('Two one-to-one meetings between the instructor and the student, after lecture 3 and after lecture 8.') }}</p>
-{% for o in o2o %}<div class="li row"><span><b>{{ _('Meeting') }} {{ o.slot }}</b> · {{ _('after lecture') }} {{ o.lecture_number }} · {{ o.date }} {{ o.start_time }}{% if o.tname %} · {{ o.tname }}{% endif %}{% if o.note %}<div class="muted small">{{ o.note }}</div>{% endif %}</span><span class="grow"></span>
+{% for o in o2o %}<div class="li row"><span><b>{{ _('Meeting') }} {{ o.slot }}</b> · {{ _('after lecture') }} {{ o.lecture_number }} · {{ o.date|d }} {{ o.start_time }}{% if o.tname %} · {{ o.tname }}{% endif %}{% if o.note %}<div class="muted small">{{ o.note }}</div>{% endif %}</span><span class="grow"></span>
 {% if o.status == 'scheduled' and can_note %}<form method="post" action="{{ url_for('one_to_one_update', sid=u.id, mid=o.id) }}" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="next" value="{{ next_url }}"><button class="btn small" name="action" value="done">{{ _('Held') }}</button><button class="btn small" name="action" value="missed">{{ _('Missed') }}</button></form>{% else %}{{ m.badge(o.status) }}{% endif %}</div>
 {% else %}<p class="muted">{{ _('No one-to-one meetings yet.') }}</p>{% endfor %}</div>
 
