@@ -104,6 +104,31 @@ NOTE_STAFF_ROLES = ("owner", "admin", "ops")   # who reads and writes the admin 
 
 
 def register(app):
+    def clean_orphan_bulk_files():
+        """A picture or a video picked in the bulk form is saved before the send, so a preview that was never sent
+        leaves a file behind. Anything the messages table does not point at, older than a day, is removed."""
+        folder = app.config["UPLOAD_DIR"]
+        try:
+            used = {r[0] for r in q("SELECT attachment FROM messages WHERE COALESCE(attachment,'')!=''")}
+        except Exception:
+            return 0
+        cut = time.time() - 24 * 3600
+        gone = 0
+        try:
+            for name in os.listdir(folder):
+                if not name.startswith("bulk-") or name in used:
+                    continue
+                path = os.path.join(folder, name)
+                try:
+                    if os.path.isfile(path) and os.path.getmtime(path) < cut:
+                        os.remove(path)
+                        gone += 1
+                except OSError:
+                    continue
+        except OSError:
+            return gone
+        return gone
+
     def run_checks_once():
         """PythonAnywhere stops idle workers, so the background thread above can die and never come back. The
         scheduled checks (class reminders, exams, one-to-one meetings and their reminders) therefore also run from
@@ -119,6 +144,7 @@ def register(app):
             set_setting("checks_at", str(time.time()), db=db)   # claim the slot before doing the work
             db.commit()
             S.run_checks(db)
+            clean_orphan_bulk_files()
             db.commit()
         except Exception as exc:  # never break a page because a background check failed
             app.logger.warning("checks on request failed: %s", exc)

@@ -976,8 +976,10 @@ def check_unpaid(db):
                   AND (SELECT COALESCE(SUM(p.amount),0) FROM payments p
                        WHERE p.enrollment_id=e.id AND p.status='approved') < l.price""", db=db)
     for r in rows:
+        had = q("SELECT id FROM followups WHERE student_id=? AND kind='unpaid' AND status!='resolved'", (r["student_id"],), one=True, db=db)
         open_followup(db, r["student_id"], "unpaid", "Level payment is not complete.")
-        n += 1
+        if not had:                      # the number the screen shows is what this run opened, not what it saw
+            n += 1
     return n
 
 

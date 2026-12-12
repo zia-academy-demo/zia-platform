@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 43
+SCHEMA_VERSION = 44
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -319,6 +319,8 @@ def init_schema(db):
         _migrate_42(db)
     if ver < 43:
         _migrate_43(db)
+    if ver < 44:
+        _migrate_44(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -430,6 +432,26 @@ def _migrate_43(db):
             new = new.replace(en, ar)
         if new != body and arabic.search(new):      # a person's name may stay as it is; the sentence does not
             db.execute("UPDATE messages SET body=? WHERE id=?", (new, row[0]))
+
+
+def _migrate_44(db):
+    """The trial session that was made only to test the notifications is removed: the session, the request it held
+    and the three messages it produced. It is recognised by its own note, so nothing else can match."""
+    row = db.execute("SELECT id, note FROM trial_sessions WHERE id=1").fetchone()
+    if not row or "trial test" not in (row[1] or ""):
+        return
+    sids = [r[0] for r in db.execute("SELECT student_id FROM trial_requests WHERE session_id=1").fetchall()]
+    people = [r[0] for r in db.execute("SELECT student_id FROM messages WHERE id IN (636, 637)").fetchall()]
+    db.execute("DELETE FROM trial_requests WHERE session_id=1")
+    db.execute("DELETE FROM trial_sessions WHERE id=1")
+    for mid in (636, 637):
+        m = db.execute("SELECT kind, body FROM messages WHERE id=?", (mid,)).fetchone()
+        if m and m[0] in ("trial_set", "trial_session") and "2026-12-13" in (m[1] or ""):
+            db.execute("DELETE FROM messages WHERE id=?", (mid,))
+    # the cancellation notice that went with it, to the same people, is part of the same test
+    for pid in people:
+        db.execute("""DELETE FROM messages WHERE kind='trial_back' AND student_id=?
+                      AND body LIKE '%اتلغت%'""", (pid,))
 
 
 def _create_indexes(db):

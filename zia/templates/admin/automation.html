@@ -16,7 +16,7 @@
 <option value="group" {{ 'selected' if form.audience=='group' }}>{{ _('One group') }}</option></select></label>
 <label>{{ _('Channel') }}<select name="channel">
 <option value="platform" {{ 'selected' if form.channel=='platform' }}>{{ _('The platform only') }}</option>
-<option value="whatsapp" {{ 'selected' if form.channel=='whatsapp' }}>{{ _('WhatsApp only') }}</option>
+<option value="whatsapp" {{ 'selected' if form.channel=='whatsapp' }} {% if not wa_on %}disabled{% endif %}>{{ _('WhatsApp only') }}{% if not wa_on %} ({{ _('opens when WhatsApp is connected') }}){% endif %}</option>
 <option value="both" {{ 'selected' if form.channel=='both' }}>{{ _('Platform and WhatsApp') }}</option></select></label></div>
 <label>{{ _('Choose students') }}<select name="student_ids" multiple size="5">{% for st in students %}<option value="{{ st.id }}" {{ 'selected' if st.id in form.student_ids }}>{{ st.name }}{% if st.phone %} · {{ st.phone }}{% endif %}</option>{% endfor %}</select></label>
 <label>{{ _('Group') }}<select name="group_id"><option value="">{{ _('Choose a group') }}</option>{% for g in groups %}<option value="{{ g.id }}" {{ 'selected' if form.group_id|string==g.id|string }}>{{ g.name }}</option>{% endfor %}</select></label>

@@ -1772,6 +1772,7 @@ The file is bigger than 20 MB. ||| الملف أكبر من 20 ميجا.
 Write a message, or attach a picture or a video. ||| اكتب رسالة، أو حط صورة أو فيديو.
 Left out on purpose: %d. ||| مستثنيين بالقصد: %d.
 A new attachment from the academy. ||| مرفق جديد من الأكاديمية.
+opens when WhatsApp is connected ||| هيتفتح لما الواتساب يتوصل
 """
 
 AR = {}
