@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 45
+SCHEMA_VERSION = 46
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -323,6 +323,8 @@ def init_schema(db):
         _migrate_44(db)
     if ver < 45:
         _migrate_45(db)
+    if ver < 46:
+        _migrate_46(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -994,6 +996,23 @@ def _migrate_45(db):
         if col not in cols:
             db.execute("ALTER TABLE refunds ADD COLUMN %s %s" % (col, ddl))
     db.execute("UPDATE refunds SET status='confirmed' WHERE COALESCE(status,'') IN ('', 'pending')")
+    db.commit()
+
+
+
+def _migrate_46(db):
+    """Schema 46: a placement question carries its own files — the passage with its questions as a document, and its
+    own audio — several of each, and never shared with another question. The single audio column questions already
+    had is copied in, so nothing that was uploaded goes missing."""
+    db.execute("""CREATE TABLE IF NOT EXISTS placement_question_files(
+      id INTEGER PRIMARY KEY, question_id INTEGER NOT NULL REFERENCES placement_questions(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL CHECK(kind IN ('doc','audio')), filename TEXT NOT NULL, stored TEXT NOT NULL,
+      mime TEXT DEFAULT '', created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    db.execute("""INSERT INTO placement_question_files(question_id,kind,filename,stored)
+                  SELECT id,'audio',COALESCE(NULLIF(audio_name,''),audio),audio FROM placement_questions
+                  WHERE COALESCE(audio,'')!=''""") if "audio_name" in [r[1] for r in db.execute("PRAGMA table_info(placement_questions)")] else \
+        db.execute("""INSERT INTO placement_question_files(question_id,kind,filename,stored)
+                      SELECT id,'audio',audio,audio FROM placement_questions WHERE COALESCE(audio,'')!=''""")
     db.commit()
 
 

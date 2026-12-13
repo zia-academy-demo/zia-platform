@@ -34,6 +34,7 @@ from .reviews import REVIEWS
 from . import article_meta as AM
 
 EXAM_AUDIO_EXT = {"mp3", "m4a", "wav", "ogg", "webm", "mp4", "aac"}
+PQ_DOC_EXT = {"pdf", "doc", "docx"}
 
 ALLOWED_EXT = {"pdf", "png", "jpg", "jpeg", "mp3", "m4a", "wav", "mp4", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "txt", "zip"}
 PROOF_EXT = {"png", "jpg", "jpeg", "pdf"}
@@ -236,6 +237,12 @@ def register(app):
         if g.get("lang", "ar") == "ar":
             return {1: "مستوى واحد", 2: "مستويين", 3: "تلات مستويات"}.get(n, "%d مستويات" % n)
         return "1 level" if n == 1 else "%d levels" % n
+
+    @app.template_filter("arn")
+    def _arn(n):
+        """Numbers in the reader's digits: ٣ in Arabic, 3 in English."""
+        txt = str(n)
+        return txt.translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")) if getattr(g, "lang", "ar") == "ar" else txt
 
     @app.template_filter("dt")
     def _dt(value, fmt=None):
@@ -2371,47 +2378,93 @@ def register(app):
                     AND channel='placement'""", (uid,), one=True, db=db)
 
     # placement management
+    PQ_SECTIONS = (("grammar", "Grammar", "القواعد"), ("vocab", "Vocabulary", "المفردات"),
+                   ("reading", "Reading", "القراءة"), ("listening", "Listening", "الاستماع"))
+
+    def save_question_files(qid, docs=(), audios=()):
+        """Every file belongs to the one question it was uploaded under. Several of each are allowed, and they are
+        never shared with another question."""
+        saved = 0
+        for kind, files, allowed in (("doc", docs, PQ_DOC_EXT), ("audio", audios, EXAM_AUDIO_EXT)):
+            for f in files:
+                if not f or not f.filename:
+                    continue
+                stored = save_upload(f, allowed, "pq")
+                if not stored:
+                    continue
+                ex("""INSERT INTO placement_question_files(question_id,kind,filename,stored,mime)
+                      VALUES(?,?,?,?,?)""", (qid, kind, clean(f.filename, 160), stored, f.mimetype or ""))
+                saved += 1
+        return saved
+
     @app.route("/admin/placement/questions", methods=["GET", "POST"])
     @need("admin")
     def admin_placement_questions():
         """The placement question bank: one test for everybody, so there is no level to pick. Questions go in one
-        by one with their answers and their audio, or out of a file with a review page before anything saves."""
+        by one with their answers, their own document and their own audio, or out of a file with a review page before
+        anything saves. Each question keeps its own files: nothing is shared between questions."""
         if request.method == "POST":
             f = request.form
-            if f.get("action") == "audio":
+            act = f.get("action") or "new"
+            if act == "files":
                 qid = to_int(f.get("qid"))
+                if not qid or not q("SELECT 1 FROM placement_questions WHERE id=?", (qid,), one=True):
+                    abort(404)
                 try:
-                    audio = save_upload(request.files.get("audio"), EXAM_AUDIO_EXT, "pa")
+                    n = save_question_files(qid, request.files.getlist("docs"), request.files.getlist("audios"))
                 except ValueError as e:
                     flash_(tr(g.lang, str(e)), "err")
                     return redirect(url_for("admin_placement_questions"))
-                if audio:
-                    ex("UPDATE placement_questions SET audio=? WHERE id=?", (audio, qid))
-                else:
-                    flash_(tr(g.lang, "Pick the audio file first."), "err")
                 commit()
-                flash_(tr(g.lang, "Saved."))
+                flash_(tr(g.lang, "The files are on this question.") if n else tr(g.lang, "Pick a file first."),
+                       "ok" if n else "err")
                 return redirect(url_for("admin_placement_questions"))
+            sec = f.get("section") if f.get("section") in [k for k, _en, _ar in PQ_SECTIONS] else "grammar"
             opts = [clean(f.get("o%d" % i), 120) for i in range(4)]
-            sec = f.get("section") if f.get("section") in ("grammar", "vocab") else "grammar"
-            try:
-                audio = save_upload(request.files.get("audio"), EXAM_AUDIO_EXT, "pa")
-            except ValueError as e:
-                flash_(tr(g.lang, str(e)), "err")
-                return redirect(url_for("admin_placement_questions"))
             if not clean(f.get("text"), 300) or any(not o for o in opts):
                 flash_(tr(g.lang, "Fill the question and all 4 options."), "err")
-            else:
-                ex("INSERT INTO placement_questions(section,step,text,options,answer,audio) VALUES(?,?,?,?,?,?)",
-                   (sec, min(5, max(0, to_int(f.get("step"), 1))), clean(f.get("text"), 300), json.dumps(opts), min(3, max(0, to_int(f.get("answer")))), audio))
-                commit()
-                flash_(tr(g.lang, "Question added."))
+                return redirect(url_for("admin_placement_questions"))
+            pid = to_int(f.get("passage_id")) or None
+            if sec in ("reading", "listening") and not pid:
+                flash_(tr(g.lang, "Reading and listening questions sit under a passage: pick the passage."), "err")
+                return redirect(url_for("admin_placement_questions"))
+            try:
+                qid = ex("""INSERT INTO placement_questions(section,step,text,options,answer,passage_id)
+                            VALUES(?,?,?,?,?,?)""",
+                         (sec, min(5, max(0, to_int(f.get("step"), 1))), clean(f.get("text"), 300),
+                          json.dumps(opts), min(3, max(0, to_int(f.get("answer")))), pid))
+                n = save_question_files(qid, request.files.getlist("docs"), request.files.getlist("audios"))
+            except ValueError as e:
+                get_db().rollback()
+                flash_(tr(g.lang, str(e)), "err")
+                return redirect(url_for("admin_placement_questions"))
+            commit()
+            flash_(tr(g.lang, "Question added.") if not n else
+                   tr(g.lang, "Question added with its files."), "ok")
             return redirect(url_for("admin_placement_questions"))
-        qs = []
-        for x in q("SELECT * FROM placement_questions ORDER BY section, step, id"):
-            d = dict(x); d["opts"] = json.loads(x["options"] or "[]"); qs.append(d)
-        return render_template("admin/placement_q.html", qs=qs,
+        files = {}
+        for r in q("SELECT * FROM placement_question_files ORDER BY id"):
+            files.setdefault(r["question_id"], []).append(dict(r))
+        sections = []
+        for key, en, ar in PQ_SECTIONS:
+            rows = [dict(x, opts=json.loads(x["options"] or "[]"), files=files.get(x["id"], []))
+                    for x in q("SELECT * FROM placement_questions WHERE section=? ORDER BY step, id", (key,))]
+            if rows:
+                sections.append(dict(key=key, en=en, ar=ar, rows=rows))
+        return render_template("admin/placement_q.html", sections=sections, section_names=PQ_SECTIONS,
+                               passages=q("SELECT id, section, title, step FROM placement_passages ORDER BY section, step, id"),
                                imports=q("SELECT * FROM q_imports WHERE kind='placement' ORDER BY id DESC LIMIT 6"))
+
+    @app.route("/files/pqfile/<int:fid>")
+    @need()
+    def file_placement_question(fid):
+        """One file of one question: a document opens in the browser, an audio plays in the player."""
+        x = q("SELECT * FROM placement_question_files WHERE id=?", (fid,), one=True)
+        if not x:
+            abort(404)
+        return send_from_directory(app.config["UPLOAD_DIR"], x["stored"],
+                                   as_attachment=(x["kind"] == "doc" and not (x["mime"] or "").startswith("application/pdf")),
+                                   download_name=x["filename"])
 
     @app.route("/files/placeaudio/<int:qid>")
     @need()

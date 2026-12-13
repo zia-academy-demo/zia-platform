@@ -654,3 +654,9 @@ input.price-locked{background:#f1f2f7;color:var(--p2);cursor:not-allowed}
 .xls-form .xls-actions{grid-column:1/-1;border:2px solid var(--pl);padding:9px;background:var(--soft);display:flex;justify-content:flex-start}
 @media(max-width:900px){.xls-form{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.xls-form{grid-template-columns:1fr}}
+
+.qblock{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fff}
+.qblock:last-child{margin-bottom:0}
+.qfile{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 8px}
+.qfile audio{flex:1;min-width:200px;max-width:420px}
+.qfile a{color:var(--p);font-weight:600;font-size:13px}

@@ -38,7 +38,7 @@ at the moment. The desk records the fee, then the test opens for you. ||| دلو
 If you already paid, tell the desk and they will open it for you straight away. ||| لو دفعت خلاص، قول للاستقبال وهيفتحوه لك على طول.
 Credited against the subscription ||| تتخصم من الاشتراك
 Credited against the subscription by default ||| تتخصم من الاشتراك افتراضيًا
-The fee comes from the price list. Zero means the test is free and nobody is stopped; an amount means the fee is recorded before the test. ||| الرسوم جاية من قايمة الأسعار. صفر معناه الاختبار مجاني ومحدش بيتوقف، ومبلغ معناه الرسوم بتتسجل قبل الاختبار.
+The fee comes from the price list. Zero means the test is free and nobody is stopped; an amount means the fee is recorded before the test. ||| الرسوم جاية من قايمة الأسعار. لو مكتوب صفر يبقى الاختبار مجاني ومحدش بيدفع حاجة. ولو فيه مبلغ، لازم يتسجل قبل ما الطالب يعمل الاختبار.
 Zero in the price list means the test is free and the student goes straight in. An amount means the fee is recorded first. This only decides what the credit switch starts as on each fee. ||| صفر في قايمة الأسعار معناه الاختبار مجاني والطالب بيدخل على طول. ومبلغ معناه الرسوم بتتسجل الأول. الحاجة دي بتحدد بس مفتاح الخصم بيبدأ إزاي في كل رسوم.
 Record the fee ||| سجل الرسوم
 Placement test fee ||| رسوم اختبار تحديد المستوى
@@ -349,7 +349,7 @@ Full name ||| الاسم بالكامل
 Get ready for the world. ||| جهّز نفسك للعالم.
 Go home ||| الرئيسية
 Go to my course ||| روح للكورس بتاعي
-Grammar ||| جرامر
+Grammar ||| القواعد
 Grammar and vocabulary questions ||| أسئلة الجرامر والمفردات
 Grammar, vocabulary, reading, listening and a short essay. ||| جرامر، مفردات، قراءة، استماع ومقال قصير.
 Group ||| مجموعة
@@ -397,7 +397,7 @@ Levels & exams ||| إعداد المستويات
 Limited offer ||| عرض لفترة محدودة
 Link ||| لينك
 Link sent to the students ||| اللينك اتبعت للطلاب
-Listening ||| استماع
+Listening ||| الاستماع
 Location ||| المكان
 Location or link ||| المكان أو اللينك
 Log and resolve ||| سجّل وخلّص
@@ -535,7 +535,7 @@ Questions ||| الأسئلة
 questions ||| سؤال
 Read ||| اتقرأت
 Read-only view. Only the admin can approve payments. ||| للعرض بس. الأدمن بس هو اللي بيعتمد المدفوعات.
-Reading ||| قراءة
+Reading ||| القراءة
 Ready for a group ||| جاهز لمجموعة
 Ready to find your level? ||| جاهز تعرف مستواك؟
 Recent messages ||| آخر الرسائل
@@ -667,7 +667,7 @@ Upload a file or paste a link starting with http. ||| ارفع ملف أو ال�
 Upload material ||| ارفع مادة
 Upload payment screenshot ||| ارفع صورة الدفع
 User created. Temporary password (shown once): ||| اتعمل المستخدم. كلمة السر المؤقتة (بتظهر مرة واحدة):
-Vocabulary ||| مفردات
+Vocabulary ||| المفردات
 Waiting for a seat ||| مستني مكان
 Waiting list ||| قائمة الانتظار
 Waitlist ||| قائمة الانتظار
@@ -1646,7 +1646,7 @@ Save the note ||| احفظ الملاحظة
 Staff only ||| للمكتب فقط
 This session moved here from %s ||| المحاضرة دي اتنقلت هنا من %s
 Upload the exam as a PDF, a Word file or a text file. I read it and show you every question on a review page; nothing is saved until you press save. ||| ارفع الامتحان PDF أو Word أو ملف نص. أنا بقراه وبعرض عليك كل سؤال في صفحة مراجعة، ومفيش حاجة بتتحفظ غير لما تدوس حفظ.
-Upload the placement test as a PDF, a Word file or a text file. I read it and show you every question on a review page; nothing is saved until you press save. ||| ارفع امتحان تحديد المستوى PDF أو Word أو ملف نص. أنا بقراه وبعرض عليك كل سؤال في صفحة مراجعة، ومفيش حاجة بتتحفظ غير لما تدوس حفظ.
+Upload the placement test as a PDF, a Word file or a text file. I read it and show you every question on a review page; nothing is saved until you press save. ||| ارفع ملف الاختبار (PDF أو Word أو ملف نص)، وأنا هقراه وأعرض عليك كل سؤال في صفحة مراجعة. مفيش حاجة بتتحفظ غير لما تدوس حفظ.
 Your level exam is open ||| امتحان مستواك مفتوح
 Yes ||| أيوه
 lead ||| ليد
@@ -1833,6 +1833,23 @@ Collected ||| اتحصل
 The fee status ||| حالة الرسوم
 Recorded fees ||| الرسوم المسجلة
 Last recorded ||| آخر رسوم مسجلة
+Document ||| ملف
+None ||| من غير
+questions ||| سؤال
+step ||| خطوة
+The passage ||| القطعة
+The passage (reading and listening) ||| القطعة (للقراءة والاستماع)
+Add documents (PDF or Word) ||| ضيف ملفات (PDF أو Word)
+Add audio files ||| ضيف ملفات صوت
+Save the files on this question ||| احفظ الملفات على السؤال ده
+The documents (PDF or Word) ||| الملفات (PDF أو Word)
+The audio files ||| ملفات الصوت
+Pick as many files as you like in one go. Every file belongs to this question alone, and it shows under it, so nothing gets mixed up with another question. ||| اختار اللي انت عايزه من الملفات مرة واحدة. كل ملف بيتحفظ على السؤال ده لوحده وبيبان تحته، فمفيش حاجة بتتلخبط مع سؤال تاني.
+No files on this question yet. ||| مفيش ملفات على السؤال ده لسه.
+The files are on this question. ||| الملفات اتحفظت على السؤال ده.
+Pick a file first. ||| اختار ملف الأول.
+Question added with its files. ||| السؤال اتضاف مع ملفاته.
+Reading and listening questions sit under a passage: pick the passage. ||| أسئلة القراءة والاستماع بتبقى تحت قطعة: اختار القطعة.
 """
 
 AR = {}
