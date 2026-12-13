@@ -589,3 +589,24 @@ document.querySelectorAll('select[data-mode-src]').forEach(function (sel) {
   document.addEventListener('input', clear, true);
   document.addEventListener('change', clear, true);
 })();
+
+// Filters apply the moment a value changes: there is no «دوّر» button to press. A picker submits at once, and a
+// text box waits for a pause in the typing so the page does not reload on every letter.
+document.querySelectorAll('form.filters, form[data-live-filter]').forEach(function (form) {
+  var t;
+  function go() { if (form.requestSubmit) { form.requestSubmit(); } else { form.submit(); } }
+  form.addEventListener('change', function (e) {
+    if (e.target && e.target.matches('select, input[type=date], input[type=month], input[type=checkbox], input[type=radio]')) go();
+  });
+  form.addEventListener('input', function (e) {
+    if (!e.target || e.target.tagName !== 'INPUT') return;
+    var ty = (e.target.getAttribute('type') || 'text').toLowerCase();
+    if (ty !== 'text' && ty !== 'search' && ty !== 'number') return;
+    clearTimeout(t);
+    t = setTimeout(go, 450);
+  });
+  form.querySelectorAll('button').forEach(function (b) {
+    var ty = (b.getAttribute('type') || 'submit').toLowerCase();
+    if (ty === 'submit') b.hidden = true;      // the button stays in the page for a browser without scripts
+  });
+});

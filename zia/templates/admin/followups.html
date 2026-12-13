@@ -6,7 +6,7 @@
 <select name="kind" data-autosubmit><option value="">{{ _('All reasons') }}</option>{% for k in ['absence','unpaid','renewal','placement','manual'] %}<option value="{{ k }}" {{ 'selected' if f.kind==k }}>{{ _(k|capitalize) }}</option>{% endfor %}</select>
 <select name="who" data-autosubmit>{% for s,l in [('all','All'),('mine','Mine'),('none','Unassigned')] %}<option value="{{ s }}" {{ 'selected' if f.who==s }}>{{ _(l) }}</option>{% endfor %}</select>
 <select name="group" data-autosubmit><option value="">{{ _('All groups') }}</option>{% for g in groups %}<option value="{{ g.id }}" {{ 'selected' if f.group==g.id }}>{{ g.name }}</option>{% endfor %}</select>
-<button class="btn small">{{ _('Search') }}</button></form>
+<noscript><button class="btn small">{{ _('Search') }}</button></noscript></form>
 <p class="muted small">{{ _('The system opens follow-ups by itself in five cases: two absences or more in the current level, a level payment still short, a finished level (renewal), a placement test waiting for a call, and any follow-up you add yourself. Contact the student, log what happened, then resolve.') }}</p>
 {% if matches %}<div class="card"><div class="muted small">{{ _('Students found') }}</div>
 <div class="row gap wrap">{% for s in matches %}<form method="post" action="{{ url_for('admin_followup_new') }}" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="student_id" value="{{ s.id }}"><span>{{ s.name }}{% if s.phone %} · <bdi>{{ s.phone }}</bdi>{% endif %}</span><button class="btn small">{{ _('Open a follow-up') }}</button></form>{% endfor %}</div></div>{% endif %}

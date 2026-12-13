@@ -5,7 +5,7 @@
 <select name="mode" data-autosubmit><option value="">{{ _('All modes') }}</option><option value="offline" {{ 'selected' if f.mode=='offline' }}>{{ _('Offline') }}</option><option value="online" {{ 'selected' if f.mode=='online' }}>{{ _('Online') }}</option></select>
 <select name="ct" data-autosubmit><option value="">{{ _('All course types') }}</option>{% for k,en,ar in course_types %}<option value="{{ k }}" {{ 'selected' if f.ct==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select>
 <select name="fmt" data-autosubmit><option value="">{{ _('Group and private') }}</option><option value="group" {{ 'selected' if f.fmt=='group' }}>{{ _('Group') }}</option><option value="private" {{ 'selected' if f.fmt=='private' }}>{{ _('Private') }}</option></select>
-<input name="course" value="{{ f.course }}" placeholder="{{ _('Course name') }}"><button class="btn">{{ _('Search') }}</button>
+<input name="course" value="{{ f.course }}" placeholder="{{ _('Course name') }}"><noscript><button class="btn">{{ _('Search') }}</button></noscript>
 <select name="status" data-autosubmit><option value="">{{ _('All statuses') }}</option>{% for s in ['forming','active','completed','cancelled'] %}<option value="{{ s }}" {{ 'selected' if f.status==s }}>{{ _(s|capitalize) }}</option>{% endfor %}</select>
 </form>
 <div class="two-col"><div class="cards">

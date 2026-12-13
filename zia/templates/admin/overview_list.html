@@ -3,7 +3,7 @@
 <form class="filters" method="get"><input type="hidden" name="from" value="{{ a }}"><input type="hidden" name="to" value="{{ b }}">
 <input name="q" value="{{ term }}" placeholder="{{ _('Search by name or phone') }}" class="grow" style="min-width:180px">
 <select name="status" data-autosubmit><option value="">{{ _('All statuses') }}</option>{% for k_,en_,ar_ in C.STATUSES %}<option value="{{ k_ }}" {{ 'selected' if status==k_ }}>{{ ar_ if lang=='ar' else en_ }}</option>{% endfor %}</select>
-<button class="btn small">{{ _('Search') }}</button>
+<noscript><button class="btn small">{{ _('Search') }}</button></noscript>
 <a class="btn small primary" href="{{ url_for('admin_overview_list', kind=kind) }}?from={{ a }}&to={{ b }}&q={{ term }}&status={{ status }}&export=csv">{{ _('Export Excel / CSV') }}</a></form>
 <p class="muted small">{{ _('From') }} {{ a }} {{ _('to') }} {{ b }} · {{ rows|length }} {{ _('people') }}</p>
 <div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Registered on') }}</th><th>{{ _('Level') }}</th><th>{{ _('Status') }}</th><th>{{ _('Last activity') }}</th></tr></thead><tbody>
