@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 47
+SCHEMA_VERSION = 48
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -327,6 +327,8 @@ def init_schema(db):
         _migrate_46(db)
     if ver < 47:
         _migrate_47(db)
+    if ver < 48:
+        _migrate_48(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -1040,6 +1042,18 @@ def _migrate_47(db):
         db.execute("INSERT INTO level_stages(name,position) VALUES(?,?) ON CONFLICT(name) DO NOTHING", (name, 99))
         sid = db.execute("SELECT id FROM level_stages WHERE name=?", (name,)).fetchone()[0]
         db.execute("UPDATE levels SET stage_id=? WHERE id=?", (sid, r[0]))
+    db.commit()
+
+
+def _migrate_48(db):
+    """Schema 48: an import can carry two files — the questions, and the answers on their own — so the answers are
+    read off the second file and matched to the questions by number. The answers file is kept with the import, so a
+    wrong key can be read again without uploading the questions a second time."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(q_imports)")]
+    if "answers_filename" not in cols:
+        db.execute("ALTER TABLE q_imports ADD COLUMN answers_filename TEXT NOT NULL DEFAULT ''")
+    if "answers_stored" not in cols:
+        db.execute("ALTER TABLE q_imports ADD COLUMN answers_stored TEXT NOT NULL DEFAULT ''")
     db.commit()
 
 

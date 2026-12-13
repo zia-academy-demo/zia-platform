@@ -622,6 +622,29 @@ def register_r3(app, H):
         ex("UPDATE q_imports SET status='ready' WHERE id=?", (iid,))
         return pos
 
+    def _nums(text):
+        """Digits in a message the code builds: ٤ in Arabic, 4 in English, the same as the pages show."""
+        t = str(text)
+        return t.translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")) if g.lang == "ar" else t
+
+    def q_apply_answers(iid, answers_raw):
+        """Read an answers file onto the questions already read for this import, by question number. A question the
+        key does not cover keeps no answer and stays flagged, and a number the key has but no question matches is
+        reported back — nothing is guessed."""
+        key, odd = qparse.parse_answer_key(answers_raw)
+        rows = [dict(r) for r in q("SELECT * FROM q_import_rows WHERE import_id=? ORDER BY position, id", (iid,))]
+        for r in rows:
+            r["options"] = json.loads(r["options"] or "[]")
+            r["answer"] = -1 if r["answer"] is None else r["answer"]
+        info = qparse.apply_answer_key(rows, key)
+        for r in rows:
+            ex("UPDATE q_import_rows SET answer=?, flag=? WHERE id=?", (r["answer"], r["flag"], r["id"]))
+        set_setting("q_import_answers_%d" % iid, (answers_raw or "")[:20000])
+        info["odd"] = odd[:6]
+        info["read"] = len(key)
+        set_setting("q_import_key_%d" % iid, json.dumps(info)[:4000])
+        return info
+
     @app.route("/admin/questions/upload", methods=["POST"])
     @need("owner")
     def q_import_upload():
@@ -661,6 +684,33 @@ def register_r3(app, H):
             flash_(tr(g.lang, "Read the file. %d questions came out; check them before saving.") % found)
         else:
             flash_(tr(g.lang, "Nothing readable came out of this file. If it is a scan or a picture, paste the questions below and press read again."), "err")
+        # the answers may come in a file of their own: read it onto the questions by number
+        ans_file = request.files.get("file2")
+        if ans_file and ans_file.filename:
+            ans_name = clean(ans_file.filename, 120)
+            try:
+                stored2 = save_upload(ans_file, {"pdf", "docx", "txt"}, "q")
+            except ValueError:
+                stored2 = None
+                flash_(tr(g.lang, "The answers file has to be a PDF, a Word file or a text file."), "err")
+            if stored2:
+                ex("UPDATE q_imports SET answers_filename=?, answers_stored=? WHERE id=?", (ans_name, stored2, iid))
+                ans_text = ""
+                try:
+                    ans_text, _how = qparse.read_text(os.path.join(app.config["UPLOAD_DIR"], stored2), ans_name, answers=True)
+                except Exception:
+                    ans_text = ""
+                if ans_text.strip():
+                    info = q_apply_answers(iid, ans_text)
+                    commit()
+                    flash_(tr(g.lang, "The answers file: %(n)s answers matched to their questions, %(m)s question still "
+                                      "without a correct answer.") % {"n": _nums(info["matched"]), "m": _nums(info["missing"])},
+                           "ok" if not info["missing"] else "err")
+                    if info["extra"]:
+                        flash_(tr(g.lang, "The answers file has numbers with no question: %s") %
+                               "، ".join(_nums(x) for x in info["extra"]))
+                else:
+                    flash_(tr(g.lang, "Nothing readable came out of the answers file."), "err")
         return redirect(url_for("q_import_review", iid=iid))
 
     @app.route("/admin/questions/<int:iid>")
@@ -672,8 +722,13 @@ def register_r3(app, H):
         rows = [dict(r) for r in q("SELECT * FROM q_import_rows WHERE import_id=? ORDER BY position, id", (iid,))]
         for r in rows:
             r["opts"] = json.loads(r["options"] or "[]")
+        try:
+            answers_info = json.loads(get_setting("q_import_key_%d" % iid, "") or "{}")
+        except ValueError:
+            answers_info = {}
         return render_template("r3/q_import.html", imp=imp, rows=rows,
                                levels=q("SELECT * FROM levels ORDER BY number"),
+                               answers_info=answers_info,
                                preview=get_setting("q_import_text_%d" % iid, ""))
 
     @app.route("/admin/questions/<int:iid>/parse", methods=["POST"])
@@ -686,6 +741,41 @@ def register_r3(app, H):
         q_rows_from_text(iid, raw)
         commit()
         flash_(tr(g.lang, "Read the questions. Check them before saving."))
+        return redirect(url_for("q_import_review", iid=iid))
+
+    @app.route("/admin/questions/<int:iid>/answers", methods=["POST"])
+    @need("owner")
+    def q_import_answers(iid):
+        """The answers on their own, again: a file or a line of text, read onto the questions already on the page."""
+        imp = q("SELECT * FROM q_imports WHERE id=?", (iid,), one=True)
+        if not imp:
+            abort(404)
+        raw = clean(request.form.get("key"), 4000)
+        f = request.files.get("answers")
+        if f and f.filename:
+            try:
+                stored = save_upload(f, {"pdf", "docx", "txt"}, "q")
+            except ValueError:
+                stored = None
+                flash_(tr(g.lang, "The answers file has to be a PDF, a Word file or a text file."), "err")
+            if stored:
+                name = clean(f.filename, 120)
+                ex("UPDATE q_imports SET answers_filename=?, answers_stored=? WHERE id=?", (name, stored, iid))
+                try:
+                    raw, _how = qparse.read_text(os.path.join(app.config["UPLOAD_DIR"], stored), name, answers=True)
+                except Exception:
+                    raw = ""
+        if not (raw or "").strip():
+            flash_(tr(g.lang, "Pick the answers file, or paste the answers."), "err")
+            return redirect(url_for("q_import_review", iid=iid))
+        info = q_apply_answers(iid, raw)
+        audit(g.user["id"], "q_import_answers", "%s %s" % (iid, info.get("matched")))
+        commit()
+        flash_(tr(g.lang, "The answers file: %(n)s answers matched to their questions, %(m)s question still without a "
+                          "correct answer.") % {"n": _nums(info["matched"]), "m": _nums(info["missing"])},
+               "ok" if not info["missing"] else "err")
+        if info["extra"]:
+            flash_(tr(g.lang, "The answers file has numbers with no question: %s") % "، ".join(_nums(x) for x in info["extra"]))
         return redirect(url_for("q_import_review", iid=iid))
 
     @app.route("/admin/questions/<int:iid>/row/<int:rid>", methods=["POST"])

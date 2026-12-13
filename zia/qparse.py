@@ -59,8 +59,9 @@ def docx_text(path):
     return "\n".join(out)
 
 
-def read_text(path, filename=""):
-    """(text, how) - how is pdf, docx or txt; empty text means nothing readable was found."""
+def read_text(path, filename="", answers=False):
+    """(text, how) - how is pdf, docx or txt; empty text means nothing readable was found. answers=True is for a file
+    that is only the answer key: mostly numbers and single letters, so the "is this prose" test is skipped."""
     name = (filename or path or "").lower()
     if name.endswith(".docx"):
         return docx_text(path), "docx"
@@ -76,7 +77,7 @@ def read_text(path, filename=""):
             except Exception:
                 continue
         return raw.decode("utf-8", "ignore"), "txt"
-    return pdftext.extract(path), "pdf"
+    return pdftext.extract(path, strict=not answers), "pdf"
 
 
 def _opt_of(line):
@@ -334,3 +335,66 @@ def block_text_has_more(block):
         if _opt_of(line.strip()):
             count += 1
     return count > 6
+
+
+# ---------- the answers on their own page ----------
+KEY_HIT = re.compile(r"(\d{1,3})\s*[\|\)\]\.\-–:=]*\s*([a-fA-F]|[أ-د]|\d{1,2})(?![0-9])")
+
+
+def _flags(*parts):
+    """The row's flags as one comma string, no repeats and no empty pieces."""
+    out = []
+    for part in parts:
+        for f in str(part or "").split(","):
+            f = f.strip()
+            if f and f not in out:
+                out.append(f)
+    return ",".join(out)
+
+
+def parse_answer_key(raw):
+    """An answer key on its own: {question number: what the file says it is}. Reads the shapes a key comes in — one
+    per line (1-b, 1. B, 1) ب, 1 b) or several in a row on one line (1 | b | 2 | c). Anything it cannot read comes
+    back as a leftover line, so the owner sees it on the review page instead of it disappearing."""
+    raw = _norm(raw or "")
+    key, odd = {}, []
+    for line in raw.split("\n"):
+        t = line.strip()
+        if not t:
+            continue
+        hits = KEY_HIT.findall(t)
+        if not hits:
+            if re.search(r"\d", t) and re.search(r"[A-Za-zأ-ي]", t):
+                odd.append(t[:80])
+            continue
+        for num, ans in hits:
+            try:
+                n = int(num)
+            except ValueError:
+                continue
+            if 1 <= n <= 500 and n not in key:
+                key[n] = ans
+    return key, odd
+
+
+def apply_answer_key(rows, key):
+    """Put the key onto the rows by question number, and say what happened. A question the key does not cover keeps
+    no answer and is flagged; a number in the key that no question matches is reported back. Nothing is guessed."""
+    used = set()
+    for i, row in enumerate(rows, 1):
+        raw = key.get(i)
+        if raw is None:
+            if row.get("kind") in ("mcq", "listening") and (row["answer"] if row.get("answer") is not None else -1) < 0:
+                row["flag"] = _flags(row.get("flag"), "no-answer")
+            continue
+        v = _answer_value(raw, len(row.get("options") or []))
+        if 0 <= v < len(row.get("options") or []):
+            row["answer"] = v
+            used.add(i)
+            row["flag"] = ",".join(f for f in _flags(row.get("flag")).split(",") if f and f != "no-answer")
+        else:
+            row["flag"] = _flags(row.get("flag"), "answer-unmatched")
+    missing = sum(1 for r in rows
+                  if r.get("kind") in ("mcq", "listening") and (r["answer"] if r.get("answer") is not None else -1) < 0)
+    extra = sorted(n for n in key if n not in used and n > len(rows))
+    return dict(matched=len(used), missing=missing, extra=extra, key_size=len(key))

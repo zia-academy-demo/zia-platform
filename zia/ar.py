@@ -1852,6 +1852,28 @@ Question added with its files. ||| السؤال اتضاف مع ملفاته.
 Reading and listening questions sit under a passage: pick the passage. ||| أسئلة القراءة والاستماع بتبقى تحت قطعة: اختار القطعة.
 Levels settings ||| إعدادات المستويات
 groups ||| مجموعة
+The questions file ||| ملف الأسئلة
+The answers file (optional) ||| ملف الإجابات (اختياري)
+If the answers are on their own page, put them in the second box: I match every answer to its question by number. Leave it empty when the answers come after the questions in the same file. ||| لو الإجابات في صفحة لوحدها، حطها في الخانة التانية: هربط كل إجابة بسؤالها بالرقم. سيبها فاضية لو الإجابات جاية بعد الأسئلة في نفس الملف.
+The answers ||| الإجابات
+Answers matched to their questions: ||| إجابات اتربطت بأسئلتها:
+Questions still without a correct answer: ||| أسئلة لسه من غير إجابة صح:
+Numbers in the answers file: ||| أرقام في ملف الإجابات:
+The answers file did not cover every question. Those are marked below: pick the correct one by hand, or add the answer to the file and read it again. Nothing is guessed. ||| ملف الإجابات مغطّاش كل الأسئلة. اللي فاضل متعلّم تحت: اختار الإجابة الصح بإيدك، أو ضيفها في الملف واقراه تاني. مش بحدد حاجة من عندي.
+The answers file has numbers with no question: ||| ملف الإجابات فيه أرقام ملهاش سؤال:
+These lines in the answers file could not be read: ||| السطور دي في ملف الإجابات ماعرفتش أقراها:
+No answers file yet. The answers can come in a file of their own, or after the questions in the same file. ||| لسه مفيش ملف إجابات. الإجابات ممكن تيجي في ملف لوحدها، أو بعد الأسئلة في نفس الملف.
+The answers file ||| ملف الإجابات
+Or paste the answers ||| أو الصق الإجابات
+Read the answers ||| اقرأ الإجابات
+Delete this question ||| امسح السؤال ده
+Delete this question? ||| تمسح السؤال ده؟
+The answers file gave an answer that does not fit this question ||| ملف الإجابات فيه إجابة مش مناسبة للسؤال ده
+The answers file has to be a PDF, a Word file or a text file. ||| ملف الإجابات لازم يكون PDF أو وورد أو ملف نص.
+The answers file: %(n)s answers matched to their questions, %(m)s question still without a correct answer. ||| ملف الإجابات: %(n)s إجابة اتربطت بأسئلتها، و%(m)s سؤال لسه من غير إجابة صح.
+The answers file has numbers with no question: %s ||| ملف الإجابات فيه أرقام ملهاش سؤال: %s
+Nothing readable came out of the answers file. ||| مفيش حاجة مقروءة طلعت من ملف الإجابات.
+Pick the answers file, or paste the answers. ||| اختار ملف الإجابات، أو الصق الإجابات.
 Stages ||| المراحل
 stages ||| مراحل
 Stage name ||| اسم المرحلة

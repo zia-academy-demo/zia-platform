@@ -253,8 +253,9 @@ def _tidy(txt):
     return "\n".join(lines)
 
 
-def extract(path):
-    """Return the plain text found in the PDF at path ('' when nothing is readable)."""
+def extract(path, strict=True):
+    """Return the plain text found in the PDF at path ('' when nothing is readable). strict=False skips the
+    "is this a page of prose" test: an answer key is digits and single letters, and it is still worth reading."""
     try:
         raw = open(path, "rb").read()
     except Exception:
@@ -265,6 +266,8 @@ def extract(path):
     except Exception:
         return ""
     txt = _tidy("\n".join(p for p in parts if p))
+    if not strict:
+        return txt
     letters = sum(1 for ch in txt if ch.isalpha())
     if letters < 20 or letters < len(txt) * 0.35:
         return ""

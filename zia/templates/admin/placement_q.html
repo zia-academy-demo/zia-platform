@@ -35,7 +35,9 @@
 <p class="muted small">{{ _('Upload the placement test as a PDF, a Word file or a text file. I read it and show you every question on a review page; nothing is saved until you press save.') }}</p>
 <form method="post" action="{{ url_for('q_import_upload') }}" enctype="multipart/form-data" class="row gap" style="flex-wrap:wrap">{{ m.csrf_in() }}
 <input type="hidden" name="kind" value="placement"><input type="hidden" name="level" value="0"><input type="hidden" name="no" value="0">
-<label>{{ _('The file') }}<input type="file" name="file" accept="application/pdf,.pdf,.docx,.txt" required></label>
+<div class="grid2"><label>{{ _('The questions file') }}<input type="file" name="file" accept="application/pdf,.pdf,.docx,.txt" required></label>
+<label>{{ _('The answers file (optional)') }}<input type="file" name="file2" accept="application/pdf,.pdf,.docx,.txt"></label></div>
+<p class="small muted">{{ _('If the answers are on their own page, put them in the second box: I match every answer to its question by number. Leave it empty when the answers come after the questions in the same file.') }}</p>
 <button class="btn primary">{{ _('Upload and review') }}</button></form>
 {% for i in imports %}<div class="li small"><a href="{{ url_for('q_import_review', iid=i.id) }}">{{ i.filename }}</a> · {{ i.status }} · {{ i.created_at|dt }}</div>{% endfor %}</div>
 {% endblock %}
