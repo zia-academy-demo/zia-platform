@@ -1793,6 +1793,8 @@ Tested, need instructor chat ||| عملوا الاختبار ومحتاجين ك
 Ready for a group ||| جاهزين لمجموعة
 Groups per teacher ||| المجموعات لكل مدرس
 Who booked it? ||| مين اللي حجز؟
+e.g. B1 low ||| مثال: B1 low
+A label the office records by hand for where the person stands right now, saved with who recorded it and when. It does not change his level, his group, his account or anything else on this page. ||| وسم بيتسجل بإيد المكتب بيقول الشخص واقف فين دلوقتي، وبيتحفظ معاه مين سجّله وامتى. مش بيغيّر مستواه ولا مجموعته ولا حسابه ولا أي حاجة تانية في الصفحة دي.
 """
 
 AR = {}

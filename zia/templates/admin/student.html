@@ -157,9 +157,10 @@
 
 {# 11 — the rest #}
 <div class="card"><h3>{{ _('The student stage') }}</h3>
+<p class="muted small">{{ _('A label the office records by hand for where the person stands right now, saved with who recorded it and when. It does not change his level, his group, his account or anything else on this page.') }}</p>
 <form method="post" action="{{ url_for('admin_student_stage', sid=u.id) }}">{{ m.csrf_in() }}
 <div class="two-col"><label>{{ _('The stage') }}<select name="stage_tag"><option value="">{{ _('Not recorded') }}</option>{% for k,en,ar_ in stage_tags %}<option value="{{ k }}" {{ 'selected' if u.stage_tag==k }}>{{ ar_ if lang=='ar' else en }}</option>{% endfor %}</select></label>
-<label>{{ _('Stage level') }}<input name="stage_level" value="{{ u.stage_tag_level or '' }}" maxlength="40" placeholder="B1 low"></label></div>
+<label>{{ _('Stage level') }}<input name="stage_level" value="{{ u.stage_tag_level or '' }}" maxlength="40" placeholder="{{ _('e.g. B1 low') }}"></label></div>
 <label>{{ _('Note') }}<input name="stage_note" value="{{ u.stage_tag_note or '' }}" maxlength="200"></label>
 <button class="btn">{{ _('Save the stage') }}</button>
 {% if u.stage_tag_at %}<p class="small muted">{{ _('Recorded on') }} {{ u.stage_tag_at|d }}{% if u.stage_tag_by %} · {{ who(u.stage_tag_by) }}{% endif %}</p>{% endif %}
