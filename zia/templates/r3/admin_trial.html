@@ -16,7 +16,7 @@
 
 {% call m.modal('newsess', _('Add a trial session')) %}
 <form method="post" action="{{ url_for('admin_trial_session_new') }}" class="stack">{{ m.csrf_in() }}
-<label>{{ _('Students') }}<select name="student_ids" multiple size="6">{% for s in students %}<option value="{{ s.id }}">{{ s.name }}{% if s.phone %} · {{ s.phone }}{% endif %}</option>{% endfor %}</select></label>
+<label>{{ _('Students') }}<select name="student_ids" multiple size="6" data-picker data-required>{% for s in students %}<option value="{{ s.id }}">{{ s.name }}{% if s.phone %} · {{ s.phone }}{% endif %}</option>{% endfor %}</select></label>
 <p class="small muted">{{ _('Pick one student or more. Hold Ctrl to pick more than one.') }}</p>
 <div class="grid2"><label>{{ _('Teacher') }}<select name="teacher_id">{% for t in teachers %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select></label>
 <label>{{ _('Offline or online') }}<select name="mode" data-mode-src><option value="online">{{ _('Online') }}</option><option value="offline">{{ _('Offline') }}</option></select></label></div>

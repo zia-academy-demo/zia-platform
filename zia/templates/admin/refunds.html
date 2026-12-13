@@ -4,7 +4,7 @@
 
 <div class="card"><h3>{{ _('Record a refund') }}</h3>
 <form method="post" action="{{ url_for('admin_refund_new') }}" class="row gap" style="flex-wrap:wrap">{{ m.csrf_in() }}<input type="hidden" name="_once" value="{{ once() }}">
-<label>{{ _('The student') }}<select name="sid" required><option value="">{{ _('Choose the student') }}</option>{% for s in students %}<option value="{{ s.id }}" {{ 'selected' if sid==s.id }}>{{ s.name }} · {{ s.phone }}</option>{% endfor %}</select></label>
+<label>{{ _('The student') }}<select name="sid" data-picker data-required><option value="">{{ _('Choose the student') }}</option>{% for s in students %}<option value="{{ s.id }}" {{ 'selected' if sid==s.id }}>{{ s.name }} · {{ s.phone }}</option>{% endfor %}</select></label>
 <label>{{ _('Amount') }}<input name="amount" type="number" min="1" style="max-width:110px"></label>
 <label>{{ _('Cash back or credit') }}<select name="kind"><option value="cash">{{ _('Cash back') }}</option><option value="credit">{{ _('Keep it as credit') }}</option></select></label>
 <label>{{ _('Method') }}<select name="method"><option value="cash">{{ _('Cash') }}</option><option value="bank">{{ _('Bank account') }}</option><option value="wallet">{{ _('Wallet') }}</option></select></label>
@@ -14,7 +14,7 @@
 
 <div class="card"><h3>{{ _('The refunds') }}</h3>
 <form method="get" action="{{ url_for('admin_refunds') }}" class="row gap" style="flex-wrap:wrap;align-items:end">
-<label>{{ _('The student') }}<select name="sid"><option value="">{{ _('Every student') }}</option>{% for s in students %}<option value="{{ s.id }}" {{ 'selected' if sid==s.id }}>{{ s.name }} · {{ s.phone }}</option>{% endfor %}</select></label>
+<label>{{ _('The student') }}<select name="sid" data-picker><option value="">{{ _('Every student') }}</option>{% for s in students %}<option value="{{ s.id }}" {{ 'selected' if sid==s.id }}>{{ s.name }} · {{ s.phone }}</option>{% endfor %}</select></label>
 <label>{{ _('Cash back or credit') }}<select name="kind"><option value="">{{ _('Both') }}</option><option value="cash" {{ 'selected' if kind=='cash' }}>{{ _('Cash back') }}</option><option value="credit" {{ 'selected' if kind=='credit' }}>{{ _('Credit') }}</option></select></label>
 <label>{{ _('Status') }}<select name="status"><option value="">{{ _('All') }}</option>{% for st in ['pending','confirmed','rejected'] %}<option value="{{ st }}" {{ 'selected' if status==st }}>{{ _(st|capitalize) }}</option>{% endfor %}</select></label>
 <button class="btn small">{{ _('Show') }}</button></form>

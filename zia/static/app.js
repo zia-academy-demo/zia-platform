@@ -624,3 +624,127 @@ var inst=!!py&&py.value==='installments';if(pt)pt.style.display=inst?'':'none';i
 ch.addEventListener('change',function(){fill();sync();});
 pr.addEventListener('input',sync);dc.addEventListener('input',sync);if(py)py.addEventListener('change',sync);
 sync();})();
+
+
+/* A student picker. The select keeps its name and its values and stays in the form; in front of it stands a field
+   with the chosen names as chips and a search box. Typing filters by name or by the digits of a phone number,
+   a tap picks, a second tap on the chip takes it back. Single and multiple selects use the same code. */
+(function () {
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  function digits(s) {
+    return String(s || '').replace(/[٠-٩]/g, function (d) { return String(AR_DIGITS.indexOf(d)); }).replace(/[^0-9]/g, '');
+  }
+  function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+
+  function build(sel) {
+    var opts = Array.prototype.slice.call(sel.options).map(function (o, i) {
+      return { i: i, v: o.value, t: o.textContent.trim(), d: digits(o.textContent), n: norm(o.textContent) };
+    });
+    var empty = opts.filter(function (o) { return o.v === ''; })[0];
+    var real = opts.filter(function (o) { return o.v !== ''; });
+    var multi = !!sel.multiple;
+    var required = sel.hasAttribute('data-required') || sel.hasAttribute('required');
+    sel.removeAttribute('required');
+
+    var wrap = document.createElement('div'); wrap.className = 'picker';
+    var field = document.createElement('div'); field.className = 'picker-field'; field.tabIndex = 0;
+    var chips = document.createElement('span'); chips.className = 'picker-chips';
+    var input = document.createElement('input');
+    input.type = 'text'; input.className = 'picker-search'; input.setAttribute('autocomplete', 'off');
+    input.placeholder = (multi || !empty) ? 'اكتب اسم أو رقم موبايل' : empty.t;
+    field.appendChild(chips); field.appendChild(input);
+    var panel = document.createElement('div'); panel.className = 'picker-panel'; panel.hidden = true;
+    var list = document.createElement('div'); list.className = 'picker-list'; panel.appendChild(list);
+    wrap.appendChild(field); wrap.appendChild(panel);
+    sel.parentNode.insertBefore(wrap, sel);
+    sel.classList.add('picker-native');
+    if (required) wrap.dataset.required = '1';
+
+    function chosen() { return opts.filter(function (o) { return o.v !== '' && sel.options[o.i].selected; }); }
+    function fire() { sel.dispatchEvent(new Event('change', { bubbles: true })); }
+
+    function paintChips() {
+      chips.innerHTML = '';
+      chosen().forEach(function (o) {
+        var c = document.createElement('span'); c.className = 'picker-chip';
+        var s = document.createElement('span'); s.textContent = o.t;
+        var x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'شيل');
+        x.addEventListener('mousedown', function (e) { e.preventDefault(); e.stopPropagation(); pick(o); });
+        c.appendChild(s); c.appendChild(x); chips.appendChild(c);
+      });
+      wrap.classList.toggle('has', chips.children.length > 0);
+    }
+
+    function pick(o) {
+      if (multi) {
+        sel.options[o.i].selected = !sel.options[o.i].selected;
+      } else {
+        var was = sel.options[o.i].selected;
+        opts.forEach(function (x) { sel.options[x.i].selected = false; });
+        if (!was) sel.options[o.i].selected = true;
+        else if (empty) sel.options[empty.i].selected = true;
+      }
+      wrap.classList.remove('err');
+      paintChips(); render(); fire();
+      if (!multi) close();
+    }
+
+    function render() {
+      var q = norm(input.value), qd = digits(input.value);
+      var items = real.filter(function (o) {
+        if (!q) return true;
+        if (qd.length >= 3 && o.d.indexOf(qd) >= 0) return true;
+        return o.n.indexOf(q) >= 0;
+      });
+      list.innerHTML = '';
+      if (!items.length) {
+        var e = document.createElement('div'); e.className = 'picker-empty';
+        e.textContent = 'مفيش حد بالاسم أو الرقم ده'; list.appendChild(e); return;
+      }
+      items.slice(0, 80).forEach(function (o) {
+        var row = document.createElement('div');
+        row.className = 'picker-opt' + (sel.options[o.i].selected ? ' on' : '');
+        row.setAttribute('role', 'option');
+        row.textContent = o.t;
+        row.addEventListener('mousedown', function (e) { e.preventDefault(); pick(o); });
+        list.appendChild(row);
+      });
+    }
+    function open() { panel.hidden = false; wrap.classList.add('open'); render(); input.focus(); }
+    function close() { panel.hidden = true; wrap.classList.remove('open'); input.value = ''; }
+
+    field.addEventListener('click', function () { if (panel.hidden) open(); else input.focus(); });
+    field.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { close(); return; }
+      if (e.key === 'Backspace' && !input.value && multi) {
+        var c = chosen(); if (c.length) pick(c[c.length - 1]); return;
+      }
+      if (e.key === 'Enter') {
+        var first = list.querySelector('.picker-opt');
+        if (!panel.hidden && first) { e.preventDefault(); first.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); }
+      }
+    });
+    input.addEventListener('input', function () { if (panel.hidden) open(); else render(); });
+    input.addEventListener('focus', function () { if (panel.hidden) open(); });
+    document.addEventListener('mousedown', function (e) { if (!wrap.contains(e.target)) close(); });
+
+    if (sel.form) {
+      sel.form.addEventListener('submit', function (e) {
+        if (required && !chosen().length) {
+          e.preventDefault(); wrap.classList.add('err'); open();
+          input.placeholder = 'اختار الطالب الأول';
+        }
+      });
+    }
+    paintChips();
+  }
+
+  function init() {
+    Array.prototype.slice.call(document.querySelectorAll('select[data-picker]')).forEach(function (s) {
+      if (s.dataset.pickerReady) return;
+      s.dataset.pickerReady = '1';
+      build(s);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

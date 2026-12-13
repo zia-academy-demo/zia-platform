@@ -622,3 +622,19 @@ input.price-locked{background:#f1f2f7;color:var(--p2);cursor:not-allowed}
 /* the follow-up card rows: the pickers keep their natural width, the free-text fields take the rest */
 .fu-row select,.fu-row input[type=date]{width:auto;min-width:130px}
 .fu-row .grow{flex:1;min-width:160px}
+
+.picker{position:relative;width:100%}
+.picker-native{display:none!important}
+.picker-field{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:38px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:text}
+.picker-field:focus-within{outline:2px solid var(--p);outline-offset:1px}
+.picker.err .picker-field{border-color:var(--bad);background:#fff7f8}
+.picker-chips{display:flex;flex-wrap:wrap;gap:4px}
+.picker-chip{display:inline-flex;align-items:center;gap:5px;background:var(--soft);color:var(--p);border:1px solid var(--pl);border-radius:999px;padding:2px 4px 2px 9px;font-size:12px;max-width:100%}
+.picker-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+.picker-chip button{border:0;background:transparent;color:var(--p);cursor:pointer;font-size:15px;line-height:1;padding:0 3px}
+.picker-search{border:0!important;outline:0;flex:1;min-width:110px;padding:3px!important;background:transparent;font:inherit;color:var(--tx)}
+.picker-panel{position:absolute;z-index:80;inset-inline:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px rgba(43,21,32,.16);max-height:270px;overflow:auto}
+.picker-opt{padding:8px 11px;cursor:pointer;font-size:13px}
+.picker-opt:hover{background:var(--soft)}
+.picker-opt.on{background:var(--soft);font-weight:600;color:var(--p)}
+.picker-empty{padding:11px;color:var(--mu);font-size:13px}
