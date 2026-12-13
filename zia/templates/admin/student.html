@@ -65,15 +65,40 @@
 <label>{{ _('Starting level') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if booking.level_id==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label>
 <label>{{ _('Package') }}<select name="levels">{% for n in [1,2,3] %}<option value="{{ n }}" {{ 'selected' if n==booking.levels }}>{{ lvcount(n) }}</option>{% endfor %}</select></label>
 <button class="btn small">{{ _('Edit the booking') }}</button></form>{% endif %}{% endif %}
-<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="booking">
+<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack" data-booking-form>{{ m.csrf_in() }}<input type="hidden" name="action" value="booking_save">
 <div class="grid2">
-<label>{{ _('The offer') }}<select name="offer_id"><option value="">{{ _('No offer') }}</option>{% for o in offers %}<option value="{{ o.id }}" {{ 'selected' if enr and enr[0].offer_id==o.id }}>{{ o.label }} · {{ money(o.amount) }}</option>{% endfor %}</select></label>
+<label>{{ _('What did he book?') }}<select name="book_choice" data-book-choice>
+<option value="">{{ _('Pick what he booked') }}</option>
+<optgroup label="{{ _('From the price list') }}">{% for o in offers %}<option value="o:{{ o.id }}" data-amount="{{ o.amount }}">{{ o.label }}</option>{% endfor %}</optgroup>
+<optgroup label="{{ _('A price I type myself') }}">{% for n in [1,2,3] %}<option value="k:{{ n }}">{{ lvcount(n) }}</option>{% endfor %}<option value="k:private">{{ _('Private session') }}</option><option value="k:private_group">{{ _('Private group') }}</option></optgroup>
+</select></label>
 <label>{{ _('Starting level') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if u.level_id==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label></div>
-<p class="muted small">{{ _('The offer saves the price it was sold at. The level is yours to pick; the offer start level is only a suggestion.') }}</p>
 <div class="grid2">
-<label>{{ _('Who booked it?') }}<select name="cs_agent"><option value="">—</option>{% for p in staff_list %}<option value="{{ p.id }}" {{ 'selected' if u.cs_agent==p.id }}>{{ p.name }}</option>{% endfor %}</select></label>
-<label>{{ _('Booked on') }}<input type="date" name="booked_at" data-dt-show="d" value="{{ u.booked_at or '' }}"></label></div>
-<button class="btn primary">{{ _('Save the booking') }}</button></form></div>
+<label>{{ _('Total price') }}<input name="total_price" type="number" min="0" step="1" inputmode="numeric" data-price></label>
+<label>{{ _('Discount') }}<input name="discount" type="number" min="0" step="1" value="0" data-discount></label></div>
+<label data-reason hidden>{{ _('The reason for the discount') }}<input name="discount_reason" maxlength="200" placeholder="{{ _('Scholarship, a brother, a special case') }}"></label>
+<p class="muted small" data-net hidden>{{ _('Net after the discount') }}: <b></b></p>
+<div class="grid2">
+<label>{{ _('How is he paying?') }}<select name="pay_mode" data-pay><option value="cash">{{ _('Cash') }}</option><option value="installments">{{ _('Installments') }}</option></select></label>
+<label data-parts-wrap hidden>{{ _('Number of installments') }}<input name="parts" type="number" min="1" max="5" value="1"></label></div>
+<div class="grid2">
+<label data-first-wrap hidden>{{ _('First due') }}<input type="date" name="first_due" data-dt-show="d" value="{{ today }}"></label>
+<label>{{ _('Who booked it?') }}<select name="cs_agent"><option value="">—</option>{% for p in staff_list %}<option value="{{ p.id }}" {{ 'selected' if u.cs_agent==p.id }}>{{ p.name }}</option>{% endfor %}</select></label></div>
+<label>{{ _('Booked on') }}<input type="date" name="booked_at" data-dt-show="d" value="{{ u.booked_at or today }}"></label>
+<button class="btn primary">{{ _('Save the booking') }}</button></form>
+<p class="small muted">{{ _('The actual price is what counts: the discount is the difference between it and the total. Nothing is marked paid here; payments are approved on the payments screen.') }}</p>
+<script>(function(){var f=document.querySelector('[data-booking-form]');if(!f)return;
+var ch=f.querySelector('[data-book-choice]'),pr=f.querySelector('[data-price]'),dc=f.querySelector('[data-discount]'),
+rs=f.querySelector('[data-reason]'),nt=f.querySelector('[data-net]'),py=f.querySelector('[data-pay]'),
+pt=f.querySelector('[data-parts-wrap]'),fd=f.querySelector('[data-first-wrap]');
+function fill(){var o=ch.options[ch.selectedIndex],a=o?o.getAttribute('data-amount'):null;if(a)pr.value=a;}
+function sync(){var t=parseInt(pr.value||'0',10)||0,d=parseInt(dc.value||'0',10)||0;
+if(rs)rs.hidden=!(d>0);
+if(nt){nt.hidden=!(t>0);nt.querySelector('b').textContent=Math.max(0,t-d).toLocaleString('en-US');}
+var inst=!!py&&py.value==='installments';if(pt)pt.hidden=!inst;if(fd)fd.hidden=!inst;}
+ch.addEventListener('change',function(){fill();sync();});
+pr.addEventListener('input',sync);dc.addEventListener('input',sync);if(py)py.addEventListener('change',sync);
+sync();})();</script></div>
 
 {# 5b — the student came back: a level he already covered, booked again #}
 {% if repeats %}<div class="card"><h3>{{ _('The student came back') }}</h3>
@@ -102,29 +127,7 @@
 <button class="btn">{{ _('Save the plan') }}</button></form></details>
 {% if a.money.discount %}<p class="small"><b>{{ _('Discount') }}:</b> {% if a.discount_approved_by %}<span class="badge b-active">{{ _('Approved') }}</span> {{ who(a.discount_approved_by) }}{% if a.discount_reason %} · {{ a.discount_reason }}{% endif %}{% else %}<span class="badge b-pending">{{ _('Waiting for approval') }}</span>{% if a.discount_reason %} · {{ a.discount_reason }}{% endif %}{% if me.role in ('owner','management') %}<form method="post" action="{{ url_for('admin_approve_discount', eid=a.id) }}" style="display:inline">{{ m.csrf_in() }}<button class="btn small">{{ _('Approve it') }}</button></form>{% endif %}{% endif %}</p>{% endif %}</div>{% endfor %}
 
-{# 6b - a booking the desk takes by hand: what he bought, the price it was sold at, how he pays #}
-<div class="card"><h3>{{ _('New booking entry') }}</h3>
-<p class="muted small">{{ _('For a student who has just messaged and paid nothing yet. The account above recalculates from what you save here.') }}</p>
-<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="booking_manual">
-<div class="grid2">
-<label>{{ _('What did he book?') }}<select name="book_kind">{% for n in [1,2,3] %}<option value="{{ n }}">{{ lvcount(n) }}</option>{% endfor %}<option value="private">{{ _('Private session') }}</option><option value="private_group">{{ _('Private group') }}</option></select></label>
-<label>{{ _('Starting level') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if u.level_id==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label></div>
-<div class="grid2">
-<label>{{ _('Total price') }}<input name="total_price" type="number" min="0" step="1" inputmode="numeric" data-price-field></label>
-<label>{{ _('Or pick it from the price list') }}<select name="total_preset" data-price-source><option value="">{{ _('Type it myself') }}</option>{% for p in price_presets %}<option value="{{ p.amount }}" data-label="{{ p.label }} · {{ money(p.amount) }}">{{ p.label }} · {{ money(p.amount) }}</option>{% endfor %}{% for o in offers %}<option value="{{ o.amount }}" data-label="{{ o.label }} · {{ money(o.amount) }}">{{ o.label }} · {{ money(o.amount) }}</option>{% endfor %}</select></label></div>
-<p class="muted small" data-price-note hidden>{{ _('Price from the list') }}: <b></b></p>
-<p class="muted small">{{ _('Type the total yourself, or pick one from the list and the field locks to that price.') }}</p>
-<div class="grid2">
-<label>{{ _('Discount') }}<input name="discount" type="number" min="0" step="1" value="0"></label>
-<label>{{ _('The actual price') }}<input name="actual_price" type="number" min="0" step="1" inputmode="numeric"></label></div>
-<label class="chk"><input type="checkbox" name="no_discount" value="1"> {{ _('No discount') }}</label>
-<label>{{ _('The reason for the discount') }}<input name="discount_reason" maxlength="200" placeholder="{{ _('Scholarship, a brother, a special case') }}"></label>
-<div class="grid2">
-<label>{{ _('How is he paying?') }}<select name="pay_mode"><option value="cash">{{ _('Cash') }}</option><option value="installments">{{ _('Installments') }}</option></select></label>
-<label>{{ _('Number of installments') }}<input name="parts" type="number" min="1" max="12" value="1"></label></div>
-<label>{{ _('First due') }}<input type="date" name="first_due" data-dt-show="d" value="{{ today }}"></label>
-<button class="btn primary">{{ _('Save the booking') }}</button></form>
-<p class="small muted">{{ _('The actual price is what counts: the discount is the difference between it and the total. Nothing is marked paid here; payments are approved on the payments screen.') }}</p></div>
+
 
 {# 7 — the contract: he read it and signed it #}
 <div class="card"><h3>{{ _('The contract') }} {% if u.contract_signed %}<span class="badge b-active">{{ _('Signed') }}</span>{% else %}<span class="badge b-pending">{{ _('Not signed yet') }}</span>{% endif %}</h3>

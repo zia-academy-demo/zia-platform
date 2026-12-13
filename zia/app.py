@@ -1637,120 +1637,96 @@ def register(app):
             except ValueError as e:
                 get_db().rollback()
                 flash_(tr(g.lang, str(e)), "err")
-        elif a == "booking":
-            oid = to_int(f.get("offer_id"))
-            lv = to_int(f.get("level_id"))
-            cs = to_int(f.get("cs_agent"))
-            when = clean(f.get("booked_at"), 20) or S.today().isoformat()  # an empty date means today, never blank
+        elif a == "booking_save":
+            # One form for the whole booking: what he bought (a package from the price list, or a price the desk types),
+            # the price it was sold at, how he pays, and who took it. It writes the same records the two old cards wrote:
+            # the student's level and booking date, the enrollment, the plan with its installments, and the booking row.
+            choice = clean(f.get("book_choice"), 20)
+            oid = to_int(choice[2:]) if choice.startswith("o:") else 0
+            kind = choice[2:] if choice.startswith("k:") else ""
             offer = q("SELECT * FROM offers WHERE id=? AND active=1", (oid,), one=True) if oid else None
-            if oid and not offer:
-                flash_(tr(g.lang, "The offer is no longer available."), "err")
+            if not choice or (oid and not offer) or (not oid and kind not in ("1", "2", "3", "private", "private_group")):
+                flash_(tr(g.lang, "Pick what he booked."), "err")
                 return redirect(url_for("admin_student", sid=sid))
-            # the offer's start level is a suggestion: it fills in only when the employee picked nothing, and the
-            # level the employee chose always wins, because a returning student can start where the offer does not.
-            if offer and not lv and offer["level_number"]:
-                lrow = q("SELECT id FROM levels WHERE number=?", (offer["level_number"],), one=True)
-                if lrow:
-                    lv = lrow["id"]
-            if offer and not lv:
-                flash_(tr(g.lang, "Pick the level the booking is for."), "err")
-                return redirect(url_for("admin_student", sid=sid))
-            amount = offer["amount"] if offer else 0
-            levels = offer["levels"] if offer else 1
-            # the booking keeps the price agreed today, so a later change to the offer cannot rewrite what he was told
-            e = q("SELECT id FROM enrollments WHERE student_id=? ORDER BY id DESC LIMIT 1", (sid,), one=True)
-            eid = e["id"] if e else None
-            # what he is about to cover, and whether he already covered any of it: a level he did before makes this
-            # booking a repeat, and the repeated level is the one he is on now. The subscription this booking rewrites
-            # is not counted against it.
-            run = level_run(lv, levels)
-            reps = repeats_in(sid, run, enrollment_id=eid)
-            ex("UPDATE students SET cs_agent=?, booked_at=? WHERE user_id=?", (cs or None, when, sid))
-            now_level = (level_id_of(reps[0]) if reps else None) or lv
-            if now_level and q("SELECT 1 FROM levels WHERE id=?", (now_level,), one=True):
-                ex("UPDATE students SET level_id=? WHERE user_id=?", (now_level, sid))
-            if offer and eid:
-                ex("UPDATE enrollments SET offer_id=?, price=?, package_levels=? WHERE id=?",
-                   (oid, amount, levels, eid))
-            elif offer:
-                eid = ex("""INSERT INTO enrollments(student_id,level_id,status,package_levels,price,offer_id,created_by)
-                            VALUES(?,?,'pending_payment',?,?,?,?)""",
-                         (sid, lv, levels, amount, oid, g.user["id"]))
-            ex("""INSERT INTO bookings(student_id,enrollment_id,offer_id,offer_label,amount,levels,level_id,cs_agent,
-                                     booked_at,level_sequence,repeat_levels,created_by)
-                  VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
-               (sid, eid, oid or None, (offer["label"] if offer else ""), amount, levels, lv, cs or None, when,
-                ",".join(str(x) for x in run), ",".join(str(x) for x in reps), g.user["id"]))
-            recompute_repeats(sid)
-            audit(g.user["id"], "booking", "%s offer=%s amount=%s level=%s cs=%s repeat=%s"
-                  % (sid, oid, amount, lv, cs, ",".join(str(x) for x in reps) or "-"))
-            commit()
-            flash_(tr(g.lang, "The booking was saved."))
-        elif a == "booking_manual":
-            # The desk takes a booking by hand: what he bought, the price it was sold at, and how he pays.
-            # The account block above recalculates from what this writes; nothing here is a counter.
-            kind = f.get("book_kind") or "1"
             lv = to_int(f.get("level_id"))
+            # the offer's start level is a suggestion: the level the employee picked always wins
+            if not lv and offer and offer["level_number"]:
+                lrow = q("SELECT id FROM levels WHERE number=?", (offer["level_number"],), one=True)
+                lv = lrow["id"] if lrow else None
             if not lv or not q("SELECT 1 FROM levels WHERE id=?", (lv,), one=True):
                 flash_(tr(g.lang, "Pick the level the booking is for."), "err")
                 return redirect(url_for("admin_student", sid=sid))
-            if kind == "private":
-                levels_n, ctype, fmt, label = 1, "general", "private", tr(g.lang, "Private session")
-            elif kind == "private_group":
-                levels_n, ctype, fmt, label = 1, "general", "group", tr(g.lang, "Private group")
+            if offer:
+                levels_n = max(1, min(3, offer["levels"] or 1))
+                label = offer["label"]
+                listed = offer["amount"] or 0
+                ctype = fmt = None
             else:
-                levels_n = int(kind) if kind in ("1", "2", "3") else 1
-                ctype, fmt = None, None
-                label = lvcount(levels_n)
-            # the total: what he types wins, and the price list only fills an empty field
-            total = to_int(f.get("total_price"), 0) or to_int(f.get("total_preset"), 0)
+                if kind == "private":
+                    levels_n, ctype, fmt, label = 1, "general", "private", tr(g.lang, "Private session")
+                elif kind == "private_group":
+                    levels_n, ctype, fmt, label = 1, "general", "group", tr(g.lang, "Private group")
+                else:
+                    levels_n, ctype, fmt = int(kind), None, None
+                    label = lvcount(levels_n)
+                listed = 0
+            # the total: what the employee typed wins, and the price list only fills an empty field
+            total = to_int(f.get("total_price"), 0) or listed
             if total <= 0:
                 flash_(tr(g.lang, "Enter the total price."), "err")
                 return redirect(url_for("admin_student", sid=sid))
-            # the actual price is the authority: the discount is what it comes to against the total
-            typed_actual = str(f.get("actual_price") or "").strip()
-            if f.get("no_discount"):
-                disc, actual = 0, total
-            elif typed_actual != "":
-                actual = to_int(typed_actual, 0)
-                disc = total - actual
-            else:
-                disc = to_int(f.get("discount"), 0)
-                actual = total - disc
-            if actual < 0 or disc < 0:
+            disc = to_int(f.get("discount"), 0)
+            if disc < 0 or disc > total:
                 flash_(tr(g.lang, "The actual price cannot be more than the total."), "err")
                 return redirect(url_for("admin_student", sid=sid))
-            reason = clean(f.get("discount_reason"), 200)
+            actual = total - disc
+            reason = clean(f.get("discount_reason"), 200) if disc else ""
+            if disc and not reason:
+                flash_(tr(g.lang, "Write the reason for the discount."), "err")
+                return redirect(url_for("admin_student", sid=sid))
             pay = f.get("pay_mode") or "cash"
-            parts = max(1, min(12, to_int(f.get("parts"), 1))) if pay == "installments" else 1
+            parts = max(1, min(5, to_int(f.get("parts"), 1))) if pay == "installments" else 1
             first_due = (clean(f.get("first_due"), 10) if pay == "installments" else "") or S.today().isoformat()
+            cs = to_int(f.get("cs_agent"))
+            when = clean(f.get("booked_at"), 20) or S.today().isoformat()  # an empty date means today, never blank
             try:
-                # a booking that was never paid for yet is the same purchase: it is corrected, not duplicated
-                e = q("""SELECT * FROM enrollments WHERE student_id=? ORDER BY id DESC LIMIT 1""", (sid,), one=True)
-                reuse = bool(e) and e["status"] == "pending_payment" and not q(
-                    "SELECT 1 FROM payments WHERE enrollment_id=?", (e["id"],), one=True)
+                e = q("SELECT * FROM enrollments WHERE student_id=? ORDER BY id DESC LIMIT 1", (sid,), one=True)
+                eid = e["id"] if e else None
+                # what he is about to cover, and whether he already covered any of it: a level he did before makes this
+                # booking a repeat, and the repeated level is the one he is on now.
+                run = level_run(lv, levels_n)
+                reps = repeats_in(sid, run, enrollment_id=eid)
+                # an enrollment nobody has paid a piastre on yet is the same purchase: it is corrected, not duplicated.
+                reuse = bool(e) and not q("""SELECT 1 FROM payments WHERE enrollment_id=? AND status='approved'""",
+                                          (e["id"],), one=True)
                 if reuse:
                     eid = e["id"]
                     ex("UPDATE enrollments SET level_id=? WHERE id=?", (lv, eid))
                 else:
-                    eid = ex("""INSERT INTO enrollments(student_id,level_id,status,package_levels,price,created_by)
-                                VALUES(?,?,'pending_payment',?,0,?)""", (sid, lv, levels_n, g.user["id"]))
+                    eid = ex("""INSERT INTO enrollments(student_id,level_id,status,package_levels,price,offer_id,created_by)
+                                VALUES(?,?,'pending_payment',?,0,?,?)""",
+                             (sid, lv, levels_n, oid or None, g.user["id"]))
+                if oid:
+                    ex("UPDATE enrollments SET offer_id=? WHERE id=?", (oid, eid))
                 if ctype or fmt:
                     ex("""UPDATE students SET course_type=COALESCE(?,course_type), format=COALESCE(?,format)
                           WHERE user_id=?""", (ctype, fmt, sid))
-                ex("UPDATE students SET level_id=?, booked_at=? WHERE user_id=?", (lv, S.today().isoformat(), sid))
+                now_level = (level_id_of(reps[0]) if reps else None) or lv
+                if now_level and q("SELECT 1 FROM levels WHERE id=?", (now_level,), one=True):
+                    ex("""UPDATE students SET level_id=?, booked_at=?, cs_agent=COALESCE(?,cs_agent)
+                          WHERE user_id=?""", (now_level, when, cs or None, sid))
+                # the plan is the authority on price, discount and installments; the account block recalculates from it
                 S.set_enrollment_plan(get_db(), eid, levels_n, price=total, discount=disc, parts=parts,
                                       first_due=first_due, reason=reason, user=dict(g.user))
-                run = level_run(lv, levels_n)
-                reps = repeats_in(sid, run, enrollment_id=eid)
                 ex("""INSERT INTO bookings(student_id,enrollment_id,offer_id,offer_label,amount,levels,level_id,cs_agent,
                                          booked_at,level_sequence,repeat_levels,created_by)
                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
-                   (sid, eid, None, label, actual, levels_n, lv, g.user["id"], S.today().isoformat(),
+                   (sid, eid, oid or None, label, actual, levels_n, lv, cs or g.user["id"], when,
                     ",".join(str(x) for x in run), ",".join(str(x) for x in reps), g.user["id"]))
                 recompute_repeats(sid)
-                audit(g.user["id"], "booking_manual", "%s eid=%s kind=%s total=%s disc=%s actual=%s parts=%s"
-                      % (sid, eid, kind, total, disc, actual, parts))
+                audit(g.user["id"], "booking_save",
+                      "%s eid=%s choice=%s total=%s disc=%s actual=%s parts=%s level=%s cs=%s repeat=%s"
+                      % (sid, eid, choice, total, disc, actual, parts, lv, cs, ",".join(str(x) for x in reps) or "-"))
                 commit()
                 flash_(tr(g.lang, "The booking is saved. The account above now shows it."))
             except (ValueError, TypeError) as err:

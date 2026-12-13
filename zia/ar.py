@@ -1795,6 +1795,10 @@ Groups per teacher ||| المجموعات لكل مدرس
 Who booked it? ||| مين اللي حجز؟
 e.g. B1 low ||| مثال: B1 low
 A label the office records by hand for where the person stands right now, saved with who recorded it and when. It does not change his level, his group, his account or anything else on this page. ||| وسم بيتسجل بإيد المكتب بيقول الشخص واقف فين دلوقتي، وبيتحفظ معاه مين سجّله وامتى. مش بيغيّر مستواه ولا مجموعته ولا حسابه ولا أي حاجة تانية في الصفحة دي.
+Pick what he booked. ||| اختار هو حجز إيه.
+From the price list ||| من قايمة الأسعار
+A price I type myself ||| سعر بكتبه بنفسي
+Net after the discount ||| الصافي بعد الخصم
 """
 
 AR = {}
