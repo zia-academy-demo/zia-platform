@@ -2421,8 +2421,9 @@ def register(app):
                 return redirect(url_for("admin_placement_questions"))
             sec = f.get("section") if f.get("section") in [k for k, _en, _ar in PQ_SECTIONS] else "grammar"
             opts = [clean(f.get("o%d" % i), 120) for i in range(4)]
-            if not clean(f.get("text"), 300) or any(not o for o in opts):
-                flash_(tr(g.lang, "Fill the question and all 4 options."), "err")
+            has_doc = any(x and x.filename for x in request.files.getlist("docs"))
+            if (not clean(f.get("text"), 300) and not has_doc) or any(not o for o in opts):
+                flash_(tr(g.lang, "Type the question, or attach a PDF or Word file for it, and fill the 4 options."), "err")
                 return redirect(url_for("admin_placement_questions"))
             pid = to_int(f.get("passage_id")) or None
             if sec in ("reading", "listening") and not pid:

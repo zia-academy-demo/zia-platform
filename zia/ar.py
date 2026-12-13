@@ -1850,6 +1850,12 @@ The files are on this question. ||| الملفات اتحفظت على السؤ�
 Pick a file first. ||| اختار ملف الأول.
 Question added with its files. ||| السؤال اتضاف مع ملفاته.
 Reading and listening questions sit under a passage: pick the passage. ||| أسئلة القراءة والاستماع بتبقى تحت قطعة: اختار القطعة.
+1. The question text (type it here, or leave it empty and attach a file) ||| ١. نص السؤال (اكتبه هنا، أو سيبها فاضية وارفع ملف)
+2. A PDF or Word file for the question (you can pick more than one) ||| ٢. مرفق PDF أو وورد للسؤال (تقدر تختار أكتر من ملف)
+3. The audio for the question (you can pick more than one) ||| ٣. أوديو السؤال (تقدر تختار أكتر من ملف)
+Type the question, or attach a PDF or Word file for it, and fill the 4 options. ||| اكتب السؤال أو ارفع ملف ليه، واملا الاختيارات الأربعة.
+The question is in the attached file ||| السؤال في الملف المرفق
+The question text ||| نص السؤال
 """
 
 AR = {}
