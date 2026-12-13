@@ -1,14 +1,50 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><h1>{{ _('Alerts') }}</h1><a class="btn" href="{{ url_for('supervisor_home') }}">{{ _('Back') }}</a></div>
-<div class="card"><h3>{{ _('Instructors who did not enter the session') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Instructor') }}</th><th>{{ _('Group') }}</th><th>{{ _('Mode') }}</th><th>{{ _('Session') }}</th><th>{{ _('Date') }}</th></tr></thead><tbody>
-{% for r in no_enter %}<tr><td>{{ r.tname or '—' }}</td><td><a href="{{ url_for('supervisor_group', gid=r.gid) }}">{{ r.gname }}</a></td><td>{{ _('Online') if r.mode=='online' else _('Offline') }}</td><td>#{{ r.number }}</td><td>{{ r.date|d }} <small class="muted">{{ r.start_time }}</small></td></tr>{% else %}<tr><td colspan="5" class="muted">{{ _('Nothing here.') }}</td></tr>{% endfor %}</tbody></table></div></div>
-<div class="card"><h3>{{ _('Material not uploaded') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Instructor') }}</th><th>{{ _('Group') }}</th><th>{{ _('Session') }}</th><th>{{ _('Ended') }}</th><th>{{ _('Waiting') }}</th></tr></thead><tbody>
-{% for r in no_material %}<tr><td>{{ r.tname or '—' }}</td><td><a href="{{ url_for('supervisor_group', gid=r.gid) }}">{{ r.gname }}</a></td><td>#{{ r.number }}</td><td>{{ r.date|d }} <small class="muted">{{ r.end_time }}</small></td><td><span class="pill-gold">{{ r.overdue_h|round|int }}h</span></td></tr>{% else %}<tr><td colspan="5" class="muted">{{ _('Nothing here.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+
+<div class="card"><p class="small muted">{{ _('Every alert in one place: a lecture nobody entered, material that was not uploaded, a student who was absent, a student who did not attend at all, and a student who did not do the assignment. Filter by the student name or phone, the instructor, the group, or a month, a week, a day or a range of days — the page follows the filter as you set it.') }}</p>
+<form method="get" class="filters xls-form" data-live-filter>
+<label>{{ _('The kind of alert') }}<select name="kind"><option value="">{{ _('All of them') }}</option>{% for k in kinds %}<option value="{{ k }}" {{ 'selected' if f.kind==k }}>{{ _(titles[k]) }}</option>{% endfor %}</select></label>
+<label>{{ _('The student name or phone') }}<input name="q" value="{{ f.q }}" placeholder="{{ _('Name or phone') }}" autocomplete="off"></label>
+<label>{{ _('The instructor') }}<select name="teacher"><option value="">{{ _('All of them') }}</option>{% for t in teachers_f %}<option value="{{ t.id }}" {{ 'selected' if f.teacher==t.id }}>{{ t.name }}</option>{% endfor %}</select></label>
+<label>{{ _('The group') }}<select name="group"><option value="">{{ _('All of them') }}</option>{% for g in groups_f %}<option value="{{ g.id }}" {{ 'selected' if f.group==g.id }}>{{ g.name }}</option>{% endfor %}</select></label>
+<label>{{ _('The month') }}<select name="month"><option value="">{{ _('Any month') }}</option>{% for mo in months %}<option value="{{ mo }}" {{ 'selected' if f.month==mo }}>{{ mo[5:7]|int|arn }}/{{ mo[:4]|arn }}</option>{% endfor %}</select></label>
+<label>{{ _('The week') }}<select name="week"><option value="">{{ _('Any week') }}</option>{% for w, lab in weeks %}<option value="{{ w }}" {{ 'selected' if f.week==w }}>{{ lab }}</option>{% endfor %}</select></label>
+<label>{{ _('The day') }}<input type="date" name="day" value="{{ f.day }}" data-dt-show="d"></label>
+<label>{{ _('From') }}<input type="date" name="from" value="{{ f.frm }}" data-dt-show="d"></label>
+<label>{{ _('To') }}<input type="date" name="to" value="{{ f.to }}" data-dt-show="d"></label>
+<div class="xls-actions"><button class="btn primary">{{ _('Filter') }}</button><a class="btn" href="{{ url_for('supervisor_alerts') }}">{{ _('Clear the filter') }}</a></div>
+</form>
+<p class="small muted" style="margin-top:8px">{{ _('Showing') }} {{ start|d }} – {{ end|d }}{% if f.q or f.teacher or f.group or f.month or f.week or f.day or f.frm or f.to %} · {{ _('the filter is on') }}{% endif %}</p></div>
+
+{% for k in kinds if k in feed %}
+{% set blk = feed[k] %}
+<div class="card">
+<div class="page-h"><h3 style="margin:0">{{ _(titles[k]) }}</h3><span class="badge">{{ blk.total|arn }} {{ _('alerts') }}</span><span class="grow"></span>{% if blk.total > blk.rows|length %}<span class="small muted">{{ _('The first') }} {{ blk.rows|length|arn }} {{ _('are shown; narrow the filter to see the rest.') }}</span>{% endif %}</div>
+{% if blk.rows %}<div class="tablewrap"><table class="xls"><colgroup><col style="width:15%"><col style="width:10%"><col style="width:16%"><col style="width:8%"><col style="width:10%"><col style="width:12%"><col style="width:29%"></colgroup><thead><tr>
+{% if k.startswith('student') %}<th>{{ _('The student') }}</th><th>{{ _('Phone') }}</th>{% else %}<th>{{ _('The instructor') }}</th><th>{{ _('Mode') }}</th>{% endif %}
+<th>{{ _('The group') }}</th><th>{{ _('Level') }}</th><th>{{ _('The lecture') }}</th><th>{{ _('Date') }}</th><th>{{ _('What happened') }}</th></tr></thead><tbody>
+{% for r in blk.rows %}<tr>
+{% if k.startswith('student') %}<td><a href="{{ url_for('admin_student', sid=r.stid) }}">{{ r.sname }}</a></td><td class="en">{{ r.sphone or '—' }}</td>
+{% else %}<td>{% if r.tid %}<a href="{{ url_for('supervisor_instructor', tid=r.tid) }}">{{ r.tname or '—' }}</a>{% else %}—{% endif %}</td><td>{{ _('Online') if r.mode=='online' else _('Offline') }}</td>{% endif %}
+<td><a href="{{ url_for('supervisor_group', gid=r.gid) }}">{{ r.gname }}</a></td>
+<td>{{ r.lnum|arn }}</td>
+<td><a href="{{ url_for('supervisor_group', gid=r.gid) }}">{{ _('Lecture') }} {{ r.number|arn }}</a></td>
+<td>{{ r.date|d }} <small class="muted">{{ r.start_time }}</small></td>
+<td>{% if k=='teacher_no_enter' %}{{ _('The lecture ended and nobody opened it: no attendance was recorded either.') }}
+{% elif k=='teacher_no_material' %}{{ _('The lecture ended %(h)s hours ago and no material or recording is on it.')|format(h=r.overdue_h|round|int|arn) }}
+{% elif k=='student_absent' %}{{ _('Marked absent on this lecture.') }}
+{% elif k=='student_missing' %}{{ _('On the group and the lecture was held, but there is no attendance for this student.') }}
+{% else %}{{ _('This lecture has %(n)s questions and this student answered none of them.')|format(n=r.qn|arn) }}{% endif %}</td>
+</tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="small muted">{% if f.q or f.teacher or f.group or f.month or f.week or f.day or f.frm or f.to %}{{ _('Nothing here with this filter.') }}{% else %}{{ _('Nothing of this kind in these days.') }}{% endif %}</p>{% endif %}
+</div>
+{% endfor %}
+
 <div class="card"><h3>{{ _('Who gets the material alerts') }}</h3>
 <p class="muted">{{ _('The alert goes to every active account with one of these roles. Alerts are in-platform notifications only.') }}<br>{{ _('Timing') }}: {{ steps|join(', ') }} {{ _('hours after the lecture ends') }}, {{ _('then every') }} {{ repeat|round|int }} {{ _('hours until the material is uploaded') }}.</p>
 <form method="post" class="stack">{{ m.csrf_in() }}
 {% for r in choices %}<label class="row gap"><input type="checkbox" name="roles" value="{{ r }}" {{ 'checked' if r in chosen }}> {{ _(r|capitalize) }}</label>{% endfor %}
 <button class="btn primary">{{ _('Save') }}</button></form>
-<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>{{ _('Account') }}</th><th>{{ _('Role') }}</th></tr></thead><tbody>
+<div class="tablewrap" style="margin-top:12px"><table class="xls"><thead><tr><th>{{ _('Account') }}</th><th>{{ _('Role') }}</th></tr></thead><tbody>
 {% for p in people %}<tr><td>{{ p.name }}</td><td>{{ _(role_name(p.role)) }}{% if p.role in chosen %} ✓{% endif %}</td></tr>{% endfor %}</tbody></table></div></div>
 {% endblock %}

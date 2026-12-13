@@ -1852,6 +1852,38 @@ Question added with its files. ||| السؤال اتضاف مع ملفاته.
 Reading and listening questions sit under a passage: pick the passage. ||| أسئلة القراءة والاستماع بتبقى تحت قطعة: اختار القطعة.
 Levels settings ||| إعدادات المستويات
 groups ||| مجموعة
+All of them ||| كلهم
+Any month ||| أي شهر
+Any week ||| أي أسبوع
+Clear the filter ||| امسح الفلتر
+Filter ||| فلتر
+Name or phone ||| الاسم أو التليفون
+Nothing here with this filter. ||| مفيش حاجة بالفلتر ده.
+Nothing of this kind in these days. ||| مفيش ولا حالة من النوع ده في المدة دي.
+Showing ||| بتشوف
+The first ||| أول
+The group ||| المجموعة
+The instructor ||| المعلم
+The kind of alert ||| نوع التنبيه
+The lecture ||| المحاضرة
+Lecture ||| محاضرة
+The month ||| الشهر
+The student name or phone ||| اسم الطالب أو رقم تليفونه
+The week ||| الأسبوع
+alerts ||| تنبيه
+The instructor did not enter the lecture ||| المعلم ما دخلش المحاضرة
+The material was not uploaded ||| الماتريال ما اترفعتش
+The student was absent ||| الطالب غاب
+The student did not attend ||| الطالب ما حضرش خالص
+The student did not do the assignment ||| الطالب ما عملش الأسيـمنت
+are shown; narrow the filter to see the rest. ||| ظاهرين؛ ضيّق الفلتر تشوف الباقي.
+the filter is on ||| الفلتر شغال
+Marked absent on this lecture. ||| متسجل غايب.
+On the group and the lecture was held, but there is no attendance for this student. ||| على المجموعة والمحاضرة اتعملت، ومفيش له أي حضور متسجل خالص.
+The lecture ended and nobody opened it: no attendance was recorded either. ||| محدش فتح المحاضرة، ومفيش حضور اتسجل.
+The lecture ended %(h)s hours ago and no material or recording is on it. ||| خلصت من %(h)s ساعة ومفيش عليها ماتريال ولا تسجيل.
+This lecture has %(n)s questions and this student answered none of them. ||| عليها %(n)s سؤال، ومحلش ولا واحد.
+Every alert in one place: a lecture nobody entered, material that was not uploaded, a student who was absent, a student who did not attend at all, and a student who did not do the assignment. Filter by the student name or phone, the instructor, the group, or a month, a week, a day or a range of days — the page follows the filter as you set it. ||| كل التنبيهات في مكان واحد: محاضرة محدش فتحها، وماتريال مش مرفوعة، وطالب اتسجل غايب، وطالب محضرش خالص، وطالب ماعملش الأسايمنت. فلتر باسم الطالب أو رقم تليفونه، أو بالمعلم، أو بالمجموعة، أو بالشهر أو الأسبوع أو اليوم أو من يوم ليوم — والصفحة بتتغير مع الفلتر أول ما تحطه.
 The questions file ||| ملف الأسئلة
 The answers file (optional) ||| ملف الإجابات (اختياري)
 If the answers are on their own page, put them in the second box: I match every answer to its question by number. Leave it empty when the answers come after the questions in the same file. ||| لو الإجابات في صفحة لوحدها، حطها في الخانة التانية: هربط كل إجابة بسؤالها بالرقم. سيبها فاضية لو الإجابات جاية بعد الأسئلة في نفس الملف.

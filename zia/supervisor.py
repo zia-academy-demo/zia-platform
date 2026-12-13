@@ -162,6 +162,162 @@ def alerts(db, now=None):
     return no_enter, no_material
 
 
+# ---------- every alert, in one feed ----------
+# The owner wants the whole picture on one page, not only the instructor who did not enter: what the student did
+# not do, what the instructor did not do, and the detail behind each one. Each kind is one query over the sessions
+# in the range, so the page reads the record itself and never a summary of it.
+ALERT_KINDS = ("teacher_no_enter", "teacher_no_material", "student_absent", "student_missing", "student_no_quiz")
+ALERT_TITLES = {
+    "teacher_no_enter": "The instructor did not enter the lecture",
+    "teacher_no_material": "The material was not uploaded",
+    "student_absent": "The student was absent",
+    "student_missing": "The student did not attend",
+    "student_no_quiz": "The student did not do the assignment",
+}
+ALERT_CAP = 200          # per kind on screen; the count above the table is the real number
+
+
+def _day(text):
+    try:
+        return datetime.strptime((text or "").strip(), "%Y-%m-%d").date()
+    except ValueError:
+        return None
+
+
+def alert_range(f, now=None):
+    """The days the page covers. Each filter narrows the range; with no date filter at all it is the last 30 days."""
+    now = now or S.now()
+    today = now.date()
+    start = end = None
+    if f.get("month"):
+        try:
+            y, m = [int(x) for x in str(f["month"]).split("-")]
+            start = datetime(y, m, 1).date()
+            end = (datetime(y + (m == 12), 1 if m == 12 else m + 1, 1) - timedelta(days=1)).date()
+        except (ValueError, TypeError):
+            pass
+    d = _day(f.get("week"))
+    if d:
+        start, end = d, d + timedelta(days=6)
+    d = _day(f.get("day"))
+    if d:
+        start = end = d
+    d = _day(f.get("frm"))
+    if d:
+        start = d if start is None else max(start, d)
+    d = _day(f.get("to"))
+    if d:
+        end = d if end is None else min(end, d)
+    if start is None:
+        start = today - timedelta(days=30)
+    if end is None:
+        end = today
+    if end > today:
+        end = today
+    if start > end:
+        start = end
+    return start, end
+
+
+def _alerts_sql(kind, start, end, now_str):
+    """One query per kind. Every row carries who, which group, which lecture, when, and what was expected."""
+    base = """SELECT s.id sid, s.number, s.date, s.start_time, s.end_time, s.kind skind,
+                     g.id gid, g.name gname, g.mode, l.number lnum, l.name_en lname,
+                     g.teacher_id tid, t.name tname"""
+    tail = """ FROM sessions s JOIN groups g ON g.id=s.group_id JOIN levels l ON l.id=g.level_id
+               LEFT JOIN users t ON t.id=g.teacher_id"""
+    when = "s.date BETWEEN ? AND ? AND s.status!='cancelled'"
+    args = [start.isoformat(), end.isoformat()]
+    if kind == "teacher_no_enter":
+        return (base + tail + " WHERE " + when + """ AND s.kind='lecture'
+                  AND s.started_at IS NULL
+                  AND NOT EXISTS (SELECT 1 FROM attendance a WHERE a.session_id=s.id)
+                  AND (s.date || ' ' || s.end_time) <= ?
+                  ORDER BY s.date DESC, s.start_time DESC LIMIT 2000""", args + [now_str])
+    if kind == "teacher_no_material":
+        return (base + tail + " WHERE " + when + """ AND s.kind='lecture'
+                  AND (s.date || ' ' || s.end_time) <= ?
+                  AND NOT EXISTS (SELECT 1 FROM session_material sm WHERE sm.session_id=s.id
+                     AND (COALESCE(sm.material_url,'')<>'' OR COALESCE(sm.recording_url,'')<>''))
+                  AND NOT EXISTS (SELECT 1 FROM materials m WHERE m.group_id=s.group_id AND m.session_number=s.number
+                     AND (COALESCE(m.filename,'')<>'' OR COALESCE(m.url,'')<>''))
+                  ORDER BY s.date DESC, s.start_time DESC LIMIT 2000""", args + [now_str])
+    if kind == "student_absent":
+        return ("""SELECT s.id sid, s.number, s.date, s.start_time, s.end_time, s.kind skind,
+                          g.id gid, g.name gname, g.mode, l.number lnum, l.name_en lname,
+                          g.teacher_id tid, t.name tname, u.id stid, u.name sname, u.phone sphone, a.status astatus,
+                          a.marked_at
+                   """ + tail + """ JOIN attendance a ON a.session_id=s.id JOIN users u ON u.id=a.student_id
+                   WHERE """ + when + """ AND a.status='absent'
+                   ORDER BY s.date DESC, s.start_time DESC, u.name LIMIT 4000""", args)
+    if kind == "student_missing":
+        return ("""SELECT s.id sid, s.number, s.date, s.start_time, s.end_time, s.kind skind,
+                          g.id gid, g.name gname, g.mode, l.number lnum, l.name_en lname,
+                          g.teacher_id tid, t.name tname, u.id stid, u.name sname, u.phone sphone
+                   """ + tail + """ JOIN enrollments e ON e.group_id=g.id AND e.status='active'
+                   JOIN users u ON u.id=e.student_id
+                   WHERE """ + when + """ AND s.kind='lecture'
+                     AND (s.date || ' ' || s.end_time) <= ?
+                     AND (s.started_at IS NOT NULL OR EXISTS (SELECT 1 FROM attendance a2 WHERE a2.session_id=s.id))
+                     AND NOT EXISTS (SELECT 1 FROM attendance a WHERE a.session_id=s.id AND a.student_id=e.student_id)
+                   ORDER BY s.date DESC, s.start_time DESC, u.name LIMIT 4000""", args + [now_str])
+    # student_no_quiz
+    return ("""SELECT s.id sid, s.number, s.date, s.start_time, s.end_time, s.kind skind,
+                      g.id gid, g.name gname, g.mode, l.number lnum, l.name_en lname,
+                      g.teacher_id tid, t.name tname, u.id stid, u.name sname, u.phone sphone,
+                      (SELECT COUNT(*) FROM quiz_questions qq WHERE qq.level_id=g.level_id AND qq.session_number=s.number) qn
+               """ + tail + """ JOIN enrollments e ON e.group_id=g.id AND e.status='active'
+               JOIN users u ON u.id=e.student_id
+               WHERE """ + when + """ AND s.kind='lecture'
+                 AND (s.date || ' ' || s.end_time) <= ?
+                 AND EXISTS (SELECT 1 FROM quiz_questions qq WHERE qq.level_id=g.level_id AND qq.session_number=s.number)
+                 AND NOT EXISTS (SELECT 1 FROM quiz_answers qa WHERE qa.session_id=s.id AND qa.student_id=e.student_id)
+               ORDER BY s.date DESC, s.start_time DESC, u.name LIMIT 4000""", args + [now_str])
+
+
+def alert_feed(db, f=None, start=None, end=None, now=None):
+    """Every alert in the range, by kind, with the detail behind it. The text filters run over the rows so the page
+    filters as he types, and each kind keeps its real count even when the table shows only the first few."""
+    f = f or {}
+    now = now or S.now()
+    start = start or (now.date() - timedelta(days=30))
+    end = end or now.date()
+    now_str = now.strftime("%Y-%m-%d %H:%M")
+    steps, _repeat = _steps(db)
+    needle = (f.get("q") or "").strip().lower()
+    digits = "".join(ch for ch in needle if ch.isdigit())
+    out = {}
+    for kind in ALERT_KINDS:
+        sql, args = _alerts_sql(kind, start, end, now_str)
+        rows = []
+        for r in q(sql, tuple(args), db=db):
+            d = dict(r)
+            if f.get("teacher") and d["tid"] != f["teacher"]:
+                continue
+            if f.get("group") and d["gid"] != f["group"]:
+                continue
+            if needle:
+                hay = " ".join(str(d.get(k) or "") for k in ("sname", "sphone", "tname", "gname")).lower()
+                phone_ok = bool(digits) and digits in "".join(ch for ch in str(d.get("sphone") or "") if ch.isdigit())
+                if needle not in hay and not phone_ok:
+                    continue
+            if kind == "teacher_no_material":
+                end_dt = _dt(d["date"], d["end_time"])
+                d["overdue_h"] = round((now - end_dt).total_seconds() / 3600.0, 1) if end_dt else 0
+                if d["overdue_h"] < steps[0]:
+                    continue
+            rows.append(d)
+        out[kind] = dict(rows=rows[:ALERT_CAP], total=len(rows))
+    return out
+
+
+def alert_options(db, now=None):
+    """The groups and the instructors that have alerts, so a filter only offers what is really there."""
+    now = now or S.now()
+    return (q("""SELECT id, name FROM groups WHERE status IN ('forming','active','completed') ORDER BY name""", db=db),
+            q("SELECT id, name FROM users WHERE role='teacher' AND active=1 ORDER BY name", db=db))
+
+
 # ---------- the escalation chain ----------
 def _steps(db=None):
     hours = [float(x) for x in (get_setting("material_alert_hours", STEP_HOURS, db=db) or STEP_HOURS).split(",") if x.strip()]
@@ -400,11 +556,35 @@ def register_supervisor(app, ns):
             flash_(tr(g.lang, "Saved."))
             return redirect(url_for("supervisor_alerts"))
         now = S.now()
-        no_enter, no_material = alerts(db, now)
+        a = request.args
+        f = dict(q=(a.get("q") or "").strip(), teacher=to_int(a.get("teacher")), group=to_int(a.get("group")),
+                 month=(a.get("month") or "").strip(), week=(a.get("week") or "").strip(),
+                 day=(a.get("day") or "").strip(), frm=(a.get("from") or "").strip(),
+                 to=(a.get("to") or "").strip(), kind=(a.get("kind") or "").strip())
+        start, end = alert_range(f, now)
+        feed = alert_feed(db, f, start, end, now)
+        shown = {k: v for k, v in feed.items() if not f["kind"] or f["kind"] == k}
+        groups_f, teachers_f = alert_options(db, now)
         chosen = alert_roles(db)
         people = q("SELECT id, name, role FROM users WHERE active=1 AND role IN ('owner','admin','management','supervisor') ORDER BY role, name", db=db)
         steps, repeat = _steps(db)
-        return render_template("supervisor/alerts.html", no_enter=no_enter, no_material=no_material, chosen=chosen,
+        # the weeks and the months the filters offer, counted back from today
+        today = now.date()
+        sat = today - timedelta(days=(today.weekday() - 5) % 7)
+        weeks = [(sat - timedelta(days=7 * i)).isoformat() for i in range(13)]
+        weeks = [(w, "%s – %s" % (datetime.strptime(w, "%Y-%m-%d").strftime("%d/%m"),
+                                  (datetime.strptime(w, "%Y-%m-%d") + timedelta(days=6)).strftime("%d/%m")))
+                 for w in weeks]
+        months = []
+        y, m = today.year, today.month
+        for _i in range(12):
+            months.append("%04d-%02d" % (y, m))
+            m -= 1
+            if m == 0:
+                y, m = y - 1, 12
+        return render_template("supervisor/alerts.html", feed=shown, titles=ALERT_TITLES, kinds=ALERT_KINDS,
+                               f=f, start=start, end=end, weeks=weeks, months=months, cap=ALERT_CAP,
+                               groups_f=groups_f, teachers_f=teachers_f, chosen=chosen,
                                people=people, choices=ROLE_CHOICES, steps=steps, repeat=repeat)
 
     @app.route("/supervisor/compare")
