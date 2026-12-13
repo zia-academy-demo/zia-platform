@@ -1066,7 +1066,7 @@ def register(app):
             meetings=one("SELECT COUNT(*) c FROM intro_requests WHERE status IN ('requested','assigned')"),
             trials=one("SELECT COUNT(*) c FROM trial_requests WHERE status='requested'"),
             pending_pay=one("SELECT COUNT(*) c FROM payments WHERE status='pending'"),
-            paid_month=q("SELECT COALESCE(SUM(amount),0) c FROM payments WHERE status='approved' AND substr(paid_at,1,7)=?", (S.today().strftime("%Y-%m"),), one=True)["c"],
+            paid_total=q("SELECT COALESCE(SUM(amount),0) c FROM payments WHERE status='approved'", one=True)["c"],
             t_registered=one("SELECT COUNT(*) c FROM users WHERE role='student' AND created_at>=?", (S.today().isoformat(),)),
             t_viewed=jour.get("viewed_course", 0),
             t_started=jour.get("placement_started", 0),
@@ -1074,7 +1074,127 @@ def register(app):
             t_booked=one("SELECT COUNT(*) c FROM enrollments WHERE created_at>=?", (today,)),
             bookings=one("SELECT COUNT(*) c FROM enrollments WHERE status IN ('active','pending_payment','waitlist')"))
         alerts = q("SELECT * FROM messages WHERE student_id=? AND via!='whatsapp' ORDER BY id DESC LIMIT 6", (g.user["id"],))
-        return render_template("admin/home.html", k=k, journey=journey_rows(), instructors=instructor_rows(), alerts=alerts)
+        # the arrivals block: who did what inside the period the admin picks, not a fixed "today"
+        a, b, b_next = overview_range()
+        ov = {kind: len(overview_rows(kind, a, b, b_next)) for kind in OVERVIEW_KINDS}
+        return render_template("admin/home.html", k=k, journey=journey_rows(), instructors=instructor_rows(), alerts=alerts,
+                               ov=ov, kinds=OVERVIEW_KINDS, a=a, b=b, rng=request.args.get("range", "custom"))
+
+    OVERVIEW_KINDS = {
+        # kind: (English label, Arabic label)
+        "registered": ("Created an account", "عملوا حساب"),
+        "viewed": ("Viewed the details", "شافوا التفاصيل"),
+        "started": ("Started the placement test", "بدأوا اختيار تحديد المستوى"),
+        "finished": ("Finished the placement test", "خلصوا اختيار تحديد المستوى"),
+        "booked": ("Booked a group", "حجزوا مجموعة"),
+        "to_test": ("Registered, not tested", "سجلوا ولسه ماعملوش الاختبار"),
+        "to_chat": ("Tested, need instructor chat", "عملوا الاختبار ومحتاجين كلام مع المدرس"),
+        "to_group": ("Ready for a group", "جاهزين لمجموعة"),
+    }
+
+    def overview_range():
+        """The period the arrivals block counts over: today by default, or whatever two dates the admin picks."""
+        today = S.today()
+        preset = request.args.get("range", "")
+        if preset == "month":
+            a, b = today.replace(day=1).isoformat(), today.isoformat()
+        elif preset == "year":
+            a, b = today.replace(month=1, day=1).isoformat(), today.isoformat()
+        elif preset == "today":
+            a, b = today.isoformat(), today.isoformat()
+        else:
+            a = clean(request.args.get("from"), 10) or today.isoformat()
+            b = clean(request.args.get("to"), 10) or a
+        try:
+            da = datetime.strptime(a, "%Y-%m-%d").date()
+            db_ = datetime.strptime(b, "%Y-%m-%d").date()
+        except ValueError:
+            da = db_ = today
+            a, b = today.isoformat(), today.isoformat()
+        if db_ < da:
+            da, db_ = db_, da
+            a, b = b, a
+        return a, b, (db_ + timedelta(days=1)).isoformat()
+
+    def overview_rows(kind, a, b, b_next, term="", status=""):
+        """Who did the thing in this period: the name, the phone, when they registered, their level and state."""
+        base = """SELECT u.id, u.name, u.phone, u.created_at, s.stage, s.status st,
+                         l.name_en lvl, (SELECT MAX(at) FROM audit x WHERE x.user_id=u.id AND x.action=?) last_at
+                  FROM users u LEFT JOIN students s ON s.user_id=u.id LEFT JOIN levels l ON l.id=s.level_id"""
+        args = []
+        where = []
+        if kind == "registered":
+            sql = base.replace("(SELECT MAX(at) FROM audit x WHERE x.user_id=u.id AND x.action=?)", "u.created_at")
+            args = []
+            where.append("u.role='student' AND u.created_at>=? AND u.created_at<?")
+            args += [a, b_next]
+        elif kind in ("viewed", "started", "finished"):
+            act = {"viewed": "viewed_course", "started": "placement_started", "finished": "placement_done"}[kind]
+            sql = base
+            args = [act]
+            where.append("""u.id IN (SELECT user_id FROM audit WHERE action=? AND at>=? AND at<?)""")
+            args += [act, a, b_next]
+        elif kind == "booked":
+            sql = """SELECT u.id, u.name, u.phone, u.created_at, s.stage, s.status st, l.name_en lvl,
+                            (SELECT MAX(e2.created_at) FROM enrollments e2 WHERE e2.student_id=u.id) last_at,
+                            (SELECT g.name FROM enrollments e2 LEFT JOIN groups g ON g.id=e2.group_id
+                              WHERE e2.student_id=u.id ORDER BY e2.id DESC LIMIT 1) grp
+                     FROM users u LEFT JOIN students s ON s.user_id=u.id LEFT JOIN levels l ON l.id=s.level_id"""
+            where.append("u.id IN (SELECT student_id FROM enrollments WHERE created_at>=? AND created_at<?)")
+            args += [a, b_next]
+        elif kind == "to_test":
+            sql = base.replace("(SELECT MAX(at) FROM audit x WHERE x.user_id=u.id AND x.action=?)", "u.created_at")
+            args = []
+            where.append("s.stage='registered' AND u.created_at>=? AND u.created_at<?")
+            args += [a, b_next]
+        elif kind == "to_chat":
+            sql = base
+            args = ["placement_done"]
+            where.append("""s.stage='tested' AND u.id IN (SELECT user_id FROM audit WHERE action='placement_done' AND at>=? AND at<?)""")
+            args += [a, b_next]
+        elif kind == "to_group":
+            sql = base
+            args = ["interview_level"]
+            where.append("""s.stage='interviewed' AND u.id IN (SELECT user_id FROM audit WHERE action IN ('interview_level','placement_done') AND at>=? AND at<?)""")
+            args += [a, b_next]
+        else:
+            return []
+        if term:
+            digits = "".join(ch for ch in term if ch.isdigit())
+            where.append("(u.name LIKE ? OR u.phone LIKE ?)")
+            args += ["%" + term + "%", "%" + (digits or term) + "%"]
+        if status:
+            where.append("s.status=?")
+            args.append(status)
+        sql += " WHERE " + " AND ".join(where) + " ORDER BY u.name"
+        return q(sql, tuple(args))
+
+    @app.route("/admin/overview/<kind>")
+    @need("admin")
+    def admin_overview_list(kind):
+        if kind not in OVERVIEW_KINDS:
+            abort(404)
+        a, b, b_next = overview_range()
+        term = clean(request.args.get("q"), 60)
+        status = request.args.get("status", "")
+        if status not in ("booking", "visitor", "refund", "invite", "deferred", "waiting"):
+            status = ""
+        rows = overview_rows(kind, a, b, b_next, term, status)
+        if request.args.get("export") == "csv":
+            import csv as _csv
+            import io as _io
+            out = _io.StringIO()
+            w = _csv.writer(out)
+            w.writerow([tr(g.lang, "Name"), tr(g.lang, "Phone"), tr(g.lang, "Registered on"),
+                        tr(g.lang, "Level"), tr(g.lang, "Status"), tr(g.lang, "Last activity")])
+            for r in rows:
+                w.writerow([r["name"], r["phone"] or "", (r["created_at"] or "")[:10], r["lvl"] or "",
+                            r["st"] or "", (r["last_at"] or "")[:16]])
+            fn = "zia-overview-%s-%s-%s.csv" % (kind, a, b)
+            return Response(out.getvalue().encode("utf-8-sig"), mimetype="text/csv",
+                            headers={"Content-Disposition": "attachment; filename=%s" % fn})
+        return render_template("admin/overview_list.html", rows=rows, kind=kind,
+                               title=OVERVIEW_KINDS[kind][0], a=a, b=b, term=term, status=status)
 
     @app.route("/admin/instructors")
     @app.route("/admin/instructors/<int:tid>")

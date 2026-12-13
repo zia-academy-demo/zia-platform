@@ -801,7 +801,7 @@ Booked a group today ||| حجزوا مجموعة النهاردة
 Every student, step by step ||| كل طالب وصل لفين
 Where they are ||| وصل لفين
 Last activity ||| آخر نشاط
-Groups per instructor ||| الجروبات لكل مدرس
+Groups per teacher ||| المجموعات لكل مدرس
 No instructors yet. ||| لسه مفيش مدرسين.
 Account only ||| عمل حساب بس
 Viewed the details ||| شاف التفاصيل
@@ -1773,6 +1773,25 @@ Write a message, or attach a picture or a video. ||| اكتب رسالة، أو 
 Left out on purpose: %d. ||| مستثنيين بالقصد: %d.
 A new attachment from the academy. ||| مرفق جديد من الأكاديمية.
 opens when WhatsApp is connected ||| هيتفتح لما الواتساب يتوصل
+Arrivals ||| الواردة
+This year ||| السنة دي
+Pick a range ||| اختار مدى
+to ||| لحد
+every count below opens the people behind it ||| كل رقم تحت بيفتحلك الناس اللي عملوا الحاجة دي
+Total payments received (EGP) ||| إجمالي المدفوعات المقبوضة (ج.م)
+Back to the overview ||| رجوع لنظرة عامة
+Export Excel / CSV ||| تصدير Excel/CSV
+people ||| شخص
+Nobody in this period. ||| مفيش حد في المدى ده.
+Created an account ||| عملوا حساب
+Viewed the details ||| شافوا التفاصيل
+Started the placement test ||| بدأوا اختيار تحديد المستوى
+Finished the placement test ||| خلصوا اختيار تحديد المستوى
+Booked a group ||| حجزوا مجموعة
+Registered, not tested ||| سجلوا ولسه ماعملوش الاختبار
+Tested, need instructor chat ||| عملوا الاختبار ومحتاجين كلام مع المدرس
+Ready for a group ||| جاهزين لمجموعة
+Groups per teacher ||| المجموعات لكل مدرس
 """
 
 AR = {}
