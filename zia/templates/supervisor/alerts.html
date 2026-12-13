@@ -12,7 +12,7 @@
 <label>{{ _('The day') }}<input type="date" name="day" value="{{ f.day }}" data-dt-show="d"></label>
 <label>{{ _('From') }}<input type="date" name="from" value="{{ f.frm }}" data-dt-show="d"></label>
 <label>{{ _('To') }}<input type="date" name="to" value="{{ f.to }}" data-dt-show="d"></label>
-<div class="xls-actions"><button class="btn primary">{{ _('Filter') }}</button><a class="btn" href="{{ url_for('supervisor_alerts') }}">{{ _('Clear the filter') }}</a></div>
+<div class="xls-actions"><a class="btn" href="{{ url_for('supervisor_alerts') }}">{{ _('Clear the filter') }}</a></div>
 </form>
 <p class="small muted" style="margin-top:8px">{{ _('Showing') }} {{ start|d }} – {{ end|d }}{% if f.q or f.teacher or f.group or f.month or f.week or f.day or f.frm or f.to %} · {{ _('the filter is on') }}{% endif %}</p></div>
 
@@ -20,14 +20,14 @@
 {% set blk = feed[k] %}
 <div class="card">
 <div class="page-h"><h3 style="margin:0">{{ _(titles[k]) }}</h3><span class="badge">{{ blk.total|arn }} {{ _('alerts') }}</span><span class="grow"></span>{% if blk.total > blk.rows|length %}<span class="small muted">{{ _('The first') }} {{ blk.rows|length|arn }} {{ _('are shown; narrow the filter to see the rest.') }}</span>{% endif %}</div>
-{% if blk.rows %}<div class="tablewrap"><table class="xls"><colgroup><col style="width:15%"><col style="width:10%"><col style="width:16%"><col style="width:8%"><col style="width:10%"><col style="width:12%"><col style="width:29%"></colgroup><thead><tr>
+{% if blk.rows %}<div class="tablewrap"><table class="xls"><colgroup><col style="width:15%"><col style="width:9%"><col style="width:16%"><col style="width:11%"><col style="width:9%"><col style="width:11%"><col style="width:29%"></colgroup><thead><tr>
 {% if k.startswith('student') %}<th>{{ _('The student') }}</th><th>{{ _('Phone') }}</th>{% else %}<th>{{ _('The instructor') }}</th><th>{{ _('Mode') }}</th>{% endif %}
 <th>{{ _('The group') }}</th><th>{{ _('Level') }}</th><th>{{ _('The lecture') }}</th><th>{{ _('Date') }}</th><th>{{ _('What happened') }}</th></tr></thead><tbody>
 {% for r in blk.rows %}<tr>
 {% if k.startswith('student') %}<td><a href="{{ url_for('admin_student', sid=r.stid) }}">{{ r.sname }}</a></td><td class="en">{{ r.sphone or '—' }}</td>
 {% else %}<td>{% if r.tid %}<a href="{{ url_for('supervisor_instructor', tid=r.tid) }}">{{ r.tname or '—' }}</a>{% else %}—{% endif %}</td><td>{{ _('Online') if r.mode=='online' else _('Offline') }}</td>{% endif %}
 <td><a href="{{ url_for('supervisor_group', gid=r.gid) }}">{{ r.gname }}</a></td>
-<td>{{ r.lnum|arn }}</td>
+<td>{{ r.lname or '—' }}</td>
 <td><a href="{{ url_for('supervisor_group', gid=r.gid) }}">{{ _('Lecture') }} {{ r.number|arn }}</a></td>
 <td>{{ r.date|d }} <small class="muted">{{ r.start_time }}</small></td>
 <td>{% if k=='teacher_no_enter' %}{{ _('The lecture ended and nobody opened it: no attendance was recorded either.') }}
