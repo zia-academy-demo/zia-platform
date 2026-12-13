@@ -1,5 +1,5 @@
 """Accounts: every pound in and out, expenses, receipts, cash-flow analysis and the financial statements."""
-from datetime import datetime
+from datetime import date, datetime, timedelta
 
 from flask import abort, g, redirect, render_template, request, url_for
 
@@ -57,7 +57,7 @@ def money_out(db, month=None):
     r = q("SELECT COALESCE(SUM(e.amount),0) s, COUNT(*) c FROM expenses e WHERE 1=1" + extra, tuple(args), one=True, db=db)
     # a cash refund is money that left the business, so it is out of the books the same way an expense is.
     # a credit refund never left: it stays with the academy, so it is not money out anywhere.
-    ref = q("SELECT COALESCE(SUM(amount),0) s, COUNT(*) c FROM refunds WHERE kind='cash'" +
+    ref = q("SELECT COALESCE(SUM(amount),0) s, COUNT(*) c FROM refunds WHERE kind='cash' AND status='confirmed'" +
             (" AND substr(date,1,7)=?" if month else ""), tuple(args), one=True, db=db)
     return r["s"] + ref["s"], r["c"] + ref["c"]
 
@@ -93,6 +93,69 @@ def to_int_setting(db, key, default=0):
         return default
 
 
+
+def months_between(a, b, cap=36):
+    """Every month the two dates touch, oldest first, so a report reads the months inside the chosen range."""
+    out = []
+    y, m = int(a[:4]), int(a[5:7])
+    by, bm = int(b[:4]), int(b[5:7])
+    while (y, m) <= (by, bm) and len(out) < cap:
+        out.append("%04d-%02d" % (y, m))
+        m += 1
+        if m == 13:
+            y, m = y + 1, 1
+    return out
+
+
+def money_in_between(db, a, b_next):
+    """Approved payments and paid private sessions dated inside the period, both ends inclusive."""
+    pay = q("""SELECT COALESCE(SUM(amount),0) s, COUNT(*) c FROM payments
+               WHERE status='approved' AND paid_at>=? AND paid_at<?""", (a, b_next), one=True, db=db)
+    priv = q("""SELECT COALESCE(SUM(price),0) s, COUNT(*) c FROM private_sessions
+                WHERE paid=1 AND date>=? AND date<?""", (a, b_next), one=True, db=db)
+    return pay["s"], pay["c"], priv["s"], priv["c"]
+
+
+def money_out_between(db, a, b_next):
+    """Expenses, plus the cash handed back to students, inside the period."""
+    ex_ = q("""SELECT COALESCE(SUM(amount),0) s, COUNT(*) c FROM expenses
+               WHERE date>=? AND date<?""", (a, b_next), one=True, db=db)
+    ref = q("""SELECT COALESCE(SUM(amount),0) s, COUNT(*) c FROM refunds
+               WHERE kind='cash' AND status='confirmed' AND date>=? AND date<?""", (a, b_next), one=True, db=db)
+    return ex_["s"] + ref["s"], ex_["c"] + ref["c"]
+
+
+def balance_until(db, b_next):
+    """What the academy holds at the end of the period: the opening balance, plus everything in, less everything out."""
+    inn = q("""SELECT COALESCE(SUM(amount),0) s FROM payments WHERE status='approved' AND paid_at<?""",
+            (b_next,), one=True, db=db)["s"]
+    priv = q("""SELECT COALESCE(SUM(price),0) s FROM private_sessions WHERE paid=1 AND date<?""",
+             (b_next,), one=True, db=db)["s"]
+    out = q("SELECT COALESCE(SUM(amount),0) s FROM expenses WHERE date<?", (b_next,), one=True, db=db)["s"]
+    back = q("""SELECT COALESCE(SUM(amount),0) s FROM refunds
+                WHERE kind='cash' AND status='confirmed' AND date<?""", (b_next,), one=True, db=db)["s"]
+    return to_int_setting(db, "opening_balance", 0) + inn + priv - out - back
+
+
+def expenses_by_category_between(db, a, b_next):
+    return q("""SELECT e.category, COALESCE(SUM(e.amount),0) total, COUNT(*) n FROM expenses e
+                WHERE e.date>=? AND e.date<? GROUP BY e.category ORDER BY total DESC""", (a, b_next), db=db)
+
+
+def series_between(db, months):
+    """The same month rows as monthly_series, but only for the months the chosen range touches."""
+    rows = []
+    for m in months:
+        pin, pn, sin, sn = money_in(db, m)
+        out, on = money_out(db, m)
+        y, mm = int(m[:4]), int(m[5:7]) + 1
+        if mm == 13:
+            y, mm = y + 1, 1
+        rows.append(dict(month=m, payments=pin, private=sin, total_in=pin + sin, out=out, net=pin + sin - out,
+                         balance=balance_until(db, "%04d-%02d-01" % (y, mm)), count=pn + sn + on))
+    return rows
+
+
 ACCOUNTS = (("cash", "Cash"), ("bank", "Bank account"), ("wallet", "Wallet"), ("card", "Card"))
 
 
@@ -103,7 +166,7 @@ def account_balances(db, day=None):
         out[r["method"]] = out.get(r["method"], 0) + r["s"]
     for r in q("SELECT method, COALESCE(SUM(amount),0) s FROM expenses GROUP BY method", db=db):
         out[r["method"]] = out.get(r["method"], 0) - r["s"]
-    for r in q("SELECT method, COALESCE(SUM(amount),0) s FROM refunds WHERE kind='cash' GROUP BY method", db=db):
+    for r in q("SELECT method, COALESCE(SUM(amount),0) s FROM refunds WHERE kind='cash' AND status='confirmed' GROUP BY method", db=db):
         out[r["method"]] = out.get(r["method"], 0) - r["s"]
     for r in q("SELECT from_acct, to_acct, amount FROM transfers", db=db):
         out[r["from_acct"]] = out.get(r["from_acct"], 0) - r["amount"]
@@ -119,7 +182,7 @@ def day_cash(db, day):
     out = q("SELECT COALESCE(SUM(amount),0) s FROM expenses WHERE method='cash' AND date<=?", (day,), one=True, db=db)["s"]
     # cash handed back to a student leaves the drawer exactly like an expense paid in cash
     back = q("""SELECT COALESCE(SUM(amount),0) s FROM refunds
-                WHERE kind='cash' AND method='cash' AND date<=?""", (day,), one=True, db=db)["s"]
+                WHERE kind='cash' AND status='confirmed' AND method='cash' AND date<=?""", (day,), one=True, db=db)["s"]
     tin = q("SELECT COALESCE(SUM(amount),0) s FROM transfers WHERE to_acct='cash' AND date<=?", (day,), one=True, db=db)["s"]
     tout = q("SELECT COALESCE(SUM(amount),0) s FROM transfers WHERE from_acct='cash' AND date<=?", (day,), one=True, db=db)["s"]
     return to_int_setting(db, "opening_balance", 0) + inn - out - back + tin - tout
@@ -132,6 +195,34 @@ def register_finance(app, ns):
     flash_ = ns.flash_
     to_int = ns.to_int
     clean = ns.clean
+
+    def period_arg():
+        """The period the finance screens read over: this month by default, a preset, or two dates picked by hand.
+        It is the same component and the same rules as the arrivals block on the dashboard."""
+        today = S.today()
+        preset = request.args.get("range", "")
+        if preset == "today":
+            a = b = today
+        elif preset == "year":
+            a, b = today.replace(month=1, day=1), today
+        elif preset == "month":
+            a, b = today.replace(day=1), today
+        else:
+            a_s = clean(request.args.get("from"), 10)
+            b_s = clean(request.args.get("to"), 10)
+            if a_s or b_s:
+                try:
+                    a = date.fromisoformat(a_s or b_s)
+                    b = date.fromisoformat(b_s or a_s)
+                except ValueError:
+                    a, b = today.replace(day=1), today
+                preset = "custom"
+            else:
+                preset = "month"
+                a, b = today.replace(day=1), today
+        if b < a:
+            a, b = b, a
+        return a.isoformat(), b.isoformat(), (b + timedelta(days=1)).isoformat(), preset
 
     def guard(fn):
         from functools import wraps
@@ -148,30 +239,35 @@ def register_finance(app, ns):
     @guard
     def finance_home():
         db = get_db()
-        this = month_key(S.now().strftime("%Y-%m-%d"))
-        pin, pn, sin, sn = money_in(db, this)
-        out, on = money_out(db, this)
+        a, b, bn, rng = period_arg()
+        pin, pn, sin, sn = money_in_between(db, a, bn)
+        out, on = money_out_between(db, a, bn)
         total_in, total_out = pin + sin, out
-        series, opening = monthly_series(db, 12)
-        cash = series[-1]["balance"] if series else opening
-        pending = q("SELECT COALESCE(SUM(amount),0) s, COUNT(*) c FROM payments WHERE status='pending'", one=True, db=db)
-        no_receipt = q("SELECT COUNT(*) c FROM payments WHERE status='approved' AND COALESCE(receipt_no,'')=''", one=True, db=db)["c"]
-        cats = expenses_by_category(db, this)
+        opening = to_int_setting(db, "opening_balance", 0)
+        # the cash on hand is a balance at the end of the period, not a sum over it
+        cash = balance_until(db, bn)
+        series = series_between(db, months_between(a, b))
+        pending = q("""SELECT COALESCE(SUM(amount),0) s, COUNT(*) c FROM payments
+                       WHERE status='pending' AND paid_at>=? AND paid_at<?""", (a, bn), one=True, db=db)
+        no_receipt = q("""SELECT COUNT(*) c FROM payments WHERE status='approved'
+                          AND COALESCE(receipt_no,'')='' AND paid_at>=? AND paid_at<?""", (a, bn), one=True, db=db)["c"]
+        cats = expenses_by_category_between(db, a, bn)
         movements = q("""SELECT 'in' dir, p.paid_at d, p.amount a, p.method, p.receipt_no, p.channel,
                                 u.name who, COALESCE(l.number,0) lnum, p.id pid, NULL eid
                          FROM payments p JOIN users u ON u.id=p.student_id LEFT JOIN enrollments e ON e.id=p.enrollment_id
-                         LEFT JOIN levels l ON l.id=e.level_id WHERE p.status='approved'
+                         LEFT JOIN levels l ON l.id=e.level_id WHERE p.status='approved' AND p.paid_at>=? AND p.paid_at<?
                          UNION ALL
                          SELECT 'out', e.date, e.amount, e.method, e.receipt_no, 'expense', e.category, 0, NULL, e.id
-                         FROM expenses e
+                         FROM expenses e WHERE e.date>=? AND e.date<?
                          UNION ALL
                          SELECT 'out', r.date, r.amount, r.method, '', 'refund', u.name, 0, NULL, r.id
-                         FROM refunds r JOIN users u ON u.id=r.student_id WHERE r.kind='cash'
-                         ORDER BY d DESC LIMIT 12""", db=db)
-        return render_template("finance/home.html", month=this, payments_in=pin, payments_n=pn, private_in=sin, private_n=sn,
-                               total_in=total_in, total_out=total_out, net=total_in - total_out, cash=cash,
+                         FROM refunds r JOIN users u ON u.id=r.student_id
+                         WHERE r.kind='cash' AND r.status='confirmed' AND r.date>=? AND r.date<?
+                         ORDER BY d DESC LIMIT 12""", (a, bn, a, bn, a, bn), db=db)
+        return render_template("finance/home.html", a=a, b=b, rng=rng, payments_in=pin, payments_n=pn, private_in=sin,
+                               private_n=sn, total_in=total_in, total_out=total_out, net=total_in - total_out, cash=cash,
                                pending=pending["s"], pending_n=pending["c"], no_receipt=no_receipt, cats=cats,
-                               series=series[-6:], movements=movements, opening=opening)
+                               series=series[-12:], movements=movements, opening=opening)
 
     @app.route("/finance/accounts", methods=["GET", "POST"])
     @need()
@@ -247,12 +343,12 @@ def register_finance(app, ns):
                 commit()
                 flash_("اتشال.")
             return redirect(url_for("finance_expenses"))
-        month = request.args.get("month") or month_key(S.now().strftime("%Y-%m-%d"))
+        a, b, bn, rng = period_arg()
         rows = q("""SELECT e.*, u.name byname FROM expenses e LEFT JOIN users u ON u.id=e.recorded_by
-                    WHERE substr(e.date,1,7)=? ORDER BY e.date DESC, e.id DESC""", (month,), db=db)
+                    WHERE e.date>=? AND e.date<? ORDER BY e.date DESC, e.id DESC""", (a, bn), db=db)
         total = sum(r["amount"] for r in rows)
-        return render_template("finance/expenses.html", rows=rows, month=month, total=total, cats=CATEGORIES,
-                               months=months_back(12), methods=EXPENSE_METHODS, today=S.today().isoformat())
+        return render_template("finance/expenses.html", rows=rows, a=a, b=b, rng=rng, total=total, cats=CATEGORIES,
+                               methods=EXPENSE_METHODS, today=S.today().isoformat())
 
     @app.route("/finance/payments", methods=["GET", "POST"])
     @need()
@@ -268,16 +364,13 @@ def register_finance(app, ns):
                 commit()
                 flash_("اتحفظ رقم الإيصال.")
             return redirect(request.form.get("next") or url_for("finance_payments"))
-        month = request.args.get("month", "")
+        a, b, bn, rng = period_arg()
         status = request.args.get("status", "")
         missing = request.args.get("missing", "")
         sql = """SELECT p.*, u.name, l.number lnum, r.name byname FROM payments p JOIN users u ON u.id=p.student_id
                  LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id
-                 LEFT JOIN users r ON r.id=p.recorded_by WHERE 1=1"""
-        args = []
-        if month:
-            sql += " AND substr(p.paid_at,1,7)=?"
-            args.append(month)
+                 LEFT JOIN users r ON r.id=p.recorded_by WHERE p.paid_at>=? AND p.paid_at<?"""
+        args = [a, bn]
         if status:
             sql += " AND p.status=?"
             args.append(status)
@@ -286,8 +379,8 @@ def register_finance(app, ns):
         rows = q(sql + " ORDER BY p.paid_at DESC, p.id DESC", tuple(args), db=db)
         total = sum(r["amount"] for r in rows if r["status"] == "approved")
         balances = S.enrollment_money_map(db, [r["enrollment_id"] for r in rows])
-        return render_template("finance/payments.html", rows=rows, month=month, status=status, missing=missing,
-                               total=total, months=months_back(12), today=S.today().isoformat(), balances=balances)
+        return render_template("finance/payments.html", rows=rows, a=a, b=b, rng=rng, status=status, missing=missing,
+                               total=total, today=S.today().isoformat(), balances=balances)
 
     @app.route("/finance/receivables")
     @need()
@@ -309,14 +402,17 @@ def register_finance(app, ns):
     @guard
     def finance_reports():
         db = get_db()
-        series, opening = monthly_series(db, 12)
+        a, b, bn, rng = period_arg()
+        months = months_between(a, b)
+        series = series_between(db, months)
+        opening = to_int_setting(db, "opening_balance", 0)
         cats = {}
-        for m in months_back(12):
+        for m in months:
             for r in expenses_by_category(db, m):
                 cats.setdefault(r["category"], {})[m] = r["total"]
         cat_rows = sorted(((k, sum(v.values()), v) for k, v in cats.items()), key=lambda x: -x[1])
         return render_template("finance/reports.html", series=series, opening=opening, cat_rows=cat_rows,
-                               months=months_back(12), now=S.now())
+                               months=months, a=a, b=b, rng=rng, now=S.now())
 
     @app.route("/finance/opening", methods=["POST"])
     @need("admin", "management", "accountant")

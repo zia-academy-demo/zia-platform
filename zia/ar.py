@@ -1820,6 +1820,13 @@ Money: approving or rejecting a payment ||| الفلوس: اعتماد أو رف
 Money: recording a refund ||| الفلوس: تسجيل مرتجع
 Money: confirming or rejecting a refund ||| الفلوس: تأكيد أو رفض مرتجع
 Money: receivables and payroll ||| الفلوس: المتأخرات والرواتب
+Money in ||| الداخل
+Money out ||| الخارج
+The period ||| الفترة
+every figure and table below follows this range ||| كل رقم وجدول تحت بيتبع الفترة دي
+Months in the range ||| الشهور في الفترة
+Expenses in the range by type ||| المصروفات حسب النوع في الفترة
+No expenses in the range. ||| مفيش مصروفات في الفترة دي.
 """
 
 AR = {}

@@ -1,5 +1,9 @@
 {% extends 'base.html' %}{% block body %}
-<div class="page-h"><h1>{{ _('Financial statements') }}</h1><a class="btn" href="{{ url_for('finance_home') }}">{{ _('Back') }}</a></div>
+<div class="page-h"><h1>{{ _('Financial statements') }}</h1><a class="btn" href="{{ url_for('finance_home') }}?from={{ a }}&to={{ b }}">{{ _('Back') }}</a></div>
+<div class="card"><div class="row gap wrap" style="align-items:center">
+<h3 style="margin:0">{{ _('The period') }}</h3><span class="grow"></span>
+{{ m.rangebar('finance_reports', rng, a, b) }}</div>
+<p class="muted small" style="margin:6px 0 0">{{ _('From') }} {{ a }} {{ _('to') }} {{ b }} · {{ _('every figure and table below follows this range') }}</p></div>
 <div class="card"><h3>{{ _('Income statement') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Month') }}</th><th>{{ _('Group payments') }}</th><th>{{ _('Private sessions') }}</th><th>{{ _('Total revenue') }}</th><th>{{ _('Expenses') }}</th><th>{{ _('Net') }}</th></tr></thead><tbody>
 {% for r in series %}<tr><td>{{ r.month|mo }}</td><td>{{ money(r.payments) }}</td><td>{{ money(r.private) }}</td><td>{{ money(r.total_in) }}</td><td>{{ money(r.out) }}</td><td><b>{{ money(r.net) }}</b></td></tr>{% endfor %}</tbody>
 <tfoot><tr><th>{{ _('Total') }}</th><th>{{ money(series|sum(attribute='payments')) }}</th><th>{{ money(series|sum(attribute='private')) }}</th><th>{{ money(series|sum(attribute='total_in')) }}</th><th>{{ money(series|sum(attribute='out')) }}</th><th>{{ money(series|sum(attribute='net')) }}</th></tr></tfoot></table></div></div>

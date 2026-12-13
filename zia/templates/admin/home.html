@@ -14,10 +14,7 @@
 <div class="card"><div class="row gap wrap" style="align-items:center">
 <h3 style="margin:0">{{ _('Arrivals') }}</h3><span class="grow"></span>
 <div class="row gap wrap">
-<a class="btn small {{ 'primary' if rng=='today' }}" href="{{ url_for('admin_home') }}?range=today">{{ _('Today') }}</a>
-<a class="btn small {{ 'primary' if rng=='month' }}" href="{{ url_for('admin_home') }}?range=month">{{ _('This month') }}</a>
-<a class="btn small {{ 'primary' if rng=='year' }}" href="{{ url_for('admin_home') }}?range=year">{{ _('This year') }}</a>
-<form method="get" class="row gap" style="margin:0"><input type="date" name="from" value="{{ a }}" data-dt-show="d"><input type="date" name="to" value="{{ b }}" data-dt-show="d"><button class="btn small">{{ _('Pick a range') }}</button></form></div></div>
+{{ m.rangebar('admin_home', rng, a, b) }}</div></div>
 <p class="muted small" style="margin:6px 0 0">{{ _('From') }} {{ a }} {{ _('to') }} {{ b }} · {{ _('every count below opens the people behind it') }}</p>
 <div class="stats mini" style="margin-top:10px">
 {% for kind, labels in kinds.items() %}<a class="stat" href="{{ url_for('admin_overview_list', kind=kind) }}?from={{ a }}&to={{ b }}"><b>{{ ov[kind] }}</b><span>{{ _(labels[0]) }}</span></a>{% endfor %}</div></div>

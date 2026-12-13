@@ -1,7 +1,11 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><h1>{{ _('Payments and receipts') }}</h1><a class="btn" href="{{ url_for('admin_payments') }}">{{ _('Record a payment at the desk') }}</a></div>
+<div class="card"><div class="row gap wrap" style="align-items:center">
+<h3 style="margin:0">{{ _('The period') }}</h3><span class="grow"></span>
+{{ m.rangebar('finance_payments', rng, a, b) }}</div>
+<p class="muted small" style="margin:6px 0 0">{{ _('From') }} {{ a }} {{ _('to') }} {{ b }} · {{ _('every figure and table below follows this range') }}</p></div>
 <form method="get" class="row gap">
-<label>{{ _('Month') }}<select name="month" onchange="this.form.submit()"><option value="">{{ _('All') }}</option>{% for m in months %}<option value="{{ m }}" {{ 'selected' if m==month }}>{{ m }}</option>{% endfor %}</select></label>
+<input type="hidden" name="from" value="{{ a }}"><input type="hidden" name="to" value="{{ b }}">
 <label>{{ _('Status') }}<select name="status" onchange="this.form.submit()"><option value="">{{ _('All') }}</option>{% for s in ['pending','approved','rejected'] %}<option value="{{ s }}" {{ 'selected' if s==status }}>{{ _(s|capitalize) }}</option>{% endfor %}</select></label>
 <label class="row gap"><input type="checkbox" name="missing" value="1" {{ 'checked' if missing }} onchange="this.form.submit()"> {{ _('Without a receipt number') }}</label>
 </form>

@@ -7,3 +7,9 @@
 <p class="muted small">{{ _('Pick one or two days a week. The buttons above fill in the usual pairs.') }}</p></div>{% endmacro %}
 {% macro entered(s) %}{% if s.started_at %}{{ s.entered_at|dt }}{{ ' · ' ~ _('late') if s.late }}{% elif s.attendance_done %}{{ _('Attendance marked') }}{% elif s.ended %}{{ _('Did not enter') }}{% else %}—{% endif %}{% endmacro %}
 {% macro att(s) %}{% if s.attendance_done %}{{ s.att_p or 0 }}/{{ s.att_n or 0 }}{% elif s.ended %}{{ _('not marked') }}{% else %}—{% endif %}{% endmacro %}
+{% macro rangebar(endpoint, rng, a, b) %}<div class="row gap wrap">
+<a class="btn small {{ 'primary' if rng=='today' }}" href="{{ url_for(endpoint) }}?range=today">{{ _('Today') }}</a>
+<a class="btn small {{ 'primary' if rng=='month' }}" href="{{ url_for(endpoint) }}?range=month">{{ _('This month') }}</a>
+<a class="btn small {{ 'primary' if rng=='year' }}" href="{{ url_for(endpoint) }}?range=year">{{ _('This year') }}</a>
+<form method="get" class="row gap" style="margin:0"><input type="date" name="from" value="{{ a }}" data-dt-show="d"><input type="date" name="to" value="{{ b }}" data-dt-show="d"><button class="btn small">{{ _('Pick a range') }}</button></form>
+</div>{% endmacro %}
