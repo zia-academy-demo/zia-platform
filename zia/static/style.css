@@ -638,3 +638,17 @@ input.price-locked{background:#f1f2f7;color:var(--p2);cursor:not-allowed}
 .picker-opt:hover{background:var(--soft)}
 .picker-opt.on{background:var(--soft);font-weight:600;color:var(--p)}
 .picker-empty{padding:11px;color:var(--mu);font-size:13px}
+
+/* the sheet look the owner asked for: equal cells and a thick line between them */
+.xls{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff;border:2px solid var(--pl)}
+.xls th,.xls td{border:2px solid var(--pl);padding:9px 8px;font-size:13px;vertical-align:middle;text-align:start;overflow:hidden;text-overflow:ellipsis;word-break:break-word}
+.xls thead th{background:var(--soft);font-size:12px;color:var(--p);font-weight:700}
+.xls tbody tr:nth-child(even) td{background:#fdf9fb}
+.xls .cell-k{background:var(--soft);font-weight:700;font-size:12px;color:var(--p)}
+.xls td b{font-size:15px}
+.xls td.en,.xls th.en{display:table-cell;direction:ltr;unicode-bidi:isolate;text-align:start}
+.xls-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:0;border:2px solid var(--pl);border-radius:6px;overflow:hidden;margin-top:12px;background:#fff}
+.xls-form label{border:2px solid var(--pl);padding:8px 9px;font-size:12px;color:var(--p);background:#fff;display:flex;flex-direction:column;gap:5px;min-width:0;font-weight:600}
+.xls-form label input,.xls-form label select{border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;font-size:13px;color:var(--tx);font-weight:400;min-width:0}
+.xls-form label.chk{flex-direction:row;align-items:center;gap:7px;font-size:12.5px;font-weight:400;color:var(--tx)}
+.xls-form .xls-actions{grid-column:1/-1;border:2px solid var(--pl);padding:9px;background:var(--soft);display:flex;justify-content:flex-start}

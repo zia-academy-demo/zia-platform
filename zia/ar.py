@@ -1829,6 +1829,10 @@ Expenses in the range by type ||| المصروفات حسب النوع في ال
 No expenses in the range. ||| مفيش مصروفات في الفترة دي.
 Search name or phone ||| دوّر بالاسم أو رقم الموبايل
 The amounts below are only what falls due inside the period ||| المبالغ اللي تحت دي بس اللي بيستحق جوه الفترة
+Collected ||| اتحصل
+The fee status ||| حالة الرسوم
+Recorded fees ||| الرسوم المسجلة
+Last recorded ||| آخر رسوم مسجلة
 """
 
 AR = {}

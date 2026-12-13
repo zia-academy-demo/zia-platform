@@ -2427,8 +2427,15 @@ def register(app):
         attempts = q("""SELECT a.*, u.name, u.phone, l.number lnum FROM placement_attempts a JOIN users u ON u.id=a.student_id
                         JOIN levels l ON l.number=a.suggested_level ORDER BY a.id DESC LIMIT 100""")
         from . import prices as PR
+        # what the test fee has actually brought in, so the block answers "paid or free, and how much" without a search
+        fsum = q("""SELECT COALESCE(SUM(amount),0) s, COUNT(*) n, COUNT(DISTINCT student_id) d,
+                           COALESCE(SUM(CASE WHEN credit_package=1 THEN amount ELSE 0 END),0) c
+                    FROM payments WHERE channel='placement' AND status='approved'""", one=True)
         return render_template("admin/placement.html", attempts=attempts,
                                fee=PR.current(get_db(), "placement") or 0,
+                               fee_sum=fsum["s"], fee_n=fsum["n"], fee_students=fsum["d"], fee_credit=fsum["c"],
+                               fee_last=(q("""SELECT MAX(paid_at) d FROM payments
+                                              WHERE channel='placement' AND status='approved'""", one=True)["d"] or ""),
                                credit_default=get_setting("placement_credit_default", "0"),
                                students=q("SELECT id, name FROM users WHERE role='student' AND active=1 ORDER BY name"),
                                fees=q("""SELECT p.*, u.name sname FROM payments p JOIN users u ON u.id=p.student_id
