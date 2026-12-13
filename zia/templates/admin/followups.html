@@ -43,5 +43,5 @@
 <button class="btn small">{{ _('Log contact') }}</button><button class="btn small primary" name="resolve" value="1">{{ _('Log and resolve') }}</button></form>{% endif %}</div>
 {% else %}<div class="card muted">{{ _('Nothing to follow up. Nice.') }}</div>{% endfor %}
 {% call m.modal('newf', _('Add follow-up')) %}<form method="post" action="{{ url_for('admin_followup_new') }}" class="stack">{{ m.csrf_in() }}
-<label>{{ _('Student') }}<select name="student_id">{% for s in students %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label><label>{{ _('Note') }}<input name="note" maxlength="300"></label><button class="btn primary">{{ _('Save') }}</button></form>{% endcall %}
+<label>{{ _('Student') }}<select name="student_id" data-picker data-required>{% for s in students %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label><label>{{ _('Note') }}<input name="note" maxlength="300"></label><button class="btn primary">{{ _('Save') }}</button></form>{% endcall %}
 {% endblock %}
