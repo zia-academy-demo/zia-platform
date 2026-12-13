@@ -939,7 +939,7 @@ def register(app):
                 out[st] += 1
         return out
 
-    def student_rows(search="", level="", status="", ct="", mode="", stage="", course="", tag="", lstate=""):
+    def student_rows(search="", level="", status="", ct="", mode="", stage="", course="", lstate=""):
         sql = """SELECT u.*, s.level_id, s.status sstatus, s.hear_about, s.placement_score, s.course_type, s.mode, s.stage,
                  s.stage_tag, s.stage_tag_level, s.stage_tag_note, s.stage_tag_at, s.stage_tag_by, l.number lnum,
                  (SELECT e.status FROM enrollments e WHERE e.student_id=u.id ORDER BY e.id DESC LIMIT 1) estatus,
@@ -972,11 +972,6 @@ def register(app):
         if course:
             sql += " AND EXISTS (SELECT 1 FROM enrollments e JOIN groups g ON g.id=e.group_id WHERE e.student_id=u.id AND e.status='active' AND g.name LIKE ?)"
             args.append("%" + course + "%")
-        if tag == "none":
-            sql += " AND COALESCE(s.stage_tag,'')=''"
-        elif tag:
-            sql += " AND s.stage_tag=?"
-            args.append(tag)
         rows = [dict(r) for r in q(sql + " ORDER BY u.created_at DESC, u.name", args)]
         # the same money figures the stage list used: enrolment price less discount and credit, less approved payments
         net = {r["student_id"]: r["s"] for r in q("""SELECT student_id,
@@ -1410,7 +1405,6 @@ def register(app):
     @need("admin", "ops")
     def admin_students():
         a = request.args
-        tag = a.get("tag", "")
         lstate = a.get("last", "")
         f = dict(q=a.get("q", ""), level=a.get("level", ""), status=a.get("status", ""), ct=a.get("ct", ""), mode=a.get("mode", ""),
                  stage=a.get("stage", ""), course=a.get("course", ""))
@@ -1425,8 +1419,8 @@ def register(app):
             counts["all"] += r["c"]
 
         return render_template("admin/students.html",
-                               rows=student_rows(f["q"], f["level"], f["status"], f["ct"], f["mode"], f["stage"], f["course"], tag, lstate),
-                               f=f, tag=tag, lstate=lstate, lvl_counts=level_state_counts(), counts=counts,
+                               rows=student_rows(f["q"], f["level"], f["status"], f["ct"], f["mode"], f["stage"], f["course"], lstate),
+                               f=f, lstate=lstate, lvl_counts=level_state_counts(), counts=counts,
                                levels=q("SELECT * FROM levels ORDER BY number"), statuses=C.STATUSES)
 
     @app.route("/admin/students/new", methods=["POST"])
@@ -1518,7 +1512,7 @@ def register(app):
                                fups=[dict(x, note=follow_note(x["note"], g.lang)) for x in q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,))],
                                msgs=q("SELECT * FROM messages WHERE student_id=? AND via!='whatsapp' ORDER BY id DESC LIMIT 10", (sid,)),
                                notes=rec[0], o2o=rec[1],
-                               can_note=False, is_admin=True, next_url=request.path, stage_tags=C.STAGE_TAGS,
+                               can_note=False, is_admin=True, next_url=request.path,
                                offers=q("SELECT * FROM offers WHERE active=1 ORDER BY label"),
                                price_presets=price_presets,
                                booking=bk, repeats=repeats,
@@ -1539,25 +1533,6 @@ def register(app):
                                                  WHERE n.student_id=? AND n.kind='admin' ORDER BY n.id DESC""", (sid,)),
                                teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"),
                                note_staff_roles=NOTE_STAFF_ROLES)
-
-    @app.route("/admin/students/<int:sid>/stage", methods=["POST"])
-    @need("admin", "management", "ops")
-    def admin_student_stage(sid):
-        tag = request.form.get("stage_tag", "")
-        if tag and tag not in [k for k, _en, _ar in C.STAGE_TAGS]:
-            abort(400)
-        old = q("SELECT COALESCE(stage_tag,'') t FROM students WHERE user_id=?", (sid,), one=True)
-        if not old:
-            abort(404)
-        lv = clean(request.form.get("stage_level"), 40)
-        note = clean(request.form.get("stage_note"), 200)
-        ex("""UPDATE students SET stage_tag=?, stage_tag_level=?, stage_tag_note=?, stage_tag_at=?, stage_tag_by=?
-              WHERE user_id=?""",
-           (tag, lv, note, S.today().isoformat() if tag else "", g.user["id"] if tag else None, sid))
-        audit(g.user["id"], "stage_set", "%s %s -> %s" % (sid, old["t"] or "-", tag or "-"))
-        commit()
-        flash(tr(g.lang, "The student stage is saved."), "ok")
-        return redirect(url_for("admin_student", sid=sid))
 
     @app.route("/admin/students/<int:sid>/edit", methods=["POST"])
     @need("admin")

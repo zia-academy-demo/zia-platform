@@ -7,7 +7,7 @@
 <a class="btn {{ 'primary' if lstate=='last' }}" href="{{ url_for('admin_students', last='last') }}">{{ _('Last level of the package') }} · {{ lvl_counts.last }}</a>
 <a class="btn {{ 'primary' if lstate=='done' }}" href="{{ url_for('admin_students', last='done') }}">{{ _('Package finished') }} · {{ lvl_counts.done }}</a>
 </div>
-<form class="filters" method="get"><input type="hidden" name="tag" value="{{ tag }}"><input name="q" value="{{ f.q }}" placeholder="{{ _('Search name, phone, email') }}">
+<form class="filters" method="get"><input name="q" value="{{ f.q }}" placeholder="{{ _('Search name, phone, email') }}">
 <select name="level" data-autosubmit><option value="">{{ _('All levels') }}</option>{% for l in levels %}<option value="{{ l.number }}" {{ 'selected' if f.level==l.number|string }}>{{ lvl(l) }}</option>{% endfor %}</select>
 <select name="ct" data-autosubmit><option value="">{{ _('All course types') }}</option>{% for k,en,ar in course_types %}<option value="{{ k }}" {{ 'selected' if f.ct==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select>
 <select name="mode" data-autosubmit><option value="">{{ _('Online and offline') }}</option><option value="online" {{ 'selected' if f.mode=='online' }}>{{ _('Online') }}</option><option value="offline" {{ 'selected' if f.mode=='offline' }}>{{ _('Offline') }}</option></select>
