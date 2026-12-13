@@ -76,13 +76,13 @@
 <div class="grid2">
 <label>{{ _('Total price') }}<input name="total_price" type="number" min="0" step="1" inputmode="numeric" data-price></label>
 <label>{{ _('Discount') }}<input name="discount" type="number" min="0" step="1" value="0" data-discount></label></div>
-<label data-reason hidden>{{ _('The reason for the discount') }}<input name="discount_reason" maxlength="200" placeholder="{{ _('Scholarship, a brother, a special case') }}"></label>
-<p class="muted small" data-net hidden>{{ _('Net after the discount') }}: <b></b></p>
+<label data-reason style="display:none">{{ _('The reason for the discount') }}<input name="discount_reason" maxlength="200" placeholder="{{ _('Scholarship, a brother, a special case') }}"></label>
+<p class="muted small" data-net style="display:none">{{ _('Net after the discount') }}: <b></b></p>
 <div class="grid2">
 <label>{{ _('How is he paying?') }}<select name="pay_mode" data-pay><option value="cash">{{ _('Cash') }}</option><option value="installments">{{ _('Installments') }}</option></select></label>
-<label data-parts-wrap hidden>{{ _('Number of installments') }}<input name="parts" type="number" min="1" max="5" value="1"></label></div>
+<label data-parts-wrap style="display:none">{{ _('Number of installments') }}<input name="parts" type="number" min="1" max="5" value="1"></label></div>
 <div class="grid2">
-<label data-first-wrap hidden>{{ _('First due') }}<input type="date" name="first_due" data-dt-show="d" value="{{ today }}"></label>
+<label data-first-wrap style="display:none">{{ _('First due') }}<input type="date" name="first_due" data-dt-show="d" value="{{ today }}"></label>
 <label>{{ _('Who booked it?') }}<select name="cs_agent"><option value="">—</option>{% for p in staff_list %}<option value="{{ p.id }}" {{ 'selected' if u.cs_agent==p.id }}>{{ p.name }}</option>{% endfor %}</select></label></div>
 <label>{{ _('Booked on') }}<input type="date" name="booked_at" data-dt-show="d" value="{{ u.booked_at or today }}"></label>
 <button class="btn primary">{{ _('Save the booking') }}</button></form>
@@ -93,9 +93,9 @@ rs=f.querySelector('[data-reason]'),nt=f.querySelector('[data-net]'),py=f.queryS
 pt=f.querySelector('[data-parts-wrap]'),fd=f.querySelector('[data-first-wrap]');
 function fill(){var o=ch.options[ch.selectedIndex],a=o?o.getAttribute('data-amount'):null;if(a)pr.value=a;}
 function sync(){var t=parseInt(pr.value||'0',10)||0,d=parseInt(dc.value||'0',10)||0;
-if(rs)rs.hidden=!(d>0);
-if(nt){nt.hidden=!(t>0);nt.querySelector('b').textContent=Math.max(0,t-d).toLocaleString('en-US');}
-var inst=!!py&&py.value==='installments';if(pt)pt.hidden=!inst;if(fd)fd.hidden=!inst;}
+if(rs)rs.style.display=d>0?'':'none';
+if(nt){nt.style.display=t>0?'':'none';nt.querySelector('b').textContent=Math.max(0,t-d).toLocaleString('en-US');}
+var inst=!!py&&py.value==='installments';if(pt)pt.style.display=inst?'':'none';if(fd)fd.style.display=inst?'':'none';}
 ch.addEventListener('change',function(){fill();sync();});
 pr.addEventListener('input',sync);dc.addEventListener('input',sync);if(py)py.addEventListener('change',sync);
 sync();})();</script></div>
