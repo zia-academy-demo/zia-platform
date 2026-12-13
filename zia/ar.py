@@ -126,7 +126,7 @@ The booking ||| الحجز
 The offer ||| العرض
 No offer ||| من غير عرض
 The level booked ||| المستوى المحجوز
-Booked by ||| الحجز اتم على إيد
+Booked by ||| حجزها
 Booked on ||| تاريخ الحجز
 Save the booking ||| احفظ الحجز
 The booking was saved. ||| الحجز اتحفظ.
@@ -1792,6 +1792,7 @@ Registered, not tested ||| سجلوا ولسه ماعملوش الاختبار
 Tested, need instructor chat ||| عملوا الاختبار ومحتاجين كلام مع المدرس
 Ready for a group ||| جاهزين لمجموعة
 Groups per teacher ||| المجموعات لكل مدرس
+Who booked it? ||| مين اللي حجز؟
 """
 
 AR = {}

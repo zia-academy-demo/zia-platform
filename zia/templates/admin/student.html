@@ -71,7 +71,7 @@
 <label>{{ _('Starting level') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}" {{ 'selected' if u.level_id==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label></div>
 <p class="muted small">{{ _('The offer saves the price it was sold at. The level is yours to pick; the offer start level is only a suggestion.') }}</p>
 <div class="grid2">
-<label>{{ _('Booked by') }}<select name="cs_agent"><option value="">—</option>{% for p in staff_list %}<option value="{{ p.id }}" {{ 'selected' if u.cs_agent==p.id }}>{{ p.name }}</option>{% endfor %}</select></label>
+<label>{{ _('Who booked it?') }}<select name="cs_agent"><option value="">—</option>{% for p in staff_list %}<option value="{{ p.id }}" {{ 'selected' if u.cs_agent==p.id }}>{{ p.name }}</option>{% endfor %}</select></label>
 <label>{{ _('Booked on') }}<input type="date" name="booked_at" data-dt-show="d" value="{{ u.booked_at or '' }}"></label></div>
 <button class="btn primary">{{ _('Save the booking') }}</button></form></div>
 
