@@ -633,8 +633,8 @@ input.price-locked{background:#f1f2f7;color:var(--p2);cursor:not-allowed}
 .picker-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
 .picker-chip button{border:0;background:transparent;color:var(--p);cursor:pointer;font-size:15px;line-height:1;padding:0 3px}
 .picker-search{border:0!important;outline:0;flex:1;min-width:110px;padding:3px!important;background:transparent;font:inherit;color:var(--tx)}
-.picker-panel{position:absolute;z-index:80;inset-inline:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px rgba(43,21,32,.16);max-height:270px;overflow:auto}
-.picker-opt{padding:8px 11px;cursor:pointer;font-size:13px}
+.picker-panel{position:absolute;z-index:80;inset-inline:0;min-width:290px;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px rgba(43,21,32,.16);max-height:270px;overflow:auto}
+.picker-opt{padding:8px 11px;cursor:pointer;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .picker-opt:hover{background:var(--soft)}
 .picker-opt.on{background:var(--soft);font-weight:600;color:var(--p)}
 .picker-empty{padding:11px;color:var(--mu);font-size:13px}
