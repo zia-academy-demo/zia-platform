@@ -1815,6 +1815,11 @@ This refund has already been decided. ||| المرتجع ده اتقرر خلا�
 This refund does not exist. ||| المرتجع ده مش موجود.
 Reports to ||| بيتبع
 Nobody ||| محدش
+Money: recording a payment ||| الفلوس: تسجيل دفعة
+Money: approving or rejecting a payment ||| الفلوس: اعتماد أو رفض دفعة
+Money: recording a refund ||| الفلوس: تسجيل مرتجع
+Money: confirming or rejecting a refund ||| الفلوس: تأكيد أو رفض مرتجع
+Money: receivables and payroll ||| الفلوس: المتأخرات والرواتب
 """
 
 AR = {}
