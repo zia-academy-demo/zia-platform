@@ -647,8 +647,10 @@ input.price-locked{background:#f1f2f7;color:var(--p2);cursor:not-allowed}
 .xls .cell-k{background:var(--soft);font-weight:700;font-size:12px;color:var(--p)}
 .xls td b{font-size:15px}
 .xls td.en,.xls th.en{display:table-cell;direction:ltr;unicode-bidi:isolate;text-align:start}
-.xls-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:0;border:2px solid var(--pl);border-radius:6px;overflow:hidden;margin-top:12px;background:#fff}
+.xls-form{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--pl);border-radius:6px;overflow:hidden;margin-top:12px;background:#fff}
 .xls-form label{border:2px solid var(--pl);padding:8px 9px;font-size:12px;color:var(--p);background:#fff;display:flex;flex-direction:column;gap:5px;min-width:0;font-weight:600}
 .xls-form label input,.xls-form label select{border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;font-size:13px;color:var(--tx);font-weight:400;min-width:0}
 .xls-form label.chk{flex-direction:row;align-items:center;gap:7px;font-size:12.5px;font-weight:400;color:var(--tx)}
 .xls-form .xls-actions{grid-column:1/-1;border:2px solid var(--pl);padding:9px;background:var(--soft);display:flex;justify-content:flex-start}
+@media(max-width:900px){.xls-form{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.xls-form{grid-template-columns:1fr}}
