@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><div><h1>{{ _('Refunds') }}</h1>
-<div class="muted small">{{ _('A refund is its own record: money handed back, or kept with the academy as credit. It does not change what the student paid, what he still owes, or his installments.') }}</div></div></div>
+<div class="muted small">{{ _('A refund is its own record: money handed back, or kept with the academy as credit. It is never erased: the payment stays and the refund stays under it in the student history. A cash refund comes off what he has paid, so what he still owes goes up by it; a credit refund stays with the academy as credit.') }}</div></div></div>
 
 <div class="card"><h3>{{ _('Record a refund') }}</h3>
 <form method="post" action="{{ url_for('admin_refund_new') }}" class="row gap" style="flex-wrap:wrap">{{ m.csrf_in() }}<input type="hidden" name="_once" value="{{ once() }}">

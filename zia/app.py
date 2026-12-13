@@ -977,10 +977,12 @@ def register(app):
         net = {r["student_id"]: r["s"] for r in q("""SELECT student_id,
                     SUM(MAX(0, price-COALESCE(discount,0)-COALESCE(credit,0))) s FROM enrollments GROUP BY student_id""")}
         paid = {r["student_id"]: r["s"] for r in q("SELECT student_id, SUM(amount) s FROM payments WHERE status='approved' GROUP BY student_id")}
+        # a cash refund is money handed back: the list shows what the student has actually paid, not what once came in
+        back = {r["student_id"]: r["s"] for r in q("SELECT student_id, SUM(amount) s FROM refunds WHERE kind='cash' GROUP BY student_id")}
         last = {r["student_id"]: r["d"] for r in q("SELECT student_id, MAX(paid_at) d FROM payments WHERE status='approved' GROUP BY student_id")}
         for r in rows:
             r["level_state"] = level_state_of(r.get("lnum"), r.get("bseq"), r.get("pkg"), r.get("enrnum"))
-            r["paid"] = paid.get(r["id"], 0)
+            r["paid"] = max(0, paid.get(r["id"], 0) - back.get(r["id"], 0))
             r["remain"] = max(0, net.get(r["id"], 0) - r["paid"])
             r["last_pay"] = last.get(r["id"]) or ""
         if lstate in ("last", "done"):
@@ -1061,7 +1063,8 @@ def register(app):
             meetings=one("SELECT COUNT(*) c FROM intro_requests WHERE status IN ('requested','assigned')"),
             trials=one("SELECT COUNT(*) c FROM trial_requests WHERE status='requested'"),
             pending_pay=one("SELECT COUNT(*) c FROM payments WHERE status='pending'"),
-            paid_total=q("SELECT COALESCE(SUM(amount),0) c FROM payments WHERE status='approved'", one=True)["c"],
+            paid_total=(q("SELECT COALESCE(SUM(amount),0) c FROM payments WHERE status='approved'", one=True)["c"]
+                        - q("SELECT COALESCE(SUM(amount),0) c FROM refunds WHERE kind='cash'", one=True)["c"]),
             t_registered=one("SELECT COUNT(*) c FROM users WHERE role='student' AND created_at>=?", (S.today().isoformat(),)),
             t_viewed=jour.get("viewed_course", 0),
             t_started=jour.get("placement_started", 0),
@@ -1507,7 +1510,15 @@ def register(app):
         journey_proven = sum(1 for f in journey_steps if f) - 1
         _order = ["registered", "tested", "interviewed", "placed"]
         journey_claim = _order.index(u["stage"]) if u["stage"] in _order else -1
-        return render_template("admin/student.html", u=u, enr=enr, accounts=enr, today=S.today().isoformat(), att=att, per=per, open_groups=open_groups, levels=q("SELECT * FROM levels ORDER BY number"),
+        money_in = q("""SELECT COALESCE(SUM(amount),0) s FROM payments
+                        WHERE student_id=? AND status='approved'""", (sid,), one=True)["s"]
+        money_back = q("""SELECT COALESCE(SUM(amount),0) s FROM refunds
+                          WHERE student_id=? AND kind='cash'""", (sid,), one=True)["s"]
+        return render_template("admin/student.html", u=u, enr=enr, accounts=enr,
+                               refunds=q("""SELECT r.*, u2.name byname FROM refunds r
+                                            LEFT JOIN users u2 ON u2.id=r.by_user
+                                            WHERE r.student_id=? ORDER BY r.date DESC, r.id DESC""", (sid,)),
+                               money_in=money_in, money_back=money_back, today=S.today().isoformat(), att=att, per=per, open_groups=open_groups, levels=q("SELECT * FROM levels ORDER BY number"),
                                pays=q("SELECT p.*, l.number lnum FROM payments p LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id WHERE p.student_id=? ORDER BY p.id DESC", (sid,)),
                                fups=[dict(x, note=follow_note(x["note"], g.lang)) for x in q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,))],
                                msgs=q("SELECT * FROM messages WHERE student_id=? AND via!='whatsapp' ORDER BY id DESC LIMIT 10", (sid,)),
@@ -1850,8 +1861,8 @@ def register(app):
     @app.route("/admin/refunds")
     @need("admin", "management", "ops")
     def admin_refunds():
-        """The refunds stand on their own page. A refund is a record of money handed back or kept as credit:
-        it does not move what the student paid, what he still owes, or his installments."""
+        """The refunds stand on their own page. A refund is a record of money handed back or kept as credit, and it
+        is never erased: a cash refund comes off what the student has paid, so his remaining moves by it."""
         db = get_db()
         sid = to_int(request.args.get("sid"))
         kind = request.args.get("kind", "")
@@ -3431,7 +3442,10 @@ def register(app):
             d = dict(e)
             d["pay"] = S.payment_state(db, e["id"])
             enr.append(d)
-        return render_template("student/payments.html", enr=enr, pays=q("SELECT p.*, l.number lnum FROM payments p LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id WHERE p.student_id=? ORDER BY p.id DESC", (g.user["id"],)))
+        return render_template("student/payments.html", enr=enr,
+                               refunds=q("""SELECT * FROM refunds WHERE student_id=? ORDER BY date DESC, id DESC""",
+                                         (g.user["id"],)),
+                               pays=q("SELECT p.*, l.number lnum FROM payments p LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id WHERE p.student_id=? ORDER BY p.id DESC", (g.user["id"],)))
 
     from . import r3
     r3.register_r3(app, SimpleNamespace(need=need, clean=clean, to_int=to_int, flash_=flash_, commit=commit, save_upload=save_upload))

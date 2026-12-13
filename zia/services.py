@@ -340,13 +340,17 @@ def enrollment_money(db, eid):
     e = q("SELECT * FROM enrollments WHERE id=?", (eid,), one=True, db=db)
     if not e:
         return {"price": 0, "discount": 0, "net": 0, "paid": 0, "balance": 0}
-    # what he paid is what the payments say. A refund is its own record: it is money handed back, not a payment
-    # that never happened, so it leaves the paid figure, the balance and the installments exactly where they are.
+    # what he paid is what the payments say, less the cash we handed back. The payment and the refund both stay in
+    # the history as they happened; the account is the net of them. A credit refund never left the academy, so it
+    # stays in student_credits and moves nothing here.
     paid = q("SELECT COALESCE(SUM(amount),0) s FROM payments WHERE enrollment_id=? AND status='approved'", (eid,), one=True, db=db)["s"]
+    refunded = q("""SELECT COALESCE(SUM(amount),0) s FROM refunds
+                    WHERE enrollment_id=? AND kind='cash'""", (eid,), one=True, db=db)["s"]
+    paid = max(0, paid - refunded)
     credit = e["credit"] if "credit" in e.keys() else 0
     net = max(0, (e["price"] or 0) - (e["discount"] or 0) - (credit or 0))
     out = {"price": e["price"] or 0, "discount": e["discount"] or 0, "credit": credit or 0, "net": net,
-           "paid": paid, "balance": max(0, net - paid)}
+           "paid": paid, "refunded": refunded, "balance": max(0, net - paid)}
     try:
         from flask import g as _g
         if getattr(_g, "_enr_money", None) is None:
@@ -388,8 +392,9 @@ def credit_balance(db, student_id):
 
 
 def refund(db, student_id, enrollment_id, amount, kind, method, reason, user_id=None, day=None):
-    """Money back to the student, or kept as credit with the academy. It stands on its own: it does not lower
-    what he has paid, raise what he still owes, or move an installment. Credit is a recorded number, never spent."""
+    """Money back to the student, or kept as credit with the academy. It is its own record and it is never erased:
+    the payment stays, the refund stays under it. A cash refund comes off what he has paid, so the account and what
+    he still owes move by it; a credit refund stays with the academy as credit, so it moves neither."""
     amount = check_money(amount)
     if kind not in ("cash", "credit"):
         raise ValueError("Choose cash or credit.")
@@ -529,7 +534,8 @@ def balance_of_student(db, student_id):
 def receivables(db, only="all"):
     """Who owes money, how much, and for how long. only = all | late | due."""
     rows = q("""SELECT e.id eid, e.price, e.discount, e.package_levels, u.id sid, u.name, u.phone, l.number lnum, g.name gname,
-                       (SELECT COALESCE(SUM(p.amount),0) FROM payments p WHERE p.enrollment_id=e.id AND p.status='approved') paid
+                       (SELECT COALESCE(SUM(p.amount),0) FROM payments p WHERE p.enrollment_id=e.id AND p.status='approved')
+                       - (SELECT COALESCE(SUM(r.amount),0) FROM refunds r WHERE r.enrollment_id=e.id AND r.kind='cash') paid
                 FROM enrollments e JOIN users u ON u.id=e.student_id JOIN levels l ON l.id=e.level_id
                 LEFT JOIN groups g ON g.id=e.group_id
                 WHERE e.status IN ('active','pending_payment','waitlist')""", db=db)

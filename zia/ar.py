@@ -1800,6 +1800,10 @@ Pick what he booked ||| اختار هو حجز إيه
 From the price list ||| من قايمة الأسعار
 A price I type myself ||| سعر بكتبه بنفسي
 Net after the discount ||| الصافي بعد الخصم
+Refunded ||| مرتجع
+Paid in ||| إجمالي المدفوع
+kept as credit ||| اتحولت رصيد
+A refund is its own record: money handed back, or kept with the academy as credit. It is never erased: the payment stays and the refund stays under it in the student history. A cash refund comes off what he has paid, so what he still owes goes up by it; a credit refund stays with the academy as credit. ||| المرتجع سجل لوحده: فلوس اترجعت، أو اتحولت رصيد مع الأكاديمية. ومش بيتمسح: الدفعة بتفضل والمرتجع بيتسجل تحتها في سجل الطالب. المرتجع الكاش بيتخصم من اللي دفعه، فالباقي عليه بيزيد بيه؛ والمرتجع اللي بيتحول رصيد بيفضل مع الأكاديمية كرصيد.
 """
 
 AR = {}
