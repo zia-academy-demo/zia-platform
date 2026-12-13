@@ -1187,9 +1187,10 @@ def register(app):
             w = _csv.writer(out)
             w.writerow([tr(g.lang, "Name"), tr(g.lang, "Phone"), tr(g.lang, "Registered on"),
                         tr(g.lang, "Level"), tr(g.lang, "Status"), tr(g.lang, "Last activity")])
+            words = {k: (ar if g.lang == "ar" else en) for k, en, ar in C.STATUSES}
             for r in rows:
                 w.writerow([r["name"], r["phone"] or "", (r["created_at"] or "")[:10], r["lvl"] or "",
-                            r["st"] or "", (r["last_at"] or "")[:16]])
+                            words.get(r["st"] or "", r["st"] or ""), (r["last_at"] or "")[:16]])
             fn = "zia-overview-%s-%s-%s.csv" % (kind, a, b)
             return Response(out.getvalue().encode("utf-8-sig"), mimetype="text/csv",
                             headers={"Content-Disposition": "attachment; filename=%s" % fn})
