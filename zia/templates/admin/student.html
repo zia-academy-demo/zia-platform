@@ -80,10 +80,10 @@
 <p class="muted small" data-net style="display:none">{{ _('Net after the discount') }}: <b></b></p>
 <div class="grid2">
 <label>{{ _('How is he paying?') }}<select name="pay_mode" data-pay><option value="cash">{{ _('Cash') }}</option><option value="installments">{{ _('Installments') }}</option></select></label>
-<label data-parts-wrap style="display:none">{{ _('Number of installments') }}<input name="parts" type="number" min="1" max="5" value="1"></label></div>
-<div class="grid2">
-<label data-first-wrap style="display:none">{{ _('First due') }}<input type="date" name="first_due" data-dt-show="d" value="{{ today }}"></label>
 <label>{{ _('Who booked it?') }}<select name="cs_agent"><option value="">—</option>{% for p in staff_list %}<option value="{{ p.id }}" {{ 'selected' if u.cs_agent==p.id }}>{{ p.name }}</option>{% endfor %}</select></label></div>
+<div class="grid2">
+<label data-parts-wrap style="display:none">{{ _('Number of installments') }}<input name="parts" type="number" min="1" max="5" value="1"></label>
+<label data-first-wrap style="display:none">{{ _('First due') }}<input type="date" name="first_due" data-dt-show="d" value="{{ today }}"></label></div>
 <label>{{ _('Booked on') }}<input type="date" name="booked_at" data-dt-show="d" value="{{ u.booked_at or today }}"></label>
 <button class="btn primary">{{ _('Save the booking') }}</button></form>
 <p class="small muted">{{ _('The actual price is what counts: the discount is the difference between it and the total. Nothing is marked paid here; payments are approved on the payments screen.') }}</p>
