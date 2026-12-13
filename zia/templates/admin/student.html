@@ -150,7 +150,7 @@
 {# 11 — the rest #}
 <div class="two-col"><div class="card"><h3>{{ _('Payments') }}</h3>
 {% for p in pays %}<div class="li row"><span>{{ money(p.amount) }} {{ _('EGP') }} · {{ p.paid_at|d }}{% if p.channel=='placement' %} · {{ _('Placement test fee') }}{% endif %}</span>{{ m.badge(p.status) }}</div>{% endfor %}
-{% for r in refunds %}<div class="li row"><span><b>{{ _('Refunded') }}</b> {{ money(r.amount) }} {{ _('EGP') }} · {{ r.date|d }} · {{ method_ar(r.method) }}{% if r.kind=='credit' %} · {{ _('kept as credit') }}{% endif %}{% if r.reason %} · {{ r.reason }}{% endif %}{% if r.by_user %} · {{ who(r.by_user) }}{% endif %}</span><span class="badge b-pending">{{ _('Refunded') }}</span></div>{% endfor %}
+{% for r in refunds %}<div class="li row"><span><b>{{ _('Refunded') }}</b> {{ money(r.amount) }} {{ _('EGP') }} · {{ r.date|d }} · {{ method_ar(r.method) }}{% if r.kind=='credit' %} · {{ _('kept as credit') }}{% endif %}{% if r.reason %} · {{ r.reason }}{% endif %}{% if r.by_user %} · {{ who(r.by_user) }}{% endif %}</span>{{ m.badge(r.status or 'pending') }}</div>{% endfor %}
 {% if not pays and not refunds %}<p class="muted">—</p>{% endif %}
 <p class="small muted">{{ _('Paid in') }}: <b>{{ money(money_in) }}</b> · {{ _('Refunded') }}: <b>{{ money(money_back) }}</b> · {{ _('Net') }}: <b>{{ money(money_in - money_back) }}</b></p></div>
 <div class="card"><h3>{{ _('Follow-ups') }}</h3>{% for f in fups %}<div class="li row"><span>{{ _(f.kind|capitalize) }} · <small class="muted">{{ f.note }}</small></span>{{ m.badge(f.status) }}</div>{% else %}<p class="muted">—</p>{% endfor %}</div></div>

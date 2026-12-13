@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 44
+SCHEMA_VERSION = 45
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -321,6 +321,8 @@ def init_schema(db):
         _migrate_43(db)
     if ver < 44:
         _migrate_44(db)
+    if ver < 45:
+        _migrate_45(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -980,6 +982,19 @@ def get_setting(key, default="", db=None):
 
 def set_setting(key, value, db=None):
     ex("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (key, value), db=db)
+
+
+
+def _migrate_45(db):
+    """Schema 45: a refund waits for a confirmation before it counts towards anything, and it remembers who decided.
+    A refund recorded before this version took effect the moment it was saved, so those are confirmed, not left
+    hanging. The history keeps every refund whatever its state: nothing is deleted."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(refunds)")]
+    for col, ddl in (("status", "TEXT DEFAULT 'pending'"), ("reviewed_by", "INTEGER"), ("reviewed_at", "TEXT DEFAULT ''")):
+        if col not in cols:
+            db.execute("ALTER TABLE refunds ADD COLUMN %s %s" % (col, ddl))
+    db.execute("UPDATE refunds SET status='confirmed' WHERE COALESCE(status,'') IN ('', 'pending')")
+    db.commit()
 
 
 def audit(user_id, action, detail="", db=None):

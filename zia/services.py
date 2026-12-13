@@ -345,7 +345,7 @@ def enrollment_money(db, eid):
     # stays in student_credits and moves nothing here.
     paid = q("SELECT COALESCE(SUM(amount),0) s FROM payments WHERE enrollment_id=? AND status='approved'", (eid,), one=True, db=db)["s"]
     refunded = q("""SELECT COALESCE(SUM(amount),0) s FROM refunds
-                    WHERE enrollment_id=? AND kind='cash'""", (eid,), one=True, db=db)["s"]
+                    WHERE enrollment_id=? AND kind='cash' AND status='confirmed'""", (eid,), one=True, db=db)["s"]
     paid = max(0, paid - refunded)
     credit = e["credit"] if "credit" in e.keys() else 0
     net = max(0, (e["price"] or 0) - (e["discount"] or 0) - (credit or 0))
@@ -402,12 +402,14 @@ def refund(db, student_id, enrollment_id, amount, kind, method, reason, user_id=
         raise ValueError("Invalid method.")
     paid = q("SELECT COALESCE(SUM(amount),0) s FROM payments WHERE enrollment_id=? AND status='approved'",
              (enrollment_id,), one=True, db=db)["s"] if enrollment_id else 0
-    already = q("SELECT COALESCE(SUM(amount),0) s FROM refunds WHERE enrollment_id=?",
+    # a refund waiting for its confirmation already claims that money, so it counts here: nothing is refunded twice
+    already = q("SELECT COALESCE(SUM(amount),0) s FROM refunds WHERE enrollment_id=? AND status!='rejected'",
                 (enrollment_id,), one=True, db=db)["s"] if enrollment_id else 0
     if enrollment_id and amount > max(0, paid - already):
         raise ValueError("A refund cannot be more than what was actually paid.")
-    rid = ex("""INSERT INTO refunds(student_id,enrollment_id,amount,kind,method,reason,by_user,date)
-                VALUES(?,?,?,?,?,?,?,?)""",
+    # it is saved as pending: it shows in the history at once and changes no figure until somebody confirms it
+    rid = ex("""INSERT INTO refunds(student_id,enrollment_id,amount,kind,method,reason,by_user,date,status)
+                VALUES(?,?,?,?,?,?,?,?,'pending')""",
              (student_id, enrollment_id, amount, kind, method, reason, user_id, day or today().isoformat()), db=db)
     if kind == "credit":
         ex("INSERT INTO student_credits(student_id,amount,remaining,reason,by_user) VALUES(?,?,?,?,?)",
@@ -415,6 +417,20 @@ def refund(db, student_id, enrollment_id, amount, kind, method, reason, user_id=
     from .db import audit
     audit(user_id, "refund", "%s %s %s %s" % (student_id, amount, kind, reason or ""), db=db)
     return rid
+
+
+def review_refund(db, rid, confirm, user_id):
+    """The accountant or the owner confirms a refund, or rejects it. Confirmed money is out of the account; a rejected
+    refund stays in the history as rejected and moves nothing."""
+    r = q("SELECT * FROM refunds WHERE id=?", (rid,), one=True, db=db)
+    if not r:
+        raise ValueError("This refund does not exist.")
+    if (r["status"] or "pending") != "pending":
+        raise ValueError("This refund has already been decided.")
+    ex("UPDATE refunds SET status=?, reviewed_by=?, reviewed_at=? WHERE id=?",
+       ("confirmed" if confirm else "rejected", user_id, now(), rid), db=db)
+    from .db import audit
+    audit(user_id, "refund_" + ("confirmed" if confirm else "rejected"), str(rid), db=db)
 
 
 def installments_for(db, eid):
@@ -535,7 +551,8 @@ def receivables(db, only="all"):
     """Who owes money, how much, and for how long. only = all | late | due."""
     rows = q("""SELECT e.id eid, e.price, e.discount, e.package_levels, u.id sid, u.name, u.phone, l.number lnum, g.name gname,
                        (SELECT COALESCE(SUM(p.amount),0) FROM payments p WHERE p.enrollment_id=e.id AND p.status='approved')
-                       - (SELECT COALESCE(SUM(r.amount),0) FROM refunds r WHERE r.enrollment_id=e.id AND r.kind='cash') paid
+                       - (SELECT COALESCE(SUM(r.amount),0) FROM refunds r
+                          WHERE r.enrollment_id=e.id AND r.kind='cash' AND r.status='confirmed') paid
                 FROM enrollments e JOIN users u ON u.id=e.student_id JOIN levels l ON l.id=e.level_id
                 LEFT JOIN groups g ON g.id=e.group_id
                 WHERE e.status IN ('active','pending_payment','waitlist')""", db=db)

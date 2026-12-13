@@ -978,7 +978,7 @@ def register(app):
                     SUM(MAX(0, price-COALESCE(discount,0)-COALESCE(credit,0))) s FROM enrollments GROUP BY student_id""")}
         paid = {r["student_id"]: r["s"] for r in q("SELECT student_id, SUM(amount) s FROM payments WHERE status='approved' GROUP BY student_id")}
         # a cash refund is money handed back: the list shows what the student has actually paid, not what once came in
-        back = {r["student_id"]: r["s"] for r in q("SELECT student_id, SUM(amount) s FROM refunds WHERE kind='cash' GROUP BY student_id")}
+        back = {r["student_id"]: r["s"] for r in q("SELECT student_id, SUM(amount) s FROM refunds WHERE kind='cash' AND status='confirmed' GROUP BY student_id")}
         last = {r["student_id"]: r["d"] for r in q("SELECT student_id, MAX(paid_at) d FROM payments WHERE status='approved' GROUP BY student_id")}
         for r in rows:
             r["level_state"] = level_state_of(r.get("lnum"), r.get("bseq"), r.get("pkg"), r.get("enrnum"))
@@ -1064,7 +1064,7 @@ def register(app):
             trials=one("SELECT COUNT(*) c FROM trial_requests WHERE status='requested'"),
             pending_pay=one("SELECT COUNT(*) c FROM payments WHERE status='pending'"),
             paid_total=(q("SELECT COALESCE(SUM(amount),0) c FROM payments WHERE status='approved'", one=True)["c"]
-                        - q("SELECT COALESCE(SUM(amount),0) c FROM refunds WHERE kind='cash'", one=True)["c"]),
+                        - q("SELECT COALESCE(SUM(amount),0) c FROM refunds WHERE kind='cash' AND status='confirmed'", one=True)["c"]),
             t_registered=one("SELECT COUNT(*) c FROM users WHERE role='student' AND created_at>=?", (S.today().isoformat(),)),
             t_viewed=jour.get("viewed_course", 0),
             t_started=jour.get("placement_started", 0),
@@ -1513,7 +1513,7 @@ def register(app):
         money_in = q("""SELECT COALESCE(SUM(amount),0) s FROM payments
                         WHERE student_id=? AND status='approved'""", (sid,), one=True)["s"]
         money_back = q("""SELECT COALESCE(SUM(amount),0) s FROM refunds
-                          WHERE student_id=? AND kind='cash'""", (sid,), one=True)["s"]
+                          WHERE student_id=? AND kind='cash' AND status='confirmed'""", (sid,), one=True)["s"]
         return render_template("admin/student.html", u=u, enr=enr, accounts=enr,
                                refunds=q("""SELECT r.*, u2.name byname FROM refunds r
                                             LEFT JOIN users u2 ON u2.id=r.by_user
@@ -1777,7 +1777,7 @@ def register(app):
 
     # payments
     @app.route("/admin/payments")
-    @need("admin")
+    @need("admin", "accountant")
     def admin_payments():
         st, mt = request.args.get("status", ""), request.args.get("method", "")
         sql = """SELECT p.*, u.name, l.number lnum FROM payments p JOIN users u ON u.id=p.student_id
@@ -1859,13 +1859,14 @@ def register(app):
         return redirect(url_for("admin_payments"))
 
     @app.route("/admin/refunds")
-    @need("admin", "management", "ops")
+    @need("admin", "management", "ops", "accountant")
     def admin_refunds():
         """The refunds stand on their own page. A refund is a record of money handed back or kept as credit, and it
         is never erased: a cash refund comes off what the student has paid, so his remaining moves by it."""
         db = get_db()
         sid = to_int(request.args.get("sid"))
         kind = request.args.get("kind", "")
+        st = request.args.get("status", "")
         sql = """SELECT r.*, u.name uname, u.phone uphone, au.name byname FROM refunds r
                  LEFT JOIN users u ON u.id=r.student_id LEFT JOIN users au ON au.id=r.by_user WHERE 1=1"""
         args = []
@@ -1875,17 +1876,20 @@ def register(app):
         if kind in ("cash", "credit"):
             sql += " AND r.kind=?"
             args.append(kind)
+        if st in ("pending", "confirmed", "rejected"):
+            sql += " AND COALESCE(r.status,'pending')=?"
+            args.append(st)
         rows = q(sql + " ORDER BY r.date DESC, r.id DESC", tuple(args))
         chosen = q("SELECT id, name, phone FROM users WHERE id=?", (sid,), one=True) if sid else None
         return render_template("admin/refunds.html", rows=rows, total=sum(r["amount"] for r in rows),
                                students=q("""SELECT u.id, u.name, u.phone FROM users u JOIN students s ON s.user_id=u.id
                                              WHERE u.role='student' ORDER BY u.name"""),
-                               sid=sid, kind=kind, chosen=chosen,
+                               sid=sid, kind=kind, status=st, chosen=chosen,
                                credit=S.credit_balance(db, sid) if sid else None,
                                today=S.today().isoformat())
 
     @app.route("/admin/refunds/new", methods=["POST"])
-    @need("admin", "management", "ops")
+    @need("admin", "management", "ops", "accountant")
     def admin_refund_new():
         f = request.form
         _sid = to_int(f.get("sid"))
@@ -1911,8 +1915,23 @@ def register(app):
             flash_(tr(g.lang, str(e)), "err")
         return redirect(url_for("admin_refunds", sid=sid) if sid else url_for("admin_refunds"))
 
+    @app.route("/admin/refunds/<int:rid>/<act>", methods=["POST"])
+    @need("owner", "accountant")
+    def admin_refund_review(rid, act):
+        """The accountant or the owner confirms a refund or rejects it. Until one of them does, it moves no figure."""
+        if act not in ("confirm", "reject"):
+            abort(404)
+        try:
+            S.review_refund(get_db(), rid, act == "confirm", g.user["id"])
+            commit()
+            flash_(tr(g.lang, "The refund is confirmed." if act == "confirm" else "The refund is rejected."))
+        except ValueError as e:
+            get_db().rollback()
+            flash_(tr(g.lang, str(e)), "err")
+        return redirect(request.form.get("next") or url_for("admin_refunds"))
+
     @app.route("/admin/payments/<int:pid>/<act>", methods=["POST"])
-    @need("admin")
+    @need("owner", "accountant")
     def admin_payment_review(pid, act):
         if act not in ("approve", "reject"):
             abort(404)
@@ -2591,6 +2610,12 @@ def register(app):
                                zoom_client=get_setting("zoom_client_id"), wa_on=get_setting("whatsapp_enabled") == "1")
 
     ROLE_OPTIONS = ("admin", "teacher", "management", "owner", "supervisor", "accountant", "ops")
+    # one name per role, in one place, so a role reads the same on every screen. The operations seat heads the admins:
+    # team.py's HEAD_OF sends it to the admin team, so its name says manager rather than "operations".
+    ROLE_LABELS = {"owner": "Owner", "admin": "Admin", "teacher": "Teacher", "student": "Student",
+                   "management": "Management", "supervisor": "Supervisor", "accountant": "Accountant",
+                   "ops": "Operations Manager"}
+    app.jinja_env.globals["role_name"] = lambda r: ROLE_LABELS.get(r or "", (r or "").replace("_", " ").title())
 
     @app.route("/admin/users", methods=["GET", "POST"])
     @need("management")
@@ -2630,8 +2655,11 @@ def register(app):
                 elif uid == g.user["id"] and role != u["role"]:
                     flash_(tr(g.lang, "You cannot change your own role."), "err")
                 else:
-                    ex("UPDATE users SET name=?, email=?, phone=?, role=?, supervisor=? WHERE id=?",
-                       (name, email, phone, role, 1 if f.get("sv") else 0, uid))
+                    mgr = to_int(f.get("manager_id")) or None
+                    if mgr == uid:
+                        mgr = None
+                    ex("UPDATE users SET name=?, email=?, phone=?, role=?, supervisor=?, manager_id=? WHERE id=?",
+                       (name, email, phone, role, 1 if f.get("sv") else 0, mgr, uid))
                     audit(g.user["id"], "user_edited", "%s:%s" % (role, email))
                     commit()
                     flash_(tr(g.lang, "Saved."))
@@ -2657,7 +2685,11 @@ def register(app):
                         ex("UPDATE users SET active=1-active WHERE id=?", (uid,))
                         commit()
             return redirect(url_for("admin_users"))
-        return render_template("admin/users.html", rows=q("SELECT * FROM users WHERE role!='student' ORDER BY (role='owner') DESC, role, name"))
+        return render_template("admin/users.html",
+                               rows=q("""SELECT u.*, m.name mname FROM users u LEFT JOIN users m ON m.id=u.manager_id
+                                         WHERE u.role!='student' ORDER BY (u.role='owner') DESC, u.role, u.name"""),
+                               managers=q("""SELECT id,name FROM users WHERE role IN ('ops','owner','management','admin')
+                                             AND active=1 ORDER BY role, name"""))
 
     # ======================= STUDENT RECORD: evaluations, one-to-ones, notes =======================
     NOTE_VIDEO_TYPES = ("mp4", "webm", "mov", "m4v")

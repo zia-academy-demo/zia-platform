@@ -10,5 +10,5 @@
 {% for r in choices %}<label class="row gap"><input type="checkbox" name="roles" value="{{ r }}" {{ 'checked' if r in chosen }}> {{ _(r|capitalize) }}</label>{% endfor %}
 <button class="btn primary">{{ _('Save') }}</button></form>
 <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>{{ _('Account') }}</th><th>{{ _('Role') }}</th></tr></thead><tbody>
-{% for p in people %}<tr><td>{{ p.name }}</td><td>{{ _(p.role|capitalize) }}{% if p.role in chosen %} ✓{% endif %}</td></tr>{% endfor %}</tbody></table></div></div>
+{% for p in people %}<tr><td>{{ p.name }}</td><td>{{ _(role_name(p.role)) }}{% if p.role in chosen %} ✓{% endif %}</td></tr>{% endfor %}</tbody></table></div></div>
 {% endblock %}

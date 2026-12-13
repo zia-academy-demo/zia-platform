@@ -54,7 +54,10 @@ def register_team(app, ns):
     def team(db, kind):
         if kind == "teacher":
             return q("SELECT * FROM users WHERE role='teacher' ORDER BY active DESC, name", db=db)
+        # the admins are his team by role. Anyone else the owner points at him (sales, the call center, a telesales
+        # seat) sits under him through users.manager_id, so the team grows with the people he actually heads.
         return q("""SELECT * FROM users WHERE role='admin' OR (job='admin' AND role NOT IN ('student','teacher'))
+                    OR manager_id IN (SELECT id FROM users WHERE role='ops')
                     ORDER BY active DESC, name""", db=db)
 
     def may_manage(user, person, kind):

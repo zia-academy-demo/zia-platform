@@ -1552,7 +1552,7 @@ role_owner ||| المالك
 role_admin ||| أدمن
 role_management ||| إدارة
 role_supervisor ||| مشرف
-role_ops ||| تشغيل
+role_ops ||| مدير تشغيل
 role_teacher ||| مدرس
 role_accountant ||| محاسب
 Groups: the group page, hold, defer and compensate ||| المجموعات: صفحة المجموعة، الإيقاف والتأجيل والتعويض
@@ -1804,6 +1804,17 @@ Refunded ||| مرتجع
 Paid in ||| إجمالي المدفوع
 kept as credit ||| اتحولت رصيد
 A refund is its own record: money handed back, or kept with the academy as credit. It is never erased: the payment stays and the refund stays under it in the student history. A cash refund comes off what he has paid, so what he still owes goes up by it; a credit refund stays with the academy as credit. ||| المرتجع سجل لوحده: فلوس اترجعت، أو اتحولت رصيد مع الأكاديمية. ومش بيتمسح: الدفعة بتفضل والمرتجع بيتسجل تحتها في سجل الطالب. المرتجع الكاش بيتخصم من اللي دفعه، فالباقي عليه بيزيد بيه؛ والمرتجع اللي بيتحول رصيد بيفضل مع الأكاديمية كرصيد.
+Operations Manager ||| مدير تشغيل
+Confirmed ||| معتمد
+Confirm ||| اعتمد
+Waiting for the accountant ||| مستني المحاسب
+The refund is confirmed. ||| المرتجع اتأكد.
+The refund is rejected. ||| المرتجع اترفض.
+Reject this refund? ||| ترفض المرتجع ده؟
+This refund has already been decided. ||| المرتجع ده اتقرر خلاص.
+This refund does not exist. ||| المرتجع ده مش موجود.
+Reports to ||| بيتبع
+Nobody ||| محدش
 """
 
 AR = {}

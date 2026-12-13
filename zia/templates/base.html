@@ -31,7 +31,7 @@
 <meta name="twitter:description" content="{{ og_desc }}">
 <meta name="twitter:image" content="{{ asset_base }}/static/og-image.png">
 {% block jsonld %}{% endblock %}
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261213a"></head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261213c"></head>
 <body class="role-{{ me.role if me else 'guest' }}" translate="no">
 {% macro flashes() %}{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, t in msgs %}<div class="flash {{ c }}" role="status">{{ t }}</div>{% endfor %}{% endwith %}{% endmacro %}
 {% if me %}
@@ -47,7 +47,7 @@
   {% if me.role in ('owner','management') %}{% set staff = staff + staff_tools %}{% endif %}
   {% set nav = {
    'owner': staff, 'admin': admin_nav, 'supervisor': [('supervisor_dash','Dashboard'),('team_home','Team'),('team_permissions','Permissions')] + supervision + [('admin_meetings','Oral Placement Test')], 'ops': [('ops_dash','Operations dashboard'),('team_home','Team'),('team_permissions','Permissions'),('ops_home','Operations'),('admin_groups','Groups'),('admin_trial','Trial lectures'),('sales_home','Sales'),('admin_students','Students'),('admin_refunds','Refunds'),('audit_log','The movement log')],
-   'accountant': [('finance_home','Finance'),('finance_accounts','Cash, bank and wallet'),('finance_payments','Payments'),('finance_expenses','Expenses'),('finance_receivables','Receivables'),('finance_reports','Statements'),('audit_log','The movement log')],
+   'accountant': [('finance_home','Finance'),('admin_payments','Payments to review'),('admin_refunds','Refunds'),('finance_accounts','Cash, bank and wallet'),('finance_payments','Payments'),('finance_expenses','Expenses'),('finance_receivables','Receivables'),('finance_reports','Statements'),('audit_log','The movement log')],
    'teacher': [('teacher_groups','My Groups'),('teacher_schedule','Schedule'),('teacher_materials','Materials'),('teacher_meetings','Oral Placement Test')],
    'student': [('student_course','My Course'),('stories','Free development plan'),('student_trial','Free trial lecture'),('student_evaluations','My evaluations'),('student_meeting','One-to-one meeting'),('student_schedule','Schedule'),('student_materials','Materials'),('student_payments','Payments')],
    'management': [('management_dashboard','Dashboard'),('management_students','Students'),('management_payments','Payments'),('admin_refunds','Refunds'),('finance_home','Finance'),('finance_receivables','Receivables'),('admin_export','Backup'),('audit_log','The movement log')] + supervision + [('admin_users','Accounts')] }[me.role] %}
@@ -77,7 +77,7 @@
 <div class="main">
   <header class="top">
     <button class="burger" data-toggle="side" aria-label="Menu">☰</button>
-    <span class="crumb">{{ _('Zia Academy') }} / {{ _(me.role|capitalize) }}</span>
+    <span class="crumb">{{ _('Zia Academy') }} / {{ _(role_name(me.role)) }}</span>
     <span class="grow"></span>
     <a class="bell" href="{{ url_for('notifications') }}" aria-label="{{ _('Notifications') }}"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg>{% if unread() %}<b>{{ unread() }}</b>{% endif %}</a>
     <a class="lang" href="{{ url_for('set_lang', code='en' if lang=='ar' else 'ar') }}">{{ 'English' if lang=='ar' else 'العربية' }}</a>

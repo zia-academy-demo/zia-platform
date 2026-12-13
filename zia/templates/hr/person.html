@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% block body %}
 <p class="small"><a href="{{ url_for('hr_home', month=month) }}">← {{ _('The team') }}</a></p>
-<div class="page-h"><div><h1>{{ u.name }}</h1><div class="muted">{{ _(u.role|capitalize) }}{% if u.job %} · {{ _('Instructor') if u.job=='instructor' else _('Admin') }}{% endif %} · {{ u.email }}</div></div>
+<div class="page-h"><div><h1>{{ u.name }}</h1><div class="muted">{{ _(role_name(u.role)) }}{% if u.job %} · {{ _('Instructor') if u.job=='instructor' else _('Admin') }}{% endif %} · {{ u.email }}</div></div>
 {% if posted %}<span class="badge">{{ _('Payroll posted') }} · {{ money(posted.amount) }}</span>{% endif %}</div>
 <div class="stats"><div class="stat"><span>{{ _('Lectures') }}</span><b>{{ st.sessions }}</b><small>{{ st.private }} {{ _('private') }}</small></div>
 <div class="stat"><span>{{ _('Hours') }}</span><b>{{ st.hours }}</b><small>{{ st.group_hours }} + {{ st.private_hours }}</small></div>
