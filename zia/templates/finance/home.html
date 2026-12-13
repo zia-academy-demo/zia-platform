@@ -12,6 +12,7 @@
 <div class="stat"><span>{{ _('Cash available') }}</span><b>{{ money(cash) }}</b><small>{{ _('opening balance') }}: {{ money(opening) }}</small></div>
 <div class="stat"><span>{{ _('Waiting for review') }}</span><b>{{ money(pending) }}</b><small>{{ pending_n }} {{ _('payments') }}</small></div>
 <div class="stat"><span>{{ _('Payments without a receipt number') }}</span><b>{{ no_receipt }}</b><small><a href="{{ url_for('finance_payments', missing=1, **{'from': a, 'to': b}) }}">{{ _('Fill them in') }}</a></small></div>
+<a class="stat" href="{{ url_for('finance_receivables') }}"><span>{{ _('Still owed') }}</span><b>{{ money(due_total) }}</b><small>{{ due_n }} {{ _('students') }}</small></a>
 </div>
 <div class="card"><h3>{{ _('Months in the range') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Month') }}</th><th>{{ _('In') }}</th><th>{{ _('Out') }}</th><th>{{ _('Net') }}</th><th>{{ _('Balance') }}</th></tr></thead><tbody>
 {% for r in series %}<tr><td>{{ r.month|mo }}</td><td>{{ money(r.total_in) }}</td><td>{{ money(r.out) }}</td><td>{{ money(r.net) }}</td><td>{{ money(r.balance) }}</td></tr>{% endfor %}</tbody></table></div></div>

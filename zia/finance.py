@@ -252,6 +252,9 @@ def register_finance(app, ns):
         no_receipt = q("""SELECT COUNT(*) c FROM payments WHERE status='approved'
                           AND COALESCE(receipt_no,'')='' AND paid_at>=? AND paid_at<?""", (a, bn), one=True, db=db)["c"]
         cats = expenses_by_category_between(db, a, bn)
+        # the same figure the receivables page shows, read from the same function so the two can never disagree
+        due_rows = S.receivables(db, "all")
+        due_total, due_n = sum(r["balance"] for r in due_rows), len(due_rows)
         movements = q("""SELECT 'in' dir, p.paid_at d, p.amount a, p.method, p.receipt_no, p.channel,
                                 u.name who, COALESCE(l.number,0) lnum, p.id pid, NULL eid
                          FROM payments p JOIN users u ON u.id=p.student_id LEFT JOIN enrollments e ON e.id=p.enrollment_id
@@ -267,7 +270,8 @@ def register_finance(app, ns):
         return render_template("finance/home.html", a=a, b=b, rng=rng, payments_in=pin, payments_n=pn, private_in=sin,
                                private_n=sn, total_in=total_in, total_out=total_out, net=total_in - total_out, cash=cash,
                                pending=pending["s"], pending_n=pending["c"], no_receipt=no_receipt, cats=cats,
-                               series=series[-12:], movements=movements, opening=opening)
+                               series=series[-12:], movements=movements, opening=opening,
+                               due_total=due_total, due_n=due_n)
 
     @app.route("/finance/accounts", methods=["GET", "POST"])
     @need()
@@ -388,14 +392,19 @@ def register_finance(app, ns):
     def finance_receivables():
         db = get_db()
         only = request.args.get("only", "all")
-        rows = S.receivables(db, only)
+        term = clean(request.args.get("q"), 60)
+        group = to_int(request.args.get("group")) or ""
+        a = clean(request.args.get("from"), 10)
+        b = clean(request.args.get("to"), 10)
+        rows = S.receivables(db, only, term=term, group=group, a=a, b=b)
         totals = {"balance": sum(r["balance"] for r in rows), "late": sum(r["balance"] for r in rows if r["days_late"] > 0),
                   "count": len(rows), "late_count": sum(1 for r in rows if r["days_late"] > 0)}
         buckets = {"1-30": 0, "30-60": 0, "60-90": 0, "90+": 0, "not_due": 0}
         for r in rows:
             buckets[r["bucket"]] = buckets.get(r["bucket"], 0) + r["balance"]
         return render_template("finance/receivables.html", rows=rows, only=only, totals=totals, buckets=buckets,
-                               today=S.today().isoformat())
+                               q=term, group=group, a=a, b=b, today=S.today().isoformat(),
+                               groups=q("SELECT id, name FROM groups ORDER BY name", db=db))
 
     @app.route("/finance/reports")
     @need()

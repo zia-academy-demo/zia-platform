@@ -1219,7 +1219,7 @@ Your make-up session is now on %s. ||| محاضرتك التعويضية بقت 
 For ||| لمين
 Who owes money ||| مين عليه فلوس
 What each student still owes on what they bought, and how long it has been due. ||| كل طالب عليه كام من اللي اشتراه، ومن إمتى.
-Still owed ||| المتبقي
+Still owed ||| الباقي المستحق
 days ||| يوم
 Everyone who owes ||| كل اللي عليهم فلوس
 Late only ||| المتأخرين بس
@@ -1827,6 +1827,8 @@ every figure and table below follows this range ||| كل رقم وجدول تح�
 Months in the range ||| الشهور في الفترة
 Expenses in the range by type ||| المصروفات حسب النوع في الفترة
 No expenses in the range. ||| مفيش مصروفات في الفترة دي.
+Search name or phone ||| دوّر بالاسم أو رقم الموبايل
+The amounts below are only what falls due inside the period ||| المبالغ اللي تحت دي بس اللي بيستحق جوه الفترة
 """
 
 AR = {}

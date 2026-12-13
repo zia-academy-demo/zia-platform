@@ -547,25 +547,46 @@ def balance_of_student(db, student_id):
     return sum(enrollment_money(db, r["id"])["balance"] for r in rows)
 
 
-def receivables(db, only="all"):
-    """Who owes money, how much, and for how long. only = all | late | due."""
-    rows = q("""SELECT e.id eid, e.price, e.discount, e.package_levels, u.id sid, u.name, u.phone, l.number lnum, g.name gname,
+def receivables(db, only="all", term="", group="", a="", b=""):
+    """Who owes money, how much, and for how long. only = all | late | due.
+    term matches a student name or the digits of a phone. group narrows it to one group. A period (a, b) keeps only
+    the money whose installment falls due inside it, so the same page answers "who owes me in December"."""
+    sql = """SELECT e.id eid, e.price, e.discount, e.package_levels, u.id sid, u.name, u.phone, l.number lnum, g.name gname,
                        (SELECT COALESCE(SUM(p.amount),0) FROM payments p WHERE p.enrollment_id=e.id AND p.status='approved')
                        - (SELECT COALESCE(SUM(r.amount),0) FROM refunds r
                           WHERE r.enrollment_id=e.id AND r.kind='cash' AND r.status='confirmed') paid
                 FROM enrollments e JOIN users u ON u.id=e.student_id JOIN levels l ON l.id=e.level_id
                 LEFT JOIN groups g ON g.id=e.group_id
-                WHERE e.status IN ('active','pending_payment','waitlist')""", db=db)
+                WHERE e.status IN ('active','pending_payment','waitlist')"""
+    args = []
+    if group:
+        sql += " AND g.id=?"
+        args.append(group)
+    rows = q(sql, tuple(args), db=db)
+    want = (term or "").strip().lower()
+    want_digits = "".join(ch for ch in want if ch.isdigit())
     out = []
     mm = enrollment_money_map(db, [r["eid"] for r in rows])
     im = installments_map(db, [r["eid"] for r in rows], mm)
     for r in rows:
+        if want:
+            name_hit = want in (r["name"] or "").lower()
+            phone_digits = "".join(ch for ch in (r["phone"] or "") if ch.isdigit())
+            if not (name_hit or (want_digits and want_digits in phone_digits)):
+                continue
         net = max(0, (r["price"] or 0) - (r["discount"] or 0))
         bal = max(0, net - (r["paid"] or 0))
         if bal <= 0:
             continue
         inst = im.get(r["eid"], [])
         open_inst = [i for i in inst if i["state"] in ("late", "due")]
+        if a or b:
+            # the period asks a different question: what falls due inside it, not the whole outstanding balance
+            open_inst = [i for i in open_inst
+                         if (not a or i["due_date"] >= a) and (not b or i["due_date"] <= b)]
+            if not open_inst:
+                continue
+            bal = sum(i["left"] for i in open_inst)
         late = [i for i in open_inst if i["state"] == "late"]
         days = max([i["days_late"] for i in late], default=0)
         if days > 90:
