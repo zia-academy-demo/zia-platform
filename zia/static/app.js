@@ -610,3 +610,17 @@ document.querySelectorAll('form.filters, form[data-live-filter]').forEach(functi
     if (ty === 'submit') b.hidden = true;      // the button stays in the page for a browser without scripts
   });
 });
+
+/* the booking card: an offer fills the price, the reason only shows with a discount, installments only when chosen */
+(function(){var f=document.querySelector('[data-booking-form]');if(!f)return;
+var ch=f.querySelector('[data-book-choice]'),pr=f.querySelector('[data-price]'),dc=f.querySelector('[data-discount]'),
+rs=f.querySelector('[data-reason]'),nt=f.querySelector('[data-net]'),py=f.querySelector('[data-pay]'),
+pt=f.querySelector('[data-parts-wrap]'),fd=f.querySelector('[data-first-wrap]');
+function fill(){var o=ch.options[ch.selectedIndex],a=o?o.getAttribute('data-amount'):null;if(a)pr.value=a;}
+function sync(){var t=parseInt(pr.value||'0',10)||0,d=parseInt(dc.value||'0',10)||0;
+if(rs)rs.style.display=d>0?'':'none';
+if(nt){nt.style.display=t>0?'':'none';nt.querySelector('b').textContent=Math.max(0,t-d).toLocaleString('en-US');}
+var inst=!!py&&py.value==='installments';if(pt)pt.style.display=inst?'':'none';if(fd)fd.style.display=inst?'':'none';}
+ch.addEventListener('change',function(){fill();sync();});
+pr.addEventListener('input',sync);dc.addEventListener('input',sync);if(py)py.addEventListener('change',sync);
+sync();})();
