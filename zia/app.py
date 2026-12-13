@@ -45,6 +45,22 @@ HOME = {"owner": "admin_home", "admin": "admin_home", "teacher": "teacher_groups
         "ops": "ops_dash"}
 
 
+def level_stages(db=None):
+    """The stages the owner keeps, in his order, each with its levels in order. One list for the settings page, the
+    public roadmap and the pickers, so a stage he adds is in all of them at once."""
+    out = []
+    for s in q("SELECT * FROM level_stages ORDER BY position, id", db=db):
+        rows = q("SELECT * FROM levels WHERE stage_id=? ORDER BY number", (s["id"],), db=db)
+        out.append(dict(id=s["id"], name=s["name"], position=s["position"], rows=rows,
+                        nums=[r["number"] for r in rows]))
+    return out
+
+
+def active_levels(db=None):
+    """The levels a new group or a new booking can pick, and the ones the public roadmap shows."""
+    return q("SELECT * FROM levels WHERE active=1 ORDER BY number", db=db)
+
+
 def create_app(config=None):
     base = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     data_dir = os.environ.get("ZIA_DATA", os.path.join(base, "data"))
@@ -561,7 +577,7 @@ def register(app):
             if not dest:  # a role added to the users table but not to HOME must not 500 the sign-in
                 return render_template("error.html", code=403, msg="This account has no home page yet."), 403
             return redirect(url_for(dest))
-        return render_template("public/home.html", levels=q("SELECT * FROM levels ORDER BY number"), stages=C.STAGES, reviews=REVIEWS)
+        return render_template("public/home.html", levels=active_levels(), stages=level_stages(), reviews=REVIEWS)
 
     @app.route("/articles")
     def articles():
@@ -1255,7 +1271,7 @@ def register(app):
             rows.append(d)
         wait = q("""SELECT e.id, u.name, l.number lnum, e.status FROM enrollments e JOIN users u ON u.id=e.student_id
                     JOIN levels l ON l.id=e.level_id WHERE e.status IN ('waitlist','pending_payment') ORDER BY e.created_at""")
-        return render_template("admin/groups.html", groups=rows, wait=wait, levels=q("SELECT * FROM levels ORDER BY number"),
+        return render_template("admin/groups.html", groups=rows, wait=wait, levels=active_levels(),
                                teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"),
                                f=dict(level=f_level, mode=f_mode, status=f_status, ct=f_ct, course=f_course, fmt=f_fmt))
 
@@ -1431,7 +1447,7 @@ def register(app):
         return render_template("admin/students.html",
                                rows=student_rows(f["q"], f["level"], f["status"], f["ct"], f["mode"], f["stage"], f["course"], lstate),
                                f=f, lstate=lstate, lvl_counts=level_state_counts(), counts=counts,
-                               levels=q("SELECT * FROM levels ORDER BY number"), statuses=C.STATUSES)
+                               levels=active_levels(), statuses=C.STATUSES)
 
     @app.route("/admin/students/new", methods=["POST"])
     @need("admin")
@@ -1525,7 +1541,7 @@ def register(app):
                                refunds=q("""SELECT r.*, u2.name byname FROM refunds r
                                             LEFT JOIN users u2 ON u2.id=r.by_user
                                             WHERE r.student_id=? ORDER BY r.date DESC, r.id DESC""", (sid,)),
-                               money_in=money_in, money_back=money_back, today=S.today().isoformat(), att=att, per=per, open_groups=open_groups, levels=q("SELECT * FROM levels ORDER BY number"),
+                               money_in=money_in, money_back=money_back, today=S.today().isoformat(), att=att, per=per, open_groups=open_groups, levels=active_levels(),
                                pays=q("SELECT p.*, l.number lnum FROM payments p LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id WHERE p.student_id=? ORDER BY p.id DESC", (sid,)),
                                fups=[dict(x, note=follow_note(x["note"], g.lang)) for x in q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,))],
                                msgs=q("SELECT * FROM messages WHERE student_id=? AND via!='whatsapp' ORDER BY id DESC LIMIT 10", (sid,)),
@@ -2523,21 +2539,120 @@ def register(app):
         commit()
         return redirect(url_for("admin_placement_questions"))
 
-    # levels, prices, level exams
+    # levels settings, prices, level exams
     @app.route("/admin/levels", methods=["GET", "POST"])
     @need("management")
     def admin_levels():
+        """The levels settings: every stage and every level, kept in one place. A level's name, price, weeks, lectures
+        and the number of lectures a week are edited here and nowhere else, so an edit is made once and every screen
+        that shows the level reads it from the same row. A price change is written to the price book with today's date,
+        so it applies from now on and every group or student already booked keeps the price they were booked at."""
         if request.method == "POST":
-            for r in q("SELECT id FROM levels"):
-                p = request.form.get("price%d" % r["id"])
-                if p is not None and to_int(p, -1) >= 0:
-                    ex("UPDATE levels SET price=?, name_en=? WHERE id=?",
-                       (to_int(p), clean(request.form.get("en%d" % r["id"]), 60) or "Level", r["id"]))
+            f = request.form
+            act = f.get("act") or "save"
+            if act == "stage_add":
+                name = clean(f.get("name"), 40)
+                if not name:
+                    flash_(tr(g.lang, "Type the stage name."), "err")
+                elif q("SELECT 1 FROM level_stages WHERE name=?", (name,), one=True):
+                    flash_(tr(g.lang, "This stage is already there."), "err")
+                else:
+                    pos = (q("SELECT MAX(position) p FROM level_stages", one=True)["p"] or 0) + 1
+                    ex("INSERT INTO level_stages(name,position) VALUES(?,?)", (name, pos))
+                    commit()
+                    audit(g.user["id"], "level_stage_added", name)
+                    flash_(tr(g.lang, "Stage added."))
+                return redirect(url_for("admin_levels"))
+            if act == "stage":
+                sid = to_int(f.get("sid"))
+                st = q("SELECT * FROM level_stages WHERE id=?", (sid,), one=True) if sid else None
+                if not st:
+                    abort(404)
+                name = clean(f.get("name"), 40)
+                if name and name != st["name"]:
+                    if q("SELECT 1 FROM level_stages WHERE name=? AND id!=?", (name, sid), one=True):
+                        flash_(tr(g.lang, "This stage is already there."), "err")
+                        return redirect(url_for("admin_levels"))
+                    ex("UPDATE level_stages SET name=? WHERE id=?", (name, sid))
+                    commit()
+                    audit(g.user["id"], "level_stage_renamed", "%s -> %s" % (st["name"], name))
+                pos = to_int(f.get("position"), -1)
+                if pos >= 0 and pos != st["position"]:
+                    ex("UPDATE level_stages SET position=? WHERE id=?", (pos, sid))
+                    commit()
+                flash_(tr(g.lang, "Saved."))
+                return redirect(url_for("admin_levels"))
+            lid = to_int(f.get("lid"))
+            lv = q("SELECT * FROM levels WHERE id=?", (lid,), one=True) if lid else None
+            if act in ("save", "toggle", "delete") and not lv:
+                abort(404)
+            if act == "toggle":
+                ex("UPDATE levels SET active=1-active WHERE id=?", (lid,))
+                commit()
+                audit(g.user["id"], "level_hidden" if lv["active"] else "level_shown", lv["name_en"])
+                flash_(tr(g.lang, "The level is hidden: it left the public page and the pickers, and the groups and "
+                                  "students already on it keep working.") if lv["active"] else
+                       tr(g.lang, "The level is showing again."))
+                return redirect(url_for("admin_levels"))
+            if act == "delete":
+                used = q("""SELECT (SELECT COUNT(*) FROM groups WHERE level_id=?)
+                                 + (SELECT COUNT(*) FROM enrollments WHERE level_id=?)
+                                 + (SELECT COUNT(*) FROM students WHERE level_id=? OR interview_level_id=?)
+                                 + (SELECT COUNT(*) FROM bookings WHERE level_id=?)
+                                 + (SELECT COUNT(*) FROM exams WHERE level_id=?) n""",
+                         (lid, lid, lid, lid, lid, lid), one=True)["n"]
+                if used:
+                    flash_(tr(g.lang, "This level has groups, students or an exam on it, so it cannot be deleted. "
+                                      "Hide it instead: it leaves the public page and keeps everyone on it."), "err")
+                    return redirect(url_for("admin_levels"))
+                ex("DELETE FROM levels WHERE id=?", (lid,))
+                commit()
+                audit(g.user["id"], "level_deleted", lv["name_en"])
+                flash_(tr(g.lang, "The level is deleted."))
+                return redirect(url_for("admin_levels"))
+            if act == "add":
+                name_en = clean(f.get("name_en"), 60)
+                sid = to_int(f.get("stage_id")) or None
+                st = q("SELECT * FROM level_stages WHERE id=?", (sid,), one=True) if sid else None
+                if not name_en:
+                    flash_(tr(g.lang, "Type the level name."), "err")
+                    return redirect(url_for("admin_levels"))
+                if not st:
+                    flash_(tr(g.lang, "Pick the stage the level belongs to."), "err")
+                    return redirect(url_for("admin_levels"))
+                num = (q("SELECT MAX(number) n FROM levels", one=True)["n"] or 0) + 1
+                price = max(0, to_int(f.get("price"), 0))
+                ex("""INSERT INTO levels(number,name_en,name_ar,cefr,price,weeks,lectures,per_week,stage_id,active)
+                      VALUES(?,?,?,?,?,?,?,?,?,1)""",
+                   (num, name_en, clean(f.get("name_ar"), 60) or name_en, st["name"], price,
+                    min(52, max(1, to_int(f.get("weeks"), 5))), min(40, max(1, to_int(f.get("lectures"), 10))),
+                    min(7, max(1, to_int(f.get("per_week"), 2))), st["id"]))
+                PR.set_price(get_db(), "level:%d" % num, name_en, price, S.today().isoformat(), g.user["id"])
+                commit()
+                audit(g.user["id"], "level_added", "%s (#%d, %s)" % (name_en, num, st["name"]))
+                flash_(tr(g.lang, "Level added: it is in the roadmap and in the pickers now."))
+                return redirect(url_for("admin_levels"))
+            # save one level
+            name_en = clean(f.get("name_en"), 60) or lv["name_en"]
+            price = max(0, to_int(f.get("price"), lv["price"]))
+            ex("""UPDATE levels SET name_en=?, name_ar=?, price=?, weeks=?, lectures=?, per_week=?, stage_id=? WHERE id=?""",
+               (name_en, clean(f.get("name_ar"), 60) or lv["name_ar"], price,
+                min(52, max(1, to_int(f.get("weeks"), lv["weeks"]))),
+                min(40, max(1, to_int(f.get("lectures"), lv["lectures"]))),
+                min(7, max(1, to_int(f.get("per_week"), lv["per_week"]))),
+                to_int(f.get("stage_id")) or lv["stage_id"], lid))
+            if price != lv["price"]:
+                PR.set_price(get_db(), "level:%d" % lv["number"], name_en, price, S.today().isoformat(), g.user["id"])
+                audit(g.user["id"], "level_price", "%s %s->%s" % (lv["name_en"], lv["price"], price))
             commit()
             flash_(tr(g.lang, "Saved."))
             return redirect(url_for("admin_levels"))
         counts = {r["level_id"]: r["c"] for r in q("SELECT e.level_id, COUNT(*) c FROM exam_questions x JOIN exams e ON e.id=x.exam_id GROUP BY e.level_id")}
-        return render_template("admin/levels.html", levels=q("SELECT * FROM levels ORDER BY number"), counts=counts, stages=C.STAGES)
+        groups_n = {r["level_id"]: r["c"] for r in q("SELECT level_id, COUNT(*) c FROM groups GROUP BY level_id")}
+        students_n = {r["level_id"]: r["c"] for r in q("SELECT level_id, COUNT(*) c FROM enrollments GROUP BY level_id")}
+        return render_template("admin/levels.html", stages=level_stages(), counts=counts, groups_n=groups_n,
+                               students_n=students_n, total=q("SELECT COUNT(*) c FROM levels", one=True)["c"],
+                               packages=[(n, PR.current(get_db(), "package:%d" % n)) for n in (1, 2, 3)])
 
     @app.route("/admin/offers", methods=["GET", "POST"])
     @need("management")

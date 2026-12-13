@@ -31,7 +31,7 @@
 <meta name="twitter:description" content="{{ og_desc }}">
 <meta name="twitter:image" content="{{ asset_base }}/static/og-image.png">
 {% block jsonld %}{% endblock %}
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261213i"></head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261213j"></head>
 <body class="role-{{ me.role if me else 'guest' }}" translate="no">
 {% macro flashes() %}{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, t in msgs %}<div class="flash {{ c }}" role="status">{{ t }}</div>{% endfor %}{% endwith %}{% endmacro %}
 {% if me %}
@@ -40,7 +40,7 @@
   <div class="brand"><img class="logo-img" src="{{ url_for('static', filename='logo.png') }}" alt="Zia Academy"></div>
   <nav>
   {% set supervision = [('supervisor_home','Supervision'),('admin_groups','Groups'),('supervisor_alerts','Alerts'),('supervisor_compare','Compare'),('admin_trial','Trial lectures')] %}
-  {% set staff_tools = [('admin_levels','Levels setup'),('admin_offers','Offers & prices'),('admin_quiz','Home tracker section'),('admin_exams','Final exam questions'),('admin_placement_questions','Placement exam questions'),('admin_placement','Placement results')] %}
+  {% set staff_tools = [('admin_levels','Levels settings'),('admin_offers','Offers & prices'),('admin_quiz','Home tracker section'),('admin_exams','Final exam questions'),('admin_placement_questions','Placement exam questions'),('admin_placement','Placement results')] %}
   {% set staff = [('admin_home','Overview'),('admin_groups','Groups'),('admin_instructors','Teachers'),('admin_students','Students'),('admin_payments','Payments'),('admin_refunds','Refunds'),('admin_private','Compensatory lectures'),('admin_trial','Trial lectures'),('admin_followups','Follow-ups'),('admin_meetings','Intro meetings'),('admin_integrations','Zoom & WhatsApp'),('admin_automation','Automation'),('finance_home','Finance'),('finance_receivables','Receivables'),('admin_export','Backup'),('audit_log','The movement log')] + supervision %}
   {% set admin_nav = [('admin_home','Overview'),('admin_groups','Groups'),('admin_instructors','Teachers'),('admin_students','Students'),('admin_payments','Payments'),('admin_refunds','Refunds'),('finance_receivables','Receivables'),('admin_private','Compensatory lectures'),('admin_trial','Trial lectures'),('admin_followups','Follow-ups'),('admin_placement','Placement test'),('admin_meetings','Oral Placement Test'),('admin_integrations','Zoom & WhatsApp'),('admin_automation','Automation'),('supervisor_alerts','Alerts')] %}
   {% if me.role in ('owner','management') %}{% set staff = staff + [('admin_users','Accounts')] %}{% endif %}

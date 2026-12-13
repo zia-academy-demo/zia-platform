@@ -33,7 +33,7 @@
 <div class="course-grid">{% for c in L.courses['items'] %}<article class="course{% if loop.first %} course-wide{% endif %}"><h3>{{ c.title }}</h3><p class="tg">{{ c.tagline }}</p>
 {% for p in c.body %}<p>{{ p }}</p>{% endfor %}{% if loop.first %}
 <div class="levels-in" id="levels"><h4>{{ _('One clear roadmap') }}</h4>
-<div class="stages">{% for name, nums in stages %}<div class="stg"><b>{{ name }}</b><div class="subs">{% for l in levels if l.number in nums %}<span>{{ l.name_en.replace(name ~ ' ', '') if nums|length > 1 else l.name_en }}</span>{% endfor %}</div></div>{% endfor %}</div></div>{% endif %}</article>{% endfor %}</div></div></section>
+<div class="stages">{% for st in stages if st.rows %}<div class="stg"><b>{{ st.name }}</b><div class="subs">{% for l in st.rows if l.active %}<span>{{ l.name_en.replace(st.name ~ ' ', '') if st.rows|length > 1 else l.name_en }}</span>{% endfor %}</div></div>{% endfor %}</div></div>{% endif %}</article>{% endfor %}</div></div></section>
 
 <section class="sec dark" id="why"><div class="wrap"><h2>{{ L.why.title }}</h2><p class="sub">{{ L.why.subtitle }}</p>
 <div class="fgrid">{% for w in L.why['items'] %}<div class="fc"><h3>{{ w.title }}</h3><p>{{ w.body }}</p></div>{% endfor %}</div></div></section>

@@ -660,3 +660,10 @@ input.price-locked{background:#f1f2f7;color:var(--p2);cursor:not-allowed}
 .qfile{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 8px}
 .qfile audio{flex:1;min-width:200px;max-width:420px}
 .qfile a{color:var(--p);font-weight:600;font-size:13px}
+
+/* levels settings: one card per stage, one row per level he can edit on its own */
+.lvlrow{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;background:#fff}
+.lvlrow:first-of-type{margin-top:8px}
+.lvlhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.lvldel{margin:6px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge.b-muted{background:#eee;color:#666}

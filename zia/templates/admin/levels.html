@@ -1,7 +1,59 @@
 {% extends 'base.html' %}{% block body %}
-<h1>{{ _('Levels & exams') }}</h1>
-<div class="card"><p class="muted small">{{ _('Each level here holds its name, its price, its weeks, its lectures and its final exam. Every level is 10 lectures, and the 10th is the level exam.') }}</p>
-<form method="post">{{ m.csrf_in() }}<div class="tablewrap"><table><thead><tr><th>#</th><th>{{ _('Name') }}</th><th>{{ _('Price') }} (EGP)</th><th>{{ _('Weeks') }}</th><th>{{ _('Lectures') }}</th><th>{{ _('Final Exam') }}</th></tr></thead><tbody>
-{% for name, nums in stages %}<tr class="stagehead"><td colspan="7"><b>{{ name }}</b> <span class="muted small">· {{ lvcount(nums|length) }}</span></td></tr>
-{% for l in levels if l.number in nums %}<tr class="sub"><td>{{ l.number }}</td><td><input name="en{{ l.id }}" value="{{ l.name_en }}"></td><td><input type="number" min="0" name="price{{ l.id }}" value="{{ l.price }}"></td><td>{{ l.weeks }}</td><td>{{ l.lectures }}</td><td><a class="btn small" href="{{ url_for('admin_exam', lid=l.id) }}">{{ counts.get(l.id,0) }} {{ _('questions') }}</a></td></tr>{% endfor %}{% endfor %}</tbody></table></div>
-<button class="btn primary">{{ _('Save') }}</button></form></div>{% endblock %}
+<div class="page-h"><h1>{{ _('Levels settings') }}</h1><div class="row gap"><a class="btn" href="{{ url_for('admin_offers') }}">{{ _('Offers & prices') }}</a><a class="btn" href="{{ url_for('admin_exams') }}">{{ _('Final exam questions') }}</a></div></div>
+
+<div class="card"><p class="small muted">{{ _('Everything about the levels is on this page: the stages, and for each level its name in both languages, its price, its weeks, its lectures, how many lectures a week, and its final exam. Change it here once and it is changed everywhere the level shows: the groups that sit in it, the students on it, and the roadmap on the public page.') }}</p>
+<p class="small muted">{{ _('A price change applies from today: new groups and new bookings pay the new price, and every group or student already booked keeps the price they were booked at.') }}</p>
+<p class="small muted">{{ _('What a student pays for a package is on the offers page, not here: the level price is the unit, and the package price is what is charged.') }} {% for n, p in packages %}{{ lvcount(n) }}: <b>{{ money(p) if p is not none else '—' }}</b>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+<p class="small muted">{{ total|arn }} {{ _('levels') }} · {{ stages|length|arn }} {{ _('stages') }}</p></div>
+
+{% for st in stages %}
+<div class="card">
+<div class="page-h" style="align-items:center;flex-wrap:wrap"><h3 style="margin:0">{{ st.name }}</h3><span class="badge">{{ st.rows|length|arn }} {{ _('levels') }}</span><span class="grow"></span>
+<form method="post" class="row gap wrap" style="align-items:end">{{ m.csrf_in() }}<input type="hidden" name="act" value="stage"><input type="hidden" name="sid" value="{{ st.id }}">
+<label class="small">{{ _('Stage name') }}<input name="name" value="{{ st.name }}" maxlength="40"></label>
+<label class="small">{{ _('Order') }}<input type="number" name="position" min="0" max="99" value="{{ st.position }}" style="width:90px"></label>
+<button class="btn small">{{ _('Save') }}</button></form></div>
+
+{% for l in st.rows %}
+<form method="post" class="lvlrow">{{ m.csrf_in() }}<input type="hidden" name="lid" value="{{ l.id }}">
+<div class="lvlhead"><span class="badge b-active">{{ _('Level') }} {{ l.number|arn }}</span>{% if not l.active %}<span class="badge b-muted">{{ _('Hidden') }}</span>{% endif %}<span class="grow"></span>
+<a class="btn small" href="{{ url_for('admin_exam', lid=l.id) }}">{{ counts.get(l.id,0)|arn }} {{ _('exam questions') }}</a></div>
+<div class="grid2">
+<label>{{ _('Name in English') }}<input name="name_en" value="{{ l.name_en }}" maxlength="60" required></label>
+<label>{{ _('Name in Arabic') }}<input name="name_ar" value="{{ l.name_ar }}" maxlength="60"></label></div>
+<div class="grid3">
+<label>{{ _('Price') }} ({{ _('EGP') }})<input type="number" min="0" step="50" name="price" value="{{ l.price }}"></label>
+<label>{{ _('Weeks') }}<input type="number" min="1" max="52" name="weeks" value="{{ l.weeks }}"></label>
+<label>{{ _('Lectures') }}<input type="number" min="1" max="40" name="lectures" value="{{ l.lectures }}"></label></div>
+<div class="grid3">
+<label>{{ _('Lectures a week') }}<input type="number" min="1" max="7" name="per_week" value="{{ l.per_week }}"></label>
+<label>{{ _('Stage') }}<select name="stage_id">{% for s in stages %}<option value="{{ s.id }}" {{ 'selected' if s.id==l.stage_id }}>{{ s.name }}</option>{% endfor %}</select></label>
+<div><span class="small muted">{{ _('On it now') }}</span>
+<div class="row gap" style="margin-top:4px"><a class="badge" href="{{ url_for('admin_students', level=l.number) }}">{{ students_n.get(l.id,0)|arn }} {{ _('students') }}</a><a class="badge" href="{{ url_for('admin_groups', level=l.number) }}">{{ groups_n.get(l.id,0)|arn }} {{ _('groups') }}</a></div></div></div>
+<div class="row gap wrap" style="margin-top:8px"><button class="btn primary small" name="act" value="save">{{ _('Save') }}</button>
+<button class="btn small" name="act" value="toggle">{{ _('Hide') if l.active else _('Show') }}</button></div>
+</form>
+<form method="post" class="lvldel" data-confirm="{{ _('Delete this level for good? Its exam questions go with it.') }}">{{ m.csrf_in() }}<input type="hidden" name="lid" value="{{ l.id }}">
+<button class="btn small danger" name="act" value="delete">{{ _('Delete this level') }}</button>
+{% if groups_n.get(l.id) or students_n.get(l.id) %}<span class="small muted">{{ _('It has groups or students, so it will not delete: hide it instead.') }}</span>{% endif %}</form>
+{% endfor %}
+{% if not st.rows %}<p class="small muted">{{ _('No levels in this stage yet.') }}</p>{% endif %}
+</div>
+{% endfor %}
+
+<div class="card"><h3>{{ _('Add a level') }}</h3>
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="act" value="add">
+<div class="grid2"><label>{{ _('Stage') }}<select name="stage_id">{% for s in stages %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
+<label>{{ _('Name in English') }}<input name="name_en" maxlength="60" required></label></div>
+<div class="grid2"><label>{{ _('Name in Arabic') }}<input name="name_ar" maxlength="60"></label>
+<label>{{ _('Price') }} ({{ _('EGP') }})<input type="number" min="0" step="50" name="price" value="1100"></label></div>
+<div class="grid3"><label>{{ _('Weeks') }}<input type="number" min="1" max="52" name="weeks" value="5"></label>
+<label>{{ _('Lectures') }}<input type="number" min="1" max="40" name="lectures" value="10"></label>
+<label>{{ _('Lectures a week') }}<input type="number" min="1" max="7" name="per_week" value="2"></label></div>
+<button class="btn primary">{{ _('Add') }}</button></form></div>
+
+<div class="card"><h3>{{ _('Add a stage') }}</h3>
+<form method="post" class="row gap wrap" style="align-items:end">{{ m.csrf_in() }}<input type="hidden" name="act" value="stage_add">
+<label>{{ _('Stage name') }}<input name="name" maxlength="40" required></label>
+<button class="btn primary">{{ _('Add') }}</button></form></div>
+{% endblock %}

@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 46
+SCHEMA_VERSION = 47
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -325,6 +325,8 @@ def init_schema(db):
         _migrate_45(db)
     if ver < 46:
         _migrate_46(db)
+    if ver < 47:
+        _migrate_47(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -1016,8 +1018,34 @@ def _migrate_46(db):
     db.commit()
 
 
+def _migrate_47(db):
+    """Schema 47: the owner keeps the levels himself from one settings page. The stages (Starter, A1, A2 ...) become
+    data he can rename and add to instead of a list in the code, every level is placed in one of them, and a level
+    can be hidden so it leaves the public roadmap and the pickers without losing the groups that already use it."""
+    db.execute("""CREATE TABLE IF NOT EXISTS level_stages(
+      id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE, position INTEGER NOT NULL DEFAULT 0)""")
+    cols = [r[1] for r in db.execute("PRAGMA table_info(levels)")]
+    if "stage_id" not in cols:
+        db.execute("ALTER TABLE levels ADD COLUMN stage_id INTEGER REFERENCES level_stages(id)")
+    if "active" not in cols:
+        db.execute("ALTER TABLE levels ADD COLUMN active INTEGER NOT NULL DEFAULT 1")
+    from .content import STAGES as _ST
+    for pos, (name, nums) in enumerate(_ST):
+        db.execute("INSERT INTO level_stages(name,position) VALUES(?,?) ON CONFLICT(name) DO NOTHING", (name, pos))
+        sid = db.execute("SELECT id FROM level_stages WHERE name=?", (name,)).fetchone()[0]
+        db.execute("UPDATE levels SET stage_id=? WHERE number IN (%s)" % ",".join("?" * len(nums)), [sid] + list(nums))
+    # a level the old list did not cover lands in a stage named after its own CEFR value, so none is left homeless
+    for r in db.execute("SELECT id, cefr FROM levels WHERE stage_id IS NULL").fetchall():
+        name = (r[1] or "Other").strip() or "Other"
+        db.execute("INSERT INTO level_stages(name,position) VALUES(?,?) ON CONFLICT(name) DO NOTHING", (name, 99))
+        sid = db.execute("SELECT id FROM level_stages WHERE name=?", (name,)).fetchone()[0]
+        db.execute("UPDATE levels SET stage_id=? WHERE id=?", (sid, r[0]))
+    db.commit()
+
+
 def audit(user_id, action, detail="", db=None):
     ex("INSERT INTO audit(user_id,action,detail) VALUES(?,?,?)", (user_id, action, detail), db=db)
+
 
 def _migrate_37(db):
     """Schema 37: the placement chat records which instructor will hold it, so the appointment can reach

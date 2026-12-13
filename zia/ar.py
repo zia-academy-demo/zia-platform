@@ -393,7 +393,7 @@ Level ||| المستوى
 Final Exam ||| امتحان نهائي
 Level reported by the instructor ||| المستوى اللي قاله المدرس
 Levels ||| المستويات
-Levels & exams ||| إعداد المستويات
+Levels & exams ||| إعدادات المستويات
 Limited offer ||| عرض لفترة محدودة
 Link ||| لينك
 Link sent to the students ||| اللينك اتبعت للطلاب
@@ -1596,7 +1596,7 @@ Save the audio ||| احفظ الصوت
 Pick the audio file first. ||| اختار ملف الصوت الأول.
 A listening question needs its audio file. Upload it and add the question again. ||| سؤال الاستماع محتاج ملف الصوت بتاعه. ارفعه وضيف السؤال تاني.
 Home tracker section ||| هوم تراكر
-Levels setup ||| إعداد المستويات
+Levels setup ||| إعدادات المستويات
 Every level is 10 sessions. The 10th session is the level exam. ||| كل مستوى 10 محاضرات. المحاضرة العاشرة هي امتحان المستوى.
 Each level here holds its name, its price, its weeks, its lectures and its final exam. Every level is 10 lectures, and the 10th is the level exam. ||| الصفحة دي فيها كل مستوى: اسمه، وسعره، وعدد أسابيعه، وعدد محاضراته، وامتحان آخر المستوى. وكل مستوى 10 محاضرات، والمحاضرة العاشرة هي امتحان المستوى.
 The correct option ||| الإجابة الصح
@@ -1850,6 +1850,39 @@ The files are on this question. ||| الملفات اتحفظت على السؤ�
 Pick a file first. ||| اختار ملف الأول.
 Question added with its files. ||| السؤال اتضاف مع ملفاته.
 Reading and listening questions sit under a passage: pick the passage. ||| أسئلة القراءة والاستماع بتبقى تحت قطعة: اختار القطعة.
+Levels settings ||| إعدادات المستويات
+groups ||| مجموعة
+Stages ||| المراحل
+stages ||| مراحل
+Stage name ||| اسم المرحلة
+Add a stage ||| ضيف مرحلة
+Stage added. ||| المرحلة اتضافت.
+Type the stage name. ||| اكتب اسم المرحلة.
+This stage is already there. ||| المرحلة دي موجودة بالفعل.
+Order ||| الترتيب
+No levels in this stage yet. ||| لسه مفيش مستويات في المرحلة دي.
+Name in English ||| الاسم بالإنجليزي
+Name in Arabic ||| الاسم بالعربي
+Lectures a week ||| محاضرات في الأسبوع
+Hidden ||| مخفي
+Hide ||| إخفاء
+Show ||| إظهار
+exam questions ||| سؤال امتحان
+On it now ||| عليه دلوقتي
+Add a level ||| ضيف مستوى
+Level added: it is in the roadmap and in the pickers now. ||| المستوى اتضاف: بقى في الخريطة وفي الاختيارات.
+Type the level name. ||| اكتب اسم المستوى.
+Pick the stage the level belongs to. ||| اختار المرحلة اللي المستوى بتاعها.
+The level is deleted. ||| المستوى اتمسح.
+Delete this level ||| امسح المستوى ده
+Delete this level for good? Its exam questions go with it. ||| تمسح المستوى ده خالص؟ أسئلة امتحانه هتروح معاه.
+It has groups or students, so it will not delete: hide it instead. ||| عليه مجموعات أو طلبة، فمش هيتمسح: خفيه بدل كده.
+This level has groups, students or an exam on it, so it cannot be deleted. Hide it instead: it leaves the public page and keeps everyone on it. ||| المستوى ده عليه مجموعات أو طلبة أو امتحان، فمش ينفع يتمسح. خفيه بدل كده: هيطلع من الصفحة الخارجية وكل اللي عليه هيفضل شغال.
+The level is hidden: it left the public page and the pickers, and the groups and students already on it keep working. ||| المستوى اتخفى: طلع من الصفحة الخارجية ومن الاختيارات، والمجموعات والطلبة اللي عليه شغالين زي ما هما.
+The level is showing again. ||| المستوى ظاهر تاني.
+Everything about the levels is on this page: the stages, and for each level its name in both languages, its price, its weeks, its lectures, how many lectures a week, and its final exam. Change it here once and it is changed everywhere the level shows: the groups that sit in it, the students on it, and the roadmap on the public page. ||| كل حاجة عن المستويات هنا: المراحل، ولكل مستوى اسمه بالعربي والإنجليزي، وسعره، وأسابيعه، وعدد محاضراته، وكام محاضرة في الأسبوع، وامتحان آخر المستوى. تعدّلها هنا مرة واحدة فتتعدل في كل مكان المستوى بيظهر فيه: المجموعات اللي فيه، والطلبة اللي عليه، والخريطة في الصفحة الخارجية.
+A price change applies from today: new groups and new bookings pay the new price, and every group or student already booked keeps the price they were booked at. ||| تعديل السعر بيسري من النهارده: المجموعات الجديدة والحجوزات الجديدة بتدفع السعر الجديد، وكل مجموعة أو طالب محجوز قبل كده بيفضل على السعر اللي اتحجز بيه.
+What a student pays for a package is on the offers page, not here: the level price is the unit, and the package price is what is charged. ||| اللي الطالب بيدفعه على الباكدج في صفحة العروض والأسعار، مش هنا: سعر المستوى هو الوحدة، وسعر الباكدج هو اللي بيتحصل.
 1. The question text (type it here, or leave it empty and attach a file) ||| ١. نص السؤال (اكتبه هنا، أو سيبها فاضية وارفع ملف)
 2. A PDF or Word file for the question (you can pick more than one) ||| ٢. مرفق PDF أو وورد للسؤال (تقدر تختار أكتر من ملف)
 3. The audio for the question (you can pick more than one) ||| ٣. أوديو السؤال (تقدر تختار أكتر من ملف)
