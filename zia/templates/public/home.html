@@ -38,12 +38,14 @@
 {% set pr = prices() %}{% if pr.show_prices == '1' %}
 <section class="sec tint" id="prices"><div class="wrap"><h2>{{ _('Prices') }}</h2>
 <p class="sub">{{ _('One price for each package. Everything you see is what you pay, with no extra fees.') }}</p>
+{% for c in price_courses %}
+<div class="course-prices" style="margin-top:18px"><h3 style="margin:0 0 8px">{{ c.name }}</h3>
 <div class="price-grid">
-{% for key, lab in [('price_group_1',_('Group, 1 level')),('price_group_2',_('Group, 2 levels')),('price_group_3',_('Group, 3 levels')),('price_private',_('Private'))] %}{% if pr[key] %}
-<div class="price"><h3>{{ lab }}</h3>
-<div class="was">{{ pr[key ~ '_was'] ~ ' ' ~ _('EGP') if pr[key ~ '_was'] else '' }}</div>
-<div class="now">{{ pr[key] }} <small>{{ _('EGP') }}</small></div></div>{% endif %}{% endfor %}
-</div>
+{% for o in c.rows %}
+<div class="price"><h3>{{ o.label }}</h3>
+<div class="was">{{ money(o.old_price) ~ ' ' ~ _('EGP') if o.old_price else '' }}</div>
+<div class="now">{{ money(o.amount) }} <small>{{ _('EGP') }}</small></div></div>{% endfor %}
+</div></div>{% endfor %}
 {% if pr.offer_days is not none and pr.offer_days >= 0 %}<p class="sub" style="margin-top:18px">{{ _('The offer ends on') }} <b class="en">{{ pr.offer_ends }}</b></p>{% endif %}
 </div></section>
 {% endif %}

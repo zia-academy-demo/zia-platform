@@ -538,7 +538,7 @@ def set_enrollment_plan(db, eid, levels_n=1, price=None, discount=0, parts=1, fi
     e = q("SELECT * FROM enrollments WHERE id=?", (eid,), one=True, db=db)
     if not e:
         raise ValueError("This enrollment does not exist.")
-    levels_n = max(1, min(3, int(levels_n or 1)))
+    levels_n = max(1, min(12, int(levels_n or 1)))
     auto = level_price(db, e["level_id"], levels_n)
     total = check_money(price, allow_zero=True) or auto
     disc = check_money(discount, allow_zero=True)

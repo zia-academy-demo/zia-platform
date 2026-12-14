@@ -592,7 +592,15 @@ def register(app):
             if not dest:  # a role added to the users table but not to HOME must not 500 the sign-in
                 return render_template("error.html", code=403, msg="This account has no home page yet."), 403
             return redirect(url_for(dest))
-        return render_template("public/home.html", levels=active_levels(), stages=level_stages(), reviews=REVIEWS)
+        # each course shows its own rows and its own prices on the homepage, with its own labels
+        price_courses = []
+        for c in q("SELECT * FROM courses WHERE active=1 ORDER BY position, id"):
+            rows = [dict(o) for o in q("""SELECT * FROM offers WHERE active=1 AND course_id=?
+                                          ORDER BY kind, levels, position, id""", (c["id"],))]
+            if rows:
+                price_courses.append(dict(c, rows=rows))
+        return render_template("public/home.html", levels=active_levels(), stages=level_stages(), reviews=REVIEWS,
+                               price_courses=price_courses)
 
     @app.route("/articles")
     def articles():
@@ -1650,7 +1658,8 @@ def register(app):
                                msgs=q("SELECT * FROM messages WHERE student_id=? AND via!='whatsapp' ORDER BY id DESC LIMIT 10", (sid,)),
                                notes=rec[0], o2o=rec[1],
                                can_note=False, is_admin=True, next_url=request.path,
-                               offers=q("SELECT * FROM offers WHERE active=1 ORDER BY label"),
+                               offers_by_course=offers_by_course(),
+                               offers_loose=q("SELECT * FROM offers WHERE active=1 AND course_id IS NULL ORDER BY label"),
                                price_presets=price_presets,
                                booking=bk, repeats=repeats,
                                level_state=level_state_of(u["lnum"], bk["level_sequence"] if bk else "",
@@ -1810,10 +1819,11 @@ def register(app):
                 flash_(tr(g.lang, "Pick the level the booking is for."), "err")
                 return redirect(url_for("admin_student", sid=sid))
             if offer:
-                levels_n = max(1, min(3, offer["levels"] or 1))
+                levels_n = max(1, min(12, offer["levels"] or 1))
                 label = offer["label"]
                 listed = offer["amount"] or 0
-                ctype = fmt = None
+                # a row the course sells as private makes a private booking; the rest are group bookings
+                ctype, fmt = None, ("private" if offer["kind"] == "private" else None)
             else:
                 if kind == "private":
                     levels_n, ctype, fmt, label = 1, "general", "private", tr(g.lang, "Private session")
@@ -1937,7 +1947,7 @@ def register(app):
                 abort(404)
             lv = to_int(f.get("level_id")) or b["level_id"]
             levels = to_int(f.get("levels")) or b["levels"]
-            levels = max(1, min(3, levels))
+            levels = max(1, min(12, levels))
             if lv and not q("SELECT 1 FROM levels WHERE id=?", (lv,), one=True):
                 lv = b["level_id"]
             run = level_run(lv, levels)
@@ -3429,6 +3439,17 @@ def register(app):
             o2o.append(d)
         return rows, o2o
 
+    def offers_by_course():
+        """The rows a course sells, grouped under the course, so the desk picks what the student actually booked.
+        A row keeps its own number of levels and price; the course is only the container."""
+        out = []
+        for c in q("SELECT * FROM courses WHERE active=1 ORDER BY position, id"):
+            rows = [dict(o) for o in q("""SELECT * FROM offers WHERE active=1 AND course_id=?
+                                          ORDER BY kind, levels, position, id""", (c["id"],))]
+            if rows:
+                out.append(dict(c, rows=rows))
+        return out
+
     def level_run(level_id, count):
         """The ordered run of levels a booking covers: N levels starting at the one booked, e.g. three from Starter
         are Starter, A1 Low and A1 Intermediate."""
@@ -3438,7 +3459,7 @@ def register(app):
         if not row:
             return []
         return [r["number"] for r in q("SELECT number FROM levels WHERE number>=? ORDER BY number LIMIT ?",
-                                       (row["number"], max(1, min(3, int(count or 1)))))]
+                                       (row["number"], max(1, min(12, int(count or 1)))))]
 
     def level_id_of(number):
         row = q("SELECT id FROM levels WHERE number=?", (number,), one=True)

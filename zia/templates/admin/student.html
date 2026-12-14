@@ -79,7 +79,7 @@
 <div class="grid2">
 <label>{{ _('What did he book?') }}<select name="book_choice" data-book-choice>
 <option value="">{{ _('Pick what he booked') }}</option>
-<optgroup label="{{ _('From the price list') }}">{% for o in offers %}<option value="o:{{ o.id }}" data-amount="{{ o.amount }}" {{ 'selected' if book_form.offer == 'o:' ~ o.id }}>{{ o.label }}</option>{% endfor %}</optgroup>
+{% for c in offers_by_course %}<optgroup label="{{ c.name }}">{% for o in c.rows %}<option value="o:{{ o.id }}" data-amount="{{ o.amount }}" data-levels="{{ o.levels }}" {{ 'selected' if book_form.offer == 'o:' ~ o.id }}>{{ o.label }} · {{ money(o.amount) }}</option>{% endfor %}</optgroup>{% endfor %}{% if offers_loose %}<optgroup label="{{ _('From the price list') }}">{% for o in offers_loose %}<option value="o:{{ o.id }}" data-amount="{{ o.amount }}" data-levels="{{ o.levels }}" {{ 'selected' if book_form.offer == 'o:' ~ o.id }}>{{ o.label }} · {{ money(o.amount) }}</option>{% endfor %}</optgroup>{% endif %}
 <optgroup label="{{ _('A price I type myself') }}">{% for n in [1,2,3] %}<option value="k:{{ n }}" {{ 'selected' if book_form.offer == 'k:' ~ n }}>{{ lvcount(n) }}</option>{% endfor %}<option value="k:private" {{ 'selected' if book_form.offer == 'k:private' }}>{{ _('Private session') }}</option><option value="k:private_group" {{ 'selected' if book_form.offer == 'k:private_group' }}>{{ _('Private group') }}</option></optgroup>
 </select></label>
 <label>{{ _('Starting level') }}<select name="level_id" data-level-price><option value="">{{ _('Pick the level') }}</option>{% for l in levels %}<option value="{{ l.id }}" data-amount-level="{{ l.price or 0 }}" {{ 'selected' if book_form.level|string == l.id|string }}>{{ lvl(l) }}</option>{% endfor %}</select></label></div>
