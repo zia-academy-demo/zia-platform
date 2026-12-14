@@ -1126,7 +1126,7 @@ Sheet ||| الورقة
 The file is built from the live data at the moment you press download. ||| الملف بيتبني من البيانات الحقيقية لحظة ما تدوس تنزيل.
 Also a supervisor ||| مشرف كمان
 Attendance marked ||| الحضور متسجل
-Supervision ||| الإشراف
+Supervisor ||| مشرف
 Alerts ||| التنبيهات
 Compare instructors ||| مقارنة المدرسين
 Activity of every instructor over the last %d days. ||| نشاط كل مدرس في آخر %d يوم.
@@ -2102,6 +2102,12 @@ The old price must be higher than the price. ||| السعر القديم لاز�
 This row is on a registration, so it cannot be removed. Hide it instead. ||| الصف ده على تسجيل، فمش ينفع يتشال. خبيه بداله.
 Each row is a fixed number of levels at its own price, with the old price beside it. Add as many rows as the course sells: a row for two levels, a row for three levels, a private row, and so on. ||| كل صف عدد مستويات ثابت بسعره، والسعر القديم جنبه. ضيف قد ما الكورس بيبيع: صف لمستويين، صف لتلات مستويات، صف برايفت، وهكذا.
 These are the rows the student sees when he books this course, and the ones the homepage shows for it. ||| دي الصفوف اللي الطالب بيشوفها لما يحجز الكورس ده، واللي الصفحة الرئيسية بتعرضها عنه.
+Instructor alerts ||| تنبيهات المدرسين
+All alerts ||| كل التنبيهات
+Groups running ||| المجموعات الشغالة
+Next lecture ||| المحاضرة الجاية
+Days and time ||| الأيام والميعاد
+No group is running. ||| مفيش مجموعة شغالة.
 """
 
 AR = {}

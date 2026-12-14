@@ -433,8 +433,28 @@ def register_supervisor(app, ns):
         now = S.now()
         rows = instructor_overview(db, tid or None, now)
         no_enter, no_material = alerts(db, now)
+        # every group that is running, with whom, and what it looks like from the outside: the seats taken, the
+        # lectures held, the next one due, and the attendance of the group so far
+        running = []
+        for r in q("""SELECT g.*, l.number lnum, u.name tname,
+                             (SELECT COUNT(*) FROM enrollments e WHERE e.group_id=g.id AND e.status='active') used,
+                             (SELECT COUNT(*) FROM sessions s WHERE s.group_id=g.id AND s.status='held') held,
+                             (SELECT MIN(s.date) FROM sessions s WHERE s.group_id=g.id
+                                AND s.status='scheduled' AND s.date>=?) next_date
+                      FROM groups g JOIN levels l ON l.id=g.level_id LEFT JOIN users u ON u.id=g.teacher_id
+                      WHERE g.status='active' %s
+                      ORDER BY (u.name IS NULL), u.name, g.start_date DESC""" % ("AND g.teacher_id=?" if tid else ""),
+                    ((S.today().isoformat(),) + ((tid,) if tid else ())), db=db):
+            d = dict(r)
+            marks = q("""SELECT SUM(CASE WHEN a.status='present' THEN 1 ELSE 0 END) p, COUNT(*) n
+                         FROM attendance a JOIN sessions s ON s.id=a.session_id
+                         WHERE s.group_id=? AND s.status='held'""", (r["id"],), one=True, db=db)
+            d["att"] = int(round(100.0 * (marks["p"] or 0) / marks["n"])) if marks and marks["n"] else None
+            d["att_n"] = marks["n"] if marks else 0
+            running.append(d)
         return render_template("supervisor/home.html", rows=rows, teachers=instructor_options(db), tid=tid,
-                               alerts_count=len(no_enter) + len(no_material), days=DAYS)
+                               alerts_count=len(no_enter) + len(no_material), days=DAYS,
+                               running=running, no_enter=no_enter, no_material=no_material)
 
     @app.route("/supervisor/instructor/<int:tid>")
     @need()

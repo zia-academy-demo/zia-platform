@@ -1,7 +1,31 @@
 {% extends 'base.html' %}{% block body %}
-<div class="page-h"><h1>{{ _('Supervision') }}</h1>
+<div class="page-h"><h1>{{ _('Supervisor') }}</h1>
 <div class="row gap"><a class="btn" href="{{ url_for('supervisor_alerts') }}">{{ _('Alerts') }}{% if alerts_count %} · {{ alerts_count }}{% endif %}</a><a class="btn" href="{{ url_for('supervisor_compare') }}">{{ _('Compare instructors') }}</a></div></div>
 <p class="muted">{{ _('Activity of every instructor over the last %d days.')|format(days) }}</p>
+
+{% if no_enter or no_material %}
+<div class="card"><h3>{{ _('Instructor alerts') }}</h3>
+{% if no_enter %}<h4>{{ _('The instructor did not enter the lecture') }} · {{ no_enter|length }}</h4>
+<div class="tablewrap"><table><thead><tr><th>{{ _('Date') }}</th><th>{{ _('Group') }}</th><th>{{ _('Instructor') }}</th><th>{{ _('Session') }}</th><th></th></tr></thead><tbody>
+{% for a in no_enter[:12] %}<tr><td class="en">{{ a.date|d }}</td><td>{{ a.gname }}</td><td>{{ a.tname or '—' }}</td><td>#{{ a.number }}</td>
+<td><a class="btn small" href="{{ url_for('admin_group', gid=a.gid) }}">{{ _('Open') }}</a></td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% if no_material %}<h4 style="margin-top:12px">{{ _('The material was not uploaded') }} · {{ no_material|length }}</h4>
+<div class="tablewrap"><table><thead><tr><th>{{ _('Date') }}</th><th>{{ _('Group') }}</th><th>{{ _('Instructor') }}</th><th>{{ _('Session') }}</th><th></th></tr></thead><tbody>
+{% for a in no_material[:12] %}<tr><td class="en">{{ a.date|d }}</td><td>{{ a.gname }}</td><td>{{ a.tname or '—' }}</td><td>#{{ a.number }}</td>
+<td><a class="btn small" href="{{ url_for('admin_group', gid=a.gid) }}">{{ _('Open') }}</a></td></tr>{% endfor %}</tbody></table></div>{% endif %}
+<div class="row gap" style="margin-top:10px"><a class="btn" href="{{ url_for('supervisor_alerts') }}">{{ _('All alerts') }}</a></div></div>
+{% endif %}
+
+<div class="card"><h3>{{ _('Groups running') }} · {{ running|length }}</h3>
+<div class="tablewrap"><table><thead><tr><th>{{ _('Group') }}</th><th>{{ _('Instructor') }}</th><th>{{ _('Level') }}</th><th>{{ _('Days and time') }}</th><th>{{ _('Students') }}</th><th>{{ _('sessions held') }}</th><th>{{ _('Next lecture') }}</th><th>{{ _('Attendance') }}</th></tr></thead><tbody>
+{% for r in running %}<tr>
+<td><a href="{{ url_for('admin_group', gid=r.id) }}">{{ group_title(r.name) if group_title is defined else r.name }}</a></td>
+<td>{{ r.tname or '—' }}</td><td>{{ lvl(r.lnum) }}</td>
+<td>{{ days_text(r.days) }} · <span class="en">{{ r.start_time }}–{{ r.end_time }}</span></td>
+<td>{{ r.used }}/{{ r.capacity }}</td><td>{{ r.held }}/10</td>
+<td class="en">{{ r.next_date|d if r.next_date else '—' }}</td>
+<td>{{ (r.att|string ~ '%') if r.att is not none else '—' }}</td></tr>
+{% else %}<tr><td colspan="8" class="muted">{{ _('No group is running.') }}</td></tr>{% endfor %}</tbody></table></div></div>
 <form method="get" class="card"><div class="row gap"><label class="grow">{{ _('Instructor') }}<select name="teacher" onchange="this.form.submit()"><option value="">{{ _('All instructors') }}</option>{% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if tid==t.id }}>{{ t.name }}</option>{% endfor %}</select></label><button class="btn">{{ _('Show') }}</button></div></form>
 {% for r in rows %}
 <div class="card"><div class="page-h"><h3><a href="{{ url_for('supervisor_instructor', tid=r.id) }}">{{ r.name }}</a></h3><span class="muted">{{ _('Groups') }}: {{ r.groups }}</span></div>

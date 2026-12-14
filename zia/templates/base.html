@@ -40,7 +40,7 @@
   <div class="brand"><img class="logo-img" src="{{ url_for('static', filename='logo.png') }}" alt="Zia Academy"></div>
   <nav>
   {# the owner's own pages: nobody else sees them in the menu, and the routes refuse everyone else as well #}
-  {% set owner_only = [('supervisor_home','Supervision'),('supervisor_compare','Compare')] %}
+  {% set owner_only = [('supervisor_home','Supervisor'),('supervisor_compare','Compare')] %}
   {% set supervision = [('admin_groups','Groups'),('supervisor_alerts','Alerts'),('admin_trial','Trial lectures')] %}
   {% set staff_tools = [('admin_levels','Levels settings'),('admin_offers','Offers & prices'),('admin_quiz','Home tracker questions'),('admin_exams','Final exam questions'),('admin_placement_questions','Placement exam questions'),('admin_placement','Placement results')] %}
   {% set result_items = [('admin_results_exam','Final exam results'),('admin_results_quiz','Home tracker results')] %}
@@ -61,7 +61,7 @@
   <div class="deptbar"><div class="muted small">{{ _('Switch department') }}</div>
   <div class="row gap small">
   <a class="btn small {{ 'primary' if not dept }}" href="{{ url_for('switch_dept', dept='all') }}">{{ _('Everything') }}</a>
-  <a class="btn small {{ 'primary' if dept=='supervisor' }}" href="{{ url_for('switch_dept', dept='supervisor') }}">{{ _('Supervision') }}</a>
+  <a class="btn small {{ 'primary' if dept=='supervisor' }}" href="{{ url_for('switch_dept', dept='supervisor') }}">{{ _('Supervisor') }}</a>
   <a class="btn small {{ 'primary' if dept=='admin' }}" href="{{ url_for('switch_dept', dept='admin') }}">{{ _('Admin') }}</a>
   <a class="btn small {{ 'primary' if dept=='accountant' }}" href="{{ url_for('switch_dept', dept='accountant') }}">{{ _('Accountant') }}</a>
   <a class="btn small {{ 'primary' if dept=='ops' }}" href="{{ url_for('switch_dept', dept='ops') }}">{{ _('Operations manager') }}</a>
