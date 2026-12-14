@@ -1536,6 +1536,22 @@ def register(app):
         # what the booking form starts at: the price of the last booking, so the field is never blank beside a card
         # that shows a number, and the level list price when nothing has been booked yet
         prefill_price = (enr[0]["money"]["net"] if enr else 0) or lvl_price
+        # the booking form opens empty once a booking is saved, comes back filled when a save was rejected, and
+        # otherwise starts from the last booking's price and the student's own level
+        draft = session.pop("book_draft", None)
+        if draft:
+            book_form = {"offer": draft.get("book_choice", ""), "level": draft.get("level_id", ""),
+                         "total": draft.get("total_price", ""), "disc": draft.get("discount", "0") or "0",
+                         "reason": draft.get("discount_reason", ""), "pay": draft.get("pay_mode", "cash") or "cash",
+                         "parts": draft.get("parts", "1") or "1", "first_due": draft.get("first_due", ""),
+                         "cs": draft.get("cs_agent", ""), "booked_at": draft.get("booked_at", "")}
+        elif request.args.get("booked"):
+            book_form = {"offer": "", "level": "", "total": "", "disc": "0", "reason": "", "pay": "cash",
+                         "parts": "1", "first_due": "", "cs": "", "booked_at": S.today().isoformat()}
+        else:
+            book_form = {"offer": "", "level": u["level_id"], "total": prefill_price, "disc": 0, "reason": "",
+                         "pay": "cash", "parts": "1", "first_due": "",
+                         "cs": u["cs_agent"] or "", "booked_at": u["booked_at"] or S.today().isoformat()}
         prepare_record(sid)
         rec = record_for(sid, g.user["role"])
         att = S.placement_attempt_for(db, sid)
@@ -1581,7 +1597,7 @@ def register(app):
         money_back = q("""SELECT COALESCE(SUM(amount),0) s FROM refunds
                           WHERE student_id=? AND kind='cash' AND status='confirmed'""", (sid,), one=True)["s"]
         return render_template("admin/student.html", u=u, enr=enr, accounts=enr, enr_levels=enr_levels,
-                               acct_tot=acct_tot, lvl_price=prefill_price,
+                               acct_tot=acct_tot, lvl_price=prefill_price, book_form=book_form,
                                refunds=refs_rows,
                                money_in=money_in, money_back=money_back, today=S.today().isoformat(), att=att, per=per, open_groups=open_groups, levels=active_levels(),
                                pays=pays_rows,
@@ -1689,6 +1705,11 @@ def register(app):
                 get_db().rollback()
                 flash_(tr(g.lang, str(e)), "err")
         elif a == "booking_save":
+            # what he typed is kept in the session until the booking is saved, so a rejected save comes back filled
+            def keep_draft():
+                session["book_draft"] = {k: (f.get(k) or "") for k in
+                                         ("book_choice", "level_id", "total_price", "discount", "discount_reason",
+                                          "pay_mode", "parts", "first_due", "cs_agent", "booked_at")}
             # One form for the whole booking: what he bought (a package from the price list, or a price the desk types),
             # the price it was sold at, how he pays, and who took it. It writes the same records the two old cards wrote:
             # the student's level and booking date, the enrollment, the plan with its installments, and the booking row.
@@ -1697,6 +1718,7 @@ def register(app):
             kind = choice[2:] if choice.startswith("k:") else ""
             offer = q("SELECT * FROM offers WHERE id=? AND active=1", (oid,), one=True) if oid else None
             if not choice or (oid and not offer) or (not oid and kind not in ("1", "2", "3", "private", "private_group")):
+                keep_draft()
                 flash_(tr(g.lang, "Pick what he booked."), "err")
                 return redirect(url_for("admin_student", sid=sid))
             lv = to_int(f.get("level_id"))
@@ -1705,6 +1727,7 @@ def register(app):
                 lrow = q("SELECT id FROM levels WHERE number=?", (offer["level_number"],), one=True)
                 lv = lrow["id"] if lrow else None
             if not lv or not q("SELECT 1 FROM levels WHERE id=?", (lv,), one=True):
+                keep_draft()
                 flash_(tr(g.lang, "Pick the level the booking is for."), "err")
                 return redirect(url_for("admin_student", sid=sid))
             if offer:
@@ -1724,15 +1747,18 @@ def register(app):
             # the total: what the employee typed wins, and the price list only fills an empty field
             total = to_int(f.get("total_price"), 0) or listed
             if total <= 0:
+                keep_draft()
                 flash_(tr(g.lang, "Enter the total price."), "err")
                 return redirect(url_for("admin_student", sid=sid))
             disc = to_int(f.get("discount"), 0)
             if disc < 0 or disc > total:
+                keep_draft()
                 flash_(tr(g.lang, "The actual price cannot be more than the total."), "err")
                 return redirect(url_for("admin_student", sid=sid))
             actual = total - disc
             reason = clean(f.get("discount_reason"), 200) if disc else ""
             if disc and not reason:
+                keep_draft()
                 flash_(tr(g.lang, "Write the reason for the discount."), "err")
                 return redirect(url_for("admin_student", sid=sid))
             pay = f.get("pay_mode") or "cash"
@@ -1779,9 +1805,12 @@ def register(app):
                       "%s eid=%s choice=%s total=%s disc=%s actual=%s parts=%s level=%s cs=%s repeat=%s"
                       % (sid, eid, choice, total, disc, actual, parts, lv, cs, ",".join(str(x) for x in reps) or "-"))
                 commit()
+                session.pop("book_draft", None)
                 flash_(tr(g.lang, "The booking is saved. The account above now shows it."))
+                return redirect(url_for("admin_student", sid=sid, booked=1))
             except (ValueError, TypeError) as err:
                 get_db().rollback()
+                keep_draft()
                 flash_(tr(g.lang, str(err)), "err")
         elif a == "booking_edit":
             if g.user["role"] not in ("admin", "owner"):

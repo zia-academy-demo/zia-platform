@@ -79,22 +79,22 @@
 <div class="grid2">
 <label>{{ _('What did he book?') }}<select name="book_choice" data-book-choice>
 <option value="">{{ _('Pick what he booked') }}</option>
-<optgroup label="{{ _('From the price list') }}">{% for o in offers %}<option value="o:{{ o.id }}" data-amount="{{ o.amount }}">{{ o.label }}</option>{% endfor %}</optgroup>
-<optgroup label="{{ _('A price I type myself') }}">{% for n in [1,2,3] %}<option value="k:{{ n }}">{{ lvcount(n) }}</option>{% endfor %}<option value="k:private">{{ _('Private session') }}</option><option value="k:private_group">{{ _('Private group') }}</option></optgroup>
+<optgroup label="{{ _('From the price list') }}">{% for o in offers %}<option value="o:{{ o.id }}" data-amount="{{ o.amount }}" {{ 'selected' if book_form.offer == 'o:' ~ o.id }}>{{ o.label }}</option>{% endfor %}</optgroup>
+<optgroup label="{{ _('A price I type myself') }}">{% for n in [1,2,3] %}<option value="k:{{ n }}" {{ 'selected' if book_form.offer == 'k:' ~ n }}>{{ lvcount(n) }}</option>{% endfor %}<option value="k:private" {{ 'selected' if book_form.offer == 'k:private' }}>{{ _('Private session') }}</option><option value="k:private_group" {{ 'selected' if book_form.offer == 'k:private_group' }}>{{ _('Private group') }}</option></optgroup>
 </select></label>
-<label>{{ _('Starting level') }}<select name="level_id" data-level-price>{% for l in levels %}<option value="{{ l.id }}" data-amount-level="{{ l.price or 0 }}" {{ 'selected' if u.level_id==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label></div>
+<label>{{ _('Starting level') }}<select name="level_id" data-level-price><option value="">{{ _('Pick the level') }}</option>{% for l in levels %}<option value="{{ l.id }}" data-amount-level="{{ l.price or 0 }}" {{ 'selected' if book_form.level|string == l.id|string }}>{{ lvl(l) }}</option>{% endfor %}</select></label></div>
 <div class="grid2">
-<label>{{ _('Total price') }}<input name="total_price" type="number" min="0" step="1" inputmode="numeric" data-price value="{{ lvl_price or '' }}"></label>
-<label>{{ _('Discount') }}<input name="discount" type="number" min="0" step="1" value="0" data-discount></label></div>
-<label data-reason style="display:none">{{ _('The reason for the discount') }}<input name="discount_reason" maxlength="200" placeholder="{{ _('Scholarship, a brother, a special case') }}"></label>
+<label>{{ _('Total price') }}<input name="total_price" type="number" min="0" step="1" inputmode="numeric" data-price value="{{ book_form.total if book_form.total not in (None, '') else '' }}"></label>
+<label>{{ _('Discount') }}<input name="discount" type="number" min="0" step="1" value="{{ book_form.disc }}" data-discount></label></div>
+<label data-reason style="display:none">{{ _('The reason for the discount') }}<input name="discount_reason" maxlength="200" value="{{ book_form.reason }}" placeholder="{{ _('Scholarship, a brother, a special case') }}"></label>
 <p class="muted small" data-net style="display:none">{{ _('Net after the discount') }}: <b></b></p>
 <div class="grid2">
-<label>{{ _('How is he paying?') }}<select name="pay_mode" data-pay><option value="cash">{{ _('Cash') }}</option><option value="installments">{{ _('Installments') }}</option></select></label>
-<label>{{ _('Who booked it?') }}<select name="cs_agent"><option value="">—</option>{% for p in staff_list %}<option value="{{ p.id }}" {{ 'selected' if u.cs_agent==p.id }}>{{ p.name }}</option>{% endfor %}</select></label></div>
+<label>{{ _('How is he paying?') }}<select name="pay_mode" data-pay><option value="cash" {{ 'selected' if book_form.pay != 'installments' }}>{{ _('Cash') }}</option><option value="installments" {{ 'selected' if book_form.pay == 'installments' }}>{{ _('Installments') }}</option></select></label>
+<label>{{ _('Who booked it?') }}<select name="cs_agent"><option value="">—</option>{% for p in staff_list %}<option value="{{ p.id }}" {{ 'selected' if book_form.cs|string == p.id|string }}>{{ p.name }}</option>{% endfor %}</select></label></div>
 <div class="grid2">
-<label data-parts-wrap style="display:none">{{ _('Number of installments') }}<input name="parts" type="number" min="1" max="5" value="1"></label>
-<label data-first-wrap style="display:none">{{ _('First due') }}<input type="date" name="first_due" data-dt-show="d" value="{{ today }}"></label></div>
-<label>{{ _('Booked on') }}<input type="date" name="booked_at" data-dt-show="d" value="{{ u.booked_at or today }}"></label>
+<label data-parts-wrap style="display:none">{{ _('Number of installments') }}<input name="parts" type="number" min="1" max="5" value="{{ book_form.parts }}"></label>
+<label data-first-wrap style="display:none">{{ _('First due') }}<input type="date" name="first_due" data-dt-show="d" value="{{ book_form.first_due or today }}"></label></div>
+<label>{{ _('Booked on') }}<input type="date" name="booked_at" data-dt-show="d" value="{{ book_form.booked_at or today }}"></label>
 <button class="btn primary">{{ _('Save the booking') }}</button></form>
 <p class="small muted">{{ _('The actual price is what counts: the discount is the difference between it and the total. Nothing is marked paid here; payments are approved on the payments screen.') }}</p>
 </div>

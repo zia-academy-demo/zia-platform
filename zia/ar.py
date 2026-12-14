@@ -1975,6 +1975,7 @@ Work it out again ||| احسبها تاني
 Pick any days from one to seven. The buttons above fill in the usual pairs. ||| اختار أي أيام من يوم لسبعة. الأزرار اللي فوق بتملأ الأزواج المعتادة.
 A week has seven days. ||| الأسبوع سبع أيام.
 The last session date has to come after the session before it. ||| تاريخ آخر محاضرة لازم يكون بعد المحاضرة اللي قبلها.
+Pick the level ||| اختار المستوى
 """
 
 AR = {}
