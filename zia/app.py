@@ -495,6 +495,19 @@ def register(app):
 
     LEVEL_CACHE = {}
 
+    def chosen_year():
+        """The year the lists are read in. The open one by default, and the owner can step back to an older one."""
+        db = get_db()
+        ys = q("SELECT * FROM years ORDER BY starts_on DESC", db=db)
+        if not ys:
+            return None, []
+        want = to_int(request.args.get("year") or session.get("year"))
+        cur = next((y for y in ys if y["id"] == want), None)
+        if cur is None:
+            cur = next((y for y in ys if y["status"] == "open"), ys[0])
+        session["year"] = cur["id"]
+        return cur, ys
+
     def prices():
         d = {k: get_setting(k) for k in C.DEFAULT_SETTINGS if k.startswith(("price", "offer", "contact", "show_prices"))}
         d["offer_days"] = None
@@ -1962,9 +1975,13 @@ def register(app):
     @need("admin", "accountant")
     def admin_payments():
         st, mt = request.args.get("status", ""), request.args.get("method", "")
+        year, years = chosen_year()
         sql = """SELECT p.*, u.name, l.number lnum FROM payments p JOIN users u ON u.id=p.student_id
                  LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id WHERE 1=1"""
         args = []
+        if year:
+            sql += " AND p.year_id=?"
+            args.append(year["id"])
         if st:
             sql += " AND p.status=?"
             args.append(st)
@@ -1973,7 +1990,8 @@ def register(app):
             args.append(mt)
         opts = q("""SELECT e.id eid, u.name, l.number lnum, l.price FROM enrollments e JOIN users u ON u.id=e.student_id JOIN levels l ON l.id=e.level_id
                     WHERE e.status IN ('pending_payment','waitlist','active') ORDER BY u.name""")
-        return render_template("admin/payments.html", rows=q(sql + " ORDER BY p.paid_at DESC, p.id DESC", args), f=dict(status=st, method=mt), opts=opts)
+        return render_template("admin/payments.html", rows=q(sql + " ORDER BY p.paid_at DESC, p.id DESC", args),
+                               f=dict(status=st, method=mt), opts=opts, year=year, years=years)
 
     @app.route("/switch/<dept>")
     @need("owner", "admin", "management")
