@@ -2783,7 +2783,7 @@ def register(app):
                 price = max(0, to_int(f.get("price"), 0))
                 ex("""INSERT INTO levels(number,name_en,name_ar,cefr,price,weeks,lectures,per_week,stage_id,active)
                       VALUES(?,?,?,?,?,?,?,?,?,1)""",
-                   (num, name_en, clean(f.get("name_ar"), 60) or name_en, st["name"], price,
+                   (num, name_en, name_en, st["name"], price,
                     min(52, max(1, to_int(f.get("weeks"), 5))), min(40, max(1, to_int(f.get("lectures"), 10))),
                     min(7, max(1, to_int(f.get("per_week"), 2))), st["id"]))
                 PR.set_price(get_db(), "level:%d" % num, name_en, price, S.today().isoformat(), g.user["id"])
@@ -2795,7 +2795,7 @@ def register(app):
             name_en = clean(f.get("name_en"), 60) or lv["name_en"]
             price = max(0, to_int(f.get("price"), lv["price"]))
             ex("""UPDATE levels SET name_en=?, name_ar=?, price=?, weeks=?, lectures=?, per_week=?, stage_id=? WHERE id=?""",
-               (name_en, clean(f.get("name_ar"), 60) or lv["name_ar"], price,
+               (name_en, name_en, price,
                 min(52, max(1, to_int(f.get("weeks"), lv["weeks"]))),
                 min(40, max(1, to_int(f.get("lectures"), lv["lectures"]))),
                 min(7, max(1, to_int(f.get("per_week"), lv["per_week"]))),

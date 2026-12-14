@@ -19,8 +19,7 @@
 <div class="lvlhead"><span class="badge b-active">{{ _('Level') }} {{ l.number|arn }}</span>{% if not l.active %}<span class="badge b-muted">{{ _('Hidden') }}</span>{% endif %}<span class="grow"></span>
 <a class="btn small" href="{{ url_for('admin_exam', lid=l.id) }}">{{ counts.get(l.id,0)|arn }} {{ _('exam questions') }}</a></div>
 <div class="grid2">
-<label>{{ _('Name in English') }}<input name="name_en" value="{{ l.name_en }}" maxlength="60" required></label>
-<label>{{ _('Name in Arabic') }}<input name="name_ar" value="{{ l.name_ar }}" maxlength="60"></label></div>
+<label>{{ _('Name in English') }}<input name="name_en" value="{{ l.name_en }}" maxlength="60" required></label></div>
 <div class="grid3">
 <label>{{ _('Price') }} ({{ _('EGP') }})<input type="number" min="0" step="50" name="price" value="{{ l.price }}"></label>
 <label>{{ _('Weeks') }}<input type="number" min="1" max="52" name="weeks" value="{{ l.weeks }}"></label>
@@ -45,8 +44,7 @@
 <form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="act" value="add">
 <div class="grid2"><label>{{ _('Stage') }}<select name="stage_id">{% for s in stages %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
 <label>{{ _('Name in English') }}<input name="name_en" maxlength="60" required></label></div>
-<div class="grid2"><label>{{ _('Name in Arabic') }}<input name="name_ar" maxlength="60"></label>
-<label>{{ _('Price') }} ({{ _('EGP') }})<input type="number" min="0" step="50" name="price" value="1100"></label></div>
+<div class="grid2"><label>{{ _('Price') }} ({{ _('EGP') }})<input type="number" min="0" step="50" name="price" value="1100"></label></div>
 <div class="grid3"><label>{{ _('Weeks') }}<input type="number" min="1" max="52" name="weeks" value="5"></label>
 <label>{{ _('Lectures') }}<input type="number" min="1" max="40" name="lectures" value="10"></label>
 <label>{{ _('Lectures a week') }}<input type="number" min="1" max="7" name="per_week" value="2"></label></div>

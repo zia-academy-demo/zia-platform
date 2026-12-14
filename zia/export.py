@@ -187,9 +187,9 @@ def sheet_list(db):
     s.append(("أسئلة الامتحان", ["المستوى", "نوع السؤال", "السؤال", "الدرجة"],
               [["مستوى %s" % r["lnum"], r["kind"], r["text"], r["points"]] for r in rows]))
 
-    rows = q("SELECT number, name_en, name_ar, cefr, price, weeks, lectures, per_week FROM levels ORDER BY number", db=db)
-    s.append(("المستويات", ["الرقم", "الاسم بالإنجليزي", "الاسم بالعربي", "CEFR", "السعر", "الأسابيع", "المحاضرات", "في الأسبوع"],
-              [[r["number"], r["name_en"], r["name_ar"], r["cefr"], r["price"], r["weeks"], r["lectures"], r["per_week"]] for r in rows]))
+    rows = q("SELECT number, name_en, cefr, price, weeks, lectures, per_week FROM levels ORDER BY number", db=db)
+    s.append(("المستويات", ["الرقم", "الاسم", "CEFR", "السعر", "الأسابيع", "المحاضرات", "في الأسبوع"],
+              [[r["number"], r["name_en"], r["cefr"], r["price"], r["weeks"], r["lectures"], r["per_week"]] for r in rows]))
 
     rows = q("""SELECT u.name sname, g.name gname, sc.commitment, sc.interaction, sc.home_tracker, sc.presentation, sc.certified_at
                 FROM score_sheets sc JOIN users u ON u.id=sc.student_id JOIN groups g ON g.id=sc.group_id
