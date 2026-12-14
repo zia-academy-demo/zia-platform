@@ -2387,7 +2387,7 @@ def register(app):
     def admin_automation():
         db = get_db()
         preview = None
-        form = {"audience": "all", "student_id": "", "student_ids": [], "group_id": "", "channel": "platform",
+        form = {"audience": "all", "student_id": "", "student_ids": [], "group_id": "", "group_ids": [], "channel": "platform",
                 "body": "", "exclude": [], "attachment": "", "attachment_name": "", "attachment_mime": "",
                 "attachment_size": 0}
         if request.method == "POST":
@@ -2411,7 +2411,8 @@ def register(app):
                 if form["audience"] not in ("all", "pick", "group"):
                     form["audience"] = "all"
                 form["student_ids"] = [to_int(x) for x in request.form.getlist("student_ids") if to_int(x)]
-                form["group_id"] = request.form.get("group_id", "")
+                form["group_ids"] = [to_int(x) for x in request.form.getlist("group_ids") if to_int(x)]
+                form["group_id"] = form["group_ids"][0] if form["group_ids"] else ""
                 form["channel"] = request.form.get("channel", "platform")
                 if form["channel"] not in ("platform", "whatsapp", "both"):
                     form["channel"] = "platform"
@@ -2541,8 +2542,15 @@ def register(app):
             sid = to_int(form.get("student_id"), 0)
             return q("SELECT * FROM users WHERE id=? AND role='student'", (sid,), db=db)
         if form["audience"] == "group":
-            gid = to_int(form.get("group_id"), 0)
-            return S.members(db, gid) if gid else []
+            # one group or several: the same person in two of them gets the message once
+            gids = [to_int(x) for x in (form.get("group_ids") or [form.get("group_id")]) if to_int(x)]
+            seen, out = set(), []
+            for gid in gids:
+                for u in S.members(db, gid):
+                    if u["id"] not in seen:
+                        seen.add(u["id"])
+                        out.append(u)
+            return out
         return q("""SELECT DISTINCT u.* FROM enrollments e JOIN users u ON u.id=e.student_id
                     WHERE e.status='active' AND u.active=1 ORDER BY u.name""", db=db)
 

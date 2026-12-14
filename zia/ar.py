@@ -195,7 +195,7 @@ Admin ||| أدمن
 Admin only ||| للأدمن بس
 After you register you take a short placement test to find your level. ||| بعد التسجيل هتعمل اختبار تحديد مستوى قصير علشان نعرف مستواك.
 All ||| الكل
-All active students ||| كل الطلاب الشغالين
+All active students ||| كل الطلاب الحاليين
 All course types ||| كل أنواع الكورسات
 All levels ||| كل المستويات
 All methods ||| كل الطرق
@@ -764,6 +764,7 @@ Its levels ||| مستوياته
 Remove this level? ||| تمسح المستوى ده؟
 optional ||| اختياري
 not in a course yet ||| لسه مش في كورس
+Pick one group or more. ||| اختار مجموعة أو أكتر.
 Each course holds its own levels. The levels you add inside a course are the ones it sells, and nothing else changes for the courses already running. ||| كل كورس جواه مستوياته. المستويات اللي تضيفها جوه كورس هي اللي بيبيعها، ومفيش أي حاجة بتتغير في الكورسات الشغالة.
 On the question ||| على السؤال
 Not on any question yet ||| مش مربوط بسؤال

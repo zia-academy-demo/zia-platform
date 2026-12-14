@@ -10,7 +10,7 @@
 <div class="card" style="max-width:820px"><h3>{{ _('Bulk message') }}</h3>
 <form method="post" enctype="multipart/form-data" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="preview">
 <div class="grid2">
-<label>{{ _('To') }}<select name="audience">
+<label>{{ _('To') }}<select name="audience" data-audience>
 <option value="all" {{ 'selected' if form.audience=='all' }}>{{ _('All active students') }}</option>
 <option value="pick" {{ 'selected' if form.audience=='pick' }}>{{ _('Choose students') }}</option>
 <option value="group" {{ 'selected' if form.audience=='group' }}>{{ _('One group') }}</option></select></label>
@@ -18,8 +18,8 @@
 <option value="platform" {{ 'selected' if form.channel=='platform' }}>{{ _('The platform only') }}</option>
 <option value="whatsapp" {{ 'selected' if form.channel=='whatsapp' }} {% if not wa_on %}disabled{% endif %}>{{ _('WhatsApp only') }}{% if not wa_on %} ({{ _('opens when WhatsApp is connected') }}){% endif %}</option>
 <option value="both" {{ 'selected' if form.channel=='both' }}>{{ _('Platform and WhatsApp') }}</option></select></label></div>
-<label>{{ _('Choose students') }}<select name="student_ids" multiple size="5" data-picker>{% for st in students %}<option value="{{ st.id }}" {{ 'selected' if st.id in form.student_ids }}>{{ st.name }}{% if st.phone %} · {{ st.phone }}{% endif %}</option>{% endfor %}</select></label>
-<label>{{ _('Group') }}<select name="group_id"><option value="">{{ _('Choose a group') }}</option>{% for g in groups %}<option value="{{ g.id }}" {{ 'selected' if form.group_id|string==g.id|string }}>{{ g.name }}</option>{% endfor %}</select></label>
+<label data-when="pick">{{ _('Choose students') }}<select name="student_ids" multiple size="5" data-picker>{% for st in students %}<option value="{{ st.id }}" {{ 'selected' if st.id in form.student_ids }}>{{ st.name }}{% if st.phone %} · {{ st.phone }}{% endif %}</option>{% endfor %}</select></label>
+<label data-when="group">{{ _('Groups') }}<select name="group_ids" multiple size="5" data-picker>{% for g in groups %}<option value="{{ g.id }}" {{ 'selected' if g.id in form.group_ids }}>{{ g.name }}</option>{% endfor %}</select><span class="small muted">{{ _('Pick one group or more.') }}</span></label>
 <label>{{ _('Leave out') }}<select name="exclude" multiple size="5" data-picker>{% for st in students %}<option value="{{ st.id }}" {{ 'selected' if st.id in form.exclude }}>{{ st.name }}{% if st.phone %} · {{ st.phone }}{% endif %}</option>{% endfor %}</select></label>
 <label>{{ _('Message') }}<textarea name="body" rows="3" maxlength="500">{{ form.body }}</textarea></label>
 <label>{{ _('Attachment: a picture or a video, up to 20 MB. The message can be left empty then.') }}<input type="file" name="file" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/quicktime,video/webm"></label>
@@ -42,7 +42,7 @@
 <form method="post" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="action" value="broadcast">
 <input type="hidden" name="audience" value="{{ form.audience }}">
 {% for sid in form.student_ids %}<input type="hidden" name="student_ids" value="{{ sid }}">{% endfor %}
-<input type="hidden" name="group_id" value="{{ form.group_id }}"><input type="hidden" name="channel" value="{{ form.channel }}">
+{% for gid in form.group_ids %}<input type="hidden" name="group_ids" value="{{ gid }}">{% endfor %}<input type="hidden" name="channel" value="{{ form.channel }}">
 {% for sid in form.exclude %}<input type="hidden" name="exclude" value="{{ sid }}">{% endfor %}
 <input type="hidden" name="body" value="{{ form.body }}">
 <input type="hidden" name="attachment" value="{{ form.attachment }}"><input type="hidden" name="attachment_name" value="{{ form.attachment_name }}">

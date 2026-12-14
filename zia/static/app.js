@@ -848,3 +848,24 @@ sync();})();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* the bulk-message form asks only for what the audience needs: everyone, a student, or a group */
+(function () {
+  function sync(sel) {
+    var v = sel.value;
+    Array.prototype.forEach.call(sel.closest('form').querySelectorAll('[data-when]'), function (box) {
+      var on = box.getAttribute('data-when') === v;
+      box.hidden = !on;
+      box.style.display = on ? '' : 'none';
+      Array.prototype.forEach.call(box.querySelectorAll('select,input,textarea'), function (f) { f.disabled = !on; });
+    });
+  }
+  function init() {
+    Array.prototype.forEach.call(document.querySelectorAll('select[data-audience]'), function (sel) {
+      sel.addEventListener('change', function () { sync(sel); });
+      sync(sel);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
