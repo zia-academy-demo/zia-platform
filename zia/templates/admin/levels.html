@@ -5,8 +5,7 @@
 <p class="muted small">{{ _('Each course holds its own levels. The levels you add inside a course are the ones it sells, and nothing else changes for the courses already running.') }}</p>
 {% for cr in courses %}
 <div style="border-top:1px solid var(--line);padding:12px 0">
-<div class="row gap wrap"><b>{{ cr.name }}</b><span class="badge">{{ cr.levels|length }} {{ _('Levels') }}</span><span class="grow"></span>
-<span class="muted small">{{ _('Its levels') }}</span></div>
+<div class="row gap wrap"><b>{{ cr.name }}</b><span class="badge">{{ cr.levels|length }} {{ _('Levels') }}</span><span class="grow"></span></div>
 {% if cr.levels %}<div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Level') }}</th><th>{{ _('Price') }} ({{ _('EGP') }})</th><th></th></tr></thead><tbody>
 {% for l in cr.levels %}<tr><td>{{ l.name_en }}{% if not l.active %} <span class="badge b-muted">{{ _('Hidden') }}</span>{% endif %}</td><td>{{ money(l.price) }}</td>
 <td><form method="post" data-confirm="{{ _('Remove this level?') }}">{{ m.csrf_in() }}<input type="hidden" name="act" value="level_remove"><input type="hidden" name="lid" value="{{ l.id }}"><button class="btn small">{{ _('Remove') }}</button></form></td></tr>

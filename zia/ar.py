@@ -764,6 +764,7 @@ Its levels ||| مستوياته
 Remove this level? ||| تمسح المستوى ده؟
 optional ||| اختياري
 not in a course yet ||| لسه مش في كورس
+Each course holds its own levels. The levels you add inside a course are the ones it sells, and nothing else changes for the courses already running. ||| كل كورس جواه مستوياته. المستويات اللي تضيفها جوه كورس هي اللي بيبيعها، ومفيش أي حاجة بتتغير في الكورسات الشغالة.
 On the question ||| على السؤال
 Not on any question yet ||| مش مربوط بسؤال
 The audio: %(n)s files kept. Each one went to its own question in the order you uploaded them: the first file on the first question, the second on the second, and so on. Check the order on the review page and change any of them there. ||| الصوت: %(n)s ملفات اتحفظوا. كل ملف راح على سؤاله بالترتيب اللي رفعته بيه: الأول على السؤال الأول، والتاني على التاني، وهكذا. راجع الترتيب في صفحة المراجعة وغيّر أي واحد منهم من هناك.
