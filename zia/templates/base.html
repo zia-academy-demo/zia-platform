@@ -63,7 +63,7 @@
   <a class="btn small {{ 'primary' if dept=='supervisor' }}" href="{{ url_for('switch_dept', dept='supervisor') }}">{{ _('Supervision') }}</a>
   <a class="btn small {{ 'primary' if dept=='admin' }}" href="{{ url_for('switch_dept', dept='admin') }}">{{ _('Admin') }}</a>
   <a class="btn small {{ 'primary' if dept=='accountant' }}" href="{{ url_for('switch_dept', dept='accountant') }}">{{ _('Accountant') }}</a>
-  <a class="btn small {{ 'primary' if dept=='ops' }}" href="{{ url_for('switch_dept', dept='ops') }}">{{ _('Operations') }}</a>
+  <a class="btn small {{ 'primary' if dept=='ops' }}" href="{{ url_for('switch_dept', dept='ops') }}">{{ _('Operations manager') }}</a>
   <a class="btn small {{ 'primary' if dept=='sales' }}" href="{{ url_for('switch_dept', dept='sales') }}">{{ _('Sales') }}</a>
   </div></div>
   {% if dept %}{% set deptnav = {

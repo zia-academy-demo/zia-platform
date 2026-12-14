@@ -1634,6 +1634,7 @@ Private, one level ||| مستوى واحد برايفت
 Free lecture ||| محاضرة مجانية
 Placement test, free ||| اختبار تحديد المستوى مجاني
 Home tracker questions ||| أسئلة الهوم تراكر
+Operations manager ||| أوبريشن مانجر
 The home tracker runs for lectures 1 to 8; lectures 9 and 10 have none. Pick the level and the lecture, then add the questions one by one or upload them from a file. Multiple choice and listening are corrected automatically. Writing is corrected by the instructor. Speaking: the student records their voice. ||| الهوم تراكر للمحاضرات من ١ لـ ٨ بس؛ المحاضرة ٩ و١٠ مفيش لهم هوم تراكر. اختار المستوى والمحاضرة، وبعدين ضيف الأسئلة سؤال سؤال أو ارفعها من ملف. الاختيار من متعدد والاستماع بيتصححوا أوتوماتيك. الكتابة بيصححها المدرس. التحدث: الطالب بيسجل صوته.
 Audio for this question ||| الصوت بتاع السؤال ده
 Save the audio ||| احفظ الصوت
