@@ -736,7 +736,7 @@ Page not found. ||| الصفحة مش موجودة.
 Welcome to %s! Your first session is on %s. ||| أهلًا بيك في %s! أول محاضرة ليك يوم %s.
 Welcome to %s! The office will set your first session. ||| أهلًا بيك في %s! المكتب هيحددلك أول محاضرة.
 The audio files (optional) ||| ملفات الصوت (اختياري)
-One file or more. You give each question its own file on the review page. ||| ملف أو أكتر. بتحدد لكل سؤال ملفه في صفحة المراجعة.
+One file or more. The first file goes to the first question, the second to the second, and so on — and you can change any of them on the review page. ||| ملف أو أكتر. الملف الأول بيروح للسؤال الأول، والتاني للتاني، وهكذا — وتقدر تغيّر أي واحد منهم في صفحة المراجعة.
 The audio has to be an mp3, m4a, wav or ogg file. ||| الصوت لازم يكون ملف mp3 أو m4a أو wav أو ogg.
 The audio: %(n)s files kept with the questions. Give each question its file on the review page. ||| الصوت: %(n)s ملفات اتحفظوا مع الأسئلة. حدد لكل سؤال ملفه في صفحة المراجعة.
 The audio that came with the questions ||| الصوت اللي جاي مع الأسئلة

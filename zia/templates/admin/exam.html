@@ -26,7 +26,7 @@
 <input type="hidden" name="kind" value="exam"><input type="hidden" name="level" value="{{ lv['id'] }}"><input type="hidden" name="no" value="0">
 <div class="grid2"><label>{{ _('The questions file') }}<input type="file" name="file" accept="application/pdf,.pdf,.docx,.txt" required></label>
 <label>{{ _('The answers file (optional)') }}<input type="file" name="file2" accept="application/pdf,.pdf,.docx,.txt"></label></div>
-<label>{{ _('The audio files (optional)') }}<input type="file" name="audio" accept="audio/*" multiple><span class="small muted">{{ _('One file or more. You give each question its own file on the review page.') }}</span></label>
+<label>{{ _('The audio files (optional)') }}<input type="file" name="audio" accept="audio/*" multiple><span class="small muted">{{ _('One file or more. The first file goes to the first question, the second to the second, and so on — and you can change any of them on the review page.') }}</span></label>
 <p class="small muted">{{ _('If the answers are on their own page, put them in the second box: I match every answer to its question by number. Leave it empty when the answers come after the questions in the same file.') }}</p>
 <button class="btn primary">{{ _('Upload and review') }}</button></form>
 {% for i in imports %}<div class="li small"><a href="{{ url_for('q_import_review', iid=i.id) }}">{{ i.filename }}</a> · {{ i.status }} · {{ i.created_at|dt }}</div>{% endfor %}</div>
