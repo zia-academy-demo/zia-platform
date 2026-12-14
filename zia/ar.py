@@ -734,6 +734,15 @@ Menu ||| القائمة
 Bad request ||| طلب غلط
 Page not found. ||| الصفحة مش موجودة.
 Welcome to %s! Your first session is on %s. ||| أهلًا بيك في %s! أول محاضرة ليك يوم %s.
+Welcome to %s! The office will set your first session. ||| أهلًا بيك في %s! المكتب هيحددلك أول محاضرة.
+Not started yet ||| لسه ما بدأتش
+He goes into it by himself as soon as the payment is confirmed, with no question. ||| بيتحط فيها لوحده أول ما الدفع يتأكد، من غير ما تسأل.
+No group for this level has yet to start. ||| مفيش مجموعة للمستوى ده لسه ما بدأتش.
+Leave him without a group until one opens. ||| سيبها من غير مجموعة لحد ما تفتحله واحدة.
+Without a group ||| من غير مجموعة
+The group is open and the student is in it. ||| المجموعة اتفتحت والطالب فيها.
+Left without a group until you open one for him. ||| تمام، سايب الطالب من غير مجموعة لحد ما تفتحله واحدة.
+Add him to an existing group yourself ||| ضيفه انت في مجموعة موجودة
 We missed you in %s (session %s). Is everything okay? Please tell your instructor why, and try to catch up on the material so you stay on track. ||| وحشتنا في %s (المحاضرة %s). كل حاجة تمام؟ قول لمدرسك إيه السبب، وحاول تعوّض المادة علشان ماتتأخرش.
 %s was absent. Level %s, group %s, session %s. ||| %s كان غايب. المستوى %s، المجموعة %s، المحاضرة %s.
 %s starts in 1 hour (%s). ||| %s هتبدأ كمان ساعة (%s).

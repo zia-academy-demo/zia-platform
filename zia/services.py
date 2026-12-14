@@ -692,11 +692,57 @@ def apply_placement_credit(db, student_id, eid, user_id=None):
     return total
 
 
+def first_session_date(db, gid, after=None):
+    """The first session a student actually attends. A student who joins a group that has already started does
+    not begin at the group's first lecture: he begins at the first one that falls on or after the day he booked,
+    and a session that has already begun today does not count."""
+    day = after or today().isoformat()
+    now_hm = datetime.now().strftime("%H:%M")
+    for r in q("SELECT date, start_time FROM sessions WHERE group_id=? AND date>=? ORDER BY date, start_time",
+               (gid, day), db=db):
+        if r["date"] > today().isoformat() or (r["start_time"] or "00:00") > now_hm:
+            return r["date"]
+    return None
+
+
+def nice_day(day, lang="ar"):
+    """A date the way the reader writes it: dd/mm/yyyy in Arabic, mm/dd/yyyy in English."""
+    try:
+        d = parse_date(day)
+    except ValueError:
+        return day or ""
+    return d.strftime("%d/%m/%Y" if (lang or "ar") == "ar" else "%m/%d/%Y")
+
+
+def welcome_first(db, student_id, gid, eid, gname, link=""):
+    """The welcome names the day he actually starts: the first session after he booked, never the group's
+    first lecture when the group was already running."""
+    u = q("SELECT lang FROM users WHERE id=?", (student_id,), one=True, db=db)
+    first = first_session_date(db, gid, booking_day(db, eid))
+    if first:
+        return send_message(db, student_id, "welcome", "Welcome to %s! Your first session is on %s.",
+                            dedupe="enr%d-welcome" % eid,
+                            args=(gname, nice_day(first, u["lang"] if u else "ar")), link=link)
+    return send_message(db, student_id, "welcome", "Welcome to %s! The office will set your first session.",
+                        dedupe="enr%d-welcome" % eid, args=(gname,), link=link)
+
+
+def booking_day(db, eid, e=None):
+    """The day the student booked, which is the floor for his first lecture."""
+    b = q("SELECT booked_at FROM bookings WHERE enrollment_id=? ORDER BY id DESC LIMIT 1", (eid,), one=True, db=db)
+    if b and b["booked_at"]:
+        return b["booked_at"]
+    e = e or q("SELECT * FROM enrollments WHERE id=?", (eid,), one=True, db=db)
+    return (e["created_at"] or "")[:10] if e else today().isoformat()
+
+
 def find_group_for(db, level_id):
+    # only a group that has not started yet: a student who is paid and has no group goes into a group that is
+    # still forming. A group that already started is the office's own call, never an automatic one.
     rows = q("""SELECT g.*, (SELECT COUNT(*) FROM enrollments e WHERE e.group_id=g.id AND e.status='active') used
-                FROM groups g WHERE g.level_id=? AND g.status IN ('forming','active')
+                FROM groups g WHERE g.level_id=? AND g.status='forming'
                 AND (SELECT COUNT(*) FROM sessions s WHERE s.group_id=g.id AND s.status='held')=0
-                ORDER BY (g.status='forming') DESC, g.start_date""", (level_id,), db=db)
+                ORDER BY g.start_date""", (level_id,), db=db)
     rows = [r for r in rows if r["used"] < r["capacity"]]
     rows.sort(key=lambda r: (-r["used"], r["start_date"]))  # fill the fullest group first
     return rows[0] if rows else None
@@ -714,8 +760,7 @@ def process_enrollment(db, eid):
         ex("UPDATE enrollments SET group_id=?, status='active' WHERE id=?", (g["id"], eid), db=db)
         ex("UPDATE students SET level_id=? WHERE user_id=?", (e["level_id"], e["student_id"]), db=db)
         resolve_followups(db, e["student_id"], ("unpaid", "renewal"))
-        send_message(db, e["student_id"], "welcome",
-                     "Welcome to %s! Your first session is on %s.", dedupe="enr%d-welcome" % eid, args=(g["name"], g["start_date"]))
+        welcome_first(db, e["student_id"], g["id"], eid, g["name"])
         return "active"
     ex("UPDATE enrollments SET status='waitlist' WHERE id=?", (eid,), db=db)
     return "waitlist"
@@ -816,8 +861,7 @@ def add_student_to_group(db, student_id, gid, force=False):
     ex("UPDATE enrollments SET group_id=?, status='active' WHERE id=?", (gid, eid), db=db)
     ex("UPDATE students SET level_id=?, stage='placed' WHERE user_id=?", (g["level_id"], student_id), db=db)
     resolve_followups(db, student_id, ("placement",))
-    send_message(db, student_id, "welcome", "Welcome to %s! Your first session is on %s.", dedupe="enr%d-welcome" % eid,
-                 args=(g["name"], g["start_date"]), link="/student")
+    welcome_first(db, student_id, gid, eid, g["name"], link="/student")
     return eid
 
 

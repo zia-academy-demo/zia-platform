@@ -1515,9 +1515,11 @@ def register(app):
             d["bk"] = bk_rows.get(e["id"])
             d["overpaid"] = max(0, (d["money"]["paid"] or 0) - (d["money"]["net"] or 0))
             d["repeat_flag"] = bool(d["bk"] and (d["bk"].get("repeat_levels") or "").strip())
-            # when she started: the group's own start, else the day the booking was taken, else the record date
-            d["start_date"] = (e["gstart"] if "gstart" in e.keys() else None) or \
-                (d["bk"]["booked_at"] if d["bk"] else None) or (e["created_at"] or "")[:10]
+            # when he started: the first lecture he actually attends. A group that was already running does not
+            # give him the group's first lecture; his start is the first session after he booked.
+            _booked = (d["bk"]["booked_at"] if d["bk"] else None) or (e["created_at"] or "")[:10]
+            _first = S.first_session_date(db, e["group_id"], _booked) if e["group_id"] else None
+            d["start_date"] = _first or (e["gstart"] if "gstart" in e.keys() else None) or _booked
             enr.append(d)
         # one line for the whole file: how many bookings, and the money across them
         acct_tot = {"n": len(enr),
@@ -1580,6 +1582,15 @@ def register(app):
         open_groups = q("""SELECT g.*, l.number lnum, (SELECT COUNT(*) FROM enrollments e WHERE e.group_id=g.id AND e.status='active') used
                            FROM groups g JOIN levels l ON l.id=g.level_id WHERE g.status IN ('forming','active')
                            ORDER BY (g.level_id=?) DESC, (g.course_type=?) DESC, g.start_date""", (u["level_id"], u["course_type"]))
+        # the group for his level that has not started yet: he goes into it by himself once the payment is confirmed.
+        # When there is none, the card offers the two choices instead of putting him in a group that already runs.
+        unstarted = q("""SELECT g.*, l.number lnum, (SELECT COUNT(*) FROM enrollments e WHERE e.group_id=g.id AND e.status='active') used
+                         FROM groups g JOIN levels l ON l.id=g.level_id
+                         WHERE g.level_id=? AND g.status='forming'
+                         AND (SELECT COUNT(*) FROM sessions s WHERE s.group_id=g.id AND s.status='held')=0
+                         ORDER BY g.start_date""", (u["level_id"],), one=True)
+        if unstarted and unstarted["used"] >= unstarted["capacity"]:
+            unstarted = None
         # the journey line: each step from the record that proves it, read as one sequence
         _raw = [True,
                 att is not None,
@@ -1604,6 +1615,7 @@ def register(app):
                                acct_tot=acct_tot, lvl_price=prefill_price, book_form=book_form,
                                refunds=refs_rows,
                                money_in=money_in, money_back=money_back, today=S.today().isoformat(), att=att, per=per, open_groups=open_groups, levels=active_levels(),
+                               unstarted=unstarted,
                                pays=pays_rows,
                                fups=[dict(x, note=follow_note(x["note"], g.lang)) for x in q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,))],
                                msgs=q("SELECT * FROM messages WHERE student_id=? AND via!='whatsapp' ORDER BY id DESC LIMIT 10", (sid,)),
@@ -1708,6 +1720,37 @@ def register(app):
             except ValueError as e:
                 get_db().rollback()
                 flash_(tr(g.lang, str(e)), "err")
+        elif a == "no_group":
+            # «من غير مجموعة»: the office says out loud that he stays without a group until one opens for him
+            audit(g.user["id"], "student_no_group", str(sid))
+            commit()
+            flash_(tr(g.lang, "Left without a group until you open one for him."))
+            return redirect(url_for("admin_student", sid=sid))
+        elif a == "new_group_for_level":
+            # «أفتح مجموعة جديدة للمستوى ده»: the group is opened with the days and times he picked, and the
+            # student goes straight into it, so he is never left between two screens
+            stu = q("SELECT * FROM students WHERE user_id=?", (sid,), one=True)
+            lv = q("SELECT * FROM levels WHERE id=?", (stu["level_id"],), one=True) if stu["level_id"] else None
+            if not lv:
+                flash_(tr(g.lang, "Pick the level the booking is for."), "err")
+                return redirect(url_for("admin_student", sid=sid))
+            try:
+                check_start_day(f.get("start_date", ""), form_days(f))
+                gname = clean(f.get("name"), 80) or ("%s · %s · %s" % (lvl(lv["number"]), ct_name(stu["course_type"]),
+                                                                      tr(g.lang, "Offline") if stu["mode"] == "offline" else tr(g.lang, "Online")))
+                gid = S.create_group(get_db(), gname, lv["id"], to_int(f.get("teacher_id")) or None,
+                                     stu["mode"] or "offline", form_days(f), f.get("start_time", ""), f.get("end_time", ""),
+                                     to_int(f.get("capacity"), 10), f.get("start_date", ""), to_int(f.get("min_students"), 4),
+                                     clean(f.get("location")), "", stu["course_type"] or "general", stu["format"] or "group")
+                S.add_student_to_group(get_db(), sid, gid, force=True)
+                audit(g.user["id"], "group_created", str(gid))
+                audit(g.user["id"], "to_group", "%s -> %s" % (sid, gid))
+                commit()
+                flash_(tr(g.lang, "The group is open and the student is in it."))
+            except (ValueError, TypeError) as err:
+                get_db().rollback()
+                flash_(tr(g.lang, str(err)), "err")
+            return redirect(url_for("admin_student", sid=sid))
         elif a == "booking_save":
             # what he typed is kept in the session until the booking is saved, so a rejected save comes back filled
             def keep_draft():

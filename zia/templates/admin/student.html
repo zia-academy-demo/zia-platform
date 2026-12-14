@@ -167,10 +167,29 @@
 
 {# 8 — into the group for his level, or open one #}
 <div class="card"><h3>{{ _('Add to a group') }}</h3>
-<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="to_group">
+{% if unstarted %}
+<p class="small" style="margin:0 0 8px"><span class="badge b-active">{{ _('Not started yet') }}</span> <b>{{ unstarted.name }}</b> · <span class="en">{{ unstarted.start_date|d }}</span> · {{ unstarted.used }}/{{ unstarted.capacity }}<br>{{ _('He goes into it by himself as soon as the payment is confirmed, with no question.') }}</p>
+{% else %}
+<p class="small" style="margin:0 0 8px">{{ _('No group for this level has yet to start.') }}</p>
+<div class="grid2" style="align-items:start">
+<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="no_group">
+<span class="small muted">{{ _('Leave him without a group until one opens.') }}</span><button class="btn">{{ _('Without a group') }}</button></form>
+<details><summary class="btn small">{{ _('Open a new group for this level') }}</summary>
+<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack" style="margin-top:8px">{{ m.csrf_in() }}<input type="hidden" name="action" value="new_group_for_level">
+<label>{{ _('Group name') }}<input name="name" maxlength="80" value="{{ lvl(u.lnum) }} · {{ ct_name(u.course_type) }} · {{ _('Offline') if u.mode=='offline' else _('Online') }}"></label>
+<label>{{ _('Days') }}</label>{{ m.dayset('6,2') }}
+<div class="grid2"><label>{{ _('First session date') }}{{ startpicker() }}</label>
+<label>{{ _('Teacher') }}<select name="teacher_id"><option value="">—</option>{% for t in teachers %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select></label></div>
+<div class="grid3"><label>{{ _('Start') }}<input type="time" name="start_time" value="18:00" required data-dt-show="t"></label><label>{{ _('End') }}<input type="time" name="end_time" value="19:30" required data-dt-show="t"></label>
+<label>{{ _('Capacity') }}<input type="number" name="capacity" value="10" min="1" max="40"></label></div>
+<div class="grid2"><label>{{ _('Minimum to start') }}<input type="number" name="min_students" value="4" min="1"></label><label>{{ _('Location or link') }}<input name="location" maxlength="200"></label></div>
+<button class="btn primary">{{ _('Open a new group for this level') }}</button></form></details>
+</div>
+{% endif %}
+<details style="margin-top:8px"><summary class="small">{{ _('Add him to an existing group yourself') }}</summary>
+<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack" style="margin-top:8px">{{ m.csrf_in() }}<input type="hidden" name="action" value="to_group">
 <label>{{ _('Group') }}<select name="gid">{% for gr in open_groups %}<option value="{{ gr.id }}">{{ gr.name }} · {{ lvl(gr.lnum) }} · {{ ct_name(gr.course_type) }} · {{ gr.used }}/{{ gr.capacity }}</option>{% else %}<option value="">—</option>{% endfor %}</select></label>
-<label class="chk"><input type="checkbox" name="force" value="1"> {{ _('Add even if the level or course type differs') }}</label><button class="btn primary">{{ _('Add to group') }}</button></form>
-<p class="small" style="margin-top:10px">{{ _('No group for this level yet') }} · <a class="btn small" href="{{ url_for('admin_groups', level=u.lnum, new=1) }}">{{ _('Open a new group for this level') }}</a></p>
+<label class="chk"><input type="checkbox" name="force" value="1"> {{ _('Add even if the level or course type differs') }}</label><button class="btn primary">{{ _('Add to group') }}</button></form></details>
 {% for e in enr_levels %}<div class="li"><div class="row"><b>{{ lvl(e.lnum) }}</b>{{ m.badge(e.status) }}{% if e.times > 1 %}<span class="badge b-pending">{{ e.times|arn }} {{ _('bookings') }}</span>{% endif %}</div><div class="small muted">{{ e.gname or '—' }} · {{ _('Payment') }}: {{ m.badge(e.pay) }}{% if e.att and e.att.pct is not none %} · {{ _('Attendance') }} {{ e.att.pct }}%{% endif %}</div></div>{% endfor %}</div>
 
 {# 9 — the running record: every note, who wrote it, when, and who may read it #}
@@ -188,10 +207,10 @@
 
 {# 11 — the rest #}
 <div class="two-col"><div class="card"><h3>{{ _('Payments') }}</h3>
-{% for p in pays %}<div class="li row"><span>{{ money(p.amount) }} {{ _('EGP') }} · {{ p.paid_at|d }}{% if p.channel=='placement' %} · {{ _('Placement test fee') }}{% endif %}</span>{{ m.badge(p.status) }}</div>{% endfor %}
+{% for p in pays %}<div class="li row"><span>{{ money(p.amount) }} {{ _('EGP') }} · {{ p.paid_at|d }}{% if p.lnum %} · {{ lvl(p.lnum) }}{% endif %}{% if p.note %} · {{ p.note }}{% endif %}{% if p.channel=='placement' %} · {{ _('Placement test fee') }}{% endif %}</span>{{ m.badge(p.status) }}</div>{% endfor %}
 {% for r in refunds %}<div class="li row"><span><b>{{ _('Refunded') }}</b> {{ money(r.amount) }} {{ _('EGP') }} · {{ r.date|d }} · {{ method_ar(r.method) }}{% if r.kind=='credit' %} · {{ _('kept as credit') }}{% endif %}{% if r.reason %} · {{ r.reason }}{% endif %}{% if r.by_user %} · {{ who(r.by_user) }}{% endif %}</span>{{ m.badge(r.status or 'pending') }}</div>{% endfor %}
 {% if not pays and not refunds %}<p class="muted">—</p>{% endif %}
-<p class="small muted">{{ _('Paid in') }}: <b>{{ money(money_in) }}</b> · {{ _('Refunded') }}: <b>{{ money(money_back) }}</b> · {{ _('Net') }}: <b>{{ money(money_in - money_back) }}</b></p></div>
+{% set pend = pays|selectattr('status','equalto','pending')|list %}<p class="small muted">{{ _('Paid in') }}: <b>{{ money(money_in) }}</b> · {{ _('Refunded') }}: <b>{{ money(money_back) }}</b> · {{ _('Net') }}: <b>{{ money(money_in - money_back) }}</b>{% if pend %} · {{ _('Waiting for review') }}: <b>{{ money(pend|sum(attribute='amount')) }}</b>{% endif %}</p></div>
 <div class="card"><h3>{{ _('Follow-ups') }}</h3>{% for f in fups %}<div class="li row"><span>{{ _(f.kind|capitalize) }} · <small class="muted">{{ f.note }}</small></span>{{ m.badge(f.status) }}</div>{% else %}<p class="muted">—</p>{% endfor %}</div></div>
 {% if msgs %}<div class="card"><h3>{{ _('Recent messages') }}</h3>{% for x in msgs %}<div class="li small">{{ x.created_at|dt }} · {{ x.kind }}<div class="muted">{{ x.body }}</div></div>{% endfor %}</div>{% endif %}
 {% endblock %}
