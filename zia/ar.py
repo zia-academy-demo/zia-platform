@@ -735,6 +735,16 @@ Bad request ||| طلب غلط
 Page not found. ||| الصفحة مش موجودة.
 Welcome to %s! Your first session is on %s. ||| أهلًا بيك في %s! أول محاضرة ليك يوم %s.
 Welcome to %s! The office will set your first session. ||| أهلًا بيك في %s! المكتب هيحددلك أول محاضرة.
+The audio files (optional) ||| ملفات الصوت (اختياري)
+One file or more. You give each question its own file on the review page. ||| ملف أو أكتر. بتحدد لكل سؤال ملفه في صفحة المراجعة.
+The audio has to be an mp3, m4a, wav or ogg file. ||| الصوت لازم يكون ملف mp3 أو m4a أو wav أو ogg.
+The audio: %(n)s files kept with the questions. Give each question its file on the review page. ||| الصوت: %(n)s ملفات اتحفظوا مع الأسئلة. حدد لكل سؤال ملفه في صفحة المراجعة.
+The audio that came with the questions ||| الصوت اللي جاي مع الأسئلة
+Pick below, for every question, the file that belongs to it. Nothing is attached to a question until you pick it. ||| اختار تحت لكل سؤال الملف بتاعه. مفيش صوت بيتربط بسؤال قبل ما تختاره.
+The sound of this question ||| صوت السؤال ده
+Without audio ||| من غير صوت
+Attach it to every question ||| اربطه بكل الأسئلة
+The file is on every question. Change the ones that need another sound. ||| الملف اتربط بكل الأسئلة. غيّر اللي محتاج صوت تاني.
 Not started yet ||| لسه ما بدأتش
 He goes into it by himself as soon as the payment is confirmed, with no question. ||| بيتحط فيها لوحده أول ما الدفع يتأكد، من غير ما تسأل.
 No group for this level has yet to start. ||| مفيش مجموعة للمستوى ده لسه ما بدأتش.

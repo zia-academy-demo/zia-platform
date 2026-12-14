@@ -711,6 +711,47 @@ def register_r3(app, H):
                                "، ".join(_nums(x) for x in info["extra"]))
                 else:
                     flash_(tr(g.lang, "Nothing readable came out of the answers file."), "err")
+        # the sound of the questions: one or more files uploaded with the questions, kept with the import, and
+        # handed to a question from the review page. One file and it belongs to the listening questions by itself.
+        kept = 0
+        for af in [x for x in request.files.getlist("audio") if x and x.filename][:12]:
+            try:
+                st_audio = save_upload(af, AUDIO_EXT, "qa")
+            except ValueError:
+                st_audio = None
+                flash_(tr(g.lang, "The audio has to be an mp3, m4a, wav or ogg file."), "err")
+            if st_audio:
+                ex("INSERT INTO q_import_audio(import_id,filename,stored) VALUES(?,?,?)",
+                   (iid, clean(af.filename, 120), st_audio))
+                kept += 1
+        if kept:
+            if kept == 1:
+                only = q("SELECT stored FROM q_import_audio WHERE import_id=? ORDER BY id", (iid,), one=True)
+                ex("UPDATE q_import_rows SET audio=? WHERE import_id=? AND kind='listening'", (only["stored"], iid))
+            commit()
+            flash_(tr(g.lang, "The audio: %(n)s files kept with the questions. Give each question its file on the "
+                              "review page.") % {"n": _nums(kept)})
+        return redirect(url_for("q_import_review", iid=iid))
+
+    @app.route("/files/qaudio/<int:aid>")
+    @need("owner")
+    def file_q_import_audio(aid):
+        r = q("SELECT * FROM q_import_audio WHERE id=?", (aid,), one=True)
+        if not r:
+            abort(404)
+        return send_from_directory(UP, r["stored"])
+
+    @app.route("/admin/questions/<int:iid>/audio/<int:aid>/all", methods=["POST"])
+    @need("owner")
+    def q_import_audio_all(iid, aid):
+        """One file for the whole import: a listening exam where every question plays the same sound. Any question
+        that needs another sound is changed on its own row afterwards."""
+        a = q("SELECT * FROM q_import_audio WHERE id=? AND import_id=?", (aid, iid), one=True)
+        if not a:
+            abort(404)
+        ex("UPDATE q_import_rows SET audio=? WHERE import_id=?", (a["stored"], iid))
+        commit()
+        flash_(tr(g.lang, "The file is on every question. Change the ones that need another sound."))
         return redirect(url_for("q_import_review", iid=iid))
 
     @app.route("/admin/questions/<int:iid>")
@@ -727,6 +768,7 @@ def register_r3(app, H):
         except ValueError:
             answers_info = {}
         return render_template("r3/q_import.html", imp=imp, rows=rows,
+                               audio=q("SELECT * FROM q_import_audio WHERE import_id=? ORDER BY id", (iid,)),
                                levels=q("SELECT * FROM levels ORDER BY number"),
                                answers_info=answers_info,
                                preview=get_setting("q_import_text_%d" % iid, ""))
@@ -791,9 +833,13 @@ def register_r3(app, H):
             ans = to_int(request.form.get("answer"), 0) - 1          # 0 in the form means "no answer chosen yet"
             if kind in ("writing", "speaking") or not (0 <= ans < len(opts)):
                 ans = -1 if kind in ("mcq", "listening") else -1
-            ex("""UPDATE q_import_rows SET kind=?, text=?, options=?, answer=?, points=?, flag=? WHERE id=? AND import_id=?""",
+            aud = clean(request.form.get("audio"), 120)
+            if aud and not q("SELECT 1 FROM q_import_audio WHERE import_id=? AND stored=?", (iid, aud), one=True):
+                aud = ""
+            ex("""UPDATE q_import_rows SET kind=?, text=?, options=?, answer=?, points=?, flag=?, audio=?
+                  WHERE id=? AND import_id=?""",
                (kind, clean(request.form.get("text"), 1500), json.dumps(opts), ans,
-                max(1, to_int(request.form.get("points"), 1)), "", rid, iid))
+                max(1, to_int(request.form.get("points"), 1)), "", aud, rid, iid))
         commit()
         flash_(tr(g.lang, "Saved."))
         return redirect(url_for("q_import_review", iid=iid))
@@ -825,9 +871,10 @@ def register_r3(app, H):
             base = q("SELECT coalesce(max(position),-1) p FROM quiz_questions WHERE level_id=? AND session_number=?",
                      (imp["level_id"], imp["quiz_no"] or 1), one=True)["p"]
             for i, r in enumerate(rows, 1):
-                ex("""INSERT INTO quiz_questions(level_id,session_number,position,kind,text,options,answer,points)
-                      VALUES(?,?,?,?,?,?,?,?)""",
-                   (imp["level_id"], imp["quiz_no"] or 1, base + i, r["kind"], r["text"], r["options"], r["answer"], r["points"]))
+                ex("""INSERT INTO quiz_questions(level_id,session_number,position,kind,text,options,answer,points,audio)
+                      VALUES(?,?,?,?,?,?,?,?,?)""",
+                   (imp["level_id"], imp["quiz_no"] or 1, base + i, r["kind"], r["text"], r["options"], r["answer"],
+                    r["points"], r["audio"] if "audio" in r.keys() else ""))
         elif imp["kind"] == "exam":
             exm = q("SELECT * FROM exams WHERE level_id=?", (imp["level_id"],), one=True)
             if not exm:
@@ -836,12 +883,15 @@ def register_r3(app, H):
             else:
                 eid = exm["id"]
             for i, r in enumerate(rows, 1):
-                ex("""INSERT INTO exam_questions(exam_id,position,kind,text,options,answer,points) VALUES(?,?,?,?,?,?,?)""",
-                   (eid, i, "mcq" if r["kind"] in ("mcq", "listening") else "text", r["text"], r["options"], r["answer"], r["points"]))
+                ex("""INSERT INTO exam_questions(exam_id,position,kind,text,options,answer,points,audio)
+                      VALUES(?,?,?,?,?,?,?,?)""",
+                   (eid, i, "mcq" if r["kind"] in ("mcq", "listening") else "text", r["text"], r["options"],
+                    r["answer"], r["points"], r["audio"] if "audio" in r.keys() else ""))
         else:
             for i, r in enumerate(rows, 1):
-                ex("""INSERT INTO placement_questions(section,step,text,options,answer,active) VALUES('grammar',?,?,?,?,1)""",
-                   (i, r["text"], r["options"], r["answer"]))
+                ex("""INSERT INTO placement_questions(section,step,text,options,answer,active,audio)
+                      VALUES('grammar',?,?,?,?,1,?)""",
+                   (i, r["text"], r["options"], r["answer"], r["audio"] if "audio" in r.keys() else ""))
         ex("UPDATE q_imports SET status='done' WHERE id=?", (iid,))
         audit(g.user["id"], "q_import_saved", "%s %s rows" % (imp["kind"], len(rows)))
         commit()

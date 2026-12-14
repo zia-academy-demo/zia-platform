@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 48
+SCHEMA_VERSION = 49
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -329,6 +329,8 @@ def init_schema(db):
         _migrate_47(db)
     if ver < 48:
         _migrate_48(db)
+    if ver < 49:
+        _migrate_49(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -1054,6 +1056,19 @@ def _migrate_48(db):
         db.execute("ALTER TABLE q_imports ADD COLUMN answers_filename TEXT NOT NULL DEFAULT ''")
     if "answers_stored" not in cols:
         db.execute("ALTER TABLE q_imports ADD COLUMN answers_stored TEXT NOT NULL DEFAULT ''")
+    db.commit()
+
+
+def _migrate_49(db):
+    """Schema 49: a questions import can carry its own audio files. Each question then points at one of them, so a
+    listening question keeps its sound all the way from the review page to the saved question."""
+    db.execute("""CREATE TABLE IF NOT EXISTS q_import_audio(
+      id INTEGER PRIMARY KEY, import_id INTEGER NOT NULL REFERENCES q_imports(id) ON DELETE CASCADE,
+      filename TEXT NOT NULL DEFAULT '', stored TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    cols = [r[1] for r in db.execute("PRAGMA table_info(q_import_rows)")]
+    if "audio" not in cols:
+        db.execute("ALTER TABLE q_import_rows ADD COLUMN audio TEXT NOT NULL DEFAULT ''")
     db.commit()
 
 

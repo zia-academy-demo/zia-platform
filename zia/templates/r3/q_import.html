@@ -30,6 +30,12 @@
 <textarea name="block" rows="8" dir="auto" style="font-family:monospace">{{ preview }}</textarea>
 <button class="btn">{{ _('Read the questions again') }}</button></form></div>
 
+{% if audio %}<div class="card"><h3>{{ _('The audio that came with the questions') }}</h3>
+<p class="muted small">{{ _('Pick below, for every question, the file that belongs to it. Nothing is attached to a question until you pick it.') }}</p>
+{% for a in audio %}<div class="li" style="padding:8px 0"><div class="row gap wrap"><span class="badge">{{ loop.index }}</span><b>{{ a.filename }}</b>
+<span class="grow"></span>
+<form method="post" action="{{ url_for('q_import_audio_all', iid=imp.id, aid=a.id) }}">{{ m.csrf_in() }}<button class="btn small">{{ _('Attach it to every question') }}</button></form></div>
+<audio controls preload="none" src="{{ url_for('file_q_import_audio', aid=a.id) }}" style="width:100%;margin-top:6px"></audio></div>{% endfor %}</div>{% endif %}
 <div class="card"><h3>{{ _('Questions') }}</h3>
 {% for x in rows %}
 <div style="border-bottom:1px solid var(--line);padding:12px 0">
@@ -50,6 +56,7 @@
 {% for o in x.opts %}<option value="{{ loop.index }}" {% if x.answer == loop.index - 1 %}selected{% endif %}>{{ loop.index }}. {{ o|truncate(44) }}</option>{% endfor %}
 </select></label>
 <label>{{ _('Points') }}<input type="number" name="points" value="{{ x.points }}" min="1" max="37"></label>
+{% if audio %}<label>{{ _('The sound of this question') }}<select name="audio"><option value="">{{ _('Without audio') }}</option>{% for a in audio %}<option value="{{ a.stored }}" {% if x.audio==a.stored %}selected{% endif %}>{{ a.filename }}</option>{% endfor %}</select></label>{% endif %}
 <div class="row gap"><button class="btn small primary">{{ _('Save this question') }}</button></div>
 </div></div></form>
 <form method="post" action="{{ url_for('q_import_row', iid=imp.id, rid=x.id) }}" data-confirm="{{ _('Delete this question?') }}" style="margin-top:6px">{{ m.csrf_in() }}
