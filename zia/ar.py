@@ -1666,6 +1666,25 @@ Every mark here comes from the answers you sent. ||| كل درجة هنا جاي
 Exam & homework results ||| نتائج الامتحانات والهوم تراكر
 Final exam results ||| نتائج امتحانات آخر المستوى
 Home tracker results ||| نتائج الهوم تراكر
+The years ||| السنوات
+The year ||| السنة
+From ||| من
+To ||| لحد
+Paid in ||| إجمالي المدفوع
+Open ||| مفتوحة
+Closed ||| مقفولة
+Close the year ||| اقفل السنة
+Open it again ||| افتحها تاني
+Open a new year ||| افتح سنة جديدة
+A year runs from the first of January to the end of December. Money counts in the year it was actually paid, and a closed year keeps its figures as they were. ||| السنة من ١ يناير لـ ٣١ ديسمبر. الفلوس بتتحسب في السنة اللي اتدفعت فيها فعلًا، والسنة المقفولة أرقامها بتفضل زي ما هي.
+The groups that are still running carry into the new year with their students; the money of a closed year stays in it. ||| المجموعات اللي لسه شغالة بتكمل في السنة الجديدة بطلابها، وفلوس السنة المقفولة بتفضل جواها.
+The year is open. ||| السنة اتفتحت.
+The year is closed. ||| السنة اتقفلت.
+The year is open again. ||| السنة رجعت مفتوحة.
+Type the year. ||| اكتب السنة.
+This year is already there. ||| السنة دي موجودة بالفعل.
+Close the open year before you open a new one. ||| اقفل السنة المفتوحة قبل ما تفتح سنة جديدة.
+The years ||| السنوات
 The home tracker runs for lectures 1 to 8; lectures 9 and 10 have none. Pick the level and the lecture, then add the questions one by one or upload them from a file. Multiple choice and listening are corrected automatically. Writing is corrected by the instructor. Speaking: the student records their voice. ||| الهوم تراكر للمحاضرات من ١ لـ ٨ بس؛ المحاضرة ٩ و١٠ مفيش لهم هوم تراكر. اختار المستوى والمحاضرة، وبعدين ضيف الأسئلة سؤال سؤال أو ارفعها من ملف. الاختيار من متعدد والاستماع بيتصححوا أوتوماتيك. الكتابة بيصححها المدرس. التحدث: الطالب بيسجل صوته.
 Audio for this question ||| الصوت بتاع السؤال ده
 Save the audio ||| احفظ الصوت

@@ -2922,6 +2922,53 @@ def register(app):
         place = q("""SELECT * FROM placement_attempts WHERE student_id=? ORDER BY id DESC LIMIT 1""", (sid,), one=True, db=db)
         return render_template("student/results.html", exams=exams_, quiz=quiz, place=place)
 
+    @app.route("/admin/years", methods=["GET", "POST"])
+    @need("owner")
+    def admin_years():
+        """The years: one open year at a time, each with its own start and end. Closing a year freezes its figures;
+        opening the next one starts from scratch and carries the groups that are still running."""
+        db = get_db()
+        if request.method == "POST":
+            act = request.form.get("act", "add")
+            if act == "add":
+                name = clean(request.form.get("name"), 20)
+                try:
+                    if not name:
+                        raise ValueError("Type the year.")
+                    if q("SELECT 1 FROM years WHERE name=?", (name,), one=True, db=db):
+                        raise ValueError("This year is already there.")
+                    if q("SELECT 1 FROM years WHERE status='open'", one=True, db=db):
+                        raise ValueError("Close the open year before you open a new one.")
+                    y = to_int(name) or S.today().year
+                    ex("INSERT INTO years(name,starts_on,ends_on,status) VALUES(?,?,?,'open')",
+                       (name, "%d-01-01" % y, "%d-12-31" % y), db=db)
+                    audit(g.user["id"], "year_opened", name, db=db)
+                    commit()
+                    flash_(tr(g.lang, "The year is open."))
+                except ValueError as err:
+                    db.rollback()
+                    flash_(tr(g.lang, str(err)), "err")
+            elif act in ("close", "reopen"):
+                yid = to_int(request.form.get("yid"))
+                yr = q("SELECT * FROM years WHERE id=?", (yid,), one=True, db=db)
+                if not yr:
+                    abort(404)
+                ex("UPDATE years SET status=? WHERE id=?", ("closed" if act == "close" else "open", yid), db=db)
+                audit(g.user["id"], "year_" + act, yr["name"], db=db)
+                commit()
+                flash_(tr(g.lang, "The year is closed." if act == "close" else "The year is open again."))
+            return redirect(url_for("admin_years"))
+        rows = []
+        for y in q("SELECT * FROM years ORDER BY starts_on DESC", db=db):
+            d = dict(y)
+            d["groups"] = q("SELECT COUNT(*) c FROM groups WHERE year_id=?", (y["id"],), one=True, db=db)["c"]
+            d["paid"] = q("""SELECT COALESCE(SUM(amount),0) s FROM payments
+                             WHERE year_id=? AND status='approved'""", (y["id"],), one=True, db=db)["s"]
+            d["students"] = q("""SELECT COUNT(DISTINCT student_id) c FROM enrollments WHERE year_id=?""",
+                              (y["id"],), one=True, db=db)["c"]
+            rows.append(d)
+        return render_template("admin/years.html", years=rows)
+
     @app.route("/admin/results")
     @need("owner", "admin", "supervisor", "management", "teacher")
     def admin_results():

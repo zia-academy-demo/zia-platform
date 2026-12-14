@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 50
+SCHEMA_VERSION = 51
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -333,6 +333,8 @@ def init_schema(db):
         _migrate_49(db)
     if ver < 50:
         _migrate_50(db)
+    if ver < 51:
+        _migrate_51(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -1090,6 +1092,29 @@ def _migrate_50(db):
         db.execute("INSERT INTO courses(name,code,position) VALUES('General English','general',0)")
         row = db.execute("SELECT id FROM courses ORDER BY position, id LIMIT 1").fetchone()
     db.execute("UPDATE levels SET course_id=? WHERE course_id IS NULL", (row[0],))
+    db.commit()
+
+
+def _migrate_51(db):
+    """Schema 51: the year. A year runs from the first of January to the end of December, money counts in the year it
+    was actually paid, and every row that belongs to a year is stamped with it. Everything that exists today goes
+    into one open year that covers it, so no figure and no group moves."""
+    db.execute("""CREATE TABLE IF NOT EXISTS years(
+      id INTEGER PRIMARY KEY, name TEXT NOT NULL, starts_on TEXT NOT NULL, ends_on TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'open', created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    row = db.execute("SELECT id FROM years ORDER BY starts_on LIMIT 1").fetchone()
+    if not row:
+        import datetime as _dt
+        y = _dt.date.today().year
+        db.execute("INSERT INTO years(name,starts_on,ends_on,status) VALUES(?,?,?,'open')",
+                   (str(y), "%d-01-01" % y, "%d-12-31" % y))
+        row = db.execute("SELECT id FROM years ORDER BY starts_on LIMIT 1").fetchone()
+    yid = row[0]
+    for table in ("payments", "refunds", "expenses", "enrollments", "bookings", "groups"):
+        cols = [r[1] for r in db.execute("PRAGMA table_info(%s)" % table)]
+        if "year_id" not in cols:
+            db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
+        db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
     db.commit()
 
 
