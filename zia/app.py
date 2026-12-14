@@ -2889,6 +2889,117 @@ def register(app):
         return render_template("admin/offers.html", v={k: get_setting(k) for k in keys},
                                show_prices=get_setting("show_prices", "0") == "1", **PR.book_data(get_db()))
 
+    @app.route("/admin/results/exams")
+    @need("owner", "admin", "supervisor", "management", "teacher")
+    def admin_results_exam():
+        return redirect(url_for("admin_results", kind="exam", group=request.args.get("group", "")))
+
+    @app.route("/admin/results/homework")
+    @need("owner", "admin", "supervisor", "management", "teacher")
+    def admin_results_quiz():
+        return redirect(url_for("admin_results", kind="quiz", group=request.args.get("group", "")))
+
+    @app.route("/student/results")
+    @need("student")
+    def student_results():
+        """His own marks, from the answers he sent: the end-of-level exam, the home tracker and the placement test."""
+        db = get_db()
+        sid = g.user["id"]
+        exams_ = [dict(x) for x in q("""SELECT a.score, a.max_score, a.manual_score, a.needs_review, a.submitted_at,
+                                               g.name gname, l.number lnum
+                                        FROM exam_attempts a JOIN sessions s ON s.id=a.session_id
+                                        JOIN groups g ON g.id=s.group_id JOIN levels l ON l.id=g.level_id
+                                        WHERE a.student_id=? ORDER BY a.submitted_at DESC""", (sid,), db=db)]
+        for x in exams_:
+            x["got"] = x["manual_score"] if x["manual_score"] is not None else x["score"]
+        quiz = [dict(x) for x in q("""SELECT g.name gname, SUM(qa.points) pts, COUNT(*) n, MAX(qa.submitted_at) last
+                                      FROM quiz_answers qa JOIN sessions s ON s.id=qa.session_id
+                                      JOIN groups g ON g.id=s.group_id WHERE qa.student_id=?
+                                      GROUP BY g.id ORDER BY last DESC""", (sid,), db=db)]
+        for x in quiz:
+            pts = float(x["pts"] or 0)
+            x["got"] = int(pts) if pts.is_integer() else round(pts, 1)
+        place = q("""SELECT * FROM placement_attempts WHERE student_id=? ORDER BY id DESC LIMIT 1""", (sid,), one=True, db=db)
+        return render_template("student/results.html", exams=exams_, quiz=quiz, place=place)
+
+    @app.route("/admin/results")
+    @need("owner", "admin", "supervisor", "management", "teacher")
+    def admin_results():
+        """The three results in one place: the end-of-level exam, the home tracker and the placement test. Every
+        student of the group is a row, so a student who did nothing still shows, marked as not done. The mark is the
+        one the answers produced; nothing is typed by hand."""
+        db = get_db()
+        kind = request.args.get("kind", "exam")
+        if kind not in ("exam", "quiz", "placement"):
+            kind = "exam"
+        mine = g.user["role"] == "teacher"
+        groups = [dict(x) for x in q("""SELECT g.*, l.number lnum FROM groups g JOIN levels l ON l.id=g.level_id
+                                        WHERE g.status IN ('forming','active','completed') %s
+                                        ORDER BY g.status='completed', g.start_date DESC, g.id DESC"""
+                                     % ("AND g.teacher_id=?" if mine else ""),
+                                     ((g.user["id"],) if mine else ()), db=db)]
+        gid = to_int(request.args.get("group")) or (groups[0]["id"] if groups else 0)
+        grp = next((x for x in groups if x["id"] == gid), None)
+        rows, totals = [], {}
+        if grp:
+            people = [dict(x) for x in q("""SELECT u.id, u.name FROM enrollments e JOIN users u ON u.id=e.student_id
+                                            WHERE e.group_id=? AND e.status IN ('active','completed') ORDER BY u.name""",
+                                         (gid,), db=db)]
+            if kind == "exam":
+                marks = {r["student_id"]: dict(r) for r in q("""
+                    SELECT a.student_id, a.score, a.max_score, a.manual_score, a.needs_review, a.submitted_at
+                    FROM exam_attempts a WHERE a.id IN (
+                        SELECT MAX(id) FROM exam_attempts WHERE session_id IN
+                            (SELECT id FROM sessions WHERE group_id=? AND kind='exam') GROUP BY student_id)""",
+                    (gid,), db=db)}
+                for p in people:
+                    m = marks.get(p["id"])
+                    p["done"] = bool(m)
+                    if m:
+                        p["got"] = m["manual_score"] if m["manual_score"] is not None else m["score"]
+                        p["of"] = m["max_score"]
+                        p["when"] = m["submitted_at"]
+                        p["flag"] = bool(m["needs_review"]) and m["manual_score"] is None
+            elif kind == "quiz":
+                got = {r["student_id"]: dict(r) for r in q("""
+                    SELECT qa.student_id, SUM(qa.points) pts, COUNT(*) n, MAX(qa.submitted_at) last
+                    FROM quiz_answers qa JOIN sessions s ON s.id=qa.session_id
+                    WHERE s.group_id=? GROUP BY qa.student_id""", (gid,), db=db)}
+                # what was on offer: every question of the level, for the lectures the group has actually had
+                lv = q("SELECT level_id FROM groups WHERE id=?", (gid,), one=True)["level_id"]
+                held = [r["number"] for r in q("""SELECT number FROM sessions WHERE group_id=? AND kind='lecture'
+                                                  AND status IN ('held','scheduled') ORDER BY number""", (gid,), db=db)]
+                of = 0
+                if held:
+                    marks_q = ",".join("?" * len(held))
+                    of = q("""SELECT COALESCE(SUM(points),0) s FROM quiz_questions
+                              WHERE level_id=? AND session_number IN (%s)""" % marks_q, tuple([lv] + held), one=True)["s"]
+                for p in people:
+                    m = got.get(p["id"])
+                    p["done"] = bool(m)
+                    if m:
+                        pts = float(m["pts"] or 0)
+                        p["got"] = int(pts) if pts.is_integer() else round(pts, 1)
+                        p["of"] = of
+                        p["when"] = m["last"]
+                        p["answered"] = m["n"]
+            else:
+                att = {r["student_id"]: dict(r) for r in q("""
+                    SELECT * FROM placement_attempts WHERE id IN
+                        (SELECT MAX(id) FROM placement_attempts GROUP BY student_id)""", db=db)}
+                for p in people:
+                    m = att.get(p["id"])
+                    p["done"] = bool(m)
+                    if m:
+                        p["got"] = m["correct"]
+                        p["of"] = m["total"]
+                        p["when"] = m["created_at"]
+                        p["suggested"] = m["suggested_level"]
+            rows = people
+            done = [x for x in rows if x["done"]]
+            totals = {"n": len(rows), "done": len(done)}
+        return render_template("admin/results.html", kind=kind, groups=groups, grp=grp, rows=rows, totals=totals)
+
     @app.route("/admin/exams")
     @need("owner")
     def admin_exams():

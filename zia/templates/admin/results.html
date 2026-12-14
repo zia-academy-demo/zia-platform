@@ -1,0 +1,26 @@
+{% extends 'base.html' %}{% block body %}
+<h1>{{ _('Results') }}</h1>
+<div class="row gap wrap" style="margin-bottom:14px">
+<a class="btn small {{ 'primary' if kind=='exam' }}" href="{{ url_for('admin_results', kind='exam', group=grp.id if grp else '') }}">{{ _('End-of-level exam') }}</a>
+<a class="btn small {{ 'primary' if kind=='quiz' }}" href="{{ url_for('admin_results', kind='quiz', group=grp.id if grp else '') }}">{{ _('Home tracker') }}</a>
+<a class="btn small {{ 'primary' if kind=='placement' }}" href="{{ url_for('admin_results', kind='placement', group=grp.id if grp else '') }}">{{ _('Placement test') }}</a>
+</div>
+<div class="card">
+<form method="get" class="row gap wrap" style="margin-bottom:12px"><input type="hidden" name="kind" value="{{ kind }}">
+<label>{{ _('Group') }}<select name="group" onchange="this.form.submit()">{% for g in groups %}<option value="{{ g.id }}" {{ 'selected' if grp and g.id==grp.id }}>{{ g.name }}</option>{% else %}<option value="">{{ _('No groups') }}</option>{% endfor %}</select></label>
+<noscript><button class="btn small">{{ _('Show') }}</button></noscript>
+</form>
+{% if not grp %}<p class="muted">{{ _('No group to show yet.') }}</p>{% else %}
+<div class="row gap wrap" style="margin-bottom:10px"><span class="badge">{{ totals.n }} {{ _('students') }}</span>
+<span class="badge b-active">{{ totals.done }} {{ _('did it') }}</span>
+<span class="badge b-late">{{ totals.n - totals.done }} {{ _('did not do it') }}</span></div>
+<div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Student') }}</th><th>{{ _('Did it?') }}</th><th>{{ _('The mark') }}</th><th>{{ _('When') }}</th></tr></thead><tbody>
+{% for p in rows %}<tr><td>{{ p.name }}</td>
+<td>{% if p.done %}<span class="badge b-active">{{ _('Did it') }}</span>{% else %}<span class="badge b-late">{{ _('Did not do it') }}</span>{% endif %}</td>
+<td>{% if p.done %}<span class="en" dir="ltr">{{ p.got }}{% if p.of %} / {{ p.of }}{% endif %}</span>{% if p.flag %} <span class="badge b-pending">{{ _('Waiting for a hand mark') }}</span>{% endif %}{% if p.suggested %} · {{ _('Suggested level') }}: {{ p.suggested }}{% endif %}{% else %}—{% endif %}</td>
+<td class="small en">{% if p.done and p.when %}{{ p.when|dt }}{% else %}—{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">{{ _('Nobody in this group yet.') }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="small muted" style="margin-top:10px">{{ _('The mark comes from the answers the student sent; nothing is typed by hand here.') }}</p>
+{% endif %}
+</div>
+{% endblock %}

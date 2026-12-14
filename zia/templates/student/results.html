@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block body %}
+<h1>{{ _('My results') }}</h1>
+<div class="card"><h3>{{ _('End-of-level exam') }}</h3>
+{% for x in exams %}<div class="li row"><span>{{ x.gname }} · {{ _('Level') }} {{ x.lnum|arn }} · <span class="small en">{{ x.submitted_at|dt }}</span></span><b class="en" dir="ltr">{{ x.got }} / {{ x.max_score }}</b></div>
+{% else %}<p class="muted small">{{ _('No exam result yet.') }}</p>{% endfor %}</div>
+<div class="card"><h3>{{ _('Home tracker') }}</h3>
+{% for x in quiz %}<div class="li row"><span>{{ x.gname }} · {{ x.n|arn }} {{ _('answers') }} · <span class="small en">{{ x.last|dt }}</span></span><b>{{ x.got }}</b></div>
+{% else %}<p class="muted small">{{ _('No homework result yet.') }}</p>{% endfor %}</div>
+<div class="card"><h3>{{ _('Placement test') }}</h3>
+{% if place %}<div class="li row"><span><span class="small en">{{ place.created_at|dt }}</span></span><b class="en" dir="ltr">{{ place.correct }} / {{ place.total }}</b></div>
+{% if place.suggested_level %}<p class="small">{{ _('Suggested level') }}: <b>{{ place.suggested_level }}</b></p>{% endif %}
+{% else %}<p class="muted small">{{ _('You have not taken the placement test yet.') }}</p>{% endif %}</div>
+<p class="small muted">{{ _('Every mark here comes from the answers you sent.') }}</p>
+{% endblock %}

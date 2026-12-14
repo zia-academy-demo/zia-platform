@@ -1635,6 +1635,37 @@ Free lecture ||| محاضرة مجانية
 Placement test, free ||| اختبار تحديد المستوى مجاني
 Home tracker questions ||| أسئلة الهوم تراكر
 Operations manager ||| أوبريشن مانجر
+Results ||| النتائج
+End-of-level exam ||| امتحانات آخر المستوى
+Home tracker ||| الهوم تراكر
+Placement test ||| امتحان تحديد المستوى
+Group ||| المجموعة
+No groups ||| مفيش مجموعات
+Show ||| اعرض
+No group to show yet. ||| مفيش مجموعة تتعرض لسه.
+students ||| طالب
+did it ||| عملوه
+did not do it ||| معملوهوش
+Student ||| الطالب
+Did it? ||| عمله؟
+Did it ||| عمله
+Did not do it ||| معملهوش
+The mark ||| الدرجة
+When ||| إمتى
+Waiting for a hand mark ||| مستني تصحيح بإيد
+Suggested level ||| المستوى المقترح
+Nobody in this group yet. ||| مفيش حد في المجموعة دي لسه.
+The mark comes from the answers the student sent; nothing is typed by hand here. ||| الدرجة جاية من الإجابات اللي الطالب بعتها؛ مفيش درجة بتتكتب بإيد هنا.
+My results ||| نتائجي
+Level ||| المستوى
+No exam result yet. ||| مفيش نتيجة امتحان لسه.
+answers ||| إجابة
+No homework result yet. ||| مفيش نتيجة هوم تراكر لسه.
+You have not taken the placement test yet. ||| انت لسه معمولتش امتحان تحديد المستوى.
+Every mark here comes from the answers you sent. ||| كل درجة هنا جاية من الإجابات اللي انت بعتها.
+Exam & homework results ||| نتائج الامتحانات والهوم تراكر
+Final exam results ||| نتائج امتحانات آخر المستوى
+Home tracker results ||| نتائج الهوم تراكر
 The home tracker runs for lectures 1 to 8; lectures 9 and 10 have none. Pick the level and the lecture, then add the questions one by one or upload them from a file. Multiple choice and listening are corrected automatically. Writing is corrected by the instructor. Speaking: the student records their voice. ||| الهوم تراكر للمحاضرات من ١ لـ ٨ بس؛ المحاضرة ٩ و١٠ مفيش لهم هوم تراكر. اختار المستوى والمحاضرة، وبعدين ضيف الأسئلة سؤال سؤال أو ارفعها من ملف. الاختيار من متعدد والاستماع بيتصححوا أوتوماتيك. الكتابة بيصححها المدرس. التحدث: الطالب بيسجل صوته.
 Audio for this question ||| الصوت بتاع السؤال ده
 Save the audio ||| احفظ الصوت
