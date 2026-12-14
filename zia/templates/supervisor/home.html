@@ -16,6 +16,25 @@
 <div class="row gap" style="margin-top:10px"><a class="btn" href="{{ url_for('supervisor_alerts') }}">{{ _('All alerts') }}</a></div></div>
 {% endif %}
 
+<div class="card"><h3>{{ _('Attendance and absence') }} · {{ _('the last 7 days') }}</h3>
+<p class="muted small">{{ _('Who attended and who did not, student by student, from the same record the alerts page reads.') }}</p>
+<div class="row gap wrap" style="margin-bottom:8px"><span class="badge b-pending">{{ absent_total }} {{ _('absences') }}</span><span class="badge">{{ missing_total }} {{ _('did not attend') }}</span><span class="grow"></span><a class="btn small" href="{{ url_for('supervisor_alerts', kind='student_absent') }}">{{ _('All alerts') }}</a></div>
+<div class="tablewrap"><table><thead><tr><th>{{ _('The student') }}</th><th>{{ _('Phone') }}</th><th>{{ _('The group') }}</th><th>{{ _('Level') }}</th><th>{{ _('The lecture') }}</th><th>{{ _('Date') }}</th></tr></thead><tbody>
+{% for r in absences %}<tr><td><a href="{{ url_for('admin_student', sid=r.stid) }}">{{ r.sname }}</a></td><td class="en">{{ r.sphone or '—' }}</td>
+<td><a href="{{ url_for('supervisor_group', gid=r.gid) }}">{{ r.gname }}</a></td><td>{{ r.lname or '—' }}</td><td>#{{ r.snum }}</td><td class="en">{{ r.date|d }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">{{ _('Nobody was absent this week.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+
+<div class="cards">
+<div class="card"><h3>{{ _('Trial lectures') }}{% if trial_waiting %} · <span class="badge b-pending">{{ trial_waiting }} {{ _('waiting') }}</span>{% endif %}</h3>
+{% for t in trials %}<div class="li"><b>{{ t.tname or '—' }}</b><div class="muted small"><span class="en">{{ t.date|d }} · {{ t.start_time }}–{{ t.end_time }}</span> · {{ t.n }} {{ _('students') }}</div></div>
+{% else %}<p class="muted small">{{ _('No trial lecture is scheduled.') }}</p>{% endfor %}
+<div class="row gap" style="margin-top:8px"><a class="btn small" href="{{ url_for('admin_trial') }}">{{ _('Trial lectures') }}</a></div></div>
+<div class="card"><h3>{{ _('Compensatory lectures') }}</h3>
+{% for c in comps %}<div class="li"><b>{{ c.sname }}</b><div class="muted small">{{ c.tname }} · <span class="en">{{ c.date|d }} · {{ c.start_time }}–{{ c.end_time }}</span></div></div>
+{% else %}<p class="muted small">{{ _('No compensatory lecture is booked.') }}</p>{% endfor %}
+<div class="row gap" style="margin-top:8px"><a class="btn small" href="{{ url_for('admin_private') }}">{{ _('Compensatory lectures') }}</a></div></div>
+</div>
+
 <div class="card"><h3>{{ _('Groups running') }} · {{ running|length }}</h3>
 <div class="tablewrap"><table><thead><tr><th>{{ _('Group') }}</th><th>{{ _('Instructor') }}</th><th>{{ _('Level') }}</th><th>{{ _('Days and time') }}</th><th>{{ _('Students') }}</th><th>{{ _('sessions held') }}</th><th>{{ _('Next lecture') }}</th><th>{{ _('Attendance') }}</th></tr></thead><tbody>
 {% for r in running %}<tr>

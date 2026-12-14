@@ -1513,7 +1513,7 @@ def register(app):
         return redirect(url_for("admin_student", sid=uid))
 
     @app.route("/admin/students/<int:sid>")
-    @need("admin", "ops")
+    @need("admin", "ops", "supervisor")
     def admin_student(sid):
         db = get_db()
         u = q("""SELECT u.*, s.level_id, s.notes, s.status sstatus, s.placement_score, s.course_type, s.mode, s.format, s.stage,
@@ -2192,7 +2192,7 @@ def register(app):
 
     # private sessions
     @app.route("/admin/private")
-    @need("admin", "ops")
+    @need("admin", "ops", "supervisor")
     def admin_private():
         rows = q("""SELECT p.*, s.name sname, s.phone sphone, t.name tname FROM private_sessions p JOIN users s ON s.id=p.student_id
                     JOIN users t ON t.id=p.teacher_id ORDER BY p.date DESC, p.start_time""")

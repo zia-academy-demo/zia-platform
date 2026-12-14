@@ -425,7 +425,7 @@ def register_supervisor(app, ns):
         return wrap
 
     @app.route("/supervisor")
-    @need("owner")
+    @need("owner", "supervisor")
     @guarded
     def supervisor_home():
         db = get_db()
@@ -452,9 +452,28 @@ def register_supervisor(app, ns):
             d["att"] = int(round(100.0 * (marks["p"] or 0) / marks["n"])) if marks and marks["n"] else None
             d["att_n"] = marks["n"] if marks else 0
             running.append(d)
+        # who attended and who did not, student by student, over the last week: the same feed the alerts page reads
+        week_ago = (now.date() - timedelta(days=7))
+        feed = alert_feed(db, {}, week_ago, now.date(), now)
+        absences = (feed.get("student_absent") or {}).get("rows", [])[:10]
+        absent_total = (feed.get("student_absent") or {}).get("total", 0)
+        missing_total = (feed.get("student_missing") or {}).get("total", 0)
+        # the trial lectures and the compensation lectures, on the same page as everything else about instructors
+        today_s = S.today().isoformat()
+        trial_waiting = q("SELECT COUNT(*) c FROM trial_requests WHERE status='requested'", one=True, db=db)["c"]
+        trials = [dict(x) for x in q("""SELECT ts.*, t.name tname,
+                                               (SELECT COUNT(*) FROM trial_requests r WHERE r.session_id=ts.id AND r.status='scheduled') n
+                                        FROM trial_sessions ts LEFT JOIN users t ON t.id=ts.teacher_id
+                                        WHERE ts.status='scheduled' AND ts.date>=?
+                                        ORDER BY ts.date, ts.start_time LIMIT 6""", (today_s,), db=db)]
+        comps = [dict(x) for x in q("""SELECT p.*, s.name sname, t.name tname FROM private_sessions p
+                                       JOIN users s ON s.id=p.student_id JOIN users t ON t.id=p.teacher_id
+                                       WHERE p.date>=? ORDER BY p.date, p.start_time LIMIT 6""", (today_s,), db=db)]
         return render_template("supervisor/home.html", rows=rows, teachers=instructor_options(db), tid=tid,
                                alerts_count=len(no_enter) + len(no_material), days=DAYS,
-                               running=running, no_enter=no_enter, no_material=no_material)
+                               running=running, no_enter=no_enter, no_material=no_material,
+                               absences=absences, absent_total=absent_total, missing_total=missing_total,
+                               trials=trials, trial_waiting=trial_waiting, comps=comps)
 
     @app.route("/supervisor/instructor/<int:tid>")
     @need()
@@ -608,7 +627,7 @@ def register_supervisor(app, ns):
                                people=people, choices=ROLE_CHOICES, steps=steps, repeat=repeat)
 
     @app.route("/supervisor/compare")
-    @need("owner")
+    @need("owner", "supervisor")
     @guarded
     def supervisor_compare():
         db = get_db()

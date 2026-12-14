@@ -2112,6 +2112,15 @@ Clients who came to him ||| عملاء جم عن طريقه
 His actions ||| حركاته
 No actions in this range. ||| مفيش حركات في الفترة دي.
 the actions, the clients, the bookings and the follow-ups follow this range; the evaluation stays monthly ||| الحركات والعملاء والحجوزات والمتابعات بيتبعوا الفترة دي؛ التقييم بيفضل شهري
+Attendance and absence ||| الحضور والغياب
+the last 7 days ||| آخر ٧ أيام
+Who attended and who did not, student by student, from the same record the alerts page reads. ||| مين حضر ومين غاب، طالب طالب، من نفس السجل اللي صفحة التنبيهات بتقراه.
+absences ||| غياب
+did not attend ||| ما حضروش
+Nobody was absent this week. ||| محدش غاب الأسبوع ده.
+waiting ||| مستنيين
+No trial lecture is scheduled. ||| مفيش محاضرة تجريبية متحددة.
+No compensatory lecture is booked. ||| مفيش محاضرة تعويضية محجوزة.
 """
 
 AR = {}
