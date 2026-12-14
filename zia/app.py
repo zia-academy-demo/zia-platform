@@ -2573,7 +2573,7 @@ def register(app):
         return saved
 
     @app.route("/admin/placement/questions", methods=["GET", "POST"])
-    @need("admin")
+    @need("owner")
     def admin_placement_questions():
         """The placement question bank: one test for everybody, so there is no level to pick. Questions go in one
         by one with their answers, their own document and their own audio, or out of a file with a review page before
@@ -2700,7 +2700,7 @@ def register(app):
 
     # levels settings, prices, level exams
     @app.route("/admin/levels", methods=["GET", "POST"])
-    @need("management")
+    @need("owner")
     def admin_levels():
         """The levels settings: every stage and every level, kept in one place. A level's name, price, weeks, lectures
         and the number of lectures a week are edited here and nowhere else, so an edit is made once and every screen
@@ -2814,7 +2814,7 @@ def register(app):
                                packages=[(n, PR.current(get_db(), "package:%d" % n)) for n in (1, 2, 3)])
 
     @app.route("/admin/offers", methods=["GET", "POST"])
-    @need("management")
+    @need("owner")
     def admin_offers():
         keys = ["price_group_1", "price_group_1_was", "price_group_2", "price_group_2_was", "price_group_3", "price_group_3_was",
                 "price_private", "price_private_was", "offer_ends", "contact_phone"]
@@ -2847,7 +2847,7 @@ def register(app):
         return render_template("admin/offers.html", v={k: get_setting(k) for k in keys}, **PR.book_data(get_db()))
 
     @app.route("/admin/exams")
-    @need("admin")
+    @need("owner")
     def admin_exams():
         """The menu entry for the final-exam questions: one exam per level, so it opens the first level's exam."""
         lid = to_int(request.args.get("level"), 0)
@@ -2867,7 +2867,7 @@ def register(app):
         return send_from_directory(app.config["UPLOAD_DIR"], x["audio"])
 
     @app.route("/admin/levels/<int:lid>/exam", methods=["GET", "POST"])
-    @need("admin")
+    @need("owner")
     def admin_exam(lid):
         lv = q("SELECT * FROM levels WHERE id=?", (lid,), one=True)
         if not lv:
@@ -2953,7 +2953,7 @@ def register(app):
     app.jinja_env.globals["role_name"] = lambda r: ROLE_LABELS.get(r or "", (r or "").replace("_", " ").title())
 
     @app.route("/admin/users", methods=["GET", "POST"])
-    @need("management")
+    @need("owner")
     def admin_users():
         if request.method == "POST":
             f = request.form

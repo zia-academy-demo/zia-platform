@@ -129,7 +129,7 @@ def register_prices(app, ns):
         return wrap
 
     @app.route("/prices", methods=["GET", "POST"])
-    @need("student", "teacher", "supervisor", "ops", "accountant", "management")
+    @need("owner")
     @guard
     def price_list():
         """The price book now sits in the bottom half of the offers page. /prices keeps working for old links."""

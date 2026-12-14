@@ -926,7 +926,7 @@ def register_r3(app, H):
         return redirect(url_for("admin_quiz"))
 
     @app.route("/admin/quiz", methods=["GET", "POST"])
-    @need("management")
+    @need("owner")
     def admin_quiz():
         lv = to_int(request.values.get("level"), 0)
         no = to_int(request.values.get("no"), 1)
