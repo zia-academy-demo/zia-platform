@@ -697,7 +697,7 @@ def first_session_date(db, gid, after=None):
     not begin at the group's first lecture: he begins at the first one that falls on or after the day he booked,
     and a session that has already begun today does not count."""
     day = after or today().isoformat()
-    now_hm = datetime.now().strftime("%H:%M")
+    now_hm = now().strftime("%H:%M")  # the academy's own clock, the same one the sessions are typed in
     for r in q("SELECT date, start_time FROM sessions WHERE group_id=? AND date>=? ORDER BY date, start_time",
                (gid, day), db=db):
         if r["date"] > today().isoformat() or (r["start_time"] or "00:00") > now_hm:
