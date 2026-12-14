@@ -2,10 +2,10 @@
 <h1>{{ _('The years') }}</h1>
 <p class="muted">{{ _('A year runs from the first of January to the end of December. Money counts in the year it was actually paid, and a closed year keeps its figures as they were.') }}</p>
 <div class="card"><div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('The year') }}</th><th>{{ _('From') }}</th><th>{{ _('To') }}</th><th>{{ _('Groups') }}</th><th>{{ _('Students') }}</th><th>{{ _('Paid in') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>
-{% for y in years %}<tr><td><b>{{ y.name }}</b></td><td class="en">{{ y.starts_on }}</td><td class="en">{{ y.ends_on }}</td>
+{% for y in years %}<tr><td><a href="{{ url_for('admin_year_report', yid=y.id) }}"><b>{{ y.name }}</b></a><div class="muted small">{{ _("The year's report") }}</div></td><td class="en">{{ y.starts_on }}</td><td class="en">{{ y.ends_on }}</td>
 <td>{{ y.groups|arn }}</td><td>{{ y.students|arn }}</td><td>{{ money(y.paid) }}</td>
 <td>{% if y.status=='open' %}<span class="badge b-active">{{ _('Open') }}</span>{% else %}<span class="badge">{{ _('Closed') }}</span>{% endif %}</td>
-<td><form method="post">{{ m.csrf_in() }}<input type="hidden" name="yid" value="{{ y.id }}"><input type="hidden" name="act" value="{{ 'close' if y.status=='open' else 'reopen' }}"><button class="btn small">{{ _('Close the year') if y.status=='open' else _('Open it again') }}</button></form></td></tr>
+<td><form method="post" style="margin:0"><button class="btn small" style="white-space:nowrap">{{ _('Close the year') if y.status=='open' else _('Open it again') }}</button>{{ m.csrf_in() }}<input type="hidden" name="yid" value="{{ y.id }}"><input type="hidden" name="act" value="{{ 'close' if y.status=='open' else 'reopen' }}"></form></td></tr>
 {% else %}<tr><td colspan="8" class="muted">—</td></tr>{% endfor %}</tbody></table></div>
 <form method="post" class="row gap" style="margin-top:12px">{{ m.csrf_in() }}<input type="hidden" name="act" value="add">
 <label>{{ _('Open a new year') }}<input name="name" maxlength="20" placeholder="2027" style="max-width:120px"></label>

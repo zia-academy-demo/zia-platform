@@ -963,21 +963,25 @@ def register(app):
             return "last"
         return ""
 
-    def level_state_counts():
+    def level_state_counts(year_id=None):
         """How many students sit on the last level of what they booked, and how many have gone past it."""
         out = {"last": 0, "done": 0}
+        ycond, yargs = ("", [])
+        if year_id:
+            ycond = " AND EXISTS (SELECT 1 FROM enrollments e2 WHERE e2.student_id=s.user_id AND e2.year_id=?)"
+            yargs = [year_id]
         for r in q("""SELECT l.number lnum,
                       (SELECT b.level_sequence FROM bookings b WHERE b.student_id=s.user_id ORDER BY b.id DESC LIMIT 1) bseq,
                       (SELECT e.package_levels FROM enrollments e WHERE e.student_id=s.user_id ORDER BY e.id DESC LIMIT 1) pkg,
                       (SELECT el.number FROM enrollments e JOIN levels el ON el.id=e.level_id WHERE e.student_id=s.user_id ORDER BY e.id DESC LIMIT 1) enrnum
                       FROM students s JOIN users u ON u.id=s.user_id LEFT JOIN levels l ON l.id=s.level_id
-                      WHERE u.role='student'"""):
+                      WHERE u.role='student'""" + ycond, yargs):
             st = level_state_of(r["lnum"], r["bseq"], r["pkg"], r["enrnum"])
             if st:
                 out[st] += 1
         return out
 
-    def student_rows(search="", level="", status="", ct="", mode="", stage="", course="", lstate=""):
+    def student_rows(search="", level="", status="", ct="", mode="", stage="", course="", lstate="", year_id=None):
         sql = """SELECT u.*, s.level_id, s.status sstatus, s.hear_about, s.placement_score, s.course_type, s.mode, s.stage,
                  s.stage_tag, s.stage_tag_level, s.stage_tag_note, s.stage_tag_at, s.stage_tag_by, l.number lnum,
                  (SELECT e.status FROM enrollments e WHERE e.student_id=u.id ORDER BY e.id DESC LIMIT 1) estatus,
@@ -1010,6 +1014,10 @@ def register(app):
         if course:
             sql += " AND EXISTS (SELECT 1 FROM enrollments e JOIN groups g ON g.id=e.group_id WHERE e.student_id=u.id AND e.status='active' AND g.name LIKE ?)"
             args.append("%" + course + "%")
+        if year_id:
+            # the students list reads one year at a time: whoever has a registration in that year belongs to it
+            sql += " AND EXISTS (SELECT 1 FROM enrollments e WHERE e.student_id=u.id AND e.year_id=?)"
+            args.append(year_id)
         rows = [dict(r) for r in q(sql + " ORDER BY u.created_at DESC, u.name", args)]
         # the same money figures the stage list used: enrolment price less discount and credit, less approved payments
         net = {r["student_id"]: r["s"] for r in q("""SELECT student_id,
@@ -1262,9 +1270,13 @@ def register(app):
     def admin_groups():
         a = request.args
         f_level, f_mode, f_status, f_ct, f_course, f_fmt = (a.get(k, "") for k in ("level", "mode", "status", "ct", "course", "fmt"))
+        year, years = chosen_year()
         sql = """SELECT g.*, l.number lnum, t.name tname FROM groups g JOIN levels l ON l.id=g.level_id
                  LEFT JOIN users t ON t.id=g.teacher_id WHERE 1=1"""
         args = []
+        if year:
+            sql += " AND g.year_id=?"
+            args.append(year["id"])
         for col, val in (("l.number", f_level), ("g.mode", f_mode), ("g.status", f_status), ("g.course_type", f_ct), ("g.format", f_fmt)):
             if val:
                 sql += " AND %s=?" % col
@@ -1288,7 +1300,8 @@ def register(app):
                     JOIN levels l ON l.id=e.level_id WHERE e.status IN ('waitlist','pending_payment') ORDER BY e.created_at""")
         return render_template("admin/groups.html", groups=rows, wait=wait, levels=active_levels(),
                                teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"),
-                               f=dict(level=f_level, mode=f_mode, status=f_status, ct=f_ct, course=f_course, fmt=f_fmt))
+                               f=dict(level=f_level, mode=f_mode, status=f_status, ct=f_ct, course=f_course, fmt=f_fmt),
+                               year=year, years=years)
 
     @app.route("/admin/groups/new", methods=["POST"])
     @need("admin")
@@ -1452,18 +1465,21 @@ def register(app):
                  stage=a.get("stage", ""), course=a.get("course", ""))
         # The filter row is the same six words the status field holds, and the counts are read from that field,
         # so the chips add up to the total. "none" is the separate count of students with no stage recorded.
+        year, years = chosen_year()
+        yid = year["id"] if year else None
         counts = {"all": 0}
         for k, _en, _ar in C.STATUSES:
             counts[k] = 0
         for r in q("""SELECT COALESCE(s.status,'') t, COUNT(*) c FROM users u JOIN students s ON s.user_id=u.id
-                      GROUP BY 1"""):
+                      WHERE 1=1""" + (" AND EXISTS (SELECT 1 FROM enrollments e WHERE e.student_id=u.id AND e.year_id=?)" if yid else "") + " GROUP BY 1",
+                    ([yid] if yid else [])):
             counts[r["t"]] = counts.get(r["t"], 0) + r["c"]
             counts["all"] += r["c"]
 
         return render_template("admin/students.html",
-                               rows=student_rows(f["q"], f["level"], f["status"], f["ct"], f["mode"], f["stage"], f["course"], lstate),
-                               f=f, lstate=lstate, lvl_counts=level_state_counts(), counts=counts,
-                               levels=active_levels(), statuses=C.STATUSES)
+                               rows=student_rows(f["q"], f["level"], f["status"], f["ct"], f["mode"], f["stage"], f["course"], lstate, yid),
+                               f=f, lstate=lstate, lvl_counts=level_state_counts(yid), counts=counts,
+                               levels=active_levels(), statuses=C.STATUSES, year=year, years=years)
 
     @app.route("/admin/students/new", methods=["POST"])
     @need("admin")
@@ -2987,6 +3003,45 @@ def register(app):
             rows.append(d)
         return render_template("admin/years.html", years=rows)
 
+    @app.route("/admin/years/<int:yid>")
+    @need("owner")
+    def admin_year_report(yid):
+        """One year on its own: what came in, what went out, what was charged and what is still owed, month by month.
+        Money is counted in the year it was actually paid, so a payment that settles an old balance sits here."""
+        db = get_db()
+        yr = q("SELECT * FROM years WHERE id=?", (yid,), one=True, db=db)
+        if not yr:
+            abort(404)
+        paid = q("""SELECT COALESCE(SUM(amount),0) s, COUNT(*) c FROM payments
+                    WHERE year_id=? AND status='approved'""", (yid,), one=True, db=db)
+        back = q("""SELECT COALESCE(SUM(amount),0) s, COUNT(*) c FROM refunds
+                    WHERE year_id=? AND status='confirmed'""", (yid,), one=True, db=db)
+        out = q("""SELECT COALESCE(SUM(amount),0) s, COUNT(*) c FROM expenses WHERE year_id=?""", (yid,), one=True, db=db)
+        enr = q("""SELECT COUNT(*) c, COALESCE(SUM(MAX(0, price-COALESCE(discount,0)-COALESCE(credit,0))),0) charged
+                   FROM enrollments WHERE year_id=?""", (yid,), one=True, db=db)
+        coll = q("""SELECT COALESCE(SUM(p.amount),0) s FROM payments p JOIN enrollments e ON e.id=p.enrollment_id
+                    WHERE e.year_id=? AND p.status='approved'""", (yid,), one=True, db=db)
+        grp = {r["status"]: r["c"] for r in q("SELECT status, COUNT(*) c FROM groups WHERE year_id=? GROUP BY status",
+                                              (yid,), db=db)}
+        studs = q("""SELECT COUNT(DISTINCT student_id) c FROM enrollments WHERE year_id=?""", (yid,), one=True, db=db)["c"]
+        booked = q("SELECT COUNT(*) c FROM bookings WHERE year_id=?", (yid,), one=True, db=db)["c"]
+        months = []
+        for mth in range(1, 13):
+            key = "%s-%02d" % (yr["starts_on"][:4], mth)
+            row = dict(month=key)
+            row["paid"] = q("""SELECT COALESCE(SUM(amount),0) s FROM payments
+                               WHERE year_id=? AND status='approved' AND substr(paid_at,1,7)=?""", (yid, key), one=True, db=db)["s"]
+            row["back"] = q("""SELECT COALESCE(SUM(amount),0) s FROM refunds
+                               WHERE year_id=? AND status='confirmed' AND substr(date,1,7)=?""", (yid, key), one=True, db=db)["s"]
+            row["out"] = q("""SELECT COALESCE(SUM(amount),0) s FROM expenses
+                              WHERE year_id=? AND substr(date,1,7)=?""", (yid, key), one=True, db=db)["s"]
+            months.append(row)
+        fig = dict(paid=paid["s"], paid_n=paid["c"], back=back["s"], back_n=back["c"], out=out["s"], out_n=out["c"],
+                   charged=enr["charged"], enr_n=enr["c"], collected=coll["s"], remain=enr["charged"] - coll["s"],
+                   students=studs, booked=booked, groups=sum(grp.values()), grp=grp,
+                   net=paid["s"] - back["s"] - out["s"])
+        return render_template("admin/year_report.html", y=yr, f=fig, months=months)
+
     @app.route("/admin/results")
     @need("owner", "admin", "supervisor", "management", "ops", "teacher")
     def admin_results():
@@ -4042,7 +4097,8 @@ def register(app):
     from . import export
     export.register_export(app, SimpleNamespace(need=need))
     from . import finance
-    finance.register_finance(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean))
+    finance.register_finance(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean,
+                                                   chosen_year=chosen_year))
     from . import sales as _sales
     from . import audit as _audit
     from . import prices as _prices

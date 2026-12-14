@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><h1>{{ _("The year's report") }} · <span class="en">{{ y.name }}</span></h1>
+<a class="btn" href="{{ url_for('admin_years') }}">{{ _('Back to the years') }}</a></div>
+<p class="muted">{{ _('From') }} <span class="en">{{ y.starts_on }}</span> {{ _('to') }} <span class="en">{{ y.ends_on }}</span>
+{% if y.status=='open' %} · <span class="badge b-active">{{ _('Open') }}</span>{% else %} · <span class="badge">{{ _('Closed') }}</span>{% endif %}</p>
+<p class="muted small">{{ _('Every figure counts in the year it was actually paid, so a payment that settles an old balance sits here.') }}</p>
+<div class="cards">
+<div class="card"><h3>{{ _('Money in') }}</h3><div class="big">{{ money(f.paid) }} EGP</div><div class="muted small">{{ f.paid_n }} {{ _('Approved payments') }}</div></div>
+<div class="card"><h3>{{ _('Refunds') }}</h3><div class="big">{{ money(f.back) }} EGP</div><div class="muted small">{{ f.back_n }}</div></div>
+<div class="card"><h3>{{ _('Expenses') }}</h3><div class="big">{{ money(f.out) }} EGP</div><div class="muted small">{{ f.out_n }}</div></div>
+<div class="card"><h3>{{ _('Net') }}</h3><div class="big">{{ money(f.net) }} EGP</div><div class="muted small">{{ _('Money in') }} − {{ _('Refunds') }} − {{ _('Expenses') }}</div></div>
+</div>
+<div class="card"><div class="tablewrap"><table class="xls"><thead><tr>
+<th>{{ _('Registrations') }}</th><th>{{ _('Charged') }}</th><th>{{ _('Collected') }}</th><th>{{ _('Still owed') }}</th>
+<th>{{ _('Groups') }}</th><th>{{ _('Students') }}</th><th>{{ _('Bookings') }}</th></tr></thead><tbody><tr>
+<td>{{ f.enr_n|arn }}</td><td>{{ money(f.charged) }}</td><td>{{ money(f.collected) }}</td><td>{% if f.remain < 0 %}{{ money(-f.remain) }} <span class="muted small">{{ _('More than charged') }}</span>{% else %}{{ money(f.remain) }}{% endif %}</td>
+<td>{{ f.groups|arn }}<div class="muted small">{% for k, n in f.grp.items() %}{{ _(k|capitalize) }} {{ n }}{% if not loop.last %} · {% endif %}{% endfor %}</div></td>
+<td>{{ f.students|arn }}</td><td>{{ f.booked|arn }}</td></tr></tbody></table></div></div>
+<div class="card"><div class="tablewrap"><table class="xls"><thead><tr>
+<th>{{ _('Month') }}</th><th>{{ _('Money in') }}</th><th>{{ _('Refunds') }}</th><th>{{ _('Expenses') }}</th><th>{{ _('Net') }}</th></tr></thead><tbody>
+{% for m in months %}<tr><td class="en">{{ m.month }}</td><td>{{ money(m.paid) }}</td><td>{{ money(m.back) }}</td><td>{{ money(m.out) }}</td><td>{{ money(m.paid - m.back - m.out) }}</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

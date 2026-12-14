@@ -2080,6 +2080,18 @@ Write a date for every installment. ||| اكتب تاريخ لكل قسط.
 An installment cannot be a minus number. ||| القسط ما ينفعش يكون بالسالب.
 The down payment cannot be more than what he pays. ||| الدفعة المقدمة ما ينفعش تكون أكتر من اللي بيدفعه.
 The down payment and the installments have to add up to what he pays (%(net)s). They add up to %(got)s now. ||| الدفعة المقدمة والأقساط لازم يساووا اللي بيدفعه (%(net)s). مجموعهم دلوقتي %(got)s.
+The year's report ||| تقرير السنة
+Back to the years ||| رجوع للسنوات
+Money in ||| الداخل
+Money out ||| الخارج
+Charged ||| المستحق
+Still owed ||| لسه عليه
+Registrations ||| التسجيلات
+Bookings ||| الحجوزات
+Approved payments ||| مدفوعات معتمدة
+What came in, what went out, what was charged and what is still owed, month by month. ||| اللي دخل، واللي خرج، واللي اتستحق، واللي لسه عليه، شهر بشهر.
+Every figure counts in the year it was actually paid, so a payment that settles an old balance sits here. ||| كل رقم بيتحسب في السنة اللي اتدفع فيها فعلاً، فالدفعة اللي بتسدد رصيد قديم بتتحسب هنا.
+More than charged ||| أكتر من المستحق
 """
 
 AR = {}

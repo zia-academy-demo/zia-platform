@@ -2,7 +2,8 @@
 <div class="page-h"><h1>{{ _('Expenses') }}</h1><button class="btn primary" data-open="newe">＋ {{ _('Record an expense') }}</button></div>
 <div class="card"><div class="row gap wrap" style="align-items:center">
 <h3 style="margin:0">{{ _('The period') }}</h3><span class="grow"></span>
-{{ m.rangebar('finance_expenses', rng, a, b) }}</div>
+{{ m.rangebar('finance_expenses', rng, a, b) }}
+{% if years|length > 1 %}<form method="get" class="row gap" style="align-items:center;margin:0"><select name="year" data-autosubmit>{% for y in years %}<option value="{{ y.id }}" {{ 'selected' if year and y.id==year.id }}>{{ y.name }}</option>{% endfor %}</select></form>{% endif %}</div>
 <p class="muted small" style="margin:6px 0 0">{{ _('From') }} {{ a }} {{ _('to') }} {{ b }} · {{ _('every figure and table below follows this range') }}</p></div>
 <div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Date') }}</th><th>{{ _('Type') }}</th><th>{{ _('Description') }}</th><th>{{ _('Vendor') }}</th><th>{{ _('Method') }}</th><th>{{ _('Receipt') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Recorded by') }}</th><th></th></tr></thead><tbody>
 {% for r in rows %}<tr><td>{{ r.date|d }}</td><td>{{ r.category }}</td><td>{{ r.description }}{% if r.note %}<div class="muted small">{{ r.note }}</div>{% endif %}</td><td>{{ r.vendor }}</td><td>{{ method_ar(r.method) }}</td><td class="en">{{ r.receipt_no or '—' }}</td><td>{{ money(r.amount) }}</td><td>{{ who(r.recorded_by) }}</td>

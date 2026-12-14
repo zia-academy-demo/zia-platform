@@ -195,6 +195,7 @@ def register_finance(app, ns):
     flash_ = ns.flash_
     to_int = ns.to_int
     clean = ns.clean
+    chosen_year = ns.chosen_year
 
     def period_arg():
         """The period the finance screens read over: this month by default, a preset, or two dates picked by hand.
@@ -349,11 +350,24 @@ def register_finance(app, ns):
                 flash_("اتشال.")
             return redirect(url_for("finance_expenses"))
         a, b, bn, rng = period_arg()
-        rows = q("""SELECT e.*, u.name byname FROM expenses e LEFT JOIN users u ON u.id=e.recorded_by
-                    WHERE e.date>=? AND e.date<? ORDER BY e.date DESC, e.id DESC""", (a, bn), db=db)
+        year, years = chosen_year()
+        if year and request.args.get("year") and not (request.args.get("range") or request.args.get("from") or request.args.get("to")):
+            # picking a year from the list reads that whole year, not the month that happened to be open before
+            a, b = year["starts_on"], year["ends_on"]
+            bn = (date.fromisoformat(b) + timedelta(days=1)).isoformat()
+            rng = ""
+        sql = """SELECT e.*, u.name byname FROM expenses e LEFT JOIN users u ON u.id=e.recorded_by
+                 WHERE e.date>=? AND e.date<?"""
+        args = [a, bn]
+        if year:
+            # the year the expense belongs to; it is stamped when the expense is written, so an old bill entered
+            # late stays in the year it was paid from
+            sql += " AND e.year_id=?"
+            args.append(year["id"])
+        rows = q(sql + " ORDER BY e.date DESC, e.id DESC", tuple(args), db=db)
         total = sum(r["amount"] for r in rows)
         return render_template("finance/expenses.html", rows=rows, a=a, b=b, rng=rng, total=total, cats=CATEGORIES,
-                               methods=EXPENSE_METHODS, today=S.today().isoformat())
+                               methods=EXPENSE_METHODS, today=S.today().isoformat(), year=year, years=years)
 
     @app.route("/finance/payments", methods=["GET", "POST"])
     @need()
