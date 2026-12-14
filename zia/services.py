@@ -70,8 +70,8 @@ def check_days(days):
         raise ValueError("Choose a day of the week.")
     if not out:
         raise ValueError("Choose at least one day a week.")
-    if len(out) > C.DAYS_MAX:
-        raise ValueError("A group meets one or two days a week.")
+    if len(out) > 7:
+        raise ValueError("A week has seven days.")
     return out
 
 
@@ -85,7 +85,7 @@ def next_dates(start, weekdays, count):
 
 
 def create_group(db, name, level_id, teacher_id, mode, days, start_time, end_time, capacity, start_date,
-                 min_students=4, location="", online_link="", course_type="general", fmt="group"):
+                 min_students=4, location="", online_link="", course_type="general", fmt="group", end_date=None):
     if course_type not in C.CT_KEYS:
         raise ValueError("Choose a course type.")
     if mode not in C.MODES:
@@ -107,14 +107,26 @@ def create_group(db, name, level_id, teacher_id, mode, days, start_time, end_tim
                 VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
              (name, level_id, teacher_id or None, mode, ",".join(map(str, days)), start_time, end_time, int(capacity),
               int(min_students), "forming", start_date, location, online_link, course_type, fmt), db=db)
-    make_sessions(db, gid, lvl["lectures"], sd, days, start_time, end_time)
+    make_sessions(db, gid, lvl["lectures"], sd, days, start_time, end_time, end_date=end_date)
     promote_waitlist(db, level_id)
     return gid
 
 
-def make_sessions(db, gid, count, sd, days, start_time, end_time):
-    """The last session of a level is the level exam."""
-    for i, d in enumerate(next_dates(sd, days, count), 1):
+def make_sessions(db, gid, count, sd, days, start_time, end_time, end_date=None):
+    """The last session of a level is the level exam. A date the employee picked for the last session wins: the
+    sessions before it keep the weekly rhythm, and the exam lands on his own date."""
+    dates = next_dates(sd, days, count)
+    if end_date and dates:
+        try:
+            ed = parse_date(end_date)
+        except ValueError:
+            ed = None
+        if ed and ed != dates[-1]:
+            prev = dates[-2] if count > 1 else sd
+            if ed <= prev:
+                raise ValueError("The last session date has to come after the session before it.")
+            dates = dates[:-1] + [ed]
+    for i, d in enumerate(dates, 1):
         ex("INSERT INTO sessions(group_id,number,date,start_time,end_time,kind) VALUES(?,?,?,?,?,?)",
            (gid, i, d.isoformat(), start_time, end_time, "exam" if i == count else "lecture"), db=db)
 

@@ -9,6 +9,7 @@
 <div class="stats"><div class="stat"><span>{{ _('Schedule') }}</span><b>{{ days_text(g_.days) }}</b><small><span class="en">{{ g_.start_time }}–{{ g_.end_time }}</span></small></div>
 <div class="stat"><span>{{ _('Seats') }}</span><b>{{ used }}/{{ g_.capacity }}</b><small>{{ _('Minimum to start') }}: {{ g_.min_students }}</small></div>
 <div class="stat"><span>{{ _('Attendance') }}</span><b>{{ (att|string+'%') if att is not none else '—' }}</b></div>
+<div class="stat"><span>{{ _('Last session date') }}</span><b class="en">{{ end_date|d if end_date else '—' }}</b><small>{{ _('First session date') }}: <span class="en">{{ g_.start_date|d if g_.start_date else '—' }}</span></small></div>
 <div class="stat"><span>{{ _('Where') }}</span><b>{{ _('Online') if g_.mode=='online' else _('Offline') }}</b><small>{{ g_.location or g_.online_link }}</small></div></div>
 <div class="card"><div class="page-h"><h3>{{ _('Members') }} ({{ members|length }})</h3>
 {% if can_manage and g_.status in ('forming','active') and cands %}<form method="post" action="{{ url_for('admin_group_action', gid=g_.id) }}" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="action" value="add"><select name="eid" data-picker data-required>{% for c in cands %}<option value="{{ c.eid }}">{{ c.name }}</option>{% endfor %}</select><button class="btn">{{ _('Add student') }}</button></form>{% endif %}</div>

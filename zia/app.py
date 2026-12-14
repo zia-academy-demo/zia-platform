@@ -368,7 +368,9 @@ def register(app):
             return g._unread
 
         def days_text(s):
-            return " + ".join(day(d) for d in S.parse_days(s))
+            # the week reads Saturday to Friday everywhere, whatever order the numbers were stored in
+            ds = sorted(S.parse_days(s), key=lambda d: C.DAY_ORDER.index(d) if d in C.DAY_ORDER else 9)
+            return " + ".join(day(d) for d in ds)
 
         page = request.endpoint or ""
         info = getattr(g, "page_meta", None) or seo.meta(page, lang)
@@ -1286,7 +1288,8 @@ def register(app):
             gid = S.create_group(get_db(), clean(f.get("name"), 80), to_int(f.get("level_id")), to_int(f.get("teacher_id")) or None,
                                  f.get("mode", "offline"), form_days(f), f.get("start_time", ""), f.get("end_time", ""),
                                  to_int(f.get("capacity"), 10), f.get("start_date", ""), to_int(f.get("min_students"), 4),
-                                 clean(f.get("location")), clean(f.get("online_link")), f.get("course_type", "general"), f.get("format", "group"))
+                                 clean(f.get("location")), clean(f.get("online_link")), f.get("course_type", "general"), f.get("format", "group"),
+                                 end_date=clean(f.get("end_date"), 10) or None)
             if not clean(f.get("name")):
                 raise ValueError("Group name is required.")
         except (ValueError, TypeError) as e:
@@ -3335,7 +3338,8 @@ def register(app):
         smat = q("SELECT * FROM session_material WHERE session_id=?", (cur["id"],), one=True) if cur else None
         qsess = q("SELECT * FROM sessions WHERE group_id=? ORDER BY number", (gr["id"],))
         qcount = q("SELECT COUNT(*) c FROM quiz_questions WHERE level_id=? AND session_number=?", (gr["level_id"], cur["number"]), one=True)["c"] if cur else 0
-        return render_template(template, g_=gr, sessions=sessions, cur=cur, members=mem, can_note=can_note, fmt_=_r3.fmt, zoom_ok=zoom.configured(db), smat=smat, qcount=qcount, qsess=qsess,
+        end_date = sessions[-1]["date"] if sessions else None
+        return render_template(template, g_=gr, sessions=sessions, cur=cur, members=mem, can_note=can_note, fmt_=_r3.fmt, zoom_ok=zoom.configured(db), smat=smat, qcount=qcount, qsess=qsess, end_date=end_date,
                                exam_ready=bool(exam and q("SELECT 1 FROM exam_questions WHERE exam_id=?", (exam["id"],), one=True)),
                                materials=q("SELECT * FROM materials WHERE group_id=? ORDER BY created_at DESC", (gr["id"],)),
                                cancels=S.group_cancellations(db, gr["id"]), makeups=S.group_makeups(db, gr["id"]), **extra)

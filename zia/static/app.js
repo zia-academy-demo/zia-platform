@@ -167,8 +167,6 @@ document.addEventListener('change', function (e) {
   });
   if (set) {
     set.addEventListener('change', function (e) {
-      var b = e.target;
-      if (b && b.name === 'days' && b.checked && picked().length > 2) b.checked = false;
       paint();
     });
     set.querySelectorAll('[data-preset]').forEach(function (btn) {
@@ -180,6 +178,51 @@ document.addEventListener('change', function (e) {
     });
   }
   paint();
+})();
+
+/* the last-session date: worked out from the first session and the days picked, and free to change by hand */
+(function () {
+  var form = document.querySelector('form[data-group-new]');
+  if (!form) return;
+  var start = form.querySelector('input[name=start_date]'),
+      end = form.querySelector('input[name=end_date]'),
+      lvl = form.querySelector('select[name=level_id]'),
+      set = form.querySelector('[data-dayset]');
+  if (!start || !end || !set) return;
+  var manual = false;
+  function pickedDays() {
+    return Array.prototype.slice.call(set.querySelectorAll('input[name=days]'))
+      .filter(function (b) { return b.checked; }).map(function (b) { return +b.value; });
+  }
+  function lectures() {
+    var o = lvl && lvl.options[lvl.selectedIndex];
+    var n = o ? +(o.getAttribute('data-lectures') || 0) : 0;
+    return n > 0 ? n : 10;
+  }
+  function compute() {
+    var ds = pickedDays(), n = lectures(), s = start.value;
+    if (!s || !ds.length) return '';
+    var d = new Date(s + 'T00:00:00'), done = 0, guard = 0;
+    if (isNaN(d.getTime())) return '';
+    while (done < n && guard < 4000) {
+      if (ds.indexOf((d.getDay() + 6) % 7) >= 0) done++;
+      if (done < n) d.setDate(d.getDate() + 1);
+      guard++;
+    }
+    function two(v) { return ('0' + v).slice(-2); }
+    return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
+  }
+  function refresh() { if (!manual) end.value = compute(); }
+  form.addEventListener('change', function (e) {
+    if (e.target === end) { manual = !!end.value; return; }
+    if (e.target === start || e.target === lvl || (e.target.name === 'days')) refresh();
+  });
+  form.addEventListener('click', function (e) {
+    if (e.target.closest('[data-preset]') || e.target.closest('[data-datepicker]')) setTimeout(refresh, 0);
+  });
+  var again = form.querySelector('[data-recompute-end]');
+  if (again) again.addEventListener('click', function () { manual = false; end.value = compute(); });
+  refresh();
 })();
 
 /* free story library: level tabs, word popovers, recorded audio, story quiz */

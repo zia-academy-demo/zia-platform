@@ -27,7 +27,9 @@ MODES = ("online", "offline")
 # A group meets one or two days a week, any weekday (Monday=0 ... Sunday=6).
 # These pairs are only one-click presets for the three usual schedules.
 DAY_PAIRS = [(5, 1), (6, 2), (0, 3)]  # Sat+Tue, Sun+Wed, Mon+Thu
-DAYS_MAX = 2
+# the order a week is shown in everywhere: Saturday first, Friday last (Python weekday numbers, Monday=0)
+DAY_ORDER = [5, 6, 0, 1, 2, 3, 4]
+DAYS_MAX = 7
 
 # Offer prices (EGP). Stored in settings so the owners can edit them.
 DEFAULT_SETTINGS = {
