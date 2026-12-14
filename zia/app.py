@@ -496,7 +496,7 @@ def register(app):
     LEVEL_CACHE = {}
 
     def prices():
-        d = {k: get_setting(k) for k in C.DEFAULT_SETTINGS if k.startswith(("price", "offer", "contact"))}
+        d = {k: get_setting(k) for k in C.DEFAULT_SETTINGS if k.startswith(("price", "offer", "contact", "show_prices"))}
         d["offer_days"] = None
         if d.get("offer_ends"):
             try:
@@ -2819,6 +2819,7 @@ def register(app):
         keys = ["price_group_1", "price_group_1_was", "price_group_2", "price_group_2_was", "price_group_3", "price_group_3_was",
                 "price_private", "price_private_was", "offer_ends", "contact_phone"]
         if request.method == "POST":
+            set_setting("show_prices", "1" if request.form.get("show_prices") == "1" else "0")
             for k in keys:
                 v = clean(request.form.get(k), 40)
                 if k.startswith("price") and v and not v.isdigit():
@@ -2844,7 +2845,8 @@ def register(app):
             commit()
             flash_(tr(g.lang, "Saved."))
             return redirect(url_for("admin_offers"))
-        return render_template("admin/offers.html", v={k: get_setting(k) for k in keys}, **PR.book_data(get_db()))
+        return render_template("admin/offers.html", v={k: get_setting(k) for k in keys},
+                               show_prices=get_setting("show_prices", "0") == "1", **PR.book_data(get_db()))
 
     @app.route("/admin/exams")
     @need("owner")

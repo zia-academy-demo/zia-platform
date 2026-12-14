@@ -35,6 +35,18 @@
 <div class="levels-in" id="levels"><h4>{{ _('One clear roadmap') }}</h4>
 <div class="stages">{% for st in stages if st.rows %}<div class="stg"><b>{{ st.name }}</b><div class="subs">{% for l in st.rows if l.active %}<span>{{ l.name_en.replace(st.name ~ ' ', '') if st.rows|length > 1 else l.name_en }}</span>{% endfor %}</div></div>{% endfor %}</div></div>{% endif %}</article>{% endfor %}</div></div></section>
 
+{% set pr = prices() %}{% if pr.show_prices == '1' %}
+<section class="sec tint" id="prices"><div class="wrap"><h2>{{ _('Prices') }}</h2>
+<p class="sub">{{ _('One price for each package. Everything you see is what you pay, with no extra fees.') }}</p>
+<div class="price-grid">
+{% for key, lab in [('price_group_1',_('Group, 1 level')),('price_group_2',_('Group, 2 levels')),('price_group_3',_('Group, 3 levels')),('price_private',_('Private'))] %}{% if pr[key] %}
+<div class="price"><h3>{{ lab }}</h3>
+<div class="was">{{ pr[key ~ '_was'] ~ ' ' ~ _('EGP') if pr[key ~ '_was'] else '' }}</div>
+<div class="now">{{ pr[key] }} <small>{{ _('EGP') }}</small></div></div>{% endif %}{% endfor %}
+</div>
+{% if pr.offer_days is not none and pr.offer_days >= 0 %}<p class="sub" style="margin-top:18px">{{ _('The offer ends on') }} <b class="en">{{ pr.offer_ends }}</b></p>{% endif %}
+</div></section>
+{% endif %}
 <section class="sec dark" id="why"><div class="wrap"><h2>{{ L.why.title }}</h2><p class="sub">{{ L.why.subtitle }}</p>
 <div class="fgrid">{% for w in L.why['items'] %}<div class="fc"><h3>{{ w.title }}</h3><p>{{ w.body }}</p></div>{% endfor %}</div></div></section>
 

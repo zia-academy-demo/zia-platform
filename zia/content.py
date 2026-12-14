@@ -38,6 +38,7 @@ DEFAULT_SETTINGS = {
     "price_group_3": "2100", "price_group_3_was": "3300",
     "price_private": "3500", "price_private_was": "4500",
     "offer_ends": "",
+    "show_prices": "0",          # the owner's switch: 1 shows the prices on the public home page, 0 hides them
     "contact_phone": "01558082392",
     "zoom_account_id": "", "zoom_client_id": "", "zoom_client_secret": "",
     "whatsapp_enabled": "0", "whatsapp_token": "", "whatsapp_phone_id": "",

@@ -746,6 +746,10 @@ The sound of this question ||| صوت السؤال ده
 Without audio ||| من غير صوت
 Attach it to every question ||| اربطه بكل الأسئلة
 The file is on every question. Change the ones that need another sound. ||| الملف اتربط بكل الأسئلة. غيّر اللي محتاج صوت تاني.
+Show the prices on the home page ||| أظهر الأسعار في الصفحة الرئيسية
+On: the prices show on the public home page. Off: they are hidden from it completely. ||| لما تكون شغالة: الأسعار تظهر في الصفحة الرئيسية للناس. لما تكون مقفولة: تختفي منها خالص.
+The offer ends on ||| العرض لحد يوم
+One price for each package. Everything you see is what you pay, with no extra fees. ||| سعر واحد لكل باقة، واللي بتشوفه هو اللي بتدفعه بالظبط من غير أي رسوم زيادة.
 On the question ||| على السؤال
 Not on any question yet ||| مش مربوط بسؤال
 The audio: %(n)s files kept. Each one went to its own question in the order you uploaded them: the first file on the first question, the second on the second, and so on. Check the order on the review page and change any of them there. ||| الصوت: %(n)s ملفات اتحفظوا. كل ملف راح على سؤاله بالترتيب اللي رفعته بيه: الأول على السؤال الأول، والتاني على التاني، وهكذا. راجع الترتيب في صفحة المراجعة وغيّر أي واحد منهم من هناك.
