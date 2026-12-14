@@ -1,10 +1,14 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><div><h1>{{ _('Team') }}</h1><div class="muted">{{ _('Instructors') if kind == 'teacher' else _('Admins') }} · <span>{{ month|mo }}</span></div></div>
 <div class="row gap">{% if me.role in ('owner', 'admin', 'management') %}<a class="btn" href="{{ url_for('team_home', team='admin' if kind == 'teacher' else 'teacher') }}">{{ _('The other team') }}</a>{% endif %}<a class="btn" href="{{ url_for('team_permissions', team=kind) }}">{{ _('Permissions') }}</a></div></div>
-<form method="get" class="row gap" style="margin:0 0 10px"><input type="hidden" name="team" value="{{ kind }}"><label class="small">{{ _('Month') }} <input type="month" name="month" data-dt-show="mo" value="{{ month }}" onchange="this.form.submit()"></label></form>
+<div class="card"><div class="row gap wrap" style="align-items:center">
+<h3 style="margin:0">{{ _('The period') }}</h3><span class="grow"></span>
+{{ m.rangebar('team_home', rng, a, b) }}
+<form method="get" class="row gap" style="margin:0"><input type="hidden" name="team" value="{{ kind }}"><label class="small">{{ _('Month') }} <input type="month" name="month" data-dt-show="mo" value="{{ month }}" onchange="this.form.submit()"></label></form></div>
+<p class="muted small" style="margin:6px 0 0">{{ _('From') }} {{ a }} {{ _('to') }} {{ b }} · {{ _('the actions, the clients, the bookings and the follow-ups follow this range; the evaluation stays monthly') }}</p></div>
 <div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th>
 {% if kind == 'teacher' %}<th>{{ _('Groups') }}</th><th>{{ _('Lectures') }}</th><th>{{ _('Attendance') }}</th><th>{{ _('Rating') }}</th><th>{{ _('Late') }}</th><th>{{ _('Materials') }}</th>
-{% else %}<th>{{ _('Registrations') }}</th><th>{{ _('Actions') }}</th><th>{{ _('Last action') }}</th>{% endif %}
+{% else %}<th>{{ _('Role') }}</th><th>{{ _('Actions') }}</th><th>{{ _('Clients who came to him') }}</th><th>{{ _('Bookings') }}</th><th>{{ _('Follow-ups') }}</th><th>{{ _('Last action') }}</th><th></th>{% endif %}
 <th>{{ _('Commitment') }}</th><th>{{ _('Evaluation') }}</th></tr></thead><tbody>
 {% for r in rows %}<tr>
 <td><a href="{{ url_for('team_person', uid=r.id) }}">{{ r.name }}</a>{% if not r.active %} <span class="badge">{{ _('Inactive') }}</span>{% endif %}</td>
@@ -13,7 +17,13 @@
 <td>{{ (r.f.stars|string + ' ★') if r.f.stars else '—' }}{% if r.f.ratings %} <small class="muted">({{ r.f.ratings }})</small>{% endif %}</td>
 <td>{{ r.f.late }}</td><td>{{ r.f.materials }}</td>
 {% else %}
-<td>{{ r.f.enrollments }}</td><td>{{ r.f.act.actions }}</td><td class="small muted">{{ r.f.act.last_action or '—' }}</td>
+<td>{{ _(role_name(r.role)) }}{% if r.job %} · {{ _(r.job|capitalize) }}{% endif %}</td>
+<td>{{ r.f.actions }}</td><td>{{ r.f.clients }}</td>
+<td>{{ r.f.bookings }}{% if r.f.booked_amount %}<div class="muted small">{{ money(r.f.booked_amount) }}</div>{% endif %}</td>
+<td>{{ r.f.followups }}{% if r.f.followups_open %} <span class="badge b-pending">{{ r.f.followups_open }} {{ _('Open') }}</span>{% endif %}</td>
+<td class="small muted">{{ r.f.act.last_action or '—' }}</td>
+<td><details><summary class="btn small">{{ _('His actions') }}</summary>
+<div style="min-width:260px;text-align:start;margin-top:6px">{% for x in r.f.recent %}<div class="small" style="border-bottom:1px solid var(--line);padding:4px 0"><b>{{ x.action }}</b>{% if x.detail %} · {{ x.detail }}{% endif %}<div class="muted">{{ x.at|dt }}</div></div>{% else %}<div class="muted small">{{ _('No actions in this range.') }}</div>{% endfor %}</div></details></td>
 {% endif %}
 <td>{{ r.f.commitment }}</td>
 <td><form method="post" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="uid" value="{{ r.id }}"><input name="score" type="number" min="0" max="20" value="{{ r.f.ev.score if r.f.ev else 0 }}" style="max-width:64px"><input name="note" value="{{ r.f.ev.note if r.f.ev else '' }}" placeholder="{{ _('Note') }}" maxlength="200" style="min-width:120px"><button class="btn small">{{ _('Save') }}</button></form></td>

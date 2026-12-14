@@ -4,6 +4,8 @@ Each seat sees the analytics of the people below it, writes their monthly evalua
 move a group from one instructor to another. Account changes stay with the owner: nothing here creates an account,
 changes a role or a password. Money stays exactly as each seat has it today: this module neither adds nor removes it.
 """
+from datetime import date, timedelta
+
 from flask import abort, g, redirect, render_template, request, url_for
 
 from . import hr
@@ -46,6 +48,33 @@ def register_team(app, ns):
         m = request.args.get("month", "")
         return m if len(m) == 7 and m[4] == "-" else this_month()
 
+    def range_arg():
+        """The window the team figures are read over: today, this month, this year, or two dates picked by hand.
+        The monthly evaluation stays monthly; this only changes the numbers the operations manager watches."""
+        today = S.today()
+        preset = request.args.get("range", "")
+        if preset == "today":
+            a = b = today
+        elif preset == "year":
+            a, b = today.replace(month=1, day=1), today
+        elif preset == "month":
+            a, b = today.replace(day=1), today
+        else:
+            a_s, b_s = clean(request.args.get("from"), 10), clean(request.args.get("to"), 10)
+            if a_s or b_s:
+                try:
+                    a = date.fromisoformat(a_s or b_s)
+                    b = date.fromisoformat(b_s or a_s)
+                except ValueError:
+                    a, b = today.replace(day=1), today
+                preset = "custom"
+            else:
+                preset = "month"
+                a, b = today.replace(day=1), today
+        if b < a:
+            a, b = b, a
+        return a.isoformat(), b.isoformat(), (b + timedelta(days=1)).isoformat(), preset
+
     def kind_of(user, want=None):
         """The team this seat heads. The owners may open either team."""
         mine = HEAD_OF.get(user["role"])
@@ -60,7 +89,7 @@ def register_team(app, ns):
             return q("SELECT * FROM users WHERE role='teacher' ORDER BY active DESC, name", db=db)
         # the admins are his team by role. Anyone else the owner points at him (sales, the call center, a telesales
         # seat) sits under him through users.manager_id, so the team grows with the people he actually heads.
-        return q("""SELECT * FROM users WHERE role='admin' OR (job='admin' AND role NOT IN ('student','teacher'))
+        return q("""SELECT * FROM users WHERE role='admin' OR (job IN ('admin','sales','callcenter') AND role NOT IN ('student','teacher'))
                     OR manager_id IN (SELECT id FROM users WHERE role='ops')
                     ORDER BY active DESC, name""", db=db)
 
@@ -71,7 +100,7 @@ def register_team(app, ns):
             return True
         return HEAD_OF.get(user["role"]) == kind
 
-    def figures(db, person, kind, month):
+    def figures(db, person, kind, month, rng):
         out = dict(hr.stats(db, person["id"], month))
         out["act"] = hr.today_activity(db, person["id"], S.today().isoformat())
         out["ev"] = q("SELECT * FROM hr_evaluations WHERE user_id=? AND month=?", (person["id"], month), one=True, db=db)
@@ -87,7 +116,20 @@ def register_team(app, ns):
         else:
             out["enrollments"] = q("SELECT COUNT(*) c FROM enrollments WHERE created_by=? AND substr(created_at,1,7)=?",
                                    (person["id"], month), one=True, db=db)["c"]
-            out["actions"] = q("SELECT COUNT(*) c FROM audit WHERE user_id=? AND substr(at,1,7)=?", (person["id"], month), one=True, db=db)["c"]
+            a0, b1 = rng[0], rng[2]
+            out["actions"] = q("SELECT COUNT(*) c FROM audit WHERE user_id=? AND at>=? AND at<?",
+                               (person["id"], a0, b1), one=True, db=db)["c"]
+            # who came in through him: the clients he booked, and the money on those bookings
+            bk = q("""SELECT COUNT(*) n, COUNT(DISTINCT student_id) clients, COALESCE(SUM(amount),0) amount
+                      FROM bookings WHERE cs_agent=? AND booked_at>=? AND booked_at<?""",
+                   (person["id"], a0, b1), one=True, db=db)
+            out["bookings"], out["clients"], out["booked_amount"] = bk["n"] or 0, bk["clients"] or 0, bk["amount"] or 0
+            fu = q("""SELECT SUM(CASE WHEN status='open' THEN 1 ELSE 0 END) o, COUNT(*) n FROM followups
+                      WHERE (assigned_to=? OR created_by=?) AND substr(created_at,1,10)>=? AND substr(created_at,1,10)<=?""",
+                   (person["id"], person["id"], a0, rng[1]), one=True, db=db)
+            out["followups"], out["followups_open"] = fu["n"] or 0, fu["o"] or 0
+            out["recent"] = q("""SELECT action, detail, at FROM audit WHERE user_id=? AND at>=? AND at<?
+                                 ORDER BY at DESC, id DESC LIMIT 8""", (person["id"], a0, b1), db=db)
         return out
 
     @app.route("/team", methods=["GET", "POST"])
@@ -109,8 +151,10 @@ def register_team(app, ns):
             commit()
             flash_(tr(g.lang, "The evaluation is saved."))
             return redirect(url_for("team_home", team=kind, month=month))
-        rows = [dict(p, f=figures(db, p, kind, month)) for p in team(db, kind)]
-        return render_template("team/index.html", rows=rows, kind=kind, month=month,
+        a, b, bn, rng_name = range_arg()
+        rng = (a, b, bn)
+        rows = [dict(p, f=figures(db, p, kind, month, rng)) for p in team(db, kind)]
+        return render_template("team/index.html", rows=rows, kind=kind, month=month, a=a, b=b, rng=rng_name,
                                instructors=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name", db=db))
 
     @app.route("/team/<int:uid>")

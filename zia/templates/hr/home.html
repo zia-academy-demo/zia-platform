@@ -8,7 +8,7 @@
 <div class="stat"><span>{{ _('Best instructor') }}</span><b>{{ best.name if best else '—' }}</b><small>{{ best.st.total if best else '' }}</small></div></div>
 <div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Role') }}</th><th>{{ _('Pay') }}</th><th>{{ _('Lectures') }}</th><th>{{ _('Hours') }}</th><th>{{ _('Late') }}</th><th>{{ _('Material') }}</th><th>{{ _('Tasks') }}</th><th>{{ _('Commitment') }}</th><th>{{ _('Evaluation') }}</th><th>{{ _('Score') }}</th></tr></thead><tbody>
 {% for r in rows %}<tr><td><a href="{{ url_for('hr_person', uid=r.id, month=month) }}">{{ r.name }}</a></td>
-<td>{{ _(role_name(r.role)) }}{% if r.job=='admin' %} · {{ _('Admin') }}{% endif %}</td>
+<td>{{ _(role_name(r.role)) }}{% if r.job %} · {{ _(r.job|capitalize) }}{% endif %}</td>
 <td>{% if r.pay.kind=='monthly' %}{{ _('Monthly') }} {{ money(r.pay.amount) }}{% elif r.rate %}{{ money(r.rate) }} / {{ _('hour') }}{% else %}—{% endif %}</td>
 <td>{{ r.st.sessions }}{% if r.st.private %} + {{ r.st.private }}{% endif %}</td><td>{{ r.st.hours }}</td>
 <td>{{ r.st.late }}{% if r.st.late %} <small class="muted">{{ r.st.late_minutes }} {{ _('min') }}</small>{% endif %}</td>

@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% block body %}
 <p class="small"><a href="{{ url_for('hr_home', month=month) }}">← {{ _('The team') }}</a></p>
-<div class="page-h"><div><h1>{{ u.name }}</h1><div class="muted">{{ _(role_name(u.role)) }}{% if u.job %} · {{ _('Instructor') if u.job=='instructor' else _('Admin') }}{% endif %} · {{ u.email }}</div></div>
+<div class="page-h"><div><h1>{{ u.name }}</h1><div class="muted">{{ _(role_name(u.role)) }}{% if u.job %} · {{ _(u.job|capitalize) }}{% endif %} · {{ u.email }}</div></div>
 {% if posted %}<span class="badge">{{ _('Payroll posted') }} · {{ money(posted.amount) }}</span>{% endif %}</div>
 <div class="stats"><div class="stat"><span>{{ _('Lectures') }}</span><b>{{ st.sessions }}</b><small>{{ st.private }} {{ _('private') }}</small></div>
 <div class="stat"><span>{{ _('Hours') }}</span><b>{{ st.hours }}</b><small>{{ st.group_hours }} + {{ st.private_hours }}</small></div>
@@ -13,7 +13,7 @@
 <div class="grid2"><label>{{ _('How they are paid') }}<select name="pay_type"><option value="">{{ _('Not set') }}</option>{% for p in pay_types %}<option value="{{ p }}" {{ 'selected' if u.pay_type==p }}>{{ _('Hourly') if p=='hourly' else _('Monthly') }}</option>{% endfor %}</select></label>
 <label>{{ _('Rate') }}<input name="rate" type="number" value="{{ u.rate or 0 }}"></label></div>
 <p class="muted small">{{ _('Part-time is per hour and the hours are the session length: a group session is 2 hours, a private one 1.5. Full-time and admin carry a monthly salary.') }}</p>
-<div class="grid2"><label>{{ _('Job') }}<select name="job"><option value=""></option>{% for j in jobs %}<option value="{{ j }}" {{ 'selected' if u.job==j }}>{{ _('Instructor') if j=='instructor' else _('Admin') }}</option>{% endfor %}</select></label>
+<div class="grid2"><label>{{ _('Job') }}<select name="job"><option value=""></option>{% for j in jobs %}<option value="{{ j }}" {{ 'selected' if u.job==j }}>{{ _(j|capitalize) }}</option>{% endfor %}</select></label>
 <label>{{ _('Started on') }}<input type="date" name="start_date" value="{{ u.start_date or '' }}" data-dt-show="d"></label></div>
 <div class="grid2"><label>{{ _('Vodafone Cash') }}<input name="voda_cash" dir="ltr" value="{{ u.voda_cash or '' }}"></label><label>{{ _('InstaPay') }}<input name="instapay" dir="ltr" value="{{ u.instapay or '' }}"></label></div>
 <div class="grid2"><label>{{ _('Teaches up to') }}<input name="upto" value="{{ u.upto or '' }}"></label><label>{{ _('Date of birth') }}<input type="date" name="dob" value="{{ u.dob or '' }}" data-dt-show="d"></label></div>

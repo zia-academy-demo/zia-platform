@@ -2108,6 +2108,10 @@ Groups running ||| المجموعات الشغالة
 Next lecture ||| المحاضرة الجاية
 Days and time ||| الأيام والميعاد
 No group is running. ||| مفيش مجموعة شغالة.
+Clients who came to him ||| عملاء جم عن طريقه
+His actions ||| حركاته
+No actions in this range. ||| مفيش حركات في الفترة دي.
+the actions, the clients, the bookings and the follow-ups follow this range; the evaluation stays monthly ||| الحركات والعملاء والحجوزات والمتابعات بيتبعوا الفترة دي؛ التقييم بيفضل شهري
 """
 
 AR = {}

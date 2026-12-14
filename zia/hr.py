@@ -14,7 +14,7 @@ from .db import audit, ex, get_db, q
 GROUP_HOURS = 2.0
 PRIVATE_HOURS = 1.5
 PAY_TYPES = ("hourly", "monthly")
-JOBS = ("instructor", "admin")
+JOBS = ("instructor", "admin", "sales", "callcenter")
 STAFF_ROLES = ("admin", "management", "owner", "supervisor", "ops")
 OPS_ROLES = ("ops", "owner", "admin", "management")
 MONTHLY_CATEGORY = "مرتبات"
