@@ -482,6 +482,10 @@ document.addEventListener('change', function (e) {
   function init() {
     Array.prototype.forEach.call(document.querySelectorAll('input[data-dt-show]'), wire);
   }
+  // rows a script adds after load (an installment the desk writes) ask for a repaint through this
+  window.dtPaintAll = function () {
+    Array.prototype.forEach.call(document.querySelectorAll('input[data-dt-show]'), paint);
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
@@ -704,7 +708,7 @@ function sync(){var t=num(pr.value),d=num(dc.value);
 if(rs)rs.style.display=d>0?'':'none';
 if(nt){nt.style.display=t>0?'':'none';nt.querySelector('b').textContent=Math.max(0,t-d).toLocaleString('en-US');}
 var inst=!!py&&py.value==='installments';if(pt)pt.style.display=inst?'':'none';
-if(inst){resize();spread();summarise();}}
+if(inst){resize();spread();summarise();if(window.dtPaintAll)window.dtPaintAll();}}
 var lvS=f.querySelector('select[data-level-price]');
 function offerAmount(){var o=ch&&ch.options[ch.selectedIndex];var a=o?o.getAttribute('data-amount'):null;return a&&+a>0?+a:0;}
 if(lvS)lvS.addEventListener('change',function(){
@@ -713,9 +717,9 @@ if(lvS)lvS.addEventListener('change',function(){
   sync();});
 ch.addEventListener('change',function(){fill();});
 pr.addEventListener('input',sync);dc.addEventListener('input',sync);if(py)py.addEventListener('change',sync);
-if(partsEl)partsEl.addEventListener('input',function(){resize();spread();summarise();});
+if(partsEl)partsEl.addEventListener('input',function(){resize();spread();summarise();if(window.dtPaintAll)window.dtPaintAll();});
 if(downEl)downEl.addEventListener('input',function(){spread();summarise();});
-if(firstEl)firstEl.addEventListener('change',function(){trs().forEach(function(tr){tr.querySelector('input[name=inst_date]').removeAttribute('data-touched');});spread();summarise();});
+if(firstEl)firstEl.addEventListener('change',function(){trs().forEach(function(tr){tr.querySelector('input[name=inst_date]').removeAttribute('data-touched');});spread();summarise();if(window.dtPaintAll)window.dtPaintAll();});
 if(rowsEl)rowsEl.addEventListener('input',function(e){
   var el=e.target;if(!el||el.name==='parts')return;
   if(el.name==='inst_amount'||el.name==='inst_date')el.setAttribute('data-touched','1');
