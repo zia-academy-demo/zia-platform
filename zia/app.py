@@ -1544,14 +1544,18 @@ def register(app):
                          "total": draft.get("total_price", ""), "disc": draft.get("discount", "0") or "0",
                          "reason": draft.get("discount_reason", ""), "pay": draft.get("pay_mode", "cash") or "cash",
                          "parts": draft.get("parts", "1") or "1", "first_due": draft.get("first_due", ""),
-                         "cs": draft.get("cs_agent", ""), "booked_at": draft.get("booked_at", "")}
+                         "cs": draft.get("cs_agent", ""), "booked_at": draft.get("booked_at", ""),
+                         "down": draft.get("down_payment", "0") or "0",
+                         "inst": list(zip(draft.get("inst_date") or [], draft.get("inst_amount") or []))}
         elif request.args.get("booked"):
             book_form = {"offer": "", "level": "", "total": "", "disc": "0", "reason": "", "pay": "cash",
-                         "parts": "1", "first_due": "", "cs": "", "booked_at": S.today().isoformat()}
+                         "parts": "1", "first_due": "", "cs": "", "booked_at": S.today().isoformat(),
+                         "down": "0", "inst": []}
         else:
             book_form = {"offer": "", "level": u["level_id"], "total": prefill_price, "disc": 0, "reason": "",
                          "pay": "cash", "parts": "1", "first_due": "",
-                         "cs": u["cs_agent"] or "", "booked_at": u["booked_at"] or S.today().isoformat()}
+                         "cs": u["cs_agent"] or "", "booked_at": u["booked_at"] or S.today().isoformat(),
+                         "down": "0", "inst": []}
         prepare_record(sid)
         rec = record_for(sid, g.user["role"])
         att = S.placement_attempt_for(db, sid)
@@ -1707,9 +1711,12 @@ def register(app):
         elif a == "booking_save":
             # what he typed is kept in the session until the booking is saved, so a rejected save comes back filled
             def keep_draft():
-                session["book_draft"] = {k: (f.get(k) or "") for k in
-                                         ("book_choice", "level_id", "total_price", "discount", "discount_reason",
-                                          "pay_mode", "parts", "first_due", "cs_agent", "booked_at")}
+                d = {k: (f.get(k) or "") for k in
+                     ("book_choice", "level_id", "total_price", "discount", "discount_reason",
+                      "pay_mode", "parts", "first_due", "cs_agent", "booked_at", "down_payment")}
+                d["inst_date"] = f.getlist("inst_date")
+                d["inst_amount"] = f.getlist("inst_amount")
+                session["book_draft"] = d
             # One form for the whole booking: what he bought (a package from the price list, or a price the desk types),
             # the price it was sold at, how he pays, and who took it. It writes the same records the two old cards wrote:
             # the student's level and booking date, the enrollment, the plan with its installments, and the booking row.
@@ -1764,6 +1771,39 @@ def register(app):
             pay = f.get("pay_mode") or "cash"
             parts = max(1, min(5, to_int(f.get("parts"), 1))) if pay == "installments" else 1
             first_due = (clean(f.get("first_due"), 10) if pay == "installments" else "") or S.today().isoformat()
+            # money taken at the desk now, and the schedule he wrote himself: each row has its own date and amount,
+            # and the two together have to add up to what he pays
+            down = max(0, to_int(f.get("down_payment"), 0)) if pay == "installments" else 0
+            if down > actual:
+                keep_draft()
+                flash_(tr(g.lang, "The down payment cannot be more than what he pays."), "err")
+                return redirect(url_for("admin_student", sid=sid))
+            schedule = None
+            if pay == "installments":
+                rows_d = [clean(x, 10) for x in f.getlist("inst_date")]
+                rows_a = [to_int(x, 0) for x in f.getlist("inst_amount")]
+                if len(rows_d) != len(rows_a) or not rows_d:
+                    keep_draft()
+                    flash_(tr(g.lang, "Every installment needs its own date and its own amount."), "err")
+                    return redirect(url_for("admin_student", sid=sid))
+                for _d in rows_d:
+                    try:
+                        S.parse_date(_d)
+                    except ValueError:
+                        keep_draft()
+                        flash_(tr(g.lang, "Write a date for every installment."), "err")
+                        return redirect(url_for("admin_student", sid=sid))
+                if any(_a < 0 for _a in rows_a):
+                    keep_draft()
+                    flash_(tr(g.lang, "An installment cannot be a minus number."), "err")
+                    return redirect(url_for("admin_student", sid=sid))
+                if sum(rows_a) + down != actual:
+                    keep_draft()
+                    flash_(tr(g.lang, "The down payment and the installments have to add up to what he pays (%(net)s). They add up to %(got)s now.")
+                           % {"net": "{:,}".format(actual), "got": "{:,}".format(down + sum(rows_a))}, "err")
+                    return redirect(url_for("admin_student", sid=sid))
+                schedule = list(zip(rows_d, rows_a))
+                parts = len(schedule)
             cs = to_int(f.get("cs_agent"))
             when = clean(f.get("booked_at"), 20) or S.today().isoformat()  # an empty date means today, never blank
             try:
@@ -1794,7 +1834,12 @@ def register(app):
                           WHERE user_id=?""", (now_level, when, cs or None, sid))
                 # the plan is the authority on price, discount and installments; the account block recalculates from it
                 S.set_enrollment_plan(get_db(), eid, levels_n, price=total, discount=disc, parts=parts,
-                                      first_due=first_due, reason=reason, user=dict(g.user))
+                                      first_due=first_due, reason=reason, user=dict(g.user),
+                                      down=down, schedule=schedule)
+                if down:
+                    # the money he took now is a payment like any desk payment: it waits for review on the payments screen
+                    S.add_payment(get_db(), sid, eid, down, "cash", status="pending", user_id=g.user["id"],
+                                  paid_at=when, note=tr(g.lang, "Down payment"))
                 ex("""INSERT INTO bookings(student_id,enrollment_id,offer_id,offer_label,amount,levels,level_id,cs_agent,
                                          booked_at,level_sequence,repeat_levels,created_by)
                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",

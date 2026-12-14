@@ -495,11 +495,18 @@ def installments_map(db, eids, money=None):
     return out
 
 
-def plan_installments(db, eid, parts=1, first_due=None):
-    """Split what is still owed into equal installments, one every 30 days from the first due date."""
+def plan_installments(db, eid, parts=1, first_due=None, schedule=None, down=0):
+    """Split what is still owed into equal installments, one every 30 days from the first due date.
+    A schedule the desk wrote itself wins: each row carries its own date and amount, and the down payment is money
+    taken at the desk, so it is never one of the rows."""
     m = enrollment_money(db, eid)
     ex("DELETE FROM installments WHERE enrollment_id=?", (eid,), db=db)
-    total = m["net"]
+    if schedule:
+        for i, (due, amount) in enumerate(schedule, 1):
+            ex("INSERT INTO installments(enrollment_id,position,due_date,amount) VALUES(?,?,?,?)",
+               (eid, i, due, int(amount or 0)), db=db)
+        return installments_for(db, eid)
+    total = max(0, m["net"] - (down or 0))
     if total <= 0:
         return []
     parts = max(1, min(5, int(parts or 1)))
@@ -516,7 +523,7 @@ APPROVERS = ("owner", "management")
 
 
 def set_enrollment_plan(db, eid, levels_n=1, price=None, discount=0, parts=1, first_due=None,
-                        reason="", user=None):
+                        reason="", user=None, down=0, schedule=None):
     """A discount needs a reason, and only the owner or management approves it. Anyone else's discount waits."""
     e = q("SELECT * FROM enrollments WHERE id=?", (eid,), one=True, db=db)
     if not e:
@@ -538,7 +545,7 @@ def set_enrollment_plan(db, eid, levels_n=1, price=None, discount=0, parts=1, fi
     if disc:
         audit((user or {}).get("id") if isinstance(user, dict) else None, "discount_set",
               "%s %s %s %s" % (eid, disc, "approved" if approver else "waiting", (reason or "").strip()), db=db)
-    return plan_installments(db, eid, parts, first_due)
+    return plan_installments(db, eid, parts, first_due, schedule=schedule, down=down)
 
 
 def approve_discount(db, eid, user_id):

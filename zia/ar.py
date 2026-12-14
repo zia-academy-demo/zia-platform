@@ -1976,6 +1976,15 @@ Pick any days from one to seven. The buttons above fill in the usual pairs. ||| 
 A week has seven days. ||| الأسبوع سبع أيام.
 The last session date has to come after the session before it. ||| تاريخ آخر محاضرة لازم يكون بعد المحاضرة اللي قبلها.
 Pick the level ||| اختار المستوى
+Down payment ||| دفعة مقدمة
+It adds up. ||| المجموع مطابق.
+It does not add up: %s is missing. ||| المجموع مش مطابق، ناقص %s.
+Down payment %d + installments %i = %t of %n ||| المقدمة %d + الأقساط %i = %t من %n
+Every installment needs its own date and its own amount. ||| كل قسط محتاج تاريخه ومبلغه.
+Write a date for every installment. ||| اكتب تاريخ لكل قسط.
+An installment cannot be a minus number. ||| القسط ما ينفعش يكون بالسالب.
+The down payment cannot be more than what he pays. ||| الدفعة المقدمة ما ينفعش تكون أكتر من اللي بيدفعه.
+The down payment and the installments have to add up to what he pays (%(net)s). They add up to %(got)s now. ||| الدفعة المقدمة والأقساط لازم يساووا اللي بيدفعه (%(net)s). مجموعهم دلوقتي %(got)s.
 """
 
 AR = {}

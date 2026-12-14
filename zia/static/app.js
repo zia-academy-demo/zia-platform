@@ -654,28 +654,73 @@ document.querySelectorAll('form.filters, form[data-live-filter]').forEach(functi
   });
 });
 
-/* the booking card: an offer fills the price, the reason only shows with a discount, installments only when chosen */
+/* the booking card: an offer fills the price, the reason only shows with a discount, and the installments are rows
+   the desk writes itself: a down payment taken now, then a date and an amount for every installment */
 (function(){var f=document.querySelector('[data-booking-form]');if(!f)return;
 var ch=f.querySelector('[data-book-choice]'),pr=f.querySelector('input[data-price]'),dc=f.querySelector('[data-discount]'),
 rs=f.querySelector('[data-reason]'),nt=f.querySelector('[data-net]'),py=f.querySelector('[data-pay]'),
-pt=f.querySelector('[data-parts-wrap]'),fd=f.querySelector('[data-first-wrap]');
+pt=f.querySelector('[data-parts-wrap]'),partsEl=f.querySelector('[data-parts]'),downEl=f.querySelector('[data-down]'),
+firstEl=f.querySelector('[data-first-due]'),rowsEl=f.querySelector('[data-inst-rows]'),sumEl=f.querySelector('[data-inst-sum]');
+var SUM_OK=f.getAttribute('data-sum-ok')||'',SUM_BAD=f.getAttribute('data-sum-bad')||'';
+function num(v){return parseInt(v||'0',10)||0;}
 function fill(){var o=ch.options[ch.selectedIndex],a=o?o.getAttribute('data-amount'):null;if(a&&+a>0)pr.value=a;sync();}
-function sync(){var t=parseInt(pr.value||'0',10)||0,d=parseInt(dc.value||'0',10)||0;
+function netNow(){return Math.max(0,num(pr.value)-num(dc.value));}
+function downNow(){return Math.max(0,num(downEl&&downEl.value));}
+function fmt(v){return (v||0).toLocaleString('en-US');}
+function two(v){return ('0'+v).slice(-2);}
+function isoPlus(base,days){var d=new Date((base||'')+'T00:00:00');if(isNaN(d.getTime()))d=new Date();d.setDate(d.getDate()+days);
+return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());}
+function trs(){return rowsEl?Array.prototype.slice.call(rowsEl.querySelectorAll('tr')):[];}
+function mkRow(i){return '<tr><td>'+(i+1)+'</td><td><input type="date" name="inst_date" data-dt-show="d"></td><td><input type="number" name="inst_amount" min="0" step="1"></td></tr>';}
+function count(){return Math.max(1,Math.min(5,num(partsEl&&partsEl.value)||1));}
+function resize(){if(!rowsEl)return;var n=count(),cur=trs();
+  for(var i=cur.length;i<n;i++)rowsEl.insertAdjacentHTML('beforeend',mkRow(i));
+  while(trs().length>n)rowsEl.removeChild(rowsEl.lastElementChild);
+  trs().forEach(function(tr,i){tr.firstElementChild.textContent=i+1;});}
+function spread(){
+  if(!rowsEl)return;var list=trs();if(!list.length)return;
+  var target=Math.max(0,netNow()-downNow()),mine=0;
+  list.forEach(function(tr){var am=tr.querySelector('input[name=inst_amount]');
+    if(am&&am.hasAttribute('data-touched'))mine+=num(am.value);});
+  var open=list.filter(function(tr){var am=tr.querySelector('input[name=inst_amount]');return am&&!am.hasAttribute('data-touched');});
+  if(!open.length)return;
+  var left=Math.max(0,target-mine),share=Math.floor(left/open.length),done=0;
+  list.forEach(function(tr,i){
+    var dt=tr.querySelector('input[name=inst_date]'),am=tr.querySelector('input[name=inst_amount]');
+    if(dt&&!dt.hasAttribute('data-touched'))dt.value=isoPlus(firstEl&&firstEl.value,30*i);
+    if(am&&!am.hasAttribute('data-touched')){done++;am.value=(done===open.length)?(left-share*(open.length-1)):share;}
+  });}
+function summarise(){
+  if(!sumEl)return;
+  var list=trs(),sum=0;
+  list.forEach(function(tr){var a=tr.querySelector('input[name=inst_amount]');sum+=num(a&&a.value);});
+  var down=downNow(),net=netNow(),all=sum+down;
+  if(!list.length){sumEl.textContent='';return;}
+  var head=f.getAttribute('data-label-sum')||'';
+  if(all===net){sumEl.textContent=head.replace('%d',fmt(down)).replace('%i',fmt(sum)).replace('%t',fmt(all)).replace('%n',fmt(net))+' · '+SUM_OK;}
+  else{sumEl.textContent=head.replace('%d',fmt(down)).replace('%i',fmt(sum)).replace('%t',fmt(all)).replace('%n',fmt(net))+' · '+SUM_BAD.replace('%s',fmt(Math.abs(net-all)));}
+  sumEl.style.color=(all===net)?'':'var(--danger)';}
+function sync(){var t=num(pr.value),d=num(dc.value);
 if(rs)rs.style.display=d>0?'':'none';
 if(nt){nt.style.display=t>0?'':'none';nt.querySelector('b').textContent=Math.max(0,t-d).toLocaleString('en-US');}
-var inst=!!py&&py.value==='installments';if(pt)pt.style.display=inst?'':'none';if(fd)fd.style.display=inst?'':'none';}
+var inst=!!py&&py.value==='installments';if(pt)pt.style.display=inst?'':'none';
+if(inst){resize();spread();summarise();}}
 var lvS=f.querySelector('select[data-level-price]');
 function offerAmount(){var o=ch&&ch.options[ch.selectedIndex];var a=o?o.getAttribute('data-amount'):null;return a&&+a>0?+a:0;}
-/* the price follows what he is buying: an offer from the price list keeps its own amount, and the level only fills
-   the price when nothing was picked from the list. The net after the discount is always the total minus it. */
 if(lvS)lvS.addEventListener('change',function(){
   var a=offerAmount();
   if(a>0){pr.value=a;}else{var o=lvS.options[lvS.selectedIndex],p=o?+(o.getAttribute('data-amount-level')||0):0;if(p>0)pr.value=p;}
   sync();});
 ch.addEventListener('change',function(){fill();});
 pr.addEventListener('input',sync);dc.addEventListener('input',sync);if(py)py.addEventListener('change',sync);
+if(partsEl)partsEl.addEventListener('input',function(){resize();spread();summarise();});
+if(downEl)downEl.addEventListener('input',function(){spread();summarise();});
+if(firstEl)firstEl.addEventListener('change',function(){trs().forEach(function(tr){tr.querySelector('input[name=inst_date]').removeAttribute('data-touched');});spread();summarise();});
+if(rowsEl)rowsEl.addEventListener('input',function(e){
+  var el=e.target;if(!el||el.name==='parts')return;
+  if(el.name==='inst_amount'||el.name==='inst_date')el.setAttribute('data-touched','1');
+  summarise();});
 sync();})();
-
 
 /* A student picker. The select keeps its name and its values and stays in the form; in front of it stands a field
    with the chosen names as chips and a search box. Typing filters by name or by the digits of a phone number,
