@@ -31,6 +31,15 @@ def _academy_tz():
 TZ = _academy_tz()
 
 
+def year_id(db=None):
+    """The year a new row belongs to: the open one, and if none is open, the latest there is. Money counts in the
+    year it was actually paid, so a payment is stamped with the open year on the day it is written."""
+    r = q("SELECT id FROM years WHERE status='open' ORDER BY starts_on DESC LIMIT 1", one=True, db=db)
+    if not r:
+        r = q("SELECT id FROM years ORDER BY starts_on DESC LIMIT 1", one=True, db=db)
+    return r["id"] if r else None
+
+
 def today():
     return datetime.now(TZ).date() if TZ else date.today()
 
@@ -103,10 +112,10 @@ def create_group(db, name, level_id, teacher_id, mode, days, start_time, end_tim
     if int(capacity) < 1:
         raise ValueError("Capacity must be at least 1.")
     sd = parse_date(start_date)
-    gid = ex("""INSERT INTO groups(name,level_id,teacher_id,mode,days,start_time,end_time,capacity,min_students,status,start_date,location,online_link,course_type,format)
-                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+    gid = ex("""INSERT INTO groups(name,level_id,teacher_id,mode,days,start_time,end_time,capacity,min_students,status,start_date,location,online_link,course_type,format,year_id)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
              (name, level_id, teacher_id or None, mode, ",".join(map(str, days)), start_time, end_time, int(capacity),
-              int(min_students), "forming", start_date, location, online_link, course_type, fmt), db=db)
+              int(min_students), "forming", start_date, location, online_link, course_type, fmt, year_id(db)), db=db)
     make_sessions(db, gid, lvl["lectures"], sd, days, start_time, end_time, end_date=end_date)
     promote_waitlist(db, level_id)
     return gid
@@ -420,9 +429,10 @@ def refund(db, student_id, enrollment_id, amount, kind, method, reason, user_id=
     if enrollment_id and amount > max(0, paid - already):
         raise ValueError("A refund cannot be more than what was actually paid.")
     # it is saved as pending: it shows in the history at once and changes no figure until somebody confirms it
-    rid = ex("""INSERT INTO refunds(student_id,enrollment_id,amount,kind,method,reason,by_user,date,status)
-                VALUES(?,?,?,?,?,?,?,?,'pending')""",
-             (student_id, enrollment_id, amount, kind, method, reason, user_id, day or today().isoformat()), db=db)
+    rid = ex("""INSERT INTO refunds(student_id,enrollment_id,amount,kind,method,reason,by_user,date,status,year_id)
+                VALUES(?,?,?,?,?,?,?,?,'pending',?)""",
+             (student_id, enrollment_id, amount, kind, method, reason, user_id, day or today().isoformat(),
+              year_id(db)), db=db)
     if kind == "credit":
         ex("INSERT INTO student_credits(student_id,amount,remaining,reason,by_user) VALUES(?,?,?,?,?)",
            (student_id, amount, amount, reason, user_id), db=db)
@@ -671,8 +681,8 @@ def enroll(db, student_id, level_id, created_by=None):
             (student_id, level_id), one=True, db=db)
     if ex_:
         return ex_["id"]
-    eid = ex("INSERT INTO enrollments(student_id,level_id,status,created_by) VALUES(?,?,'pending_payment',?)",
-             (student_id, level_id, created_by), db=db)
+    eid = ex("INSERT INTO enrollments(student_id,level_id,status,created_by,year_id) VALUES(?,?,'pending_payment',?,?)",
+             (student_id, level_id, created_by, year_id(db)), db=db)
     apply_placement_credit(db, student_id, eid, created_by)
     return eid
 
@@ -803,11 +813,11 @@ def add_payment(db, student_id, enrollment_id, amount, method, status="approved"
         raise ValueError("Invalid method.")
     amount = check_money(amount)
     pid = ex("""INSERT INTO payments(enrollment_id,student_id,amount,method,status,reference,proof_file,note,paid_at,reviewed_by,
-                                    receipt_no,channel,recorded_by)
-                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                                    receipt_no,channel,recorded_by,year_id)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
              (enrollment_id, student_id, amount, method, status, reference, proof, note,
               paid_at or today().isoformat(), user_id if status != "pending" else None,
-              receipt_no, channel, user_id), db=db)
+              receipt_no, channel, user_id, year_id(db)), db=db)
     if status == "approved" and enrollment_id:
         process_enrollment(db, enrollment_id)
     return pid

@@ -322,10 +322,11 @@ def register_hr(app, ns):
                 amount = r["pay"]["amount"]
                 if amount <= 0 or q("SELECT 1 FROM payroll_posts WHERE month=? AND user_id=?", (month, r["id"]), one=True, db=db):
                     continue
-                eid = ex("""INSERT INTO expenses(date,category,description,amount,method,receipt_no,vendor,note,recorded_by)
-                            VALUES(?,?,?,?,?,?,?,?,?)""",
+                eid = ex("""INSERT INTO expenses(date,category,description,amount,method,receipt_no,vendor,note,recorded_by,year_id)
+                            VALUES(?,?,?,?,?,?,?,?,?,?)""",
                          (S.today().isoformat(), MONTHLY_CATEGORY, tr("ar", "Payroll") + " · " + r["name"] + " · " + month,
-                          amount, "cash", "", r["name"], "%s %s" % (r["pay"]["kind"], month), g.user["id"]), db=db)
+                          amount, "cash", "", r["name"], "%s %s" % (r["pay"]["kind"], month), g.user["id"],
+                          S.year_id(db)), db=db)
                 ex("""INSERT INTO payroll_posts(month,user_id,expense_id,amount,hours,sessions) VALUES(?,?,?,?,?,?)""",
                    (month, r["id"], eid, amount, r["pay"]["hours"], r["pay"]["sessions"]), db=db)
                 made += 1

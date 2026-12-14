@@ -330,11 +330,12 @@ def register_finance(app, ns):
                     amount = S.check_money(f.get("amount"))
                     if not f.get("date") or not clean(f.get("description")):
                         raise ValueError("Date, description and an amount are required.")
-                    ex("""INSERT INTO expenses(date,category,description,amount,method,receipt_no,vendor,note,recorded_by)
-                          VALUES(?,?,?,?,?,?,?,?,?)""",
+                    ex("""INSERT INTO expenses(date,category,description,amount,method,receipt_no,vendor,note,recorded_by,year_id)
+                          VALUES(?,?,?,?,?,?,?,?,?,?)""",
                        (f["date"], clean(f.get("category"), 60), clean(f.get("description"), 200), amount,
                         f.get("method") if f.get("method") in EXPENSE_METHODS else "cash", clean(f.get("receipt_no"), 40),
-                        clean(f.get("vendor"), 80), clean(f.get("note"), 200), g.user["id"]), db=db)
+                        clean(f.get("vendor"), 80), clean(f.get("note"), 200), g.user["id"],
+                        S.year_id(db)), db=db)
                     audit(g.user["id"], "expense_recorded", str(amount), db=db)
                     commit()
                     flash_("تم تسجيل المصروف.")

@@ -1863,9 +1863,9 @@ def register(app):
                     eid = e["id"]
                     ex("UPDATE enrollments SET level_id=? WHERE id=?", (lv, eid))
                 else:
-                    eid = ex("""INSERT INTO enrollments(student_id,level_id,status,package_levels,price,offer_id,created_by)
-                                VALUES(?,?,'pending_payment',?,0,?,?)""",
-                             (sid, lv, levels_n, oid or None, g.user["id"]))
+                    eid = ex("""INSERT INTO enrollments(student_id,level_id,status,package_levels,price,offer_id,created_by,year_id)
+                                VALUES(?,?,'pending_payment',?,0,?,?,?)""",
+                             (sid, lv, levels_n, oid or None, g.user["id"], S.year_id(get_db())))
                 if oid:
                     ex("UPDATE enrollments SET offer_id=? WHERE id=?", (oid, eid))
                 if ctype or fmt:
@@ -1884,10 +1884,10 @@ def register(app):
                     S.add_payment(get_db(), sid, eid, down, "cash", status="pending", user_id=g.user["id"],
                                   paid_at=when, note=tr(g.lang, "Down payment"))
                 ex("""INSERT INTO bookings(student_id,enrollment_id,offer_id,offer_label,amount,levels,level_id,cs_agent,
-                                         booked_at,level_sequence,repeat_levels,created_by)
-                      VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
+                                         booked_at,level_sequence,repeat_levels,created_by,year_id)
+                      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                    (sid, eid, oid or None, label, actual, levels_n, lv, cs or g.user["id"], when,
-                    ",".join(str(x) for x in run), ",".join(str(x) for x in reps), g.user["id"]))
+                    ",".join(str(x) for x in run), ",".join(str(x) for x in reps), g.user["id"], S.year_id(get_db())))
                 recompute_repeats(sid)
                 audit(g.user["id"], "booking_save",
                       "%s eid=%s choice=%s total=%s disc=%s actual=%s parts=%s level=%s cs=%s repeat=%s"
