@@ -1943,6 +1943,32 @@ What a student pays for a package is on the offers page, not here: the level pri
 Type the question, or attach a PDF or Word file for it, and fill the 4 options. ||| اكتب السؤال أو ارفع ملف ليه، واملا الاختيارات الأربعة.
 The question is in the attached file ||| السؤال في الملف المرفق
 The question text ||| نص السؤال
+
+The payment ||| الدفع
+The status ||| الحالة
+Who booked it ||| مين حجز
+bookings ||| حجز
+booked ||| إجمالي الحجز
+paid ||| مدفوع
+the rest ||| الباقي
+The money at a glance ||| الفلوس في نظرة واحدة
+Press to see what it is made of ||| اضغط تشوف بيتكوّن من إيه
+The level and the package ||| المستوى والباقة
+The discount ||| الخصم
+Credit from the placement test ||| رصيد من اختبار تحديد المستوى
+What he actually pays ||| الإجمالي بعد الخصم
+nothing paid yet ||| مفيش دفع لسه
+No payment recorded on this booking. ||| مفيش دفعة متسجلة على الحجز ده.
+overpaid by ||| دفع زيادة
+still owed ||| لسه فيه باقي
+nothing owed ||| مفيش باقي
+Nothing left on this booking. ||| مفيش باقي على الحجز ده.
+No installment plan on this booking. ||| مفيش خطة أقساط على الحجز ده.
+A level she took before ||| محجوز قبل كده
+«A level she took before» means the level was booked once before, so it has two rows and two accounts, and the money of each one stays separate. ||| «محجوز قبل كده» معناها إن المستوى ده اتحجز قبل كده، فبقى له صفين وحسابين، وفلوس كل واحد فيهم لوحدها.
+Edit the last booking ||| تعديل آخر حجز
+No booking yet. ||| مفيش حجز لسه.
+booked on ||| اتحجز في
 """
 
 AR = {}

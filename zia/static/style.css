@@ -667,3 +667,21 @@ input.price-locked{background:#f1f2f7;color:var(--p2);cursor:not-allowed}
 .lvlhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .lvldel{margin:6px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .badge.b-muted{background:#eee;color:#666}
+
+/* a stat card that opens what it is made of: the card is the summary, the body is the rows behind the number */
+details.stat>summary{list-style:none;cursor:pointer;display:block}
+details.stat>summary::-webkit-details-marker{display:none}
+details.stat>summary::after{content:'\25BE';float:left;color:var(--p);font-weight:700;line-height:1.2}
+details.stat[open]{grid-column:1/-1;border:2px solid var(--p1)}
+details.stat[open]>summary::after{content:'\25B4'}
+.stat-det{margin-top:10px;border-top:1px solid var(--line);padding-top:6px;max-width:760px}
+details.stat[open]>summary{display:flex;align-items:baseline;gap:10px}
+details.stat[open]>summary b{font-size:19px}
+details.stat[open]>summary small{margin-inline-start:0}
+.stat-det .li{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.stat-det span{display:inline;color:inherit;font-size:13px}
+.stat-det .badge{display:inline-block}
+.stat-det b{font-size:13px;font-weight:800}
+.stat-det p{margin:0}
+.stat-det .li:last-child{border-bottom:0}
+.stat-det table.xls{margin-top:4px}

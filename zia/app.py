@@ -1484,15 +1484,55 @@ def register(app):
         if not u:
             abort(404)
         enr = []
-        enr_rows = q("SELECT e.*, l.number lnum, l.price, g.name gname FROM enrollments e JOIN levels l ON l.id=e.level_id LEFT JOIN groups g ON g.id=e.group_id WHERE e.student_id=? ORDER BY e.id DESC", (sid,))
+        enr_rows = q("""SELECT e.*, l.number lnum, l.price, l.name_en lname, g.name gname, g.start_date gstart
+                        FROM enrollments e JOIN levels l ON l.id=e.level_id LEFT JOIN groups g ON g.id=e.group_id
+                        WHERE e.student_id=? ORDER BY e.id DESC""", (sid,))
         pay_states = S.payment_states(db, [r["id"] for r in enr_rows])
+        # the money behind each account: the payments, the refunds and the booking row that opened it, kept to their
+        # own enrollment so one booking's money never shows on another's card
+        pays_rows = [dict(r) for r in q("""SELECT p.*, l.number lnum FROM payments p
+                                           LEFT JOIN enrollments e ON e.id=p.enrollment_id
+                                           LEFT JOIN levels l ON l.id=e.level_id
+                                           WHERE p.student_id=? ORDER BY p.paid_at, p.id""", (sid,))]
+        refs_rows = [dict(r) for r in q("""SELECT r.*, u2.name byname FROM refunds r
+                                           LEFT JOIN users u2 ON u2.id=r.by_user
+                                           WHERE r.student_id=? ORDER BY r.date DESC, r.id DESC""", (sid,))]
+        bk_rows = {}
+        for _b in q("""SELECT b.*, u.name cs_name FROM bookings b LEFT JOIN users u ON u.id=b.cs_agent
+                       WHERE b.student_id=? ORDER BY b.id""", (sid,)):
+            bk_rows[_b["enrollment_id"]] = dict(_b)
         for e in enr_rows:
             d = dict(e)
             d["pay"] = pay_states.get(e["id"], "unpaid")
             d["money"] = S.enrollment_money(db, e["id"])
             d["inst"] = S.installments_for(db, e["id"])
             d["att"] = S.attendance_stats(db, sid, e["group_id"]) if e["group_id"] else None
+            d["pays"] = [p for p in pays_rows if p["enrollment_id"] == e["id"]]
+            d["refs"] = [r for r in refs_rows if r["enrollment_id"] == e["id"]]
+            d["bk"] = bk_rows.get(e["id"])
+            d["overpaid"] = max(0, (d["money"]["paid"] or 0) - (d["money"]["net"] or 0))
+            d["repeat_flag"] = bool(d["bk"] and (d["bk"].get("repeat_levels") or "").strip())
+            # when she started: the group's own start, else the day the booking was taken, else the record date
+            d["start_date"] = (e["gstart"] if "gstart" in e.keys() else None) or \
+                (d["bk"]["booked_at"] if d["bk"] else None) or (e["created_at"] or "")[:10]
             enr.append(d)
+        # one line for the whole file: how many bookings, and the money across them
+        acct_tot = {"n": len(enr),
+                    "net": sum((d["money"]["net"] or 0) for d in enr),
+                    "paid": sum((d["money"]["paid"] or 0) for d in enr),
+                    "balance": sum((d["money"]["balance"] or 0) for d in enr)}
+        # the level list under «add to a group»: one line per level, however many times it was booked
+        enr_levels, _seen = [], set()
+        for d in enr:
+            if d["lnum"] in _seen:
+                continue
+            _seen.add(d["lnum"])
+            enr_levels.append(dict(d, times=sum(1 for x in enr if x["lnum"] == d["lnum"])))
+        lvl_price = q("SELECT price FROM levels WHERE id=?", (u["level_id"],), one=True)
+        lvl_price = (lvl_price["price"] if lvl_price else 0) or 0
+        # what the booking form starts at: the price of the last booking, so the field is never blank beside a card
+        # that shows a number, and the level list price when nothing has been booked yet
+        prefill_price = (enr[0]["money"]["net"] if enr else 0) or lvl_price
         prepare_record(sid)
         rec = record_for(sid, g.user["role"])
         att = S.placement_attempt_for(db, sid)
@@ -1537,12 +1577,11 @@ def register(app):
                         WHERE student_id=? AND status='approved'""", (sid,), one=True)["s"]
         money_back = q("""SELECT COALESCE(SUM(amount),0) s FROM refunds
                           WHERE student_id=? AND kind='cash' AND status='confirmed'""", (sid,), one=True)["s"]
-        return render_template("admin/student.html", u=u, enr=enr, accounts=enr,
-                               refunds=q("""SELECT r.*, u2.name byname FROM refunds r
-                                            LEFT JOIN users u2 ON u2.id=r.by_user
-                                            WHERE r.student_id=? ORDER BY r.date DESC, r.id DESC""", (sid,)),
+        return render_template("admin/student.html", u=u, enr=enr, accounts=enr, enr_levels=enr_levels,
+                               acct_tot=acct_tot, lvl_price=prefill_price,
+                               refunds=refs_rows,
                                money_in=money_in, money_back=money_back, today=S.today().isoformat(), att=att, per=per, open_groups=open_groups, levels=active_levels(),
-                               pays=q("SELECT p.*, l.number lnum FROM payments p LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id WHERE p.student_id=? ORDER BY p.id DESC", (sid,)),
+                               pays=pays_rows,
                                fups=[dict(x, note=follow_note(x["note"], g.lang)) for x in q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,))],
                                msgs=q("SELECT * FROM messages WHERE student_id=? AND via!='whatsapp' ORDER BY id DESC LIMIT 10", (sid,)),
                                notes=rec[0], o2o=rec[1],

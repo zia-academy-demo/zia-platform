@@ -621,6 +621,8 @@ function sync(){var t=parseInt(pr.value||'0',10)||0,d=parseInt(dc.value||'0',10)
 if(rs)rs.style.display=d>0?'':'none';
 if(nt){nt.style.display=t>0?'':'none';nt.querySelector('b').textContent=Math.max(0,t-d).toLocaleString('en-US');}
 var inst=!!py&&py.value==='installments';if(pt)pt.style.display=inst?'':'none';if(fd)fd.style.display=inst?'':'none';}
+var lvS=f.querySelector('select[data-level-price]');
+if(lvS)lvS.addEventListener('change',function(){var o=lvS.options[lvS.selectedIndex],a=o?o.getAttribute('data-price'):null;if(a&&+a>0){pr.value=a;sync();}});
 ch.addEventListener('change',function(){fill();sync();});
 pr.addEventListener('input',sync);dc.addEventListener('input',sync);if(py)py.addEventListener('change',sync);
 sync();})();
