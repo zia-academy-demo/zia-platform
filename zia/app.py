@@ -2880,8 +2880,9 @@ def register(app):
         groups_n = {r["level_id"]: r["c"] for r in q("SELECT level_id, COUNT(*) c FROM groups GROUP BY level_id")}
         students_n = {r["level_id"]: r["c"] for r in q("SELECT level_id, COUNT(*) c FROM enrollments GROUP BY level_id")}
         courses = []
+        offers_n = {r["course_id"]: r["c"] for r in q("SELECT course_id, COUNT(*) c FROM offers WHERE active=1 GROUP BY course_id")}
         for cr in q("SELECT * FROM courses ORDER BY position, id"):
-            courses.append(dict(cr, levels=[dict(x) for x in q(
+            courses.append(dict(cr, offers_n=offers_n.get(cr["id"], 0), levels=[dict(x) for x in q(
                 "SELECT * FROM levels WHERE course_id=? ORDER BY number", (cr["id"],))]))
         loose = [dict(x) for x in q("SELECT * FROM levels WHERE course_id IS NULL ORDER BY number")]
         return render_template("admin/levels.html", courses=courses, loose=loose, stages=level_stages(), counts=counts, groups_n=groups_n,
@@ -3139,6 +3140,71 @@ def register(app):
         if not x or not x["audio"]:
             abort(404)
         return send_from_directory(app.config["UPLOAD_DIR"], x["audio"])
+
+    @app.route("/admin/levels/<int:cid>/offers", methods=["GET", "POST"])
+    @need("owner")
+    def admin_course_offers(cid):
+        """A course's own offers and prices. Each row is a fixed number of levels at its own price with the old price
+        beside it, a group row or a private one, and he adds as many rows as he sells. The booking form offers these
+        rows to the student, and the homepage shows the course's own block."""
+        db = get_db()
+        cr = q("SELECT * FROM courses WHERE id=?", (cid,), one=True, db=db)
+        if not cr:
+            abort(404)
+        if request.method == "POST":
+            f = request.form
+            act = f.get("act", "add")
+            oid = to_int(f.get("oid"))
+            if act in ("add", "save"):
+                label = clean(f.get("label"), 80)
+                kind = f.get("kind") if f.get("kind") in ("group", "private") else "group"
+                levels_n = max(1, min(20, to_int(f.get("levels"), 1)))
+                price = to_int(f.get("price"), 0)
+                old_p = to_int(f.get("old_price"), 0) or None
+                if not label or price <= 0:
+                    flash_(tr(g.lang, "A name and a price are needed."), "err")
+                elif old_p and old_p <= price:
+                    flash_(tr(g.lang, "The old price must be higher than the price."), "err")
+                elif act == "add":
+                    pos = (q("SELECT COALESCE(MAX(position),0) p FROM offers WHERE course_id=?", (cid,), one=True, db=db)["p"] or 0) + 1
+                    ex("""INSERT INTO offers(label,levels,amount,old_price,kind,position,course_id,effective_from,created_by)
+                          VALUES(?,?,?,?,?,?,?,?,?)""",
+                       (label, levels_n, price, old_p, kind, pos, cid, S.today().isoformat(), g.user["id"]), db=db)
+                    audit(g.user["id"], "offer_added", "%s %s" % (label, price), db=db)
+                    commit()
+                    flash_(tr(g.lang, "The offer is added."))
+                else:
+                    row = q("SELECT * FROM offers WHERE id=? AND course_id=?", (oid, cid), one=True, db=db)
+                    if not row:
+                        abort(404)
+                    ex("UPDATE offers SET label=?, levels=?, amount=?, old_price=?, kind=? WHERE id=?",
+                       (label, levels_n, price, old_p, kind, oid), db=db)
+                    audit(g.user["id"], "offer_saved", "%s %s" % (label, price), db=db)
+                    commit()
+                    flash_(tr(g.lang, "Saved."))
+            elif act == "off":
+                row = q("SELECT * FROM offers WHERE id=? AND course_id=?", (oid, cid), one=True, db=db)
+                if not row:
+                    abort(404)
+                ex("UPDATE offers SET active=? WHERE id=?", (0 if row["active"] else 1, oid), db=db)
+                audit(g.user["id"], "offer_toggled", "%s %s" % (row["label"], "off" if row["active"] else "on"), db=db)
+                commit()
+                flash_(tr(g.lang, "Saved."))
+            elif act == "remove":
+                row = q("SELECT * FROM offers WHERE id=? AND course_id=?", (oid, cid), one=True, db=db)
+                if not row:
+                    abort(404)
+                used = q("SELECT COUNT(*) c FROM enrollments WHERE offer_id=?", (oid,), one=True, db=db)["c"]
+                if used:
+                    flash_(tr(g.lang, "This row is on a registration, so it cannot be removed. Hide it instead."), "err")
+                else:
+                    ex("DELETE FROM offers WHERE id=?", (oid,), db=db)
+                    audit(g.user["id"], "offer_removed", row["label"], db=db)
+                    commit()
+                    flash_(tr(g.lang, "Removed."))
+            return redirect(url_for("admin_course_offers", cid=cid))
+        rows = q("SELECT * FROM offers WHERE course_id=? ORDER BY active DESC, kind, position, id", (cid,), db=db)
+        return render_template("admin/course_offers.html", cr=cr, rows=rows)
 
     @app.route("/admin/levels/<int:lid>/exam", methods=["GET", "POST"])
     @need("owner")

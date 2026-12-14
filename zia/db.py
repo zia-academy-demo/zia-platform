@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 51
+SCHEMA_VERSION = 52
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -335,6 +335,8 @@ def init_schema(db):
         _migrate_50(db)
     if ver < 51:
         _migrate_51(db)
+    if ver < 52:
+        _migrate_52(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -1115,6 +1117,24 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_52(db):
+    """Schema 52: the offers belong to a course. Each row is a fixed number of levels at its own price, with the old
+    price beside it, and a group or private kind, so a course can sell "two levels" and "three levels" and a private
+    row of its own. The rows that already exist go into the one course there is; no amount changes."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(offers)")]
+    for name, ddl in (("course_id", "INTEGER REFERENCES courses(id)"), ("old_price", "INTEGER"),
+                      ("kind", "TEXT NOT NULL DEFAULT 'group'"), ("position", "INTEGER NOT NULL DEFAULT 0")):
+        if name not in cols:
+            db.execute("ALTER TABLE offers ADD COLUMN %s %s" % (name, ddl))
+    row = db.execute("SELECT id FROM courses ORDER BY position, id LIMIT 1").fetchone()
+    if row:
+        db.execute("UPDATE offers SET course_id=? WHERE course_id IS NULL", (row[0],))
+    # the rows already there say برايفت in their own label: their kind follows the label, and the order follows the id
+    db.execute("UPDATE offers SET kind='private' WHERE label LIKE '%برايفت%' AND kind='group'")
+    db.execute("UPDATE offers SET position=id WHERE position=0")
     db.commit()
 
 

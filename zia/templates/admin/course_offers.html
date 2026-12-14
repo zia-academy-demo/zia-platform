@@ -1,0 +1,43 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><h1>{{ _('Offers & prices') }} · {{ cr.name }}</h1>
+<a class="btn" href="{{ url_for('admin_levels') }}">{{ _('Levels settings') }}</a></div>
+<p class="muted small">{{ _('Each row is a fixed number of levels at its own price, with the old price beside it. Add as many rows as the course sells: a row for two levels, a row for three levels, a private row, and so on.') }}</p>
+<p class="muted small">{{ _('These are the rows the student sees when he books this course, and the ones the homepage shows for it.') }}</p>
+
+<div class="card"><div class="tablewrap"><table class="xls"><thead><tr>
+<th>{{ _('The offer') }}</th><th>{{ _('Number of levels') }}</th><th>{{ _('Price') }} ({{ _('EGP') }})</th><th>{{ _('The old price') }}</th><th style="min-width:230px"></th>
+</tr></thead><tbody>
+{% for o in rows %}<tr>
+<td><b>{{ o.label }}</b>
+<div class="row gap" style="margin-top:4px"><span class="badge">{{ _('Group') if o.kind=='group' else _('Private') }}</span>{% if o.active %}<span class="badge b-active">{{ _('Active') }}</span>{% else %}<span class="badge b-muted">{{ _('Hidden') }}</span>{% endif %}</div></td>
+<td>{{ o.levels|arn }}</td>
+<td>{{ money(o.amount) }}</td>
+<td>{% if o.old_price %}<span class="muted" style="text-decoration:line-through">{{ money(o.old_price) }}</span>{% else %}—{% endif %}</td>
+<td><div class="row gap" style="flex-wrap:nowrap;align-items:flex-start">
+<details><summary class="btn small" style="white-space:nowrap">{{ _('Edit') }}</summary>
+<form method="post" class="stack" style="margin-top:8px;min-width:280px;text-align:start">{{ m.csrf_in() }}
+<input type="hidden" name="act" value="save"><input type="hidden" name="oid" value="{{ o.id }}">
+<label>{{ _('The offer') }}<input name="label" value="{{ o.label }}" maxlength="80" required></label>
+<div class="grid2"><label>{{ _('Kind') }}<select name="kind"><option value="group" {{ 'selected' if o.kind=='group' }}>{{ _('Group') }}</option><option value="private" {{ 'selected' if o.kind=='private' }}>{{ _('Private') }}</option></select></label>
+<label>{{ _('Number of levels') }}<input type="number" name="levels" min="1" max="20" value="{{ o.levels }}"></label></div>
+<div class="grid2"><label>{{ _('Price') }} ({{ _('EGP') }})<input type="number" name="price" min="1" step="50" value="{{ o.amount }}" required></label>
+<label>{{ _('The old price') }}<input type="number" name="old_price" min="0" step="50" value="{{ o.old_price or '' }}"></label></div>
+<button class="btn primary">{{ _('Save') }}</button></form></details>
+<form method="post" style="margin:0">{{ m.csrf_in() }}<input type="hidden" name="act" value="off"><input type="hidden" name="oid" value="{{ o.id }}">
+<button class="btn small" style="white-space:nowrap">{{ _('Hide it') if o.active else _('Show it again') }}</button></form>
+<form method="post" style="margin:0" data-confirm="{{ _('Remove this row?') }}">{{ m.csrf_in() }}<input type="hidden" name="act" value="remove"><input type="hidden" name="oid" value="{{ o.id }}">
+<button class="btn small danger" style="white-space:nowrap">{{ _('Remove') }}</button></form>
+</div></td></tr>
+{% else %}<tr><td colspan="5" class="muted">{{ _('No rows for this course yet.') }}</td></tr>{% endfor %}</tbody></table></div>
+
+<details style="margin-top:10px"><summary class="btn primary">{{ _('Add a row') }}</summary>
+<form method="post" class="stack" style="margin-top:10px">{{ m.csrf_in() }}<input type="hidden" name="act" value="add">
+<label>{{ _('The offer') }}<input name="label" maxlength="80" placeholder="3 مستويات جروب" required></label>
+<div class="grid3">
+<label>{{ _('Kind') }}<select name="kind"><option value="group">{{ _('Group') }}</option><option value="private">{{ _('Private') }}</option></select></label>
+<label>{{ _('Number of levels') }}<input type="number" name="levels" min="1" max="20" value="1"></label>
+<label>{{ _('Price') }} ({{ _('EGP') }})<input type="number" name="price" min="1" step="50" required></label></div>
+<label>{{ _('The old price') }}<input type="number" name="old_price" min="0" step="50"></label>
+<button class="btn primary">{{ _('Add') }}</button></form></details>
+</div>
+{% endblock %}

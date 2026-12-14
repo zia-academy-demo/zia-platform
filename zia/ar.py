@@ -2092,6 +2092,16 @@ Approved payments ||| مدفوعات معتمدة
 What came in, what went out, what was charged and what is still owed, month by month. ||| اللي دخل، واللي خرج، واللي اتستحق، واللي لسه عليه، شهر بشهر.
 Every figure counts in the year it was actually paid, so a payment that settles an old balance sits here. ||| كل رقم بيتحسب في السنة اللي اتدفع فيها فعلاً، فالدفعة اللي بتسدد رصيد قديم بتتحسب هنا.
 More than charged ||| أكتر من المستحق
+The old price ||| السعر القديم
+Number of levels ||| عدد المستويات
+Add a row ||| ضيف صف
+Removed. ||| اتشال.
+Hide it ||| خبيه
+Show it again ||| ظهره تاني
+The old price must be higher than the price. ||| السعر القديم لازم يكون أعلى من السعر.
+This row is on a registration, so it cannot be removed. Hide it instead. ||| الصف ده على تسجيل، فمش ينفع يتشال. خبيه بداله.
+Each row is a fixed number of levels at its own price, with the old price beside it. Add as many rows as the course sells: a row for two levels, a row for three levels, a private row, and so on. ||| كل صف عدد مستويات ثابت بسعره، والسعر القديم جنبه. ضيف قد ما الكورس بيبيع: صف لمستويين، صف لتلات مستويات، صف برايفت، وهكذا.
+These are the rows the student sees when he books this course, and the ones the homepage shows for it. ||| دي الصفوف اللي الطالب بيشوفها لما يحجز الكورس ده، واللي الصفحة الرئيسية بتعرضها عنه.
 """
 
 AR = {}
