@@ -619,8 +619,21 @@ def register_r3(app, H):
                   VALUES(?,?,?,?,?,?,?,?)""",
                (iid, pos, row["kind"], row["text"], json.dumps(row["options"]), row["answer"],
                 row["points"], row["flag"]))
+        q_audio_in_order(iid)
         ex("UPDATE q_imports SET status='ready' WHERE id=?", (iid,))
         return pos
+
+    def q_audio_in_order(iid):
+        """The files take the questions in the order they were uploaded: the first file on the first question, the
+        second on the second, and so on. He sees the result on the review page and changes any of them there."""
+        files = [dict(x) for x in q("SELECT * FROM q_import_audio WHERE import_id=? ORDER BY id", (iid,))]
+        if not files:
+            return 0
+        rows = [dict(x) for x in q("SELECT id FROM q_import_rows WHERE import_id=? ORDER BY position, id", (iid,))]
+        for i, r in enumerate(rows):
+            ex("UPDATE q_import_rows SET audio=? WHERE id=?",
+               (files[i]["stored"] if i < len(files) else "", r["id"]))
+        return min(len(files), len(rows))
 
     def _nums(text):
         """Digits in a message the code builds: ٤ in Arabic, 4 in English, the same as the pages show."""
@@ -725,12 +738,14 @@ def register_r3(app, H):
                    (iid, clean(af.filename, 120), st_audio))
                 kept += 1
         if kept:
-            if kept == 1:
-                only = q("SELECT stored FROM q_import_audio WHERE import_id=? ORDER BY id", (iid,), one=True)
-                ex("UPDATE q_import_rows SET audio=? WHERE import_id=? AND kind='listening'", (only["stored"], iid))
+            laid = q_audio_in_order(iid)
             commit()
-            flash_(tr(g.lang, "The audio: %(n)s files kept with the questions. Give each question its file on the "
-                              "review page.") % {"n": _nums(kept)})
+            flash_(tr(g.lang, "The audio: %(n)s files kept. Each one went to its own question in the order you "
+                              "uploaded them: the first file on the first question, the second on the second, and "
+                              "so on. Check the order on the review page and change any of them there.")
+                   % {"n": _nums(kept)} if laid else
+                   tr(g.lang, "The audio: %(n)s files kept with the import. Read the questions again and they will "
+                              "take them in order.") % {"n": _nums(kept)})
         return redirect(url_for("q_import_review", iid=iid))
 
     @app.route("/files/qaudio/<int:aid>")
@@ -767,8 +782,11 @@ def register_r3(app, H):
             answers_info = json.loads(get_setting("q_import_key_%d" % iid, "") or "{}")
         except ValueError:
             answers_info = {}
+        files = [dict(a) for a in q("SELECT * FROM q_import_audio WHERE import_id=? ORDER BY id", (iid,))]
+        for f in files:
+            f["questions"] = [r["position"] for r in rows if (r.get("audio") or "") == f["stored"]]
         return render_template("r3/q_import.html", imp=imp, rows=rows,
-                               audio=q("SELECT * FROM q_import_audio WHERE import_id=? ORDER BY id", (iid,)),
+                               audio=files,
                                levels=q("SELECT * FROM levels ORDER BY number"),
                                answers_info=answers_info,
                                preview=get_setting("q_import_text_%d" % iid, ""))

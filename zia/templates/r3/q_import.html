@@ -31,8 +31,9 @@
 <button class="btn">{{ _('Read the questions again') }}</button></form></div>
 
 {% if audio %}<div class="card"><h3>{{ _('The audio that came with the questions') }}</h3>
-<p class="muted small">{{ _('Pick below, for every question, the file that belongs to it. Nothing is attached to a question until you pick it.') }}</p>
+<p class="muted small">{{ _('The files took the questions in the order you uploaded them: the first file on the first question, the second on the second. Every question below shows its own file and you can change it there before saving.') }}</p>
 {% for a in audio %}<div class="li" style="padding:8px 0"><div class="row gap wrap"><span class="badge">{{ loop.index }}</span><b>{{ a.filename }}</b>
+<span class="small muted">{% if a.questions %}{{ _('On the question') }} {{ a.questions|map('arn')|join('، ') }}{% else %}{{ _('Not on any question yet') }}{% endif %}</span>
 <span class="grow"></span>
 <form method="post" action="{{ url_for('q_import_audio_all', iid=imp.id, aid=a.id) }}">{{ m.csrf_in() }}<button class="btn small">{{ _('Attach it to every question') }}</button></form></div>
 <audio controls preload="none" src="{{ url_for('file_q_import_audio', aid=a.id) }}" style="width:100%;margin-top:6px"></audio></div>{% endfor %}</div>{% endif %}

@@ -741,10 +741,15 @@ The audio has to be an mp3, m4a, wav or ogg file. ||| الصوت لازم يكو
 The audio: %(n)s files kept with the questions. Give each question its file on the review page. ||| الصوت: %(n)s ملفات اتحفظوا مع الأسئلة. حدد لكل سؤال ملفه في صفحة المراجعة.
 The audio that came with the questions ||| الصوت اللي جاي مع الأسئلة
 Pick below, for every question, the file that belongs to it. Nothing is attached to a question until you pick it. ||| اختار تحت لكل سؤال الملف بتاعه. مفيش صوت بيتربط بسؤال قبل ما تختاره.
+The files took the questions in the order you uploaded them: the first file on the first question, the second on the second. Every question below shows its own file and you can change it there before saving. ||| الملفات خدت الأسئلة بالترتيب اللي رفعتها بيه: الأول على السؤال الأول والتاني على التاني. كل سؤال تحت مكتوب جنبه ملفه وتقدر تغيّره من هناك قبل الحفظ.
 The sound of this question ||| صوت السؤال ده
 Without audio ||| من غير صوت
 Attach it to every question ||| اربطه بكل الأسئلة
 The file is on every question. Change the ones that need another sound. ||| الملف اتربط بكل الأسئلة. غيّر اللي محتاج صوت تاني.
+On the question ||| على السؤال
+Not on any question yet ||| مش مربوط بسؤال
+The audio: %(n)s files kept. Each one went to its own question in the order you uploaded them: the first file on the first question, the second on the second, and so on. Check the order on the review page and change any of them there. ||| الصوت: %(n)s ملفات اتحفظوا. كل ملف راح على سؤاله بالترتيب اللي رفعته بيه: الأول على السؤال الأول، والتاني على التاني، وهكذا. راجع الترتيب في صفحة المراجعة وغيّر أي واحد منهم من هناك.
+The audio: %(n)s files kept with the import. Read the questions again and they will take them in order. ||| الصوت: %(n)s ملفات اتحفظوا مع الأسئلة. اقرا الأسئلة تاني وهما هياخدوهم بالترتيب.
 Not started yet ||| لسه ما بدأتش
 He goes into it by himself as soon as the payment is confirmed, with no question. ||| بيتحط فيها لوحده أول ما الدفع يتأكد، من غير ما تسأل.
 No group for this level has yet to start. ||| مفيش مجموعة للمستوى ده لسه ما بدأتش.
