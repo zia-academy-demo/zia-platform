@@ -109,28 +109,28 @@
 <span class="grow"></span>
 {% if a.bk and a.bk.cs_name %}<span class="small muted">{{ _('Booked by') }} {{ a.bk.cs_name }}</span>{% endif %}</div>
 
-<div class="stats">
-<details class="stat"><summary><span>{{ _('Total') }}</span><b>{{ money(a.money.price) }}</b><small>{{ _('Press to see what it is made of') }}</small></summary>
-<div class="stat-det">
-<div class="li row"><span>{{ _('The level and the package') }}</span><b>{{ lvl(a.lnum) }} · {{ lvcount(a.package_levels) }}</b></div>
-{% if a.money.discount %}<div class="li row"><span>{{ _('The discount') }}{% if a.discount_reason %} · {{ a.discount_reason }}{% endif %}</span><b>− {{ money(a.money.discount) }}</b></div>{% endif %}
-{% if a.money.credit %}<div class="li row"><span>{{ _('Credit from the placement test') }}</span><b>− {{ money(a.money.credit) }}</b></div>{% endif %}
-<div class="li row"><span>{{ _('What he actually pays') }}</span><b>{{ money(a.money.net) }}</b></div>
+<div class="acc-nums">
+<details class="acc-num"><summary><span class="lab">{{ _('Total') }}</span><b>{{ money(a.money.price) }}</b><small>{{ _('Press to see what it is made of') }}</small><span class="ar">▾</span></summary>
+<div class="acc-num-det">
+<div class="det-line"><span>{{ _('The level and the package') }}</span><b>{{ lvl(a.lnum) }} · {{ lvcount(a.package_levels) }}</b></div>
+{% if a.money.discount %}<div class="det-line"><span>{{ _('The discount') }}{% if a.discount_reason %} · {{ a.discount_reason }}{% endif %}</span><b>− {{ money(a.money.discount) }}</b></div>{% endif %}
+{% if a.money.credit %}<div class="det-line"><span>{{ _('Credit from the placement test') }}</span><b>− {{ money(a.money.credit) }}</b></div>{% endif %}
+<div class="det-line"><span>{{ _('What he actually pays') }}</span><b>{{ money(a.money.net) }}</b></div>
 </div></details>
 
-<details class="stat"><summary><span>{{ _('Paid') }}</span><b>{{ money(a.money.paid) }}</b><small>{% if a.pays %}{{ a.pays|length|arn }} {{ _('payments') }}{% else %}{{ _('nothing paid yet') }}{% endif %}</small></summary>
-<div class="stat-det">
-{% for p in a.pays %}<div class="li row"><span>{{ money(p.amount) }} · <span class="en">{{ p.paid_at|d }}</span>{% if p.note %} · {{ p.note }}{% endif %}{% if p.channel=='placement' %} · {{ _('Placement test fee') }}{% endif %}</span>{{ m.badge(p.status) }}</div>{% else %}<p class="muted small">{{ _('No payment recorded on this booking.') }}</p>{% endfor %}
-{% for r in a.refs %}<div class="li row"><span>{{ _('Refunded') }} {{ money(r.amount) }} · <span class="en">{{ r.date|d }}</span>{% if r.reason %} · {{ r.reason }}{% endif %}</span>{{ m.badge(r.status or 'pending') }}</div>{% endfor %}
+<details class="acc-num"><summary><span class="lab">{{ _('Paid') }}</span><b>{{ money(a.money.paid) }}</b><small>{% if a.pays %}{{ a.pays|length|arn }} {{ _('payments') }}{% else %}{{ _('nothing paid yet') }}{% endif %}</small><span class="ar">▾</span></summary>
+<div class="acc-num-det">
+{% for p in a.pays %}<div class="det-line"><span>{{ money(p.amount) }} · <span class="en">{{ p.paid_at|d }}</span>{% if p.note %} · {{ p.note }}{% endif %}{% if p.channel=='placement' %} · {{ _('Placement test fee') }}{% endif %}</span>{{ m.badge(p.status) }}</div>{% else %}<p class="muted small">{{ _('No payment recorded on this booking.') }}</p>{% endfor %}
+{% for r in a.refs %}<div class="det-line"><span>{{ _('Refunded') }} {{ money(r.amount) }} · <span class="en">{{ r.date|d }}</span>{% if r.reason %} · {{ r.reason }}{% endif %}</span>{{ m.badge(r.status or 'pending') }}</div>{% endfor %}
 </div></details>
 
-<details class="stat"><summary><span>{{ _('The rest') }}</span><b>{{ money(a.money.balance) }}</b><small>{% if a.overpaid %}{{ _('overpaid by') }} {{ money(a.overpaid) }}{% elif a.money.balance %}{{ _('still owed') }}{% else %}{{ _('nothing owed') }}{% endif %}</small></summary>
-<div class="stat-det">
-{% for i in a.inst if i.left %}<div class="li row"><span>{{ _('Installment') }} {{ i.position|arn }} · <span class="en">{{ i.due_date|d }}</span>{% if i.state=='late' %} · {{ _('Late') }} {{ i.days_late|arn }} {{ _('days') }}{% endif %}</span><b>{{ money(i.left) }}</b></div>{% else %}<p class="muted small">{{ _('Nothing left on this booking.') }}</p>{% endfor %}
+<details class="acc-num"><summary><span class="lab">{{ _('The rest') }}</span><b>{{ money(a.money.balance) }}</b><small>{% if a.overpaid %}{{ _('overpaid by') }} {{ money(a.overpaid) }}{% elif a.money.balance %}{{ _('still owed') }}{% else %}{{ _('nothing owed') }}{% endif %}</small><span class="ar">▾</span></summary>
+<div class="acc-num-det">
+{% for i in a.inst if i.left %}<div class="det-line"><span>{{ _('Installment') }} {{ i.position|arn }} · <span class="en">{{ i.due_date|d }}</span>{% if i.state=='late' %} · {{ _('Late') }} {{ i.days_late|arn }} {{ _('days') }}{% endif %}</span><b>{{ money(i.left) }}</b></div>{% else %}<p class="muted small">{{ _('Nothing left on this booking.') }}</p>{% endfor %}
 </div></details>
 
-<details class="stat"><summary><span>{{ _('Installments') }}</span><b>{{ a.inst|length|arn }}</b><small>{% if a.inst %}<span class="en">{{ a.inst[0].due_date|d }}</span>{% else %}—{% endif %}</small></summary>
-<div class="stat-det">
+<details class="acc-num"><summary><span class="lab">{{ _('Installments') }}</span><b>{{ a.inst|length|arn }}</b><small>{% if a.inst %}<span class="en">{{ a.inst[0].due_date|d }}</span>{% else %}—{% endif %}</small><span class="ar">▾</span></summary>
+<div class="acc-num-det">
 {% if a.inst %}<div class="tablewrap"><table class="xls"><colgroup><col style="width:7%"><col style="width:18%"><col style="width:17%"><col style="width:17%"><col style="width:22%"><col style="width:19%"></colgroup>
 <thead><tr><th>#</th><th>{{ _('Due date') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Paid') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>
 {% for i in a.inst %}<tr><td>{{ i.position|arn }}</td><td class="en">{{ i.due_date|d }}</td><td>{{ money(i.amount) }}</td><td>{{ money(i.paid_part) }}</td>
