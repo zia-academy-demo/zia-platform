@@ -485,7 +485,7 @@ def register_r3(app, H):
 
     # ---------------- admin: meeting requests, free lectures, quiz questions ----------------
     @app.route("/admin/meetings")
-    @need("admin", "supervisor")
+    @need("admin", "supervisor", "ops")
     def admin_meetings():
         rows = []
         for r in q("""SELECT r.*, u.name sname, u.phone, t.name tname FROM intro_requests r JOIN users u ON u.id=r.student_id

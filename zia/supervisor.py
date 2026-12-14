@@ -23,7 +23,7 @@ def is_supervisor(user):
     """The supervisor seat: the supervisor role, or any staff account carrying the supervisor flag on top of its role."""
     if not user:
         return False
-    if user["role"] in ("owner", "admin", "management", "supervisor"):
+    if user["role"] in ("owner", "admin", "management", "supervisor", "ops"):
         return True
     try:
         return bool(user["supervisor"])

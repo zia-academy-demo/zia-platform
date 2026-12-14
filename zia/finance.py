@@ -31,7 +31,7 @@ def months_back(n=12, at=None):
 def is_accountant(user):
     if not user:
         return False
-    return user["role"] in ("accountant", "owner", "admin", "management")
+    return user["role"] in ("accountant", "owner", "admin", "management", "ops")
 
 
 def money_in(db, month=None):

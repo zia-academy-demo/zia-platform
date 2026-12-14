@@ -1235,7 +1235,7 @@ def register(app):
 
     @app.route("/admin/instructors")
     @app.route("/admin/instructors/<int:tid>")
-    @need("admin")
+    @need("admin", "ops")
     def admin_instructors(tid=None):
         ins = instructor_rows()
         sel = next((i for i in ins if i["id"] == tid), None)
@@ -1972,7 +1972,7 @@ def register(app):
 
     # payments
     @app.route("/admin/payments")
-    @need("admin", "accountant")
+    @need("admin", "accountant", "ops")
     def admin_payments():
         st, mt = request.args.get("status", ""), request.args.get("method", "")
         year, years = chosen_year()
@@ -2166,7 +2166,7 @@ def register(app):
 
     # private sessions
     @app.route("/admin/private")
-    @need("admin")
+    @need("admin", "ops")
     def admin_private():
         rows = q("""SELECT p.*, s.name sname, s.phone sphone, t.name tname FROM private_sessions p JOIN users s ON s.id=p.student_id
                     JOIN users t ON t.id=p.teacher_id ORDER BY p.date DESC, p.start_time""")
@@ -2247,7 +2247,7 @@ def register(app):
 
     # follow-ups
     @app.route("/admin/followups")
-    @need("admin")
+    @need("admin", "ops")
     def admin_followups():
         st = request.args.get("status", "open")
         kind = request.args.get("kind", "")
@@ -2401,7 +2401,7 @@ def register(app):
     BULK_MAX = 20 * 1024 * 1024          # 20 MB: a picture or a short video, nothing bigger
 
     @app.route("/admin/automation", methods=["GET", "POST"])
-    @need("admin")
+    @need("admin", "ops")
     def admin_automation():
         db = get_db()
         preview = None
@@ -2677,7 +2677,7 @@ def register(app):
         return send_from_directory(app.config["UPLOAD_DIR"], x["audio"])
 
     @app.route("/admin/placement", methods=["GET", "POST"])
-    @need("admin")
+    @need("admin", "ops")
     def admin_placement():
         attempts = q("""SELECT a.*, u.name, u.phone, l.number lnum FROM placement_attempts a JOIN users u ON u.id=a.student_id
                         JOIN levels l ON l.number=a.suggested_level ORDER BY a.id DESC LIMIT 100""")
@@ -2908,12 +2908,12 @@ def register(app):
                                show_prices=get_setting("show_prices", "0") == "1", **PR.book_data(get_db()))
 
     @app.route("/admin/results/exams")
-    @need("owner", "admin", "supervisor", "management", "teacher")
+    @need("owner", "admin", "supervisor", "management", "ops", "teacher")
     def admin_results_exam():
         return redirect(url_for("admin_results", kind="exam", group=request.args.get("group", "")))
 
     @app.route("/admin/results/homework")
-    @need("owner", "admin", "supervisor", "management", "teacher")
+    @need("owner", "admin", "supervisor", "management", "ops", "teacher")
     def admin_results_quiz():
         return redirect(url_for("admin_results", kind="quiz", group=request.args.get("group", "")))
 
@@ -2988,7 +2988,7 @@ def register(app):
         return render_template("admin/years.html", years=rows)
 
     @app.route("/admin/results")
-    @need("owner", "admin", "supervisor", "management", "teacher")
+    @need("owner", "admin", "supervisor", "management", "ops", "teacher")
     def admin_results():
         """The three results in one place: the end-of-level exam, the home tracker and the placement test. Every
         student of the group is a row, so a student who did nothing still shows, marked as not done. The mark is the
@@ -3142,7 +3142,7 @@ def register(app):
                                imports=q("SELECT * FROM q_imports WHERE kind='exam' AND level_id=? ORDER BY id DESC LIMIT 6", (lv["id"],)))
 
     @app.route("/admin/integrations", methods=["GET", "POST"])
-    @need("admin")
+    @need("admin", "ops")
     def admin_integrations():
         if request.method == "POST":
             a = request.form.get("action")
