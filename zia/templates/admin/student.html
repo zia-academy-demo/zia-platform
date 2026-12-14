@@ -82,7 +82,7 @@
 <optgroup label="{{ _('From the price list') }}">{% for o in offers %}<option value="o:{{ o.id }}" data-amount="{{ o.amount }}">{{ o.label }}</option>{% endfor %}</optgroup>
 <optgroup label="{{ _('A price I type myself') }}">{% for n in [1,2,3] %}<option value="k:{{ n }}">{{ lvcount(n) }}</option>{% endfor %}<option value="k:private">{{ _('Private session') }}</option><option value="k:private_group">{{ _('Private group') }}</option></optgroup>
 </select></label>
-<label>{{ _('Starting level') }}<select name="level_id" data-level-price>{% for l in levels %}<option value="{{ l.id }}" data-price="{{ l.price or 0 }}" {{ 'selected' if u.level_id==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label></div>
+<label>{{ _('Starting level') }}<select name="level_id" data-level-price>{% for l in levels %}<option value="{{ l.id }}" data-amount-level="{{ l.price or 0 }}" {{ 'selected' if u.level_id==l.id }}>{{ lvl(l) }}</option>{% endfor %}</select></label></div>
 <div class="grid2">
 <label>{{ _('Total price') }}<input name="total_price" type="number" min="0" step="1" inputmode="numeric" data-price value="{{ lvl_price or '' }}"></label>
 <label>{{ _('Discount') }}<input name="discount" type="number" min="0" step="1" value="0" data-discount></label></div>

@@ -656,17 +656,23 @@ document.querySelectorAll('form.filters, form[data-live-filter]').forEach(functi
 
 /* the booking card: an offer fills the price, the reason only shows with a discount, installments only when chosen */
 (function(){var f=document.querySelector('[data-booking-form]');if(!f)return;
-var ch=f.querySelector('[data-book-choice]'),pr=f.querySelector('[data-price]'),dc=f.querySelector('[data-discount]'),
+var ch=f.querySelector('[data-book-choice]'),pr=f.querySelector('input[data-price]'),dc=f.querySelector('[data-discount]'),
 rs=f.querySelector('[data-reason]'),nt=f.querySelector('[data-net]'),py=f.querySelector('[data-pay]'),
 pt=f.querySelector('[data-parts-wrap]'),fd=f.querySelector('[data-first-wrap]');
-function fill(){var o=ch.options[ch.selectedIndex],a=o?o.getAttribute('data-amount'):null;if(a)pr.value=a;}
+function fill(){var o=ch.options[ch.selectedIndex],a=o?o.getAttribute('data-amount'):null;if(a&&+a>0)pr.value=a;sync();}
 function sync(){var t=parseInt(pr.value||'0',10)||0,d=parseInt(dc.value||'0',10)||0;
 if(rs)rs.style.display=d>0?'':'none';
 if(nt){nt.style.display=t>0?'':'none';nt.querySelector('b').textContent=Math.max(0,t-d).toLocaleString('en-US');}
 var inst=!!py&&py.value==='installments';if(pt)pt.style.display=inst?'':'none';if(fd)fd.style.display=inst?'':'none';}
 var lvS=f.querySelector('select[data-level-price]');
-if(lvS)lvS.addEventListener('change',function(){var o=lvS.options[lvS.selectedIndex],a=o?o.getAttribute('data-price'):null;if(a&&+a>0){pr.value=a;sync();}});
-ch.addEventListener('change',function(){fill();sync();});
+function offerAmount(){var o=ch&&ch.options[ch.selectedIndex];var a=o?o.getAttribute('data-amount'):null;return a&&+a>0?+a:0;}
+/* the price follows what he is buying: an offer from the price list keeps its own amount, and the level only fills
+   the price when nothing was picked from the list. The net after the discount is always the total minus it. */
+if(lvS)lvS.addEventListener('change',function(){
+  var a=offerAmount();
+  if(a>0){pr.value=a;}else{var o=lvS.options[lvS.selectedIndex],p=o?+(o.getAttribute('data-amount-level')||0):0;if(p>0)pr.value=p;}
+  sync();});
+ch.addEventListener('change',function(){fill();});
 pr.addEventListener('input',sync);dc.addEventListener('input',sync);if(py)py.addEventListener('change',sync);
 sync();})();
 
