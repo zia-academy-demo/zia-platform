@@ -1,4 +1,31 @@
 {% extends 'base.html' %}{% block body %}
+
+{# the courses first: each course is the container of its own levels #}
+<div class="card"><h3>{{ _('Courses') }}</h3>
+<p class="muted small">{{ _('Each course holds its own levels. The levels you add inside a course are the ones it sells, and nothing else changes for the courses already running.') }}</p>
+{% for cr in courses %}
+<div style="border-top:1px solid var(--line);padding:12px 0">
+<div class="row gap wrap"><b>{{ cr.name }}</b><span class="badge">{{ cr.levels|length }} {{ _('Levels') }}</span><span class="grow"></span>
+<span class="muted small">{{ _('Its levels') }}</span></div>
+{% if cr.levels %}<div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Level') }}</th><th>{{ _('Price') }} ({{ _('EGP') }})</th><th></th></tr></thead><tbody>
+{% for l in cr.levels %}<tr><td>{{ l.name_en }}{% if not l.active %} <span class="badge b-muted">{{ _('Hidden') }}</span>{% endif %}</td><td>{{ money(l.price) }}</td>
+<td><form method="post" data-confirm="{{ _('Remove this level?') }}">{{ m.csrf_in() }}<input type="hidden" name="act" value="level_remove"><input type="hidden" name="lid" value="{{ l.id }}"><button class="btn small">{{ _('Remove') }}</button></form></td></tr>
+{% endfor %}</tbody></table></div>{% else %}<p class="muted small">{{ _('No levels in this course yet') }}</p>{% endif %}
+<details style="margin-top:8px"><summary class="btn small">{{ _('Add a level') }}</summary>
+<form method="post" class="stack" style="margin-top:8px">{{ m.csrf_in() }}<input type="hidden" name="act" value="add"><input type="hidden" name="course_id" value="{{ cr.id }}">
+<div class="grid2"><label>{{ _('Name in English') }}<input name="name_en" maxlength="60" required></label>
+<label>{{ _('Stage') }} ({{ _('optional') }})<select name="stage_id"><option value="">—</option>{% for s in stages %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label></div>
+<div class="grid3"><label>{{ _('Price') }} ({{ _('EGP') }})<input type="number" min="0" step="50" name="price" value="1100"></label>
+<label>{{ _('Weeks') }}<input type="number" min="1" max="52" name="weeks" value="5"></label>
+<label>{{ _('Lectures') }}<input type="number" min="1" max="40" name="lectures" value="10"></label></div>
+<button class="btn primary">{{ _('Add') }}</button></form></details>
+</div>
+{% endfor %}
+<form method="post" class="row gap" style="margin-top:12px">{{ m.csrf_in() }}<input type="hidden" name="act" value="course_add">
+<label>{{ _('Add a course') }}<input name="course_name" maxlength="60" placeholder="Kids English"></label>
+<button class="btn primary">{{ _('Add') }}</button></form>
+{% if loose %}<p class="small muted" style="margin-top:10px">{{ loose|length }} {{ _('Levels') }} {{ _('not in a course yet') }}</p>{% endif %}
+</div>
 <div class="page-h"><h1>{{ _('Levels settings') }}</h1><div class="row gap"><a class="btn" href="{{ url_for('admin_offers') }}">{{ _('Offers & prices') }}</a><a class="btn" href="{{ url_for('admin_exams') }}">{{ _('Final exam questions') }}</a></div></div>
 
 <div class="card"><p class="small muted">{{ _('Everything about the levels is on this page: the stages, and for each level its name in both languages, its price, its weeks, its lectures, how many lectures a week, and its final exam. Change it here once and it is changed everywhere the level shows: the groups that sit in it, the students on it, and the roadmap on the public page.') }}</p>
@@ -42,6 +69,7 @@
 
 <div class="card"><h3>{{ _('Add a level') }}</h3>
 <form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="act" value="add">
+<label>{{ _('The course') }}<select name="course_id" required>{% for cr in courses %}<option value="{{ cr.id }}">{{ cr.name }}</option>{% endfor %}</select></label>
 <div class="grid2"><label>{{ _('Stage') }}<select name="stage_id">{% for s in stages %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
 <label>{{ _('Name in English') }}<input name="name_en" maxlength="60" required></label></div>
 <div class="grid2"><label>{{ _('Price') }} ({{ _('EGP') }})<input type="number" min="0" step="50" name="price" value="1100"></label></div>

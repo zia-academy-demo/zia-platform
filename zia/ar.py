@@ -750,6 +750,20 @@ Show the prices on the home page ||| أظهر الأسعار في الصفحة �
 On: the prices show on the public home page. Off: they are hidden from it completely. ||| لما تكون شغالة: الأسعار تظهر في الصفحة الرئيسية للناس. لما تكون مقفولة: تختفي منها خالص.
 The offer ends on ||| العرض لحد يوم
 One price for each package. Everything you see is what you pay, with no extra fees. ||| سعر واحد لكل باقة، واللي بتشوفه هو اللي بتدفعه بالظبط من غير أي رسوم زيادة.
+Course ||| كورس
+Add a course ||| أضف كورس
+No levels in this course yet ||| مفيش مستويات في الكورس ده لسه
+Type the course name. ||| اكتب اسم الكورس.
+This course is already there. ||| الكورس ده موجود بالفعل.
+Course added. Add its levels inside it. ||| الكورس اتضاف. ضيف مستوياته جواه.
+This level has groups or students on it, so it cannot be removed. Hide it instead. ||| المستوى ده عليه مجموعات أو طلاب، فمينفعش يتمسح. اخفيه بدل ما تمسحه.
+Level removed. ||| المستوى اتمسح.
+Pick the course the level belongs to. ||| اختار الكورس اللي المستوى بتاعه.
+The course ||| الكورس
+Its levels ||| مستوياته
+Remove this level? ||| تمسح المستوى ده؟
+optional ||| اختياري
+not in a course yet ||| لسه مش في كورس
 On the question ||| على السؤال
 Not on any question yet ||| مش مربوط بسؤال
 The audio: %(n)s files kept. Each one went to its own question in the order you uploaded them: the first file on the first question, the second on the second, and so on. Check the order on the review page and change any of them there. ||| الصوت: %(n)s ملفات اتحفظوا. كل ملف راح على سؤاله بالترتيب اللي رفعته بيه: الأول على السؤال الأول، والتاني على التاني، وهكذا. راجع الترتيب في صفحة المراجعة وغيّر أي واحد منهم من هناك.

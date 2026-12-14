@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 49
+SCHEMA_VERSION = 50
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -331,6 +331,8 @@ def init_schema(db):
         _migrate_48(db)
     if ver < 49:
         _migrate_49(db)
+    if ver < 50:
+        _migrate_50(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -1069,6 +1071,25 @@ def _migrate_49(db):
     cols = [r[1] for r in db.execute("PRAGMA table_info(q_import_rows)")]
     if "audio" not in cols:
         db.execute("ALTER TABLE q_import_rows ADD COLUMN audio TEXT NOT NULL DEFAULT ''")
+    db.commit()
+
+
+def _migrate_50(db):
+    """Schema 50: a course is the container of its levels. The academy sells more than one course and each has its
+    own ladder, so a level belongs to a course. The levels that exist today go under General English, untouched: no
+    number, name, price or group moves."""
+    db.execute("""CREATE TABLE IF NOT EXISTS courses(
+      id INTEGER PRIMARY KEY, name TEXT NOT NULL, code TEXT NOT NULL DEFAULT '',
+      position INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    cols = [r[1] for r in db.execute("PRAGMA table_info(levels)")]
+    if "course_id" not in cols:
+        db.execute("ALTER TABLE levels ADD COLUMN course_id INTEGER REFERENCES courses(id)")
+    row = db.execute("SELECT id FROM courses ORDER BY position, id LIMIT 1").fetchone()
+    if not row:
+        db.execute("INSERT INTO courses(name,code,position) VALUES('General English','general',0)")
+        row = db.execute("SELECT id FROM courses ORDER BY position, id LIMIT 1").fetchone()
+    db.execute("UPDATE levels SET course_id=? WHERE course_id IS NULL", (row[0],))
     db.commit()
 
 
