@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% block body %}<h1>{{ _('Overview') }}</h1>
-{% if offsite is defined and not offsite.healthy %}<div class="card" style="border-color:#8a1c14"><div class="row gap wrap" style="align-items:center">
+{% if offsite is defined and offsite.configured and not offsite.healthy %}<div class="card" style="border-color:#8a1c14"><div class="row gap wrap" style="align-items:center">
 <b style="color:#8a1c14">{{ _('The copy outside the hosting account needs attention') }}</b><span class="grow"></span>
 <a class="btn small" href="{{ url_for('admin_export') }}">{{ _('Open the backup page') }}</a></div>
 <p class="small" style="margin:6px 0 0">{% if offsite.known and offsite.ok %}{{ _('The last copy is older than %s hours.')|format(30) }}{% elif offsite.known %}{{ _('The last copy failed:') }} {{ offsite.error or '—' }}{% else %}{{ _('No copy has left the hosting account yet.') }}{% endif %}</p></div>{% endif %}

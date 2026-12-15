@@ -181,9 +181,11 @@ def register(app):
             path, man = B.make_backup(app.config["DATABASE"], app.config["UPLOAD_DIR"],
                                       os.path.join(data_dir, "backups"))
             app.logger.info("backup taken: %s rows=%s", path, man.get("counts"))
-            # and a copy leaves the account, so a lapsed hosting plan cannot take the data with it
-            off = B.push_offsite(path, data_dir)
-            app.logger.info("off-site copy: ok=%s name=%s error=%s", off["ok"], off["name"], off["error"])
+            # and a copy leaves the account, so a lapsed hosting plan cannot take the data with it. Only when the
+            # host has been told where to send it; otherwise the nightly archive stays exactly as it always was
+            if B.offsite_configured():
+                off = B.push_offsite(path, data_dir)
+                app.logger.info("off-site copy: ok=%s name=%s error=%s", off["ok"], off["name"], off["error"])
         except Exception as exc:  # a failed backup must never break a page, but it must be visible
             app.logger.warning("backup failed: %s", exc)
 

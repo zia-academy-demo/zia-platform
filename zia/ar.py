@@ -2203,6 +2203,8 @@ The copy went out. ||| النسخة خرجت.
 The copy did not go out: ||| النسخة مخرجتش:
 a moment ago ||| دلوقتي
 %s days ago ||| فات عليها %s يوم
+The off-site copy is not set up. ||| النسخ برة الحساب مش متظبط.
+No copy leaves the hosting account now, and the nightly archive stays on the server as it always did. ||| مفيش نسخة بتخرج برة حساب الاستضافة دلوقتي، ونسخة الليل بتفضل على السيرفر زي ما كانت.
 """
 
 AR = {}

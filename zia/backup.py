@@ -108,6 +108,13 @@ def secrets():
         return {}
 
 
+def offsite_configured(cfg=None):
+    """True only when the host knows where to send the copy. Until then the off-site copy is not a promise anybody
+    made, so the pages stay quiet about it instead of crying wolf every night."""
+    cfg = cfg if cfg is not None else secrets()
+    return bool((cfg.get("drive_upload_url") or "").strip() and (cfg.get("drive_upload_token") or "").strip())
+
+
 def push_offsite(archive, data_dir, cfg=None, keep=KEEP):
     """Send the archive to the academy's Google Drive through the small script that lives there, and record what
     happened next to the archives. The record is written whether the copy worked or not, because the page and the
@@ -115,6 +122,11 @@ def push_offsite(archive, data_dir, cfg=None, keep=KEEP):
     cfg = cfg if cfg is not None else secrets()
     url = (cfg.get("drive_upload_url") or "").strip()
     token = (cfg.get("drive_upload_token") or "").strip()
+    if not url or not token:
+        # nothing is set up, so there is nothing to report: no record is written and no page turns red for it
+        return {"at": "", "ok": False, "configured": False, "name": os.path.basename(archive),
+                "bytes": os.path.getsize(archive), "folder": "", "kept": None, "file_id": "",
+                "error": "not set up"}
     rec = {"at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "ok": False,
            "name": os.path.basename(archive), "bytes": os.path.getsize(archive),
            "folder": cfg.get("drive_folder") or "", "kept": None, "file_id": "", "error": ""}
@@ -155,14 +167,15 @@ def offsite_status(data_dir):
     """The last copy that left the hosting account, as the runner outside recorded it. A missing, broken or stale
     record is reported as a problem rather than hidden: a copy that lives somewhere else is only worth having if its
     silence is loud."""
+    configured = offsite_configured()
     path = os.path.join(data_dir, OFFSITE_FILE)
     if not os.path.exists(path):
-        return {"known": False, "healthy": False}
+        return {"known": False, "healthy": None if not configured else False, "configured": configured}
     try:
         with open(path, encoding="utf-8") as fh:
             d = json.load(fh)
     except (OSError, ValueError):
-        return {"known": False, "healthy": False, "broken": True}
+        return {"known": False, "healthy": None if not configured else False, "configured": configured, "broken": True}
     at = None
     try:
         at = datetime.datetime.fromisoformat(str(d.get("at") or ""))
@@ -176,5 +189,7 @@ def offsite_status(data_dir):
     d["age_h"] = age_h
     d["at_display"] = at.strftime("%d/%m/%Y %H:%M") if at is not None else ""
     d["stale"] = bool(age_h is None or age_h > OFFSITE_STALE_H)
-    d["healthy"] = bool(d.get("ok")) and not d["stale"]
+    d["configured"] = configured
+    # a copy nobody asked for yet cannot be late: the warning only exists once an endpoint is set
+    d["healthy"] = (bool(d.get("ok")) and not d["stale"]) if configured else None
     return d
