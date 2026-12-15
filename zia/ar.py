@@ -2147,6 +2147,11 @@ In progress ||| تحت الإجراء
 No appointment is recorded yet. ||| لسه مفيش موعد متسجل.
 The contract was signed on ||| تم توقيع العقد بتاريخ
 with ||| مع
+The placement test ||| اختبار تحديد المستوى اللي عمله
+Result ||| النتيجة
+Suggested level ||| المستوى المقترح
+What he wrote ||| اللي كتبه
+What the instructor wrote on it ||| اللي المدرس كتبه عليه
 """
 
 AR = {}

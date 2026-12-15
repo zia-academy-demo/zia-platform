@@ -1840,6 +1840,7 @@ def register(app):
                                fups=[dict(x, note=follow_note(x["note"], g.lang)) for x in q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,))],
                                msgs=q("SELECT * FROM messages WHERE student_id=? AND via!='whatsapp' ORDER BY id DESC LIMIT 10", (sid,)),
                                notes=rec[0], o2o=rec[1], appointments=appointments_for(sid),
+                               placement=placement_for(sid),
                                can_note=False, is_admin=True, next_url=request.path,
                                offers_by_course=offers_by_course(),
                                offers_loose=q("SELECT * FROM offers WHERE active=1 AND course_id IS NULL ORDER BY label"),
@@ -3612,6 +3613,13 @@ def register(app):
             return "pending"
         return "progress" if dt <= now else "pending"
 
+    def placement_for(sid):
+        """The placement test the student sat, with the essay he wrote and whatever the instructor wrote on it: the
+        start of the instructor's record of him, so the record begins where the instructor began."""
+        db = get_db()
+        r = q("""SELECT * FROM placement_attempts WHERE student_id=? ORDER BY id DESC LIMIT 1""", (sid,), one=True, db=db)
+        return dict(r) if r else None
+
     def appointments_for(sid):
         db = get_db()
         now = S.now()
@@ -3734,7 +3742,8 @@ def register(app):
         prepare_record(sid)
         notes, o2o = record_for(sid, "teacher")
         return render_template("teacher/student.html", u=u, notes=notes, o2o=o2o, groups=groups_with_attendance(sid),
-                               can_note=False, is_admin=False, next_url=request.path)
+                               can_note=False, is_admin=False, next_url=request.path,
+                               placement=placement_for(sid))
 
     @app.route("/management/students")
     @need("management")

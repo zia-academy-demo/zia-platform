@@ -1,10 +1,18 @@
+{% if placement %}
+<div class="card"><h3>{{ _('The placement test') }}</h3>
+<div class="row gap wrap small"><span class="badge b-active">{{ _('Result') }}: {{ placement.correct|arn }}/{{ placement.total|arn }}</span>
+{% if placement.suggested_level %}<span class="badge">{{ _('Suggested level') }}: {{ lvl(placement.suggested_level) }}</span>{% endif %}
+<span class="muted en">{{ placement.created_at|dt }}</span></div>
+{% if placement.essay %}<div class="li" style="margin-top:8px"><div class="muted small">{{ _('What he wrote') }}</div><div>{{ placement.essay }}</div></div>{% endif %}
+{% if placement.essay_note %}<div class="li" style="margin-top:8px"><div class="muted small">{{ _('What the instructor wrote on it') }}</div><div>{{ placement.essay_note }}</div></div>{% endif %}
+</div>
+{% endif %}
 {% if meetings_readonly %}
-{# the office reads the result only: a meeting that the instructor recorded, with its date, its time,
-   who held it, and what he wrote or the video he made. A meeting not recorded yet shows nothing. #}
-{% set held = o2o|selectattr('status','equalto','done')|list %}
-{% if held %}<div class="card"><h3>{{ _('One-to-one meetings') }}</h3>
-{% for o in held %}<div class="li"><div class="row"><b>{% if o.slot == 1 %}{{ _('First meeting') }}{% else %}{{ _('Second meeting') }}{% endif %}</b>
-<span class="muted">· {{ _('after lecture') }} {{ o.lecture_number }} · {{ _('on') }} <span class="en">{{ o.date|d }}</span>{% if o.start_time %} {{ _('at') }} <span class="en">{{ o.start_time }}</span>{% endif %}{% if o.tname %} · {{ _('held by') }} {{ o.tname }}{% endif %}</span></div>
+{# the office reads the record the instructor made: every meeting with its date, its time, who held it, where it
+   stands, and what he wrote or the video he made. A meeting still waiting is shown as waiting, not hidden. #}
+{% if o2o %}<div class="card"><h3>{{ _('One-to-one meetings') }}</h3>
+{% for o in o2o %}<div class="li"><div class="row"><b>{% if o.slot == 1 %}{{ _('First meeting') }}{% else %}{{ _('Second meeting') }}{% endif %}</b>
+<span class="muted">· {{ _('after lecture') }} {{ o.lecture_number }} · {{ _('on') }} <span class="en">{{ o.date|d }}</span>{% if o.start_time %} {{ _('at') }} <span class="en">{{ o.start_time }}</span>{% endif %}{% if o.tname %} · {{ _('held by') }} {{ o.tname }}{% endif %}</span><span class="grow"></span>{{ m.badge(o.status) }}</div>
 {% if o.note %}<div class="small" style="margin-top:4px">{{ o.note }}</div>{% endif %}
 {% if o.video_nid %}<div class="small" style="margin-top:4px"><a href="{{ url_for('student_note_video', sid=u.id, nid=o.video_nid) }}" target="_blank" rel="noopener">{{ _('The video he made') }}</a></div>{% endif %}
 </div>{% endfor %}</div>{% endif %}
