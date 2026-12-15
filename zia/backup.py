@@ -174,6 +174,7 @@ def offsite_status(data_dir):
         age_h = round((now - at).total_seconds() / 3600.0, 1)
     d["known"] = True
     d["age_h"] = age_h
+    d["at_display"] = at.strftime("%d/%m/%Y %H:%M") if at is not None else ""
     d["stale"] = bool(age_h is None or age_h > OFFSITE_STALE_H)
     d["healthy"] = bool(d.get("ok")) and not d["stale"]
     return d

@@ -2201,6 +2201,8 @@ No archive on the host yet. ||| لسه مفيش نسخة على السيرفر.
 There is no archive on the host yet. ||| لسه مفيش نسخة على السيرفر.
 The copy went out. ||| النسخة خرجت.
 The copy did not go out: ||| النسخة مخرجتش:
+a moment ago ||| دلوقتي
+%s days ago ||| فات عليها %s يوم
 """
 
 AR = {}

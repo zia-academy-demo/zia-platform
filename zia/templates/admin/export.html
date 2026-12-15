@@ -11,7 +11,7 @@
 </tbody></table></div></div>
 <div class="card"><h3>{{ _('The copy outside the hosting account') }}</h3>
 {% if offsite.known and offsite.ok %}
-<p class="small">{{ _('Last off-site copy') }}: <b class="en">{{ offsite.at }}</b>{% if offsite.age_h is not none %} · {{ _('%s hours ago')|format(offsite.age_h) }}{% endif %}</p>
+<p class="small">{{ _('Last off-site copy') }}: <b class="en">{{ offsite.at_display or offsite.at }}</b>{% if offsite.age_h is not none %} · {% if offsite.age_h < 1 %}{{ _('a moment ago') }}{% elif offsite.age_h < 24 %}{{ _('%s hours ago')|format(offsite.age_h|round(0)|int) }}{% else %}{{ _('%s days ago')|format((offsite.age_h / 24)|round(1)) }}{% endif %}{% endif %}</p>
 <p class="small">{{ _('File') }}: <span class="en">{{ offsite.name }}</span>{% if offsite.bytes %} · {{ (offsite.bytes / 1024)|round(0)|int }} KB{% endif %}</p>
 <p class="small">{{ _('Folder') }}: <b>{{ offsite.folder or '—' }}</b>{% if offsite.kept is defined %} · {{ _('%s copies kept there')|format(offsite.kept) }}{% endif %}</p>
 {% if offsite.stale %}<p class="small" style="color:#8a1c14"><b>{{ _('The off-site copy is late:') }}</b> {{ _('the last one is older than %s hours, so it is not protecting anything right now.')|format(30) }}</p>{% endif %}
