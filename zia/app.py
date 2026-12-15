@@ -1646,22 +1646,30 @@ def register(app):
         lstate = a.get("last", "")
         f = dict(q=a.get("q", ""), level=a.get("level", ""), status=a.get("status", ""), ct=a.get("ct", ""), mode=a.get("mode", ""),
                  stage=a.get("stage", ""), course=a.get("course", ""))
-        # The filter row is the same six words the status field holds, and the counts are read from that field,
-        # so the chips add up to the total. "none" is the separate count of students with no stage recorded.
+        # The chips and the table have to describe the same set: the rows are read once with every filter except the
+        # two chip choices, then the chips are counted from those very rows and the table is that same list narrowed
+        # to the chosen chip. So a level, a course type, online or offline, a stage or a search move every counter.
         year, years = chosen_year()
         yid = year["id"] if year else None
-        counts = {"all": 0}
+        pool = student_rows(f["q"], f["level"], "", f["ct"], f["mode"], f["stage"], f["course"], "", yid)
+        counts = {"all": len(pool)}
         for k, _en, _ar in C.STATUSES:
             counts[k] = 0
-        for r in q("""SELECT COALESCE(s.status,'') t, COUNT(*) c FROM users u JOIN students s ON s.user_id=u.id
-                      WHERE 1=1""" + (" AND EXISTS (SELECT 1 FROM enrollments e WHERE e.student_id=u.id AND e.year_id=?)" if yid else "") + " GROUP BY 1",
-                    ([yid] if yid else [])):
-            counts[r["t"]] = counts.get(r["t"], 0) + r["c"]
-            counts["all"] += r["c"]
+        lvl_counts = {"last": 0, "done": 0}
+        for r in pool:
+            st_ = r.get("sstatus") or ""
+            counts[st_] = counts.get(st_, 0) + 1
+            if r.get("level_state"):
+                lvl_counts[r["level_state"]] = lvl_counts.get(r["level_state"], 0) + 1
+        rows = [r for r in pool
+                if (not f["status"] or (r.get("sstatus") or "") == f["status"])
+                and (not lstate or r.get("level_state") == lstate)]
+        # a chip keeps every filter around it, so clicking one never widens the set it was counted over
+        keep = {k: v for k, v in (("q", f["q"]), ("level", f["level"]), ("ct", f["ct"]), ("mode", f["mode"]),
+                                  ("stage", f["stage"]), ("course", f["course"]), ("year", str(yid) if yid else "")) if v}
 
         return render_template("admin/students.html",
-                               rows=student_rows(f["q"], f["level"], f["status"], f["ct"], f["mode"], f["stage"], f["course"], lstate, yid),
-                               f=f, lstate=lstate, lvl_counts=level_state_counts(yid), counts=counts,
+                               rows=rows, f=f, lstate=lstate, lvl_counts=lvl_counts, counts=counts, keep=keep,
                                levels=active_levels(), statuses=C.STATUSES, year=year, years=years)
 
     @app.route("/admin/students/new", methods=["POST"])

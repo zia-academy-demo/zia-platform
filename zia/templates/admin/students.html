@@ -2,12 +2,12 @@
 {% macro st_name(k) %}{% for kk,en,ar in statuses %}{% if kk==k %}{{ ar if lang=='ar' else en }}{% endif %}{% endfor %}{% endmacro %}
 <div class="page-h"><h1>{{ _('Students') }}</h1><button class="btn primary" data-open="news">＋ {{ _('Add student') }}</button></div>
 <div class="filters">
-<a class="btn {{ 'primary' if not f.status and not lstate }}" href="{{ url_for('admin_students') }}">{{ _('All') }} · {{ counts.all }}</a>
-{% for k,en,ar_ in statuses %}<a class="btn {{ 'primary' if f.status==k }}" href="{{ url_for('admin_students', status=k) }}">{{ ar_ if lang=='ar' else en }} · {{ counts[k] }}</a>{% endfor %}
-<a class="btn {{ 'primary' if lstate=='last' }}" href="{{ url_for('admin_students', last='last') }}">{{ _('Last level of the package') }} · {{ lvl_counts.last }}</a>
-<a class="btn {{ 'primary' if lstate=='done' }}" href="{{ url_for('admin_students', last='done') }}">{{ _('Package finished') }} · {{ lvl_counts.done }}</a>
+<a class="btn {{ 'primary' if not f.status and not lstate }}" href="{{ url_for('admin_students', **keep) }}">{{ _('All') }} · {{ counts.all }}</a>
+{% for k,en,ar_ in statuses %}<a class="btn {{ 'primary' if f.status==k }}" href="{{ url_for('admin_students', **dict(keep, status=k, last=lstate)) }}">{{ ar_ if lang=='ar' else en }} · {{ counts[k] }}</a>{% endfor %}
+<a class="btn {{ 'primary' if lstate=='last' }}" href="{{ url_for('admin_students', **dict(keep, status=f.status, last='last')) }}">{{ _('Last level of the package') }} · {{ lvl_counts.last }}</a>
+<a class="btn {{ 'primary' if lstate=='done' }}" href="{{ url_for('admin_students', **dict(keep, status=f.status, last='done')) }}">{{ _('Package finished') }} · {{ lvl_counts.done }}</a>
 </div>
-<form class="filters" method="get"><input name="q" value="{{ f.q }}" placeholder="{{ _('Search name, phone, email') }}">
+<form class="filters" method="get">{% if f.status %}<input type="hidden" name="status" value="{{ f.status }}">{% endif %}{% if lstate %}<input type="hidden" name="last" value="{{ lstate }}">{% endif %}<input name="q" value="{{ f.q }}" placeholder="{{ _('Search name, phone, email') }}">
 <select name="level" data-autosubmit><option value="">{{ _('All levels') }}</option>{% for l in levels %}<option value="{{ l.number }}" {{ 'selected' if f.level==l.number|string }}>{{ lvl(l) }}</option>{% endfor %}</select>
 <select name="ct" data-autosubmit><option value="">{{ _('All course types') }}</option>{% for k,en,ar in course_types %}<option value="{{ k }}" {{ 'selected' if f.ct==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select>
 <select name="mode" data-autosubmit><option value="">{{ _('Online and offline') }}</option><option value="online" {{ 'selected' if f.mode=='online' }}>{{ _('Online') }}</option><option value="offline" {{ 'selected' if f.mode=='offline' }}>{{ _('Offline') }}</option></select>
