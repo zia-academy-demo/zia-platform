@@ -2636,8 +2636,10 @@ def register(app):
     def admin_private_act(pid, act):
         if act == "paid":
             ex("UPDATE private_sessions SET paid=1 WHERE id=?", (pid,))
+            audit(g.user["id"], "private_lecture_paid", "private lecture %s" % pid)
         elif act == "cancel":
             ex("UPDATE private_sessions SET status='cancelled' WHERE id=?", (pid,))
+            audit(g.user["id"], "private_lecture_cancelled", "private lecture %s" % pid)
         else:
             abort(404)
         commit()
