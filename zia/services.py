@@ -767,7 +767,7 @@ def process_enrollment(db, eid):
         return e["status"]
     g = find_group_for(db, e["level_id"])
     if g:
-        ex("UPDATE enrollments SET group_id=?, status='active' WHERE id=?", (g["id"], eid), db=db)
+        ex("UPDATE enrollments SET group_id=?, status='active', source=COALESCE(source,'auto') WHERE id=?", (g["id"], eid), db=db)
         ex("UPDATE students SET level_id=? WHERE user_id=?", (e["level_id"], e["student_id"]), db=db)
         resolve_followups(db, e["student_id"], ("unpaid", "renewal"))
         welcome_first(db, e["student_id"], g["id"], eid, g["name"])
@@ -868,7 +868,7 @@ def add_student_to_group(db, student_id, gid, force=False):
     if not force and st["level_id"] and st["level_id"] != g["level_id"]:
         raise ValueError("Group level does not match the student's level.")
     eid = enroll(db, student_id, g["level_id"])
-    ex("UPDATE enrollments SET group_id=?, status='active' WHERE id=?", (gid, eid), db=db)
+    ex("UPDATE enrollments SET group_id=?, status='active', source='manual' WHERE id=?", (gid, eid), db=db)
     ex("UPDATE students SET level_id=?, stage='placed' WHERE user_id=?", (g["level_id"], student_id), db=db)
     resolve_followups(db, student_id, ("placement",))
     welcome_first(db, student_id, gid, eid, g["name"], link="/student")

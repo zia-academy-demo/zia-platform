@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 54
+SCHEMA_VERSION = 55
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -341,6 +341,8 @@ def init_schema(db):
         _migrate_53(db)
     if ver < 54:
         _migrate_54(db)
+    if ver < 55:
+        _migrate_55(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -1121,6 +1123,15 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_55(db):
+    """Schema 55: how a student got into his group — by the system when his payment was confirmed (auto), by the
+    office picking the group (manual), or by a group opened for him on the spot (new_group). Nothing moves."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(enrollments)")]
+    if "source" not in cols:
+        db.execute("ALTER TABLE enrollments ADD COLUMN source TEXT")
     db.commit()
 
 

@@ -1546,6 +1546,9 @@ def register(app):
         except (ValueError, TypeError) as e:
             get_db().rollback()
             flash_(tr(g.lang, str(e)), "err")
+        back = clean(f.get("next"), 200)
+        if back.startswith("/admin/students/"):
+            return redirect(back)
         return redirect(url_for("admin_group", gid=gid))
 
     @app.route("/admin/groups/<int:gid>/action", methods=["POST"])
@@ -1811,6 +1814,15 @@ def register(app):
                          ORDER BY g.start_date""", (u["level_id"],), one=True)
         if unstarted and unstarted["used"] >= unstarted["capacity"]:
             unstarted = None
+        # where he actually sits now, and how he got there: auto when his payment seated him, manual when the office
+        # picked the group, new_group when a group was opened for him on the spot
+        mine = q("""SELECT e.id eid, e.created_at added_at, e.status est, e.source esource, e.group_id,
+                           (SELECT COUNT(*) FROM enrollments e2 WHERE e2.group_id=g.id AND e2.status='active') used,
+                           g.*, l.number lnum
+                    FROM enrollments e JOIN groups g ON g.id=e.group_id JOIN levels l ON l.id=g.level_id
+                    WHERE e.student_id=? AND e.status IN ('active','pending_payment') AND e.group_id IS NOT NULL
+                    ORDER BY e.id DESC LIMIT 1""", (sid,), one=True)
+        numbers = group_numbers()
         # the journey line: each step from the record that proves it, read as one sequence
         _raw = [True,
                 att is not None,
@@ -1835,7 +1847,7 @@ def register(app):
                                acct_tot=acct_tot, lvl_price=prefill_price, book_form=book_form,
                                refunds=refs_rows,
                                money_in=money_in, money_back=money_back, today=S.today().isoformat(), att=att, per=per, open_groups=open_groups, levels=active_levels(),
-                               unstarted=unstarted,
+                               unstarted=unstarted, mine=mine, numbers=numbers,
                                pays=pays_rows,
                                fups=[dict(x, note=follow_note(x["note"], g.lang)) for x in q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,))],
                                msgs=q("SELECT * FROM messages WHERE student_id=? AND via!='whatsapp' ORDER BY id DESC LIMIT 10", (sid,)),
@@ -1939,7 +1951,16 @@ def register(app):
             flash_(tr(g.lang, "Saved."))
         elif a == "to_group":
             try:
-                S.add_student_to_group(get_db(), sid, to_int(f.get("gid")), force=bool(f.get("force")))
+                gid_ = to_int(f.get("gid"))
+                # a manual choice cancels the automatic seat: he is not left in two groups
+                for o in q("""SELECT e.id, g.status gs FROM enrollments e JOIN groups g ON g.id=e.group_id
+                              WHERE e.student_id=? AND e.status='active' AND e.group_id IS NOT NULL AND e.group_id<>?
+                                AND g.status='forming'
+                                AND (SELECT COUNT(*) FROM sessions s WHERE s.group_id=g.id AND s.status='held')=0""",
+                           (sid, gid_), db=get_db()):
+                    ex("UPDATE enrollments SET status='dropped' WHERE id=?", (o["id"],), db=get_db())
+                    audit(g.user["id"], "group_auto_cancelled", "%s %s" % (sid, o["id"]), db=get_db())
+                S.add_student_to_group(get_db(), sid, gid_, force=bool(f.get("force")))
                 commit()
                 flash_(tr(g.lang, "Student added to the group."))
             except ValueError as e:
@@ -1968,6 +1989,8 @@ def register(app):
                                      to_int(f.get("capacity"), 10), f.get("start_date", ""), to_int(f.get("min_students"), 4),
                                      clean(f.get("location")), "", stu["course_type"] or "general", stu["format"] or "group")
                 S.add_student_to_group(get_db(), sid, gid, force=True)
+                ex("""UPDATE enrollments SET source='new_group' WHERE student_id=? AND group_id=?
+                      AND status='active'""", (sid, gid), db=get_db())
                 audit(g.user["id"], "group_created", str(gid))
                 audit(g.user["id"], "to_group", "%s -> %s" % (sid, gid))
                 commit()
@@ -3612,6 +3635,14 @@ def register(app):
         except ValueError:
             return "pending"
         return "progress" if dt <= now else "pending"
+
+    def group_numbers():
+        """A group's number inside its own level: A1 Low 1, A1 Low 2, so two groups of one level are told apart."""
+        out, seen = {}, {}
+        for r in q("SELECT id, level_id FROM groups ORDER BY level_id, COALESCE(start_date,''), id"):
+            seen[r["level_id"]] = seen.get(r["level_id"], 0) + 1
+            out[r["id"]] = seen[r["level_id"]]
+        return out
 
     def placement_for(sid):
         """The placement test the student sat, with the essay he wrote and whatever the instructor wrote on it: the

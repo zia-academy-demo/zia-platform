@@ -171,16 +171,35 @@
 <button class="btn">{{ _('Record the signature') }}</button></form>
 {% if u.contract_signed %}<p class="small"><b>{{ _('The contract was signed on') }} <span class="en">{{ u.contract_at|d }}</span></b> · {{ _('with') }} <b>{{ u.name }}</b> · {{ _('Recorded by') }} {{ who(u.contract_by) if u.contract_by else '—' }}</p>{% endif %}</div>
 
-{# 8 — into the group for his level, or open one #}
+{# 8 — the group he sits in, how he got there, and the way into one #}
 <div class="card"><h3>{{ _('Add to a group') }}</h3>
-{% if unstarted %}
-<p class="small" style="margin:0 0 8px"><span class="badge b-active">{{ _('Not started yet') }}</span> <b>{{ unstarted.name }}</b> · <span class="en">{{ unstarted.start_date|d }}</span> · {{ unstarted.used }}/{{ unstarted.capacity }}<br>{{ _('He goes into it by himself as soon as the payment is confirmed, with no question.') }}</p>
+{% if mine %}
+<div class="row gap wrap" style="align-items:center">
+{% if mine.esource == 'auto' %}<span class="badge b-active">{{ _('Added automatically') }}</span>
+{% elif mine.esource == 'new_group' %}<span class="badge b-active">{{ _('A group opened for him') }}</span>
+{% else %}<span class="badge b-pending">{{ _('Added by hand') }}</span>{% endif %}
+<a class="btn small" href="{{ url_for('admin_group', gid=mine.group_id) }}"><b>{{ lvl(mine.lnum) }} {{ numbers.get(mine.group_id, 1) }}</b></a>
+<span class="small muted">{{ _('Starts') }} <b class="en">{{ mine.start_date|d }}</b> · {{ _('added on') }} <b class="en">{{ mine.added_at|d }}</b> · {{ mine.used }}/{{ mine.capacity }}</span>
+</div>
+{% elif unstarted %}
+<div class="row gap wrap" style="align-items:center">
+<span class="badge b-pending">{{ _('Waiting for the payment') }}</span>
+<a class="btn small" href="{{ url_for('admin_group', gid=unstarted.id) }}"><b>{{ lvl(unstarted.lnum) }} {{ numbers.get(unstarted.id, 1) }}</b></a>
+<span class="small muted">{{ _('Starts') }} <b class="en">{{ unstarted.start_date|d }}</b> · {{ unstarted.used }}/{{ unstarted.capacity }}</span>
+</div>
 {% else %}
-<p class="small" style="margin:0 0 8px">{{ _('No group for this level has yet to start.') }}</p>
-<div class="grid2" style="align-items:start">
-<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="no_group">
-<span class="small muted">{{ _('Leave him without a group until one opens.') }}</span><button class="btn">{{ _('Without a group') }}</button></form>
-<details><summary class="btn small">{{ _('Open a new group for this level') }}</summary>
+<p class="small muted" style="margin:0">{{ _('No group for this level has yet to start.') }}</p>
+{% endif %}
+
+<div class="row gap wrap" style="margin-top:10px;align-items:flex-start">
+<details style="flex:1 1 320px"><summary class="btn primary" style="display:block;text-align:center;font-weight:800">{{ _('Add him to an existing group yourself') }}</summary>
+<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack" style="margin-top:8px">{{ m.csrf_in() }}<input type="hidden" name="action" value="to_group">
+<label>{{ _('Group') }}<select name="gid">{% for gr in open_groups %}<option value="{{ gr.id }}">{{ lvl(gr.lnum) }} {{ numbers.get(gr.id, 1) }} · {{ ct_name(gr.course_type) }} · {{ gr.used }}/{{ gr.capacity }}{% if gr.status=='forming' %} · {{ _('Not started yet') }}{% endif %}</option>{% else %}<option value="">—</option>{% endfor %}</select></label>
+<label class="chk"><input type="checkbox" name="force" value="1"> {{ _('Add even if the level or course type differs') }}</label>
+<p class="small muted" style="margin:0">{{ _('Choosing a group here cancels the automatic seat, so he is not in two groups.') }}</p>
+<button class="btn primary">{{ _('Add to group') }}</button></form></details>
+
+<details style="flex:1 1 320px"><summary class="btn primary" style="display:block;text-align:center;font-weight:800">{{ _('Open a new group for this level and add him to it') }}</summary>
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack" style="margin-top:8px">{{ m.csrf_in() }}<input type="hidden" name="action" value="new_group_for_level">
 <label>{{ _('Group name') }}<input name="name" maxlength="80" value="{{ lvl(u.lnum) }} · {{ ct_name(u.course_type) }} · {{ _('Offline') if u.mode=='offline' else _('Online') }}"></label>
 <label>{{ _('Days') }}</label>{{ m.dayset('6,2') }}
@@ -189,13 +208,22 @@
 <div class="grid3"><label>{{ _('Start') }}<input type="time" name="start_time" value="18:00" required data-dt-show="t"></label><label>{{ _('End') }}<input type="time" name="end_time" value="19:30" required data-dt-show="t"></label>
 <label>{{ _('Capacity') }}<input type="number" name="capacity" value="10" min="1" max="40"></label></div>
 <div class="grid2"><label>{{ _('Minimum to start') }}<input type="number" name="min_students" value="4" min="1"></label><label>{{ _('Location or link') }}<input name="location" maxlength="200"></label></div>
-<button class="btn primary">{{ _('Open a new group for this level') }}</button></form></details>
+<button class="btn primary">{{ _('Open the group and add him') }}</button></form></details>
 </div>
+
+{% if mine and mine.status == 'forming' %}
+<details style="margin-top:8px"><summary class="small">{{ _('The group has not started: edit its dates and details') }}</summary>
+<form method="post" action="{{ url_for('admin_group_edit', gid=mine.group_id) }}" class="stack" style="margin-top:8px">{{ m.csrf_in() }}<input type="hidden" name="next" value="{{ url_for('admin_student', sid=u.id) }}">
+<input type="hidden" name="name" value="{{ mine.name }}"><input type="hidden" name="teacher_id" value="{{ mine.teacher_id or '' }}">
+<input type="hidden" name="mode" value="{{ mine.mode }}"><input type="hidden" name="course_type" value="{{ mine.course_type }}">
+<input type="hidden" name="capacity" value="{{ mine.capacity }}"><input type="hidden" name="min_students" value="{{ mine.min_students }}">
+<input type="hidden" name="location" value="{{ mine.location or '' }}"><input type="hidden" name="online_link" value="{{ mine.online_link or '' }}">
+<div class="grid2"><label>{{ _('First session date') }}<input type="date" name="start_date" data-dt-show="d" value="{{ mine.start_date or '' }}"></label>
+<div><label>{{ _('Days') }}</label>{{ m.dayset(mine.days) }}</div></div>
+<div class="grid2"><label>{{ _('Start') }}<input type="time" name="start_time" value="{{ mine.start_time }}" data-dt-show="t"></label>
+<label>{{ _('End') }}<input type="time" name="end_time" value="{{ mine.end_time }}" data-dt-show="t"></label></div>
+<button class="btn primary">{{ _('Save the group') }}</button></form></details>
 {% endif %}
-<details style="margin-top:8px"><summary class="small">{{ _('Add him to an existing group yourself') }}</summary>
-<form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack" style="margin-top:8px">{{ m.csrf_in() }}<input type="hidden" name="action" value="to_group">
-<label>{{ _('Group') }}<select name="gid">{% for gr in open_groups %}<option value="{{ gr.id }}">{{ gr.name }} · {{ lvl(gr.lnum) }} · {{ ct_name(gr.course_type) }} · {{ gr.used }}/{{ gr.capacity }}</option>{% else %}<option value="">—</option>{% endfor %}</select></label>
-<label class="chk"><input type="checkbox" name="force" value="1"> {{ _('Add even if the level or course type differs') }}</label><button class="btn primary">{{ _('Add to group') }}</button></form></details>
 {% for e in enr_levels %}<div class="li"><div class="row"><b>{{ lvl(e.lnum) }}</b>{{ m.badge(e.status) }}{% if e.times > 1 %}<span class="badge b-pending">{{ e.times|arn }} {{ _('bookings') }}</span>{% endif %}</div><div class="small muted">{{ e.gname or '—' }} · {{ _('Payment') }}: {{ m.badge(e.pay) }}{% if e.att and e.att.pct is not none %} · {{ _('Attendance') }} {{ e.att.pct }}%{% endif %}</div></div>{% endfor %}</div>
 
 {# 9 — the running record: every note, who wrote it, when, and who may read it #}

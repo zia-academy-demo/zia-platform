@@ -2152,6 +2152,17 @@ Result ||| النتيجة
 Suggested level ||| المستوى المقترح
 What he wrote ||| اللي كتبه
 What the instructor wrote on it ||| اللي المدرس كتبه عليه
+Added automatically ||| اتضاف تلقائي
+A group opened for him ||| مجموعة اتفتحت له
+Added by hand ||| اتضاف بإيدك
+Waiting for the payment ||| مستني الدفع
+added on ||| اتضاف في
+Open a new group for this level and add him to it ||| افتح مجموعة جديدة للمستوى ده وضيفه فيها
+Open the group and add him ||| افتح المجموعة وضيفه
+The group has not started: edit its dates and details ||| المجموعة لسه ما بدأتش: عدّل مواعيدها وتفاصيلها
+Save the group ||| احفظ المجموعة
+Choosing a group here cancels the automatic seat, so he is not in two groups. ||| اختيار مجموعة هنا بيلغي التوزيع التلقائي، فميبقاش في مجموعتين.
+Dropped ||| مسحوب
 """
 
 AR = {}
