@@ -1355,7 +1355,8 @@ def deliver_whatsapp(db, user, body, link=""):
     to = wa_number(user["phone"] if "phone" in user.keys() else "")
     if not to:
         return "no_number"
-    token = get_setting("whatsapp_token", "", db=db)
+    from .secrets import get_setting as _secret
+    token = _secret("whatsapp_token", "", db=db)
     pid = get_setting("whatsapp_phone_id", "", db=db)
     if not token or not pid:
         return "no_gateway"

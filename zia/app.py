@@ -3656,10 +3656,11 @@ def register(app):
                 flash_(tr(g.lang, "Saved. The address, the canonical links, the structured data and the sitemap all follow this value."))
                 return redirect(url_for("admin_integrations"))
             if a == "zoom":
+                from .secrets import set_setting as set_secret
                 for k in ("zoom_account_id", "zoom_client_id"):
-                    set_setting(k, clean(request.form.get(k), 120))
+                    set_secret(k, clean(request.form.get(k), 120))
                 if request.form.get("zoom_client_secret"):  # blank = keep the saved secret
-                    set_setting("zoom_client_secret", clean(request.form.get("zoom_client_secret"), 200))
+                    set_secret("zoom_client_secret", clean(request.form.get("zoom_client_secret"), 200))
                 audit(g.user["id"], "zoom_settings")
             elif a == "zoom_clear":
                 for k in ("zoom_account_id", "zoom_client_id", "zoom_client_secret"):
@@ -3670,8 +3671,9 @@ def register(app):
             flash_(tr(g.lang, "Saved."))
             return redirect(url_for("admin_integrations"))
         from . import seo as _seo
-        return render_template("admin/integrations.html", zoom_ok=zoom.configured(get_db()), zoom_id=get_setting("zoom_account_id"),
-                               zoom_client=get_setting("zoom_client_id"), wa_on=get_setting("whatsapp_enabled") == "1",
+        from .secrets import get_setting as get_secret
+        return render_template("admin/integrations.html", zoom_ok=zoom.configured(get_db()), zoom_id=get_secret("zoom_account_id"),
+                               zoom_client=get_secret("zoom_client_id"), wa_on=get_setting("whatsapp_enabled") == "1",
                                site_url=_seo.site(), indexing_on=_seo.indexing(),
                                social=get_setting("social_links"), social_list=_seo.social_links())
 

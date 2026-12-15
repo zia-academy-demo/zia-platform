@@ -5,7 +5,7 @@ import json
 import urllib.parse
 import urllib.request
 
-from .db import get_setting
+from .secrets import get_setting
 
 
 def configured(db):

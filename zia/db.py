@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 57
+SCHEMA_VERSION = 58
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -341,6 +341,8 @@ def init_schema(db):
         _migrate_53(db)
     if ver < 54:
         _migrate_54(db)
+    if ver < 58:
+        _migrate_58(db)
     if ver < 57:
         _migrate_57(db)
     if ver < 56:
@@ -1127,6 +1129,19 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_58(db):
+    """Schema 58: the Zoom and WhatsApp credentials stop sitting in the database in the clear. They are rewritten
+    through the host key, and a host with no key keeps them as they are rather than locking the app out of them."""
+    from . import secrets as SEC
+    if not SEC.available():
+        return
+    for key in SEC.SECRET_KEYS:
+        row = db.execute("SELECT value FROM settings WHERE key=?", (key,)).fetchone()
+        if row and row[0] and not str(row[0]).startswith(SEC.PREFIX):
+            db.execute("UPDATE settings SET value=? WHERE key=?", (SEC.encrypt(row[0]), key))
     db.commit()
 
 
