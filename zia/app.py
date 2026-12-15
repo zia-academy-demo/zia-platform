@@ -575,6 +575,14 @@ def register(app):
             app.logger.exception("unhandled error on %s", request.path)
         except Exception:
             pass
+        # the alarm: a record the owner can see, and a notification, because this host cannot send mail
+        try:
+            from . import errors as E
+            real = getattr(e, "original_exception", None) or e
+            E.alert(app.config["DATABASE"], real, request.path, request.method,
+                    (g.user or {}).get("id") if g.get("user") else None)
+        except Exception:
+            pass
         return render_template("error500.html", lang=g.get("lang", "ar")), 500
 
     # The owner runs the academy, so he holds every staff role. Teacher and student pages are personas, not
@@ -1283,6 +1291,7 @@ def register(app):
         # the copy that lives outside the hosting account: shown here so a silent failure is not silent
         from . import backup as B
         offsite = B.offsite_status(os.path.dirname(app.config["DATABASE"]))
+        from . import errors as E
         last_bk = B.last_backup(os.path.join(os.path.dirname(app.config["DATABASE"]), "backups"))
         bk_age_h = None
         if last_bk:
@@ -1293,7 +1302,8 @@ def register(app):
                 bk_age_h = None
         return render_template("admin/home.html", k=k, journey=journey_rows(), instructors=instructor_rows(), alerts=alerts,
                                ov=ov, kinds=OVERVIEW_KINDS, a=a, b=b, rng=request.args.get("range", "custom"),
-                               visits=visits, offsite=offsite, last_bk=last_bk, bk_age_h=bk_age_h)
+                               visits=visits, offsite=offsite, last_bk=last_bk, bk_age_h=bk_age_h,
+                               err_new=E.unseen(get_db()) if g.user["role"] in ("owner", "admin") else 0)
 
     OVERVIEW_KINDS = {
         # kind: (English label, Arabic label)
@@ -1432,6 +1442,20 @@ def register(app):
         a, b, b_next = overview_range()
         return render_template("admin/visits.html", v=site_visits(a, b_next), a=a, b=b,
                                rng=request.args.get("range", "custom"))
+
+    @app.route("/admin/errors", methods=["GET", "POST"])
+    @need("admin", "owner")
+    def admin_errors():
+        """The pages that broke, one row per fault with a count: what the audit asked for as alerting, on a host
+        that cannot send mail. The red card on the overview stays until someone opens this page."""
+        from . import errors as E
+        db = get_db()
+        if request.method == "POST":
+            E.mark_seen(app.config["DATABASE"])
+            audit(g.user["id"], "errors_seen", "")
+            flash_(tr(g.lang, "Marked as seen."), "ok")
+            return redirect(url_for("admin_errors"))
+        return render_template("admin/errors.html", rows=E.recent(db, 100), unseen=E.unseen(db))
 
     @app.route("/admin/detail/<kind>")
     @need("admin", "owner", "management")

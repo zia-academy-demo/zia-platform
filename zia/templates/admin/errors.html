@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('The error log') }}</h1>
+<div class="muted small">{{ _('Every page that broke, one row per fault with a count. Nothing here shows the person a technical message.') }}</div></div>
+{% if unseen %}<form method="post"><button class="btn primary">{{ _('Mark as seen') }}</button></form>{% endif %}</div>
+{% if rows %}
+<div class="card"><div class="tablewrap"><table class="xls"><thead><tr>
+<th>{{ _('What happened') }}</th><th>{{ _('Page') }}</th><th>{{ _('Times') }}</th><th>{{ _('First time') }}</th><th>{{ _('Last time') }}</th><th>{{ _('Who') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr{% if not r.seen_at %} style="background:#fdf1f0"{% endif %}>
+<td class="small en" style="max-width:420px;word-break:break-word">{{ r.msg or '' }}</td>
+<td class="small en">{{ r.method }} {{ r.path }}</td>
+<td class="en">{{ r.hits|arn }}</td>
+<td class="small en">{{ r.first_at|dt }}</td>
+<td class="small en">{{ r.last_at|dt }}</td>
+<td class="small">{{ r.uname or '—' }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="muted small" style="margin-top:10px">{{ _('The rows with a light red background are new since the last time someone opened this page. The full traceback of each fault is kept in the row, and the host also keeps it in its own error log.') }}</p></div>
+{% else %}
+<div class="card"><p>{{ _('Nothing has broken.') }}</p>
+<p class="muted small">{{ _('When a page breaks, it appears here and reaches the owner and the admins in the bell. This host cannot send mail, so the alarm lives inside the app.') }}</p></div>
+{% endif %}
+{% endblock %}

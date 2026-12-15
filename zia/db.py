@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 58
+SCHEMA_VERSION = 59
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -341,6 +341,8 @@ def init_schema(db):
         _migrate_53(db)
     if ver < 54:
         _migrate_54(db)
+    if ver < 59:
+        _migrate_59(db)
     if ver < 58:
         _migrate_58(db)
     if ver < 57:
@@ -1129,6 +1131,17 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_59(db):
+    """Schema 59: a broken page leaves a record the owner can see, with a count instead of one row per visit."""
+    db.execute("""CREATE TABLE IF NOT EXISTS errors(
+        id INTEGER PRIMARY KEY AUTOINCREMENT, fp TEXT NOT NULL, path TEXT, method TEXT, user_id INTEGER,
+        msg TEXT, trace TEXT, hits INTEGER NOT NULL DEFAULT 1,
+        first_at TEXT NOT NULL DEFAULT (datetime('now')), last_at TEXT NOT NULL DEFAULT (datetime('now')),
+        notified_at TEXT, seen_at TEXT)""")
+    db.execute("CREATE INDEX IF NOT EXISTS ix_errors_fp ON errors(fp)")
     db.commit()
 
 

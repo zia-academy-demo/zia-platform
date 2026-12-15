@@ -2239,6 +2239,23 @@ What it found ||| لقى إيه
 Pass ||| ناجح
 Fail ||| فاشل
 Run this once after the domain points at the new host. A fail names the thing to fix, not a stack trace. ||| شغّله مرة واحدة بعد ما الدومين يبقى على السيرفر الجديد. الفشل بيقولك الحاجة اللي تتظبط، مش رسالة خطأ.
+The error log ||| سجل الأخطاء
+Open the error log ||| افتح سجل الأخطاء
+New page errors ||| أخطاء جديدة في الموقع
+%s faults broke a page and nobody has looked yet. ||| %s خطأ أوقف صفحة ولسه محدش بص.
+Every page that broke, one row per fault with a count. Nothing here shows the person a technical message. ||| كل صفحة وقعت، سطر لكل خطأ ومعاه عدد المرات. مفيش حاجة هنا بتوصل للشخص برسالة تقنية.
+What happened ||| الخطأ
+Page ||| الصفحة
+Times ||| المرات
+First time ||| أول مرة
+Last time ||| آخر مرة
+Who ||| مين
+Mark as seen ||| تم الاطلاع
+Marked as seen. ||| اتعلّم إنه اتشاف.
+Nothing has broken. ||| مفيش أي حاجة وقعت.
+When a page breaks, it appears here and reaches the owner and the admins in the bell. This host cannot send mail, so the alarm lives inside the app. ||| لما صفحة تقع، بتظهر هنا وبتوصل للمالك والأدمن في الجرس. السيرفر ده مش بيبعت إيميل، فعشان كده الإنذار جوّه النظام.
+The rows with a light red background are new since the last time someone opened this page. The full traceback of each fault is kept in the row, and the host also keeps it in its own error log. ||| السطور اللي وراها أحمر فاتح جديدة من آخر مرة حد فتح الصفحة دي. تفاصيل الخطأ الكاملة محفوظة في السطر، والسيرفر كمان بيحفظها في سجل الأخطاء بتاعه.
+A page broke: %s ||| صفحة وقعت: %s
 """
 
 AR = {}
