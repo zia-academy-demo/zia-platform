@@ -219,8 +219,10 @@ def register(app):
     # ---------- the public site's own visit log ----------
     # First-party and server-side: a random id in a cookie of our own, and one row per page view. It answers what a
     # third-party counter cannot: who looked and left without an account. No visitor is named and nothing is shared.
+    # the pages a visitor reads. The login page is not one of them: a session that expires bounces a page's own
+    # poll through /login, and counting those would turn one visitor into dozens of visits.
     PUBLIC_VIEWS = {"index": "home", "articles": "article", "article_page": "article", "stories": "story",
-                    "register_student": "register", "login": "login"}
+                    "register_student": "register"}
     BOT_MARKS = ("bot", "crawl", "spider", "preview", "monitor", "headless", "curl", "wget", "python-", "httpclient")
 
     def note_site_view():
@@ -1239,19 +1241,21 @@ def register(app):
         made an account, and who looked and left without one. A visitor is a first-party session id, not a person."""
         db = get_db()
         one = lambda sql, args=(): q(sql, args, one=True, db=db)["c"]
-        visits = one("SELECT COUNT(*) c FROM site_views WHERE kind='page' AND day>=? AND day<?", (a, b_next))
-        visitors = one("SELECT COUNT(DISTINCT sid) c FROM site_views WHERE kind='page' AND day>=? AND day<?", (a, b_next))
+        visits = one("""SELECT COUNT(*) c FROM site_views WHERE kind='page' AND path<>'/login'
+                        AND day>=? AND day<?""", (a, b_next))
+        visitors = one("""SELECT COUNT(DISTINCT sid) c FROM site_views WHERE kind='page' AND path<>'/login'
+                          AND day>=? AND day<?""", (a, b_next))
         looked = one("""SELECT COUNT(DISTINCT sid) c FROM site_views WHERE kind IN ('courses','levels')
                         AND day>=? AND day<?""", (a, b_next))
         created = one("""SELECT COUNT(*) c FROM users WHERE role='student'
                          AND substr(created_at,1,10)>=? AND substr(created_at,1,10)<?""", (a, b_next))
         # a visitor who never got an account on any visit: he came, looked, and went
         left = one("""SELECT COUNT(DISTINCT sid) c FROM site_views
-                      WHERE kind='page' AND day>=? AND day<? AND user_id IS NULL
+                      WHERE kind='page' AND path<>'/login' AND day>=? AND day<? AND user_id IS NULL
                         AND sid NOT IN (SELECT sid FROM site_views WHERE user_id IS NOT NULL)""", (a, b_next))
         per_day = [dict(r) for r in q("""SELECT day,
-                       SUM(CASE WHEN kind='page' THEN 1 ELSE 0 END) visits,
-                       COUNT(DISTINCT CASE WHEN kind='page' THEN sid END) visitors,
+                       SUM(CASE WHEN kind='page' AND path<>'/login' THEN 1 ELSE 0 END) visits,
+                       COUNT(DISTINCT CASE WHEN kind='page' AND path<>'/login' THEN sid END) visitors,
                        COUNT(DISTINCT CASE WHEN kind<>'page' THEN sid END) looked
                      FROM site_views WHERE day>=? AND day<? GROUP BY day ORDER BY day DESC LIMIT 62""",
                    (a, b_next), db=db)]
