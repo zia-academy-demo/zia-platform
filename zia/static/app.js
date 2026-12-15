@@ -869,3 +869,21 @@ sync();})();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* the site visits: tell the server when a visitor actually scrolled to the courses or the levels. Only on the public
+   page, only once per section per session, and only after a real scroll, so landing on the page does not count. */
+(function(){
+  if(!document.getElementById('courses')) return;
+  var sent={}; try{ sent=JSON.parse(sessionStorage.getItem('ziaSeen')||'{}'); }catch(e){}
+  var scrolled=false;
+  window.addEventListener('scroll',function(){ if(window.scrollY>200) scrolled=true; },{passive:true});
+  function ping(id){
+    if(sent[id]||!scrolled) return;
+    sent[id]=1; try{ sessionStorage.setItem('ziaSeen',JSON.stringify(sent)); }catch(e){}
+    try{ fetch('/t/seen',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({section:id}),keepalive:true}); }catch(e){}
+  }
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting) ping(e.target.id); });},{threshold:0.3});
+  ['courses','levels'].forEach(function(id){ var el=document.getElementById(id); if(el) io.observe(el); });
+})();

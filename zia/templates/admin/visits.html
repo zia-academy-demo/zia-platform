@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('The site visits') }}</h1>
+<div class="muted small">{{ _('From') }} {{ a }} {{ _('to') }} {{ b }}</div></div>
+<a class="btn" href="{{ url_for('admin_home') }}?from={{ a }}&to={{ b }}">{{ _('Back to the overview') }}</a></div>
+<div class="card"><div class="row gap wrap" style="align-items:center"><h3 style="margin:0">{{ _('The period') }}</h3><span class="grow"></span>
+{{ m.rangebar('admin_visits', rng, a, b) }}</div></div>
+<div class="stats">
+<div class="stat"><b>{{ v.visits|arn }}</b><span>{{ _('Visits') }}</span></div>
+<div class="stat"><b>{{ v.visitors|arn }}</b><span>{{ _('Unique visitors') }}</span></div>
+<div class="stat"><b>{{ v.looked|arn }}</b><span>{{ _('Reached the courses') }}</span></div>
+<div class="stat"><b>{{ v.created|arn }}</b><span>{{ _('Created an account') }}</span></div>
+<div class="stat"><b>{{ v.left|arn }}</b><span>{{ _('Left without an account') }}</span></div></div>
+<p class="muted small">{{ _('The public site\'s own numbers, from our own log, day by day.') }}</p>
+<div class="card"><div class="tablewrap"><table class="xls"><thead><tr>
+<th>{{ _('Day') }}</th><th>{{ _('Visits') }}</th><th>{{ _('Unique visitors') }}</th><th>{{ _('Reached the courses') }}</th><th>{{ _('Created an account') }}</th></tr></thead><tbody>
+{% for d in v.days %}<tr><td class="en">{{ d.day|d }}</td><td>{{ d.visits|arn }}</td><td>{{ d.visitors|arn }}</td><td>{{ d.looked|arn }}</td><td>{{ d.created|arn }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">{{ _('No visits in this period.') }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="muted small" style="margin-top:10px">{{ _('A visitor is a first-party session id on our own site, not a person: a visitor who blocks cookies, or comes back on another device, is counted as a new one. Bots and the staff\'s own browsing are not counted.') }}</p></div>
+{% endblock %}

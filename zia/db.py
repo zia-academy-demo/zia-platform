@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 52
+SCHEMA_VERSION = 53
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -337,6 +337,8 @@ def init_schema(db):
         _migrate_51(db)
     if ver < 52:
         _migrate_52(db)
+    if ver < 53:
+        _migrate_53(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -1117,6 +1119,17 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_53(db):
+    """Schema 53: the public site's own visit log, first-party and server-side. One row per page view carrying the
+    visitor's own session id, so the dashboard can show visits, unique visitors, who actually reached the courses,
+    and who left without creating an account. No third-party account is involved and no visitor is identified."""
+    db.execute("""CREATE TABLE IF NOT EXISTS site_views(
+      id INTEGER PRIMARY KEY, at TEXT NOT NULL, day TEXT NOT NULL, sid TEXT NOT NULL,
+      path TEXT NOT NULL DEFAULT '', kind TEXT NOT NULL DEFAULT 'page', user_id INTEGER)""")
+    db.execute("CREATE INDEX IF NOT EXISTS ix_site_views_day ON site_views(day, kind)")
     db.commit()
 
 

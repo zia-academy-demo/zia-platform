@@ -207,13 +207,46 @@ def register(app):
         if q_lang in ("ar", "en") and request.method == "GET":
             g.lang = q_lang
             g.lang_pinned = True
-        if request.method == "POST":
+        if request.method == "POST" and request.endpoint != "site_seen":
             tok = request.form.get("_csrf") or request.headers.get("X-CSRF")
             if not tok or tok != session.get("csrf"):
                 abort(400, "Invalid CSRF token")
+        note_site_view()
         if app.config.get("CHECKS_ON_REQUEST") and not app.config.get("TESTING") and request.endpoint != "static":
             run_checks_once()
             backup_once()
+
+    # ---------- the public site's own visit log ----------
+    # First-party and server-side: a random id in a cookie of our own, and one row per page view. It answers what a
+    # third-party counter cannot: who looked and left without an account. No visitor is named and nothing is shared.
+    PUBLIC_VIEWS = {"index": "home", "articles": "article", "article_page": "article", "stories": "story",
+                    "register_student": "register", "login": "login"}
+    BOT_MARKS = ("bot", "crawl", "spider", "preview", "monitor", "headless", "curl", "wget", "python-", "httpclient")
+
+    def note_site_view():
+        g.site_view = None
+        if request.method != "GET" or request.endpoint not in PUBLIC_VIEWS:
+            return
+        ua = (request.headers.get("User-Agent") or "").lower()
+        if not ua or any(b in ua for b in BOT_MARKS):
+            return
+        sid = request.cookies.get("zia_vid") or ""
+        if not sid or len(sid) < 12:
+            sid = secrets.token_hex(12)
+            g.new_vid = sid
+        g.site_view = (S.now().strftime("%Y-%m-%d %H:%M:%S"), S.today().isoformat(), sid,
+                       request.path[:120], "page", g.user["id"] if g.user else None)
+
+    def write_site_view():
+        row = getattr(g, "site_view", None)
+        if not row:
+            return
+        try:
+            db = get_db()
+            db.execute("""INSERT INTO site_views(at,day,sid,path,kind,user_id) VALUES(?,?,?,?,?,?)""", row)
+            db.commit()
+        except Exception:
+            pass
 
     @app.after_request
     def headers(resp):
@@ -221,6 +254,11 @@ def register(app):
         resp.headers["X-Frame-Options"] = "DENY"
         resp.headers["Referrer-Policy"] = "same-origin"
         resp.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-ancestors 'none'"
+        if request.endpoint in PUBLIC_VIEWS and resp.status_code < 400:
+            write_site_view()
+            vid = getattr(g, "new_vid", "")
+            if vid:
+                resp.set_cookie("zia_vid", vid, max_age=180 * 24 * 3600, httponly=True, samesite="Lax")
         if request.endpoint == "static":
             # style.css and app.js carry ?v= stamps, so they can be cached hard
             resp.headers["Cache-Control"] = "public, max-age=604800"
@@ -602,6 +640,25 @@ def register(app):
         return render_template("public/home.html", levels=active_levels(), stages=level_stages(), reviews=REVIEWS,
                                price_courses=price_courses)
 
+    @app.route("/t/seen", methods=["POST"])
+    def site_seen():
+        """The public page tells the server when a visitor actually got to the courses or the levels. On a one-page
+        site that is the only honest way to count "looked around", and it stays first-party."""
+        data = request.get_json(silent=True) or {}
+        which = data.get("section")
+        if which not in ("courses", "levels"):
+            return ("", 204)
+        sid = request.cookies.get("zia_vid") or ""
+        if sid:
+            try:
+                ex("""INSERT INTO site_views(at,day,sid,path,kind,user_id) VALUES(?,?,?,?,?,?)""",
+                   (S.now().strftime("%Y-%m-%d %H:%M:%S"), S.today().isoformat(), sid, "/#" + which, which,
+                    g.user["id"] if g.user else None))
+                commit()
+            except Exception:
+                pass
+        return ("", 204)
+
     @app.route("/articles")
     def articles():
         return render_template("public/articles.html", articles=ARTICLES, AM=AM,
@@ -762,6 +819,11 @@ def register(app):
             S.notify_staff(get_db(), "registered", "New client registered: %s (%s).", args=(name, phone or email),
                            link="/admin/students/%d" % uid, dedupe="reg-u%d" % uid, admins_first=True)
             audit(uid, "registered")
+            # the visitor who was here a minute ago is this account now: his own session's visits are marked with it,
+            # so "came in and left without an account" does not count him twice
+            vid = request.cookies.get("zia_vid") or ""
+            if vid:
+                ex("UPDATE site_views SET user_id=? WHERE sid=?", (uid, vid))
             commit()
             start_session(q("SELECT * FROM users WHERE id=?", (uid,), one=True))
             return redirect(safe_next(url_for("placement")))
@@ -1129,8 +1191,11 @@ def register(app):
         # the arrivals block: who did what inside the period the admin picks, not a fixed "today"
         a, b, b_next = overview_range()
         ov = {kind: len(overview_rows(kind, a, b, b_next)) for kind in OVERVIEW_KINDS}
+        # the site's own numbers are the owner's: no other role sees them, in the page or in the menu
+        visits = site_visits(a, b_next) if g.user["role"] == "owner" else None
         return render_template("admin/home.html", k=k, journey=journey_rows(), instructors=instructor_rows(), alerts=alerts,
-                               ov=ov, kinds=OVERVIEW_KINDS, a=a, b=b, rng=request.args.get("range", "custom"))
+                               ov=ov, kinds=OVERVIEW_KINDS, a=a, b=b, rng=request.args.get("range", "custom"),
+                               visits=visits)
 
     OVERVIEW_KINDS = {
         # kind: (English label, Arabic label)
@@ -1168,6 +1233,34 @@ def register(app):
             da, db_ = db_, da
             a, b = b, a
         return a, b, (db_ + timedelta(days=1)).isoformat()
+
+    def site_visits(a, b_next):
+        """What the public site did in the period, from our own log: visits, visitors, who reached the courses, who
+        made an account, and who looked and left without one. A visitor is a first-party session id, not a person."""
+        db = get_db()
+        one = lambda sql, args=(): q(sql, args, one=True, db=db)["c"]
+        visits = one("SELECT COUNT(*) c FROM site_views WHERE kind='page' AND day>=? AND day<?", (a, b_next))
+        visitors = one("SELECT COUNT(DISTINCT sid) c FROM site_views WHERE kind='page' AND day>=? AND day<?", (a, b_next))
+        looked = one("""SELECT COUNT(DISTINCT sid) c FROM site_views WHERE kind IN ('courses','levels')
+                        AND day>=? AND day<?""", (a, b_next))
+        created = one("""SELECT COUNT(*) c FROM users WHERE role='student'
+                         AND substr(created_at,1,10)>=? AND substr(created_at,1,10)<?""", (a, b_next))
+        # a visitor who never got an account on any visit: he came, looked, and went
+        left = one("""SELECT COUNT(DISTINCT sid) c FROM site_views
+                      WHERE kind='page' AND day>=? AND day<? AND user_id IS NULL
+                        AND sid NOT IN (SELECT sid FROM site_views WHERE user_id IS NOT NULL)""", (a, b_next))
+        per_day = [dict(r) for r in q("""SELECT day,
+                       SUM(CASE WHEN kind='page' THEN 1 ELSE 0 END) visits,
+                       COUNT(DISTINCT CASE WHEN kind='page' THEN sid END) visitors,
+                       COUNT(DISTINCT CASE WHEN kind<>'page' THEN sid END) looked
+                     FROM site_views WHERE day>=? AND day<? GROUP BY day ORDER BY day DESC LIMIT 62""",
+                   (a, b_next), db=db)]
+        made = {r["d"]: r["c"] for r in q("""SELECT substr(created_at,1,10) d, COUNT(*) c FROM users
+                                             WHERE role='student' AND substr(created_at,1,10)>=?
+                                               AND substr(created_at,1,10)<? GROUP BY 1""", (a, b_next), db=db)}
+        for d in per_day:
+            d["created"] = made.pop(d["day"], 0)
+        return dict(visits=visits, visitors=visitors, looked=looked, created=created, left=left, days=per_day)
 
     def overview_rows(kind, a, b, b_next, term="", status=""):
         """Who did the thing in this period: the name, the phone, when they registered, their level and state."""
@@ -1231,6 +1324,14 @@ def register(app):
         return q(sql, tuple(args))
 
     DETAIL_KINDS = ("in-groups", "paid", "bookings")
+
+    @app.route("/admin/visits")
+    @need("owner")
+    def admin_visits():
+        """The public site's own numbers, day by day, over the same period the arrivals use."""
+        a, b, b_next = overview_range()
+        return render_template("admin/visits.html", v=site_visits(a, b_next), a=a, b=b,
+                               rng=request.args.get("range", "custom"))
 
     @app.route("/admin/detail/<kind>")
     @need("admin", "owner", "management")

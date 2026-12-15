@@ -2130,6 +2130,17 @@ What he paid for ||| دفع فلوس في إيه
 What he booked ||| حجز إيه
 Booked for ||| محجوز بكام
 Paid so far ||| اتدفع منها
+The site visits ||| زيارات الموقع
+Visits ||| زيارات
+Unique visitors ||| زوار مختلفين
+Reached the courses ||| وصلوا للكورسات
+Created an account ||| عملوا حساب
+Left without an account ||| مشيوا من غير حساب
+Day ||| اليوم
+A visitor is a first-party session id on our own site, not a person: a visitor who blocks cookies, or comes back on another device, is counted as a new one. Bots and the staff's own browsing are not counted. ||| الزائر هنا جلسة على موقعنا بإحالتنا، مش شخص: اللي بيقفل الكوكيز، أو يرجع من جهاز تاني، بيتحسب جديد. البوتات وتصفح الموظفين مش محسوبين.
+The public site's own numbers, from our own log, day by day. ||| أرقام الموقع من عندنا، يوم بيوم.
+Day by day ||| يوم بيوم
+No visits in this period. ||| مفيش زيارات في الفترة دي.
 """
 
 AR = {}
