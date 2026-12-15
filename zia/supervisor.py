@@ -219,28 +219,7 @@ def alert_range(f, now=None):
     return start, end
 
 
-def period_range(args, default_days=7, today=None):
-    """The period the page is looking at. A preset — today, this month, this year — or two dates he picks himself.
-    Anything else falls back to the last `default_days` days, which is what the page showed before the filter."""
-    today = today or S.today()
-    per = (args.get("per") or "").strip()
-    frm = _day(args.get("frm"))
-    to = _day(args.get("to"))
-    if per == "today":
-        return today, today, "today"
-    if per == "month":
-        return today.replace(day=1), today, "month"
-    if per == "year":
-        return today.replace(month=1, day=1), today, "year"
-    if frm or to:
-        start = frm or (today - timedelta(days=default_days))
-        end = to or today
-        if end > today:
-            end = today
-        if start > end:
-            start = end
-        return start, end, "range"
-    return today - timedelta(days=default_days), today, "last"
+period_range = S.period_range
 
 
 def _alerts_sql(kind, start, end, now_str):

@@ -1,7 +1,19 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><h1>{{ _('Automation') }}</h1>
 <form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="run"><button class="btn primary">{{ _('Run scheduled checks') }}</button></form></div>
-<div class="stats"><div class="stat"><span>{{ _('Messages this week') }}</span><b>{{ stat.c or 0 }}</b></div><div class="stat"><span>{{ _('Read') }}</span><b>{{ stat.r or 0 }}</b></div><div class="stat"><span>{{ _('Unread') }}</span><b>{{ stat.u or 0 }}</b></div><div class="stat"><span>{{ _('WhatsApp sent this week') }}</span><b>{{ wa_stat.sent or 0 }}</b></div></div>
+<form method="get" class="row gap wrap" style="margin:6px 0 10px">
+<select name="per" data-autosubmit style="max-width:190px">
+<option value="7" {{ 'selected' if per in ('', '7') }}>{{ _('the last 7 days') }}</option>
+<option value="today" {{ 'selected' if per=='today' }}>{{ _('Today') }}</option>
+<option value="month" {{ 'selected' if per=='month' }}>{{ _('This month') }}</option>
+<option value="year" {{ 'selected' if per=='year' }}>{{ _('This year') }}</option>
+</select>
+<label class="row gap">{{ _('From') }}<input type="date" name="frm" value="{{ frm }}" data-dt-show="d"></label>
+<label class="row gap">{{ _('To') }}<input type="date" name="to" value="{{ to }}" data-dt-show="d"></label>
+<button class="btn small">{{ _('Show') }}</button>
+<span class="small muted">{% if period_word %}{{ period_word }}{% else %}{{ _('From') }} <span class="en">{{ p_start|d }}</span> {{ _('To') }} <span class="en">{{ p_end|d }}</span>{% endif %}</span>
+</form>
+<div class="stats"><div class="stat"><span>{{ _('Platform messages') }}</span><b>{{ stat.c or 0 }}</b></div><div class="stat"><span>{{ _('Read') }}</span><b>{{ stat.r or 0 }}</b></div><div class="stat"><span>{{ _('Unread') }}</span><b>{{ stat.u or 0 }}</b></div><div class="stat"><span>{{ _('WhatsApp messages sent') }}</span><b>{{ wa_stat.sent or 0 }}</b>{% if wa_try and not wa_stat.sent %}<small class="muted">{{ _('Recorded for WhatsApp, not delivered') }}: {{ wa_try }}</small>{% endif %}</div></div>
 <div class="card"><p class="small">{{ _('The system runs these checks every 10 minutes: class reminders, sending the exam link at the exam session time, absence follow-ups, unpaid follow-ups, and starting groups that reached their minimum.') }}</p>
 {% if not wa_on %}<p class="small">{{ _('WhatsApp is switched off in the integrations page, so nothing leaves the site.') }}</p>
 {% elif not wa_ready %}<p class="small">{{ _('WhatsApp is switched on but no sender is connected yet, so WhatsApp messages are recorded and not delivered.') }}</p>

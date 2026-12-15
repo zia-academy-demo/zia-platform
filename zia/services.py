@@ -40,6 +40,11 @@ def year_id(db=None):
     return r["id"] if r else None
 
 
+def _today():
+    """The academy's today, for the helpers above that take it as a default."""
+    return today()
+
+
 def today():
     return datetime.now(TZ).date() if TZ else date.today()
 
@@ -91,6 +96,37 @@ def next_dates(start, weekdays, count):
             out.append(d)
         d += timedelta(days=1)
     return out
+
+
+def period_range(args, default_days=7, day=None):
+    """The period a page is looking at. A preset — today, the last seven days, this month, this year — or two dates
+    picked by hand. Anything else falls back to the last `default_days` days, which is what the page showed before."""
+    today = day or _today()
+    per = (args.get("per") or "").strip()
+    def _day(v):
+        try:
+            return parse_date(v) if v else None
+        except (ValueError, TypeError):
+            return None
+    frm = _day(args.get("frm"))
+    to = _day(args.get("to"))
+    if per == "today":
+        return today, today, "today"
+    if per == "month":
+        return today.replace(day=1), today, "month"
+    if per == "year":
+        return today.replace(month=1, day=1), today, "year"
+    if per == "7":
+        return today - timedelta(days=default_days - 1), today, "last"
+    if frm or to:
+        start = frm or (today - timedelta(days=default_days - 1))
+        end = to or today
+        if end > today:
+            end = today
+        if start > end:
+            start = end
+        return start, end, "range"
+    return today - timedelta(days=default_days - 1), today, "last"
 
 
 def refresh_group_names(db):

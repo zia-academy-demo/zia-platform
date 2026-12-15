@@ -2177,6 +2177,9 @@ tasks ||| مهام
 hours ||| ساعات
 Remove this row? ||| أشيل السطر ده؟
 No rows for this course yet. ||| مفيش سطور للكورس ده لسه.
+Platform messages ||| رسائل المنصة
+WhatsApp messages sent ||| رسائل واتساب اتبعتت
+Recorded for WhatsApp, not delivered ||| اتسجلت على واتساب ومحدش اتبعتت
 """
 
 AR = {}

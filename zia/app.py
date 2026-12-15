@@ -2760,10 +2760,28 @@ def register(app):
                 return redirect(url_for("admin_automation"))
         msgs = q("""SELECT m.*, u.name FROM messages m JOIN users u ON u.id=m.student_id
                     ORDER BY m.id DESC LIMIT 40""")
-        stat = q("SELECT COUNT(*) c, SUM(read_at IS NOT NULL) r, SUM(read_at IS NULL) u FROM messages WHERE created_at>=datetime('now','-7 days')", one=True)
+        # the cards count over the period he picks, not a fixed week
+        p_start, p_end, p_mode = S.period_range(request.args, 7, S.today())
+        span = (p_start.isoformat(), p_end.isoformat())
+        stat = q("""SELECT COUNT(*) c, SUM(read_at IS NOT NULL) r, SUM(read_at IS NULL) u FROM messages
+                    WHERE date(created_at) BETWEEN ? AND ?""", span, one=True)
         wa_stat = q("""SELECT SUM(wa_status='sent') sent, SUM(wa_status='failed') failed, SUM(wa_status='no_gateway') nogw,
-                       SUM(wa_status='no_number') nonum FROM messages WHERE created_at>=datetime('now','-7 days')""", one=True)
+                       SUM(wa_status='no_number') nonum FROM messages WHERE date(created_at) BETWEEN ? AND ?""", span, one=True)
+        # what was recorded for WhatsApp at all, so a zero on the card never reads as "nothing happened"
+        wa_try = q("""SELECT COUNT(*) c FROM messages WHERE date(created_at) BETWEEN ? AND ?
+                      AND COALESCE(via,'') IN ('whatsapp','both')""", span, one=True)["c"]
+        if p_mode == "today":
+            period_word = tr(g.lang, "Today")
+        elif p_mode == "month":
+            period_word = tr(g.lang, "This month")
+        elif p_mode == "year":
+            period_word = tr(g.lang, "This year")
+        else:
+            period_word = ""
         return render_template("admin/automation.html", msgs=msgs, stat=stat, wa_stat=wa_stat, preview=preview, form=form,
+                               wa_try=wa_try, p_start=p_start, p_end=p_end, period_word=period_word,
+                               per=(request.args.get("per") or ""), frm=(request.args.get("frm") or ""),
+                               to=(request.args.get("to") or ""),
                                wa_on=get_setting("whatsapp_enabled", "0", db=db) == "1",
                                wa_ready=bool(get_setting("whatsapp_token", "", db=db) and get_setting("whatsapp_phone_id", "", db=db)),
                                groups=q("SELECT id,name FROM groups WHERE status IN ('forming','active') ORDER BY name"),
