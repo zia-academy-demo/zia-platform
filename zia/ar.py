@@ -2121,6 +2121,15 @@ Nobody was absent this week. ||| محدش غاب الأسبوع ده.
 waiting ||| مستنيين
 No trial lecture is scheduled. ||| مفيش محاضرة تجريبية متحددة.
 No compensatory lecture is booked. ||| مفيش محاضرة تعويضية محجوزة.
+rows ||| صفوف
+Was absent ||| غابوا
+Nobody is in a group yet. ||| لسه محدش في مجموعة.
+No money came in yet. ||| لسه مفيش فلوس دخلت.
+No bookings yet. ||| لسه مفيش حجوزات.
+What he paid for ||| دفع فلوس في إيه
+What he booked ||| حجز إيه
+Booked for ||| محجوز بكام
+Paid so far ||| اتدفع منها
 """
 
 AR = {}

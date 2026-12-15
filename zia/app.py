@@ -1142,6 +1142,7 @@ def register(app):
         "to_test": ("Registered, not tested", "سجلوا ولسه ماعملوش الاختبار"),
         "to_chat": ("Tested, need instructor chat", "عملوا الاختبار ومحتاجين كلام مع المدرس"),
         "to_group": ("Ready for a group", "جاهزين لمجموعة"),
+        "absent": ("Was absent", "غابوا"),
     }
 
     def overview_range():
@@ -1204,6 +1205,14 @@ def register(app):
             args = ["placement_done"]
             where.append("""s.stage='tested' AND u.id IN (SELECT user_id FROM audit WHERE action='placement_done' AND at>=? AND at<?)""")
             args += [a, b_next]
+        elif kind == "absent":
+            sql = base.replace("(SELECT MAX(at) FROM audit x WHERE x.user_id=u.id AND x.action=?)",
+                               """(SELECT MAX(ss.date) FROM attendance a JOIN sessions ss ON ss.id=a.session_id
+                                    WHERE a.student_id=u.id AND a.status='absent')""")
+            args = []
+            where.append("""u.id IN (SELECT a.student_id FROM attendance a JOIN sessions ss ON ss.id=a.session_id
+                                     WHERE a.status='absent' AND ss.date>=? AND ss.date<?)""")
+            args += [a, b_next]
         elif kind == "to_group":
             sql = base
             args = ["interview_level"]
@@ -1220,6 +1229,67 @@ def register(app):
             args.append(status)
         sql += " WHERE " + " AND ".join(where) + " ORDER BY u.name"
         return q(sql, tuple(args))
+
+    DETAIL_KINDS = ("in-groups", "paid", "bookings")
+
+    @app.route("/admin/detail/<kind>")
+    @need("admin", "owner", "management")
+    def admin_detail(kind):
+        """The rows behind a card on the overview: who is in the groups, where the money came from, and what was
+        booked. Each page answers the number it was opened from, row by row."""
+        if kind not in DETAIL_KINDS:
+            abort(404)
+        db = get_db()
+        rows, total, title = [], None, ""
+        if kind == "in-groups":
+            title = "Students in groups"
+            rows = [dict(r) for r in q("""SELECT u.id, u.name, u.phone, l.name_en lvl, g.name gname, g.id gid, e.status est,
+                                                 e.package_levels pkg
+                                          FROM enrollments e JOIN users u ON u.id=e.student_id
+                                          LEFT JOIN levels l ON l.id=e.level_id
+                                          LEFT JOIN groups g ON g.id=e.group_id
+                                          WHERE e.status='active'
+                                            AND e.id=(SELECT MAX(e2.id) FROM enrollments e2
+                                                       WHERE e2.student_id=u.id AND e2.status='active')
+                                          ORDER BY u.name""", db=db)]
+        elif kind == "paid":
+            title = "Total payments received (EGP)"
+            money_in = [dict(r, sign=1) for r in q("""
+                SELECT p.id, u.name, u.phone, p.amount, p.method, p.paid_at AS at, p.receipt_no,
+                       (SELECT b2.offer_label FROM bookings b2 WHERE b2.enrollment_id=p.enrollment_id
+                         ORDER BY b2.id DESC LIMIT 1) offer_label,
+                       (SELECT b2.levels FROM bookings b2 WHERE b2.enrollment_id=p.enrollment_id
+                         ORDER BY b2.id DESC LIMIT 1) bl,
+                       (SELECT e2.package_levels FROM enrollments e2 WHERE e2.id=p.enrollment_id) pkg,
+                       (SELECT l2.name_en FROM enrollments e2 JOIN levels l2 ON l2.id=e2.level_id
+                         WHERE e2.id=p.enrollment_id) lvl
+                FROM payments p JOIN users u ON u.id=p.student_id
+                WHERE p.status='approved' ORDER BY p.paid_at DESC, p.id DESC""", db=db)]
+            money_back = [dict(r, sign=-1) for r in q("""
+                SELECT r.id, u.name, u.phone, r.amount, r.method, r.date AS at, r.reason AS offer_label
+                FROM refunds r JOIN users u ON u.id=r.student_id
+                WHERE r.kind='cash' AND r.status='confirmed' ORDER BY r.date DESC""", db=db)]
+            rows = sorted(money_in + money_back, key=lambda x: x["at"] or "", reverse=True)
+            total = sum(x["amount"] * x["sign"] for x in rows)
+        else:
+            title = "Bookings"
+            # the same rows the card counts: every registration that is still live, whatever was paid on it
+            rows = [dict(r) for r in q("""
+                SELECT e.id, u.id sid, u.name, u.phone, e.package_levels pkg, l.name_en lvl, e.status est,
+                       MAX(0, COALESCE(e.price,0) - COALESCE(e.discount,0) - COALESCE(e.credit,0)) amount,
+                       e.created_at AS at,
+                       (SELECT COALESCE(SUM(pp.amount),0) FROM payments pp
+                         WHERE pp.enrollment_id=e.id AND pp.status='approved') paid,
+                       g.name gname,
+                       (SELECT b2.offer_label FROM bookings b2 WHERE b2.enrollment_id=e.id
+                         ORDER BY b2.id DESC LIMIT 1) offer_label
+                FROM enrollments e JOIN users u ON u.id=e.student_id
+                LEFT JOIN levels l ON l.id=e.level_id LEFT JOIN groups g ON g.id=e.group_id
+                WHERE e.status IN ('active','pending_payment','waitlist')
+                ORDER BY e.created_at DESC, e.id DESC""", db=db)]
+            total = sum(x["amount"] or 0 for x in rows)
+        return render_template("admin/overview_detail.html", kind=kind, rows=rows, total=total,
+                               title=title, count=len(rows))
 
     @app.route("/admin/overview/<kind>")
     @need("admin")

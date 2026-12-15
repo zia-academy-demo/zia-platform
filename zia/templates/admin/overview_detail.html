@@ -1,0 +1,37 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _(title) }}</h1>
+<div class="muted small">{{ count|arn }} {% if kind == 'paid' %}{{ _('rows') }}{% elif kind == 'bookings' %}{{ _('bookings') }}{% else %}{{ _('students') }}{% endif %}
+{% if total is not none %} · {{ _('Total') }}: <b>{{ money(total) }} EGP</b>{% endif %}</div></div>
+<a class="btn" href="{{ url_for('admin_home') }}">{{ _('Back to the overview') }}</a></div>
+
+<div class="card"><div class="tablewrap"><table class="xls">
+{% if kind == 'in-groups' %}
+<thead><tr><th>{{ _('Name') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Level') }}</th><th>{{ _('Group') }}</th><th>{{ _('Package') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{ url_for('admin_student', sid=r.id) }}">{{ r.name }}</a></td><td><bdi>{{ r.phone or '—' }}</bdi></td>
+<td>{{ r.lvl or '—' }}</td><td>{% if r.gname %}<a href="{{ url_for('admin_group', gid=r.gid) if r.gid else '#' }}">{{ r.gname }}</a>{% else %}—{% endif %}</td>
+<td>{{ lvcount(r.pkg) if r.pkg else '—' }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">{{ _('Nobody is in a group yet.') }}</td></tr>{% endfor %}</tbody>
+
+{% elif kind == 'paid' %}
+<thead><tr><th>{{ _('Date') }}</th><th>{{ _('Name') }}</th><th>{{ _('Phone') }}</th><th>{{ _('What he paid for') }}</th><th>{{ _('Method') }}</th><th>{{ _('Amount') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td class="en">{{ r.at|d }}</td>
+<td><a href="{{ url_for('admin_student', sid=r.id) if r.sign > 0 else '#' }}">{{ r.name }}</a>{% if r.sign < 0 %} <span class="badge">{{ _('Refund') }}</span>{% endif %}</td>
+<td><bdi>{{ r.phone or '—' }}</bdi></td>
+<td>{{ r.offer_label or (lvcount(r.pkg) ~ ' · ' ~ r.lvl if r.pkg and r.lvl else r.lvl or '—') }}{% if r.reason %}<div class="muted small">{{ r.reason }}</div>{% endif %}</td>
+<td>{{ _('Bank account') if r.method=='bank' else _(r.method|capitalize) if r.method else '—' }}</td>
+<td>{{ money(r.amount * r.sign) }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">{{ _('No money came in yet.') }}</td></tr>{% endfor %}</tbody>
+{% if rows %}<tfoot><tr><th colspan="5">{{ _('Total') }}</th><th>{{ money(total) }}</th></tr></tfoot>{% endif %}
+
+{% else %}
+<thead><tr><th>{{ _('Date') }}</th><th>{{ _('Name') }}</th><th>{{ _('Phone') }}</th><th>{{ _('What he booked') }}</th><th>{{ _('Booked for') }}</th><th>{{ _('Paid so far') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td class="en">{{ (r.at or '')[:10]|d }}</td><td><a href="{{ url_for('admin_student', sid=r.sid) }}">{{ r.name }}</a></td>
+<td><bdi>{{ r.phone or '—' }}</bdi></td>
+<td>{% if r.offer_label %}{{ r.offer_label }}{% endif %}{% if r.pkg %} {{ lvcount(r.pkg) }}{% endif %}{% if not r.offer_label and not r.pkg %}—{% endif %}</td>
+<td>{{ money(r.amount) }}{% if r.lvl %}<div class="muted small">{{ r.lvl }}{% if r.gname %} · {{ r.gname }}{% endif %}</div>{% endif %}</td>
+<td>{{ money(r.paid) }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">{{ _('No bookings yet.') }}</td></tr>{% endfor %}</tbody>
+{% if rows %}<tfoot><tr><th colspan="5">{{ _('Total') }}</th><th>{{ money(total) }}</th></tr></tfoot>{% endif %}
+{% endif %}
+</table></div></div>
+{% endblock %}

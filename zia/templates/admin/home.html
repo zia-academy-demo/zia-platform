@@ -3,13 +3,13 @@
 <a class="stat" href="{{ url_for('admin_students') }}"><b>{{ k.students }}</b><span>{{ _('Students') }}</span></a>
 <a class="stat" href="{{ url_for('admin_groups') }}"><b>{{ k.groups }}</b><span>{{ _('Open groups') }}</span></a>
 <a class="stat" href="{{ url_for('admin_instructors') }}"><b>{{ k.instructors }}</b><span>{{ _('Teachers') }}</span></a>
-<div class="stat"><b>{{ k.in_groups }}</b><span>{{ _('Students in groups') }}</span></div>
+<a class="stat" href="{{ url_for('admin_detail', kind='in-groups') }}"><b>{{ k.in_groups }}</b><span>{{ _('Students in groups') }}</span></a>
 <a class="stat" href="{{ url_for('admin_payments') }}"><b>{{ k.pending_pay }}</b><span>{{ _('Payments to review') }}</span></a>
-<div class="stat"><b>{{ money(k.paid_total) }}</b><span>{{ _('Total payments received (EGP)') }}</span></div>
-<div class="stat"><b>{{ k.bookings }}</b><span>{{ _('Bookings') }}</span></div>
+<a class="stat" href="{{ url_for('admin_detail', kind='paid') }}"><b>{{ money(k.paid_total) }}</b><span>{{ _('Total payments received (EGP)') }}</span></a>
+<a class="stat" href="{{ url_for('admin_detail', kind='bookings') }}"><b>{{ k.bookings }}</b><span>{{ _('Bookings') }}</span></a>
 <a class="stat" href="{{ url_for('admin_meetings') }}"><b>{{ k.meetings }}</b><span>{{ _('Intro meetings to arrange') }}</span></a>
 <a class="stat" href="{{ url_for('admin_trial') }}"><b>{{ k.trials }}</b><span>{{ _('Trial lectures to arrange') }}</span></a>
-<div class="stat"><b>{{ k.absences }}</b><span>{{ _('Absences today') }}</span></div></div>
+</div>
 
 <div class="card"><div class="row gap wrap" style="align-items:center">
 <h3 style="margin:0">{{ _('Arrivals') }}</h3><span class="grow"></span>
