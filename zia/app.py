@@ -659,12 +659,21 @@ def register(app):
         except (TypeError, ValueError):
             return d
 
-    def save_upload(f, allowed, prefix):
+    def save_upload(f, allowed, prefix, max_mb=None):
+        """Saves one upload and returns its stored name. The host caps every request at 15 MB; a kind that never
+        needs that much says so here, so a screenshot of a transfer cannot arrive as 15 MB."""
         if not f or not f.filename:
             return ""
         ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
         if ext not in allowed:
             raise ValueError("File type not allowed.")
+        if max_mb:
+            pos = f.stream.tell() if hasattr(f.stream, "tell") else 0
+            f.stream.seek(0, 2)
+            size = f.stream.tell()
+            f.stream.seek(pos)
+            if size > max_mb * 1024 * 1024:
+                raise ValueError(tr(g.lang, "The file is too large.") + " (%d MB)" % max_mb)
         name = "%s-%s-%s" % (prefix, secrets.token_hex(6), secure_filename(f.filename) or "file." + ext)
         f.save(os.path.join(app.config["UPLOAD_DIR"], name))
         return name
@@ -4613,7 +4622,7 @@ def register(app):
             try:
                 if not e:
                     raise ValueError("Choose a level.")
-                proof = save_upload(request.files.get("proof"), PROOF_EXT, "p")
+                proof = save_upload(request.files.get("proof"), PROOF_EXT, "p", max_mb=5)
                 if not proof:
                     raise ValueError("Attach the transfer screenshot.")
                 lvl = q("SELECT price FROM levels WHERE id=?", (e["level_id"],), one=True)

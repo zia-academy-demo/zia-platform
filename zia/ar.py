@@ -2258,6 +2258,7 @@ The rows with a light red background are new since the last time someone opened 
 A page broke: %s ||| صفحة وقعت: %s
 You have exported a lot in the last hour. Try again later. ||| صدّرت حاجات كتير في آخر ساعة. جرّب تاني بعد شوية.
 You sent a lot of payment notices in the last hour. Try again later. ||| بعت إشعارات دفع كتير في آخر ساعة. جرّب تاني بعد شوية.
+The file is too large. ||| الملف كبير أوي.
 """
 
 AR = {}
