@@ -455,10 +455,41 @@ def review_refund(db, rid, confirm, user_id):
     audit(user_id, "refund_" + ("confirmed" if confirm else "rejected"), str(rid), db=db)
 
 
+def _receipt_ranges(pays):
+    """Where each approved payment sits in the money that has come in, in the order it came, with its receipt number.
+    A payment with no number still moves the money, it just cannot name a receipt."""
+    out, at = [], 0
+    for p in pays:
+        amt = p["amount"] or 0
+        if amt <= 0:
+            continue
+        no = (p["receipt_no"] or "").strip()
+        if no:
+            out.append((at, at + amt, no))
+        at += amt
+    return out
+
+
+def _receipts_in(ranges, start, end):
+    """The receipt numbers of the payments that paid the part of the plan between start and end."""
+    if end <= start:
+        return []
+    seen, out = set(), []
+    for s, e, no in ranges:
+        if s < end and e > start and no not in seen:
+            seen.add(no)
+            out.append(no)
+    return out
+
+
 def installments_for(db, eid):
     """Each installment is settled out of the approved payments in order, so the money lives in one place only."""
     rows = q("SELECT * FROM installments WHERE enrollment_id=? ORDER BY position", (eid,), db=db)
     paid = enrollment_money(db, eid)["paid"]
+    # the receipts ride with the money: an installment names the receipt numbers of the payments that covered it
+    covers = _receipt_ranges(q("""SELECT amount, receipt_no FROM payments
+                                  WHERE enrollment_id=? AND status='approved'
+                                  ORDER BY COALESCE(paid_at,''), id""", (eid,), db=db))
     out, cum = [], 0
     t = today().isoformat()
     for r in rows:
@@ -471,7 +502,8 @@ def installments_for(db, eid):
         else:
             state = "due"
         out.append(dict(r, paid_part=covered, left=r["amount"] - covered, state=state,
-                        days_late=(parse_date(t) - parse_date(r["due_date"])).days if state == "late" else 0))
+                        days_late=(parse_date(t) - parse_date(r["due_date"])).days if state == "late" else 0,
+                        receipts=_receipts_in(covers, before, before + covered)))
     return out
 
 
@@ -485,6 +517,13 @@ def installments_map(db, eids, money=None):
     rows = q("SELECT * FROM installments WHERE enrollment_id IN (%s) ORDER BY enrollment_id, position" % marks,
              tuple(eids), db=db)
     money = money if money is not None else enrollment_money_map(db, eids)
+    pays = q("""SELECT enrollment_id, amount, receipt_no FROM payments
+                WHERE status='approved' AND enrollment_id IN (%s)
+                ORDER BY enrollment_id, COALESCE(paid_at,''), id""" % marks, tuple(eids), db=db)
+    covers = {}
+    for p in pays:
+        covers.setdefault(p["enrollment_id"], []).append(p)
+    covers = {e: _receipt_ranges(v) for e, v in covers.items()}
     t = today().isoformat()
     out = {e: [] for e in eids}
     cum = {e: 0 for e in eids}
@@ -501,7 +540,8 @@ def installments_map(db, eids, money=None):
         else:
             state = "due"
         out.setdefault(eid, []).append(dict(r, paid_part=covered, left=r["amount"] - covered, state=state,
-                                            days_late=(parse_date(t) - parse_date(r["due_date"])).days if state == "late" else 0))
+                                            days_late=(parse_date(t) - parse_date(r["due_date"])).days if state == "late" else 0,
+                                            receipts=_receipts_in(covers.get(eid, []), before, before + covered)))
     return out
 
 

@@ -133,7 +133,7 @@
 
 <details class="acc-num"><summary><span class="lab">{{ _('Paid') }}</span><b>{{ money(a.money.paid) }}</b><small>{% if a.pays %}{{ a.pays|length|arn }} {{ _('payments') }}{% else %}{{ _('nothing paid yet') }}{% endif %}</small><span class="ar">▾</span></summary>
 <div class="acc-num-det">
-{% for p in a.pays %}<div class="det-line"><span>{{ money(p.amount) }} · <span class="en">{{ p.paid_at|d }}</span>{% if p.note %} · {{ p.note }}{% endif %}{% if p.channel=='placement' %} · {{ _('Placement test fee') }}{% endif %}</span>{{ m.badge(p.status) }}</div>{% else %}<p class="muted small">{{ _('No payment recorded on this booking.') }}</p>{% endfor %}
+{% for p in a.pays %}<div class="det-line"><span>{{ money(p.amount) }} · <span class="en">{{ p.paid_at|d }}</span>{% if p.receipt_no %} · <span class="en">{{ p.receipt_no }}</span>{% endif %}{% if p.note %} · {{ p.note }}{% endif %}{% if p.channel=='placement' %} · {{ _('Placement test fee') }}{% endif %}</span>{{ m.badge(p.status) }}</div>{% else %}<p class="muted small">{{ _('No payment recorded on this booking.') }}</p>{% endfor %}
 {% for r in a.refs %}<div class="det-line"><span>{{ _('Refunded') }} {{ money(r.amount) }} · <span class="en">{{ r.date|d }}</span>{% if r.reason %} · {{ r.reason }}{% endif %}</span>{{ m.badge(r.status or 'pending') }}</div>{% endfor %}
 </div></details>
 
@@ -144,11 +144,12 @@
 
 <details class="acc-num"><summary><span class="lab">{{ _('Installments') }}</span><b>{{ a.inst|length|arn }}</b><small>{% if a.inst %}<span class="en">{{ a.inst[0].due_date|d }}</span>{% else %}—{% endif %}</small><span class="ar">▾</span></summary>
 <div class="acc-num-det">
-{% if a.inst %}<div class="tablewrap"><table class="xls"><colgroup><col style="width:7%"><col style="width:18%"><col style="width:17%"><col style="width:17%"><col style="width:22%"><col style="width:19%"></colgroup>
-<thead><tr><th>#</th><th>{{ _('Due date') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Paid') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>
+{% if a.inst %}<div class="tablewrap"><table class="xls"><colgroup><col style="width:6%"><col style="width:15%"><col style="width:13%"><col style="width:13%"><col style="width:18%"><col style="width:17%"><col style="width:18%"></colgroup>
+<thead><tr><th>#</th><th>{{ _('Due date') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Paid') }}</th><th>{{ _('Status') }}</th><th>{{ _('Receipt number') }}</th><th></th></tr></thead><tbody>
 {% for i in a.inst %}<tr><td>{{ i.position|arn }}</td><td class="en">{{ i.due_date|d }}</td><td>{{ money(i.amount) }}</td><td>{{ money(i.paid_part) }}</td>
 <td>{% if i.state=='paid' %}{{ m.badge('approved') }}{% elif i.state=='late' %}<span class="badge b-pending">{{ _('Late') }} {{ i.days_late|arn }} {{ _('days') }}</span>{% else %}{{ m.badge('pending') }}{% endif %}</td>
-<td>{% if i.state!='paid' %}<form method="post" action="{{ url_for('admin_payment_new') }}" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="_once" value="{{ once() }}"><input type="hidden" name="eid" value="{{ a.id }}"><input type="hidden" name="amount" value="{{ i.left }}"><input type="hidden" name="method" value="cash"><input type="hidden" name="note" value="{{ _('Installment') }} {{ i.position }}"><button class="btn small">{{ _('Record this installment') }}</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="muted small">{{ _('No installment plan on this booking.') }}</p>{% endif %}
+<td class="en">{% if i.receipts %}<div>{{ i.receipts|join(' · ') }}</div>{% endif %}{% if i.state!='paid' %}<input form="pf{{ a.id }}-{{ i.position }}" name="receipt_no" maxlength="40" dir="ltr" placeholder="{{ _('Number') }}" style="max-width:130px" title="{{ _('The number on the paper receipt') }}">{% elif not i.receipts %}—{% endif %}</td>
+<td>{% if i.state!='paid' %}<form method="post" action="{{ url_for('admin_payment_new') }}" class="row gap" id="pf{{ a.id }}-{{ i.position }}">{{ m.csrf_in() }}<input type="hidden" name="_once" value="{{ once() }}"><input type="hidden" name="eid" value="{{ a.id }}"><input type="hidden" name="amount" value="{{ i.left }}"><input type="hidden" name="method" value="cash"><input type="hidden" name="next" value="{{ url_for('admin_student', sid=u.id) }}"><input type="hidden" name="note" value="{{ _('Installment') }} {{ i.position }}"><button class="btn small">{{ _('Record this installment') }}</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="muted small">{{ _('No installment plan on this booking.') }}</p>{% endif %}
 </div></details>
 </div>
 

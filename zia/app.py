@@ -2292,7 +2292,12 @@ def register(app):
         except ValueError as ex_:
             get_db().rollback()
             flash_(tr(g.lang, str(ex_)), "err")
-        return redirect(url_for("admin_payments"))
+        # a payment recorded from the student's own page comes back to that page, so he sees the row settled with its
+        # receipt number; from the desk page it goes back to the desk list
+        back = clean(f.get("next"), 200)
+        if not back.startswith("/") or back.startswith("//"):
+            back = url_for("admin_payments")
+        return redirect(back)
 
     @app.route("/admin/refunds")
     @need("admin", "management", "ops", "accountant")
@@ -2386,10 +2391,11 @@ def register(app):
         out = io.StringIO()
         w = csv.writer(out)
         if what == "payments":
-            w.writerow(["id", "student", "level", "amount", "method", "status", "date", "reference"])
+            w.writerow(["id", "student", "level", "amount", "method", "status", "date", "receipt_no", "reference"])
             for r in q("""SELECT p.*, u.name, l.number lnum FROM payments p JOIN users u ON u.id=p.student_id
                           LEFT JOIN enrollments e ON e.id=p.enrollment_id LEFT JOIN levels l ON l.id=e.level_id ORDER BY p.paid_at"""):
-                w.writerow([r["id"], r["name"], r["lnum"], r["amount"], r["method"], r["status"], r["paid_at"], r["reference"]])
+                w.writerow([r["id"], r["name"], r["lnum"], r["amount"], r["method"], r["status"], r["paid_at"],
+                            r["receipt_no"] or "", r["reference"]])
         elif what == "students" and g.user["role"] in ("admin", "owner", "management"):
             w.writerow(["id", "name", "phone", "email", "level", "status"])
             for r in student_rows():

@@ -13,15 +13,16 @@
 {% else %}<tr><td colspan="5" class="muted">{{ _('Nobody is in a group yet.') }}</td></tr>{% endfor %}</tbody>
 
 {% elif kind == 'paid' %}
-<thead><tr><th>{{ _('Date') }}</th><th>{{ _('Name') }}</th><th>{{ _('Phone') }}</th><th>{{ _('What he paid for') }}</th><th>{{ _('Method') }}</th><th>{{ _('Amount') }}</th></tr></thead><tbody>
+<thead><tr><th>{{ _('Date') }}</th><th>{{ _('Name') }}</th><th>{{ _('Phone') }}</th><th>{{ _('What he paid for') }}</th><th>{{ _('Method') }}</th><th>{{ _('Receipt number') }}</th><th>{{ _('Amount') }}</th></tr></thead><tbody>
 {% for r in rows %}<tr><td class="en">{{ r.at|d }}</td>
 <td><a href="{{ url_for('admin_student', sid=r.id) if r.sign > 0 else '#' }}">{{ r.name }}</a>{% if r.sign < 0 %} <span class="badge">{{ _('Refund') }}</span>{% endif %}</td>
 <td><bdi>{{ r.phone or '—' }}</bdi></td>
 <td>{{ r.offer_label or (lvcount(r.pkg) ~ ' · ' ~ r.lvl if r.pkg and r.lvl else r.lvl or '—') }}{% if r.reason %}<div class="muted small">{{ r.reason }}</div>{% endif %}</td>
 <td>{{ _('Bank account') if r.method=='bank' else _(r.method|capitalize) if r.method else '—' }}</td>
+<td class="en">{{ r.receipt_no or '—' }}</td>
 <td>{{ money(r.amount * r.sign) }}</td></tr>
-{% else %}<tr><td colspan="6" class="muted">{{ _('No money came in yet.') }}</td></tr>{% endfor %}</tbody>
-{% if rows %}<tfoot><tr><th colspan="5">{{ _('Total') }}</th><th>{{ money(total) }}</th></tr></tfoot>{% endif %}
+{% else %}<tr><td colspan="7" class="muted">{{ _('No money came in yet.') }}</td></tr>{% endfor %}</tbody>
+{% if rows %}<tfoot><tr><th colspan="6">{{ _('Total') }}</th><th>{{ money(total) }}</th></tr></tfoot>{% endif %}
 
 {% else %}
 <thead><tr><th>{{ _('Date') }}</th><th>{{ _('Name') }}</th><th>{{ _('Phone') }}</th><th>{{ _('What he booked') }}</th><th>{{ _('Booked for') }}</th><th>{{ _('Paid so far') }}</th></tr></thead><tbody>
