@@ -31,7 +31,7 @@
 <meta name="twitter:description" content="{{ og_desc }}">
 <meta name="twitter:image" content="{{ asset_base }}/static/og-image.png">
 {% block jsonld %}{% endblock %}
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261214g"></head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261216a"></head>
 <body class="role-{{ me.role if me else 'guest' }}" translate="no">
 {% macro flashes() %}{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, t in msgs %}<div class="flash {{ c }}" role="status">{{ t }}</div>{% endfor %}{% endwith %}{% endmacro %}
 {% if me %}
@@ -80,7 +80,7 @@
 <div class="main">
   <header class="top">
     <button class="burger" data-toggle="side" aria-label="Menu">☰</button>
-    <span class="crumb">{{ _('Zia Academy') }} / {{ _(role_name(me.role)) }}</span>
+    <span class="crumb"><span class="crumb-brand">{{ _('Zia Academy') }} / </span>{{ _(role_name(me.role)) }}</span>
     <span class="grow"></span>
     <a class="bell" href="{{ url_for('notifications') }}" aria-label="{{ _('Notifications') }}"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg>{% if unread() %}<b>{{ unread() }}</b>{% endif %}</a>
     <a class="lang" href="{{ url_for('set_lang', code='en' if lang=='ar' else 'ar') }}">{{ 'English' if lang=='ar' else 'العربية' }}</a>

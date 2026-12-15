@@ -2205,6 +2205,8 @@ a moment ago ||| دلوقتي
 %s days ago ||| فات عليها %s يوم
 The off-site copy is not set up. ||| النسخ برة الحساب مش متظبط.
 No copy leaves the hosting account now, and the nightly archive stays on the server as it always did. ||| مفيش نسخة بتخرج برة حساب الاستضافة دلوقتي، ونسخة الليل بتفضل على السيرفر زي ما كانت.
+%s to %s of %s ||| %s لـ %s من %s
+Previous ||| اللي قبل
 """
 
 AR = {}

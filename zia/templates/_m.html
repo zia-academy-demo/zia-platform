@@ -13,3 +13,12 @@
 <a class="btn small {{ 'primary' if rng=='year' }}" href="{{ url_for(endpoint) }}?range=year">{{ _('This year') }}</a>
 <form method="get" class="row gap" style="margin:0"><input type="date" name="from" value="{{ a }}" data-dt-show="d"><input type="date" name="to" value="{{ b }}" data-dt-show="d"><button class="btn small">{{ _('Pick a range') }}</button></form>
 </div>{% endmacro %}
+{% macro pager(pg, endpoint, keep) %}
+{% if pg and pg.pages > 1 %}
+<div class="pager row gap wrap" style="align-items:center;margin-top:10px">
+<span class="small muted">{{ _('%s to %s of %s')|format(pg.first, pg.last, pg.total) }}</span><span class="grow"></span>
+{% if pg.page > 1 %}<a class="btn small" href="{{ url_for(endpoint, page=pg.page-1, **keep) }}">{{ _('Previous') }}</a>{% endif %}
+<span class="badge">{{ pg.page }} / {{ pg.pages }}</span>
+{% if pg.page < pg.pages %}<a class="btn small" href="{{ url_for(endpoint, page=pg.page+1, **keep) }}">{{ _('Next') }}</a>{% endif %}
+</div>{% endif %}
+{% endmacro %}

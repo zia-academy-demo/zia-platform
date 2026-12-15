@@ -62,7 +62,7 @@ def test_every_page_renders(env, lang):
     app, info = env
     g = info["group"]
     assert client(app, None, lang).get("/").status_code == 200
-    o = client(app, "mousa@test.local", lang)
+    o = client(app, "owner@test.local", lang)
     for u in ["/admin", "/admin/groups", "/admin/groups?ct=kids", "/admin/groups/%d" % g, "/admin/students?ct=business&mode=online",
               "/admin/students/%d" % info["students"][0], "/admin/placement", "/admin/levels", "/admin/offers", "/admin/integrations",
               "/admin/instructors", "/admin/users", "/admin/automation", "/admin/levels/7/exam", "/notifications", "/placement"]:
@@ -71,13 +71,15 @@ def test_every_page_renders(env, lang):
     sid = q("SELECT id FROM sessions WHERE group_id=? ORDER BY number LIMIT 1", (g,), one=True, db=db)["id"]
     lv = q("SELECT level_id FROM groups WHERE id=?", (g,), one=True, db=db)["level_id"]
     db.close()
-    for u in ["/admin/meetings", "/admin/lectures", "/admin/quiz?level=%d&no=1" % lv, "/admin/quiz"]:
+    # /admin/lectures is gone: the recorded free lectures were removed on purpose, so the page is not part of the net
+    for u in ["/admin/meetings", "/admin/quiz?level=%d&no=1" % lv, "/admin/quiz"]:
         assert o.get(u).status_code == 200, u
     t = client(app, "sara@test.local", lang)
     for u in ["/teacher/groups/%d" % g, "/teacher/meetings", "/teacher/groups/%d/scores" % g, "/teacher/session/%d/grade" % sid]:
         assert t.get(u).status_code == 200, u
     s = client(app, "ahmed@test.local", lang)
-    for u in ["/student", "/student/schedule", "/student/materials", "/notifications", "/student/lectures", "/student/meeting",
+    # /student/lectures went with the recorded free lectures, same as its admin page
+    for u in ["/student", "/student/schedule", "/student/materials", "/notifications", "/student/meeting",
               "/student/session/%d" % sid, "/student/quiz/%d" % sid]:
         assert s.get(u).status_code == 200, u
 
@@ -117,7 +119,7 @@ def test_teacher_sees_no_contact_or_pay(env):
 
 def test_admin_dashboard_and_stepwise_placement(env):
     app, info = env
-    o = client(app, "mousa@test.local", "en")
+    o = client(app, "owner@test.local", "en")
     h = o.get("/admin").get_data(as_text=True)
     assert "Instructor" in h
     p = client(app, "ahmed@test.local", "en")

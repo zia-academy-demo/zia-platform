@@ -8,7 +8,8 @@
 {% for p in rows %}<tr><td>{{ p.name }}</td><td>{{ lvl(p.lnum) if p.lnum else '—' }}</td><td>{{ money(p.amount) }} EGP</td><td>{{ _('Bank account') if p.method=='bank' else _(p.method|capitalize) }}{% if p.reference %}<div class="muted small en">{{ p.reference }}</div>{% endif %}</td><td>{{ p.paid_at|d }}</td><td class="en">{{ p.receipt_no or '—' }}</td><td>{{ who(p.recorded_by or p.reviewed_by) }}</td><td>{{ m.badge(p.status) }}</td>
 <td class="row gap">{% if p.proof_file %}<a class="btn small" href="{{ url_for('file_proof', pid=p.id) }}" target="_blank">{{ _('Proof') }}</a>{% endif %}
 {% if p.status=='pending' and me.role in ('owner','accountant') %}<form method="post" action="{{ url_for('admin_payment_review', pid=p.id, act='approve') }}">{{ m.csrf_in() }}<button class="btn small primary">{{ _('Approve') }}</button></form><form method="post" action="{{ url_for('admin_payment_review', pid=p.id, act='reject') }}" data-confirm="{{ _('Reject this payment?') }}">{{ m.csrf_in() }}<button class="btn small danger">{{ _('Reject') }}</button></form>{% elif p.status=='pending' %}<span class="muted small">{{ _('Waiting for the accountant') }}</span>{% endif %}</td></tr>
-{% else %}<tr><td colspan="9" class="muted">{{ _('No payments.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% else %}<tr><td colspan="9" class="muted">{{ _('No payments.') }}</td></tr>{% endfor %}</tbody></table></div>
+{{ m.pager(pg, 'admin_payments', keep) }}</div>
 {% call m.modal('newp', _('Record payment')) %}
 <form method="post" action="{{ url_for('admin_payment_new') }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="_once" value="{{ once() }}">
 <label>{{ _('Student and level') }}<select name="eid" data-picker data-required>{% for o in opts %}<option value="{{ o.eid }}">{{ o.name }} · {{ lvl(o.lnum) }} · {{ money(o.price) }} EGP</option>{% endfor %}</select></label>

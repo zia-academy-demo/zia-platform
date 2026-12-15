@@ -691,3 +691,18 @@ details.acc-num>summary b{font-size:17px}}
 .det-line b{font-size:13px;font-weight:800}
 .acc-num-det table.xls{margin-top:6px;background:#fff}
 
+/* phones: every control a finger has to hit is at least 40px, and the header stops repeating itself */
+@media (max-width:720px){
+  .crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+  .crumb-brand{display:none}
+  .btn,.btn.small,.deptbar .btn.small,.burger,.hs-btn,.acct summary,.lang,.bell{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+  .btn.small,.deptbar .btn.small{padding:9px 12px;font-size:13px}
+  .burger,.hs-btn,.acct summary,.lang,.bell{min-width:40px}
+  select,input[type=text],input[type=search],input[type=date],input[type=time],input[type=month],input[type=number],input[type=email],input[type=tel],input[type=password],textarea{min-height:40px}
+  .filters select,.filters input,.filters .btn{min-height:40px}
+  .row.gap form .btn.small,.row.gap .btn.small{min-height:40px}
+  .pager .btn.small{min-height:40px;min-width:56px}
+  .acct summary{padding:0 10px}
+  .deptbar .btn.small{min-width:44px}
+  .xls td a,.grid-table td a,.tap{display:inline-flex;align-items:center;min-height:40px}
+}

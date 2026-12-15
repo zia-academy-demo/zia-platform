@@ -31,7 +31,7 @@
 </div>
 <p class="muted small">{{ _('Nothing leaves the site: the message lands in each student bell inside the platform. WhatsApp is not connected yet.') }}</p>
 </form>{% endif %}
-{% for r in rows %}<div class="card"><div class="row"><div><b><a href="{{ url_for('admin_student', sid=r.student_id) }}">{{ r.name }}</a></b> <span class="badge b-{{ r.kind }}">{{ _(r.kind|capitalize) }}</span> <span class="badge b-{{ r.status }}">{{ _({'open':'Still open','contacted':'Contacted','resolved':'Resolved'}[r.status]) }}</span>{% if r.due %} <span class="badge b-due">{{ _('Due') }}</span>{% endif %}{% if r.phone %} <span class="muted small"><bdi>{{ r.phone }}</bdi></span>{% endif %}<div class="muted small">{{ r.note }}{% if r.last_contact_at %} · {{ _('Last contact') }}: {{ r.last_contact_at|dt }}{% endif %}{% if r.next_action_at %} · {{ _('Next') }}: {{ r.next_action_at|dt }}{% endif %} · {{ _('Assigned to') }}: {{ r.assignee or '—' }}</div></div>
+{% for r in rows %}<div class="card"><div class="row"><div><b><a class="tap" href="{{ url_for('admin_student', sid=r.student_id) }}">{{ r.name }}</a></b> <span class="badge b-{{ r.kind }}">{{ _(r.kind|capitalize) }}</span> <span class="badge b-{{ r.status }}">{{ _({'open':'Still open','contacted':'Contacted','resolved':'Resolved'}[r.status]) }}</span>{% if r.due %} <span class="badge b-due">{{ _('Due') }}</span>{% endif %}{% if r.phone %} <span class="muted small"><bdi>{{ r.phone }}</bdi></span>{% endif %}<div class="muted small">{{ r.note }}{% if r.last_contact_at %} · {{ _('Last contact') }}: {{ r.last_contact_at|dt }}{% endif %}{% if r.next_action_at %} · {{ _('Next') }}: {{ r.next_action_at|dt }}{% endif %} · {{ _('Assigned to') }}: {{ r.assignee or '—' }}</div></div>
 {% if r.wa %}<a class="btn small" href="{{ r.wa }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}</div>
 <form method="post" action="{{ url_for('admin_followup_assign', fid=r.id, status=f.status, kind=f.kind, who=f.who, group=f.group or '', q=f.q) }}" class="row gap fu-row">{{ m.csrf_in() }}
 <select name="assigned_to"><option value="">{{ _('Nobody') }}</option>{% for s in staff %}<option value="{{ s.id }}" {{ 'selected' if r.assigned_to==s.id }}>{{ s.name }}</option>{% endfor %}</select>
@@ -42,6 +42,7 @@
 <input name="note" placeholder="{{ _('What happened?') }}" class="grow"><input type="date" name="next_action_at" title="{{ _('Next action') }}" data-dt-show="d">
 <button class="btn small">{{ _('Log contact') }}</button><button class="btn small primary" name="resolve" value="1">{{ _('Log and resolve') }}</button></form>{% endif %}</div>
 {% else %}<div class="card muted">{{ _('Nothing to follow up. Nice.') }}</div>{% endfor %}
+{{ m.pager(pg, 'admin_followups', pg_keep) }}
 {% call m.modal('newf', _('Add follow-up')) %}<form method="post" action="{{ url_for('admin_followup_new') }}" class="stack">{{ m.csrf_in() }}
 <label>{{ _('Student') }}<select name="student_id" data-picker data-required>{% for s in students %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label><label>{{ _('Note') }}<input name="note" maxlength="300"></label><button class="btn primary">{{ _('Save') }}</button></form>{% endcall %}
 {% endblock %}

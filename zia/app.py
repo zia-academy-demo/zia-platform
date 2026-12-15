@@ -1681,8 +1681,13 @@ def register(app):
         keep = {k: v for k, v in (("q", f["q"]), ("level", f["level"]), ("ct", f["ct"]), ("mode", f["mode"]),
                                   ("stage", f["stage"]), ("course", f["course"]), ("year", str(yid) if yid else "")) if v}
 
+        pg = paginate(rows, request.args)
+        pg_keep = dict(keep)
+        if lstate:
+            pg_keep["last"] = lstate
         return render_template("admin/students.html",
-                               rows=rows, f=f, lstate=lstate, lvl_counts=lvl_counts, counts=counts, keep=keep,
+                               rows=pg["rows"], pg=pg, pg_keep=pg_keep, f=f, lstate=lstate,
+                               lvl_counts=lvl_counts, counts=counts, keep=keep,
                                levels=active_levels(), statuses=C.STATUSES, year=year, years=years)
 
     @app.route("/admin/students/new", methods=["POST"])
@@ -2216,6 +2221,20 @@ def register(app):
                 flash_(tr(g.lang, "Saved."))
         return redirect(url_for("admin_student", sid=sid))
 
+    # the long lists show a page at a time
+    PAGE_SIZE = 25          # rows per page: long enough to scan, short enough to scroll
+
+    def paginate(rows, args, per=None):
+        """One page of a long list. The counts a page shows are taken from the whole list before it is sliced, so a
+        filter or a counter never describes only the rows that happen to be on screen."""
+        per = max(5, min(100, to_int(args.get("per"), 0) or per or PAGE_SIZE))
+        total = len(rows)
+        pages = max(1, (total + per - 1) // per)
+        page = min(pages, max(1, to_int(args.get("page"), 1)))
+        start = (page - 1) * per
+        return {"rows": rows[start:start + per], "total": total, "page": page, "pages": pages, "per": per,
+                "first": (start + 1) if total else 0, "last": min(start + per, total)}
+
     # payments
     @app.route("/admin/payments")
     @need("admin", "accountant", "ops")
@@ -2236,7 +2255,16 @@ def register(app):
             args.append(mt)
         opts = q("""SELECT e.id eid, u.name, l.number lnum, l.price FROM enrollments e JOIN users u ON u.id=e.student_id JOIN levels l ON l.id=e.level_id
                     WHERE e.status IN ('pending_payment','waitlist','active') ORDER BY u.name""")
-        return render_template("admin/payments.html", rows=q(sql + " ORDER BY p.paid_at DESC, p.id DESC", args),
+        total = q("SELECT COUNT(*) c FROM (" + sql + ")", args, one=True)["c"]
+        per = max(5, min(100, to_int(request.args.get("per"), 0) or PAGE_SIZE))
+        pages = max(1, (total + per - 1) // per)
+        page = min(pages, max(1, to_int(request.args.get("page"), 1)))
+        rows = q(sql + " ORDER BY p.paid_at DESC, p.id DESC LIMIT ? OFFSET ?",
+                 args + [per, (page - 1) * per])
+        pg = {"rows": rows, "total": total, "page": page, "pages": pages, "per": per,
+              "first": ((page - 1) * per + 1) if total else 0, "last": min(page * per, total)}
+        keep = {k: v for k, v in (("status", st), ("method", mt), ("year", str(year["id"]) if year else "")) if v}
+        return render_template("admin/payments.html", rows=rows, pg=pg, keep=keep,
                                f=dict(status=st, method=mt), opts=opts, year=year, years=years)
 
     @app.route("/switch/<dept>")
@@ -2543,7 +2571,6 @@ def register(app):
             d["note"] = follow_note(d.get("note"), g.lang)
             d["due"] = bool((d.get("next_action_at") or "")[:10] and d["next_action_at"][:10] <= today and d["status"] != "resolved")
             d["assignee"] = names.get(d.get("assigned_to") or 0, "")
-            d["log"] = q("SELECT l.*, u.name uname FROM followup_log l LEFT JOIN users u ON u.id=l.user_id WHERE followup_id=? ORDER BY l.id DESC", (r["id"],))
             tmpl = {"absence": "Hi %s, we missed you in your last sessions. Is everything okay?",
                     "unpaid": "Hi %s, your level payment is still pending. Can we help?",
                     "renewal": "Hi %s, congratulations on finishing your level! Ready for the next one?"}.get(r["kind"], "Hi %s,")
@@ -2558,7 +2585,14 @@ def register(app):
             else:
                 matches = q("SELECT id, name, phone FROM users WHERE role='student' AND name LIKE ? ORDER BY name LIMIT 8",
                             ("%" + term + "%",))
-        return render_template("admin/followups.html", rows=rows, matches=matches, staff=staff,
+        # the list is long, so a page of it is shown; the log is read for the rows on the page only
+        pg = paginate(rows, request.args)
+        for d in pg["rows"]:
+            d["log"] = q("""SELECT l.*, u.name uname FROM followup_log l LEFT JOIN users u ON u.id=l.user_id
+                            WHERE followup_id=? ORDER BY l.id DESC""", (d["id"],))
+        pg_keep = {k: v for k, v in (("status", st), ("kind", kind), ("who", who), ("q", term),
+                                     ("group", str(grp) if grp else "")) if v}
+        return render_template("admin/followups.html", rows=pg["rows"], pg=pg, pg_keep=pg_keep, matches=matches, staff=staff,
                                groups=q("SELECT id, name FROM groups WHERE status IN ('forming','active') ORDER BY name"),
                                f=dict(status=st, kind=kind, who=who, group=grp, q=term),
                                students=q("SELECT u.id,u.name FROM users u JOIN students s ON s.user_id=u.id ORDER BY u.name"))
