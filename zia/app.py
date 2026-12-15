@@ -27,7 +27,7 @@ from .articles import ARTICLES
 from . import prices as PR
 from . import services as S
 from . import zoom
-from .db import audit, close_db, connect, ex, get_db, get_setting, init_schema, q, set_setting
+from .db import audit, close_db, connect, ex, get_db, get_setting, init_schema, q, set_setting, throttle
 from .i18n import DAY_AR, tr
 from .landing import LANDING
 from .reviews import REVIEWS
@@ -1528,6 +1528,9 @@ def register(app):
             status = ""
         rows = overview_rows(kind, a, b, b_next, term, status)
         if request.args.get("export") == "csv":
+            if not throttle("export:%s" % g.user["id"], 30, 3600):
+                return render_template("error.html", code=429,
+                                       msg="You have exported a lot in the last hour. Try again later."), 429
             import csv as _csv
             import io as _io
             out = _io.StringIO()
@@ -2537,6 +2540,10 @@ def register(app):
     @app.route("/admin/export/<what>.csv")
     @need("admin", "management")
     def export_csv(what):
+        # a full spreadsheet is the cheapest page to hammer and the most valuable one to scrape
+        if not throttle("export:%s" % g.user["id"], 30, 3600):
+            return render_template("error.html", code=429,
+                                   msg="You have exported a lot in the last hour. Try again later."), 429
         out = io.StringIO()
         w = csv.writer(out)
         if what == "payments":
@@ -4594,6 +4601,11 @@ def register(app):
     def student_payments():
         db = get_db()
         if request.method == "POST":
+            # money claims are checked by a person later, so a flood of them is work for someone: ten an hour is
+            # already more than a real student ever needs
+            if not throttle("pay:%s" % g.user["id"], 10, 3600, db=db):
+                flash_(tr(g.lang, "You sent a lot of payment notices in the last hour. Try again later."), "err")
+                return redirect(url_for("student_payments"))
             f = request.form
             e = q("SELECT * FROM enrollments WHERE id=? AND student_id=?", (to_int(f.get("eid")), g.user["id"]), one=True)
             try:

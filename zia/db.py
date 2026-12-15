@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 59
+SCHEMA_VERSION = 60
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -341,6 +341,8 @@ def init_schema(db):
         _migrate_53(db)
     if ver < 54:
         _migrate_54(db)
+    if ver < 60:
+        _migrate_60(db)
     if ver < 59:
         _migrate_59(db)
     if ver < 58:
@@ -1003,6 +1005,20 @@ def ex(sql, args=(), db=None):
     return cur.lastrowid
 
 
+def throttle(bucket, limit, seconds, db=None):
+    """True while this action is still inside its allowance. One place counts and records, so every guarded action
+    behaves the same way, and each check prunes its own expired rows."""
+    db = db or get_db()
+    db.execute("DELETE FROM throttle WHERE bucket=? AND at<=datetime('now','-%d seconds')" % int(seconds), (bucket,))
+    n = db.execute("SELECT COUNT(*) c FROM throttle WHERE bucket=?", (bucket,)).fetchone()["c"]
+    if n >= limit:
+        db.commit()
+        return False
+    db.execute("INSERT INTO throttle(bucket) VALUES(?)", (bucket,))
+    db.commit()
+    return True
+
+
 def get_setting(key, default="", db=None):
     r = q("SELECT value FROM settings WHERE key=?", (key,), one=True, db=db)
     return r["value"] if r else default
@@ -1131,6 +1147,15 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_60(db):
+    """Schema 60: a per-action allowance, so an export or a payment form cannot be hammered. Rows prune themselves
+    as they are counted, so the table never grows past the busiest window."""
+    db.execute("""CREATE TABLE IF NOT EXISTS throttle(
+        id INTEGER PRIMARY KEY AUTOINCREMENT, bucket TEXT NOT NULL, at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    db.execute("CREATE INDEX IF NOT EXISTS ix_throttle_bucket ON throttle(bucket, at)")
     db.commit()
 
 

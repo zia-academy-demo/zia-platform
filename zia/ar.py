@@ -2256,6 +2256,8 @@ Nothing has broken. ||| مفيش أي حاجة وقعت.
 When a page breaks, it appears here and reaches the owner and the admins in the bell. This host cannot send mail, so the alarm lives inside the app. ||| لما صفحة تقع، بتظهر هنا وبتوصل للمالك والأدمن في الجرس. السيرفر ده مش بيبعت إيميل، فعشان كده الإنذار جوّه النظام.
 The rows with a light red background are new since the last time someone opened this page. The full traceback of each fault is kept in the row, and the host also keeps it in its own error log. ||| السطور اللي وراها أحمر فاتح جديدة من آخر مرة حد فتح الصفحة دي. تفاصيل الخطأ الكاملة محفوظة في السطر، والسيرفر كمان بيحفظها في سجل الأخطاء بتاعه.
 A page broke: %s ||| صفحة وقعت: %s
+You have exported a lot in the last hour. Try again later. ||| صدّرت حاجات كتير في آخر ساعة. جرّب تاني بعد شوية.
+You sent a lot of payment notices in the last hour. Try again later. ||| بعت إشعارات دفع كتير في آخر ساعة. جرّب تاني بعد شوية.
 """
 
 AR = {}
