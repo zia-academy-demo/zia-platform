@@ -2217,6 +2217,9 @@ Signed out everywhere else. ||| اتقفلت في كل مكان تاني.
 Open sessions ||| الجلسات المفتوحة
 Changing the password signs out every other device already signed in as you. This button does the same without changing it. ||| تغيير كلمة السر بيقفل أي جهاز تاني داخل بحسابك. الزرار ده بيعمل نفس الحاجة من غير ما تغيرها.
 Sign out everywhere else ||| اقفل الجلسات التانية
+The nightly backup has not run ||| نسخة الليل ماشتغلتش
+The newest archive is %s hours old. ||| آخر أرشيف فات عليه %s ساعة.
+It is taken by the scheduled task on the host, not by a visit. ||| بتتعمل من المهمة المجدولة على السيرفر، مش من زيارة.
 """
 
 AR = {}

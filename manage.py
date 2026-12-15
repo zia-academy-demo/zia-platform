@@ -19,10 +19,15 @@ def main():
     app = create_app({"SCHEDULER": a.cmd == "run"})
     if a.cmd == "backup":
         from zia import backup
+        data_dir = os.path.dirname(app.config["DATABASE"])
         path, man = backup.make_backup(app.config["DATABASE"], app.config["UPLOAD_DIR"],
-                                       os.path.join(os.path.dirname(app.config["DATABASE"]), "backups"))
+                                       os.path.join(data_dir, "backups"))
         print("Backup:", path)
         print("Rows:", man["counts"], "uploaded files:", man["uploaded_files"])
+        # the copy that leaves the account rides along, when the host has been told where to send it
+        if backup.offsite_configured():
+            rec = backup.push_offsite(path, data_dir)
+            print("Off-site:", "ok" if rec["ok"] else "FAILED", rec.get("error") or rec.get("name"))
         return
     if a.cmd == "restore-check":
         # prove a backup comes back: unpack it somewhere throwaway and check it against its own manifest

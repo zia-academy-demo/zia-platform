@@ -52,8 +52,9 @@ def make_backup(db_path, upload_dir, dest_dir, keep=KEEP):
         os.remove(tmp)
         raise RuntimeError("the backup copy failed its integrity check: %s" % ok)
     archive = os.path.join(dest_dir, "zia-%s.zip" % stamp)
-    files = 0
-    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
+    partial = archive + ".part"      # written aside and moved into place, so an interrupted run never leaves a
+    files = 0                        # half archive that looks like a backup
+    with zipfile.ZipFile(partial, "w", zipfile.ZIP_DEFLATED) as z:
         z.write(tmp, "zia.db")
         if os.path.isdir(upload_dir):
             for root, _dirs, names in os.walk(upload_dir):
@@ -64,8 +65,15 @@ def make_backup(db_path, upload_dir, dest_dir, keep=KEEP):
         manifest = {"taken_at": stamp, "integrity": ok, "counts": counts, "uploaded_files": files,
                     "db_bytes": os.path.getsize(tmp)}
         z.writestr("manifest.json", json.dumps(manifest, ensure_ascii=False, indent=1))
+    os.replace(partial, archive)
     os.remove(tmp)
     _prune(dest_dir, keep)
+    for f in os.listdir(dest_dir):   # a run that was killed mid-way leaves a .part behind: clear it now
+        if f.endswith(".part"):
+            try:
+                os.remove(os.path.join(dest_dir, f))
+            except OSError:
+                pass
     return archive, manifest
 
 

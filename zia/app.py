@@ -166,9 +166,48 @@ def register(app):
         except Exception as exc:  # never break a page because a background check failed
             app.logger.warning("checks on request failed: %s", exc)
 
+    _backup_lock = threading.Lock()
+
+    def backup_async():
+        """The nightly archive, taken beside the request and never inside it: the day is claimed first, then a thread
+        does the work while the visitor reads the page they asked for. PythonAnywhere free accounts have no scheduled
+        tasks, so this is the one place the work can happen without making somebody wait for it."""
+        from . import backup as B
+        data_dir = os.path.dirname(app.config["DATABASE"])
+        try:
+            db = get_db()
+            last = float(get_setting("backup_at", "0", db=db) or 0)
+            if time.time() - last < 86400:
+                return
+            if not _backup_lock.acquire(blocking=False):
+                return                      # another request already started today's copy
+        except Exception:
+            return
+        try:
+            set_setting("backup_at", str(time.time()), db=db)
+            db.commit()
+        except Exception:
+            _backup_lock.release()
+            return
+
+        def work():
+            try:
+                path, man = B.make_backup(app.config["DATABASE"], app.config["UPLOAD_DIR"],
+                                          os.path.join(data_dir, "backups"))
+                app.logger.info("backup taken: %s rows=%s", path, man.get("counts"))
+                if B.offsite_configured():
+                    off = B.push_offsite(path, data_dir)
+                    app.logger.info("off-site copy: ok=%s name=%s error=%s", off["ok"], off["name"], off["error"])
+            except Exception as exc:
+                app.logger.warning("backup failed: %s", exc)
+            finally:
+                _backup_lock.release()
+
+        threading.Thread(target=work, name="zia-backup", daemon=True).start()
+
     def backup_once():
-        """A daily backup without a scheduler: the first request after a day has passed takes one. The database goes
-        through the SQLite backup API and the uploaded files ride along in the same archive."""
+        """Kept for the manual path only: the nightly archive is taken by the scheduled task on the host, never inside
+        a visit. A page that made a visitor wait for a backup was the wrong place to put it."""
         try:
             from . import backup as B
             db = get_db()
@@ -224,7 +263,7 @@ def register(app):
         note_site_view()
         if app.config.get("CHECKS_ON_REQUEST") and not app.config.get("TESTING") and request.endpoint != "static":
             run_checks_once()
-            backup_once()
+            backup_async()      # starts a thread and returns: the visitor never waits for the archive
 
     # ---------- the public site's own visit log ----------
     # First-party and server-side: a random id in a cookie of our own, and one row per page view. It answers what a
@@ -1244,9 +1283,17 @@ def register(app):
         # the copy that lives outside the hosting account: shown here so a silent failure is not silent
         from . import backup as B
         offsite = B.offsite_status(os.path.dirname(app.config["DATABASE"]))
+        last_bk = B.last_backup(os.path.join(os.path.dirname(app.config["DATABASE"]), "backups"))
+        bk_age_h = None
+        if last_bk:
+            import datetime as _dt
+            try:
+                bk_age_h = round((_dt.datetime.now() - _dt.datetime.fromtimestamp(os.path.getmtime(last_bk["path"]))).total_seconds() / 3600.0, 1)
+            except OSError:
+                bk_age_h = None
         return render_template("admin/home.html", k=k, journey=journey_rows(), instructors=instructor_rows(), alerts=alerts,
                                ov=ov, kinds=OVERVIEW_KINDS, a=a, b=b, rng=request.args.get("range", "custom"),
-                               visits=visits, offsite=offsite)
+                               visits=visits, offsite=offsite, last_bk=last_bk, bk_age_h=bk_age_h)
 
     OVERVIEW_KINDS = {
         # kind: (English label, Arabic label)
