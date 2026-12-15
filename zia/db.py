@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 53
+SCHEMA_VERSION = 54
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -339,6 +339,8 @@ def init_schema(db):
         _migrate_52(db)
     if ver < 53:
         _migrate_53(db)
+    if ver < 54:
+        _migrate_54(db)
     _create_indexes(db)
     db.execute("PRAGMA user_version=%d" % SCHEMA_VERSION)
     db.commit()
@@ -1119,6 +1121,21 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_54(db):
+    """Schema 54: the instructor-chat appointments keep their history. Until now the student row held one appointment
+    and a new one overwrote it; now every appointment is a row of its own, and the one on the student row stays as the
+    latest so nothing that reads it changes. The appointments already recorded are copied in, not moved."""
+    db.execute("""CREATE TABLE IF NOT EXISTS student_appointments(
+      id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL, at TEXT NOT NULL, teacher_id INTEGER,
+      created_by INTEGER, created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    db.execute("CREATE INDEX IF NOT EXISTS ix_appt_student ON student_appointments(student_id, at)")
+    for r in db.execute("""SELECT user_id, interview_when, interview_teacher_id FROM students
+                           WHERE COALESCE(interview_when,'')<>''""").fetchall():
+        db.execute("INSERT INTO student_appointments(student_id, at, teacher_id) VALUES(?,?,?)",
+                   (r[0], r[1], r[2]))
     db.commit()
 
 

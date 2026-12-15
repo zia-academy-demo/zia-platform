@@ -46,13 +46,18 @@
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="essay_note"><input type="hidden" name="aid" value="{{ att.id }}"><label>{{ _('Essay review note') }}<textarea name="essay_note" rows="2">{{ att.essay_note }}</textarea></label><button class="btn small">{{ _('Save') }}</button></form>
 {% else %}<p class="muted">{{ _('The student has not taken the test yet.') }}</p>{% endif %}</div>
 <div class="card"><h3>{{ _('Instructor chat (10 to 15 minutes)') }}</h3>
-{% set iw = u.interview_when or '' %}
+{# the fields start empty every time the page opens, so the next appointment goes in straight away #}
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}
-<div class="grid2"><label>{{ _('When') }}<input type="date" name="interview_date" data-dt-show="d" value="{{ iw[:10] if iw|length >= 10 else '' }}"></label>
-<label>{{ _('The time') }}<input type="time" name="interview_time" data-dt-show="t" value="{{ iw[11:16] if iw|length >= 16 else '' }}"></label></div>
-<label>{{ _('The instructor who will hold it') }}<select name="interview_teacher_id"><option value="">{{ _('Choose the instructor') }}</option>{% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if u.interview_teacher_id==t.id }}>{{ t.name }}</option>{% endfor %}</select></label>
+<div class="grid2"><label>{{ _('When') }}<input type="date" name="interview_date" data-dt-show="d" value=""></label>
+<label>{{ _('The time') }}<input type="time" name="interview_time" data-dt-show="t" value=""></label></div>
+<label>{{ _('The instructor who will hold it') }}<select name="interview_teacher_id"><option value="">{{ _('Choose the instructor') }}</option>{% for t in teachers %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select></label>
 <div class="row gap"><button class="btn primary" name="action" value="interview_send">{{ _('Send the appointment') }}</button></div></form>
-{% if u.interview_when %}<p class="small muted">{{ _('Recorded appointment') }}: <span class="en">{{ u.interview_when|sl }}</span>{% if u.interview_teacher_id %} · {{ who(u.interview_teacher_id) }}{% endif %}</p>{% endif %}
+{% if appointments %}
+<div class="tablewrap" style="margin-top:10px"><table class="xls"><thead><tr><th>{{ _('Recorded appointment') }}</th><th>{{ _('The instructor who will hold it') }}</th><th>{{ _('Its state') }}</th></tr></thead><tbody>
+{% for ap in appointments %}<tr><td class="en">{{ ap.at|sl }}</td><td>{{ ap.tname or '—' }}</td>
+<td>{% if ap.state == 'progress' %}<span class="badge b-active">{{ _('In progress') }}</span>{% else %}<span class="badge b-pending">{{ _('In waiting') }}</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="small muted" style="margin-top:8px">{{ _('No appointment is recorded yet.') }}</p>{% endif %}
 </div></div>
 
 {# 5 — what we promised him: every booking of his is one row, newest first #}

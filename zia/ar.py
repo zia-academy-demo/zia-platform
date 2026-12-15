@@ -2141,6 +2141,10 @@ A visitor is a first-party session id on our own site, not a person: a visitor w
 The public site's own numbers, from our own log, day by day. ||| أرقام الموقع من عندنا، يوم بيوم.
 Day by day ||| يوم بيوم
 No visits in this period. ||| مفيش زيارات في الفترة دي.
+Its state ||| حالته
+In waiting ||| في الانتظار
+In progress ||| تحت الإجراء
+No appointment is recorded yet. ||| لسه مفيش موعد متسجل.
 """
 
 AR = {}

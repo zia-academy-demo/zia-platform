@@ -1839,7 +1839,7 @@ def register(app):
                                pays=pays_rows,
                                fups=[dict(x, note=follow_note(x["note"], g.lang)) for x in q("SELECT * FROM followups WHERE student_id=? ORDER BY id DESC", (sid,))],
                                msgs=q("SELECT * FROM messages WHERE student_id=? AND via!='whatsapp' ORDER BY id DESC LIMIT 10", (sid,)),
-                               notes=rec[0], o2o=rec[1],
+                               notes=rec[0], o2o=rec[1], appointments=appointments_for(sid),
                                can_note=False, is_admin=True, next_url=request.path,
                                offers_by_course=offers_by_course(),
                                offers_loose=q("SELECT * FROM offers WHERE active=1 AND course_id IS NULL ORDER BY label"),
@@ -1913,6 +1913,9 @@ def register(app):
             else:
                 when = "%s %s" % (day, clock)
                 ex("UPDATE students SET interview_when=?, interview_teacher_id=? WHERE user_id=?", (when, th["id"], sid))
+                # every appointment keeps its own row, so a new one never erases the one before it
+                ex("""INSERT INTO student_appointments(student_id, at, teacher_id, created_by) VALUES(?,?,?,?)""",
+                   (sid, when, th["id"], g.user["id"]))
                 stu = q("SELECT id, name, lang FROM users WHERE id=?", (sid,), one=True)
 
                 def nice(lang):
@@ -3598,6 +3601,27 @@ def register(app):
             return tr(g.lang, "Everyone")
         sep = "، " if g.lang == "ar" else ", "
         return sep.join(tr(g.lang, NOTE_ROLE_LABEL[r]) for r in NOTE_ROLES if r in got)
+
+    def appointment_state(when, now=None):
+        """Where a recorded appointment stands, read from its own time: waiting until its minute, in progress from
+        then on. Nothing marks it done yet, so no appointment shows as done."""
+        now = now or S.now()
+        try:
+            dt = datetime.strptime((when or "").strip(), "%Y-%m-%d %H:%M")
+        except ValueError:
+            return "pending"
+        return "progress" if dt <= now else "pending"
+
+    def appointments_for(sid):
+        db = get_db()
+        now = S.now()
+        out = []
+        for r in q("""SELECT a.*, t.name tname FROM student_appointments a LEFT JOIN users t ON t.id=a.teacher_id
+                      WHERE a.student_id=? ORDER BY a.at DESC, a.id DESC""", (sid,), db=db):
+            d = dict(r)
+            d["state"] = appointment_state(r["at"], now)
+            out.append(d)
+        return out
 
     def record_for(sid, viewer_role):
         db = get_db()
