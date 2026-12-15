@@ -9,5 +9,19 @@
 <div class="card"><h3>{{ _('What is inside') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Sheet') }}</th><th>{{ _('Rows') }}</th></tr></thead><tbody>
 {% for name, n in sheets %}<tr><td>{{ name }}</td><td>{{ n }}</td></tr>{% endfor %}
 </tbody></table></div></div>
+<div class="card"><h3>{{ _('The copy outside the hosting account') }}</h3>
+{% if offsite.known and offsite.ok %}
+<p class="small">{{ _('Last off-site copy') }}: <b class="en">{{ offsite.at }}</b>{% if offsite.age_h is not none %} · {{ _('%s hours ago')|format(offsite.age_h) }}{% endif %}</p>
+<p class="small">{{ _('File') }}: <span class="en">{{ offsite.name }}</span>{% if offsite.bytes %} · {{ (offsite.bytes / 1024)|round(0)|int }} KB{% endif %}</p>
+<p class="small">{{ _('Folder') }}: <b>{{ offsite.folder or '—' }}</b>{% if offsite.kept is defined %} · {{ _('%s copies kept there')|format(offsite.kept) }}{% endif %}</p>
+{% if offsite.stale %}<p class="small" style="color:#8a1c14"><b>{{ _('The off-site copy is late:') }}</b> {{ _('the last one is older than %s hours, so it is not protecting anything right now.')|format(30) }}</p>{% endif %}
+{% elif offsite.known %}
+<p class="small" style="color:#8a1c14"><b>{{ _('The last off-site copy failed:') }}</b> {{ offsite.error or '—' }}</p>
+{% else %}
+<p class="small" style="color:#8a1c14"><b>{{ _('No copy has left the hosting account yet.') }}</b></p>
+{% endif %}
+<form method="post" class="row gap" style="margin:8px 0">{{ m.csrf_in() }}<input type="hidden" name="action" value="push"><button class="btn small">{{ _('Take a copy now') }}</button>
+{% if last_local %}<span class="small muted">{{ _('Newest archive on the host') }}: <span class="en">{{ last_local.name }}</span> · {{ (last_local.bytes / 1024)|round(0)|int }} KB</span>{% else %}<span class="small muted">{{ _('No archive on the host yet.') }}</span>{% endif %}</form>
+<p class="small muted">{{ _('The nightly archive stays on the hosting account and a copy is taken to the academy Google Drive. This line is written by the copy itself, so an empty or old date here means the copy did not happen.') }}</p></div>
 <p class="small muted">{{ _('The file is built from the live data at the moment you press download.') }}</p>
 {% endblock %}

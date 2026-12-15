@@ -177,9 +177,13 @@ def register(app):
                 return
             set_setting("backup_at", str(time.time()), db=db)   # claim the day first, so two requests do not race
             db.commit()
+            data_dir = os.path.dirname(app.config["DATABASE"])
             path, man = B.make_backup(app.config["DATABASE"], app.config["UPLOAD_DIR"],
-                                      os.path.join(os.path.dirname(app.config["DATABASE"]), "backups"))
+                                      os.path.join(data_dir, "backups"))
             app.logger.info("backup taken: %s rows=%s", path, man.get("counts"))
+            # and a copy leaves the account, so a lapsed hosting plan cannot take the data with it
+            off = B.push_offsite(path, data_dir)
+            app.logger.info("off-site copy: ok=%s name=%s error=%s", off["ok"], off["name"], off["error"])
         except Exception as exc:  # a failed backup must never break a page, but it must be visible
             app.logger.warning("backup failed: %s", exc)
 
@@ -1195,9 +1199,12 @@ def register(app):
         ov = {kind: len(overview_rows(kind, a, b, b_next)) for kind in OVERVIEW_KINDS}
         # the site's own numbers are the owner's: no other role sees them, in the page or in the menu
         visits = site_visits(a, b_next) if g.user["role"] == "owner" else None
+        # the copy that lives outside the hosting account: shown here so a silent failure is not silent
+        from . import backup as B
+        offsite = B.offsite_status(os.path.dirname(app.config["DATABASE"]))
         return render_template("admin/home.html", k=k, journey=journey_rows(), instructors=instructor_rows(), alerts=alerts,
                                ov=ov, kinds=OVERVIEW_KINDS, a=a, b=b, rng=request.args.get("range", "custom"),
-                               visits=visits)
+                               visits=visits, offsite=offsite)
 
     OVERVIEW_KINDS = {
         # kind: (English label, Arabic label)
@@ -4456,7 +4463,7 @@ def register(app):
     supervisor.register_supervisor(app, SimpleNamespace(need=need, clean=clean, to_int=to_int, flash_=flash_,
                                                          commit=commit, note_visible=note_visible))
     from . import export
-    export.register_export(app, SimpleNamespace(need=need))
+    export.register_export(app, SimpleNamespace(need=need, flash_=flash_, tr=tr))
     from . import finance
     finance.register_finance(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean,
                                                    chosen_year=chosen_year))

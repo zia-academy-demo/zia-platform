@@ -5,9 +5,11 @@ a plain copy of zia.db on its own can miss the most recent rows. The uploaded fi
 a database without them is not a working platform. Every archive carries a manifest with the integrity result and
 the row counts, so a restore can be compared against it.
 """
+import base64
 import datetime
 import json
 import os
+import urllib.request
 import sqlite3
 import zipfile
 
@@ -93,3 +95,85 @@ def restore(archive, target_dir):
         z.extractall(target_dir)
         manifest = json.loads(z.read("manifest.json").decode("utf-8")) if "manifest.json" in z.namelist() else {}
     return manifest
+
+SECRETS_PATH = os.environ.get("ZIA_SECRETS", "/home/ziaacademy/.zia-secrets.json")
+
+
+def secrets():
+    """The host's own secrets, kept in one file outside the repository: never in the code, never in git."""
+    try:
+        with open(SECRETS_PATH, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
+
+
+def push_offsite(archive, data_dir, cfg=None, keep=KEEP):
+    """Send the archive to the academy's Google Drive through the small script that lives there, and record what
+    happened next to the archives. The record is written whether the copy worked or not, because the page and the
+    overview read it: a copy that stops happening has to be visible, not quiet."""
+    cfg = cfg if cfg is not None else secrets()
+    url = (cfg.get("drive_upload_url") or "").strip()
+    token = (cfg.get("drive_upload_token") or "").strip()
+    rec = {"at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "ok": False,
+           "name": os.path.basename(archive), "bytes": os.path.getsize(archive),
+           "folder": cfg.get("drive_folder") or "", "kept": None, "file_id": "", "error": ""}
+    if not url or not token:
+        rec["error"] = "the Drive endpoint is not set on the host yet"
+    else:
+        try:
+            with open(archive, "rb") as fh:
+                payload = {"token": token, "name": rec["name"], "keep": int(keep),
+                           "data": base64.b64encode(fh.read()).decode("ascii")}
+            req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"),
+                                         headers={"Content-Type": "application/json"}, method="POST")
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                out = json.loads(resp.read().decode("utf-8", "replace") or "{}")
+            if out.get("ok"):
+                rec["ok"] = True
+                rec["folder"] = out.get("folder") or rec["folder"]
+                rec["kept"] = out.get("kept")
+                rec["file_id"] = out.get("id") or ""
+            else:
+                rec["error"] = (out.get("error") or "the script did not confirm the copy")[:300]
+        except Exception as exc:                     # a failed copy must never break a page, but it must be visible
+            rec["error"] = str(exc)[:300]
+    try:
+        os.makedirs(data_dir, exist_ok=True)
+        with open(os.path.join(data_dir, OFFSITE_FILE), "w", encoding="utf-8") as fh:
+            json.dump(rec, fh, ensure_ascii=False, indent=1)
+    except OSError:
+        pass
+    return rec
+
+
+OFFSITE_FILE = "offsite.json"
+OFFSITE_STALE_H = 30        # a daily copy that has not landed in a day and a bit is a problem worth showing
+
+
+def offsite_status(data_dir):
+    """The last copy that left the hosting account, as the runner outside recorded it. A missing, broken or stale
+    record is reported as a problem rather than hidden: a copy that lives somewhere else is only worth having if its
+    silence is loud."""
+    path = os.path.join(data_dir, OFFSITE_FILE)
+    if not os.path.exists(path):
+        return {"known": False, "healthy": False}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            d = json.load(fh)
+    except (OSError, ValueError):
+        return {"known": False, "healthy": False, "broken": True}
+    at = None
+    try:
+        at = datetime.datetime.fromisoformat(str(d.get("at") or ""))
+    except ValueError:
+        at = None
+    age_h = None
+    if at is not None:
+        now = datetime.datetime.now(at.tzinfo) if at.tzinfo else datetime.datetime.now()
+        age_h = round((now - at).total_seconds() / 3600.0, 1)
+    d["known"] = True
+    d["age_h"] = age_h
+    d["stale"] = bool(age_h is None or age_h > OFFSITE_STALE_H)
+    d["healthy"] = bool(d.get("ok")) and not d["stale"]
+    return d

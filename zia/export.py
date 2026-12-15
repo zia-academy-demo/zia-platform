@@ -1,13 +1,15 @@
 """Full data export: one Excel workbook with a sheet per area, so the academy can keep a copy of everything."""
+import os
 from datetime import datetime
 from io import BytesIO
 
-from flask import abort, g, render_template, request, send_file
+from flask import abort, g, redirect, render_template, request, send_file, url_for
 
 from . import content as C
 from . import services as S
 from . import xlsx
 from .db import get_db, q
+from .i18n import tr
 
 DAYS_AR = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]
 NOTE_ROLES = ("student", "teacher", "admin", "supervisor", "ops", "owner")
@@ -247,14 +249,30 @@ def sheet_list(db):
 
 def register_export(app, ns):
     need = ns.need
+    flash_ = ns.flash_
+    tr = ns.tr
 
-    @app.route("/admin/export")
+    @app.route("/admin/export", methods=["GET", "POST"])
     @need("management")
     def admin_export():
         db = get_db()
+        from . import backup as B
+        data_dir = os.path.dirname(app.config["DATABASE"])
+        if request.method == "POST" and request.form.get("action") == "push":
+            last = B.last_backup(os.path.join(data_dir, "backups"))
+            if not last:
+                flash_(tr(g.lang, "There is no archive on the host yet."), "err")
+            else:
+                rec = B.push_offsite(last["path"], data_dir)
+                flash_(tr(g.lang, "The copy went out.") if rec["ok"]
+                          else tr(g.lang, "The copy did not go out:") + " " + (rec["error"] or "—"),
+                          "" if rec["ok"] else "err")
+            return redirect(url_for("admin_export"))
         sheets = sheet_list(db)
         return render_template("admin/export.html", sheets=[(n, len(rows)) for n, _h, rows in sheets],
-                               total=sum(len(rows) for _n, _h, rows in sheets), now=S.now())
+                               total=sum(len(rows) for _n, _h, rows in sheets), now=S.now(),
+                               offsite=B.offsite_status(data_dir),
+                               last_local=B.last_backup(os.path.join(data_dir, "backups")))
 
     @app.route("/admin/export.xlsx")
     @need("management")

@@ -2180,6 +2180,27 @@ No rows for this course yet. ||| مفيش سطور للكورس ده لسه.
 Platform messages ||| رسائل المنصة
 WhatsApp messages sent ||| رسائل واتساب اتبعتت
 Recorded for WhatsApp, not delivered ||| اتسجلت على واتساب ومحدش اتبعتت
+The copy outside the hosting account ||| النسخة برة حساب الاستضافة
+Last off-site copy ||| آخر نسخة خرجت برة الحساب
+File ||| الملف
+Folder ||| الفولدر
+%s hours ago ||| فات عليها %s ساعة
+%s copies kept there ||| النسخ المحفوظة هناك %s
+The off-site copy is late: ||| النسخة برة الاستضافة متأخرة:
+the last one is older than %s hours, so it is not protecting anything right now. ||| آخر واحدة فات عليها أكتر من %s ساعة، يعني مش حماية لأي حاجة دلوقتي.
+The last off-site copy failed: ||| آخر نسخة برة الاستضافة فشلت:
+No copy has left the hosting account yet. ||| لسه مفيش نسخة خرجت برة حساب الاستضافة.
+The nightly archive stays on the hosting account and a copy is taken to the academy Google Drive. This line is written by the copy itself, so an empty or old date here means the copy did not happen. ||| نسخة الليل بتفضل على حساب الاستضافة، وبتاخد نسخة منها على درايف الأكاديمية. السطر ده بتكتبه النسخة نفسها، فلو التاريخ فاضي أو قديم يبقى النسخة ماحصلتش.
+The copy outside the hosting account needs attention ||| النسخة برة حساب الاستضافة محتاجة انتباه
+Open the backup page ||| افتح صفحة النسخ الاحتياطي
+The last copy is older than %s hours. ||| آخر نسخة فات عليها أكتر من %s ساعة.
+The last copy failed: ||| آخر نسخة فشلت:
+Take a copy now ||| خد نسخة دلوقتي
+Newest archive on the host ||| آخر نسخة على السيرفر
+No archive on the host yet. ||| لسه مفيش نسخة على السيرفر.
+There is no archive on the host yet. ||| لسه مفيش نسخة على السيرفر.
+The copy went out. ||| النسخة خرجت.
+The copy did not go out: ||| النسخة مخرجتش:
 """
 
 AR = {}
