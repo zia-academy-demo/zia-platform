@@ -198,6 +198,8 @@ def register_team(app, ns):
             flash_(tr(g.lang, "Choose an active instructor."), "err")
             return redirect(url_for("team_person", uid=gr["teacher_id"] or g.user["id"]))
         ex("UPDATE groups SET teacher_id=? WHERE id=?", (tid, gid), db=db)
+        from .services import refresh_group_names
+        refresh_group_names(db)
         audit(g.user["id"], "group_teacher_changed", "%s %s->%s" % (gid, gr["teacher_id"], tid), db=db)
         commit()
         flash_(tr(g.lang, "The group moved to another instructor."))

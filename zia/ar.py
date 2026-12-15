@@ -2163,6 +2163,9 @@ The group has not started: edit its dates and details ||| المجموعة لس�
 Save the group ||| احفظ المجموعة
 Choosing a group here cancels the automatic seat, so he is not in two groups. ||| اختيار مجموعة هنا بيلغي التوزيع التلقائي، فميبقاش في مجموعتين.
 Dropped ||| مسحوب
+The name is built from the level, its number and the instructor ||| الاسم بيتكوّن من المستوى ورقمه والمدرس
+Built from the level, its number and the instructor: change any of them and the name follows. ||| الاسم بيتكوّن من المستوى ورقمه والمدرس: غيّر أي واحد فيهم والاسم يتبعه.
+Group name or instructor ||| اسم المجموعة أو المدرس
 """
 
 AR = {}

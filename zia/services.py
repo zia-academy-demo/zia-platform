@@ -93,6 +93,22 @@ def next_dates(start, weekdays, count):
     return out
 
 
+def refresh_group_names(db):
+    """A group's name reads the way he reads it: the level, its number inside that level, and the instructor —
+    «A1 Low 1 — دينا أبو المجد». Numbers are per level in start-date order, so two groups of one level read apart.
+    Called after anything that can change a group, its dates, its level, or the name of the instructor teaching it,
+    so the same words show in every list, table, dropdown, filter and export."""
+    rows = q("""SELECT g.id, g.level_id, l.name_en lname, t.name tname FROM groups g
+                LEFT JOIN levels l ON l.id=g.level_id LEFT JOIN users t ON t.id=g.teacher_id
+                ORDER BY g.level_id, COALESCE(g.start_date,''), g.id""", db=db)
+    seen = {}
+    for r in rows:
+        seen[r["level_id"]] = seen.get(r["level_id"], 0) + 1
+        head = ("%s %d" % (r["lname"], seen[r["level_id"]])) if r["lname"] else ("Group %d" % r["id"])
+        name = (head + " — " + r["tname"]) if r["tname"] else head
+        ex("UPDATE groups SET name=? WHERE id=? AND COALESCE(name,'')<>?", (name, r["id"], name), db=db)
+
+
 def create_group(db, name, level_id, teacher_id, mode, days, start_time, end_time, capacity, start_date,
                  min_students=4, location="", online_link="", course_type="general", fmt="group", end_date=None):
     if course_type not in C.CT_KEYS:
@@ -118,6 +134,7 @@ def create_group(db, name, level_id, teacher_id, mode, days, start_time, end_tim
               int(min_students), "forming", start_date, location, online_link, course_type, fmt, year_id(db)), db=db)
     make_sessions(db, gid, lvl["lectures"], sd, days, start_time, end_time, end_date=end_date)
     promote_waitlist(db, level_id)
+    refresh_group_names(db)
     return gid
 
 
@@ -157,6 +174,7 @@ def reschedule_group(db, gid, start_date=None, start_time=None, end_time=None, d
     make_sessions(db, gid, lvl["lectures"], sd, days, start_time, end_time)
     ex("UPDATE groups SET start_date=?,start_time=?,end_time=?,days=? WHERE id=?",
        (sd.isoformat(), start_time, end_time, ",".join(map(str, days)), gid), db=db)
+    refresh_group_names(db)  # an earlier start date can move it up a number inside its level
 
 
 # ---------- cancelling and postponing a session ----------

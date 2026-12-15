@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% block body %}{% set can_manage = me.role in ('owner', 'admin') %}{% set show_money = me.role in ('owner', 'admin', 'ops', 'supervisor') %}
 <p class="small"><a href="{{ url_for('admin_groups') }}">← {{ _('Groups') }}</a></p>
-<div class="page-h"><div><h1>{{ g_.name }}</h1><div class="muted">{{ lvl(g_.lnum) }} · {{ ct_name(g_.course_type) }} · {{ _(g_.format|capitalize) }} · {{ g_.tname or _('No teacher') }}</div></div>
+<div class="page-h"><div><h1>{{ g_.name }}</h1><div class="muted">{{ ct_name(g_.course_type) }} · {{ _(g_.format|capitalize) }} · {{ _('Online') if g_.mode=='online' else _('Offline') }}</div></div>
 <div class="row gap">{{ m.badge(g_.status) }}
 {% if can_manage %}<button class="btn" data-open="editg">{{ _('Edit') }}</button>{% endif %}
 {% if can_manage and g_.status=='forming' %}<form method="post" action="{{ url_for('admin_group_action', gid=g_.id) }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="start"><button class="btn">{{ _('Start now') }}</button></form>{% endif %}
@@ -21,7 +21,7 @@
 {% if msgs %}<div class="card"><h3>{{ _('Recent messages') }}</h3>{% for x in msgs %}<div class="li small"><b>{{ x.name }}</b> · {{ x.kind }} · {{ x.status }} <div class="muted">{{ x.body }}</div></div>{% endfor %}</div>{% endif %}
 {% if can_manage %}{% call m.modal('editg', _('Edit group')) %}
 <form method="post" action="{{ url_for('admin_group_edit', gid=g_.id) }}" class="stack">{{ m.csrf_in() }}
-<label>{{ _('Group name') }}<input name="name" value="{{ g_.name }}" required></label>
+<label>{{ _('Group name') }}<input value="{{ g_.name }}" readonly title="{{ _('The name is built from the level, its number and the instructor') }}"><small class="muted">{{ _('Built from the level, its number and the instructor: change any of them and the name follows.') }}</small></label>
 <div class="grid2"><label>{{ _('Teacher') }}<select name="teacher_id"><option value="">—</option>{% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if t.id==g_.teacher_id }}>{{ t.name }}</option>{% endfor %}</select></label>
 <label>{{ _('Offline or online') }}<select name="mode" data-mode-src><option value="offline" {{ 'selected' if g_.mode=='offline' }}>{{ _('Offline') }}</option><option value="online" {{ 'selected' if g_.mode=='online' }}>{{ _('Online') }}</option></select></label></div>
 <label>{{ _('Course type') }}<select name="course_type">{% for k,en,ar in course_types %}<option value="{{ k }}" {{ 'selected' if g_.course_type==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select></label>

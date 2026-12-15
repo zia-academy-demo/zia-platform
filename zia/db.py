@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 55
+SCHEMA_VERSION = 56
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -341,6 +341,8 @@ def init_schema(db):
         _migrate_53(db)
     if ver < 54:
         _migrate_54(db)
+    if ver < 56:
+        _migrate_56(db)
     if ver < 55:
         _migrate_55(db)
     _create_indexes(db)
@@ -1123,6 +1125,22 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_56(db):
+    """Schema 56: a group's name reads the way he reads it — the level, its number inside that level, and the
+    instructor: «A1 Low 1 — دينا أبو المجد». The name is written into groups.name so every list, table, dropdown,
+    filter and export shows the same words; it is rewritten whenever the level, the dates or the instructor change."""
+    rows = db.execute("""SELECT g.id, g.level_id, l.name_en lname, t.name tname FROM groups g
+                         LEFT JOIN levels l ON l.id=g.level_id LEFT JOIN users t ON t.id=g.teacher_id
+                         ORDER BY g.level_id, COALESCE(g.start_date,''), g.id""").fetchall()
+    seen = {}
+    for r in rows:
+        seen[r["level_id"]] = seen.get(r["level_id"], 0) + 1
+        head = ("%s %d" % (r["lname"], seen[r["level_id"]])) if r["lname"] else ("Group %d" % r["id"])
+        name = (head + " — " + r["tname"]) if r["tname"] else head
+        db.execute("UPDATE groups SET name=? WHERE id=? AND COALESCE(name,'')<>?", (name, r["id"], name))
     db.commit()
 
 

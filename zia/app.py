@@ -1452,7 +1452,7 @@ def register(app):
     @need("admin", "supervisor", "ops")
     def admin_groups():
         a = request.args
-        f_level, f_mode, f_status, f_ct, f_course, f_fmt = (a.get(k, "") for k in ("level", "mode", "status", "ct", "course", "fmt"))
+        f_level, f_mode, f_status, f_ct, f_course, f_fmt, f_teacher = (a.get(k, "") for k in ("level", "mode", "status", "ct", "course", "fmt", "teacher"))
         year, years = chosen_year()
         sql = """SELECT g.*, l.number lnum, t.name tname FROM groups g JOIN levels l ON l.id=g.level_id
                  LEFT JOIN users t ON t.id=g.teacher_id WHERE 1=1"""
@@ -1464,7 +1464,11 @@ def register(app):
             if val:
                 sql += " AND %s=?" % col
                 args.append(to_int(val) if col == "l.number" else val)
+        if f_teacher:
+            sql += " AND g.teacher_id=?"
+            args.append(to_int(f_teacher))
         if f_course:
+            # the group's name carries its instructor too, so one box finds either of them
             sql += " AND g.name LIKE ?"
             args.append("%" + f_course + "%")
         used = {r["group_id"]: r["c"] for r in q("SELECT group_id, COUNT(*) c FROM enrollments WHERE status='active' GROUP BY group_id")}
@@ -1483,7 +1487,8 @@ def register(app):
                     JOIN levels l ON l.id=e.level_id WHERE e.status IN ('waitlist','pending_payment') ORDER BY e.created_at""")
         return render_template("admin/groups.html", groups=rows, wait=wait, levels=active_levels(),
                                teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"),
-                               f=dict(level=f_level, mode=f_mode, status=f_status, ct=f_ct, course=f_course, fmt=f_fmt),
+                               f=dict(level=f_level, mode=f_mode, status=f_status, ct=f_ct, course=f_course, fmt=f_fmt,
+                                      teacher=f_teacher),
                                year=year, years=years)
 
     @app.route("/admin/groups/new", methods=["POST"])
@@ -1491,16 +1496,13 @@ def register(app):
     def admin_group_new():
         f = request.form
         try:
-            if not clean(f.get("name")):
-                raise ValueError("Group name is required.")
             check_start_day(f.get("start_date", ""), form_days(f))
-            gid = S.create_group(get_db(), clean(f.get("name"), 80), to_int(f.get("level_id")), to_int(f.get("teacher_id")) or None,
+            # the name is composed from the level, its number and the instructor once the group exists
+            gid = S.create_group(get_db(), "", to_int(f.get("level_id")), to_int(f.get("teacher_id")) or None,
                                  f.get("mode", "offline"), form_days(f), f.get("start_time", ""), f.get("end_time", ""),
                                  to_int(f.get("capacity"), 10), f.get("start_date", ""), to_int(f.get("min_students"), 4),
                                  clean(f.get("location")), clean(f.get("online_link")), f.get("course_type", "general"), f.get("format", "group"),
                                  end_date=clean(f.get("end_date"), 10) or None)
-            if not clean(f.get("name")):
-                raise ValueError("Group name is required.")
         except (ValueError, TypeError) as e:
             get_db().rollback()
             flash_(tr(g.lang, str(e)), "err")
@@ -1530,10 +1532,8 @@ def register(app):
     def admin_group_edit(gid):
         f = request.form
         try:
-            if not clean(f.get("name")):
-                raise ValueError("Group name is required.")
-            ex("UPDATE groups SET name=?, teacher_id=?, mode=?, course_type=?, capacity=?, min_students=?, location=?, online_link=? WHERE id=?",
-               (clean(f.get("name"), 80), to_int(f.get("teacher_id")) or None, f.get("mode", "offline") if f.get("mode") in ("online", "offline") else "offline",
+            ex("UPDATE groups SET teacher_id=?, mode=?, course_type=?, capacity=?, min_students=?, location=?, online_link=? WHERE id=?",
+               (to_int(f.get("teacher_id")) or None, f.get("mode", "offline") if f.get("mode") in ("online", "offline") else "offline",
                 f.get("course_type") if f.get("course_type") in C.CT_KEYS else "general",
                 max(1, to_int(f.get("capacity"), 10)), max(1, to_int(f.get("min_students"), 4)), clean(f.get("location")), clean(f.get("online_link")), gid))
             if f.get("days") or f.get("start_date"):
@@ -1541,6 +1541,7 @@ def register(app):
                 S.reschedule_group(get_db(), gid, f.get("start_date") or None, f.get("start_time") or None, f.get("end_time") or None,
                                    form_days(f) or None)
             S.promote_waitlist(get_db(), q("SELECT level_id FROM groups WHERE id=?", (gid,), one=True)["level_id"])
+            S.refresh_group_names(get_db())  # the name follows the instructor and the dates, never a typed label
             commit()
             flash_(tr(g.lang, "Saved."))
         except (ValueError, TypeError) as e:
@@ -3098,6 +3099,7 @@ def register(app):
                 to_int(f.get("stage_id")) or lv["stage_id"], lid))
             if price != lv["price"]:
                 PR.set_price(get_db(), "level:%d" % lv["number"], name_en, price, S.today().isoformat(), g.user["id"])
+                S.refresh_group_names(get_db())
                 audit(g.user["id"], "level_price", "%s %s->%s" % (lv["name_en"], lv["price"], price))
             commit()
             flash_(tr(g.lang, "Saved."))
@@ -3561,6 +3563,7 @@ def register(app):
                         mgr = None
                     ex("UPDATE users SET name=?, email=?, phone=?, role=?, supervisor=?, manager_id=? WHERE id=?",
                        (name, email, phone, role, 1 if f.get("sv") else 0, mgr, uid))
+                    S.refresh_group_names(get_db())
                     audit(g.user["id"], "user_edited", "%s:%s" % (role, email))
                     commit()
                     flash_(tr(g.lang, "Saved."))
