@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('The launch check') }}</h1>
+<div class="muted small">{{ _('Reads the live site at') }} <span class="en">{{ target }}</span> · {{ _('nothing is changed by running it') }}</div></div>
+<a class="btn" href="{{ url_for('admin_preflight') }}">{{ _('Run it again') }}</a></div>
+{% if err %}<div class="card" style="border-color:#8a1c14"><b>{{ _('It could not run:') }}</b> {{ err }}</div>{% endif %}
+<div class="card"><div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Check') }}</th><th>{{ _('Result') }}</th><th>{{ _('What it found') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.name }}</td><td>{% if r.ok %}<span class="badge b-active">{{ _('Pass') }}</span>{% else %}<span class="badge b-pending">{{ _('Fail') }}</span>{% endif %}</td><td class="small en">{{ r.detail }}</td></tr>{% endfor %}
+{% if not rows %}<tr><td colspan="3" class="muted">—</td></tr>{% endif %}</tbody></table></div>
+<p class="small muted">{{ _('Run this once after the domain points at the new host. A fail names the thing to fix, not a stack trace.') }}</p></div>
+{% endblock %}

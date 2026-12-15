@@ -323,7 +323,7 @@ def register(app):
             resp.headers["Cache-Control"] = "private, max-age=86400"
         else:
             resp.headers["Cache-Control"] = "no-store"
-        if not seo.INDEXING:
+        if not seo.indexing():
             # staging: keep every page out of the index, whatever its endpoint
             if request.endpoint not in ("static", "robots_txt", "sitemap_xml"):
                 resp.headers["X-Robots-Tag"] = "noindex, nofollow"
@@ -469,7 +469,7 @@ def register(app):
         canon = seo.canonical(request.path, lang) if page in seo.INDEXABLE else ""
         return dict(_=_, csrf=csrf, lang=lang, L=LANDING.get(lang, LANDING["en"]),
                     meta_title=info["title"], meta_description=info["description"],
-                    robots_meta=seo.robots_meta(), asset_base=request.url_root.rstrip("/"),
+                    robots_meta=seo.robots_meta(), asset_base=seo.site(),
                     canonical=canon, alternates=seo.alternates(request.path) if canon else [], ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, fup_count=fup_count, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
                     me=g.get("user"), who=who, once=once, wa_link=S.wa_link, money=lambda v: "{:,}".format(int(v or 0)), today=S.today().isoformat())
 
@@ -545,7 +545,7 @@ def register(app):
     def jsonld_home():
         lang = g.get("lang", "ar")
         return seo.home_jsonld(lang, LANDING.get(lang, LANDING["en"]), prices()["contact_phone"],
-                               asset_base=request.url_root.rstrip("/"))
+                               asset_base=seo.site())
 
     @app.errorhandler(403)
     def e403(e):
@@ -3643,6 +3643,18 @@ def register(app):
     def admin_integrations():
         if request.method == "POST":
             a = request.form.get("action")
+            if a == "site":
+                url = clean(request.form.get("public_base_url"), 200).rstrip("/")
+                if url and not url.startswith("https://"):
+                    flash_(tr(g.lang, "The address has to start with https://"), "err")
+                    return redirect(url_for("admin_integrations"))
+                set_setting("public_base_url", url)
+                set_setting("indexing_enabled", "1" if request.form.get("indexing") else "0")
+                set_setting("social_links", clean(request.form.get("social_links"), 500))
+                audit(g.user["id"], "site_settings", url + (" index" if request.form.get("indexing") else " noindex"))
+                commit()
+                flash_(tr(g.lang, "Saved. The address, the canonical links, the structured data and the sitemap all follow this value."))
+                return redirect(url_for("admin_integrations"))
             if a == "zoom":
                 for k in ("zoom_account_id", "zoom_client_id"):
                     set_setting(k, clean(request.form.get(k), 120))
@@ -3657,8 +3669,11 @@ def register(app):
             commit()
             flash_(tr(g.lang, "Saved."))
             return redirect(url_for("admin_integrations"))
+        from . import seo as _seo
         return render_template("admin/integrations.html", zoom_ok=zoom.configured(get_db()), zoom_id=get_setting("zoom_account_id"),
-                               zoom_client=get_setting("zoom_client_id"), wa_on=get_setting("whatsapp_enabled") == "1")
+                               zoom_client=get_setting("zoom_client_id"), wa_on=get_setting("whatsapp_enabled") == "1",
+                               site_url=_seo.site(), indexing_on=_seo.indexing(),
+                               social=get_setting("social_links"), social_list=_seo.social_links())
 
     ROLE_OPTIONS = ("admin", "teacher", "management", "owner", "supervisor", "accountant", "ops")
     # one name per role, in one place, so a role reads the same on every screen. The operations seat heads the admins:

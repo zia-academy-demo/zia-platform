@@ -16,15 +16,50 @@ from xml.sax.saxutils import escape
 # The address the site will live on. Everything search engines read (canonical, hreflang, sitemap,
 # structured data) names this, so launch day is a DNS change rather than a rewrite. Until then the
 # app is served from the staging hostname and ZIA_INDEXING stays off.
-SITE = os.environ.get("ZIA_PUBLIC_URL", "https://ziaacademy-eg.com").rstrip("/")
-
-# Staging switch. Off = every page is noindex (meta robots + X-Robots-Tag) and robots.txt does not
-# point at the sitemap, so this build cannot compete with the real site for the same brand and phone.
-# On launch day: set ZIA_INDEXING=1 in the web app environment and reload. Nothing else changes.
-INDEXING = os.environ.get("ZIA_INDEXING", "0") == "1"
+# The address the site answers on, and whether search engines may read it, are both settings in the database, so the
+# move to the real domain is a value typed in the platform and not a code change. The environment variables stay as a
+# fallback for a build that has not been through the setup screen yet.
+DEFAULT_SITE = os.environ.get("ZIA_PUBLIC_URL", "https://ziaacademy-eg.com").rstrip("/")
 BRAND = "Zia Academy"
-LOGO = SITE + "/static/logo.png"
-OG_IMAGE = SITE + "/static/og-image.png"
+
+
+def _setting(key, default=""):
+    try:
+        from .db import get_setting
+        return get_setting(key, default)
+    except Exception:
+        return default
+
+
+def site():
+    """The one host everything search engines read is built from: canonical, hreflang, JSON-LD @id, the logo and the
+    share image, the sitemap and the robots line. One value, so nothing can disagree with anything else."""
+    v = (_setting("public_base_url", "") or DEFAULT_SITE or "").strip().rstrip("/")
+    return v or DEFAULT_SITE
+
+
+def indexing():
+    """Off = every page is noindex and robots.txt does not list the sitemap. On launch day this is one switch."""
+    v = _setting("indexing_enabled", "")
+    if v == "":
+        return os.environ.get("ZIA_INDEXING", "0") == "1"
+    return str(v) == "1"
+
+
+def social_links():
+    """The academy's own profiles, for sameAs. Empty until the owner sends the real addresses: an invented profile is
+    worse than none, because it points the entity at somebody else's page. TODO(owner): fill social_links when he
+    answers with Facebook / Instagram / YouTube URLs."""
+    raw = _setting("social_links", "") or ""
+    return [x.strip() for x in raw.replace("\n", ",").split(",") if x.strip().startswith("http")]
+
+
+def logo():
+    return site() + "/static/logo.png"
+
+
+def og_image():
+    return site() + "/static/og-image.png"
 PHONE_E164 = "+201558082392"          # fallback: the number published in the site footer, in international form
 
 # The academy's address, as the owner gave it, then corrected on 2026-12-09 to add الزعفران. Kept in Arabic for both languages: it is the
@@ -139,28 +174,28 @@ def meta(endpoint, lang):
 
 def canonical(path, lang):
     path = path or "/"
-    return SITE + path + ("?lang=en" if _lang(lang) == "en" else "")
+    return site() + path + ("?lang=en" if _lang(lang) == "en" else "")
 
 
 def alternates(path):
     """The Arabic page, the English page and the default, as hreflang wants them."""
     path = path or "/"
     return [
-        {"hreflang": "ar", "href": SITE + path},
-        {"hreflang": "en", "href": SITE + path + "?lang=en"},
-        {"hreflang": "x-default", "href": SITE + path},
+        {"hreflang": "ar", "href": site() + path},
+        {"hreflang": "en", "href": site() + path + "?lang=en"},
+        {"hreflang": "x-default", "href": site() + path},
     ]
 
 
 def robots_meta():
     """Value for the robots meta tag and the X-Robots-Tag header."""
-    if not INDEXING:
+    if not indexing():
         return "noindex, nofollow"
     return "index, follow, max-image-preview:large, max-snippet:-1"
 
 
 def robots_txt():
-    if not INDEXING:
+    if not indexing():
         # Crawling stays open on purpose: a page Google can fetch is a page it can read the noindex
         # from and then drop. No Sitemap line while this is staging.
         return "\n".join([
@@ -186,7 +221,7 @@ def robots_txt():
         "Disallow: /healthz",
         "Disallow: /lang/",
         "",
-        "Sitemap: " + SITE + "/sitemap.xml",
+        "Sitemap: " + site() + "/sitemap.xml",
         "",
     ]
     return "\n".join(lines)
@@ -253,7 +288,7 @@ def article_jsonld(a, lang):
     lang = _lang(lang)
     t = a[lang]
     url = article_url(a, lang)
-    org = {"@id": SITE + "/#organization"}
+    org = {"@id": site() + "/#organization"}
     return _script({"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "@id": url + "#article", "headline": t["title"],
          "description": _clean(t["excerpt"], 200), "inLanguage": lang,
@@ -261,11 +296,11 @@ def article_jsonld(a, lang):
          "author": {"@type": "Person", "name": "عبير سعيد" if lang == "ar" else "Abeer Saeed"}, "publisher": org,
          "datePublished": PUBLISHED, "dateModified": PUBLISHED,
          "articleSection": "Learning English" if lang == "en" else "تعلم الإنجليزية",
-         "isPartOf": {"@id": SITE + "/#website"}},
+         "isPartOf": {"@id": site() + "/#website"}},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": BRAND, "item": SITE + "/"},
+            {"@type": "ListItem", "position": 1, "name": BRAND, "item": site() + "/"},
             {"@type": "ListItem", "position": 2, "name": "Articles" if lang == "en" else "مقالات",
-             "item": SITE + "/articles"},
+             "item": site() + "/articles"},
             {"@type": "ListItem", "position": 3, "name": t["title"], "item": url}]},
     ]})
 
@@ -275,9 +310,9 @@ def article_list_jsonld(lang, articles):
     items = [{"@type": "ListItem", "position": i + 1, "name": a[lang]["title"],
               "url": article_url(a, lang)} for i, a in enumerate(articles)]
     return _script({"@context": "https://schema.org", "@graph": [
-        {"@type": "CollectionPage", "@id": SITE + "/articles",
+        {"@type": "CollectionPage", "@id": site() + "/articles",
          "name": meta("articles", lang)["title"], "inLanguage": lang,
-         "isPartOf": {"@id": SITE + "/#website"}},
+         "isPartOf": {"@id": site() + "/#website"}},
         {"@type": "ItemList", "itemListElement": items},
     ]})
 
@@ -298,14 +333,14 @@ def home_jsonld(lang, landing, phone=None, asset_base=None):
     """
     lang = _lang(lang)
     ar = lang == "ar"
-    asset_base = (asset_base or SITE).rstrip("/")
+    asset_base = (asset_base or site()).rstrip("/")
     org = {
         # LocalBusiness as a second type is what makes the address eligible for local results;
         # EducationalOrganization alone is not one of the types Google lists for those.
         "@type": ["EducationalOrganization", "LocalBusiness"],
-        "@id": SITE + "/#organization",
+        "@id": site() + "/#organization",
         "name": BRAND,
-        "url": SITE,
+        "url": site(),
         "logo": asset_base + "/static/logo.png",
         "image": asset_base + "/static/og-image.png",
         "telephone": to_e164(phone),
@@ -320,13 +355,16 @@ def home_jsonld(lang, landing, phone=None, asset_base=None):
         ],
         "knowsLanguage": ["ar", "en"],
     }
+    same = social_links()
+    if same:
+        org["sameAs"] = same
     website = {
         "@type": "WebSite",
-        "@id": SITE + "/#website",
-        "url": SITE,
+        "@id": site() + "/#website",
+        "url": site(),
         "name": BRAND,
         "inLanguage": lang,
-        "publisher": {"@id": SITE + "/#organization"},
+        "publisher": {"@id": site() + "/#organization"},
     }
     graph = [org, website]
     for c in (landing.get("courses", {}) or {}).get("items", []) or []:
@@ -341,7 +379,7 @@ def home_jsonld(lang, landing, phone=None, asset_base=None):
             "name": c["title"],
             "description": desc,
             "inLanguage": lang,
-            "provider": {"@id": SITE + "/#organization"},
+            "provider": {"@id": site() + "/#organization"},
             "url": canonical("/", lang),
         })
     faq = (landing.get("faq", {}) or {}).get("items", []) or []
@@ -349,7 +387,7 @@ def home_jsonld(lang, landing, phone=None, asset_base=None):
            "acceptedAnswer": {"@type": "Answer", "text": _clean(f.get("a"), 1200)}}
           for f in faq if f.get("q") and f.get("a")]
     if qa:
-        graph.append({"@type": "FAQPage", "@id": SITE + "/#faq", "inLanguage": lang, "mainEntity": qa})
+        graph.append({"@type": "FAQPage", "@id": site() + "/#faq", "inLanguage": lang, "mainEntity": qa})
     return _script({"@context": "https://schema.org", "@graph": graph})
 
 

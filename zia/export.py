@@ -274,6 +274,20 @@ def register_export(app, ns):
                                offsite=B.offsite_status(data_dir),
                                last_local=B.last_backup(os.path.join(data_dir, "backups")))
 
+    @app.route("/admin/preflight")
+    @need("owner")
+    def admin_preflight():
+        """The launch check, run from the platform: it reads the live site at the configured address and prints pass or
+        fail for each thing only the real domain can answer."""
+        from . import preflight, seo
+        target = seo.site()
+        rows, err = [], ""
+        try:
+            rows = preflight.run(target)
+        except Exception as exc:
+            err = str(exc)[:200]
+        return render_template("admin/preflight.html", rows=rows, target=target, err=err)
+
     @app.route("/admin/export.xlsx")
     @need("management")
     def admin_export_xlsx():

@@ -7,4 +7,12 @@
 <div class="row"><button class="btn primary">{{ _('Save') }}</button></div></form>
 {% if zoom_ok %}<form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="zoom_clear"><button class="btn" data-confirm="{{ _('Disconnect Zoom?') }}">{{ _('Disconnect') }}</button></form>{% endif %}</div>
 <div class="card" style="max-width:640px"><h3>WhatsApp</h3><p class="muted">{{ _('Messages go to the in-site notifications now. WhatsApp sending will be connected later.') }}</p>
-<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="whatsapp"><label class="chk"><input type="checkbox" name="whatsapp_enabled" {{ 'checked' if wa_on }}> {{ _('Also send via WhatsApp when it is connected') }}</label><button class="btn">{{ _('Save') }}</button></form></div>{% endblock %}
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="whatsapp"><label class="chk"><input type="checkbox" name="whatsapp_enabled" {{ 'checked' if wa_on }}> {{ _('Also send via WhatsApp when it is connected') }}</label><button class="btn">{{ _('Save') }}</button></form></div><div class="card"><h3>{{ _('The site address and indexing') }}</h3>
+<p class="small muted">{{ _('Everything search engines read is built from this one address: the canonical link, the hreflang pair, the structured data, the share image and the sitemap. Change it here on the day of the move and nothing else needs touching.') }}</p>
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="site">
+<label>{{ _('The site address') }}<input name="public_base_url" value="{{ site_url }}" dir="ltr" maxlength="200" placeholder="https://ziaacademy-eg.com"></label>
+<label class="chk"><input type="checkbox" name="indexing" value="1" {{ 'checked' if indexing_on }}> {{ _('Let search engines index the site (turns noindex off and adds the sitemap line to robots.txt)') }}</label>
+<label>{{ _('The academy profiles, comma separated (Facebook, Instagram, YouTube)') }}<input name="social_links" value="{{ social }}" dir="ltr" maxlength="500" placeholder="https://www.facebook.com/..., https://www.instagram.com/..."></label>
+{% if not social_list %}<p class="small" style="color:#8a1c14">{{ _('Empty: the structured data carries no sameAs until you paste the real profile addresses.') }}</p>{% endif %}
+<button class="btn primary">{{ _('Save') }}</button></form></div>
+{% endblock %}

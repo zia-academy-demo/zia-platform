@@ -10,7 +10,7 @@ from zia.app import create_app  # noqa: E402
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("cmd", choices=["init", "run", "demo", "wipe-demo", "backup", "restore-check"])
+    p.add_argument("cmd", choices=["init", "run", "demo", "wipe-demo", "backup", "restore-check", "preflight"])
     p.add_argument("--archive", default="")
     p.add_argument("--into", default="")
     p.add_argument("--host", default=os.environ.get("ZIA_HOST", "127.0.0.1"))
@@ -28,6 +28,15 @@ def main():
         if backup.offsite_configured():
             rec = backup.push_offsite(path, data_dir)
             print("Off-site:", "ok" if rec["ok"] else "FAILED", rec.get("error") or rec.get("name"))
+        return
+    if a.cmd == "preflight":
+        from zia import preflight, seo
+        target = a.host if a.host.startswith("http") else seo.site()
+        rows = preflight.run(target)
+        width = max((len(r["name"]) for r in rows), default=10)
+        for r in rows:
+            print("%-4s %-*s %s" % ("PASS" if r["ok"] else "FAIL", width, r["name"], r["detail"]))
+        print("\n%d of %d passed" % (sum(1 for r in rows if r["ok"]), len(rows)))
         return
     if a.cmd == "restore-check":
         # prove a backup comes back: unpack it somewhere throwaway and check it against its own manifest

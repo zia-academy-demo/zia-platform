@@ -2220,6 +2220,25 @@ Sign out everywhere else ||| اقفل الجلسات التانية
 The nightly backup has not run ||| نسخة الليل ماشتغلتش
 The newest archive is %s hours old. ||| آخر أرشيف فات عليه %s ساعة.
 It is taken by the scheduled task on the host, not by a visit. ||| بتتعمل من المهمة المجدولة على السيرفر، مش من زيارة.
+The site address and indexing ||| عنوان الموقع والأرشفة
+Everything search engines read is built from this one address: the canonical link, the hreflang pair, the structured data, the share image and the sitemap. Change it here on the day of the move and nothing else needs touching. ||| كل حاجة محركات البحث بتقراها بتتبني من العنوان الواحد ده: اللينك الأساسي ونسختي اللغة والبيانات المنظمة وصورة المشاركة وخريطة الموقع. غيّره هنا يوم النقل ومش محتاج تلمس حاجة تانية.
+The site address ||| عنوان الموقع
+Let search engines index the site (turns noindex off and adds the sitemap line to robots.txt) ||| اسمح لمحركات البحث تفهرس الموقع (بيقفل noindex ويضيف سطر خريطة الموقع في robots.txt)
+The academy profiles, comma separated (Facebook, Instagram, YouTube) ||| حسابات الأكاديمية، مفصولة بفاصلة (فيسبوك، إنستجرام، يوتيوب)
+Empty: the structured data carries no sameAs until you paste the real profile addresses. ||| فاضي: البيانات المنظمة مافيهاش sameAs لحد ما تحط روابط الحسابات الحقيقية.
+The address has to start with https:// ||| العنوان لازم يبدأ بـ https://
+Saved. The address, the canonical links, the structured data and the sitemap all follow this value. ||| اتحفظ. العنوان واللينكات الأساسية والبيانات المنظمة وخريطة الموقع كلهم بيتبعوا القيمة دي.
+The launch check ||| فحص يوم النقل
+Reads the live site at ||| بيقرا الموقع الحقيقي على
+nothing is changed by running it ||| مفيش حاجة بتتغير بتشغيله
+Run it again ||| شغّله تاني
+It could not run: ||| ماقدرش يشتغل:
+Check ||| الفحص
+Result ||| النتيجة
+What it found ||| لقى إيه
+Pass ||| ناجح
+Fail ||| فاشل
+Run this once after the domain points at the new host. A fail names the thing to fix, not a stack trace. ||| شغّله مرة واحدة بعد ما الدومين يبقى على السيرفر الجديد. الفشل بيقولك الحاجة اللي تتظبط، مش رسالة خطأ.
 """
 
 AR = {}
