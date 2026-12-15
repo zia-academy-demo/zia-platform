@@ -166,9 +166,10 @@
 <div class="card"><h3>{{ _('The contract') }} {% if u.contract_signed %}<span class="badge b-active">{{ _('Signed') }}</span>{% else %}<span class="badge b-pending">{{ _('Not signed yet') }}</span>{% endif %}</h3>
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="contract">
 <label class="chk"><input type="checkbox" name="signed" value="1" {{ 'checked' if u.contract_signed }}> {{ _('He read the contract and signed it') }}</label>
-<label>{{ _('Signed on') }}<input type="date" name="contract_at" data-dt-show="d" value="{{ u.contract_at or today }}"></label>
+{# the date starts empty every time, so a new signature never carries the last one's date #}
+<label>{{ _('Signed on') }}<input type="date" name="contract_at" data-dt-show="d" value=""></label>
 <button class="btn">{{ _('Record the signature') }}</button></form>
-{% if u.contract_signed %}<p class="small muted">{{ _('Recorded by') }} {{ who(u.contract_by) if u.contract_by else '—' }} · <span class="en">{{ u.contract_at|d }}</span></p>{% endif %}</div>
+{% if u.contract_signed %}<p class="small"><b>{{ _('The contract was signed on') }} <span class="en">{{ u.contract_at|d }}</span></b> · {{ _('with') }} <b>{{ u.name }}</b> · {{ _('Recorded by') }} {{ who(u.contract_by) if u.contract_by else '—' }}</p>{% endif %}</div>
 
 {# 8 — into the group for his level, or open one #}
 <div class="card"><h3>{{ _('Add to a group') }}</h3>

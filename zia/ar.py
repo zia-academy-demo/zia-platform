@@ -2145,6 +2145,8 @@ Its state ||| حالته
 In waiting ||| في الانتظار
 In progress ||| تحت الإجراء
 No appointment is recorded yet. ||| لسه مفيش موعد متسجل.
+The contract was signed on ||| تم توقيع العقد بتاريخ
+with ||| مع
 """
 
 AR = {}
