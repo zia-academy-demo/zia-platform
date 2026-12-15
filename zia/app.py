@@ -196,6 +196,10 @@ def register(app):
         uid = session.get("uid")
         if uid:
             u = q("SELECT * FROM users WHERE id=? AND active=1", (uid,), one=True)
+            if u and int(session.get("se", 0) or 0) != int((u["session_epoch"] if "session_epoch" in u.keys() else 0) or 0):
+                # the password changed, or the owner signed this account out everywhere: the old session is dead
+                session.clear()
+                u = None
             if u:
                 g.user = u
             else:
@@ -261,6 +265,9 @@ def register(app):
         resp.headers["X-Content-Type-Options"] = "nosniff"
         resp.headers["X-Frame-Options"] = "DENY"
         resp.headers["Referrer-Policy"] = "same-origin"
+        # the site is served over HTTPS only, so tell the browser to refuse plain http for it from now on
+        if request.is_secure or request.headers.get("X-Forwarded-Proto", "") == "https" or "pythonanywhere" in request.host:
+            resp.headers["Strict-Transport-Security"] = "max-age=31536000"
         resp.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-ancestors 'none'"
         if request.endpoint in PUBLIC_VIEWS and resp.status_code < 400:
             write_site_view()
@@ -511,11 +518,25 @@ def register(app):
 
     @app.errorhandler(400)
     def e400(e):
-        return render_template("error.html", code=400, msg=getattr(e, "description", "Bad request")), 400
+        return render_template("error.html", code=400, msg="The request could not be understood. Go back and try again."), 400
 
     @app.errorhandler(413)
     def e413(e):
         return render_template("error.html", code=413, msg="File too large (max 15 MB)."), 413
+
+    @app.errorhandler(429)
+    def e429(e):
+        return render_template("error.html", code=429, msg="Too many tries. Wait a few minutes, then try again."), 429
+
+    @app.errorhandler(500)
+    def e500(e):
+        """A broken page is the one place a person must not read a stack trace. The detail goes to the log; the
+        page says, in his own language, that it broke and what to do."""
+        try:
+            app.logger.exception("unhandled error on %s", request.path)
+        except Exception:
+            pass
+        return render_template("error500.html", lang=g.get("lang", "ar")), 500
 
     # The owner runs the academy, so he holds every staff role. Teacher and student pages are personas, not
     # permissions, so he does not inherit those.
@@ -746,6 +767,11 @@ def register(app):
         session.clear()
         session.permanent = True
         session["uid"] = u["id"]
+        # the stamp this session was born with: change the password and every older session stops matching
+        try:
+            session["se"] = int(u["session_epoch"] or 0)
+        except (IndexError, KeyError, TypeError):
+            session["se"] = 0
         session["csrf"] = secrets.token_hex(16)
 
     def safe_next(default=None):
@@ -865,6 +891,17 @@ def register(app):
         session.clear()
         return redirect(url_for("index"))
 
+    @app.route("/sign-out-everywhere", methods=["POST"])
+    @need()
+    def sign_out_everywhere():
+        """Everything signed in as this account, on every device, stops working now. This browser stays."""
+        ex("UPDATE users SET session_epoch=COALESCE(session_epoch,0)+1 WHERE id=?", (g.user["id"],))
+        session["se"] = int((q("SELECT session_epoch FROM users WHERE id=?", (g.user["id"],), one=True)["session_epoch"]) or 0)
+        audit(g.user["id"], "sessions_revoked")
+        commit()
+        flash_(tr(g.lang, "Signed out everywhere else."))
+        return redirect(url_for("password"))
+
     @app.route("/password", methods=["GET", "POST"])
     @need()
     def password():
@@ -893,11 +930,14 @@ def register(app):
             elif request.form.get("new") == request.form.get("old"):
                 flash_(tr(g.lang, "Choose a different password."), "err")
             else:
-                ex("UPDATE users SET password_hash=?, must_change_password=0 WHERE id=?",
+                ex("""UPDATE users SET password_hash=?, must_change_password=0,
+                          session_epoch=COALESCE(session_epoch,0)+1 WHERE id=?""",
                    (generate_password_hash(request.form["new"]), g.user["id"]))
+                # every other open session of this account is dead now; this one carries the new stamp
+                session["se"] = int((q("SELECT session_epoch FROM users WHERE id=?", (g.user["id"],), one=True)["session_epoch"]) or 0)
                 audit(g.user["id"], "password_changed")
                 commit()
-                flash_(tr(g.lang, "Password changed."))
+                flash_(tr(g.lang, "Password changed. Every other open session of this account is signed out."))
                 return redirect(url_for("index"))
         return render_template("password.html")
 

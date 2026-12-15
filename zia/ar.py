@@ -2207,6 +2207,16 @@ The off-site copy is not set up. ||| النسخ برة الحساب مش متظ�
 No copy leaves the hosting account now, and the nightly archive stays on the server as it always did. ||| مفيش نسخة بتخرج برة حساب الاستضافة دلوقتي، ونسخة الليل بتفضل على السيرفر زي ما كانت.
 %s to %s of %s ||| %s لـ %s من %s
 Previous ||| اللي قبل
+Too many tries. Wait a few minutes, then try again. ||| حاولت كتير. استنى شوية وجرب تاني.
+The request could not be understood. Go back and try again. ||| الطلب مش مفهوم. ارجع وجرب تاني.
+File too large (max 15 MB). ||| الملف كبير أوي (الحد ١٥ ميجا).
+Page not found. ||| الصفحة مش موجودة.
+You do not have access to this page. ||| مش مسموح لك تفتح الصفحة دي.
+Password changed. Every other open session of this account is signed out. ||| كلمة السر اتغيرت. أي جلسة تانية مفتوحة على الحساب ده اتقفلت.
+Signed out everywhere else. ||| اتقفلت في كل مكان تاني.
+Open sessions ||| الجلسات المفتوحة
+Changing the password signs out every other device already signed in as you. This button does the same without changing it. ||| تغيير كلمة السر بيقفل أي جهاز تاني داخل بحسابك. الزرار ده بيعمل نفس الحاجة من غير ما تغيرها.
+Sign out everywhere else ||| اقفل الجلسات التانية
 """
 
 AR = {}

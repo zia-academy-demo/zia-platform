@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 56
+SCHEMA_VERSION = 57
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -341,6 +341,8 @@ def init_schema(db):
         _migrate_53(db)
     if ver < 54:
         _migrate_54(db)
+    if ver < 57:
+        _migrate_57(db)
     if ver < 56:
         _migrate_56(db)
     if ver < 55:
@@ -1125,6 +1127,15 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_57(db):
+    """Schema 57: every user carries a session stamp. Changing a password, or pressing «sign out everywhere»,
+    moves the stamp on, and every session holding the old one stops being accepted. Nothing else moves."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(users)")]
+    if "session_epoch" not in cols:
+        db.execute("ALTER TABLE users ADD COLUMN session_epoch INTEGER NOT NULL DEFAULT 0")
     db.commit()
 
 

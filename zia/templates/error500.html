@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ 'حصلت مشكلة' if lang == 'ar' else 'Something went wrong' }} · Zia Academy</title>
+<style>
+  :root{--p:#7e1337;--tx:#241a1d;--mu:#6d5f63;--line:#eee2e5;--bg:#fdf7f4}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+       background:var(--bg);color:var(--tx);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+  .box{max-width:460px;width:100%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px;text-align:center}
+  .logo{font-weight:800;color:var(--p);letter-spacing:.5px;margin-bottom:14px}
+  h1{font-size:20px;margin:0 0 8px}
+  p{margin:0 0 10px;color:var(--mu);font-size:15px}
+  .code{display:inline-block;margin-bottom:14px;padding:3px 10px;border-radius:999px;background:#f7edf0;color:var(--p);font-size:13px}
+  .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;
+    text-decoration:none;font-weight:700;border:1px solid var(--line);color:var(--tx);background:#fff}
+  a.primary{background:var(--p);border-color:var(--p);color:#fff}
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="logo">Zia Academy</div>
+    <div class="code">500</div>
+    {% if lang == 'ar' %}
+    <h1>حصلت مشكلة في السيرفر</h1>
+    <p>الصفحة اللي طلبتها وقعت في النص، وده مش غلط منك. جرّب تاني بعد شوية.</p>
+    <p>لو حصلت تاني، ابعتلنا وقتها وانت بتعمل إيه، وإحنا نصلحها.</p>
+    <div class="row"><a class="primary" href="/">الرئيسية</a></div>
+    {% else %}
+    <h1>Something broke on the server</h1>
+    <p>The page you asked for failed halfway through, and that is not your doing. Try again in a moment.</p>
+    <p>If it happens again, tell us what you were doing when it did.</p>
+    <div class="row"><a class="primary" href="/">Home</a></div>
+    {% endif %}
+  </div>
+</body>
+</html>
