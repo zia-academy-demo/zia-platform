@@ -219,6 +219,30 @@ def alert_range(f, now=None):
     return start, end
 
 
+def period_range(args, default_days=7, today=None):
+    """The period the page is looking at. A preset — today, this month, this year — or two dates he picks himself.
+    Anything else falls back to the last `default_days` days, which is what the page showed before the filter."""
+    today = today or S.today()
+    per = (args.get("per") or "").strip()
+    frm = _day(args.get("frm"))
+    to = _day(args.get("to"))
+    if per == "today":
+        return today, today, "today"
+    if per == "month":
+        return today.replace(day=1), today, "month"
+    if per == "year":
+        return today.replace(month=1, day=1), today, "year"
+    if frm or to:
+        start = frm or (today - timedelta(days=default_days))
+        end = to or today
+        if end > today:
+            end = today
+        if start > end:
+            start = end
+        return start, end, "range"
+    return today - timedelta(days=default_days), today, "last"
+
+
 def _alerts_sql(kind, start, end, now_str):
     """One query per kind. Every row carries who, which group, which lecture, when, and what was expected."""
     base = """SELECT s.id sid, s.number, s.date, s.start_time, s.end_time, s.kind skind,
@@ -429,10 +453,18 @@ def register_supervisor(app, ns):
     @guarded
     def supervisor_home():
         db = get_db()
-        tid = to_int(request.args.get("teacher"))
+        args = request.args
+        tid = to_int(args.get("teacher"))
         now = S.now()
         rows = instructor_overview(db, tid or None, now)
-        no_enter, no_material = alerts(db, now)
+        # the period and the search box drive both the instructor alerts and the attendance list
+        p_start, p_end, p_mode = period_range(args, ALERT_DAYS, now.date())
+        needle = (args.get("q") or "").strip()
+        feed = alert_feed(db, {"q": needle}, p_start, p_end, now)
+        no_enter = (feed.get("teacher_no_enter") or {}).get("rows", [])
+        no_material = (feed.get("teacher_no_material") or {}).get("rows", [])
+        # the days he ticks for the running groups: a group has to run on every one of them
+        f_days = sorted({int(x) for x in args.getlist("day") if str(x).strip().isdigit() and 0 <= int(x) <= 6})
         # every group that is running, with whom, and what it looks like from the outside: the seats taken, the
         # lectures held, the next one due, and the attendance of the group so far
         running = []
@@ -451,10 +483,12 @@ def register_supervisor(app, ns):
                          WHERE s.group_id=? AND s.status='held'""", (r["id"],), one=True, db=db)
             d["att"] = int(round(100.0 * (marks["p"] or 0) / marks["n"])) if marks and marks["n"] else None
             d["att_n"] = marks["n"] if marks else 0
+            if f_days:
+                gdays = {int(x) for x in (r["days"] or "").split(",") if x.strip().isdigit()}
+                if not set(f_days).issubset(gdays):
+                    continue
             running.append(d)
-        # who attended and who did not, student by student, over the last week: the same feed the alerts page reads
-        week_ago = (now.date() - timedelta(days=7))
-        feed = alert_feed(db, {}, week_ago, now.date(), now)
+        # who attended and who did not, student by student, over the period he picked: the same feed the alerts page reads
         absences = (feed.get("student_absent") or {}).get("rows", [])[:10]
         absent_total = (feed.get("student_absent") or {}).get("total", 0)
         missing_total = (feed.get("student_missing") or {}).get("total", 0)
@@ -469,11 +503,23 @@ def register_supervisor(app, ns):
         comps = [dict(x) for x in q("""SELECT p.*, s.name sname, t.name tname FROM private_sessions p
                                        JOIN users s ON s.id=p.student_id JOIN users t ON t.id=p.teacher_id
                                        WHERE p.date>=? ORDER BY p.date, p.start_time LIMIT 6""", (today_s,), db=db)]
+        # the words the page reads back for the period it is showing
+        if p_mode == "today":
+            period_word = tr(g.lang, "Today")
+        elif p_mode == "month":
+            period_word = tr(g.lang, "This month")
+        elif p_mode == "year":
+            period_word = tr(g.lang, "This year")
+        else:
+            period_word = ""
         return render_template("supervisor/home.html", rows=rows, teachers=instructor_options(db), tid=tid,
                                alerts_count=len(no_enter) + len(no_material), days=DAYS,
                                running=running, no_enter=no_enter, no_material=no_material,
                                absences=absences, absent_total=absent_total, missing_total=missing_total,
-                               trials=trials, trial_waiting=trial_waiting, comps=comps)
+                               trials=trials, trial_waiting=trial_waiting, comps=comps,
+                               p_start=p_start, p_end=p_end, p_mode=p_mode, period_word=period_word,
+                               needle=needle, f_days=f_days, per=(args.get("per") or ""),
+                               frm=(args.get("frm") or ""), to=(args.get("to") or ""))
 
     @app.route("/supervisor/instructor/<int:tid>")
     @need()

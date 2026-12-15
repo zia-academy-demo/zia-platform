@@ -2166,6 +2166,17 @@ Dropped ||| مسحوب
 The name is built from the level, its number and the instructor ||| الاسم بيتكوّن من المستوى ورقمه والمدرس
 Built from the level, its number and the instructor: change any of them and the name follows. ||| الاسم بيتكوّن من المستوى ورقمه والمدرس: غيّر أي واحد فيهم والاسم يتبعه.
 Group name or instructor ||| اسم المجموعة أو المدرس
+Search a name, a phone or a group ||| دوّر باسم أو تليفون أو مجموعة
+Nothing in this period. ||| مفيش حاجة في الفترة دي.
+Nobody was absent in this period. ||| مفيش غياب في الفترة دي.
+No group matches this filter. ||| مفيش مجموعة مطابقة للفلتر ده.
+Clear ||| امسح الفلتر
+Refund ||| مرتجع
+applied ||| مستخدم
+tasks ||| مهام
+hours ||| ساعات
+Remove this row? ||| أشيل السطر ده؟
+No rows for this course yet. ||| مفيش سطور للكورس ده لسه.
 """
 
 AR = {}
