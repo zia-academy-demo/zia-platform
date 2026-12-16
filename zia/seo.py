@@ -141,11 +141,11 @@ PAGES = {
     },
     "quick_test": {
         "ar": ("اختبار تحديد المستوى المجاني — اعرف مستواك التقريبي | Zia Academy",
-               "اختبار قصير من 12 سؤال في خمس دقايق. التسجيل مجاني وباخد دقيقة، وبعدها تبدأ الاختبار فورًا وتشوف "
-               "مستواك التقريبي، والنتيجة بتتحفظ في حسابك وبنكلمك عليها."),
+               "اختبار قصير لتحديد مستواك. التسجيل مجاني وباخد دقيقة، وبعدها تبدأ الاختبار فورًا وتشوف مستواك "
+               "التقريبي، والنتيجة بتتحفظ في حسابك وبنكلمك عليها."),
         "en": ("Free placement test — find your approximate level | Zia Academy",
-               "Twelve questions in five minutes. Registration is free and takes a minute, then the test opens "
-               "straight away, your result stays in your account and we call you about it."),
+               "A short placement test. Registration is free and takes a minute, then the test opens straight "
+               "away, your result stays in your account and we call you about it."),
     },
     "how_page": {
         "ar": ("إزاي تبدأ مع Zia — الخطوات ونظام المتابعة | Zia Academy",

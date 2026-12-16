@@ -24,7 +24,7 @@
 {% elif stage == 'test' %}
 <section class="sec white"><div class="wrap">
 <p class="muted small"><a href="{{ url_for('index') }}">Zia Academy</a> · {{ _('The free placement test') }}</p>
-<h1>{{ _('Twelve questions, one right answer each') }}</h1>
+<h1>{{ _('One right answer for each question') }}</h1>
 <p class="lead2">{{ _('You are in as %s, and your number is saved in your account:')|format(me.name) }} <span class="en" dir="ltr">{{ me.phone }}</span></p>
 {% if error %}<div class="flash err" role="alert">{{ error }}</div>{% endif %}
 <form method="post" class="tform">{{ m.csrf_in() }}
@@ -39,19 +39,16 @@
 {% else %}
 <section class="sec white"><div class="wrap">
 <p class="muted small"><a href="{{ url_for('index') }}">Zia Academy</a> · {{ _('The free placement test') }}</p>
-<h1>{{ _('A free placement test in five minutes') }}</h1>
-<p class="lead2">{{ _('Twelve questions in five minutes. Register first, it is free with one password, then the test opens for you straight away and you see your result in your account.') }}</p>
-<div class="freebar"><b>{{ _('Registration is free: no money and no card.') }}</b></div>
+<h1>{{ _('A free placement test') }}</h1>
+<div class="freebar"><b>{{ _('Registration is free') }}</b></div>
 <ul class="reassure">
-  <li>{{ _('Your mobile number is your account: you sign in with it, and there is no email at all.') }}</li>
-  <li>{{ _('The result gives you an approximate level, and the test at the branch is the one that confirms it.') }}</li>
-  <li>{{ _('Nothing about you is shown publicly: your name and number only, and the academy uses them to call you.') }}</li>
+  <li>{{ _('Your mobile number is the ID you sign in with.') }}</li>
+  <li>{{ _('The result gives you an approximate level, and the oral test is the one that confirms it.') }}</li>
 </ul>
 <div class="cta cta2">
   <a class="btn primary lg" href="{{ url_for('register_student', next=url_for('quick_test')) }}">{{ _('Register free and start the test') }}</a>
-  <a class="btn gold" href="{{ url_for('login', next=url_for('quick_test')) }}">{{ _('Already have an account? Sign in and take the test') }}</a>
+  <a class="btn gold" href="{{ url_for('login', next=url_for('quick_test')) }}">{{ _('Already have an account? Sign in and start') }}</a>
 </div>
-<p class="muted small" style="margin-top:16px">{{ _('The result is a guide only. Your final level is set by the test at the branch.') }}</p>
 </div></section>
 {% endif %}
 {% endblock %}

@@ -2636,6 +2636,12 @@ Twelve questions, no account and no payment. At the end you get your approximate
 Your phone ||| رقم الموبايل
 Show my approximate level ||| اعرف مستواي التقريبي
 We use your name and phone only to call you about the result. Nothing is sent to anyone else. ||| بنستخدم اسمك ورقمك عشان نكلمك على النتيجة بس. مش بيتبعتوا لحد تاني.
+A free placement test ||| اختبار تحديد مستوى مجاني
+Registration is free ||| التسجيل مجاني
+Your mobile number is the ID you sign in with. ||| رقم موبايلك هو الـID بتدخل بيه.
+The result gives you an approximate level, and the oral test is the one that confirms it. ||| النتيجة بتديك مستوى تقريبي، والاختبار الشفوي هو اللي بيأكده.
+One right answer for each question ||| لكل سؤال إجابة واحدة صح
+The test is short, and your result stays in your account. ||| الاختبار قصير، ونتيجته بتفضل محفوظة في حسابك.
 A free placement test in five minutes ||| اختبار تحديد المستوى المجاني في خمس دقايق
 Twelve questions in five minutes. Register first, it is free with one password, then the test opens for you straight away and you see your result in your account. ||| ١٢ سؤال في خمس دقايق. سجّل الأول مجانًا بكلمة سر واحدة، وبعدها الاختبار بيفتح لك على طول وبتشوف نتيجتك في حسابك.
 The result gives you an approximate level, and the test at the branch is the one that confirms it. ||| النتيجة بتديك مستوى تقريبي، واختبار الفرع هو اللي بيأكده.
