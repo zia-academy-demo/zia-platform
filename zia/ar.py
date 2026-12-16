@@ -591,7 +591,7 @@ Several students match. Type the full phone number. ||| فيه أكتر من ط�
 Sessions ||| المحاضرات
 Sign in ||| دخول
 Sign in to your Zia Academy account ||| سجّل دخولك لحسابك في Zia Academy
-Sign in with your email or phone number ||| ادخل بالإيميل أو رقم التليفون
+Sign in with your mobile number or email ||| ادخل برقم موبايلك أو الإيميل
 Sign out ||| خروج
 Small groups, real instructors, clear levels from the first step up. Take a free placement test, meet your instructor on Zoom, and start in the right group. ||| مجموعات صغيرة، مدرسين حقيقيين، ومستويات واضحة من أول خطوة. اعمل اختبار تحديد مستوى مجاني، وقابل مدرسك على زوم، وابدأ في المجموعة المناسبة ليك.
 Speak English ||| اتكلم إنجليزي
@@ -1714,8 +1714,8 @@ Free development plan ||| خطة تطوير مجانية
 Free placement test ||| امتحان تحديد المستوى المجاني
 Free trial lecture ||| المحاضرة المجانية
 Sign up now ||| سجل الآن
-Phone number or email ||| رقم التليفون أو الإيميل
-Required. Type your Egyptian mobile number, or the email you added to your account. ||| مطلوب. اكتب رقم موبايلك المصري، أو الإيميل اللي ضفته على حسابك.
+Mobile number or email ||| رقم الموبايل أو الإيميل
+The mobile number you registered with, or the email you added to your account. ||| رقم موبايلك اللي سجلت بيه، أو الإيميل اللي ضفته على حسابك.
 Enter your Egyptian mobile number, like 01012345678, or your email. ||| اكتب رقم موبايل مصري صح زي 01012345678، أو الإيميل بتاعك.
 Show password ||| إظهار كلمة السر
 Hide password ||| إخفاء كلمة السر
