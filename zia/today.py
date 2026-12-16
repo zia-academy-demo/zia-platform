@@ -7,10 +7,11 @@ already writes, so a new arrival shows up on the next look, not after a nightly 
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from flask import abort, g, render_template, request
+from flask import abort, g, redirect, render_template, request, url_for
 
+from . import sales as SALES
 from . import services as S
-from .db import q
+from .db import audit, q
 
 CAIRO = ZoneInfo("Africa/Cairo")
 
@@ -33,6 +34,14 @@ def utc_bounds(day):
     end = start + timedelta(days=1)
     fmt = "%Y-%m-%d %H:%M:%S"
     return start.astimezone(ZoneInfo("UTC")).strftime(fmt), end.astimezone(ZoneInfo("UTC")).strftime(fmt)
+
+
+SOURCE_NAMES = {"manual": "Logged by the office", "site": "From the site", "whatsapp": "WhatsApp",
+                "call": "A phone call", "walkin": "Came in person"}
+
+
+def source_name(src):
+    return SOURCE_NAMES.get((src or "").strip().lower(), src or "")
 
 
 def step_name(path):
@@ -67,7 +76,8 @@ def rows_for(db, day):
         out.append(dict(kind="account", uid=a["id"], name=a["name"], phone=a["phone"] or "", email=a["email"] or "",
                         at=a["created_at"], pages=a["pages"], last_at=a["last_at"], last_path=a["last_path"],
                         viewed=a["viewed"], p_started=a["p_started"], p_done=a["p_done"],
-                        trial=0, intro=0, enrolled=0, lead_id=None, note="", follow=None))
+                        trial=0, intro=0, enrolled=0, lead_id=None, note="", follow=None, stage="", owner=None,
+                        source=""))
         if a["phone"]:
             seen_phone.add(S.norm_phone(a["phone"]) or a["phone"])
     for l in q("""SELECT * FROM leads WHERE created_at>=? AND created_at<? ORDER BY created_at""", (lo, hi), db=db):
@@ -81,7 +91,8 @@ def rows_for(db, day):
         out.append(dict(kind="number", uid=None, name=l["name"], phone=l["phone"] or "", email="",
                         at=l["created_at"], pages=0, last_at=None, last_path=None, viewed=0, p_started=0, p_done=0,
                         trial=0, intro=0, enrolled=0, lead_id=l["id"], note=l["note"] or "",
-                        follow=(l["next_action_at"] or ""), stage=l["stage"]))
+                        follow=(l["next_action_at"] or ""), stage=l["stage"], owner=l["owner_id"],
+                        source=l["source"] or ""))
     ids = [r["uid"] for r in out if r["uid"]]
     if ids:
         marks = ",".join("?" * len(ids))
@@ -106,16 +117,30 @@ def rows_for(db, day):
 def register_today(app, ns):
     need = ns.need
 
-    @app.route("/admin/today")
+    @app.route("/admin/today", methods=["GET", "POST"])
     @need("owner", "admin", "ops")
     def admin_today():
-        """دخلوا النهاردة: who arrived today and where each one stopped, live from the site's own tables."""
+        """دخلوا النهاردة: who arrived today and where each one stopped, live from the site's own tables. A lead
+        logged here is the same lead the sales inbox works, not a second list."""
         if not g.user or g.user["role"] not in ("owner", "admin", "ops"):
             abort(403)
         db = ns.get_db()
+        if request.method == "POST":
+            name = ns.clean(request.form.get("name"), 80)
+            phone = ns.clean(request.form.get("phone"), 20)
+            note = ns.clean(request.form.get("note"), 200)
+            if not name and not phone:
+                ns.flash_(ns.tr(g.lang, "Write a name or a number."), "err")
+            else:
+                lid = SALES.add_lead(db, name or phone, phone, "manual", g.user["id"], note, user_id=g.user["id"])
+                audit(g.user["id"], "lead_logged_today", "%s %s" % (lid, phone), db=db)
+                db.commit()
+                ns.flash_(ns.tr(g.lang, "The lead is logged. It is in the sales inbox and in the follow-ups."))
+            return redirect(url_for("admin_today"))
         day = (request.args.get("day") or "")[:10] or S.today().isoformat()
         rows = rows_for(db, day)
         return render_template("admin/today.html", rows=rows, day=day, today=S.today().isoformat(),
+                               source_name=source_name,
                                accounts=len([r for r in rows if r["kind"] == "account"]),
                                numbers=len([r for r in rows if r["kind"] == "number"]),
                                step_name=step_name)

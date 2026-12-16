@@ -2524,6 +2524,17 @@ The free lecture ||| المحاضرة المجانية
 The oral placement test ||| تحديد المستوى الشفوي
 Registration ||| التسجيل
 Sign-in ||| الدخول
+Log a lead ||| سجّل ليد
+What he asked about ||| بيسأل عن إيه
+It goes straight into the sales inbox and the follow-ups, so the same person is never logged twice in two places. ||| بيروح على طول لصندوق المبيعات والمتابعات، فالشخص نفسه مايتسجلش مرتين في مكانين.
+Log it ||| سجّله
+The lead is logged. It is in the sales inbox and in the follow-ups. ||| الليد اتسجل. موجود في صندوق المبيعات وفي المتابعات.
+Write a name or a number. ||| اكتب اسم أو رقم.
+Open the lead ||| افتح الليد
+Logged by the office ||| متسجل من المكتب
+From the site ||| من الموقع
+A phone call ||| مكالمة تليفون
+Came in person ||| جه بنفسه
 """
 
 AR = {}
