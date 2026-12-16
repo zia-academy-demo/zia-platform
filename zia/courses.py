@@ -20,9 +20,6 @@ COURSES = {
             "h1": "كورس إنجليزي في المنصورة",
             "lead": "أكاديمية Zia تدرّس الإنجليزية في المنصورة في مجموعات صغيرة، مستوى بعد مستوى، من المستوى الأول "
                     "حتى C1. أول خطوة اختبار تحديد مستوى مجاني، وعلى أساس نتيجته نضعك في المجموعة المناسبة لك.",
-            "facts": [("مستوى واحد كل 5 أسابيع", "كل مستوى يمشي في خمسة أسابيع."),
-                      ("10 محاضرات لكل مستوى", "محاضرتان في الأسبوع داخل المستوى الواحد."),
-                      ("14 مستوى متسلسل", "من المستوى الأول حتى C1، كل مستوى مبني على اللي قبله.")],
             "sections": [
                 {"h": "الكورس لمين؟",
                  "items": ["للأطفال: تأسيس من الحروف والأصوات، ثم القراءة والكلام.",
@@ -55,9 +52,6 @@ COURSES = {
             "lead": "Zia Academy teaches English in Mansoura in small groups, one level after another, from the "
                     "first level up to C1. The first step is a free placement test, and its result decides which "
                     "group you join.",
-            "facts": [("One level every 5 weeks", "Each level runs for five weeks."),
-                      ("10 lectures per level", "Two lectures a week inside one level."),
-                      ("14 levels in order", "From the first level up to C1, each built on the one before.")],
             "sections": [
                 {"h": "Who it is for",
                  "items": ["Kids: a foundation that starts with letters and sounds, then reading and speaking.",
@@ -91,9 +85,7 @@ COURSES = {
             "h1": "كورس إنجليزي للأطفال في المنصورة",
             "lead": "مسار تأسيس للأطفال في المنصورة يبدأ من الحروف والأصوات، ويبني القراءة والكلام خطوة خطوة، "
                     "مع متابعة لولي الأمر بعد كل محاضرة.",
-            "facts": [("مسار تأسيس منفصل", "يبدأ من الحروف والأصوات قبل القواعد."),
-                      ("مستوى واحد كل 5 أسابيع", "كل مستوى يمشي في خمسة أسابيع."),
-                      ("10 محاضرات لكل مستوى", "محاضرتان في الأسبوع، وواجب صغير بعد كل محاضرة.")],
+            "facts": [("مسار تأسيس منفصل", "يبدأ من الحروف والأصوات قبل القواعد.")],
             "sections": [
                 {"h": "بنشتغل على إيه؟",
                  "items": ["الحروف وأصواتها: الطفل يقرأ الكلمة لأنه سمع صوتها، مش لأنه حفظها.",
@@ -122,9 +114,7 @@ COURSES = {
             "h1": "English course for kids in Mansoura",
             "lead": "A foundation track for kids in Mansoura that starts with letters and sounds and builds reading "
                     "and speaking step by step, with a report to the parent after every lecture.",
-            "facts": [("A separate foundation track", "It starts with letters and sounds before grammar."),
-                      ("One level every 5 weeks", "Each level runs for five weeks."),
-                      ("10 lectures per level", "Two a week, with a short homework after each.")],
+            "facts": [("A separate foundation track", "It starts with letters and sounds before grammar.")],
             "sections": [
                 {"h": "What we work on",
                  "items": ["Letters and their sounds: a child reads a word because he heard its sound, not because he memorised it.",
@@ -257,7 +247,6 @@ COURSES.update({
             "h1": "كورس إنجليزي للأطفال",
             "lead": "تأسيس من الحروف وأصواتها، وبعدها القراءة والكلام. الطفل بيبدأ من الأول، ومحدش بيستعجله.",
             "facts": [("من مستوى Starter", "وبعدها بيكمل على مستويات Zia زي باقي الكورسات."),
-                      ("5 أسابيع لكل مستوى", "10 محاضرات في المستوى، محاضرتين كل أسبوع."),
                       ("تقرير لولي الأمر", "بعد كل محاضرة: حضر ولا غاب، والواجب كان إيه.")],
             "sections": [
                 {"h": "الكورس لمين؟",
@@ -289,7 +278,6 @@ COURSES.update({
             "lead": "A foundation that starts with letters and their sounds, then reading and speaking. The child "
                     "starts from the beginning, and nobody rushes him.",
             "facts": [("From the Starter level", "Then on through the Zia levels like every other course."),
-                      ("5 weeks a level", "10 lectures in a level, two a week."),
                       ("A report to the parent", "After every lecture: attended or not, and the homework.")],
             "sections": [
                 {"h": "Who it is for",
@@ -324,7 +312,6 @@ COURSES.update({
             "h1": "كورس إنجليزي للمراهقين",
             "lead": "تقوية الإنجليزي بتاع المدرسة، وكلام حقيقي في نفس الوقت. بنمشي مستوى ورا مستوى، وبنقيس كل خطوة.",
             "facts": [("من A1 لـ B2", "بيبدأ من المستوى اللي هو فيه، وبيطلع درجة درجة."),
-                      ("5 أسابيع لكل مستوى", "10 محاضرات في المستوى، محاضرتين كل أسبوع."),
                       ("امتحان كل مستوى", "نتيجته هي اللي تحدد المستوى اللي بعده.")],
             "sections": [
                 {"h": "الكورس لمين؟",
@@ -356,7 +343,6 @@ COURSES.update({
             "lead": "School English strengthened, and real speaking at the same time. One level after another, with "
                     "every step measured.",
             "facts": [("A1 to B2", "It starts where he is and climbs one step at a time."),
-                      ("5 weeks a level", "10 lectures in a level, two a week."),
                       ("A test every level", "Its result sets the level after it.")],
             "sections": [
                 {"h": "Who it is for",
@@ -391,7 +377,6 @@ COURSES.update({
             "h1": "كورس محادثة إنجليزي",
             "lead": "لمن عنده أساس وعايز يتكلم. المحاضرة كلها كلام في مواقف حقيقية، والتصحيح بيحصل في نفس اللحظة.",
             "facts": [("من A2 وطالع", "محتاج أساس قبل ما تبدأ، مش من الصفر."),
-                      ("5 أسابيع لكل مستوى", "10 محاضرات في المستوى، محاضرتين كل أسبوع."),
                       ("مجموعات صغيرة", "عشان كل واحد ياخد دوره في الكلام.")],
             "sections": [
                 {"h": "الكورس لمين؟",
@@ -422,7 +407,6 @@ COURSES.update({
             "lead": "For anyone with a base who wants to speak. The lecture is speaking in real situations, and the "
                     "correction happens in the moment.",
             "facts": [("From A2 up", "You need a base before starting, not the very beginning."),
-                      ("5 weeks a level", "10 lectures in a level, two a week."),
                       ("Small groups", "So every person takes his turn speaking.")],
             "sections": [
                 {"h": "Who it is for",
@@ -456,7 +440,6 @@ COURSES.update({
             "h1": "كورس تحضير مقابلات العمل بالإنجليزي",
             "lead": "لمن عنده مقابلة قريبة أو بيفكر يقدم على شغل بيطلب إنجليزي. بنتدرب على اللي بيتقال فعلاً في المقابلة.",
             "facts": [("من B1 وطالع", "محتاج تقدر تتكلم جُمل كاملة قبل ما تبدأ."),
-                      ("5 أسابيع لكل مستوى", "10 محاضرات في المستوى، محاضرتين كل أسبوع."),
                       ("تدريب عملي", "مقابلة تجريبية في آخر الكورس.")],
             "sections": [
                 {"h": "الكورس لمين؟",
@@ -487,7 +470,6 @@ COURSES.update({
             "lead": "For anyone with an interview coming up, or applying to a job that asks for English. We practise "
                     "what is actually said in the room.",
             "facts": [("From B1 up", "You need to be able to speak in full sentences first."),
-                      ("5 weeks a level", "10 lectures in a level, two a week."),
                       ("Practical practice", "A mock interview at the end of the course.")],
             "sections": [
                 {"h": "Who it is for",
@@ -517,3 +499,12 @@ COURSES.update({
 def draft(slug):
     """No shells left: the four pages carry placeholder copy the owner will replace."""
     return None
+
+# The stretch of the academy's own ladder each course covers, taken from the course's own copy, so a page can count
+# its levels and its lectures from the levels table instead of a number typed into the text. A course that is not
+# here has no range stated anywhere, and its page shows no level count rather than an invented one.
+_RANGES = {"general-english": (1, 14), "kids": (1, 14), "teens": (2, 11), "conversation": (5, 14),
+           "interview-preparation": (8, 14), "mansoura": (1, 14)}
+for _slug, (_lo, _hi) in _RANGES.items():
+    if _slug in COURSES:
+        COURSES[_slug]["range"] = {"from": _lo, "to": _hi}

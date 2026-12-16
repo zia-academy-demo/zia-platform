@@ -569,8 +569,10 @@ def register(app):
     @app.template_global()
     def jsonld_home():
         lang = g.get("lang", "ar")
+        # the home page shows the organisation, the introduction and the vision, so its structured data says exactly
+        # that: the courses and the questions live on the pages that show them
         return seo.home_jsonld(lang, LANDING.get(lang, LANDING["en"]), prices()["contact_phone"],
-                               asset_base=seo.site(), include_faq=False)
+                               asset_base=seo.site(), include_faq=False, include_courses=False)
 
     @app.errorhandler(403)
     def e403(e):
@@ -895,9 +897,20 @@ def register(app):
         g.page_meta = {"title": page["meta_title"], "description": page["meta_desc"]}
         levels = q("""SELECT number, name_en, cefr, weeks, lectures, per_week FROM levels
                       WHERE active=1 ORDER BY number""")
-        from . import courses as CS2
-        others = [(k, v) for k, v in CS2.listed() if k != slug]
-        return render_template("public/course.html", c=page, slug=slug, levels=levels, others=others, lang=lang,
+        # the numbers on the page are counted from the levels table, never typed: how many levels this course
+        # covers, how many lectures that is in total and per level, and how long a level runs. A course with no
+        # range of its own gets no level count rather than an invented one.
+        rng = data.get("range") or {}
+        picked = [r for r in levels if rng.get("from") and rng["from"] <= r["number"] <= rng["to"]]
+        per = picked or levels
+        nums = {
+            "levels": len(picked),
+            "lectures": max([r["lectures"] for r in per], default=0),
+            "per_week": max([r["per_week"] for r in per], default=0),
+            "weeks": max([r["weeks"] for r in per], default=0),
+            "total": sum(r["lectures"] for r in picked),
+        }
+        return render_template("public/course.html", c=page, slug=slug, levels=levels, nums=nums, lang=lang,
                                jsonld=CS.jsonld(slug, page, lang, seo.site()))
 
     @app.route("/articles")

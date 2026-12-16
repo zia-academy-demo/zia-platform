@@ -354,7 +354,7 @@ def _clean(text, limit=320):
     return text
 
 
-def home_jsonld(lang, landing, phone=None, asset_base=None, include_faq=True):
+def home_jsonld(lang, landing, phone=None, asset_base=None, include_faq=True, include_courses=True):
     """Structured data for the home page, built only from facts the page itself states.
 
     No reviews, ratings or prices: the site publishes none of those, and inventing them is exactly
@@ -397,7 +397,7 @@ def home_jsonld(lang, landing, phone=None, asset_base=None, include_faq=True):
         "publisher": {"@id": site() + "/#organization"},
     }
     graph = [org, website]
-    for c in (landing.get("courses", {}) or {}).get("items", []) or []:
+    for c in (((landing.get("courses", {}) or {}).get("items", []) or []) if include_courses else []):
         body = c.get("body") or []
         if isinstance(body, str):
             body = [body]

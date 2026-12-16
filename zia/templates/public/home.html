@@ -28,13 +28,6 @@
 {% for p in L.more.body %}<p class="big">{{ p }}</p>{% endfor %}
 <p class="tag">{{ L.more.tagline }}</p></div></section>
 
-<section class="sec pale" id="courses"><div class="wrap"><h2>{{ L.courses.title }}</h2><p class="sub">{{ L.courses.subtitle }}</p>
-<p class="lead2">{{ L.courses.body }}</p>
-<div class="course-grid">{% for c in L.courses['items'] %}<article class="course{% if loop.first %} course-wide{% endif %}"><h3>{{ c.title }}</h3><p class="tg">{{ c.tagline }}</p>
-{% for p in c.body %}<p>{{ p }}</p>{% endfor %}{% if loop.first %}
-<div class="levels-in" id="levels"><h4>{{ _('One clear roadmap') }}</h4>
-<div class="stages">{% for st in stages if st.rows %}<div class="stg"><b>{{ st.name }}</b><div class="subs">{% for l in st.rows if l.active %}<span>{{ l.name_en.replace(st.name ~ ' ', '') if st.rows|length > 1 else l.name_en }}</span>{% endfor %}</div></div>{% endfor %}</div></div>{% endif %}</article>{% endfor %}</div></div></section>
-
 {% set pr = prices() %}{% if pr.show_prices == '1' %}
 <section class="sec tint" id="prices"><div class="wrap"><h2>{{ _('Prices') }}</h2>
 <p class="sub">{{ _('One price for each package. Everything you see is what you pay, with no extra fees.') }}</p>
@@ -61,20 +54,6 @@
 
 
 
-
-{# Google rating and count read off the live listing (Zia Academy, Training center, cid 16530678478681637156)
-   on 8 December 2026 at 10:34 Cairo: 4.9 stars, 65 reviews. Re-read the listing before changing these two numbers. #}
-{% set g_rating, g_count = '4.9', 65 %}
-{% macro revstars(score) %}<div class="stars" role="img" aria-label="{{ score }} / 5">{% for i in range(5) %}{% if i < score %}&#9733;{% else %}<span class="off">&#9734;</span>{% endif %}{% endfor %}</div>{% endmacro %}
-<section class="sec white" id="reviews"><div class="wrap"><h2>{{ _('What our students say') }}</h2><p class="sub">{{ _('Real reviews from our Google page.') }}</p>
-<div class="rating">
-  <span class="stars big" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-  <b class="rnum">{{ g_rating }}</b><span class="muted">{{ _('out of 5') }} · {{ g_count }} {{ _('reviews on Google') }}</span>
-  <a class="g-link" href="https://www.google.com/maps?cid=16530678478681637156" target="_blank" rel="noopener noreferrer">{{ _('See the reviews on Google') }}</a>
-</div>
-<div class="tgrid">{% for r in reviews[:9] %}<div class="tcard">{{ revstars(r.s) }}<p class="ttext" dir="auto">{{ r.t }}</p><div class="tname" dir="auto">{{ r.n }}</div></div>{% endfor %}</div>
-{% if reviews|length > 9 %}<p class="c" style="margin-top:16px"><a class="btn" href="{{ url_for('reviews_page') }}">{{ _('See all reviews') }} ({{ reviews|length }})</a></p>{% endif %}
-</div></section>
 
 <section class="sec pale" id="place"><div class="wrap">
 <h2>{{ _('Mansoura Branch') }}</h2>

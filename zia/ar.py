@@ -2662,6 +2662,9 @@ Attend a free trial lecture ||| احضر محاضرة تجريبية مجاني�
 Sit in a real lecture before you pay anything. ||| تحضر محاضرة حقيقية قبل ما تدفع أي حاجة.
 A free development plan ||| خطة تطوير مجانية
 A plan for your level and your goal, at your own pace. ||| خطة على مستوى مستواك وهدفك، وبالسرعة اللي تناسبك.
+lectures in the whole path ||| محاضرة في المسار كله
+lectures in the level ||| محاضرات في المستوى
+weeks per level ||| أسابيع للمستوى
 """
 
 AR = {}

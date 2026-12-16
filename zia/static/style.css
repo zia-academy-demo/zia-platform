@@ -717,6 +717,10 @@ details.acc-num>summary b{font-size:17px}}
 .lv span{color:var(--mu);font-size:13px}
 @media (max-width:560px){.lvgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* the three facts at the top of a course page: a short claim and one line under it, not a dashboard number */
+/* the numbers on a course page: counted from the levels table, so they can never drift from what the academy runs */
+.cnum{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;justify-content:center}
+.cnum span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:14px;color:#5a2438;font-weight:600}
+.cnum b{color:var(--p);font-size:17px;margin-inline-end:6px;font-weight:800}
 .cfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .cf{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 .cf b{color:var(--p);font-size:17px;font-weight:800;line-height:1.4}
