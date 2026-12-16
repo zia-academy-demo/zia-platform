@@ -2382,6 +2382,18 @@ The month is approved. The accountant can post it now. ||| الشهر اتاعت
 The month needs the owner's approval first. ||| الشهر محتاج اعتماد المالك الأول.
 Posting needs the owner's approval first. ||| الترحيل محتاج اعتماد المالك الأول.
 Posted lines land in المصروفات as مرتبات, and the finance screens read the same rows, so the payroll is not a second number. A posted month is never posted twice. ||| السطور المرحّلة بتنزل في المصروفات كمرتبات، وشاشات المالية بتقرا نفس السطور، فالمرتب مش رقم تاني. الشهر المرحّل مايترحّلش مرتين.
+The teaching load ||| حمل التدريس
+How the teaching is spread between the teachers this month: groups, students and hours, with the ceiling written on each file. ||| توزيع التدريس بين المدرسين الشهر ده: المجموعات والطلاب والساعات، والسقف المكتوب في كل ملف.
+Students ||| الطلاب
+Hours this month ||| ساعات الشهر
+The ceiling on the file ||| السقف في الملف
+Where he stands ||| واقف فين
+No ceiling written ||| مفيش سقف متكتب
+Over the ceiling ||| فوق السقف
+At the ceiling ||| على السقف
+Has room ||| عنده مساحة
+No teachers on the team yet. ||| مفيش مدرسين في الفريق لسه.
+The ceiling is the number typed on the person's file as how many groups he can carry. This screen shows the spread, it does not decide it. ||| السقف هو الرقم المكتوب في ملف الشخص بعدد المجموعات اللي يقدر يشيلها. الشاشة دي بتوري التوزيع، مش بتقرره.
 """
 
 AR = {}

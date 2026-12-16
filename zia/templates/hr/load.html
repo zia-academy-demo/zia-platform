@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('The teaching load') }}</h1>
+<div class="muted small">{{ _('How the teaching is spread between the teachers this month: groups, students and hours, with the ceiling written on each file.') }}</div></div>
+<a class="btn" href="{{ url_for('hr_home', month=month) }}">{{ _('The team') }}</a></div>
+<div class="stats"><div class="stat"><span>{{ _('Groups') }}</span><b>{{ groups|arn }}</b></div>
+<div class="stat"><span>{{ _('Students') }}</span><b>{{ students|arn }}</b></div>
+<div class="stat"><span>{{ _('Hours this month') }}</span><b>{{ hours|arn }}</b></div></div>
+<div class="card"><div class="tablewrap"><table class="xls"><thead><tr>
+<th>{{ _('Teacher') }}</th><th>{{ _('Groups') }}</th><th>{{ _('Students') }}</th><th>{{ _('Hours this month') }}</th><th>{{ _('Lectures') }}</th><th>{{ _('The ceiling on the file') }}</th><th>{{ _('Where he stands') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{ url_for('hr_person', uid=r.id, month=month) }}">{{ r.name }}</a></td>
+<td>{{ r.groups|arn }}</td><td>{{ r.students|arn }}</td><td>{{ r.st.hours|arn }}</td><td>{{ r.st.sessions|arn }}</td>
+<td>{% if r.ceiling %}{{ r.ceiling|arn }}{% else %}<span class="muted">—</span>{% endif %}</td>
+<td>{% if not r.ceiling %}<span class="muted small">{{ _('No ceiling written') }}</span>{% elif r.groups > r.ceiling %}<span class="badge" style="background:#8a1c14">{{ _('Over the ceiling') }}</span>{% elif r.groups == r.ceiling %}<span class="badge">{{ _('At the ceiling') }}</span>{% else %}<span class="muted small">{{ _('Has room') }}</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">{{ _('No teachers on the team yet.') }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="muted small" style="margin-top:10px">{{ _('The ceiling is the number typed on the person\'s file as how many groups he can carry. This screen shows the spread, it does not decide it.') }}</p></div>
+{% endblock %}

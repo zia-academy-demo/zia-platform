@@ -119,6 +119,29 @@ def adjustments_pending(db):
                 WHERE a.status='proposed' ORDER BY a.id""", db=db)
 
 
+def load_rows(db, month):
+    """How the teaching is spread: groups, students and hours per teacher, with the ceiling he wrote on the file.
+    One grouped query for the groups and the students, so the screen does not ask per person."""
+    gcount = {r["teacher_id"]: r for r in q("""SELECT g.teacher_id, COUNT(*) groups,
+                                                (SELECT COUNT(DISTINCT e.student_id) FROM enrollments e
+                                                 WHERE e.group_id=g.id AND e.status='active') students
+                                          FROM groups g WHERE g.status IN ('forming','active') AND g.teacher_id IS NOT NULL
+                                          GROUP BY g.teacher_id""", db=db)}
+    out = []
+    for r in staff_rows(db, month):
+        if r["role"] != "teacher":
+            continue
+        g = dict(gcount.get(r["id"]) or {})
+        ceiling = 0
+        try:
+            ceiling = int(str(r.get("upto") or "").strip() or 0)
+        except ValueError:
+            ceiling = 0
+        out.append(dict(r, groups=g.get("groups", 0), students=g.get("students", 0), ceiling=ceiling))
+    out.sort(key=lambda x: (-x["groups"], -x["st"]["hours"], x["name"]))
+    return out
+
+
 def _days_between(a, b):
     try:
         return (datetime.strptime(b[:10], "%Y-%m-%d").date() - datetime.strptime(a[:10], "%Y-%m-%d").date()).days + 1
@@ -610,6 +633,21 @@ def register_hr(app, ns):
                       ORDER BY name""", db=db)
         return render_template("hr/adjustments.html", rows=rows, pending=adjustments_pending(db), month=month,
                                kinds=ADJUSTMENT_KINDS, people=people)
+
+    @app.route("/hr/load")
+    @need()
+    @guard
+    def hr_load():
+        """The teaching load per teacher: how many groups, how many students, how many hours this month, and the
+        ceiling he wrote on the file. No pay figure on this screen."""
+        if g.user["role"] not in ("owner", "admin", "ops", "management", "supervisor"):
+            abort(403)
+        db = get_db()
+        month = month_arg()
+        rows = load_rows(db, month)
+        return render_template("hr/load.html", rows=rows, month=month,
+                               groups=sum(r["groups"] for r in rows), students=sum(r["students"] for r in rows),
+                               hours=round(sum(r["st"]["hours"] for r in rows), 1))
 
     @app.route("/ops", methods=["GET", "POST"])
     @need()
