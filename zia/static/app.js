@@ -893,3 +893,14 @@ document.addEventListener('keydown', function (e) {
   var a = document.activeElement;
   if (a && a.closest && a.closest('.navdd')) { a.blur(); }
 });
+
+/* the six cards on «لماذا زيا» come in with a short fade and lift. Nothing moves for a visitor who asked for less
+   motion, and with no script at all the cards are simply on the page. */
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('#why .fgrid .fc'));
+  if(!cards.length||!('IntersectionObserver' in window)) return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  cards.forEach(function(c){ c.classList.add('reveal'); });
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:0.18});
+  cards.forEach(function(c){ io.observe(c); });
+})();

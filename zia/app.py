@@ -829,6 +829,16 @@ def register(app):
         g.page_meta = seo.meta("why_page", g.get("lang", "ar"))
         return render_template("public/why.html")
 
+    @app.route("/how-it-works")
+    def how_page():
+        """How a learner actually moves through Zia: the five steps and the follow-up system, on their own page.
+
+        They used to sit inside «لماذا زيا», where a visitor reading about the academy got the whole method as well.
+        Two questions, two pages: why Zia, and how it works.
+        """
+        g.page_meta = seo.meta("how_page", g.get("lang", "ar"))
+        return render_template("public/how.html")
+
     @app.route("/test", methods=["GET", "POST"])
     def quick_test():
         """The free test, behind an account.

@@ -1,12 +1,10 @@
 {% extends 'base.html' %}{% block jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endblock %}
 {% block body %}{{ self.guest() }}{% endblock %}
 {% block guest %}
-<section class="sec pale"><div class="wrap">
+<section class="sec pale" id="faq"><div class="wrap">
 <h1>{{ L.faq.title }}</h1><p class="sub">{{ L.faq.subtitle }}</p>
 <p class="lead2">{{ L.faq.body }}</p>
-<section class="sec pale" id="faq"><div class="wrap"><h2>{{ L.faq.title }}</h2><p class="sub">{{ L.faq.subtitle }}</p>
-<p class="lead2">{{ L.faq.body }}</p>
 <div class="faq">{% for f in L.faq['items'] %}<details{% if loop.index <= 3 %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div>
-<p class="c faq-wa"><a class="btn" href="https://wa.me/201558082392?text={{ _('Hello Zia Academy, I have a question about the courses.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ _('Have another question? Message us on WhatsApp.') }}</a></p></div></section>
+<p class="c faq-wa"><a class="btn" href="https://wa.me/201558082392?text={{ _('Hello Zia Academy, I have a question about the courses.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ _('Have another question? Message us on WhatsApp.') }}</a></p>
 </div></section>
 {% endblock %}
