@@ -374,8 +374,12 @@ def register(app):
 
     @app.template_filter("nbparen")
     def _nbparen(text):
-        """Keep a bracketed name in one piece, so «(General English)» never splits across two lines on a phone."""
-        return Markup(re.sub(r"\(([^)]*)\)", r'<span class="nb">(\1)</span>', escape(str(text or ""))))
+        """Keep a bracketed name in one piece, so «(General English)» never splits across two lines on a phone. The
+        spaces inside the brackets become non-breaking ones: no tag goes into the page, so nothing can be printed as
+        text, and the reader sees the same name it started with."""
+        def glue(m):
+            return "(" + m.group(1).replace(" ", "\u00a0") + ")"
+        return re.sub(r"\(([^)]*)\)", glue, str(text or ""))
 
     @app.template_filter("dt")
     def _dt(value, fmt=None):

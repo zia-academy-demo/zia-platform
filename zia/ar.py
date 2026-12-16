@@ -547,7 +547,7 @@ Register ||| سجّل
 Register and start the placement test ||| سجّل وابدأ اختبار تحديد المستوى
 Register and take the free placement test ||| سجّل واعمل اختبار تحديد المستوى المجاني
 Register for more than one level and pay less. ||| سجّل في أكتر من مستوى وادفع أقل.
-Register now ||| سجّل دلوقتي
+Register free and start ||| سجّل مجانًا وابدأ
 Registered ||| سجّل
 Registered, not tested ||| سجّل ولسه ماعملش الاختبار
 Registering and the placement test are free. ||| التسجيل واختبار تحديد المستوى مجانيين.

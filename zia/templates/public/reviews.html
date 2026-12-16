@@ -15,5 +15,5 @@
 <div class="tgrid">{% for r in reviews %}<div class="tcard">{% for i in range(5) %}{% if i < r.s %}&#9733;{% else %}<span class="off">&#9734;</span>{% endif %}{% endfor %}<p class="ttext" dir="auto">{{ r.t }}</p><div class="tname" dir="auto">{{ r.n }}</div></div>{% endfor %}</div>
 </div></section>
 
-<section class="sec white"><div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a></div></section>
+<section class="sec white"><div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register free and start') }}</a></div></section>
 {% endblock %}
