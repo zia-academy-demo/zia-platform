@@ -1,0 +1,45 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('What protects the platform') }}</h1>
+<div class="muted small">{{ _('A plain account of what is protected, how, and what a free hosting account cannot protect. No promises beyond this page.') }}</div></div></div>
+<div class="card"><h3>{{ _('The accounts') }}</h3>
+<ul class="list" style="margin:0;padding-inline-start:22px;list-style:disc;line-height:1.9">
+<li style="margin:0 0 4px">{{ _('Passwords are stored hashed, never as text. Nobody, including me, can read a password from the database.') }}</li>
+<li style="margin:0 0 4px">{{ _('Every screen checks the role before it shows anything: a teacher sees his own file and never another person\'s numbers, a student sees only his own record, and the money screens are for the owner, the accountant and whoever he gives them to.') }}</li>
+<li style="margin:0 0 4px">{{ _('Changing a password ends the other sessions of that account, so a stolen session does not survive the change.') }}</li>
+<li style="margin:0 0 4px">{{ _('Signing in is limited to eight failed tries per quarter of an hour, per account or per address.') }}</li>
+</ul></div>
+<div class="card"><h3>{{ _('The site itself') }}</h3>
+<ul class="list" style="margin:0;padding-inline-start:22px;list-style:disc;line-height:1.9">
+<li style="margin:0 0 4px">{{ _('The site is served over HTTPS only, and the browser is told to refuse plain http for it from now on.') }}</li>
+<li style="margin:0 0 4px">{{ _('Every response carries headers that stop the browser from guessing a file type, from framing the site inside another page, and from loading scripts from anywhere but the site itself.') }}</li>
+<li style="margin:0 0 4px">{{ _('A broken page shows a short apology in his language and nothing technical. The details go to the error log, and the error log reaches him.') }}</li>
+<li style="margin:0 0 4px">{{ _('Uploaded files are stored outside the site\'s own folder and every file is served only to the people allowed to see it. A payment receipt is capped at 5 MB.') }}</li>
+<li style="margin:0 0 4px">{{ _('Exporting the full spreadsheets is limited to thirty times an hour per account, and a student can file ten payment notices an hour, so nobody can hammer them.') }}</li>
+</ul></div>
+<div class="card"><h3>{{ _('The secrets') }}</h3>
+<ul class="list" style="margin:0;padding-inline-start:22px;list-style:disc;line-height:1.9">
+<li style="margin:0 0 4px">{{ _('The Zoom and WhatsApp credentials are stored encrypted, with the key kept outside the database and outside the code. A copy of the database alone carries no usable credential.') }}</li>
+<li style="margin:0 0 4px">{{ _('Nothing in the code holds a password, a token or a key.') }}</li>
+</ul></div>
+<div class="card"><h3>{{ _('If something goes wrong') }}</h3>
+<ul class="list" style="margin:0;padding-inline-start:22px;list-style:disc;line-height:1.9">
+<li style="margin:0 0 4px">{{ _('A nightly backup runs on the host, and the overview shows a red card if the newest archive is missing or older than a day and a half.') }}</li>
+<li style="margin:0 0 4px">{{ _('Every page that breaks leaves a record in «سجل الأخطاء», reaches the owner and the admins in the bell, and keeps a red card on the overview until someone looks.') }}</li>
+<li style="margin:0 0 4px">{{ _('Money actions leave a movement-log row: who approved a payment, a refund, a discount, a contract, a penalty, and when.') }}</li>
+</ul></div>
+<div class="card" style="border-color:#8a1c14"><h3 style="color:#8a1c14">{{ _('What this cannot do, said plainly') }}</h3>
+<ul class="list" style="margin:0;padding-inline-start:22px;list-style:disc;line-height:1.9">
+<li style="margin:0 0 4px">{{ _('This is a free hosting account with one worker: a visitor waits behind another. That is a capacity limit, not a protection, and more workers is the only real fix.') }}</li>
+<li style="margin:0 0 4px">{{ _('The host cannot send mail, so the alarm lives inside the platform. If nobody opens the platform, nobody learns about a failure.') }}</li>
+<li style="margin:0 0 4px">{{ _('Encrypting the secrets protects a leaked copy of the database. It does not protect against someone who has the hosting account itself, because the application has to be able to read the key.') }}</li>
+<li style="margin:0 0 4px">{{ _('Two-factor sign-in is not on yet. It is the next thing worth adding for the owner\'s own account.') }}</li>
+<li style="margin:0 0 4px">{{ _('A backup protects against a mistake and against a broken file. It is not protection against someone who deletes everything on the host and the copy with it, which is why a copy outside the hosting account matters.') }}</li>
+</ul></div>
+<div class="card"><h3>{{ _('What he can do himself') }}</h3>
+<ul class="list" style="margin:0;padding-inline-start:22px;list-style:disc;line-height:1.9">
+<li style="margin:0 0 4px">{{ _('Turn on two-factor sign-in for his own account when it is built.') }}</li>
+<li style="margin:0 0 4px">{{ _('Review who holds an admin or owner account, and remove the ones that are not needed.') }}</li>
+<li style="margin:0 0 4px">{{ _('Keep the off-site copy of the backup switched on.') }}</li>
+<li style="margin:0 0 4px">{{ _('Change any password from the accounts screen; nobody needs to know the old one.') }}</li>
+</ul></div>
+{% endblock %}

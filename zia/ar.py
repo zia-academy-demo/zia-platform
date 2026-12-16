@@ -2429,6 +2429,37 @@ expires ||| بينتهي
 Write the name. ||| اكتب الاسم.
 Deleted. ||| اتمسح.
 Added ||| اتضاف
+What protects the platform ||| اللي بيحمي المنصة
+A plain account of what is protected, how, and what a free hosting account cannot protect. No promises beyond this page. ||| كلام واضح عن اللي محمي وإزاي، واللي استضافة مجانية ماتقدرش تحميه. مفيش وعود برة الصفحة دي.
+The accounts ||| الحسابات
+Passwords are stored hashed, never as text. Nobody, including me, can read a password from the database. ||| كلمات السر متخزنة مشفرة (هاش)، مش نص. محدش، ولا أنا، يقدر يقرا كلمة سر من الداتابيز.
+Every screen checks the role before it shows anything: a teacher sees his own file and never another person's numbers, a student sees only his own record, and the money screens are for the owner, the accountant and whoever he gives them to. ||| كل شاشة بتتأكد من الدور قبل ما توري أي حاجة: المدرس بيشوف ملفه هو ومشوفش أرقام حد تاني، الطالب بيشوف سجله هو بس، وشاشات الفلوس للمالك والمحاسب واللي هو يديه له.
+Changing a password ends the other sessions of that account, so a stolen session does not survive the change. ||| تغيير كلمة السر بينهي الجلسات التانية للحساب، فالجلسة المسروقة مابتكملش بعد التغيير.
+Signing in is limited to eight failed tries per quarter of an hour, per account or per address. ||| الدخول محدود بتمان محاولات غلط كل ربع ساعة، لكل حساب أو لكل عنوان.
+The site itself ||| الموقع نفسه
+The site is served over HTTPS only, and the browser is told to refuse plain http for it from now on. ||| الموقع بيشتغل على HTTPS بس، والمتصفح بيتبلغ يرفض الـ http العادي من دلوقتي.
+Every response carries headers that stop the browser from guessing a file type, from framing the site inside another page, and from loading scripts from anywhere but the site itself. ||| كل رد معاه هيدرز بتمنع المتصفح يخمّن نوع الملف، وتمنعه يحط الموقع جوّه صفحة تانية، وتمنعه يحمّل سكربتات من غير الموقع نفسه.
+A broken page shows a short apology in his language and nothing technical. The details go to the error log, and the error log reaches him. ||| الصفحة اللي بتقع بتوري اعتذار قصير بلغته ومفيش أي حاجة تقنية. التفاصيل بتروح لسجل الأخطاء، والسجل بيوصل له.
+Uploaded files are stored outside the site's own folder and every file is served only to the people allowed to see it. A payment receipt is capped at 5 MB. ||| الملفات المرفوعة بتتخزن برة مجلد الموقع، وكل ملف بيتقدّم بس للناس المسموح لها تشوفه. إيصال الدفع أقصى حجمه 5 ميجا.
+Exporting the full spreadsheets is limited to thirty times an hour per account, and a student can file ten payment notices an hour, so nobody can hammer them. ||| تصدير الجداول الكاملة محدود بتلاتين مرة في الساعة للحساب، والطالب يقدر يسجل عشر إشعارات دفع في الساعة، فمحدش يقدر يضرب عليهم.
+The secrets ||| الأسرار
+The Zoom and WhatsApp credentials are stored encrypted, with the key kept outside the database and outside the code. A copy of the database alone carries no usable credential. ||| بيانات زوم وواتساب متخزنة مشفرة، والمفتاح محفوظ برة الداتابيز وبرة الكود. نسخة من الداتابيز لوحدها مافيهاش أي بيانات صالحة.
+Nothing in the code holds a password, a token or a key. ||| مفيش في الكود أي كلمة سر ولا توكن ولا مفتاح.
+If something goes wrong ||| لو حصلت مشكلة
+A nightly backup runs on the host, and the overview shows a red card if the newest archive is missing or older than a day and a half. ||| فيه نسخة احتياطية ليلية على السيرفر، والنظرة العامة بتوري كارت أحمر لو أحدث نسخة مش موجودة أو أقدم من يوم ونص.
+Every page that breaks leaves a record in «سجل الأخطاء», reaches the owner and the admins in the bell, and keeps a red card on the overview until someone looks. ||| كل صفحة بتقع بتسيب سطر في «سجل الأخطاء»، وبتوصل للمالك والأدمن في الجرس، وبتفضل كارت أحمر في النظرة العامة لحد ما حد يبص.
+Money actions leave a movement-log row: who approved a payment, a refund, a discount, a contract, a penalty, and when. ||| حركات الفلوس بتسيب سطر في سجل الحركات: مين اعتمد دفعة، استرداد، خصم، عقد، جزاء، وامتى.
+What this cannot do, said plainly ||| اللي الحماية دي ماتقدرش تعمله، بكلام واضح
+This is a free hosting account with one worker: a visitor waits behind another. That is a capacity limit, not a protection, and more workers is the only real fix. ||| دي استضافة مجانية بعامل واحد: الزائر بيستنى اللي قبله. ده حد سعة، مش حماية، والحل الحقيقي عوامل أكتر.
+The host cannot send mail, so the alarm lives inside the platform. If nobody opens the platform, nobody learns about a failure. ||| السيرفر مش بيبعت إيميل، فالإنذار جوّه المنصة. لو محدش فتح المنصة، محدش يعرف إن فيه حاجة وقعت.
+Encrypting the secrets protects a leaked copy of the database. It does not protect against someone who has the hosting account itself, because the application has to be able to read the key. ||| تشفير الأسرار بيحمي نسخة الداتابيز لو اتسربت. مابيحميش من حد ماسك حساب الاستضافة نفسه، لأن التطبيق لازم يقدر يقرا المفتاح.
+Two-factor sign-in is not on yet. It is the next thing worth adding for the owner's own account. ||| الدخول بخطوتين لسه مش مفعّل. ده أهم حاجة تتضاف بعد كده لحساب المالك نفسه.
+A backup protects against a mistake and against a broken file. It is not protection against someone who deletes everything on the host and the copy with it, which is why a copy outside the hosting account matters. ||| النسخة الاحتياطية بتحمي من الغلط ومن الملف اللي بيتلف. مابتحميش من حد يمسح كل حاجة على السيرفر ومعاها النسخة، وعشان كده النسخة اللي برة حساب الاستضافة مهمة.
+What he can do himself ||| اللي هو يقدر يعمله بنفسه
+Turn on two-factor sign-in for his own account when it is built. ||| يفعّل الدخول بخطوتين لحسابه لما يتبني.
+Review who holds an admin or owner account, and remove the ones that are not needed. ||| يراجع مين ماسك حساب أدمن أو مالك، ويشيل اللي مش محتاج.
+Keep the off-site copy of the backup switched on. ||| يخلّي النسخة اللي برة الحساب شغالة.
+Change any password from the accounts screen; nobody needs to know the old one. ||| يغيّر أي كلمة سر من شاشة الحسابات؛ محدش محتاج يعرف القديمة.
 """
 
 AR = {}

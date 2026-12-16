@@ -1456,6 +1456,13 @@ def register(app):
         return render_template("admin/visits.html", v=site_visits(a, b_next), a=a, b=b,
                                rng=request.args.get("range", "custom"))
 
+    @app.route("/admin/security")
+    @need("admin", "owner")
+    def admin_security():
+        """What protects the platform, in plain words, including what it cannot do. Internal for now: where it
+        belongs (his own eyes or the public site) is his call, not mine."""
+        return render_template("admin/security.html")
+
     @app.route("/admin/errors", methods=["GET", "POST"])
     @need("admin", "owner")
     def admin_errors():
