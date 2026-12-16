@@ -910,7 +910,14 @@ def register(app):
             "weeks": max([r["weeks"] for r in per], default=0),
             "total": sum(r["lectures"] for r in picked),
         }
-        return render_template("public/course.html", c=page, slug=slug, levels=levels, nums=nums, lang=lang,
+        # the stages of the ladder this course covers: the stage names and the level names come from the settings
+        # tables exactly as the owner wrote them, and a stage with no level inside the course's range is left out
+        stg = []
+        for st in (level_stages(get_db()) if rng.get("from") else []):
+            inside = [r for r in st["rows"] if r["active"] and rng["from"] <= r["number"] <= rng["to"]]
+            if inside:
+                stg.append({"name": st["name"], "count": len(inside), "levels": [r["name_en"] for r in inside]})
+        return render_template("public/course.html", c=page, slug=slug, levels=levels, nums=nums, stg=stg, lang=lang,
                                jsonld=CS.jsonld(slug, page, lang, seo.site()))
 
     @app.route("/articles")

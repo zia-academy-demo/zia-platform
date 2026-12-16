@@ -2665,6 +2665,9 @@ A plan for your level and your goal, at your own pace. ||| خطة على مست�
 lectures in the whole path ||| محاضرة في المسار كله
 lectures in the level ||| محاضرات في المستوى
 weeks per level ||| أسابيع للمستوى
+The stages, and the levels inside each one ||| المراحل، والمستويات اللي جواها
+Their names ||| أسماء المستويات
+Each level runs five weeks with ten lectures, and a test at the end of it decides the next level. ||| كل مستوى خمسة أسابيع و١٠ محاضرات، وامتحان في آخر كل مستوى هو اللي يحدد اللي بعده.
 """
 
 AR = {}

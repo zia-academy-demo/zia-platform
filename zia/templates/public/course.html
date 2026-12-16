@@ -9,6 +9,18 @@
 <div class="cta cta2"><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a><a class="btn gold" href="{{ url_for('placement') }}">{{ _('Free placement test') }}</a></div>
 </div></section>
 
+{% if stg %}<section class="sec pale"><div class="wrap">
+<h2>{{ _('The stages, and the levels inside each one') }}</h2>
+<table class="stgt">
+<thead><tr><th>{{ _('Stage') }}</th><th>{{ _('Levels') }}</th><th>{{ _('Their names') }}</th></tr></thead>
+<tbody>{% for st in stg %}<tr>
+<td class="sname"><span class="en" dir="ltr">{{ st.name }}</span></td>
+<td class="scount">{{ st.count|arn }} {{ _('levels') }}</td>
+<td class="slevels">{% for n in st.levels %}<span class="lvn en" dir="ltr">{{ n }}</span>{% endfor %}</td></tr>{% endfor %}</tbody>
+</table>
+<p class="muted small">{{ _('Each level runs five weeks with ten lectures, and a test at the end of it decides the next level.') }}</p>
+</div></section>{% endif %}
+
 {% if c.facts %}<section class="sec pale"><div class="wrap"><div class="cfacts">
 {% for b, s in c.facts %}<div class="cf"><b>{{ b }}</b><span>{{ s }}</span></div>{% endfor %}
 </div></div></section>{% endif %}
