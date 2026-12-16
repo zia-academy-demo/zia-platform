@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('My file') }}</h1>
+<div class="muted">{{ _(role_name(u.role)) }}{% if u.job %} · {{ _(u.job|capitalize) }}{% endif %}{% if u.start_date %} · {{ _('Started on') }} {{ u.start_date|d }}{% endif %}</div></div>
+<a class="btn" href="{{ url_for('hr_me') }}?month={{ month }}">{{ month }}</a></div>
+<div class="card"><h3>{{ _('My contract') }}</h3>
+{% if contract %}<div class="li">{{ _('Kind') }}: {{ _(contract.kind|capitalize) }}{% if contract.job %} · {{ _('Job') }}: {{ _(contract.job|capitalize) }}{% endif %}</div>
+<div class="li">{{ _('From') }} {{ contract.starts_on|d }}{% if contract.ends_on %} {{ _('to') }} {{ contract.ends_on|d }}{% if contract_left is not none and contract_left >= 0 %} <span class="badge">{{ _('%s days left')|format(contract_left) }}</span>{% endif %}{% else %} · {{ _('No end date') }}{% endif %}</div>
+{% if contract.file %}<div class="li"><a class="btn small" href="{{ url_for('file_contract', cid=contract.id) }}" target="_blank">{{ _('The signed page') }}</a></div>{% endif %}
+{% else %}<p class="muted">{{ _('No contract is recorded yet. The office records it and it appears here.') }}</p>{% endif %}
+{% if contracts|length > 1 %}<div class="tablewrap"><table><thead><tr><th>{{ _('Kind') }}</th><th>{{ _('Starts') }}</th><th>{{ _('Ends') }}</th><th>{{ _('Status') }}</th></tr></thead><tbody>
+{% for c in contracts %}<tr><td>{{ _(c.kind|capitalize) if c.kind else '—' }}</td><td class="en">{{ c.starts_on|d }}</td><td class="en">{{ c.ends_on|d if c.ends_on else '—' }}</td><td>{{ _('In force') if c.status=='active' else _('Ended') }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}</div>
+<div class="stats"><div class="stat"><span>{{ _('Lectures') }}</span><b>{{ st.sessions }}</b><small>{{ st.private }} {{ _('private') }}</small></div>
+<div class="stat"><span>{{ _('Hours') }}</span><b>{{ st.hours }}</b></div>
+<div class="stat"><span>{{ _('Late this month') }}</span><b>{{ st.late }}</b></div>
+<div class="stat"><span>{{ _('Material') }}</span><b>{{ st.materials }}</b><small>{{ st.tasks }} {{ _('tasks') }}</small></div></div>
+<div class="two-col"><div class="card"><h3>{{ _('My groups') }}</h3>{% for gr in groups %}<div class="li row"><span>{{ gr.name }} · {{ lvl(gr.lnum) }}</span><span class="grow"></span><span class="muted small">{{ gr.start_date|d }}</span></div>{% else %}<p class="muted">—</p>{% endfor %}</div>
+<div class="card"><h3>{{ _('My evaluations') }}</h3>{% for e in evals %}<div class="li"><b>{{ e.month }}</b> · {{ e.score }}/20{% if e.note %}<div class="muted small">{{ e.note }}</div>{% endif %}</div>{% else %}<p class="muted">{{ _('Not evaluated yet.') }}</p>{% endfor %}</div></div>
+{% endblock %}

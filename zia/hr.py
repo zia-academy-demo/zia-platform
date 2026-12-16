@@ -18,6 +18,41 @@ JOBS = ("instructor", "admin", "sales", "callcenter")
 STAFF_ROLES = ("admin", "management", "owner", "supervisor", "ops")
 OPS_ROLES = ("ops", "owner", "admin", "management")
 MONTHLY_CATEGORY = "مرتبات"
+CONTRACT_EXT = {"pdf", "png", "jpg", "jpeg"}
+CONTRACT_KINDS = ("hourly", "monthly")
+CONTRACT_DAYS_WARNING = 60
+
+
+def days_left(ends_on):
+    """Days until a contract ends. None when there is no end date, negative when it already passed."""
+    if not (ends_on or "").strip():
+        return None
+    try:
+        end = datetime.strptime(ends_on[:10], "%Y-%m-%d").date()
+    except ValueError:
+        return None
+    return (end - S.today()).days
+
+
+def active_contract(db, uid):
+    """The contract in force: the one that has not ended, latest start first."""
+    return q("""SELECT * FROM hr_contracts WHERE user_id=? AND status='active'
+                ORDER BY starts_on DESC, id DESC LIMIT 1""", (uid,), one=True, db=db)
+
+
+def contract_history(db, uid):
+    return q("SELECT * FROM hr_contracts WHERE user_id=? ORDER BY status, starts_on DESC, id DESC", (uid,), db=db)
+
+
+def contracts_ending(db, days=CONTRACT_DAYS_WARNING):
+    """Contracts that end inside the warning window, soonest first. A contract with no end date never appears."""
+    out = []
+    for c in q("""SELECT c.*, u.name, u.role FROM hr_contracts c JOIN users u ON u.id=c.user_id
+                  WHERE c.status='active' AND COALESCE(c.ends_on,'')!='' ORDER BY c.ends_on""", db=db):
+        left = days_left(c["ends_on"])
+        if left is not None and 0 <= left <= days:
+            out.append(dict(c, days_left=left))
+    return out
 
 
 def this_month():
@@ -184,6 +219,8 @@ def register_hr(app, ns):
     clean = ns.clean
     tr = ns.tr
 
+    ns_save_upload = getattr(ns, "save_upload", None)
+
     def guard(fn):
         from functools import wraps
 
@@ -233,6 +270,38 @@ def register_hr(app, ns):
                        (uid, month, score, clean(f.get("note"), 400), g.user["id"]), db=db)
                     audit(g.user["id"], "hr_evaluation", "%s %s %s" % (uid, month, score), db=db)
                     flash_(tr(g.lang, "The evaluation is saved."))
+                elif a == "contract":
+                    if g.user["role"] not in ("owner", "admin", "ops", "management"):
+                        abort(403)
+                    kind = f.get("kind") if f.get("kind") in CONTRACT_KINDS else ""
+                    starts = clean(f.get("starts_on"), 10)
+                    ends = clean(f.get("ends_on"), 10)
+                    if not kind:
+                        raise ValueError("Choose the contract kind.")
+                    if not starts:
+                        raise ValueError("The contract needs a start date.")
+                    if ends and ends < starts:
+                        raise ValueError("The end date is before the start date.")
+                    # one contract in force at a time: the new one closes the old one on its own start date
+                    for old_c in q("SELECT id FROM hr_contracts WHERE user_id=? AND status='active'", (uid,), db=db):
+                        ex("UPDATE hr_contracts SET status='ended', ended_on=? WHERE id=?",
+                           (starts, old_c["id"]), db=db)
+                    doc = ns_save_upload(request.files.get("file"), CONTRACT_EXT, "c", max_mb=5)
+                    ex("""INSERT INTO hr_contracts(user_id,kind,job,starts_on,ends_on,note,file,file_name,created_by)
+                          VALUES(?,?,?,?,?,?,?,?,?)""",
+                       (uid, kind, f.get("job") if f.get("job") in JOBS else "", starts, ends,
+                        clean(f.get("note"), 300), doc,
+                        clean(getattr(request.files.get("file"), "filename", ""), 120) if doc else "",
+                        g.user["id"]), db=db)
+                    audit(g.user["id"], "hr_contract", "%s %s %s..%s" % (uid, kind, starts, ends), db=db)
+                    flash_(tr(g.lang, "The contract is saved."))
+                elif a == "contract_end":
+                    if g.user["role"] not in ("owner", "admin", "ops", "management"):
+                        abort(403)
+                    ex("UPDATE hr_contracts SET status='ended', ended_on=? WHERE id=? AND user_id=?",
+                       (S.today().isoformat(), to_int(f.get("cid")), uid), db=db)
+                    audit(g.user["id"], "hr_contract_end", "%s %s" % (uid, f.get("cid")), db=db)
+                    flash_(tr(g.lang, "The contract is ended."))
                 elif a == "pay":
                     if g.user["role"] not in ("owner", "admin"):
                         abort(403)
@@ -253,9 +322,64 @@ def register_hr(app, ns):
         groups = q("""SELECT g.*, l.number lnum FROM groups g JOIN levels l ON l.id=g.level_id
                       WHERE g.teacher_id=? ORDER BY g.start_date DESC""", (uid,), db=db)
         posted = q("SELECT * FROM payroll_posts WHERE month=? AND user_id=?", (month, uid), one=True, db=db)
+        contract = active_contract(db, uid)
         return render_template("hr/person.html", u=u, st=st, pay=pay(u, st), month=month, groups=groups,
                                posted=posted, pay_types=PAY_TYPES, jobs=JOBS,
+                               contract=contract, contract_left=days_left(contract["ends_on"]) if contract else None,
+                               contracts=contract_history(db, uid), kinds=CONTRACT_KINDS,
                                evals=q("SELECT * FROM hr_evaluations WHERE user_id=? ORDER BY month DESC LIMIT 12", (uid,), db=db))
+
+    @app.route("/hr/contracts")
+    @need()
+    @guard
+    def hr_contracts():
+        """Every contract on the team in one table, with the ones running out at the top."""
+        if g.user["role"] not in ("owner", "admin", "ops", "management", "supervisor"):
+            abort(403)
+        db = get_db()
+        ending = contracts_ending(db)
+        rows = q("""SELECT c.*, u.name, u.role FROM hr_contracts c JOIN users u ON u.id=c.user_id
+                    ORDER BY (c.status!='active'), COALESCE(c.ends_on,'9999'), u.name""", db=db)
+        without = q("""SELECT u.id, u.name, u.role FROM users u
+                       WHERE u.active=1 AND u.role IN ('teacher','admin','management','supervisor','ops')
+                         AND NOT EXISTS (SELECT 1 FROM hr_contracts c WHERE c.user_id=u.id AND c.status='active')
+                       ORDER BY u.name""", db=db)
+        return render_template("hr/contracts.html", rows=[dict(r, left=days_left(r["ends_on"])) for r in rows],
+                               ending=ending, without=without, warn=CONTRACT_DAYS_WARNING)
+
+    @app.route("/hr/me")
+    @need()
+    def hr_me():
+        """A person's own file: their contract, their month, their evaluations. Never another person's numbers,
+        and never the pay figure: that belongs to the owner and the accountant."""
+        if not g.user:
+            abort(403)
+        db = get_db()
+        uid = g.user["id"]
+        month = month_arg()
+        u = q("SELECT * FROM users WHERE id=?", (uid,), one=True, db=db)
+        contract = active_contract(db, uid)
+        groups = q("""SELECT g.*, l.number lnum FROM groups g JOIN levels l ON l.id=g.level_id
+                      WHERE g.teacher_id=? ORDER BY g.start_date DESC""", (uid,), db=db)
+        return render_template("hr/me.html", u=u, month=month, groups=groups, contract=contract,
+                               contract_left=days_left(contract["ends_on"]) if contract else None,
+                               contracts=contract_history(db, uid), st=stats(db, uid, month),
+                               evals=q("SELECT * FROM hr_evaluations WHERE user_id=? ORDER BY month DESC LIMIT 12",
+                                       (uid,), db=db))
+
+    @app.route("/files/contract/<int:cid>")
+    @need()
+    def file_contract(cid):
+        """The uploaded contract page: the person it belongs to, and the people who keep the files."""
+        c = q("SELECT * FROM hr_contracts WHERE id=?", (cid,), one=True)
+        if not c or not c["file"]:
+            abort(404)
+        if g.user["id"] != c["user_id"] and g.user["role"] not in ("owner", "admin", "ops", "management"):
+            abort(403)
+        from flask import send_from_directory
+        from flask import current_app
+        return send_from_directory(current_app.config["UPLOAD_DIR"], c["file"],
+                                   download_name=c["file_name"] or c["file"])
 
     @app.route("/ops", methods=["GET", "POST"])
     @need()

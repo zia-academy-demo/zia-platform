@@ -1301,6 +1301,9 @@ def register(app):
         from . import backup as B
         offsite = B.offsite_status(os.path.dirname(app.config["DATABASE"]))
         from . import errors as E
+        # the HR section's numbers on the owner's own overview: who is on the team, whose paper runs out soon
+        hr_team = one("SELECT COUNT(*) c FROM users WHERE active=1 AND role IN ('teacher','admin','management','supervisor','ops')")
+        hr_ending = _hr.contracts_ending(get_db())
         last_bk = B.last_backup(os.path.join(os.path.dirname(app.config["DATABASE"]), "backups"))
         bk_age_h = None
         if last_bk:
@@ -1312,7 +1315,8 @@ def register(app):
         return render_template("admin/home.html", k=k, journey=journey_rows(), instructors=instructor_rows(), alerts=alerts,
                                ov=ov, kinds=OVERVIEW_KINDS, a=a, b=b, rng=request.args.get("range", "custom"),
                                visits=visits, offsite=offsite, last_bk=last_bk, bk_age_h=bk_age_h,
-                               err_new=E.unseen(get_db()) if g.user["role"] in ("owner", "admin") else 0)
+                               err_new=E.unseen(get_db()) if g.user["role"] in ("owner", "admin") else 0,
+                               hr=dict(team=hr_team, ending=hr_ending))
 
     OVERVIEW_KINDS = {
         # kind: (English label, Arabic label)
@@ -4661,6 +4665,7 @@ def register(app):
     from . import hr as _hr
     _prices.register_prices(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))
     _audit.register_audit(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))
-    _hr.register_hr(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))
+    _hr.register_hr(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr,
+                                        save_upload=save_upload))
     from . import team as _team
     _team.register_team(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))

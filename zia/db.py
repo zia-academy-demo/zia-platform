@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 60
+SCHEMA_VERSION = 62
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -341,6 +341,10 @@ def init_schema(db):
         _migrate_53(db)
     if ver < 54:
         _migrate_54(db)
+    if ver < 62:
+        _migrate_62(db)
+    if ver < 61:
+        _migrate_61(db)
     if ver < 60:
         _migrate_60(db)
     if ver < 59:
@@ -1147,6 +1151,33 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_62(db):
+    """Schema 62: the real social profiles the owner sent (Facebook and Instagram, both verified as the academy's own
+    pages), so the structured data points at them instead of nothing. Only fills an empty field: anything he has typed
+    himself wins, and he can clear or change it in Admin > Integrations."""
+    row = db.execute("SELECT value FROM settings WHERE key='social_links'").fetchone()
+    if not row or not (row[0] or "").strip():
+        db.execute("INSERT INTO settings(key,value) VALUES('social_links',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                   ("https://www.facebook.com/61561263837726/, https://www.instagram.com/_zia_academy_/",))
+        db.commit()
+
+
+def _migrate_61(db):
+    """Schema 61: the HR section starts with the paper that was living outside the platform, the contract: its kind,
+    its dates, and a copy of the signed page if one is uploaded. Nothing here moves money."""
+    db.execute("""CREATE TABLE IF NOT EXISTS hr_contracts(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL,
+        kind TEXT, job TEXT,
+        starts_on TEXT, ends_on TEXT, note TEXT,
+        file TEXT, file_name TEXT,
+        status TEXT NOT NULL DEFAULT 'active',
+        ended_on TEXT, created_by INTEGER,
+        created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    db.execute("CREATE INDEX IF NOT EXISTS ix_hr_contracts_user ON hr_contracts(user_id, status)")
     db.commit()
 
 

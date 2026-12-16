@@ -47,9 +47,9 @@ def indexing():
 
 
 def social_links():
-    """The academy's own profiles, for sameAs. Empty until the owner sends the real addresses: an invented profile is
-    worse than none, because it points the entity at somebody else's page. TODO(owner): fill social_links when he
-    answers with Facebook / Instagram / YouTube URLs."""
+    """The academy's own profiles, for sameAs. Never invented: an invented profile is worse than none, because it
+    points the entity at somebody else's page. Facebook (verified 16 Dec as «Zia Academy | Mansoura») and Instagram
+    (verified as «Zia Academy», @_zia_academy_) are set; YouTube stays empty until he sends it."""
     raw = _setting("social_links", "") or ""
     return [x.strip() for x in raw.replace("\n", ",").split(",") if x.strip().startswith("http")]
 

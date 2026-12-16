@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Contracts') }}</h1>
+<div class="muted small">{{ _('Every contract on the team, with the ones running out at the top.') }}</div></div>
+<a class="btn" href="{{ url_for('hr_home') }}">{{ _('The team') }}</a></div>
+{% if ending %}<div class="card" style="border-color:#8a1c14"><h3 style="margin:0;color:#8a1c14">{{ _('Contracts ending soon') }}</h3>
+{% for c in ending %}<div class="li row"><span><a href="{{ url_for('hr_person', uid=c.user_id) }}">{{ c.name }}</a> · {{ _(c.kind|capitalize) }}</span>
+<span class="grow"></span><span class="badge">{{ c.ends_on|d }} · {{ _('%s days left')|format(c.days_left) }}</span></div>{% endfor %}</div>{% endif %}
+<div class="card"><h3>{{ _('All contracts') }}</h3><div class="tablewrap"><table class="xls"><thead><tr>
+<th>{{ _('Person') }}</th><th>{{ _('Kind') }}</th><th>{{ _('Job') }}</th><th>{{ _('Starts') }}</th><th>{{ _('Ends') }}</th><th>{{ _('Status') }}</th><th>{{ _('The signed page') }}</th></tr></thead><tbody>
+{% for c in rows %}<tr><td><a href="{{ url_for('hr_person', uid=c.user_id) }}">{{ c.name }}</a></td>
+<td>{{ _(c.kind|capitalize) if c.kind else '—' }}</td><td>{{ _(c.job|capitalize) if c.job else '—' }}</td>
+<td class="en">{{ c.starts_on|d }}</td><td class="en">{{ c.ends_on|d if c.ends_on else '—' }}{% if c.left is not none and c.status=='active' and c.left<=warn %} <span class="badge">{{ _('%s days left')|format(c.left) }}</span>{% endif %}</td>
+<td>{{ _('In force') if c.status=='active' else _('Ended') }}{% if c.status!='active' and c.ended_on %} · {{ c.ended_on|d }}{% endif %}</td>
+<td>{% if c.file %}<a class="btn small" href="{{ url_for('file_contract', cid=c.id) }}" target="_blank">{{ _('Open the page') }}</a>{% else %}<span class="muted">—</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">{{ _('No contracts recorded yet.') }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="muted small" style="margin-top:10px">{{ _('A contract is recorded from the person\'s own file, so the dates and the uploaded page sit with the rest of their record.') }}</p></div>
+<div class="card"><h3>{{ _('On the team with no contract yet') }}</h3>
+{% for u in without %}<div class="li row"><span><a href="{{ url_for('hr_person', uid=u.id) }}">{{ u.name }}</a> · {{ _(role_name(u.role)) }}</span><span class="grow"></span>
+<a class="btn small" href="{{ url_for('hr_person', uid=u.id) }}">{{ _('Record the contract') }}</a></div>{% else %}<p class="muted">{{ _('Everyone on the team has a contract in force.') }}</p>{% endfor %}</div>
+{% endblock %}

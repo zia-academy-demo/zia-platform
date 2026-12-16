@@ -20,6 +20,26 @@
 <button class="btn primary">{{ _('Save') }}</button></form>{% else %}
 <div class="li">{{ _('Pay') }}: {% if pay.kind=='monthly' %}{{ _('Monthly') }} {{ money(pay.amount) }}{% else %}{{ money(u.rate) }} / {{ _('hour') }} · {{ pay.hours }} {{ _('hours') }} = {{ money(pay.amount) }}{% endif %}</div>{% endif %}
 <div class="li">{{ _('This month') }}: {% if pay.kind=='monthly' %}{{ money(pay.amount) }}{% else %}{{ pay.sessions }} {{ _('sessions') }} · {{ pay.hours }} {{ _('hours') }} · <b>{{ money(pay.amount) }}</b>{% endif %}</div></div>
+<div class="card"><h3>{{ _('The contract') }}</h3>
+{% if contract %}<div class="li">{{ _('Kind') }}: <b>{{ _(contract.kind|capitalize) }}</b>{% if contract.job %} · {{ _('Job') }}: {{ _(contract.job|capitalize) }}{% endif %}</div>
+<div class="li">{{ _('From') }} {{ contract.starts_on|d }}{% if contract.ends_on %} {{ _('to') }} {{ contract.ends_on|d }}{% if contract_left is not none and contract_left >= 0 %} <span class="badge">{{ _('%s days left')|format(contract_left) }}</span>{% elif contract_left is not none %} <span class="badge" style="background:#8a1c14">{{ _('ended') }}</span>{% endif %}{% else %} · {{ _('No end date') }}{% endif %}</div>
+{% if contract.note %}<div class="li muted small">{{ contract.note }}</div>{% endif %}
+{% if contract.file %}<div class="li"><a class="btn small" href="{{ url_for('file_contract', cid=contract.id) }}" target="_blank">{{ _('The signed page') }}</a></div>{% endif %}
+{% if me.role in ('owner','admin','ops','management') %}<form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="contract_end"><input type="hidden" name="cid" value="{{ contract.id }}">
+<button class="btn small danger" data-confirm="{{ _('End this contract today?') }}">{{ _('End the contract') }}</button></form>{% endif %}
+{% else %}<p class="muted">{{ _('No contract recorded yet.') }}</p>{% endif %}
+{% if me.role in ('owner','admin','ops','management') %}<details style="margin-top:8px"><summary>{{ _('Record a contract') }}</summary>
+<form method="post" class="stack" enctype="multipart/form-data" style="margin-top:8px">{{ m.csrf_in() }}<input type="hidden" name="action" value="contract">
+<div class="grid2"><label>{{ _('Kind') }}<select name="kind">{% for k in kinds %}<option value="{{ k }}">{{ _(k|capitalize) }}</option>{% endfor %}</select></label>
+<label>{{ _('Job') }}<select name="job"><option value=""></option>{% for j in jobs %}<option value="{{ j }}" {{ 'selected' if u.job==j }}>{{ _(j|capitalize) }}</option>{% endfor %}</select></label></div>
+<div class="grid2"><label>{{ _('Starts') }}<input type="date" name="starts_on" value="{{ u.start_date or today }}" data-dt-show="d" required></label>
+<label>{{ _('Ends') }}<input type="date" name="ends_on" data-dt-show="d"></label></div>
+<label>{{ _('A note') }}<input name="note" maxlength="300"></label>
+<label>{{ _('The signed page') }} <span class="muted small">({{ _('optional, up to 5 MB') }})</span><input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg"></label>
+<p class="muted small">{{ _('Recording a new contract ends the one in force on the new start date. Nothing here changes any pay figure.') }}</p>
+<button class="btn primary">{{ _('Save the contract') }}</button></form></details>{% endif %}
+{% if contracts|length > 1 %}<div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>{{ _('Kind') }}</th><th>{{ _('Starts') }}</th><th>{{ _('Ends') }}</th><th>{{ _('Status') }}</th></tr></thead><tbody>
+{% for c in contracts %}<tr><td>{{ _(c.kind|capitalize) if c.kind else '—' }}</td><td class="en">{{ c.starts_on|d }}</td><td class="en">{{ c.ends_on|d if c.ends_on else '—' }}</td><td>{{ _('In force') if c.status=='active' else _('Ended') }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}</div>
 <div class="card"><h3>{{ _('The supervisor evaluation') }}</h3>
 {% if me.role in ('supervisor','admin','management','owner') %}<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="evaluate">
 <label>{{ _('Out of 20') }}<input name="score" type="number" min="0" max="20" value="{{ st.manual }}"></label>

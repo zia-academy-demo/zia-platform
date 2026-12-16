@@ -2259,6 +2259,50 @@ A page broke: %s ||| صفحة وقعت: %s
 You have exported a lot in the last hour. Try again later. ||| صدّرت حاجات كتير في آخر ساعة. جرّب تاني بعد شوية.
 You sent a lot of payment notices in the last hour. Try again later. ||| بعت إشعارات دفع كتير في آخر ساعة. جرّب تاني بعد شوية.
 The file is too large. ||| الملف كبير أوي.
+HR ||| الاتش ار
+The HR section ||| قسم الاتش ار
+Open the HR section ||| افتح قسم الاتش ار
+On the team ||| في الفريق
+Soonest: ||| أقربهم:
+Contracts ||| العقود
+Every contract on the team, with the ones running out at the top. ||| كل عقود الفريق، واللي قرب يخلص فوق.
+Contracts ending soon ||| عقود قربت تخلص
+%s days left ||| فاضل %s يوم
+All contracts ||| كل العقود
+Kind ||| النوع
+Starts ||| البداية
+Ends ||| النهاية
+The signed page ||| الورقة الموقّعة
+In force ||| ساري
+Ended ||| منتهي
+No contracts recorded yet. ||| مفيش عقود متسجلة لسه.
+A contract is recorded from the person's own file, so the dates and the uploaded page sit with the rest of their record. ||| العقد بيتسجل من ملف الشخص نفسه، فالتواريخ والورقة المرفوعة بيقعدوا مع باقي سجله.
+On the team with no contract yet ||| في الفريق وملهم عقد لسه
+Record the contract ||| سجّل العقد
+Everyone on the team has a contract in force. ||| كل الفريق عنده عقد ساري.
+My file ||| ملفي
+My contract ||| عقدي
+No end date ||| من غير تاريخ نهاية
+No contract is recorded yet. The office records it and it appears here. ||| مفيش عقد متسجل لسه. المكتب بيسجله وبيظهر هنا.
+My groups ||| مجموعاتي
+My evaluations ||| تقييماتي
+The contract ||| العقد
+ended ||| خلص
+End this contract today? ||| تنهي العقد ده النهاردة؟
+End the contract ||| أنهِ العقد
+No contract recorded yet. ||| مفيش عقد متسجل لسه.
+Record a contract ||| سجّل عقد
+A note ||| ملاحظة
+optional, up to 5 MB ||| اختياري، لحد 5 ميجا
+Recording a new contract ends the one in force on the new start date. Nothing here changes any pay figure. ||| تسجيل عقد جديد بينهي العقد الساري من تاريخ البداية الجديد. مفيش حاجة هنا بتغيّر أي رقم في المرتب.
+Save the contract ||| احفظ العقد
+The contract is saved. ||| العقد اتسجل.
+The contract is ended. ||| العقد اتقفل.
+Choose the contract kind. ||| اختار نوع العقد.
+The contract needs a start date. ||| العقد محتاج تاريخ بداية.
+The end date is before the start date. ||| تاريخ النهاية قبل البداية.
+Person ||| الشخص
+Open the page ||| افتح الورقة
 """
 
 AR = {}
