@@ -572,7 +572,7 @@ def register_r3(app, H):
             if not data:
                 continue
             f.stream.seek(0)
-            stored = save_upload(f, FEEDBACK_EXT, "fb")
+            stored = save_upload(f, FEEDBACK_EXT, "fb", max_mb=8)
             ex("INSERT INTO feedback_files(name,filename,mime,size) VALUES(?,?,?,?)",
                (clean(f.filename, 120), stored, f.mimetype or "", len(data)))
             added += 1
@@ -673,7 +673,7 @@ def register_r3(app, H):
                 return redirect(url_for("admin_exam", lid=lv))
             return redirect(url_for("admin_quiz"))
         try:
-            stored = save_upload(request.files.get("file"), {"pdf", "docx", "txt"}, "q")
+            stored = save_upload(request.files.get("file"), {"pdf", "docx", "txt"}, "q", max_mb=10)
         except ValueError:
             flash_(tr(g.lang, "Upload a PDF, a Word file or a text file."), "err")
             return back()
@@ -702,7 +702,7 @@ def register_r3(app, H):
         if ans_file and ans_file.filename:
             ans_name = clean(ans_file.filename, 120)
             try:
-                stored2 = save_upload(ans_file, {"pdf", "docx", "txt"}, "q")
+                stored2 = save_upload(ans_file, {"pdf", "docx", "txt"}, "q", max_mb=10)
             except ValueError:
                 stored2 = None
                 flash_(tr(g.lang, "The answers file has to be a PDF, a Word file or a text file."), "err")
@@ -729,7 +729,7 @@ def register_r3(app, H):
         kept = 0
         for af in [x for x in request.files.getlist("audio") if x and x.filename][:12]:
             try:
-                st_audio = save_upload(af, AUDIO_EXT, "qa")
+                st_audio = save_upload(af, AUDIO_EXT, "qa", max_mb=12)
             except ValueError:
                 st_audio = None
                 flash_(tr(g.lang, "The audio has to be an mp3, m4a, wav or ogg file."), "err")
@@ -814,7 +814,7 @@ def register_r3(app, H):
         f = request.files.get("answers")
         if f and f.filename:
             try:
-                stored = save_upload(f, {"pdf", "docx", "txt"}, "q")
+                stored = save_upload(f, {"pdf", "docx", "txt"}, "q", max_mb=10)
             except ValueError:
                 stored = None
                 flash_(tr(g.lang, "The answers file has to be a PDF, a Word file or a text file."), "err")
@@ -944,7 +944,7 @@ def register_r3(app, H):
                 text = clean(f.get("text"), 1500)
                 opts = [clean(x, 300) for x in f.get("options", "").splitlines() if x.strip()][:6]
                 try:
-                    audio = save_upload(request.files.get("audio"), AUDIO_EXT, "qa")
+                    audio = save_upload(request.files.get("audio"), AUDIO_EXT, "qa", max_mb=12)
                 except ValueError as e:
                     flash_(tr(g.lang, str(e)), "err")
                     return redirect(url_for("admin_quiz", level=lv, no=no))
@@ -1153,7 +1153,7 @@ def register_r3(app, H):
                     text = clean(request.form.get("q%d" % x["id"]), 4000)
                 else:
                     try:
-                        audio = save_upload(request.files.get("a%d" % x["id"]), AUDIO_EXT, "ans")
+                        audio = save_upload(request.files.get("a%d" % x["id"]), AUDIO_EXT, "ans", max_mb=12)
                     except ValueError:
                         audio = ""
                 ex("INSERT INTO quiz_answers(question_id,student_id,session_id,choice,text,audio,points,graded) VALUES(?,?,?,?,?,?,?,?)",

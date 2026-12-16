@@ -1748,7 +1748,7 @@ def register(app):
             title = clean(f.get("title"), 120)
             if not title:
                 raise ValueError("Title is required.")
-            fname = save_upload(request.files.get("file"), ALLOWED_EXT, "m")
+            fname = save_upload(request.files.get("file"), ALLOWED_EXT, "m", max_mb=15)
             url = clean(f.get("url"), 300)
             if not fname and not url.startswith(("http://", "https://")):
                 raise ValueError("Upload a file or paste a link starting with http.")
@@ -2880,7 +2880,7 @@ def register(app):
                         return redirect(url_for("admin_automation"))
                     if data:
                         # saved now, carried to the send by a hidden field, so the preview shows the real file
-                        form["attachment"] = save_upload(up, BULK_EXT, "bulk")
+                        form["attachment"] = save_upload(up, BULK_EXT, "bulk", max_mb=15)
                         form["attachment_name"] = clean(up.filename, 120)
                         form["attachment_mime"] = up.mimetype or ""
                         form["attachment_size"] = len(data)
@@ -3039,7 +3039,7 @@ def register(app):
             for f in files:
                 if not f or not f.filename:
                     continue
-                stored = save_upload(f, allowed, "pq")
+                stored = save_upload(f, allowed, "pq", max_mb=10)
                 if not stored:
                     continue
                 ex("""INSERT INTO placement_question_files(question_id,kind,filename,stored,mime)
@@ -3661,7 +3661,7 @@ def register(app):
                 kind = "text" if want == "text" else "mcq"
                 opts = [clean(f.get("o%d" % i), 200) for i in range(4)]
                 try:
-                    audio = save_upload(request.files.get("audio"), EXAM_AUDIO_EXT, "ea")
+                    audio = save_upload(request.files.get("audio"), EXAM_AUDIO_EXT, "ea", max_mb=12)
                 except ValueError as e:
                     flash_(tr(g.lang, str(e)), "err")
                     return redirect(url_for("admin_exam", lid=lid))
@@ -3677,7 +3677,7 @@ def register(app):
             elif a == "audio":
                 qid = to_int(f.get("qid"))
                 try:
-                    audio = save_upload(request.files.get("audio"), EXAM_AUDIO_EXT, "ea")
+                    audio = save_upload(request.files.get("audio"), EXAM_AUDIO_EXT, "ea", max_mb=12)
                 except ValueError as e:
                     flash_(tr(g.lang, str(e)), "err")
                     return redirect(url_for("admin_exam", lid=lid))
@@ -4041,7 +4041,7 @@ def register(app):
         body = clean(f.get("body"), 4000)
         back = f.get("next") or url_for("index")
         try:
-            video = save_upload(request.files.get("video"), NOTE_VIDEO_TYPES, "note")
+            video = save_upload(request.files.get("video"), NOTE_VIDEO_TYPES, "note", max_mb=15)
         except ValueError as e:
             flash_(tr(g.lang, str(e)), "err")
             return redirect(back)
