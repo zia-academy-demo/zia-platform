@@ -1575,10 +1575,10 @@ def register(app):
                                rng=request.args.get("range", "custom"))
 
     @app.route("/admin/security")
-    @need("admin", "owner")
+    @need("owner")
     def admin_security():
-        """What protects the platform, in plain words, including what it cannot do. Internal for now: where it
-        belongs (his own eyes or the public site) is his call, not mine."""
+        """What protects the platform, in plain words, including what it cannot do. His alone, by his own words
+        («عايزها عندى انا بس»): no admin route, no admin menu entry."""
         return render_template("admin/security.html")
 
     @app.route("/admin/errors", methods=["GET", "POST"])
