@@ -2626,6 +2626,11 @@ def register(app):
             for st in picked:
                 ex("INSERT INTO private_sessions(student_id,teacher_id,mode,location,date,start_time,end_time,price,paid,note) VALUES(?,?,?,?,?,?,?,?,?,?)",
                    (st, t, mode, loc, f["date"], f["start_time"], f["end_time"], price, paid, note))
+            # a compensatory lecture carries a price and a paid flag, so it belongs in the movement log like any
+            # other money action, with who recorded it and for whom
+            audit(g.user["id"], "private_lecture_added",
+                  "%s %s..%s teacher %s students %s price %s paid %s" %
+                  (f["date"], f["start_time"], f["end_time"], t, ",".join(str(x) for x in picked), price, paid))
             commit()
             # the instructor gets the lecture once with everyone on it, and each student gets his own
             db_ = get_db()
