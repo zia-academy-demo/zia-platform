@@ -946,7 +946,11 @@ def register(app):
         for st in (level_stages(get_db()) if rng.get("from") else []):
             inside = [r for r in st["rows"] if r["active"] and rng["from"] <= r["number"] <= rng["to"]]
             if inside:
-                stg.append({"name": st["name"], "count": len(inside), "levels": [r["name_en"] for r in inside]})
+                stg.append({"name": st["name"], "count": len(inside),
+                            "levels": [r["name_en"] for r in inside],
+                            # a chip under a card that already says A1 does not say A1 again: «A1 Low» reads «Low»
+                            "chips": [r["name_en"][len(st["name"]) + 1:] if r["name_en"].startswith(st["name"] + " ")
+                                      else r["name_en"] for r in inside]})
         return render_template("public/course.html", c=page, slug=slug, levels=levels, nums=nums, stg=stg, lang=lang,
                                jsonld=CS.jsonld(slug, page, lang, seo.site()))
 
