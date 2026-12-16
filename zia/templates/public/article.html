@@ -7,7 +7,7 @@
 {% if cv %}<figure class="aphoto"><picture><source type="image/webp" srcset="{{ url_for('static', filename='img/cover-' ~ cv ~ '.webp') }}"><img src="{{ url_for('static', filename='img/cover-' ~ cv ~ '.jpg') }}" width="1400" height="700" alt="{{ a[lang].title }}" decoding="async" fetchpriority="high"></picture></figure>{% endif %}
 <a class="achip cat-{{ AM.CATEGORY[a.slug] }}" href="{{ url_for('articles') }}">{{ AM.label(a.slug, lang) }}</a>
 <h1>{{ a[lang].title }}</h1>
-<p class="ameta">{{ _('Article by') }} {{ _('Abeer Saeed') }} · {{ AM.reading_minutes(a, lang)|arn }} {{ AM.reading_label(AM.reading_minutes(a, lang), lang) }}</p>
+<p class="ameta"><span class="artime">{{ AM.reading_minutes(a, lang)|arn }} {{ AM.reading_label(AM.reading_minutes(a, lang), lang) }}</span> · {{ _('Article by') }} {{ _('Abeer Saeed') }}</p>
 <p class="lead2">{{ a[lang].excerpt }}</p>
 {% for p in a[lang].body %}{% if loop.index0 in AM.SECTIONS[a.slug][lang] %}<h2 class="ash">{{ AM.SECTIONS[a.slug][lang][loop.index0] }}</h2>{% endif %}<p class="big">{{ para(p) }}</p>{% endfor %}
 {% if a[lang].facts %}<table class="afacts"><tbody>{% for k, v in a[lang].facts %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</tbody></table>{% endif %}
