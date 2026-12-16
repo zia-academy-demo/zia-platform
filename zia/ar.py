@@ -2626,13 +2626,13 @@ The free placement test ||| اختبار تحديد المستوى المجان�
 Your approximate level ||| مستواك التقريبي
 Approximate level ||| المستوى التقريبي
 You answered %s of %s correctly. ||| جاوبت %s صح من %s.
-This is an approximate level from a short test. The level is confirmed by the free placement test at the branch, and that is the one that decides your group. ||| ده مستوى تقريبي من اختبار قصير. المستوى بيتأكد باختبار تحديد المستوى المجاني في الفرع، وهو اللي بيحدد مجموعتك.
+This is an approximate level from a short test. Your level is confirmed by the oral test, and that is the one that decides your group. ||| ده مستوى تقريبي من اختبار قصير. مستواك بيتأكد في الاختبار الشفوي، وهو اللي بيحدد مجموعتك.
 No certificate is issued from this test. ||| الاختبار ده مش بيطلع شهادة.
-Hello Zia Academy, I took the online test and I want to book the placement test at the branch. ||| أهلاً Zia Academy، عملت الاختبار الأونلاين وعايز أحجز اختبار تحديد المستوى في الفرع.
-Book the free test at the branch ||| احجز اختبار الفرع المجاني
+Hello Zia Academy, I took the online test and I want to book the oral test. ||| أهلاً Zia Academy، عملت الاختبار الأونلاين وعايز أحجز الاختبار الشفوي.
+Book the oral test ||| احجز الاختبار الشفوي
 Take the test again ||| اعمل الاختبار تاني
 A free placement test, in five minutes ||| اختبار تحديد مستوى مجاني في خمس دقايق
-Twelve questions, no account and no payment. At the end you get your approximate level, and we call you to arrange the free test at the branch that confirms it. ||| اتناشر سؤال، من غير حساب ومن غير فلوس. في الآخر بتشوف مستواك التقريبي، وبنكلمك نرتب اختبار الفرع المجاني اللي بيأكده.
+A short test, no account and no payment. At the end you get your approximate level, and we call you to arrange the oral test that confirms it. ||| اختبار قصير، من غير حساب ومن غير فلوس. في الآخر بتشوف مستواك التقريبي، وبنكلمك نرتب الاختبار الشفوي اللي بيأكده.
 Your phone ||| رقم الموبايل
 Show my approximate level ||| اعرف مستواي التقريبي
 We use your name and phone only to call you about the result. Nothing is sent to anyone else. ||| بنستخدم اسمك ورقمك عشان نكلمك على النتيجة بس. مش بيتبعتوا لحد تاني.
@@ -2644,15 +2644,15 @@ One right answer for each question ||| لكل سؤال إجابة واحدة ص�
 The test is short, and your result stays in your account. ||| الاختبار قصير، ونتيجته بتفضل محفوظة في حسابك.
 A free placement test in five minutes ||| اختبار تحديد المستوى المجاني في خمس دقايق
 Twelve questions in five minutes. Register first, it is free with one password, then the test opens for you straight away and you see your result in your account. ||| ١٢ سؤال في خمس دقايق. سجّل الأول مجانًا بكلمة سر واحدة، وبعدها الاختبار بيفتح لك على طول وبتشوف نتيجتك في حسابك.
-The result gives you an approximate level, and the test at the branch is the one that confirms it. ||| النتيجة بتديك مستوى تقريبي، واختبار الفرع هو اللي بيأكده.
+The result gives you an approximate level, and the oral test is the one that confirms it. ||| النتيجة بتديك مستوى تقريبي، والاختبار الشفوي هو اللي بيأكده.
 Nothing about you is shown publicly: your name and number only, and the academy uses them to call you. ||| مفيش حاجة عنك بتظهر للناس — اسمك ورقمك وبس، والأكاديمية بتستخدمهم عشان نكلمك.
 Already have an account? Sign in and take the test ||| عندك حساب؟ ادخل وامتحن
-The result is a guide only. Your final level is set by the test at the branch. ||| النتيجة استرشادية، ومستواك النهائي بيتحدد في اختبار الفرع.
+The result is a guide only. Your final level is set by the oral test. ||| النتيجة استرشادية، ومستواك النهائي بيتحدد في الاختبار الشفوي.
 Twelve questions and five minutes. Registration comes first, it is free and it takes a minute, then the test opens for you straight away and your result stays in your account. ||| ١٢ سؤال في خمس دقايق. التسجيل الأول، مجاني وباخد دقيقة، وبعدها الاختبار يفتح لك على طول ونتيجتك تفضل محفوظة في حسابك.
 Registration is free: no money and no card. ||| التسجيل مجاني: مفيش فلوس ومفيش كارت.
 Then the placement test opens for you straight away. ||| وبعدها اختبار تحديد المستوى يفتح لك على طول.
 Your mobile number is your account: you sign in with it, and there is no email at all. ||| رقم موبايلك هو حسابك — بتدخل بيه، ومفيش إيميل خالص.
-The result is an approximate level. The test at the branch is the one that confirms it. ||| النتيجة مستوى تقريبي، واختبار الفرع هو اللي بيأكده.
+The result is an approximate level. The oral test is the one that confirms it. ||| النتيجة مستوى تقريبي، والاختبار الشفوي هو اللي بيأكده.
 Nothing about you is shown publicly. Your name, number and result are what the academy uses to call you. ||| مفيش حاجة عنك بتظهر للناس. اسمك ورقمك ونتيجتك هي اللي الأكاديمية بتستخدمها عشان تكلمك.
 Register free and start the test ||| سجّل مجانًا وابدأ الاختبار
 Already have an account? Sign in and start ||| عندك حساب؟ ادخل وابدأ
@@ -2667,7 +2667,7 @@ What next ||| الخطوة اللي بعدها
 In this order, if you want to go all the way to a group. ||| بالترتيب ده، لو عايز توصل لمجموعة.
 Book a one-to-one meeting ||| احجز اجتماع فردي
 You sit with an instructor and settle the oral part of your level. ||| تقعد مع مدرس، وبنحدد الجزء الشفهي من مستواك.
-The full placement test at the branch ||| اختبار تحديد المستوى الكامل في الفرع
+The oral test ||| الاختبار الشفوي
 The written and oral test that decides your group for good. ||| الاختبار المكتوب والشفهي اللي بيحدد مجموعتك نهائي.
 Attend a free trial lecture ||| احضر محاضرة تجريبية مجانية
 Sit in a real lecture before you pay anything. ||| تحضر محاضرة حقيقية قبل ما تدفع أي حاجة.

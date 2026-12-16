@@ -14,11 +14,11 @@
 <p class="muted">{{ _('In this order, if you want to go all the way to a group.') }}</p>
 <div class="nextsteps">
   <a class="nstep main" href="{{ url_for('student_meeting') }}"><b>{{ _('Book a one-to-one meeting') }}</b><span>{{ _('You sit with an instructor and settle the oral part of your level.') }}</span></a>
-  <a class="nstep" href="{{ url_for('placement') }}"><b>{{ _('The full placement test at the branch') }}</b><span>{{ _('The written and oral test that decides your group for good.') }}</span></a>
+  <a class="nstep" href="{{ url_for('placement') }}"><b>{{ _('The oral test') }}</b><span>{{ _('The test that confirms your level and settles your group for good.') }}</span></a>
   <a class="nstep" href="{{ url_for('student_trial') }}"><b>{{ _('Attend a free trial lecture') }}</b><span>{{ _('Sit in a real lecture before you pay anything.') }}</span></a>
   <a class="nstep" href="{{ url_for('stories') }}"><b>{{ _('A free development plan') }}</b><span>{{ _('A plan for your level and your goal, at your own pace.') }}</span></a>
 </div>
-<p class="muted small">{{ _('This is an approximate level from a short test. The level is confirmed by the free placement test at the branch, and that is the one that decides your group.') }} {{ _('No certificate is issued from this test.') }}</p>
+<p class="muted small">{{ _('This is an approximate level from a short test. Your level is confirmed by the oral test, and that is the one that decides your group.') }} {{ _('No certificate is issued from this test.') }}</p>
 <p style="margin-top:14px"><a class="muted" href="{{ url_for('quick_test') }}">← {{ _('Take the test again') }}</a></p>
 </div></section>
 {% elif stage == 'test' %}
