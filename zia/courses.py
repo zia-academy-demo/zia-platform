@@ -9,7 +9,7 @@ not run.
 
 COURSES = {
     "mansoura": {
-        "listed": False,
+        "listed": True,
         "ar": {
             "meta_title": "كورس إنجليزي في المنصورة — مجموعات صغيرة ومحاضرات أونلاين | Zia Academy",
             "meta_desc": "أكاديمية Zia: كورس إنجليزي في المنصورة للأطفال والمراهقين والكبار، من المستوى الأول حتى C1، "
