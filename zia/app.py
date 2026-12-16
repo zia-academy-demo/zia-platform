@@ -558,7 +558,26 @@ def register(app):
 
     @app.errorhandler(404)
     def e404(e):
+        """An address the old site used to answer is redirected to the page that owns it now, permanently. This is
+        what keeps the rankings the old domain earned. Nothing is redirected until a mapping exists, and the
+        catch-all stays empty until the owner switches it on."""
+        from . import redirects as R
+        try:
+            to = R.lookup(get_db(), request.path)
+        except Exception:
+            to = None
+        if to:
+            return redirect(to, code=301)
+        fallback = ""
+        try:
+            fallback = (get_setting("old_site_fallback", "") or "").strip()
+        except Exception:
+            fallback = ""
+        if fallback and request.method == "GET":
+            return redirect(fallback, code=301)
         return render_template("error.html", code=404, msg="Page not found."), 404
+
+
 
     @app.errorhandler(400)
     def e400(e):
@@ -2873,6 +2892,36 @@ def register(app):
         return redirect(url_for("admin_private"))
 
     # follow-ups
+    @app.route("/admin/redirects", methods=["GET", "POST"])
+    @need("admin")
+    def admin_redirects():
+        """The map from the old site's addresses to the pages that own them now, plus the catch-all the owner
+        chooses. Built before the move, corrected after it, and never guessed."""
+        from . import redirects as R
+        db = get_db()
+        bad = []
+        if request.method == "POST":
+            act = request.form.get("act", "")
+            if act == "add":
+                try:
+                    R.add(db, request.form.get("from_path", ""), request.form.get("to_path", "/"),
+                          clean(request.form.get("note"), 200))
+                    flash("Saved.", "ok")
+                except ValueError as ex_:
+                    flash(str(ex_), "err")
+            elif act == "import":
+                added, bad = R.add_many(db, request.form.get("lines", ""))
+                flash("%d saved." % added, "ok")
+            elif act == "delete":
+                ex("DELETE FROM redirects WHERE from_path=?", (R.normalise(request.form.get("from_path", "")),), db=db)
+            elif act == "fallback":
+                set_setting("old_site_fallback", clean(request.form.get("fallback"), 300))
+            audit(g.user["id"], "redirects", act, db=db)
+            if not bad:
+                return redirect(url_for("admin_redirects"))
+        return render_template("admin/redirects.html", rows=R.rows(db), bad=bad,
+                               fallback=get_setting("old_site_fallback", ""))
+
     @app.route("/admin/followups")
     @need("admin", "ops")
     def admin_followups():

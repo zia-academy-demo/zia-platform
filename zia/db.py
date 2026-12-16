@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 68
+SCHEMA_VERSION = 69
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -341,6 +341,9 @@ def init_schema(db):
         _migrate_53(db)
     if ver < 54:
         _migrate_54(db)
+    if ver < 69:
+        _migrate_69(db)
+        ver = 69
     if ver < 68:
         _migrate_68(db)
     if ver < 67:
@@ -1164,6 +1167,23 @@ def _migrate_51(db):
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
     db.commit()
+
+
+def _migrate_69(db):
+    """Schema 69: the old site's addresses and where each one now lives.
+
+    The platform is moving onto a domain that has been live for years. Every address the old site earned in search
+    must answer with a permanent redirect to the page that now owns that content, or the ranking it earned is lost
+    within days. The map is data, not code, so it can be built from the old sitemap before the move and corrected
+    afterwards without touching the app.
+    """
+    db.execute("""CREATE TABLE IF NOT EXISTS redirects(
+        from_path TEXT PRIMARY KEY,
+        to_path TEXT NOT NULL,
+        note TEXT,
+        hits INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    db.execute("CREATE INDEX IF NOT EXISTS ix_redirects_to ON redirects(to_path)")
 
 
 def _migrate_68(db):

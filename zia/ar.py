@@ -2607,6 +2607,21 @@ Weeks and lectures a week ||| عدد الأسابيع والمحاضرات في 
 The details: who it is for, who teaches it, what the learner needs ||| التفاصيل: لمين، ومين بيدرّسه، والطالب محتاج إيه
 Questions and answers ||| أسئلة وأجوبة
 The words below are the students’ own, in the language they wrote them in. Nothing is rewritten. ||| كلام الطلبة زي ما هو، باللغة اللي كتبوه بيها. مفيش حاجة اتغيرت.
+Old links ||| اللينكات القديمة
+Every address the old site answered should keep answering here, with a permanent redirect to the page that owns it now. Anything missing from this list, and not covered by the catch-all, answers 404 — and a 404 on an address Google knows is a ranking lost. ||| كل لينك كان الموقع القديم بيرد عليه لازم يفضل بيرد هنا، بتحويل دايم للصفحة اللي بقت مسؤولة عنه. أي لينك مش في القايمة ومش داخل في التحويل العام بيرد 404، والـ404 على لينك جوجل عارفه معناه ترتيب بيضيع.
+One link ||| لينك واحد
+The old address ||| اللينك القديم
+Where it goes now ||| بيروح فين دلوقتي
+A note ||| ملاحظة
+A whole list ||| قايمة كاملة
+One per line: the old address, then where it goes ||| كل لينك في سطر: اللينك القديم وبعده اللي بيروح له
+Import ||| استورد
+These lines could not be read: ||| السطور دي مقدرتش أقراها:
+The catch-all ||| التحويل العام
+Leave it empty until the move. When it is set, any old address not in the list goes there instead of 404. ||| سيبه فاضي لحد النقل. لما تحط لينك، أي لينك قديم مش في القايمة بيروح له بدل الـ404.
+The map ||| الخريطة
+Visits ||| زيارات
+Nothing mapped yet. ||| مفيش حاجة متحولة لحد دلوقتي.
 """
 
 AR = {}

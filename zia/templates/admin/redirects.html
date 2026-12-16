@@ -1,0 +1,31 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><h1>{{ _('Old links') }}</h1></div>
+<p class="muted">{{ _('Every address the old site answered should keep answering here, with a permanent redirect to the page that owns it now. Anything missing from this list, and not covered by the catch-all, answers 404 — and a 404 on an address Google knows is a ranking lost.') }}</p>
+
+<div class="grid2">
+<div class="card"><h3>{{ _('One link') }}</h3>
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="act" value="add">
+<label>{{ _('The old address') }}<input name="from_path" dir="ltr" placeholder="/old-page/" required></label>
+<label>{{ _('Where it goes now') }}<input name="to_path" dir="ltr" placeholder="/courses/mansoura" required></label>
+<label>{{ _('A note') }}<input name="note" maxlength="200"></label>
+<button class="btn primary">{{ _('Save') }}</button></form></div>
+
+<div class="card"><h3>{{ _('A whole list') }}</h3>
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="act" value="import">
+<label>{{ _('One per line: the old address, then where it goes') }}<textarea name="lines" rows="8" dir="ltr" placeholder="/english-courses/ /courses&#10;/about-us/ /why"></textarea></label>
+<button class="btn primary">{{ _('Import') }}</button></form>
+{% if bad %}<div class="card" style="border-color:#8a1c14"><b>{{ _('These lines could not be read:') }}</b>{% for b in bad %}<div class="small" dir="ltr">{{ b }}</div>{% endfor %}</div>{% endif %}</div>
+</div>
+
+<div class="card"><h3>{{ _('The catch-all') }}</h3>
+<p class="small muted">{{ _('Leave it empty until the move. When it is set, any old address not in the list goes there instead of 404.') }}</p>
+<form method="post" class="row gap wrap">{{ m.csrf_in() }}<input type="hidden" name="act" value="fallback">
+<input name="fallback" value="{{ fallback }}" dir="ltr" class="grow" placeholder="/courses">
+<button class="btn small">{{ _('Save') }}</button></form></div>
+
+<div class="card"><h3>{{ _('The map') }} · {{ rows|length|arn }}</h3>
+<div class="tablewrap"><table><thead><tr><th>{{ _('The old address') }}</th><th>{{ _('Where it goes') }}</th><th>{{ _('Visits') }}</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td dir="ltr">{{ r.from_path }}</td><td dir="ltr"><a href="{{ r.to_path }}">{{ r.to_path }}</a></td><td>{{ r.hits|arn }}</td>
+<td><form method="post">{{ m.csrf_in() }}<input type="hidden" name="act" value="delete"><input type="hidden" name="from_path" value="{{ r.from_path }}"><button class="btn small">{{ _('Delete') }}</button></form></td></tr>
+{% else %}<tr><td colspan="4" class="muted">{{ _('Nothing mapped yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}
