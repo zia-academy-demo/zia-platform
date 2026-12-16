@@ -1,0 +1,27 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Penalties and bonuses') }}</h1>
+<div class="muted small">{{ _('Proposed by the office or the supervisor, decided by the owner alone. An approved one is a record: it posts nothing to expenses, and the payroll is where it becomes money.') }}</div></div>
+<a class="btn" href="{{ url_for('hr_home', month=month) }}">{{ _('The team') }}</a></div>
+{% if pending and me.role=='owner' %}<div class="card" style="border-color:#8a1c14"><h3 style="margin:0;color:#8a1c14">{{ _('Waiting for your decision') }}</h3>
+{% for a in pending %}<div class="li row"><span><a href="{{ url_for('hr_person', uid=a.user_id) }}">{{ a.name }}</a> · {{ _('Penalty') if a.kind=='penalty' else _('Bonus') }} · <b>{{ money(a.amount) }}</b> {{ _('EGP') }} · {{ a.month }}</span><span class="grow"></span>
+<form method="post">{{ m.csrf_in() }}<input type="hidden" name="aid" value="{{ a.id }}"><input type="hidden" name="month" value="{{ month }}"><input type="hidden" name="action" value="approve"><button class="btn small primary">{{ _('Approve') }}</button></form>
+<form method="post">{{ m.csrf_in() }}<input type="hidden" name="aid" value="{{ a.id }}"><input type="hidden" name="month" value="{{ month }}"><input type="hidden" name="action" value="reject"><button class="btn small danger">{{ _('Reject') }}</button></form></div>
+{% if a.reason %}<p class="muted small" style="margin:0 0 6px">{{ a.reason }}</p>{% endif %}{% endfor %}</div>{% endif %}
+{% if me.role in ('owner','admin','ops','management','supervisor') %}<div class="card"><h3>{{ _('Propose one') }}</h3>
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="propose">
+<div class="grid2"><label>{{ _('Person') }}<select name="uid" data-picker data-required>{% for p in people %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></label>
+<label>{{ _('Kind') }}<select name="kind">{% for k in kinds %}<option value="{{ k }}">{{ _('Penalty') if k=='penalty' else _('Bonus') }}</option>{% endfor %}</select></label></div>
+<div class="grid2"><label>{{ _('The amount') }} ({{ _('EGP') }})<input name="amount" type="number" min="1" required></label>
+<label>{{ _('The month') }}<input name="month" type="month" value="{{ month }}" data-dt-show="m"></label></div>
+<label>{{ _('The reason') }}<input name="reason" maxlength="200"></label>
+<p class="muted small">{{ _('It waits for the owner. Until he approves it, it changes no figure anywhere.') }}</p>
+<button class="btn primary">{{ _('Save it as a proposal') }}</button></form></div>{% endif %}
+<div class="card"><div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Person') }}</th><th>{{ _('Kind') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Month') }}</th><th>{{ _('The reason') }}</th><th>{{ _('Status') }}</th><th>{{ _('Proposed by') }}</th><th>{{ _('Decided by') }}</th></tr></thead><tbody>
+{% for a in rows %}<tr><td><a href="{{ url_for('hr_person', uid=a.user_id) }}">{{ a.name }}</a></td>
+<td>{{ _('Penalty') if a.kind=='penalty' else _('Bonus') }}</td><td class="en">{{ money(a.amount) }}</td><td class="en">{{ a.month }}</td>
+<td class="small">{{ a.reason or '—' }}</td>
+<td>{{ _('Waiting') if a.status=='proposed' else (_('Approved') if a.status=='approved' else _('Rejected')) }}</td>
+<td class="small">{% if a.proposed_by %}{{ who(a.proposed_by) }}{% endif %}</td>
+<td class="small">{% if a.decided_by %}{{ who(a.decided_by) }} · {{ a.decided_at|dt }}{% else %}—{% endif %}</td></tr>
+{% else %}<tr><td colspan="8" class="muted">{{ _('Nothing recorded yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

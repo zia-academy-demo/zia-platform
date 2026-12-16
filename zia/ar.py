@@ -2352,6 +2352,24 @@ The last day is before the first day. ||| آخر يوم قبل أول يوم.
 Your request is sent. It waits for approval. ||| طلبك اتبعت. مستني موافقة.
 Vacation ||| إجازة
 Sick ||| مرضي
+Penalties and bonuses ||| الجزاءات والمكافآت
+Proposed by the office or the supervisor, decided by the owner alone. An approved one is a record: it posts nothing to expenses, and the payroll is where it becomes money. ||| المكتب أو المشرف بيقترحها، والمالك لوحده هو اللي يقرر. المعتمدة بتتسجل كسجل: مش بترحّل حاجة على المصروفات، والمسير هو اللي بيحوّلها فلوس.
+Penalty ||| جزاء
+Bonus ||| مكافأة
+Waiting for your decision ||| مستنية قرارك
+Propose one ||| اقترح واحدة
+The amount ||| المبلغ
+The month ||| الشهر
+It waits for the owner. Until he approves it, it changes no figure anywhere. ||| مستنية المالك. لحد ما يوافق عليها، مش بتغيّر أي رقم في أي مكان.
+Save it as a proposal ||| احفظها كاقتراح
+Amount ||| المبلغ
+Proposed by ||| اللي اقترحها
+Nothing recorded yet. ||| مفيش حاجة متسجلة لسه.
+Approved this month ||| المعتمد الشهر ده
+The whole record ||| السجل كله
+It is saved as a proposal and waits for the owner. ||| اتسجلت كاقتراح ومستنية المالك.
+The decision is saved. ||| القرار اتسجل.
+Write the amount. ||| اكتب المبلغ.
 """
 
 AR = {}

@@ -40,6 +40,18 @@
 <button class="btn primary">{{ _('Save the contract') }}</button></form></details>{% endif %}
 {% if contracts|length > 1 %}<div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>{{ _('Kind') }}</th><th>{{ _('Starts') }}</th><th>{{ _('Ends') }}</th><th>{{ _('Status') }}</th></tr></thead><tbody>
 {% for c in contracts %}<tr><td>{{ _(c.kind|capitalize) if c.kind else '—' }}</td><td class="en">{{ c.starts_on|d }}</td><td class="en">{{ c.ends_on|d if c.ends_on else '—' }}</td><td>{{ _('In force') if c.status=='active' else _('Ended') }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}</div>
+<div class="card"><h3>{{ _('Penalties and bonuses') }}</h3>
+<div class="li">{{ _('Approved this month') }}: {% if adj_month.bonus %}{{ _('Bonus') }} {{ money(adj_month.bonus) }}{% endif %}{% if adj_month.penalty %}{% if adj_month.bonus %} · {% endif %}{{ _('Penalty') }} {{ money(adj_month.penalty) }}{% endif %}{% if not adj_month.bonus and not adj_month.penalty %}—{% endif %}</div>
+{% for a in adjustments[:8] %}<div class="li row"><span>{{ _('Penalty') if a.kind=='penalty' else _('Bonus') }} · <b class="en">{{ money(a.amount) }}</b> · {{ a.month }}{% if a.reason %} · <span class="muted small">{{ a.reason }}</span>{% endif %}</span><span class="grow"></span>
+<span class="badge">{{ _('Waiting') if a.status=='proposed' else (_('Approved') if a.status=='approved' else _('Rejected')) }}</span></div>{% else %}<p class="muted">{{ _('Nothing recorded yet.') }}</p>{% endfor %}
+{% if me.role in ('owner','admin','ops','management','supervisor') %}<details style="margin-top:8px"><summary>{{ _('Propose one') }}</summary>
+<form method="post" class="stack" style="margin-top:8px">{{ m.csrf_in() }}<input type="hidden" name="action" value="propose"><input type="hidden" name="uid" value="{{ u.id }}">
+<div class="grid2"><label>{{ _('Kind') }}<select name="kind">{% for k in adj_kinds %}<option value="{{ k }}">{{ _('Penalty') if k=='penalty' else _('Bonus') }}</option>{% endfor %}</select></label>
+<label>{{ _('The amount') }} ({{ _('EGP') }})<input name="amount" type="number" min="1" required></label></div>
+<div class="grid2"><label>{{ _('The month') }}<input name="month" type="month" value="{{ month }}" data-dt-show="m"></label><label>{{ _('The reason') }}<input name="reason" maxlength="200"></label></div>
+<p class="muted small">{{ _('It waits for the owner. Until he approves it, it changes no figure anywhere.') }}</p>
+<button class="btn primary">{{ _('Save it as a proposal') }}</button></form></details>{% endif %}
+<a class="btn small" href="{{ url_for('hr_adjustments', month=month) }}">{{ _('The whole record') }}</a></div>
 <div class="card"><h3>{{ _('The supervisor evaluation') }}</h3>
 {% if me.role in ('supervisor','admin','management','owner') %}<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="evaluate">
 <label>{{ _('Out of 20') }}<input name="score" type="number" min="0" max="20" value="{{ st.manual }}"></label>

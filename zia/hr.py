@@ -22,6 +22,7 @@ CONTRACT_EXT = {"pdf", "png", "jpg", "jpeg"}
 CONTRACT_KINDS = ("hourly", "monthly")
 CONTRACT_DAYS_WARNING = 60
 VACATION_KINDS = ("vacation", "sick", "unpaid")
+ADJUSTMENT_KINDS = ("penalty", "bonus")
 HR_TEAM_ROLES = ("teacher", "admin", "management", "supervisor", "ops")
 
 
@@ -93,6 +94,29 @@ def on_vacation_today(db, day=None):
     day = day or today_str()
     return q("""SELECT v.*, u.name FROM hr_vacations v JOIN users u ON u.id=v.user_id
                 WHERE v.status='approved' AND v.starts_on<=? AND v.ends_on>=? ORDER BY u.name""", (day, day), db=db)
+
+
+def adjustments_of(db, uid, month=None):
+    if month:
+        return q("""SELECT * FROM hr_adjustments WHERE user_id=? AND month=? ORDER BY (status='proposed') DESC, id DESC""",
+                 (uid, month), db=db)
+    return q("""SELECT * FROM hr_adjustments WHERE user_id=? ORDER BY (status='proposed') DESC, id DESC LIMIT 60""",
+             (uid,), db=db)
+
+
+def adjustments_month(db, uid, month):
+    """What the approved penalties and bonuses add up to for one person in one month. A proposal counts for nothing
+    until the owner approves it, which is the whole point of the record."""
+    rows = q("""SELECT kind, COALESCE(SUM(amount),0) s FROM hr_adjustments
+                WHERE user_id=? AND month=? AND status='approved' GROUP BY kind""", (uid, month), db=db)
+    got = {r["kind"]: r["s"] for r in rows}
+    return dict(bonus=got.get("bonus", 0), penalty=got.get("penalty", 0),
+                net=got.get("bonus", 0) - got.get("penalty", 0))
+
+
+def adjustments_pending(db):
+    return q("""SELECT a.*, u.name FROM hr_adjustments a JOIN users u ON u.id=a.user_id
+                WHERE a.status='proposed' ORDER BY a.id""", db=db)
 
 
 def _days_between(a, b):
@@ -374,6 +398,8 @@ def register_hr(app, ns):
                                posted=posted, pay_types=PAY_TYPES, jobs=JOBS,
                                contract=contract, contract_left=days_left(contract["ends_on"]) if contract else None,
                                contracts=contract_history(db, uid), kinds=CONTRACT_KINDS,
+                               adjustments=adjustments_of(db, uid), adj_month=adjustments_month(db, uid, month),
+                               adj_kinds=ADJUSTMENT_KINDS,
                                evals=q("SELECT * FROM hr_evaluations WHERE user_id=? ORDER BY month DESC LIMIT 12", (uid,), db=db))
 
     @app.route("/hr/contracts")
@@ -539,6 +565,51 @@ def register_hr(app, ns):
                     ORDER BY (v.status='pending') DESC, v.starts_on DESC LIMIT 200""", db=db)
         return render_template("hr/vacations.html", rows=rows, pending=vacations_pending(db),
                                kinds=VACATION_KINDS, away=on_vacation_today(db))
+
+    @app.route("/hr/adjustments", methods=["GET", "POST"])
+    @need()
+    @guard
+    def hr_adjustments():
+        """Penalties and bonuses: proposed by the office or the supervisor, decided by the owner alone. An approved
+        one is a record; it still posts nothing to expenses, and the payroll is where it becomes money."""
+        if g.user["role"] not in ("owner", "admin", "ops", "management", "supervisor"):
+            abort(403)
+        db = get_db()
+        month = month_arg()
+        if request.method == "POST":
+            act = request.form.get("action")
+            if act == "propose":
+                uid = to_int(request.form.get("uid"))
+                if not q("SELECT 1 FROM users WHERE id=?", (uid,), one=True, db=db):
+                    abort(404)
+                amount = abs(to_int(request.form.get("amount"), 0))
+                if amount <= 0:
+                    flash_(tr(g.lang, "Write the amount."), "err")
+                else:
+                    kind = request.form.get("kind") if request.form.get("kind") in ADJUSTMENT_KINDS else "penalty"
+                    ex("""INSERT INTO hr_adjustments(user_id,kind,amount,month,reason,proposed_by)
+                          VALUES(?,?,?,?,?,?)""",
+                       (uid, kind, amount, clean(request.form.get("month"), 7) or month,
+                        clean(request.form.get("reason"), 200), g.user["id"]), db=db)
+                    audit(g.user["id"], "hr_" + kind + "_proposed", "%s %s %s" % (uid, amount, month), db=db)
+                    flash_(tr(g.lang, "It is saved as a proposal and waits for the owner."))
+            elif act in ("approve", "reject"):
+                if g.user["role"] != "owner":
+                    abort(403)
+                ex("""UPDATE hr_adjustments SET status=?, decided_by=?, decided_at=datetime('now'), decision_note=?
+                      WHERE id=? AND status='proposed'""",
+                   ("approved" if act == "approve" else "rejected", g.user["id"],
+                    clean(request.form.get("decision_note"), 200), to_int(request.form.get("aid"))), db=db)
+                audit(g.user["id"], "hr_adjustment_" + act, str(to_int(request.form.get("aid"))), db=db)
+                flash_(tr(g.lang, "The decision is saved."))
+            commit()
+            return redirect(url_for("hr_adjustments", month=month))
+        rows = q("""SELECT a.*, u.name FROM hr_adjustments a JOIN users u ON u.id=a.user_id
+                    ORDER BY (a.status='proposed') DESC, a.id DESC LIMIT 200""", db=db)
+        people = q("""SELECT id, name, role FROM users WHERE active=1 AND role IN ('teacher','admin','management','supervisor','ops')
+                      ORDER BY name""", db=db)
+        return render_template("hr/adjustments.html", rows=rows, pending=adjustments_pending(db), month=month,
+                               kinds=ADJUSTMENT_KINDS, people=people)
 
     @app.route("/ops", methods=["GET", "POST"])
     @need()

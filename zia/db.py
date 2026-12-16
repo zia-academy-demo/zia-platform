@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 63
+SCHEMA_VERSION = 64
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -341,6 +341,8 @@ def init_schema(db):
         _migrate_53(db)
     if ver < 54:
         _migrate_54(db)
+    if ver < 64:
+        _migrate_64(db)
     if ver < 63:
         _migrate_63(db)
     if ver < 62:
@@ -1153,6 +1155,23 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_64(db):
+    """Schema 64: penalties and bonuses as a record. A penalty is money, so it is proposed by the office and does
+    nothing until the owner approves it; nothing here posts to expenses on its own."""
+    db.execute("""CREATE TABLE IF NOT EXISTS hr_adjustments(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL,
+        kind TEXT NOT NULL DEFAULT 'penalty',
+        amount INTEGER NOT NULL DEFAULT 0,
+        month TEXT,
+        reason TEXT,
+        status TEXT NOT NULL DEFAULT 'proposed',
+        proposed_by INTEGER, proposed_at TEXT NOT NULL DEFAULT (datetime('now')),
+        decided_by INTEGER, decided_at TEXT, decision_note TEXT)""")
+    db.execute("CREATE INDEX IF NOT EXISTS ix_hr_adj_user ON hr_adjustments(user_id, month)")
     db.commit()
 
 
