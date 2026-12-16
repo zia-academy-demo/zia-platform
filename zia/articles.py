@@ -320,4 +320,42 @@ ARTICLES = [
             ],
         },
     },
+
+    {
+        "slug": "start-english-from-zero",
+        "ar": {
+            "title": "تعلم الإنجليزية من الصفر: خطة أول 30 يوم",
+            "excerpt": "من أين تبدأ إذا لم تكن تعرف شيئاً؟ خطة عملية لأول شهر: الأصوات، وأول 300 كلمة، وجملة كل يوم.",
+            "body": [
+                "البداية من الصفر ليست عيباً، وهي أيضاً ليست حالة نادرة: كثير من الناس يبدأون بعد الثلاثين وبعد الأربعين، وبعضهم بعد أن جربوا ولم يكملوا. الفرق بين من يصل ومن يتوقف ليس الموهبة، بل أن الأول عرف من أين يبدأ.",
+                "أول قرار في الشهر الأول: ابدأ بالصوت لا بالحرف. من يبدأ بالحروف المكتوبة يقرأ الإنجليزية كما يقرأ العربية، فيثبت نطقاً خاطئاً يصعب تغييره بعد ذلك. ابدأ بالأصوات: كل حرف له صوت، وبعض الحروف لها أكثر من صوت. عشر دقائق يومياً على الأصوات تكفي.",
+                "بعد الأصوات، أول 300 كلمة. ليست أي 300 كلمة، بل الكلمات التي تتكرر في كل حوار: الضمائر، والأفعال الأساسية، وأسماء الأشياء اليومية، وأدوات السؤال. من يعرف هذه القائمة يستطيع أن يقول شيئاً مفيداً في أول أسبوعين.",
+                "ثم جملة واحدة كل يوم، مكتوبة ومنطوقة. جملة تفيدك فعلاً: «أنا أعمل في...»، «أريد أن أحجز...»، «لم أفهم، ممكن تعيد؟». جملة واحدة تحفظها وتستخدمها أفضل من عشرين كلمة تعرفها ولا تستخدمها.",
+                "الاستماع يأتي قبل الكلام. الأذن تحتاج وقتاً قبل أن ينتج اللسان. استمع إلى ما تفهم معظمه، لا إلى ما لا تفهم منه شيئاً: محادثة بطيئة، أو قصة قصيرة، أو مقطع خمس دقائق تعيده مرتين. التكرار أهم من التنويع في هذه المرحلة.",
+                "القراءة بصوت عالٍ عادة صغيرة بنتيجة كبيرة. اقرأ نصاً قصيراً بصوت مسموع كل يوم، ولو صفحة واحدة. القراءة بصوت عالٍ تربط شكل الكلمة بصوتها، وتكشف الكلمات التي تتجاوزها عينك ولا تنطقها.",
+                "لا تبدأ بالقواعد منفصلة عن الكلام. القاعدة التي تحفظها وحدها تُنسى؛ القاعدة التي تقابلها في جملة استخدمتها تبقى. تعلم الفعل الماضي عندما تحتاج أن تحكي ما فعلته أمس، لا قبل ذلك بأشهر.",
+                "أشهر خطأ في الشهر الأول: الانتظار حتى «أجهز» قبل الكلام. لا يوجد يوم تجهز فيه. الكلام هو التدريب نفسه، والخطأ جزء من الطريق لا عيب فيه. من ينتظر الأسابيع الأولى بلا كلام يصل إلى الشهر الثالث وهو يقرأ ولا يتكلم.",
+                "قياس التقدم في أول 30 يوماً لا يكون بعدد الكلمات، بل بثلاثة أسئلة: هل أفهم أكثر مما كنت أفهم قبل شهر؟ هل أستطيع أن أقول جملة لم أكن أقولها؟ هل أخطائي أقل؟ إن كانت الإجابات نعم، فأنت تتقدم حتى لو شعرت بالعكس.",
+                "أما السؤال الذي يتكرر: منهج منظم أم تطبيق؟ التطبيق مفيد للكلمات والتدريب اليومي، لكنه لا يعطيك ترتيباً ولا تصحيحاً لما تنطقه. المنظم يعطيك الاثنين. الأفضل أن يكون لك مسار واضح، وأن تستخدم التطبيق أداة داخله لا بديلاً عنه.",
+                "وأخيراً، الشهر الأول لا يجعلك تتحدث بطلاقة، ولا ينبغي أن يعدك بذلك. الذي يفعله الشهر الأول أنه يضع الأساس: أصوات صحيحة، وكلمات مستخدمة، وجملة تُقال كل يوم. من يبني هذا الأساس في شهر يمشي بعدها أسرع ممن يبدأ بالقواعد ثم يتوقف.",
+            ],
+        },
+        "en": {
+            "title": "Learning English from zero: a plan for the first 30 days",
+            "excerpt": "Where do you start if you know nothing? A practical plan for the first month: sounds, the first 300 words, and one sentence a day.",
+            "body": [
+                "Starting from zero is not a shame, and it is not rare: plenty of people start after thirty or forty, some of them after trying before and stopping. What separates the ones who get there is not talent, it is knowing where to begin.",
+                "The first decision of the month: start with sound, not with letters. Someone who starts with written letters reads English the way he reads his own language, and fixes a wrong pronunciation that is hard to undo later. Start with sounds: every letter has a sound, and some letters have more than one. Ten minutes a day on sounds is enough.",
+                "After sounds, the first 300 words. Not any 300: the words that come back in every conversation, the pronouns, the basic verbs, the names of everyday things, and the question words. Someone who knows this list can say something useful in the first two weeks.",
+                "Then one sentence a day, written and spoken. A sentence that actually helps you: «I work in...», «I want to book...», «I did not understand, can you repeat?». One sentence you keep and use beats twenty words you know and never say.",
+                "Listening comes before speaking. The ear needs time before the tongue produces anything. Listen to what you mostly understand, not to what you understand nothing of: a slow conversation, a short story, or a five-minute clip you replay twice. Repetition matters more than variety at this stage.",
+                "Reading aloud is a small habit with a large result. Read a short text out loud every day, even one page. Reading aloud ties the shape of a word to its sound, and exposes the words your eye skips and you never pronounce.",
+                "Do not start with grammar separated from speech. A rule you memorise alone is forgotten; a rule you meet inside a sentence you used stays. Learn the past tense when you need to say what you did yesterday, not months before.",
+                "The commonest mistake in the first month: waiting until you are «ready» before speaking. There is no day you become ready. Speaking is the practice itself, and a mistake is part of the road, not a fault. Someone who waits through the first weeks without speaking reaches the third month reading and still not speaking.",
+                "Progress in the first 30 days is not counted in words but in three questions: do I understand more than I did a month ago? Can I say a sentence I could not say before? Are my mistakes fewer? If the answers are yes, you are moving even when it does not feel like it.",
+                "And the question that keeps coming back: a structured course or an app? An app is useful for words and daily practice, but it gives you no order and no correction of what you pronounce. A structured course gives you both. Best is a clear path, with the app as a tool inside it, not a replacement for it.",
+                "Finally, the first month does not make you fluent, and nothing should promise you that. What the first month does is lay the base: correct sounds, words you use, and a sentence you say every day. Someone who builds that base in a month moves faster afterwards than someone who starts with grammar and stops.",
+            ],
+        },
+    },
 ]

@@ -23,6 +23,7 @@ COVER = {
     "pronunciation-mistakes": "pronunciation",
     "remember-vocabulary": "vocab",
     "english-at-work": "work",
+    "start-english-from-zero": "adult",
 }
 
 CATEGORY = {
@@ -34,6 +35,7 @@ CATEGORY = {
     "pronunciation-mistakes": "skills",
     "remember-vocabulary": "skills",
     "english-at-work": "work",
+    "start-english-from-zero": "skills",
 }
 
 SECTIONS = {
@@ -97,3 +99,12 @@ def related(slug, articles, n=3):
     same = [a for a in articles if a["slug"] != slug and CATEGORY[a["slug"]] == cat]
     other = [a for a in articles if a["slug"] != slug and CATEGORY[a["slug"]] != cat]
     return (same + other)[:n]
+
+SECTIONS["start-english-from-zero"] = {
+    "ar": {1: "ابدأ بالصوت، لا بالحرف", 3: "أول 300 كلمة", 4: "جملة واحدة كل يوم",
+           5: "الاستماع قبل الكلام", 6: "القراءة بصوت عالٍ", 7: "القواعد ليست نقطة البداية",
+           8: "أشهر خطأ في الشهر الأول", 9: "كيف تقيس تقدمك", 10: "منهج أم تطبيق؟"},
+    "en": {1: "Start with sound, not letters", 3: "The first 300 words", 4: "One sentence a day",
+           5: "Listening before speaking", 6: "Reading aloud", 7: "Grammar is not the starting point",
+           8: "The commonest mistake of month one", 9: "How to measure progress", 10: "A course or an app?"},
+}
