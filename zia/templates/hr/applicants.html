@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Hiring') }}</h1>
+<div class="muted small">{{ _('From a name to a decision: a new applicant, an interview, a trial lecture, then hired or rejected. Hiring here records the decision only; the login is still created on the accounts screen, by the owner.') }}</div></div>
+<a class="btn" href="{{ url_for('hr_home') }}">{{ _('The team') }}</a></div>
+<div class="card"><h3>{{ _('Add an applicant') }}</h3>
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="add">
+<div class="grid2"><label>{{ _('Name') }}<input name="name" maxlength="80" required></label><label>{{ _('Phone') }}<input name="phone" dir="ltr" maxlength="20"></label></div>
+<div class="grid2"><label>{{ _('Email') }}<input name="email" type="email" dir="ltr" maxlength="120"></label><label>{{ _('Applying for') }}<input name="role_wanted" maxlength="40"></label></div>
+<label>{{ _('A note') }}<input name="note" maxlength="300"></label>
+<button class="btn primary">{{ _('Add') }}</button></form></div>
+<div class="card"><div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Applying for') }}</th><th>{{ _('Stage') }}</th><th>{{ _('Added') }}</th><th>{{ _('Move to') }}</th></tr></thead><tbody>
+{% for a in rows %}<tr><td>{{ a.name }}{% if a.email %}<div class="muted small en">{{ a.email }}</div>{% endif %}</td>
+<td class="en">{{ a.phone or '—' }}</td><td>{{ a.role_wanted or '—' }}</td>
+<td><span class="badge">{{ _('New') if a.stage=='new' else (_('Interview') if a.stage=='interview' else (_('Trial lecture') if a.stage=='trial' else (_('Hired') if a.stage=='hired' else _('Rejected')))) }}</span>
+{% if a.note %}<div class="muted small">{{ a.note }}</div>{% endif %}</td>
+<td class="small en">{{ a.created_at[:10]|d }}</td>
+<td>{% if a.stage not in ('hired','rejected') %}<form method="post" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="action" value="stage"><input type="hidden" name="aid" value="{{ a.id }}">
+<select name="stage">{% for st in stages if st not in ('new',) %}<option value="{{ st }}">{{ _('Interview') if st=='interview' else (_('Trial lecture') if st=='trial' else (_('Hired') if st=='hired' else _('Rejected'))) }}</option>{% endfor %}</select>
+<button class="btn small">{{ _('Save') }}</button></form>
+{% if a.stage=='hired' %}<a class="btn small" href="{{ url_for('admin_users') }}">{{ _('Create the login') }}</a>{% endif %}{% else %}<span class="muted small">{{ _('Decided') }}</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">{{ _('No applicants yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

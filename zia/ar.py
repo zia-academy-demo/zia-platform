@@ -2394,6 +2394,41 @@ At the ceiling ||| على السقف
 Has room ||| عنده مساحة
 No teachers on the team yet. ||| مفيش مدرسين في الفريق لسه.
 The ceiling is the number typed on the person's file as how many groups he can carry. This screen shows the spread, it does not decide it. ||| السقف هو الرقم المكتوب في ملف الشخص بعدد المجموعات اللي يقدر يشيلها. الشاشة دي بتوري التوزيع، مش بتقرره.
+Hiring ||| التعيين
+From a name to a decision: a new applicant, an interview, a trial lecture, then hired or rejected. Hiring here records the decision only; the login is still created on the accounts screen, by the owner. ||| من اسم لقرار: متقدم جديد، مقابلة، محاضرة تجريبية، وبعدها تعيين أو رفض. التعيين هنا بيسجل القرار بس؛ الحساب نفسه بيتعمل من شاشة الحسابات، وبإيد المالك.
+Add an applicant ||| ضيف متقدم
+Applying for ||| متقدم لوظيفة
+Stage ||| المرحلة
+Move to ||| انقله لـ
+New ||| جديد
+Interview ||| مقابلة
+Trial lecture ||| محاضرة تجريبية
+Hired ||| اتعيّن
+Decided ||| اتقرر
+No applicants yet. ||| مفيش متقدمين لسه.
+Create the login ||| اعمل الحساب
+Documents ||| المستندات
+Each person's papers and the date each one runs out, with a warning before it does. ||| ورق كل شخص والتاريخ اللي بيخلص فيه، مع تنبيه قبلها.
+Papers that run out soon ||| ورق قرب يخلص
+Expired ||| منتهي
+Add a document ||| ضيف مستند
+ID card ||| البطاقة
+Degree ||| المؤهل
+Training ||| تدريب
+Permit ||| تصريح
+Other ||| غير ده
+The number ||| الرقم
+Expires on ||| بينتهي في
+Issued on ||| اتصدر في
+The paper ||| الورقة
+No documents recorded yet. ||| مفيش مستندات متسجلة لسه.
+Delete this document? ||| تمسح المستند ده؟
+Add or edit the papers ||| ضيف أو عدّل الورق
+My papers ||| ورقي
+expires ||| بينتهي
+Write the name. ||| اكتب الاسم.
+Deleted. ||| اتمسح.
+Added ||| اتضاف
 """
 
 AR = {}

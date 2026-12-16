@@ -23,6 +23,9 @@ CONTRACT_KINDS = ("hourly", "monthly")
 CONTRACT_DAYS_WARNING = 60
 VACATION_KINDS = ("vacation", "sick", "unpaid")
 ADJUSTMENT_KINDS = ("penalty", "bonus")
+APPLICANT_STAGES = ("new", "interview", "trial", "hired", "rejected")
+DOC_KINDS = ("id", "degree", "training", "permit", "other")
+DOC_EXT = {"pdf", "png", "jpg", "jpeg"}
 HR_TEAM_ROLES = ("teacher", "admin", "management", "supervisor", "ops")
 
 
@@ -140,6 +143,26 @@ def load_rows(db, month):
         out.append(dict(r, groups=g.get("groups", 0), students=g.get("students", 0), ceiling=ceiling))
     out.sort(key=lambda x: (-x["groups"], -x["st"]["hours"], x["name"]))
     return out
+
+
+def documents_of(db, uid):
+    return q("SELECT * FROM hr_documents WHERE user_id=? ORDER BY COALESCE(expires_on,'9999')", (uid,), db=db)
+
+
+def documents_expiring(db, days=CONTRACT_DAYS_WARNING):
+    out = []
+    for d in q("""SELECT d.*, u.name FROM hr_documents d JOIN users u ON u.id=d.user_id
+                  WHERE COALESCE(d.expires_on,'')!='' ORDER BY d.expires_on""", db=db):
+        left = days_left(d["expires_on"])
+        if left is not None and left <= days:
+            out.append(dict(d, days_left=left))
+    return out
+
+
+def applicants(db, stage=None):
+    if stage:
+        return q("SELECT * FROM hr_applicants WHERE stage=? ORDER BY id DESC", (stage,), db=db)
+    return q("""SELECT * FROM hr_applicants ORDER BY (stage IN ('hired','rejected')), id DESC LIMIT 200""", db=db)
 
 
 def _days_between(a, b):
@@ -422,7 +445,7 @@ def register_hr(app, ns):
                                contract=contract, contract_left=days_left(contract["ends_on"]) if contract else None,
                                contracts=contract_history(db, uid), kinds=CONTRACT_KINDS,
                                adjustments=adjustments_of(db, uid), adj_month=adjustments_month(db, uid, month),
-                               adj_kinds=ADJUSTMENT_KINDS,
+                               adj_kinds=ADJUSTMENT_KINDS, documents=documents_of(db, uid), doc_kinds=DOC_KINDS,
                                evals=q("SELECT * FROM hr_evaluations WHERE user_id=? ORDER BY month DESC LIMIT 12", (uid,), db=db))
 
     @app.route("/hr/contracts")
@@ -501,6 +524,7 @@ def register_hr(app, ns):
                                contracts=contract_history(db, uid), st=stats(db, uid, month),
                                att=attendance_of(db, uid, today_str()), att_month=attendance_month(db, uid, month),
                                today=today_str(), vacations=vacations_of(db, uid), kinds=VACATION_KINDS,
+                               documents=documents_of(db, uid),
                                evals=q("SELECT * FROM hr_evaluations WHERE user_id=? ORDER BY month DESC LIMIT 12",
                                        (uid,), db=db))
 
@@ -648,6 +672,93 @@ def register_hr(app, ns):
         return render_template("hr/load.html", rows=rows, month=month,
                                groups=sum(r["groups"] for r in rows), students=sum(r["students"] for r in rows),
                                hours=round(sum(r["st"]["hours"] for r in rows), 1))
+
+    @app.route("/hr/applicants", methods=["GET", "POST"])
+    @need()
+    @guard
+    def hr_applicants():
+        """Hiring as a pipeline: a name comes in, an interview, a trial lecture, a decision. Hiring here records the
+        decision only; the login itself is still created on the accounts screen, by the owner."""
+        if g.user["role"] not in ("owner", "admin", "ops", "management", "supervisor"):
+            abort(403)
+        db = get_db()
+        if request.method == "POST":
+            act = request.form.get("action")
+            if act == "add":
+                name = clean(request.form.get("name"), 80)
+                if not name:
+                    flash_(tr(g.lang, "Write the name."), "err")
+                else:
+                    ex("""INSERT INTO hr_applicants(name,phone,email,role_wanted,note,created_by) VALUES(?,?,?,?,?,?)""",
+                       (name, S.norm_phone(request.form.get("phone")) or clean(request.form.get("phone"), 20),
+                        clean(request.form.get("email"), 120).lower(), clean(request.form.get("role_wanted"), 40),
+                        clean(request.form.get("note"), 300), g.user["id"]), db=db)
+                    audit(g.user["id"], "hr_applicant_added", name, db=db)
+                    flash_(tr(g.lang, "Saved."))
+            elif act == "stage":
+                stage = request.form.get("stage") if request.form.get("stage") in APPLICANT_STAGES else None
+                if stage:
+                    ex("""UPDATE hr_applicants SET stage=?, decided_at=CASE WHEN ? IN ('hired','rejected')
+                          THEN datetime('now') ELSE decided_at END WHERE id=?""",
+                       (stage, stage, to_int(request.form.get("aid"))), db=db)
+                    audit(g.user["id"], "hr_applicant_stage", "%s %s" % (request.form.get("aid"), stage), db=db)
+                    flash_(tr(g.lang, "Saved."))
+            commit()
+            return redirect(url_for("hr_applicants"))
+        return render_template("hr/applicants.html", rows=applicants(db), stages=APPLICANT_STAGES)
+
+    @app.route("/hr/documents", methods=["GET", "POST"])
+    @need()
+    @guard
+    def hr_documents():
+        """Each person's papers and the date each one runs out, with a warning before it does. A person sees his own
+        papers on his own file; the office keeps them."""
+        if g.user["role"] not in ("owner", "admin", "ops", "management"):
+            abort(403)
+        db = get_db()
+        if request.method == "POST":
+            act = request.form.get("action")
+            if act == "add":
+                uid = to_int(request.form.get("uid"))
+                if not q("SELECT 1 FROM users WHERE id=?", (uid,), one=True, db=db):
+                    abort(404)
+                doc = ns_save_upload(request.files.get("file"), DOC_EXT, "d", max_mb=5) if ns_save_upload else ""
+                ex("""INSERT INTO hr_documents(user_id,kind,number,issued_on,expires_on,file,file_name,note,created_by)
+                      VALUES(?,?,?,?,?,?,?,?,?)""",
+                   (uid, request.form.get("kind") if request.form.get("kind") in DOC_KINDS else "id",
+                    clean(request.form.get("number"), 60), clean(request.form.get("issued_on"), 10),
+                    clean(request.form.get("expires_on"), 10), doc,
+                    clean(getattr(request.files.get("file"), "filename", ""), 120) if doc else "",
+                    clean(request.form.get("note"), 200), g.user["id"]), db=db)
+                audit(g.user["id"], "hr_document_added", "%s %s" % (uid, request.form.get("kind")), db=db)
+                flash_(tr(g.lang, "Saved."))
+            elif act == "delete":
+                if g.user["role"] not in ("owner", "admin", "ops"):
+                    abort(403)
+                ex("DELETE FROM hr_documents WHERE id=?", (to_int(request.form.get("did")),), db=db)
+                audit(g.user["id"], "hr_document_deleted", str(to_int(request.form.get("did"))), db=db)
+                flash_(tr(g.lang, "Deleted."))
+            commit()
+            return redirect(url_for("hr_documents"))
+        people = q("""SELECT id, name FROM users WHERE active=1 AND role IN ('teacher','admin','management','supervisor','ops')
+                      ORDER BY name""", db=db)
+        rows = q("""SELECT d.*, u.name FROM hr_documents d JOIN users u ON u.id=d.user_id
+                    ORDER BY COALESCE(d.expires_on,'9999')""", db=db)
+        return render_template("hr/documents.html", rows=[dict(r, left=days_left(r["expires_on"])) for r in rows],
+                               people=people, kinds=DOC_KINDS, expiring=documents_expiring(db),
+                               warn=CONTRACT_DAYS_WARNING)
+
+    @app.route("/files/document/<int:did>")
+    @need()
+    def file_document(did):
+        d = q("SELECT * FROM hr_documents WHERE id=?", (did,), one=True)
+        if not d or not d["file"]:
+            abort(404)
+        if g.user["id"] != d["user_id"] and g.user["role"] not in ("owner", "admin", "ops", "management"):
+            abort(403)
+        from flask import current_app, send_from_directory
+        return send_from_directory(current_app.config["UPLOAD_DIR"], d["file"],
+                                   download_name=d["file_name"] or d["file"])
 
     @app.route("/ops", methods=["GET", "POST"])
     @need()

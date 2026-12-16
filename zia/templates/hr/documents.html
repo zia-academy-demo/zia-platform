@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block body %}{% set docname = {'id':'ID card','degree':'Degree','training':'Training','permit':'Permit','other':'Other'} %}
+<div class="page-h"><div><h1>{{ _('Documents') }}</h1>
+<div class="muted small">{{ _('Each person\'s papers and the date each one runs out, with a warning before it does.') }}</div></div>
+<a class="btn" href="{{ url_for('hr_home') }}">{{ _('The team') }}</a></div>
+{% if expiring %}<div class="card" style="border-color:#8a1c14"><h3 style="margin:0;color:#8a1c14">{{ _('Papers that run out soon') }}</h3>
+{% for d in expiring %}<div class="li row"><span><a href="{{ url_for('hr_person', uid=d.user_id) }}">{{ d.name }}</a> · {{ _(docname.get(d.kind, 'Other')) }} · {{ d.expires_on|d }}</span><span class="grow"></span>
+<span class="badge">{% if d.days_left < 0 %}{{ _('Expired') }}{% else %}{{ _('%s days left')|format(d.days_left) }}{% endif %}</span></div>{% endfor %}</div>{% endif %}
+<div class="card"><h3>{{ _('Add a document') }}</h3>
+<form method="post" class="stack" enctype="multipart/form-data">{{ m.csrf_in() }}<input type="hidden" name="action" value="add">
+<div class="grid2"><label>{{ _('Person') }}<select name="uid" data-picker data-required>{% for p in people %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></label>
+<label>{{ _('Kind') }}<select name="kind">{% for k in kinds %}<option value="{{ k }}">{{ _('ID card') if k=='id' else (_('Degree') if k=='degree' else (_('Training') if k=='training' else (_('Permit') if k=='permit' else _('Other')))) }}</option>{% endfor %}</select></label></div>
+<div class="grid2"><label>{{ _('The number') }}<input name="number" dir="ltr" maxlength="60"></label><label>{{ _('Expires on') }}<input type="date" name="expires_on" data-dt-show="d"></label></div>
+<div class="grid2"><label>{{ _('Issued on') }}<input type="date" name="issued_on" data-dt-show="d"></label><label>{{ _('A note') }}<input name="note" maxlength="200"></label></div>
+<label>{{ _('The paper') }} <span class="muted small">({{ _('optional, up to 5 MB') }})</span><input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg"></label>
+<button class="btn primary">{{ _('Save') }}</button></form></div>
+<div class="card"><div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Person') }}</th><th>{{ _('Kind') }}</th><th>{{ _('The number') }}</th><th>{{ _('Issued on') }}</th><th>{{ _('Expires on') }}</th><th>{{ _('The paper') }}</th><th></th></tr></thead><tbody>
+{% for d in rows %}<tr><td><a href="{{ url_for('hr_person', uid=d.user_id) }}">{{ d.name }}</a></td><td>{{ _(docname.get(d.kind, 'Other')) }}</td>
+<td class="en">{{ d.number or '—' }}</td><td class="en">{{ d.issued_on|d if d.issued_on else '—' }}</td>
+<td class="en">{{ d.expires_on|d if d.expires_on else '—' }}{% if d.left is not none and d.left <= warn %} <span class="badge" {% if d.left < 0 %}style="background:#8a1c14"{% endif %}>{% if d.left < 0 %}{{ _('Expired') }}{% else %}{{ _('%s days left')|format(d.left) }}{% endif %}</span>{% endif %}</td>
+<td>{% if d.file %}<a class="btn small" href="{{ url_for('file_document', did=d.id) }}" target="_blank">{{ _('Open the page') }}</a>{% else %}<span class="muted">—</span>{% endif %}</td>
+<td>{% if me.role in ('owner','admin','ops') %}<form method="post" data-confirm="{{ _('Delete this document?') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="did" value="{{ d.id }}"><button class="btn small danger">{{ _('Delete') }}</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">{{ _('No documents recorded yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

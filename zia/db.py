@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 65
+SCHEMA_VERSION = 66
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -341,6 +341,8 @@ def init_schema(db):
         _migrate_53(db)
     if ver < 54:
         _migrate_54(db)
+    if ver < 66:
+        _migrate_66(db)
     if ver < 65:
         _migrate_65(db)
     if ver < 64:
@@ -1157,6 +1159,26 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_66(db):
+    """Schema 66: hiring, as a pipeline of people who are not on the team yet, and the documents each person holds
+    with the date each one runs out."""
+    db.execute("""CREATE TABLE IF NOT EXISTS hr_applicants(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL, phone TEXT, email TEXT,
+        role_wanted TEXT, stage TEXT NOT NULL DEFAULT 'new',
+        note TEXT, created_by INTEGER,
+        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        decided_at TEXT, user_id INTEGER)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS hr_documents(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL, kind TEXT NOT NULL DEFAULT 'id',
+        number TEXT, issued_on TEXT, expires_on TEXT,
+        file TEXT, file_name TEXT, note TEXT, created_by INTEGER,
+        created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    db.execute("CREATE INDEX IF NOT EXISTS ix_hr_docs_user ON hr_documents(user_id)")
     db.commit()
 
 

@@ -1,4 +1,4 @@
-{% extends 'base.html' %}{% block body %}
+{% extends 'base.html' %}{% block body %}{% set docname = {'id':'ID card','degree':'Degree','training':'Training','permit':'Permit','other':'Other'} %}
 <p class="small"><a href="{{ url_for('hr_home', month=month) }}">← {{ _('The team') }}</a></p>
 <div class="page-h"><div><h1>{{ u.name }}</h1><div class="muted">{{ _(role_name(u.role)) }}{% if u.job %} · {{ _(u.job|capitalize) }}{% endif %} · {{ u.email }}</div></div>
 {% if posted %}<span class="badge">{{ _('Payroll posted') }} · {{ money(posted.amount) }}</span>{% endif %}</div>
@@ -59,5 +59,9 @@
 <button class="btn primary">{{ _('Save the evaluation') }}</button></form>{% else %}<p class="muted">{{ st.eval_note or _('Not evaluated yet.') }}</p>{% endif %}
 {% if evals %}<div class="tablewrap"><table><thead><tr><th>{{ _('Month') }}</th><th>{{ _('Score') }}</th><th>{{ _('Note') }}</th><th>{{ _('By') }}</th></tr></thead><tbody>
 {% for e in evals %}<tr><td>{{ e.month }}</td><td>{{ e.score }}/20</td><td>{{ e.note }}</td><td>{{ who(e.by_user) }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}</div></div>
+<div class="card"><h3>{{ _('Documents') }}</h3>
+{% for d in documents %}<div class="li row"><span>{{ _(docname.get(d.kind, 'Other')) }}{% if d.number %} · <span class="en">{{ d.number }}</span>{% endif %}{% if d.expires_on %} · {{ _('expires') }} {{ d.expires_on|d }}{% endif %}</span><span class="grow"></span>
+{% if d.file %}<a class="btn small" href="{{ url_for('file_document', did=d.id) }}" target="_blank">{{ _('Open the page') }}</a>{% endif %}</div>{% else %}<p class="muted">{{ _('No documents recorded yet.') }}</p>{% endfor %}
+{% if me.role in ('owner','admin','ops','management') %}<a class="btn small" href="{{ url_for('hr_documents') }}">{{ _('Add or edit the papers') }}</a>{% endif %}</div>
 <div class="card"><h3>{{ _('Groups') }}</h3>{% for gr in groups %}<div class="li row"><span>{{ gr.name }} · {{ lvl(gr.lnum) }}</span><span class="grow"></span><span class="muted small">{{ gr.start_date|d }}</span></div>{% else %}<p class="muted">—</p>{% endfor %}</div>
 {% endblock %}
