@@ -472,7 +472,9 @@ def register(app):
         page = request.endpoint or ""
         info = getattr(g, "page_meta", None) or seo.meta(page, lang)
         canon = seo.canonical(request.path, lang) if page in seo.INDEXABLE else ""
-        return dict(_=_, csrf=csrf, lang=lang, L=LANDING.get(lang, LANDING["en"]),
+        from . import courses as _CS
+        nav_courses = [(slug, entry[lang]["h1"]) for slug, entry in _CS.listed()]
+        return dict(_=_, csrf=csrf, lang=lang, L=LANDING.get(lang, LANDING["en"]), nav_courses=nav_courses,
                     meta_title=info["title"], meta_description=info["description"],
                     robots_meta=seo.robots_meta(), asset_base=seo.site(),
                     canonical=canon, alternates=seo.alternates(request.path) if canon else [], ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, fup_count=fup_count, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,

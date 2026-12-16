@@ -887,3 +887,9 @@ sync();})();
   var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting) ping(e.target.id); });},{threshold:0.3});
   ['courses','levels'].forEach(function(id){ var el=document.getElementById(id); if(el) io.observe(el); });
 })();
+// the courses panel in the top bar opens on hover and on keyboard focus; escape closes it by dropping focus
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  var a = document.activeElement;
+  if (a && a.closest && a.closest('.navdd')) { a.blur(); }
+});

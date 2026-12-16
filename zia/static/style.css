@@ -180,7 +180,7 @@ tr.stagehead td{background:var(--pl);padding:8px 12px}tr.sub td:first-child{padd
 .pubmenu{display:none;position:relative}
 .pubmenu summary{list-style:none;cursor:pointer;border:1px solid #e6d3dc;border-radius:10px;padding:7px 11px;font-size:17px;line-height:1;color:#7e1337;background:#fff}
 .pubmenu summary::-webkit-details-marker{display:none}
-.pubmenu .pm{position:absolute;top:calc(100% + 8px);inset-inline-start:0;z-index:40;background:#fff;border:1px solid #eed9e2;border-radius:12px;box-shadow:0 14px 34px #7e133726;padding:8px;min-width:190px;display:grid;gap:2px}
+.pubmenu .pm{position:absolute;top:calc(100% + 8px);inset-inline-start:0;z-index:40;background:#fff;border:1px solid #eed9e2;border-radius:12px;box-shadow:0 14px 34px #7e133726;padding:8px;min-width:250px;max-width:min(88vw,340px);display:grid;gap:2px}
 .pubmenu .pm a{display:block;padding:9px 12px;border-radius:8px;color:#5a2438;text-decoration:none;font-weight:600;font-size:15px}
 .pubmenu .pm a:hover{background:#fdf0f5;color:#7e1337}
 @media (max-width:900px){.pubmenu{display:block}}
@@ -734,3 +734,21 @@ details.acc-num>summary b{font-size:17px}}
 .slot{margin:14px 0}
 .slab{display:inline-block;background:var(--soft);color:var(--p);border:1px dashed var(--pk);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700}
 .slot .ph{margin:8px 0 0;border:1px dashed var(--line);border-radius:10px;padding:18px;color:var(--mu);font-size:14px;background:#fff}
+/* «كورساتنا» in the top bar: a panel of course names. Opens on hover with the mouse and on focus with the keyboard,
+   with no script and nothing added to the page weight beyond the list of names itself. */
+.navdd{position:relative;display:inline-flex}
+.navdd-t{display:inline-flex;align-items:center;gap:4px}
+.navdd-t:after{content:'';width:0;height:0;border-inline-start:4px solid transparent;border-inline-end:4px solid transparent;border-top:5px solid currentColor;opacity:.65;margin-inline-start:5px}
+.dd{position:absolute;top:calc(100% + 10px);inset-inline-start:0;z-index:60;background:#fff;border:1px solid #eed9e2;border-radius:12px;box-shadow:0 16px 38px #7e133726;padding:8px;min-width:250px;display:none;grid-auto-rows:min-content;gap:2px}
+.dd a{display:block;padding:9px 12px;border-radius:8px;color:#5a2438;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.dd a:hover,.dd a:focus-visible{background:#f9eef3;color:#7e1337}
+.dd-all{border-top:1px solid #f0dfe6;margin-top:4px;padding-top:10px;color:#7e1337}
+.navdd:hover .dd,.navdd:focus-within .dd{display:grid}
+.pm-courses summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;color:#5a2438;font-weight:600;font-size:15px;min-height:40px}
+.pm-courses summary::-webkit-details-marker{display:none}
+.pm-courses summary:after{content:'';width:8px;height:8px;border-right:1.8px solid #7e1337;border-bottom:1.8px solid #7e1337;transform:rotate(45deg);transition:transform .18s ease;flex:none;margin-inline-start:auto;margin-top:-3px}
+.pm-courses[open] summary:after{transform:rotate(-135deg);margin-top:2px}
+.pm-sub{display:grid;gap:2px;padding-inline-start:10px;border-inline-start:2px solid #f3e2e9;margin:2px 0 6px 8px}
+.pm-sub a{display:block;padding:9px 12px;border-radius:8px;color:#5a2438;text-decoration:none;font-weight:600;font-size:15px}
+.pm-sub .pm-all{color:#7e1337}
+@media (max-width:900px){.navdd{display:none}}
