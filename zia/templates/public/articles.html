@@ -8,7 +8,7 @@
 {% for a in articles %}{% set cv = AM.COVER.get(a.slug) %}<article class="course acard"><a class="acover cat-{{ AM.CATEGORY[a.slug] }}{% if cv %} has-photo{% endif %}" href="{{ url_for('article', slug=a.slug) }}" aria-hidden="true" tabindex="-1">{% if cv %}<picture><source type="image/webp" srcset="{{ url_for('static', filename='img/cover-' ~ cv ~ '.webp') }}"><img src="{{ url_for('static', filename='img/cover-' ~ cv ~ '.jpg') }}" alt="" width="1400" height="700" loading="lazy" decoding="async"></picture>{% endif %}</a>
 <a class="achip cat-{{ AM.CATEGORY[a.slug] }}" href="{{ url_for('article', slug=a.slug) }}">{{ AM.label(a.slug, lang) }}</a>
 <h2><a href="{{ url_for('article', slug=a.slug) }}">{{ a[lang].title }}</a></h2>
-<p class="ameta">{{ AM.reading_minutes(a, lang) }} {{ AM.reading_label(AM.reading_minutes(a, lang), lang) }}</p>
+<p class="ameta">{{ AM.reading_minutes(a, lang)|arn }} {{ AM.reading_label(AM.reading_minutes(a, lang), lang) }}</p>
 <p class="ex">{{ a[lang].excerpt }}</p>
 <p class="more"><a href="{{ url_for('article', slug=a.slug) }}">{{ _('Read the article') }} →</a></p></article>{% endfor %}
 </div></div></section>

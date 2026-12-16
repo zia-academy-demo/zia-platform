@@ -148,7 +148,7 @@ The note was deleted. ||| الملاحظة اتمسحت.
 No group for this level yet ||| مفيش مجموعة للمستوى ده لسه
 Open a new group for this level ||| افتح مجموعة جديدة للمستوى ده
 The status in the old system ||| الحالة في النظام القديم
-At least 8 characters. ||| 8 حروف أو أرقام على الأقل.
+At least 8 characters. ||| ٨ حروف أو أرقام على الأقل.
 The test has 5 short parts: grammar, vocabulary, reading, listening and writing. ||| الاختبار 5 أجزاء قصيرة: قواعد، مفردات، قراءة، استماع، وكتابة.
 After the test you see your suggested level. The academy then contacts you for a short chat with an instructor, and you join a group. ||| بعد الاختبار بتشوف مستواك المقترح، وبعدها الأكاديمية بتكلمك لمحادثة قصيرة مع مدرس، وبعدها بتنضم لمجموعة.
 Prefer to ask first? Message us on WhatsApp. ||| عايز تسأل الأول؟ كلمنا على واتساب.
@@ -1719,7 +1719,7 @@ The mobile number you registered with, or the email you added to your account. |
 Enter your Egyptian mobile number, like 01012345678, or your email. ||| اكتب رقم موبايل مصري صح زي 01012345678، أو الإيميل بتاعك.
 Show password ||| إظهار كلمة السر
 Hide password ||| إخفاء كلمة السر
-Required. An Egyptian mobile number, like 01012345678. We use it to contact you. ||| مطلوب. رقم موبايل مصري زي 01012345678. بنستخدمه عشان نكلمك.
+An Egyptian mobile number, like 01012345678. We use it to contact you. ||| رقم موبايل مصري زي 01012345678. بنستخدمه عشان نكلمك.
 My account ||| حسابى
 Repeat email ||| كرر الإيميل
 Save email ||| احفظ الإيميل
@@ -2650,7 +2650,7 @@ Already have an account? Sign in and take the test ||| عندك حساب؟ اد�
 The result is a guide only. Your final level is set by the test at the branch. ||| النتيجة استرشادية، ومستواك النهائي بيتحدد في اختبار الفرع.
 Twelve questions and five minutes. Registration comes first, it is free and it takes a minute, then the test opens for you straight away and your result stays in your account. ||| ١٢ سؤال في خمس دقايق. التسجيل الأول، مجاني وباخد دقيقة، وبعدها الاختبار يفتح لك على طول ونتيجتك تفضل محفوظة في حسابك.
 Registration is free: no money and no card. ||| التسجيل مجاني: مفيش فلوس ومفيش كارت.
-A minute, and then the placement test opens for you. ||| دقيقة، وبعدها اختبار تحديد المستوى يفتح لك.
+Then the placement test opens for you straight away. ||| وبعدها اختبار تحديد المستوى يفتح لك على طول.
 Your mobile number is your account: you sign in with it, and there is no email at all. ||| رقم موبايلك هو حسابك — بتدخل بيه، ومفيش إيميل خالص.
 The result is an approximate level. The test at the branch is the one that confirms it. ||| النتيجة مستوى تقريبي، واختبار الفرع هو اللي بيأكده.
 Nothing about you is shown publicly. Your name, number and result are what the academy uses to call you. ||| مفيش حاجة عنك بتظهر للناس. اسمك ورقمك ونتيجتك هي اللي الأكاديمية بتستخدمها عشان تكلمك.

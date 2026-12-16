@@ -19,7 +19,7 @@ COURSE_TYPES = [
     ("teens", "Teens", "مراهقين"),
     ("interview", "Interview", "مقابلات العمل"),
     ("ielts", "IELTS", "آيلتس"),
-    ("intensive", "Crash course", "للمضغوطين"),
+    ("intensive", "Crash course", "كورس مكثف"),
 ]
 CT_KEYS = [c[0] for c in COURSE_TYPES]
 MODES = ("online", "offline")
