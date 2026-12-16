@@ -746,7 +746,7 @@ details.acc-num>summary b{font-size:17px}}
    layout put it before the logo, so it sat to the right of it. Order 2 is where the links sit in both languages. */
 .navdd-t{display:inline-flex;align-items:center;gap:4px}
 .navdd-t:after{content:'';width:0;height:0;border-inline-start:4px solid transparent;border-inline-end:4px solid transparent;border-top:5px solid currentColor;opacity:.65;margin-inline-start:5px}
-.dd{position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:60;background:#fff;border:1px solid #eed9e2;border-radius:12px;box-shadow:0 16px 38px #7e133726;padding:8px;min-width:250px;display:none;grid-auto-rows:min-content;gap:2px}
+.dd{position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:60;background:#fff;border:1px solid #eed9e2;border-radius:12px;box-shadow:0 16px 38px #7e133726;padding:8px 8px 16px;min-width:250px;display:none;grid-auto-rows:min-content;gap:2px}
 .dd a{display:block;padding:9px 12px;border-radius:8px;color:#5a2438;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
 .dd a:hover,.dd a:focus-visible{background:#f9eef3;color:#7e1337}
 .dd-all{border-top:1px solid #f0dfe6;margin-top:4px;padding-top:10px;color:#7e1337}

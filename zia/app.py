@@ -473,7 +473,9 @@ def register(app):
         info = getattr(g, "page_meta", None) or seo.meta(page, lang)
         canon = seo.canonical(request.path, lang) if page in seo.INDEXABLE else ""
         from . import courses as _CS
-        nav_courses = [(slug, entry[lang]["h1"]) for slug, entry in _CS.listed()]
+        # «دوراتنا» shows the menu name when a course has one, and skips the pages the owner keeps out of the list
+        nav_courses = [(slug, entry.get("menu", {}).get(lang) or entry[lang]["h1"])
+                       for slug, entry in _CS.listed() if entry.get("in_menu", True)]
         return dict(_=_, csrf=csrf, lang=lang, L=LANDING.get(lang, LANDING["en"]), nav_courses=nav_courses,
                     meta_title=info["title"], meta_description=info["description"],
                     robots_meta=seo.robots_meta(), asset_base=seo.site(),

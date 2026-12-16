@@ -10,6 +10,9 @@ not run.
 COURSES = {
     "mansoura": {
         "listed": True,
+        # the Mansoura page stays on the site and in the sitemap, but its place is not the «دوراتنا» list: the words
+        # that used to be here belong in the articles, so the menu does not carry them
+        "in_menu": False,
         "ar": {
             "meta_title": "كورس إنجليزي في المنصورة — مجموعات صغيرة ومحاضرات أونلاين | Zia Academy",
             "meta_desc": "أكاديمية Zia: كورس إنجليزي في المنصورة للأطفال والمراهقين والكبار، من المستوى الأول حتى C1، "
@@ -246,6 +249,7 @@ def index_jsonld(items, lang, base):
 COURSES.update({
     "kids": {
         "listed": True,
+        "menu": {"ar": "كورس إنجليزي للأطفال (Kids)", "en": "English course for kids (Kids)"},
         "ar": {
             "meta_title": "كورس إنجليزي للأطفال — تأسيس من الحروف والأصوات | Zia Academy",
             "meta_desc": "تأسيس الإنجليزي للأطفال في Zia: بنبدأ بالحروف وأصواتها، وبعدها القراءة والكلام، "
@@ -312,6 +316,7 @@ COURSES.update({
     },
     "teens": {
         "listed": True,
+        "menu": {"ar": "كورس إنجليزي للمراهقين (Teens)", "en": "English course for teens (Teens)"},
         "ar": {
             "meta_title": "كورس إنجليزي للمراهقين — المدرسة والكلام مع بعض | Zia Academy",
             "meta_desc": "كورس إنجليزي للمراهقين في Zia: تقوية منهج المدرسة، وكلام حقيقي في نفس الوقت، "
@@ -378,6 +383,7 @@ COURSES.update({
     },
     "conversation": {
         "listed": True,
+        "menu": {"ar": "كورس محادثة إنجليزي (Conversation)", "en": "English conversation course (Conversation)"},
         "ar": {
             "meta_title": "كورس محادثة إنجليزي — كلام أكتر من قواعد | Zia Academy",
             "meta_desc": "كورس محادثة في Zia لمن عنده أساس وعايز يتكلم: مواقف يومية، تصحيح في نفس المحاضرة، "
@@ -442,6 +448,7 @@ COURSES.update({
     },
     "interview-preparation": {
         "listed": True,
+        "menu": {"ar": "كورس تحضير مقابلات العمل بالإنجليزي (Interview)", "en": "English job-interview preparation (Interview)"},
         "ar": {
             "meta_title": "كورس تحضير مقابلات العمل بالإنجليزي | Zia Academy",
             "meta_desc": "تحضير لمقابلة العمل بالإنجليزي في Zia: أسئلة المقابلات الشائعة، تقديم نفسك، وتدريب عملي "
