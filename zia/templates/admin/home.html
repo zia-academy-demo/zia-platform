@@ -13,6 +13,7 @@
 <p class="small" style="margin:6px 0 0">{% if offsite.known and offsite.ok %}{{ _('The last copy is older than %s hours.')|format(30) }}{% elif offsite.known %}{{ _('The last copy failed:') }} {{ offsite.error or '—' }}{% else %}{{ _('No copy has left the hosting account yet.') }}{% endif %}</p></div>{% endif %}
 {% if hr is defined %}<div class="card"><div class="row gap wrap" style="align-items:center">
 <h3 style="margin:0">{{ _('The HR section') }}</h3><span class="grow"></span>
+<a class="btn small" href="{{ url_for('hr_attendance') }}">{{ _('Team attendance') }}</a>
 <a class="btn small" href="{{ url_for('hr_home') }}">{{ _('Open the HR section') }}</a></div>
 <p class="small" style="margin:8px 0 0">{{ _('On the team') }} <b>{{ hr.team|arn }}</b> · {{ _('Contracts ending soon') }} <b>{{ hr.ending|length|arn }}</b>{% if hr.ending %} · {{ _('Soonest:') }} {% for c in hr.ending[:3] %}<a href="{{ url_for('hr_person', uid=c.user_id) }}">{{ c.name }}</a> ({{ c.ends_on|d }}){% if not loop.last %} · {% endif %}{% endfor %}{% endif %}</p></div>{% endif %}
 <div class="stats">

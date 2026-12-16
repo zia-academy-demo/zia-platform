@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 62
+SCHEMA_VERSION = 63
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -341,6 +341,8 @@ def init_schema(db):
         _migrate_53(db)
     if ver < 54:
         _migrate_54(db)
+    if ver < 63:
+        _migrate_63(db)
     if ver < 62:
         _migrate_62(db)
     if ver < 61:
@@ -1151,6 +1153,31 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_63(db):
+    """Schema 63: the team's own attendance and its vacations. Attendance here is the employee's day, not the
+    students' attendance in a lecture, and it is what a penalty or a deduction will later hang on."""
+    db.execute("""CREATE TABLE IF NOT EXISTS hr_attendance(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL, day TEXT NOT NULL,
+        check_in TEXT, check_out TEXT,
+        source TEXT NOT NULL DEFAULT 'ops',
+        recorded_by INTEGER, note TEXT,
+        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        UNIQUE(user_id, day))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS hr_vacations(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL,
+        kind TEXT NOT NULL DEFAULT 'vacation',
+        starts_on TEXT NOT NULL, ends_on TEXT NOT NULL, days INTEGER NOT NULL DEFAULT 1,
+        reason TEXT, cover_note TEXT,
+        status TEXT NOT NULL DEFAULT 'pending',
+        decided_by INTEGER, decided_at TEXT,
+        created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    db.execute("CREATE INDEX IF NOT EXISTS ix_hr_vac_user ON hr_vacations(user_id, status)")
+    db.execute("CREATE INDEX IF NOT EXISTS ix_hr_att_day ON hr_attendance(day)")
     db.commit()
 
 

@@ -9,6 +9,21 @@
 {% else %}<p class="muted">{{ _('No contract is recorded yet. The office records it and it appears here.') }}</p>{% endif %}
 {% if contracts|length > 1 %}<div class="tablewrap"><table><thead><tr><th>{{ _('Kind') }}</th><th>{{ _('Starts') }}</th><th>{{ _('Ends') }}</th><th>{{ _('Status') }}</th></tr></thead><tbody>
 {% for c in contracts %}<tr><td>{{ _(c.kind|capitalize) if c.kind else '—' }}</td><td class="en">{{ c.starts_on|d }}</td><td class="en">{{ c.ends_on|d if c.ends_on else '—' }}</td><td>{{ _('In force') if c.status=='active' else _('Ended') }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}</div>
+<div class="card"><h3>{{ _('My day') }}</h3>
+{% if att and att.check_in %}<div class="li">{{ _('Arrival') }}: <b class="en">{{ att.check_in }}</b>{% if att.check_out %} · {{ _('Departure') }}: <b class="en">{{ att.check_out }}</b>{% endif %}</div>
+{% if not att.check_out %}<form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="out"><button class="btn small">{{ _('Record my departure') }}</button></form>{% endif %}
+{% else %}<p class="muted">{{ _('Your day is not recorded yet.') }}</p>
+<form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="in"><button class="btn primary">{{ _('I am here') }}</button></form>{% endif %}
+<p class="muted small">{{ _('This month:') }} {{ att_month.present|arn }} {{ _('days recorded') }}.</p>
+<details style="margin-top:8px"><summary>{{ _('Ask for a vacation') }}</summary>
+<form method="post" class="stack" style="margin-top:8px">{{ m.csrf_in() }}<input type="hidden" name="action" value="vacation">
+<div class="grid2"><label>{{ _('Kind') }}<select name="kind">{% for k in kinds %}<option value="{{ k }}">{{ _(k|capitalize) }}</option>{% endfor %}</select></label>
+<label>{{ _('The reason') }}<input name="reason" maxlength="200"></label></div>
+<div class="grid2"><label>{{ _('From') }}<input type="date" name="starts_on" data-dt-show="d" required></label><label>{{ _('To') }}<input type="date" name="ends_on" data-dt-show="d"></label></div>
+<label>{{ _('Who covers your lectures') }}<input name="cover_note" maxlength="200"></label>
+<button class="btn primary">{{ _('Send the request') }}</button></form></details>
+{% if vacations %}<div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>{{ _('Kind') }}</th><th>{{ _('From') }}</th><th>{{ _('To') }}</th><th>{{ _('Status') }}</th></tr></thead><tbody>
+{% for v in vacations %}<tr><td>{{ _(v.kind|capitalize) }}</td><td class="en">{{ v.starts_on|d }}</td><td class="en">{{ v.ends_on|d }}</td><td>{{ _('Waiting') if v.status=='pending' else (_('Approved') if v.status=='approved' else _('Rejected')) }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}</div>
 <div class="stats"><div class="stat"><span>{{ _('Lectures') }}</span><b>{{ st.sessions }}</b><small>{{ st.private }} {{ _('private') }}</small></div>
 <div class="stat"><span>{{ _('Hours') }}</span><b>{{ st.hours }}</b></div>
 <div class="stat"><span>{{ _('Late this month') }}</span><b>{{ st.late }}</b></div>

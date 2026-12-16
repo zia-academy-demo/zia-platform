@@ -21,6 +21,8 @@ MONTHLY_CATEGORY = "مرتبات"
 CONTRACT_EXT = {"pdf", "png", "jpg", "jpeg"}
 CONTRACT_KINDS = ("hourly", "monthly")
 CONTRACT_DAYS_WARNING = 60
+VACATION_KINDS = ("vacation", "sick", "unpaid")
+HR_TEAM_ROLES = ("teacher", "admin", "management", "supervisor", "ops")
 
 
 def days_left(ends_on):
@@ -53,6 +55,51 @@ def contracts_ending(db, days=CONTRACT_DAYS_WARNING):
         if left is not None and 0 <= left <= days:
             out.append(dict(c, days_left=left))
     return out
+
+
+def today_str():
+    return S.today().isoformat()
+
+
+def attendance_on(db, day):
+    """Everyone on the team with their attendance row for that day, if there is one."""
+    rows = q("""SELECT u.id, u.name, u.role, u.job, a.check_in, a.check_out, a.source, a.note, a.recorded_by
+                FROM users u LEFT JOIN hr_attendance a ON a.user_id=u.id AND a.day=?
+                WHERE u.active=1 AND u.role IN ('teacher','admin','management','supervisor','ops')
+                ORDER BY (a.check_in IS NULL), u.name""", (day,), db=db)
+    return [dict(r) for r in rows]
+
+
+def attendance_of(db, uid, day):
+    return q("SELECT * FROM hr_attendance WHERE user_id=? AND day=?", (uid, day), one=True, db=db)
+
+
+def attendance_month(db, uid, month):
+    rows = q("""SELECT * FROM hr_attendance WHERE user_id=? AND substr(day,1,7)=? ORDER BY day""", (uid, month), db=db)
+    present = len([r for r in rows if r["check_in"]])
+    return dict(days=rows, present=present)
+
+
+def vacations_of(db, uid):
+    return q("""SELECT * FROM hr_vacations WHERE user_id=? ORDER BY (status='pending') DESC, starts_on DESC""", (uid,), db=db)
+
+
+def vacations_pending(db):
+    return q("""SELECT v.*, u.name FROM hr_vacations v JOIN users u ON u.id=v.user_id
+                WHERE v.status='pending' ORDER BY v.starts_on""", db=db)
+
+
+def on_vacation_today(db, day=None):
+    day = day or today_str()
+    return q("""SELECT v.*, u.name FROM hr_vacations v JOIN users u ON u.id=v.user_id
+                WHERE v.status='approved' AND v.starts_on<=? AND v.ends_on>=? ORDER BY u.name""", (day, day), db=db)
+
+
+def _days_between(a, b):
+    try:
+        return (datetime.strptime(b[:10], "%Y-%m-%d").date() - datetime.strptime(a[:10], "%Y-%m-%d").date()).days + 1
+    except (ValueError, TypeError):
+        return 0
 
 
 def this_month():
@@ -347,7 +394,7 @@ def register_hr(app, ns):
         return render_template("hr/contracts.html", rows=[dict(r, left=days_left(r["ends_on"])) for r in rows],
                                ending=ending, without=without, warn=CONTRACT_DAYS_WARNING)
 
-    @app.route("/hr/me")
+    @app.route("/hr/me", methods=["GET", "POST"])
     @need()
     def hr_me():
         """A person's own file: their contract, their month, their evaluations. Never another person's numbers,
@@ -357,6 +404,45 @@ def register_hr(app, ns):
         db = get_db()
         uid = g.user["id"]
         month = month_arg()
+        if request.method == "POST":
+            act = request.form.get("action")
+            day = today_str()
+            try:
+                if act == "in":
+                    if attendance_of(db, uid, day):
+                        flash_(tr(g.lang, "Your day is recorded already."), "err")
+                    else:
+                        ex("INSERT INTO hr_attendance(user_id,day,check_in,source) VALUES(?,?,?,'self')",
+                           (uid, day, S.now().strftime("%H:%M")), db=db)
+                        audit(uid, "hr_attendance_self_in", day, db=db)
+                        flash_(tr(g.lang, "Your arrival is recorded."))
+                elif act == "out":
+                    row = attendance_of(db, uid, day)
+                    if not row:
+                        flash_(tr(g.lang, "Record your arrival first."), "err")
+                    else:
+                        ex("UPDATE hr_attendance SET check_out=? WHERE id=?", (S.now().strftime("%H:%M"), row["id"]), db=db)
+                        audit(uid, "hr_attendance_self_out", day, db=db)
+                        flash_(tr(g.lang, "Your departure is recorded."))
+                elif act == "vacation":
+                    kind = request.form.get("kind") if request.form.get("kind") in VACATION_KINDS else "vacation"
+                    a = clean(request.form.get("starts_on"), 10)
+                    b = clean(request.form.get("ends_on"), 10) or a
+                    if not a:
+                        raise ValueError("Choose the first day of the vacation.")
+                    if b < a:
+                        raise ValueError("The last day is before the first day.")
+                    ex("""INSERT INTO hr_vacations(user_id,kind,starts_on,ends_on,days,reason,cover_note)
+                          VALUES(?,?,?,?,?,?,?)""",
+                       (uid, kind, a, b, _days_between(a, b), clean(request.form.get("reason"), 200),
+                        clean(request.form.get("cover_note"), 200)), db=db)
+                    audit(uid, "hr_vacation_request", "%s %s..%s" % (kind, a, b), db=db)
+                    flash_(tr(g.lang, "Your request is sent. It waits for approval."))
+                commit()
+            except ValueError as e:
+                db.rollback()
+                flash_(tr(g.lang, str(e)), "err")
+            return redirect(url_for("hr_me"))
         u = q("SELECT * FROM users WHERE id=?", (uid,), one=True, db=db)
         contract = active_contract(db, uid)
         groups = q("""SELECT g.*, l.number lnum FROM groups g JOIN levels l ON l.id=g.level_id
@@ -364,6 +450,8 @@ def register_hr(app, ns):
         return render_template("hr/me.html", u=u, month=month, groups=groups, contract=contract,
                                contract_left=days_left(contract["ends_on"]) if contract else None,
                                contracts=contract_history(db, uid), st=stats(db, uid, month),
+                               att=attendance_of(db, uid, today_str()), att_month=attendance_month(db, uid, month),
+                               today=today_str(), vacations=vacations_of(db, uid), kinds=VACATION_KINDS,
                                evals=q("SELECT * FROM hr_evaluations WHERE user_id=? ORDER BY month DESC LIMIT 12",
                                        (uid,), db=db))
 
@@ -380,6 +468,77 @@ def register_hr(app, ns):
         from flask import current_app
         return send_from_directory(current_app.config["UPLOAD_DIR"], c["file"],
                                    download_name=c["file_name"] or c["file"])
+
+    @app.route("/hr/attendance", methods=["GET", "POST"])
+    @need()
+    @guard
+    def hr_attendance():
+        """The team's own day: who is in, who is late, who is on a vacation. The ops office records it, and a person
+        can also press «حاضر» on their own file, which is what his default said."""
+        if g.user["role"] not in ("owner", "admin", "ops", "management"):
+            abort(403)
+        db = get_db()
+        day = (request.args.get("day") or request.form.get("day") or today_str())[:10]
+        if request.method == "POST":
+            uid = to_int(request.form.get("uid"))
+            u = q("SELECT * FROM users WHERE id=?", (uid,), one=True, db=db)
+            if not u:
+                abort(404)
+            act = request.form.get("action")
+            row = attendance_of(db, uid, day)
+            now_hm = S.now().strftime("%H:%M") if hasattr(S, "now") else None
+            if act == "in":
+                stamp = now_hm or clean(request.form.get("time"), 5) or "09:00"
+                if row:
+                    ex("UPDATE hr_attendance SET check_in=COALESCE(check_in,?), source='ops', recorded_by=? WHERE id=?",
+                       (stamp, g.user["id"], row["id"]), db=db)
+                else:
+                    ex("INSERT INTO hr_attendance(user_id,day,check_in,source,recorded_by) VALUES(?,?,?,'ops',?)",
+                       (uid, day, stamp, g.user["id"]), db=db)
+                audit(g.user["id"], "hr_attendance_in", "%s %s %s" % (uid, day, stamp), db=db)
+                flash_(tr(g.lang, "Attendance recorded."))
+            elif act == "out":
+                stamp = now_hm or clean(request.form.get("time"), 5) or "17:00"
+                if row:
+                    ex("UPDATE hr_attendance SET check_out=?, source='ops', recorded_by=? WHERE id=?",
+                       (stamp, g.user["id"], row["id"]), db=db)
+                    audit(g.user["id"], "hr_attendance_out", "%s %s %s" % (uid, day, stamp), db=db)
+                    flash_(tr(g.lang, "Departure recorded."))
+                else:
+                    flash_(tr(g.lang, "Record the arrival first."), "err")
+            elif act == "clear":
+                ex("DELETE FROM hr_attendance WHERE user_id=? AND day=?", (uid, day), db=db)
+                audit(g.user["id"], "hr_attendance_clear", "%s %s" % (uid, day), db=db)
+                flash_(tr(g.lang, "The day is cleared."))
+            commit()
+            return redirect(url_for("hr_attendance", day=day))
+        return render_template("hr/attendance.html", rows=attendance_on(db, day), day=day,
+                               away=on_vacation_today(db, day), today=today_str())
+
+    @app.route("/hr/vacations", methods=["GET", "POST"])
+    @need()
+    @guard
+    def hr_vacations():
+        """Vacations: a person asks, the office or the owner approves, and an approved vacation shows on the
+        attendance screen so nobody wonders why someone is missing."""
+        if g.user["role"] not in ("owner", "admin", "ops", "management", "supervisor"):
+            abort(403)
+        db = get_db()
+        if request.method == "POST":
+            rid = to_int(request.form.get("rid"))
+            act = request.form.get("action")
+            if act in ("approve", "reject") and g.user["role"] in ("owner", "admin", "ops", "management"):
+                ex("""UPDATE hr_vacations SET status=?, decided_by=?, decided_at=datetime('now')
+                      WHERE id=? AND status='pending'""",
+                   ("approved" if act == "approve" else "rejected", g.user["id"], rid), db=db)
+                audit(g.user["id"], "hr_vacation_" + act, str(rid), db=db)
+                flash_(tr(g.lang, "The vacation is approved." if act == "approve" else "The vacation is rejected."))
+                commit()
+                return redirect(url_for("hr_vacations"))
+        rows = q("""SELECT v.*, u.name, u.role FROM hr_vacations v JOIN users u ON u.id=v.user_id
+                    ORDER BY (v.status='pending') DESC, v.starts_on DESC LIMIT 200""", db=db)
+        return render_template("hr/vacations.html", rows=rows, pending=vacations_pending(db),
+                               kinds=VACATION_KINDS, away=on_vacation_today(db))
 
     @app.route("/ops", methods=["GET", "POST"])
     @need()

@@ -2303,6 +2303,55 @@ The contract needs a start date. ||| العقد محتاج تاريخ بداية
 The end date is before the start date. ||| تاريخ النهاية قبل البداية.
 Person ||| الشخص
 Open the page ||| افتح الورقة
+Team attendance ||| حضور الفريق
+The employee's own day, not the students' attendance in a lecture. The ops office records it, and a person can press «حاضر» on their own file. ||| يوم الموظف نفسه، مش حضور الطلبة في المحاضرة. الأوبس بيسجله، والشخص نفسه يقدر يدوس «حاضر» من ملفه.
+The day ||| اليوم
+Today ||| النهاردة
+On a vacation this day ||| في إجازة اليوم ده
+Arrival ||| الحضور
+Departure ||| الانصراف
+Who recorded it ||| مين سجّله
+He recorded it himself ||| سجّله بنفسه
+Arrived ||| حضر
+Left ||| انصرف
+Clear ||| امسح
+Clear this day? ||| تمسح اليوم ده؟
+The time is taken from the academy's own clock when you press the button. Nothing here affects pay on its own: a penalty or a deduction is a separate record that waits for the owner. ||| الوقت بيتاخد من ساعة الأكاديمية لما تدوس الزرار. مفيش حاجة هنا بتأثر على المرتب لوحدها: الجزاء أو الخصم سجل لوحده ومستني المالك.
+Vacations ||| الإجازات
+A person asks from his own file, and the office or the owner approves. No fixed yearly balance: it is open by approval. ||| الشخص بيطلب من ملفه، والمكتب أو المالك بيوافق. مفيش رصيد سنوي ثابت: مفتوحة بموافقة.
+Waiting for an answer ||| مستنية رد
+Cover: ||| التغطية:
+Days ||| الأيام
+Decided by ||| اللي قرر
+Waiting ||| مستنية
+Approved ||| متوافق عليها
+Rejected ||| مرفوضة
+No vacation requests yet. ||| مفيش طلبات إجازة لسه.
+My day ||| يومي
+Record my departure ||| سجّل انصرافي
+Your day is not recorded yet. ||| يومك لسه متسجلش.
+I am here ||| أنا حاضر
+This month: ||| الشهر ده:
+days recorded ||| يوم متسجل
+Ask for a vacation ||| اطلب إجازة
+The reason ||| السبب
+Who covers your lectures ||| مين هيمسك محاضراتك
+Send the request ||| ابعت الطلب
+Attendance recorded. ||| الحضور اتسجل.
+Departure recorded. ||| الانصراف اتسجل.
+Record the arrival first. ||| سجّل الحضور الأول.
+The day is cleared. ||| اليوم اتمسح.
+The vacation is approved. ||| الإجازة اتوافق عليها.
+The vacation is rejected. ||| الإجازة اترفضت.
+Your day is recorded already. ||| يومك متسجل خلاص.
+Your arrival is recorded. ||| حضورك اتسجل.
+Your departure is recorded. ||| انصرافك اتسجل.
+Record your arrival first. ||| سجّل حضورك الأول.
+Choose the first day of the vacation. ||| اختار أول يوم في الإجازة.
+The last day is before the first day. ||| آخر يوم قبل أول يوم.
+Your request is sent. It waits for approval. ||| طلبك اتبعت. مستني موافقة.
+Vacation ||| إجازة
+Sick ||| مرضي
 """
 
 AR = {}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Team attendance') }}</h1>
+<div class="muted small">{{ _('The employee\'s own day, not the students\' attendance in a lecture. The ops office records it, and a person can press «حاضر» on their own file.') }}</div></div>
+<a class="btn" href="{{ url_for('hr_home') }}">{{ _('The team') }}</a></div>
+<form method="get" class="filters"><label>{{ _('The day') }}<input type="date" name="day" value="{{ day }}" data-dt-show="d" onchange="this.form.submit()"></label>
+{% if day != today %}<a class="btn small" href="{{ url_for('hr_attendance') }}">{{ _('Today') }}</a>{% endif %}</form>
+{% if away %}<div class="card" style="border-color:#7e1337"><h3 style="margin:0">{{ _('On a vacation this day') }}</h3>
+{% for v in away %}<div class="li row"><span>{{ v.name }}</span><span class="grow"></span><span class="muted small">{{ v.starts_on|d }} — {{ v.ends_on|d }}</span></div>{% endfor %}</div>{% endif %}
+<div class="card"><div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Person') }}</th><th>{{ _('Arrival') }}</th><th>{{ _('Departure') }}</th><th>{{ _('Who recorded it') }}</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{ url_for('hr_person', uid=r.id) }}">{{ r.name }}</a> <span class="muted small">{{ _(role_name(r.role)) }}</span></td>
+<td class="en">{{ r.check_in or '—' }}</td><td class="en">{{ r.check_out or '—' }}</td>
+<td class="small">{% if r.source=='self' %}{{ _('He recorded it himself') }}{% elif r.recorded_by %}{{ who(r.recorded_by) }}{% else %}—{% endif %}</td>
+<td class="row gap">{% if not r.check_in %}<form method="post">{{ m.csrf_in() }}<input type="hidden" name="day" value="{{ day }}"><input type="hidden" name="uid" value="{{ r.id }}"><input type="hidden" name="action" value="in"><button class="btn small primary">{{ _('Arrived') }}</button></form>
+{% elif not r.check_out %}<form method="post">{{ m.csrf_in() }}<input type="hidden" name="day" value="{{ day }}"><input type="hidden" name="uid" value="{{ r.id }}"><input type="hidden" name="action" value="out"><button class="btn small">{{ _('Left') }}</button></form>
+{% else %}<span class="muted small">✓</span>{% endif %}
+<form method="post" data-confirm="{{ _('Clear this day?') }}">{{ m.csrf_in() }}<input type="hidden" name="day" value="{{ day }}"><input type="hidden" name="uid" value="{{ r.id }}"><input type="hidden" name="action" value="clear"><button class="btn small danger">{{ _('Clear') }}</button></form></td></tr>
+{% endfor %}</tbody></table></div>
+<p class="muted small" style="margin-top:10px">{{ _('The time is taken from the academy\'s own clock when you press the button. Nothing here affects pay on its own: a penalty or a deduction is a separate record that waits for the owner.') }}</p></div>
+{% endblock %}

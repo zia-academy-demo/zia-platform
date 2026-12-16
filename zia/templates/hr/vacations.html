@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Vacations') }}</h1>
+<div class="muted small">{{ _('A person asks from his own file, and the office or the owner approves. No fixed yearly balance: it is open by approval.') }}</div></div>
+<a class="btn" href="{{ url_for('hr_attendance') }}">{{ _('Team attendance') }}</a></div>
+{% if pending %}<div class="card" style="border-color:#8a1c14"><h3 style="margin:0;color:#8a1c14">{{ _('Waiting for an answer') }}</h3>
+{% for v in pending %}<div class="li row"><span><a href="{{ url_for('hr_person', uid=v.user_id) }}">{{ v.name }}</a> · {{ _(v.kind|capitalize) }} · {{ v.starts_on|d }} — {{ v.ends_on|d }} · {{ v.days|arn }} {{ _('days') }}</span><span class="grow"></span>
+{% if me.role in ('owner','admin','ops','management') %}<form method="post">{{ m.csrf_in() }}<input type="hidden" name="rid" value="{{ v.id }}"><input type="hidden" name="action" value="approve"><button class="btn small primary">{{ _('Approve') }}</button></form>
+<form method="post">{{ m.csrf_in() }}<input type="hidden" name="rid" value="{{ v.id }}"><input type="hidden" name="action" value="reject"><button class="btn small danger">{{ _('Reject') }}</button></form>{% endif %}</div>
+{% if v.reason %}<p class="muted small" style="margin:0 0 6px">{{ v.reason }}{% if v.cover_note %} · {{ _('Cover:') }} {{ v.cover_note }}{% endif %}</p>{% endif %}{% endfor %}</div>{% endif %}
+<div class="card"><div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Person') }}</th><th>{{ _('Kind') }}</th><th>{{ _('From') }}</th><th>{{ _('To') }}</th><th>{{ _('Days') }}</th><th>{{ _('Status') }}</th><th>{{ _('Decided by') }}</th></tr></thead><tbody>
+{% for v in rows %}<tr><td><a href="{{ url_for('hr_person', uid=v.user_id) }}">{{ v.name }}</a></td><td>{{ _(v.kind|capitalize) }}</td>
+<td class="en">{{ v.starts_on|d }}</td><td class="en">{{ v.ends_on|d }}</td><td>{{ v.days|arn }}</td>
+<td>{{ _('Waiting') if v.status=='pending' else (_('Approved') if v.status=='approved' else _('Rejected')) }}</td>
+<td class="small">{% if v.decided_by %}{{ who(v.decided_by) }} · {{ v.decided_at|dt }}{% else %}—{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">{{ _('No vacation requests yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}
