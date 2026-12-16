@@ -576,14 +576,25 @@ def register(app):
             app.logger.exception("unhandled error on %s", request.path)
         except Exception:
             pass
-        # the alarm: a record the owner can see, and a notification, because this host cannot send mail
+        # the alarm: a record the owner can see, and a notification, because this host cannot send mail.
+        # The signed-in person is read with a subscript, not .get(): the row object has no .get, and that raised
+        # before anything was written, which is why every fault on a signed-in page went unrecorded.
         try:
             from . import errors as E
             real = getattr(e, "original_exception", None) or e
-            E.alert(app.config["DATABASE"], real, request.path, request.method,
-                    (g.user or {}).get("id") if g.get("user") else None)
+            uid = None
+            try:
+                u = g.get("user")
+                uid = u["id"] if u is not None else None
+            except Exception:
+                uid = None
+            E.alert(app.config["DATABASE"], real, request.path, request.method, uid)
         except Exception:
-            pass
+            # a failure inside the alarm must not be silent too: it goes to the host's own log
+            try:
+                app.logger.exception("the error log itself failed on %s", request.path)
+            except Exception:
+                pass
         return render_template("error500.html", lang=g.get("lang", "ar")), 500
 
     # The owner runs the academy, so he holds every staff role. Teacher and student pages are personas, not
