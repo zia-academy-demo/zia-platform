@@ -2637,10 +2637,15 @@ Your phone ||| رقم الموبايل
 Show my approximate level ||| اعرف مستواي التقريبي
 We use your name and phone only to call you about the result. Nothing is sent to anyone else. ||| بنستخدم اسمك ورقمك عشان نكلمك على النتيجة بس. مش بيتبعتوا لحد تاني.
 A free placement test in five minutes ||| اختبار تحديد المستوى المجاني في خمس دقايق
+Twelve questions in five minutes. Register first, it is free with one password, then the test opens for you straight away and you see your result in your account. ||| ١٢ سؤال في خمس دقايق. سجّل الأول مجانًا بكلمة سر واحدة، وبعدها الاختبار بيفتح لك على طول وبتشوف نتيجتك في حسابك.
+The result gives you an approximate level, and the test at the branch is the one that confirms it. ||| النتيجة بتديك مستوى تقريبي، واختبار الفرع هو اللي بيأكده.
+Nothing about you is shown publicly: your name and number only, and the academy uses them to call you. ||| مفيش حاجة عنك بتظهر للناس — اسمك ورقمك وبس، والأكاديمية بتستخدمهم عشان نكلمك.
+Already have an account? Sign in and take the test ||| عندك حساب؟ ادخل وامتحن
+The result is a guide only. Your final level is set by the test at the branch. ||| النتيجة استرشادية، ومستواك النهائي بيتحدد في اختبار الفرع.
 Twelve questions and five minutes. Registration comes first, it is free and it takes a minute, then the test opens for you straight away and your result stays in your account. ||| ١٢ سؤال في خمس دقايق. التسجيل الأول، مجاني وباخد دقيقة، وبعدها الاختبار يفتح لك على طول ونتيجتك تفضل محفوظة في حسابك.
 Registration is free: no money and no card. ||| التسجيل مجاني: مفيش فلوس ومفيش كارت.
 A minute, and then the placement test opens for you. ||| دقيقة، وبعدها اختبار تحديد المستوى يفتح لك.
-Your mobile number is your account: you sign in with it, and there is no email at all. ||| رقم موبايلك هو حسابك: بتدخل بيه، ومفيش إيميل خالص.
+Your mobile number is your account: you sign in with it, and there is no email at all. ||| رقم موبايلك هو حسابك — بتدخل بيه، ومفيش إيميل خالص.
 The result is an approximate level. The test at the branch is the one that confirms it. ||| النتيجة مستوى تقريبي، واختبار الفرع هو اللي بيأكده.
 Nothing about you is shown publicly. Your name, number and result are what the academy uses to call you. ||| مفيش حاجة عنك بتظهر للناس. اسمك ورقمك ونتيجتك هي اللي الأكاديمية بتستخدمها عشان تكلمك.
 Register free and start the test ||| سجّل مجانًا وابدأ الاختبار
