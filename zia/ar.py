@@ -2370,6 +2370,18 @@ The whole record ||| السجل كله
 It is saved as a proposal and waits for the owner. ||| اتسجلت كاقتراح ومستنية المالك.
 The decision is saved. ||| القرار اتسجل.
 Write the amount. ||| اكتب المبلغ.
+Line by line: what the work earned, plus the bonuses he approved, minus the penalties he approved, and the net. Nothing reaches the expenses until he approves the month. ||| بند بند: اللي الشغل كسبه، زايد المكافآت اللي وافق عليها، ناقص الجزاءات اللي وافق عليها، والصافي. مفيش حاجة بتوصل للمصروفات غير لما يعتمد الشهر.
+This month is not approved yet ||| الشهر ده لسه مااتعتمدش
+Approve this month payroll? ||| تعتمد مسير الشهر ده؟
+Approve the month ||| اعتمد الشهر
+Until the owner approves, nobody can post it to the expenses. ||| لحد ما المالك يعتمد، محدش يقدر يرحّله على المصروفات.
+Approved by ||| اعتمده
+The work ||| الشغل
+Net ||| الصافي
+The month is approved. The accountant can post it now. ||| الشهر اتاعتمد. المحاسب يقدر يرحّله دلوقتي.
+The month needs the owner's approval first. ||| الشهر محتاج اعتماد المالك الأول.
+Posting needs the owner's approval first. ||| الترحيل محتاج اعتماد المالك الأول.
+Posted lines land in المصروفات as مرتبات, and the finance screens read the same rows, so the payroll is not a second number. A posted month is never posted twice. ||| السطور المرحّلة بتنزل في المصروفات كمرتبات، وشاشات المالية بتقرا نفس السطور، فالمرتب مش رقم تاني. الشهر المرحّل مايترحّلش مرتين.
 """
 
 AR = {}

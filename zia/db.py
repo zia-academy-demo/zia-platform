@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 64
+SCHEMA_VERSION = 65
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -341,6 +341,8 @@ def init_schema(db):
         _migrate_53(db)
     if ver < 54:
         _migrate_54(db)
+    if ver < 65:
+        _migrate_65(db)
     if ver < 64:
         _migrate_64(db)
     if ver < 63:
@@ -1155,6 +1157,18 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_65(db):
+    """Schema 65: a month's payroll is approved by the owner before anything is posted to expenses, and each posted
+    row keeps its own lines (base, bonus, penalty) instead of one number with no explanation."""
+    db.execute("""CREATE TABLE IF NOT EXISTS payroll_approvals(
+        month TEXT PRIMARY KEY, approved_by INTEGER, approved_at TEXT, note TEXT)""")
+    cols = [r[1] for r in db.execute("PRAGMA table_info(payroll_posts)")]
+    for col in ("bonus", "penalty", "base"):
+        if col not in cols:
+            db.execute("ALTER TABLE payroll_posts ADD COLUMN %s INTEGER NOT NULL DEFAULT 0" % col)
     db.commit()
 
 

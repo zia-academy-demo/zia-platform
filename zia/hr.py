@@ -665,32 +665,63 @@ def register_hr(app, ns):
     @need()
     @guard
     def hr_payroll():
+        """The month's payroll, line by line: what the work earned, plus the bonuses he approved, minus the penalties
+        he approved, and the net. Nothing reaches the expenses until he approves the month himself."""
         db = get_db()
         month = month_arg()
         rows = staff_rows(db, month)
+        for r in rows:
+            adj = adjustments_month(db, r["id"], month)
+            r["adj"] = adj
+            r["net"] = max(0, r["pay"]["amount"] + adj["bonus"] - adj["penalty"])
+        approval = q("SELECT * FROM payroll_approvals WHERE month=?", (month,), one=True, db=db)
         if request.method == "POST":
-            if g.user["role"] not in ("owner", "admin", "accountant"):
-                abort(403)
-            made = 0
-            for r in rows:
-                amount = r["pay"]["amount"]
-                if amount <= 0 or q("SELECT 1 FROM payroll_posts WHERE month=? AND user_id=?", (month, r["id"]), one=True, db=db):
-                    continue
-                eid = ex("""INSERT INTO expenses(date,category,description,amount,method,receipt_no,vendor,note,recorded_by,year_id)
-                            VALUES(?,?,?,?,?,?,?,?,?,?)""",
-                         (S.today().isoformat(), MONTHLY_CATEGORY, tr("ar", "Payroll") + " · " + r["name"] + " · " + month,
-                          amount, "cash", "", r["name"], "%s %s" % (r["pay"]["kind"], month), g.user["id"],
-                          S.year_id(db)), db=db)
-                ex("""INSERT INTO payroll_posts(month,user_id,expense_id,amount,hours,sessions) VALUES(?,?,?,?,?,?)""",
-                   (month, r["id"], eid, amount, r["pay"]["hours"], r["pay"]["sessions"]), db=db)
-                made += 1
-            audit(g.user["id"], "payroll_posted", "%s %s" % (month, made), db=db)
-            commit()
-            flash_(tr(g.lang, "Payroll posted to the expenses."))
-            return redirect(url_for("hr_payroll", month=month))
+            act = request.form.get("action")
+            if act == "approve":
+                if g.user["role"] != "owner":
+                    abort(403)
+                ex("""INSERT INTO payroll_approvals(month,approved_by,approved_at,note) VALUES(?,?,datetime('now'),?)
+                      ON CONFLICT(month) DO UPDATE SET approved_by=excluded.approved_by, approved_at=excluded.approved_at,
+                      note=excluded.note""", (month, g.user["id"], clean(request.form.get("note"), 200)), db=db)
+                audit(g.user["id"], "payroll_approved", month, db=db)
+                commit()
+                flash_(tr(g.lang, "The month is approved. The accountant can post it now."))
+                return redirect(url_for("hr_payroll", month=month))
+            if act == "post":
+                if g.user["role"] not in ("owner", "accountant"):
+                    abort(403)
+                if not approval:
+                    flash_(tr(g.lang, "The month needs the owner's approval first."), "err")
+                    return redirect(url_for("hr_payroll", month=month))
+                made = 0
+                for r in rows:
+                    amount = r["net"]
+                    if amount <= 0 or q("SELECT 1 FROM payroll_posts WHERE month=? AND user_id=?",
+                                        (month, r["id"]), one=True, db=db):
+                        continue
+                    eid = ex("""INSERT INTO expenses(date,category,description,amount,method,receipt_no,vendor,note,recorded_by,year_id)
+                                VALUES(?,?,?,?,?,?,?,?,?,?)""",
+                             (S.today().isoformat(), MONTHLY_CATEGORY,
+                              tr("ar", "Payroll") + " · " + r["name"] + " · " + month,
+                              amount, "cash", "", r["name"], "%s %s" % (r["pay"]["kind"], month), g.user["id"],
+                              S.year_id(db)), db=db)
+                    ex("""INSERT INTO payroll_posts(month,user_id,expense_id,amount,hours,sessions,base,bonus,penalty)
+                          VALUES(?,?,?,?,?,?,?,?,?)""",
+                       (month, r["id"], eid, amount, r["pay"]["hours"], r["pay"]["sessions"],
+                        r["pay"]["amount"], r["adj"]["bonus"], r["adj"]["penalty"]), db=db)
+                    made += 1
+                audit(g.user["id"], "payroll_posted", "%s %s" % (month, made), db=db)
+                commit()
+                flash_(tr(g.lang, "Payroll posted to the expenses."))
+                return redirect(url_for("hr_payroll", month=month))
+            abort(400)
         posted = {r["user_id"]: r for r in q("SELECT * FROM payroll_posts WHERE month=?", (month,), db=db)}
-        total = sum(r["pay"]["amount"] for r in rows)
-        return render_template("hr/payroll.html", rows=rows, month=month, posted=posted, total=total)
+        total = sum(r["net"] for r in rows)
+        base_total = sum(r["pay"]["amount"] for r in rows)
+        return render_template("hr/payroll.html", rows=rows, month=month, posted=posted, total=total,
+                               base_total=base_total, approval=approval,
+                               bonus_total=sum(r["adj"]["bonus"] for r in rows),
+                               penalty_total=sum(r["adj"]["penalty"] for r in rows))
 
     @app.route("/hr/leaderboard")
     @need()
