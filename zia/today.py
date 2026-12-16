@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 
 from flask import abort, g, redirect, render_template, request, url_for
 
+from . import cadence as C
 from . import sales as SALES
 from . import services as S
 from .db import audit, q
@@ -126,6 +127,42 @@ def register_today(app, ns):
             abort(403)
         db = ns.get_db()
         if request.method == "POST":
+            if request.form.get("action") == "promote":
+                uid = ns.to_int(request.form.get("uid"))
+                u = q("SELECT * FROM users WHERE id=? AND role='student'", (uid,), one=True, db=db)
+                if u:
+                    lid = SALES.add_lead(db, u["name"], u["phone"] or "", "site", g.user["id"],
+                                         "عمل حساب وما حجزش", user_id=g.user["id"])
+                    ex_ = "UPDATE leads SET student_id=? WHERE id=?"
+                    db.execute(ex_, (uid, lid))
+                    db.commit()
+                    audit(g.user["id"], "lead_promoted_from_account", "%s %s" % (uid, lid), db=db)
+                    db.commit()
+                    ns.flash_(ns.tr(g.lang, "He is in the queue now."))
+                return redirect(url_for("admin_today"))
+            if request.form.get("action") == "contacted":
+                try:
+                    note = ns.clean(request.form.get("note"), 300)
+                    step_id = ns.to_int(request.form.get("step"))
+                    lead_id = ns.to_int(request.form.get("lead"))
+                    if step_id:
+                        lid = C.done(step_id, g.user["id"], note)
+                    elif lead_id:
+                        lid = C.contact(db, lead_id, g.user["id"], note)
+                    else:
+                        raise ValueError("Choose a person first.")
+                    audit(g.user["id"], "lead_contacted", str(lid), db=db)
+                    db.commit()
+                    ns.flash_(ns.tr(g.lang, "The contact is recorded with its date and your name."))
+                except ValueError as e:
+                    db.rollback()
+                    ns.flash_(ns.tr(g.lang, str(e)), "err")
+                return redirect(url_for("admin_today", day=request.form.get("day") or ""))
+            if request.form.get("action") == "skip":
+                C.skip(db, ns.to_int(request.form.get("step")), g.user["id"])
+                audit(g.user["id"], "lead_step_skipped", request.form.get("step") or "", db=db)
+                db.commit()
+                return redirect(url_for("admin_today", day=request.form.get("day") or ""))
             name = ns.clean(request.form.get("name"), 80)
             phone = ns.clean(request.form.get("phone"), 20)
             note = ns.clean(request.form.get("note"), 200)
@@ -140,7 +177,8 @@ def register_today(app, ns):
         day = (request.args.get("day") or "")[:10] or S.today().isoformat()
         rows = rows_for(db, day)
         return render_template("admin/today.html", rows=rows, day=day, today=S.today().isoformat(),
-                               source_name=source_name,
+                               groups=C.queue(db, S.today()), loose=C.accounts_without_booking(db, 30),
+                               step_state=C.state, source_name=source_name,
                                accounts=len([r for r in rows if r["kind"] == "account"]),
                                numbers=len([r for r in rows if r["kind"] == "number"]),
                                step_name=step_name)

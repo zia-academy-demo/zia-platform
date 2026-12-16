@@ -1391,6 +1391,11 @@ def register(app):
     @app.route("/admin")
     @need("admin")
     def admin_home():
+        from . import cadence as C
+        try:
+            C.daily(get_db())
+        except Exception:
+            pass
         one = lambda sql, a=(): q(sql, a, one=True)["c"]
         today = S.today().isoformat()
         tomorrow = (S.today() + timedelta(days=1)).isoformat()
@@ -1446,7 +1451,8 @@ def register(app):
                                ov=ov, kinds=OVERVIEW_KINDS, a=a, b=b, rng=request.args.get("range", "custom"),
                                visits=visits, offsite=offsite, last_bk=last_bk, bk_age_h=bk_age_h,
                                err_new=E.unseen(get_db()) if g.user["role"] in ("owner", "admin") else 0,
-                               hr=dict(team=hr_team, ending=hr_ending))
+                               hr=dict(team=hr_team, ending=hr_ending),
+                               leads_due=C.due_today(get_db()))
 
     OVERVIEW_KINDS = {
         # kind: (English label, Arabic label)

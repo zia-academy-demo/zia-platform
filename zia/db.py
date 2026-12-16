@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 67
+SCHEMA_VERSION = 68
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -341,6 +341,8 @@ def init_schema(db):
         _migrate_53(db)
     if ver < 54:
         _migrate_54(db)
+    if ver < 68:
+        _migrate_68(db)
     if ver < 67:
         _migrate_67(db)
     if ver < 66:
@@ -1161,6 +1163,26 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_68(db):
+    """Schema 68: the follow-up cadence of a lead. Every lead gets its whole schedule when it is created, so a due
+    step exists even on a day nobody opened the leads screen."""
+    db.execute("""CREATE TABLE IF NOT EXISTS lead_steps(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        lead_id INTEGER NOT NULL REFERENCES leads(id) ON DELETE CASCADE,
+        step_no INTEGER NOT NULL, due_on TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'due',
+        done_at TEXT, done_by INTEGER, note TEXT, escalated_at TEXT,
+        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        UNIQUE(lead_id, step_no))""")
+    db.execute("CREATE INDEX IF NOT EXISTS ix_lead_steps_due ON lead_steps(status, due_on)")
+    # every lead that already exists gets its schedule from the day it came in, so no open lead is left without one
+    from . import cadence as C
+    for lead in db.execute("""SELECT l.id, l.created_at FROM leads l
+                              WHERE NOT EXISTS (SELECT 1 FROM lead_steps s WHERE s.lead_id=l.id)""").fetchall():
+        C.plan(db, lead["id"], (lead["created_at"] or "")[:10] or None)
     db.commit()
 
 

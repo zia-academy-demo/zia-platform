@@ -11,6 +11,11 @@
 <b style="color:#8a1c14">{{ _('The copy outside the hosting account needs attention') }}</b><span class="grow"></span>
 <a class="btn small" href="{{ url_for('admin_export') }}">{{ _('Open the backup page') }}</a></div>
 <p class="small" style="margin:6px 0 0">{% if offsite.known and offsite.ok %}{{ _('The last copy is older than %s hours.')|format(30) }}{% elif offsite.known %}{{ _('The last copy failed:') }} {{ offsite.error or '—' }}{% else %}{{ _('No copy has left the hosting account yet.') }}{% endif %}</p></div>{% endif %}
+{% if leads_due is defined and leads_due %}<div class="card" style="border-color:#8a1c14"><div class="row gap wrap" style="align-items:center">
+<h3 style="margin:0">{{ _('Customers who did not book') }}</h3><span class="grow"></span>
+<a class="btn small" href="{{ url_for('admin_today') }}">{{ _('Who to call today') }}</a></div>
+<p class="small" style="margin:8px 0 0">{{ _('%s people asked and did not book, and today is their day.')|format(leads_due|length|arn) if leads_due|length != 1 else _('One customer asked and did not book, and today is his day.') }} {{ _('Nobody is contacted automatically; a person makes the call and writes what he said.') }}</p>
+{% for r in leads_due[:5] %}<div class="row"><span>{{ r.name }}</span><span class="grow"></span><span class="muted small">{{ r.due_on|d }}</span></div>{% endfor %}</div>{% endif %}
 {% if hr is defined %}<div class="card"><div class="row gap wrap" style="align-items:center">
 <h3 style="margin:0">{{ _('The HR section') }}</h3><span class="grow"></span>
 <a class="btn small" href="{{ url_for('hr_attendance') }}">{{ _('Team attendance') }}</a>

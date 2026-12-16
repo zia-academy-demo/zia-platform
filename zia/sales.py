@@ -33,6 +33,9 @@ def add_lead(db, name, phone, source, owner_id, note="", user_id=None):
              (name.strip()[:80], (phone or "").strip()[:20], (source or "").strip()[:40], owner_id or None,
               (note or "")[:400], S.today().isoformat()), db=db)
     ex("INSERT INTO lead_events(lead_id,stage,note,by_user) VALUES(?,?,?,?)", (lid, "lead", (note or "")[:200], user_id), db=db)
+    # the cadence is written with the lead, so a due follow-up exists from the first day
+    from . import cadence as C
+    C.plan(db, lid)
     return lid
 
 

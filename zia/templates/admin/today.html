@@ -1,11 +1,30 @@
 {% extends 'base.html' %}{% block body %}
-<div class="page-h"><div><h1>{{ _('Who came in today') }}</h1>
-<div class="muted small">{{ _('Everyone who created an account or left a number today, and where each one stopped. Live from the site\'s own records, so a new arrival is here on the next look.') }}</div></div>
+<div class="page-h"><div><h1>{{ _('Customers who did not book') }}</h1>
+<div class="muted small">{{ _('People who came in and did not book, grouped by how long it has been, so the screen answers one question: who do I call today. Nothing is sent to anyone from here: a person makes the call and writes what was said.') }}</div></div>
 <form method="get" class="row gap"><label>{{ _('The day') }}<input type="date" name="day" value="{{ day }}" data-dt-show="d" onchange="this.form.submit()"></label>
 {% if day != today %}<a class="btn small" href="{{ url_for('admin_today') }}">{{ _('Today') }}</a>{% endif %}</form></div>
 <div class="stats mini"><div class="stat"><span>{{ _('Created an account') }}</span><b>{{ accounts|arn }}</b></div>
 <div class="stat"><span>{{ _('Left a number') }}</span><b>{{ numbers|arn }}</b></div>
 <div class="stat"><span>{{ _('Everyone today') }}</span><b>{{ rows|length|arn }}</b></div></div>
+{% for label, people in groups %}<div class="card{% if loop.first %} " style="border-color:#8a1c14{% endif %}">
+<div class="row gap wrap" style="align-items:center"><h3 style="margin:0{% if loop.first %};color:#8a1c14{% endif %}">{{ _(label) }}</h3>
+<span class="badge">{{ people|length|arn }}</span></div>
+<div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Person') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Came in') }}</th><th>{{ _('Days since') }}</th><th>{{ _('Stage') }}</th><th>{{ _('The contact') }}</th></tr></thead><tbody>
+{% for r in people %}<tr>
+<td><a href="{{ url_for('sales_lead', lid=r.id) }}">{{ r.name }}</a><div class="muted small">{{ _(r.reason) }}</div>{% if r.note %}<div class="muted small">{{ r.note }}</div>{% endif %}</td>
+<td class="en" dir="ltr" style="white-space:nowrap">{{ r.phone or '—' }}</td>
+<td class="en small">{{ r.created_at[:10]|d }}</td>
+<td>{{ r.days|arn }}</td>
+<td class="small">{% if r.due_now %}<span class="badge" style="background:#8a1c14">{{ _('Due') }}</span>{% else %}<span class="muted">{{ _(r.stage|capitalize) }}</span>{% endif %}</td>
+<td style="min-width:240px"><form method="post" style="display:flex;flex-direction:column;gap:5px">{{ m.csrf_in() }}<input type="hidden" name="action" value="contacted"><input type="hidden" name="lead" value="{{ r.id }}"><input type="hidden" name="day" value="{{ day }}">
+<input name="note" maxlength="300" placeholder="{{ _('What he said') }}" style="width:100%">
+<button class="btn small primary" style="white-space:nowrap;align-self:flex-start">{{ _('Record') }}</button></form></td></tr>
+{% endfor %}</tbody></table></div></div>{% endfor %}
+{% if loose %}<div class="card"><h3>{{ _('Made an account and never booked') }}</h3>
+<p class="muted small">{{ _('They are not in the queue yet because nobody logged them as a lead. One press puts a person in it with his own follow-up schedule.') }}</p>
+{% for u in loose %}<div class="li row"><span>{{ u.name }}{% if u.phone %} · <span class="en" dir="ltr">{{ u.phone }}</span>{% endif %}</span><span class="grow"></span>
+<span class="muted small">{{ u.created_at[:10]|d }}</span>
+<form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="promote"><input type="hidden" name="uid" value="{{ u.id }}"><button class="btn small primary">{{ _('Put him in the queue') }}</button></form></div>{% endfor %}</div>{% endif %}
 <div class="card"><h3>{{ _('Log a lead') }}</h3>
 <form method="post" class="stack">{{ m.csrf_in() }}
 <div class="grid2"><label>{{ _('Name') }}<input name="name" maxlength="80"></label><label>{{ _('Phone') }}<input name="phone" dir="ltr" maxlength="20"></label></div>

@@ -1,4 +1,10 @@
 {% extends 'base.html' %}{% block body %}
+{% if leads_due is defined and leads_due %}<div class="card" style="border-color:#8a1c14"><div class="row gap wrap" style="align-items:center">
+<h3 style="margin:0">{{ _('Customers who did not book') }}</h3><span class="grow"></span>
+<a class="btn small" href="{{ url_for('admin_today') }}">{{ _('Who to call today') }}</a></div>
+<p class="small" style="margin:8px 0 0">{{ _('%s people asked and did not book, and today is their day.')|format(leads_due|length|arn) if leads_due|length != 1 else _('One customer asked and did not book, and today is his day.') }} {{ _('Nobody is contacted automatically; a person makes the call and writes what he said.') }}</p>
+{% for r in leads_due[:5] %}<div class="row"><span>{{ r.name }}</span><span class="grow"></span><span class="muted small">{{ r.due_on|d }}</span></div>{% endfor %}</div>{% endif %}
+
 <div class="page-h"><div><h1>{{ _('Operations dashboard') }}</h1><div class="muted">{{ today|d }}</div></div>
 <a class="btn" href="{{ url_for('ops_home') }}">{{ _('Operations') }}</a></div>
 <div class="stats">

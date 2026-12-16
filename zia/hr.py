@@ -788,8 +788,13 @@ def register_hr(app, ns):
         """The operations landing page: the running groups, today's lectures, the students who joined this week,
         and the lectures whose attendance has not been recorded yet. No money on this page."""
         from datetime import timedelta
+        from . import cadence as C
         db = get_db()
         today = S.today()
+        try:
+            C.daily(db, today)
+        except Exception:
+            pass
         groups = q("""SELECT g.id, g.name, g.status, g.capacity, l.number lnum, t.name tname,
                              (SELECT COUNT(*) FROM enrollments e WHERE e.group_id=g.id AND e.status='active') n
                       FROM groups g LEFT JOIN users t ON t.id=g.teacher_id LEFT JOIN levels l ON l.id=g.level_id
@@ -808,7 +813,8 @@ def register_hr(app, ns):
                          AND s.date<=? AND NOT EXISTS (SELECT 1 FROM attendance a WHERE a.session_id=s.id)
                        ORDER BY s.date DESC, s.start_time LIMIT 20""", (today.isoformat(),), db=db)
         return render_template("hr/ops_dash.html", running=running, forming=len(groups) - running, today=today,
-                               today_sessions=today_sessions, new_students=new_students, missing=missing, since=since)
+                               today_sessions=today_sessions, new_students=new_students, missing=missing, since=since,
+                               leads_due=C.due_today(db, today))
 
     @app.route("/hr/payroll", methods=["GET", "POST"])
     @need()

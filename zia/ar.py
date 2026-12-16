@@ -2535,6 +2535,57 @@ Logged by the office ||| متسجل من المكتب
 From the site ||| من الموقع
 A phone call ||| مكالمة تليفون
 Came in person ||| جه بنفسه
+Follow-ups due now ||| متابعات مستحقة دلوقتي
+The cadence of every lead that is still open: three days, three days, a week, a week, then weekly to a month, then monthly. A step stays here until someone records the contact. ||| كادنس كل ليد لسه مفتوح: تلات أيام، تلات أيام، أسبوع، أسبوع، وبعدها أسبوعي لحد شهر، وبعدها شهري. الخطوة بتفضل هنا لحد ما حد يسجل الاتصال.
+Due on ||| مستحقة يوم
+State ||| الحالة
+The contact ||| الاتصال
+Overdue ||| متأخرة
+Due today ||| مستحقة النهاردة
+What he said ||| قال إيه
+Record the contact ||| سجّل الاتصال
+Skip ||| تخطي
+The contact is recorded with its date and your name. ||| الاتصال اتسجل بتاريخه وباسمك.
+The customers ||| العملاء
+People who came in and did not book, grouped by how long it has been, so the screen answers one question: who do I call today. Nothing is sent to anyone from here: a person makes the call and writes what was said. ||| ناس دخلوا وما حجزوش، متجمعين على حسب بقالهم قد إيه، فالشاشة بتجاوب على سؤال واحد: أكلم مين النهاردة. مفيش أي حاجة بتتبعت لحد من هنا: واحد بيكلم ويكتب اللي اتقال.
+Came in today ||| دخلوا النهاردة
+Came in yesterday ||| دخلوا إمبارح
+3 days ||| 3 أيام
+3 more days ||| 3 أيام كمان
+A week ||| أسبوع
+Another week ||| أسبوع كمان
+A month ||| شهر
+More than a month ||| أكتر من شهر
+Came in ||| دخل
+Days since ||| بقاله كام يوم
+Stage ||| المرحلة
+Due ||| مستحق
+Made an account and never booked ||| عملوا حساب وما حجزوش
+They are not in the queue yet because nobody logged them as a lead. One press puts a person in it with his own follow-up schedule. ||| دول لسه مش في الطابور لأن محدش سجلهم كليد. دوسة واحدة بتحط الشخص فيه بجدول متابعته.
+Put him in the queue ||| حطه في الطابور
+He is in the queue now. ||| بقى في الطابور دلوقتي.
+Lead ||| ليد
+Visitor ||| زائر
+Record ||| سجّل
+Customers who did not book ||| العملاء اللي ما حجزوش
+Asked today ||| سألوا النهاردة
+Asked yesterday ||| سألوا امبارح
+Asked 3 days ago ||| سألوا من 3 أيام
+Asked a week ago ||| سألوا من أسبوع
+Asked two weeks ago ||| سألوا من أسبوعين
+Asked three weeks ago ||| سألوا من 3 أسابيع
+Asked 30 days ago ||| سألوا من 30 يوم
+Asked today and did not book ||| سأل النهاردة وما حجزش
+Asked yesterday and did not book ||| سأل امبارح وما حجزش
+Asked 3 days ago and did not book ||| سأل من 3 أيام وما حجزش
+Asked a week ago and did not book ||| سأل من أسبوع وما حجزش
+Asked two weeks ago and did not book ||| سأل من أسبوعين وما حجزش
+Asked three weeks ago and did not book ||| سأل من 3 أسابيع وما حجزش
+Asked 30 days ago and did not book ||| سأل من 30 يوم وما حجزش
+Who to call today ||| مين يتكلم النهاردة
+%s people asked and did not book, and today is their day. ||| %s عميل سألوا وما حجزوش، والنهاردة ميعادهم.
+Nobody is contacted automatically; a person makes the call and writes what he said. ||| مفيش أي حد بيتكلم معاهم أوتوماتيك؛ واحد بيكلم ويكتب قال إيه.
+One customer asked and did not book, and today is his day. ||| فيه عميل واحد سأل وما حجزش، والنهاردة ميعاده.
 """
 
 AR = {}
