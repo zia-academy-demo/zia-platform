@@ -960,16 +960,21 @@ def register(app):
 
     @app.route("/articles")
     def articles():
-        return render_template("public/articles.html", articles=ARTICLES, AM=AM,
-                               jsonld=seo.article_list_jsonld(g.lang, ARTICLES))
+        published = [a for a in ARTICLES if not a.get("draft")]
+        return render_template("public/articles.html", articles=published, AM=AM,
+                               jsonld=seo.article_list_jsonld(g.lang, published))
 
     @app.route("/articles/<slug>")
     def article(slug):
         for a in ARTICLES:
             if a["slug"] == slug:
+                if a.get("draft"):
+                    # a draft is reachable by its link for a preview and stays out of every index
+                    g.force_noindex = True
                 g.page_meta = seo.article_meta(a, g.lang)
+                published = [x for x in ARTICLES if not x.get("draft")]
                 return render_template("public/article.html", a=a, AM=AM,
-                                       related=AM.related(slug, ARTICLES), jsonld=seo.article_jsonld(a, g.lang))
+                                       related=AM.related(slug, published), jsonld=seo.article_jsonld(a, g.lang))
         abort(404)
 
     @app.route("/stories")
@@ -1023,7 +1028,7 @@ def register(app):
 
     @app.route("/sitemap.xml")
     def sitemap_xml():
-        extra = ["/articles"] + ["/articles/" + a["slug"] for a in ARTICLES]
+        extra = ["/articles"] + ["/articles/" + a["slug"] for a in ARTICLES if not a.get("draft")]
         return Response(seo.sitemap_xml(extra), mimetype="application/xml")
 
     def find_login(ident):

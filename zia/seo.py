@@ -325,7 +325,7 @@ def article_jsonld(a, lang):
     t = a[lang]
     url = article_url(a, lang)
     org = {"@id": site() + "/#organization"}
-    return _script({"@context": "https://schema.org", "@graph": [
+    graph = [
         {"@type": "Article", "@id": url + "#article", "headline": t["title"],
          "description": _clean(t["excerpt"], 200), "inLanguage": lang,
          "mainEntityOfPage": {"@type": "WebPage", "@id": url},
@@ -338,7 +338,14 @@ def article_jsonld(a, lang):
             {"@type": "ListItem", "position": 2, "name": "Articles" if lang == "en" else "مقالات",
              "item": site() + "/articles"},
             {"@type": "ListItem", "position": 3, "name": t["title"], "item": url}]},
-    ]})
+    ]
+    if t.get("faq"):
+        # the questions the article answers, in the shape an answer engine reads
+        graph.append({"@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang,
+                      "mainEntity": [{"@type": "Question", "name": q,
+                                      "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                                     for q, ans in t["faq"]]})
+    return _script({"@context": "https://schema.org", "@graph": graph})
 
 
 def article_list_jsonld(lang, articles):

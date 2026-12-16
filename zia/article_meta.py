@@ -6,6 +6,7 @@ paragraph that follows them.
 """
 
 CATEGORIES = {
+    "local": ("In Mansoura", "في المنصورة"),
     "parents": ("For parents", "للأهل"),
     "work": ("Work", "العمل"),
     "exams": ("Exams", "الامتحانات"),
@@ -28,6 +29,9 @@ COVER = {
 }
 
 CATEGORY = {
+    "english-course-mansoura": "local",
+    "english-course-online-egypt": "skills",
+    "english-course-kids-first-level": "parents",
     "learn-english-as-an-adult": "skills",
     "raise-a-child-who-loves-english": "parents",
     "job-interview-questions": "work",
@@ -41,6 +45,18 @@ CATEGORY = {
 }
 
 SECTIONS = {
+    "english-course-mansoura": {
+        "ar": {0: "الإجابة المختصرة", 3: "المحاضرة هي اللي تحكم", 5: "بعد كل محاضرة", 8: "اسأل عن الشهادة"},
+        "en": {0: "The short answer", 3: "The lecture is what tells you", 5: "After every lecture", 8: "Ask about the certificate"},
+    },
+    "english-course-online-egypt": {
+        "ar": {0: "الإجابة المختصرة", 2: "تلات أنواع من الكورسات الأونلاين", 6: "القياس: امتحان كل مستوى", 8: "الشهادة"},
+        "en": {0: "The short answer", 2: "Three kinds of online course", 6: "Measurement: a test every level", 8: "The certificate"},
+    },
+    "english-course-kids-first-level": {
+        "ar": {0: "الإجابة المختصرة", 2: "أول مستوى بيمشي إزاي", 7: "الأهل بيعرفوا إيه؟", 9: "قبل ما تحجز"},
+        "en": {0: "The short answer", 2: "How the first level runs", 7: "What parents get", 9: "Before you book"},
+    },
     "learn-english-as-an-adult": {
         "ar": {0: "السن ليس العقبة", 4: "استمع إلى ما تفهمه", 8: "سجّل صوتك واستمع إليه"},
         "en": {0: "Your age is not the obstacle", 4: "Listen to what you understand", 8: "Record yourself and listen back"},

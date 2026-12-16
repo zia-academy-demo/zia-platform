@@ -335,6 +335,7 @@ section[id]{scroll-margin-top:84px}
 .cat-work{background:linear-gradient(120deg,#4d0b23,#7e1337)}
 .cat-exams{background:linear-gradient(120deg,#8a5a00,#c08b00)}
 .cat-skills{background:linear-gradient(120deg,#5b2140,#8a3a63)}
+.cat-local{background:linear-gradient(120deg,#2f5d3a,#4f8a5e)}
 .acover{position:relative}
 .acover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 12%,#ffffff2b,transparent 58%);pointer-events:none}
 .art>.back{display:block}
@@ -829,3 +830,9 @@ details.acc-num>summary b{font-size:17px}}
 .resultbox{display:flex;flex-direction:column;gap:4px;align-items:flex-start;background:var(--soft);border:1px solid var(--pk);border-radius:16px;padding:20px 22px;margin:14px 0 18px;max-width:420px}
 .resultbox .rlab{color:var(--mu);font-size:13px;font-weight:700}
 .resultbox .rlvl{font-size:30px;color:var(--p);line-height:1.2}
+/* the numbers table at the foot of an article: the same shape the course pages use */
+.afacts{width:100%;max-width:760px;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:26px 0 8px}
+.afacts th{text-align:start;font-weight:700;color:var(--mu);font-size:13.5px;padding:11px 16px;border-bottom:1px solid #f6ecf1;background:#fdf9fb;width:45%}
+.afacts td{padding:11px 16px;border-bottom:1px solid #f6ecf1;color:var(--tx);font-size:14.5px;font-weight:600}
+.afacts tr:last-child th,.afacts tr:last-child td{border-bottom:0}
+.afaq{margin:26px 0 0;max-width:920px}
