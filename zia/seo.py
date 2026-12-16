@@ -94,7 +94,7 @@ LANGS = ("ar", "en")
 # check, the language switch) is private: those responses carry X-Robots-Tag: noindex and are
 # disallowed in robots.txt.
 INDEXABLE = ("index", "register_student", "login", "articles", "article", "course_index", "course_page",
-             "why_page", "faq_page", "reviews_page", "robots_txt", "sitemap_xml")
+             "why_page", "faq_page", "reviews_page", "quick_test", "robots_txt", "sitemap_xml")
 
 PUBLISHED = "2026-12-07"          # the day the articles section went live
 
@@ -138,6 +138,14 @@ PAGES = {
         "en": ("Why Zia — how we teach English | Zia Academy",
                "Our vision and mission, why we teach English this way, and how a learner moves step by step from the "
                "first level up to C1."),
+    },
+    "quick_test": {
+        "ar": ("اختبار تحديد المستوى المجاني — اعرف مستواك التقريبي | Zia Academy",
+               "اختبار قصير من 12 سؤال في خمس دقايق. التسجيل مجاني وباخد دقيقة، وبعدها تبدأ الاختبار فورًا وتشوف "
+               "مستواك التقريبي، والنتيجة بتتحفظ في حسابك وبنكلمك عليها."),
+        "en": ("Free placement test — find your approximate level | Zia Academy",
+               "Twelve questions in five minutes. Registration is free and takes a minute, then the test opens "
+               "straight away, your result stays in your account and we call you about it."),
     },
     "reviews_page": {
         "ar": ("تقييمات طلبة Zia — 4.9 من 5 على جوجل | Zia Academy",
@@ -251,7 +259,7 @@ def robots_txt():
 def sitemap_paths():
     """Public pages worth listing. The articles section adds its pages here when it goes live."""
     from . import courses as C
-    return ("/", "/register", "/courses", "/why", "/faq", "/reviews") + C.paths()
+    return ("/", "/register", "/courses", "/why", "/faq", "/reviews", "/test") + C.paths()
 
 
 def sitemap_xml(extra_paths=()):

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}{% block body %}{{ self.guest() }}{% endblock %}
+{% block guest %}
+{% if stage == 'result' %}
+<section class="sec white"><div class="wrap">
+<p class="muted small"><a href="{{ url_for('index') }}">Zia Academy</a> · {{ _('The free placement test') }}</p>
+<h1>{{ _('Your approximate level') }}</h1>
+<div class="resultbox">
+  <b class="rlvl en" dir="ltr">{{ result.level.name }}</b>
+  {% if result.level.cefr %}<span class="muted">{{ result.level.cefr }}</span>{% endif %}
+  <span class="muted small">{{ _('You answered %s of %s correctly.')|format(result.right|arn, result.total|arn) }}</span>
+</div>
+<p class="lead2">{{ _('Saved in your account, so the academy sees it with your name and number and calls you about it.') }}</p>
+<h2>{{ _('What next') }}</h2>
+<p class="muted">{{ _('In this order, if you want to go all the way to a group.') }}</p>
+<div class="nextsteps">
+  <a class="nstep main" href="{{ url_for('student_meeting') }}"><b>{{ _('Book a one-to-one meeting') }}</b><span>{{ _('You sit with an instructor and settle the oral part of your level.') }}</span></a>
+  <a class="nstep" href="{{ url_for('placement') }}"><b>{{ _('The full placement test at the branch') }}</b><span>{{ _('The written and oral test that decides your group for good.') }}</span></a>
+  <a class="nstep" href="{{ url_for('student_trial') }}"><b>{{ _('Attend a free trial lecture') }}</b><span>{{ _('Sit in a real lecture before you pay anything.') }}</span></a>
+  <a class="nstep" href="{{ url_for('stories') }}"><b>{{ _('A free development plan') }}</b><span>{{ _('A plan for your level and your goal, at your own pace.') }}</span></a>
+</div>
+<p class="muted small">{{ _('This is an approximate level from a short test. The level is confirmed by the free placement test at the branch, and that is the one that decides your group. No certificate is issued from this test.') }}</p>
+<p style="margin-top:14px"><a class="muted" href="{{ url_for('quick_test') }}">← {{ _('Take the test again') }}</a></p>
+</div></section>
+{% elif stage == 'test' %}
+<section class="sec white"><div class="wrap">
+<p class="muted small"><a href="{{ url_for('index') }}">Zia Academy</a> · {{ _('The free placement test') }}</p>
+<h1>{{ _('Twelve questions, one right answer each') }}</h1>
+<p class="lead2">{{ _('You are in as %s, and your number is saved in your account:')|format(me.name) }} <span class="en" dir="ltr">{{ me.phone }}</span></p>
+{% if error %}<div class="flash err" role="alert">{{ error }}</div>{% endif %}
+<form method="post" class="tform">{{ m.csrf_in() }}
+<ol class="qlist">
+{% for x in qs %}<li><p class="qtext" dir="ltr">{{ x.text }}</p>
+<div class="qopts" dir="ltr">{% for o in x.options %}<label class="qopt"><input type="radio" name="q{{ x.id }}" value="{{ loop.index0 }}"><span dir="ltr">{{ o }}</span></label>{% endfor %}</div></li>{% endfor %}
+</ol>
+<button class="btn primary lg">{{ _('Show my approximate level') }}</button>
+<p class="muted small">{{ _('Your answers stay in your account with the result, so the academy can call you about it.') }}</p>
+</form>
+</div></section>
+{% else %}
+<section class="sec white"><div class="wrap">
+<p class="muted small"><a href="{{ url_for('index') }}">Zia Academy</a> · {{ _('The free placement test') }}</p>
+<h1>{{ _('A free placement test in five minutes') }}</h1>
+<p class="lead2">{{ _('Twelve questions and five minutes. Registration comes first, it is free and it takes a minute, then the test opens for you straight away and your result stays in your account.') }}</p>
+<div class="freebar"><b>{{ _('Registration is free: no money and no card.') }}</b></div>
+<ul class="reassure">
+  <li>{{ _('Your mobile number is your account: you sign in with it, and there is no email at all.') }}</li>
+  <li>{{ _('The result is an approximate level. The test at the branch is the one that confirms it.') }}</li>
+  <li>{{ _('Nothing about you is shown publicly. Your name, number and result are what the academy uses to call you.') }}</li>
+</ul>
+<div class="cta cta2">
+  <a class="btn primary lg" href="{{ url_for('register_student', next=url_for('quick_test')) }}">{{ _('Register free and start the test') }}</a>
+  <a class="btn gold" href="{{ url_for('login', next=url_for('quick_test')) }}">{{ _('Already have an account? Sign in and start') }}</a>
+</div>
+<p class="muted small" style="margin-top:16px">{{ _('The test has twelve multiple-choice questions from the academy question bank, and it does not issue a certificate.') }}</p>
+</div></section>
+{% endif %}
+{% endblock %}

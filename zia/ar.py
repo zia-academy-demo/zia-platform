@@ -105,7 +105,7 @@ Every record now carries the account that made it, so the log below is the recor
 One clear roadmap ||| طريق واضح قدامك
 1 Al-Mostasharin St., behind McDonald's, Al-Zafaran, University District, Mansoura, Dakahlia ||| 1 شارع المستشارين - خلف مطعم ماكدونالدز - الزعفران - حى الجامعة - المنصورة - الدقهلية
 Open the Zia Academy address on Google Maps ||| افتح عنوان أكاديمية زيا على خرائط جوجل
-Our Courses ||| كورساتنا
+Our Courses ||| دوراتنا
 Why ZIA ||| ليه زيا
 FAQ ||| الأسئلة الشائعة
 Close menu ||| قفل القائمة
@@ -2622,6 +2622,46 @@ Leave it empty until the move. When it is set, any old address not in the list g
 The map ||| الخريطة
 Visits ||| زيارات
 Nothing mapped yet. ||| مفيش حاجة متحولة لحد دلوقتي.
+The free placement test ||| اختبار تحديد المستوى المجاني
+Your approximate level ||| مستواك التقريبي
+Approximate level ||| المستوى التقريبي
+You answered %s of %s correctly. ||| جاوبت %s صح من %s.
+This is an approximate level from a short test. The level is confirmed by the free placement test at the branch, and that is the one that decides your group. ||| ده مستوى تقريبي من اختبار قصير. المستوى بيتأكد باختبار تحديد المستوى المجاني في الفرع، وهو اللي بيحدد مجموعتك.
+No certificate is issued from this test. ||| الاختبار ده مش بيطلع شهادة.
+Hello Zia Academy, I took the online test and I want to book the placement test at the branch. ||| أهلاً Zia Academy، عملت الاختبار الأونلاين وعايز أحجز اختبار تحديد المستوى في الفرع.
+Book the free test at the branch ||| احجز اختبار الفرع المجاني
+Take the test again ||| اعمل الاختبار تاني
+A free placement test, in five minutes ||| اختبار تحديد مستوى مجاني في خمس دقايق
+Twelve questions, no account and no payment. At the end you get your approximate level, and we call you to arrange the free test at the branch that confirms it. ||| اتناشر سؤال، من غير حساب ومن غير فلوس. في الآخر بتشوف مستواك التقريبي، وبنكلمك نرتب اختبار الفرع المجاني اللي بيأكده.
+Your phone ||| رقم الموبايل
+Show my approximate level ||| اعرف مستواي التقريبي
+We use your name and phone only to call you about the result. Nothing is sent to anyone else. ||| بنستخدم اسمك ورقمك عشان نكلمك على النتيجة بس. مش بيتبعتوا لحد تاني.
+A free placement test in five minutes ||| اختبار تحديد المستوى المجاني في خمس دقايق
+Twelve questions and five minutes. Registration comes first, it is free and it takes a minute, then the test opens for you straight away and your result stays in your account. ||| ١٢ سؤال في خمس دقايق. التسجيل الأول، مجاني وباخد دقيقة، وبعدها الاختبار يفتح لك على طول ونتيجتك تفضل محفوظة في حسابك.
+Registration is free: no money and no card. ||| التسجيل مجاني: مفيش فلوس ومفيش كارت.
+A minute, and then the placement test opens for you. ||| دقيقة، وبعدها اختبار تحديد المستوى يفتح لك.
+Your mobile number is your account: you sign in with it, and there is no email at all. ||| رقم موبايلك هو حسابك: بتدخل بيه، ومفيش إيميل خالص.
+The result is an approximate level. The test at the branch is the one that confirms it. ||| النتيجة مستوى تقريبي، واختبار الفرع هو اللي بيأكده.
+Nothing about you is shown publicly. Your name, number and result are what the academy uses to call you. ||| مفيش حاجة عنك بتظهر للناس. اسمك ورقمك ونتيجتك هي اللي الأكاديمية بتستخدمها عشان تكلمك.
+Register free and start the test ||| سجّل مجانًا وابدأ الاختبار
+Already have an account? Sign in and start ||| عندك حساب؟ ادخل وابدأ
+The test has twelve multiple-choice questions from the academy question bank, and it does not issue a certificate. ||| الاختبار ١٢ سؤال اختيار من متعدد من بنك أسئلة الأكاديمية، ومش بيصدر شهادة.
+The test is twelve questions in five minutes, and your result stays in your account. ||| الاختبار ١٢ سؤال في خمس دقايق، ونتيجتك تفضل محفوظة في حسابك.
+Twelve questions, one right answer each ||| ١٢ سؤال، لكل سؤال إجابة واحدة صح
+You are in as %s, and your number is saved in your account: ||| داخل باسم %s، ورقمك محفوظ في حسابك:
+Your answers stay in your account with the result, so the academy can call you about it. ||| إجاباتك بتتحفظ مع النتيجة في حسابك، عشان الأكاديمية تكلمك عليها.
+You tried the test more than once in a short time. Try again in a little while. ||| جرّبت الاختبار أكتر من مرة في وقت قصير. جرّب تاني بعد شوية.
+Saved in your account, so the academy sees it with your name and number and calls you about it. ||| اتحفظت في حسابك، فالأكاديمية شايفاها مع اسمك ورقمك وهتكلمك عليها.
+What next ||| الخطوة اللي بعدها
+In this order, if you want to go all the way to a group. ||| بالترتيب ده، لو عايز توصل لمجموعة.
+Book a one-to-one meeting ||| احجز اجتماع فردي
+You sit with an instructor and settle the oral part of your level. ||| تقعد مع مدرس، وبنحدد الجزء الشفهي من مستواك.
+The full placement test at the branch ||| اختبار تحديد المستوى الكامل في الفرع
+The written and oral test that decides your group for good. ||| الاختبار المكتوب والشفهي اللي بيحدد مجموعتك نهائي.
+Attend a free trial lecture ||| احضر محاضرة تجريبية مجانية
+Sit in a real lecture before you pay anything. ||| تحضر محاضرة حقيقية قبل ما تدفع أي حاجة.
+A free development plan ||| خطة تطوير مجانية
+A plan for your level and your goal, at your own pace. ||| خطة على مستوى مستواك وهدفك، وبالسرعة اللي تناسبك.
 """
 
 AR = {}
@@ -2629,6 +2669,3 @@ for _line in _RAW.split("\n"):
     if " ||| " in _line:
         _k, _v = _line.split(" ||| ", 1)
         AR[_k] = _v
-
-
-

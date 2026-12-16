@@ -543,7 +543,7 @@ def register(app):
     def asset_v(name):
         """The version stamp on a static file, taken from the file itself.
 
-        Static files are cached for a year, so their address has to change whenever the file changes. A hand-written
+        Static files are cached for a year, so the address has to change whenever the file changes. A hand-written
         stamp is exactly what broke the courses panel: the stylesheet was replaced and every browser that had already
         downloaded it kept the old copy for a year. This reads the file's own size and modification time, so the
         address changes the moment the file does and nobody has to remember to bump anything.
@@ -804,6 +804,44 @@ def register(app):
         used to sit in the middle of the home page."""
         g.page_meta = seo.meta("why_page", g.get("lang", "ar"))
         return render_template("public/why.html")
+
+    @app.route("/test", methods=["GET", "POST"])
+    def quick_test():
+        """The free test, behind an account.
+
+        Registration comes first, and the reason is in his words: so the person's name, number and result sit in one
+        place the academy can act on. The result becomes a lead in the queue with the level in its note, the same
+        result is written on the student's own file, and the academy calls him about it. A visitor who lands here
+        without an account reads what the test is and gets two doors, register or sign in; he cannot take it.
+        """
+        from . import quicktest as QT
+        db = get_db()
+        lang = g.get("lang", "ar")
+        g.page_meta = seo.meta("quick_test", lang)
+        student = g.user if (g.user and g.user["role"] == "student") else None
+        if request.method == "POST" and student:
+            form = {k: v for k, v in request.form.items()}
+            qs = QT.questions(db)
+            if not throttle("quicktest:%s" % student["id"], 6, 3600):
+                return render_template("public/test.html", stage="test", qs=qs, me=student,
+                                       error=tr(lang, "You tried the test more than once in a short time. Try again in a little while.")), 429
+            answers = {k[1:]: v for k, v in form.items() if k.startswith("q") and k[1:].isdigit()}
+            right = QT.score(db, answers, qs)
+            level = QT.estimate(db, right)
+            QT.save_lead(db, student["name"], student["phone"] or "", level, right, student_id=student["id"])
+            QT.note_on_file(db, student["id"], level, right)
+            S.notify_staff(db, "quick_test", "%s finished the online placement test: %s.",
+                           args=(student["name"], level["name"] if level else "—"),
+                           link="/admin/today", dedupe="qt-u%s" % student["id"], admins_first=True)
+            audit(student["id"], "quick_test", "%s/%s" % (right, QT.COUNT), db=db)
+            db.commit()
+            session["qt_result"] = dict(level=level, right=right, total=QT.COUNT)
+            return redirect(url_for("quick_test", done=1))
+        if student:
+            if request.args.get("done") and session.get("qt_result"):
+                return render_template("public/test.html", stage="result", result=session["qt_result"], me=student)
+            return render_template("public/test.html", stage="test", qs=QT.questions(db), me=student)
+        return render_template("public/test.html", stage="intro")
 
     @app.route("/reviews")
     def reviews_page():
@@ -1107,7 +1145,9 @@ def register(app):
             return redirect(url_for("setup"))
         if request.method == "POST":
             f = request.form
-            name, phone, email = clean(f.get("name"), 80), S.norm_phone(f.get("phone")), clean(f.get("email"), 120).lower()
+            # the account is the mobile number: no email is asked for and none is stored, for anyone who registers
+            # himself. Staff accounts created by an owner still carry an email and can sign in with it.
+            name, phone, email = clean(f.get("name"), 80), S.norm_phone(f.get("phone")), None
             pw = f.get("password", "")
             ct, mode = f.get("course_type", "general"), f.get("mode", "online")
             err = None
@@ -1117,8 +1157,6 @@ def register(app):
                 err = "Enter an Egyptian mobile number, like 01012345678."
             elif not clean(f.get("hear_about"), 120):
                 err = "Tell us how you heard about us."
-            elif email and ("@" not in email or "." not in email.split("@")[-1]):
-                err = "Enter a valid email."
             elif len(pw) < 8:
                 err = "Password must be at least 8 characters."
             elif pw != f.get("password2", ""):
@@ -1127,8 +1165,6 @@ def register(app):
                 err = "Choose a course type."
             elif phone and q("SELECT 1 FROM users WHERE phone=?", (phone,), one=True):
                 err = "This phone number is already registered. Sign in instead."
-            elif email and q("SELECT 1 FROM users WHERE email=?", (email,), one=True):
-                err = "This email is already registered. Sign in instead."
             elif q("SELECT COUNT(*) c FROM login_attempts WHERE email='register' AND ip=? AND at>datetime('now','-1 hour')", (request.remote_addr or "",), one=True)["c"] >= 10:
                 err = "Too many attempts. Try again in 15 minutes."
             if err:
