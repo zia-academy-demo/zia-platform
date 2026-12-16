@@ -6,7 +6,7 @@
 <h1>{{ _('Your approximate level') }}</h1>
 <div class="resultbox">
   <b class="rlvl en" dir="ltr">{{ result.level.name }}</b>
-  {% if result.level.cefr %}<span class="muted">{{ result.level.cefr }}</span>{% endif %}
+  {% if result.level.cefr and result.level.cefr != result.level.name %}<span class="muted">{{ result.level.cefr }}</span>{% endif %}
   <span class="muted small">{{ _('You answered %s of %s correctly.')|format(result.right|arn, result.total|arn) }}</span>
 </div>
 <p class="lead2">{{ _('Saved in your account, so the academy sees it with your name and number and calls you about it.') }}</p>
@@ -18,7 +18,7 @@
   <a class="nstep" href="{{ url_for('student_trial') }}"><b>{{ _('Attend a free trial lecture') }}</b><span>{{ _('Sit in a real lecture before you pay anything.') }}</span></a>
   <a class="nstep" href="{{ url_for('stories') }}"><b>{{ _('A free development plan') }}</b><span>{{ _('A plan for your level and your goal, at your own pace.') }}</span></a>
 </div>
-<p class="muted small">{{ _('This is an approximate level from a short test. The level is confirmed by the free placement test at the branch, and that is the one that decides your group. No certificate is issued from this test.') }}</p>
+<p class="muted small">{{ _('This is an approximate level from a short test. The level is confirmed by the free placement test at the branch, and that is the one that decides your group.') }} {{ _('No certificate is issued from this test.') }}</p>
 <p style="margin-top:14px"><a class="muted" href="{{ url_for('quick_test') }}">← {{ _('Take the test again') }}</a></p>
 </div></section>
 {% elif stage == 'test' %}
