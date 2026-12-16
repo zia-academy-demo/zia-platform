@@ -2586,6 +2586,7 @@ Who to call today ||| مين يتكلم النهاردة
 %s people asked and did not book, and today is their day. ||| %s عميل سألوا وما حجزوش، والنهاردة ميعادهم.
 Nobody is contacted automatically; a person makes the call and writes what he said. ||| مفيش أي حد بيتكلم معاهم أوتوماتيك؛ واحد بيكلم ويكتب قال إيه.
 One customer asked and did not book, and today is his day. ||| فيه عميل واحد سأل وما حجزش، والنهاردة ميعاده.
+The rest: %s students ||| الباقي: %s طالب
 """
 
 AR = {}

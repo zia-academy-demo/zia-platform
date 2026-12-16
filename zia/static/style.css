@@ -706,3 +706,19 @@ details.acc-num>summary b{font-size:17px}}
   .deptbar .btn.small{min-width:44px}
   .xls td a,.grid-table td a,.tap{display:inline-flex;align-items:center;min-height:40px}
 }
+/* the number cards on the dashboard and the supervisor page: one per row on a phone made the overview 7,200px
+   tall, so on a narrow screen they sit two and three across and every number is still on the page */
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stats.mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* a course page: the answer at the top, the facts as three cards, the points as a plain list, the levels as a grid */
+.clist{max-width:820px;margin:0;padding-inline-start:22px;display:grid;gap:8px;font-size:16px;line-height:1.7}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.lv{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.lv b{color:var(--p2);font-size:15px}
+.lv span{color:var(--mu);font-size:13px}
+@media (max-width:560px){.lvgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* the three facts at the top of a course page: a short claim and one line under it, not a dashboard number */
+.cfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cf{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.cf b{color:var(--p);font-size:17px;font-weight:800;line-height:1.4}
+.cf span{color:var(--mu);font-size:14px;line-height:1.6}
+@media (max-width:700px){.cfacts{grid-template-columns:1fr}.cf{padding:14px 16px}}

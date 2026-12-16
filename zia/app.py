@@ -316,8 +316,9 @@ def register(app):
             if vid:
                 resp.set_cookie("zia_vid", vid, max_age=180 * 24 * 3600, httponly=True, samesite="Lax")
         if request.endpoint == "static":
-            # style.css and app.js carry ?v= stamps, so they can be cached hard
-            resp.headers["Cache-Control"] = "public, max-age=604800"
+            # style.css and app.js carry ?v= stamps, so a changed file arrives under a new address and the old one
+            # can be kept for a year instead of a week
+            resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
         elif request.endpoint == "story_audio":
             # a recording is a whole megabyte or two: the browser should keep it for the day and
             # stop asking, but a shared cache must not hold a copy. no-store here would push every
@@ -2845,9 +2846,16 @@ def register(app):
         staff = q("""SELECT id, name, role FROM users WHERE role IN ('owner','admin','ops','supervisor','teacher') AND active=1
                      ORDER BY name""")
         names = {x["id"]: x["name"] for x in staff}
+        # the list runs to 153 rows and every row carries its log and a WhatsApp link, so the database hands over
+        # one page and the count of the whole list, instead of every row being built in Python and then sliced
+        per = max(5, min(100, to_int(request.args.get("per"), 0) or PAGE_SIZE))
+        total = q(sql.replace("SELECT f.*, u.name, u.phone", "SELECT COUNT(*) c"), args, one=True)["c"]
+        pages = max(1, (total + per - 1) // per)
+        page = min(pages, max(1, to_int(request.args.get("page"), 1)))
+        start = (page - 1) * per
         rows = []
-        for r in q(sql + " ORDER BY f.status='resolved', (COALESCE(f.next_action_at,'')!='' AND substr(f.next_action_at,1,10)<=?), f.created_at DESC",
-                   args + [today]):
+        for r in q(sql + " ORDER BY f.status='resolved', (COALESCE(f.next_action_at,'')!='' AND substr(f.next_action_at,1,10)<=?), f.created_at DESC LIMIT ? OFFSET ?",
+                   args + [today, per, start]):
             d = dict(r)
             d["note"] = follow_note(d.get("note"), g.lang)
             d["due"] = bool((d.get("next_action_at") or "")[:10] and d["next_action_at"][:10] <= today and d["status"] != "resolved")
@@ -2866,8 +2874,9 @@ def register(app):
             else:
                 matches = q("SELECT id, name, phone FROM users WHERE role='student' AND name LIKE ? ORDER BY name LIMIT 8",
                             ("%" + term + "%",))
-        # the list is long, so a page of it is shown; the log is read for the rows on the page only
-        pg = paginate(rows, request.args)
+        # the log is read for the rows on this page only
+        pg = {"rows": rows, "total": total, "page": page, "pages": pages, "per": per,
+              "first": (start + 1) if total else 0, "last": min(start + per, total)}
         for d in pg["rows"]:
             d["log"] = q("""SELECT l.*, u.name uname FROM followup_log l LEFT JOIN users u ON u.id=l.user_id
                             WHERE followup_id=? ORDER BY l.id DESC""", (d["id"],))
