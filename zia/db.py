@@ -341,11 +341,10 @@ def init_schema(db):
         _migrate_53(db)
     if ver < 54:
         _migrate_54(db)
-    if ver < 69:
-        _migrate_69(db)
-        ver = 69
     if ver < 68:
         _migrate_68(db)
+    if ver < 69:
+        _migrate_69(db)
     if ver < 67:
         _migrate_67(db)
     if ver < 66:
