@@ -2606,6 +2606,7 @@ The levels this course runs on ||| المستويات اللي الكورس بي
 Weeks and lectures a week ||| عدد الأسابيع والمحاضرات في الأسبوع
 The details: who it is for, who teaches it, what the learner needs ||| التفاصيل: لمين، ومين بيدرّسه، والطالب محتاج إيه
 Questions and answers ||| أسئلة وأجوبة
+The words below are the students’ own, in the language they wrote them in. Nothing is rewritten. ||| كلام الطلبة زي ما هو، باللغة اللي كتبوه بيها. مفيش حاجة اتغيرت.
 """
 
 AR = {}

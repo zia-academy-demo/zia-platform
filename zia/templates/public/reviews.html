@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endblock %}
+{% block body %}{{ self.guest() }}{% endblock %}
+{% block guest %}
+<section class="sec white"><div class="wrap">
+<h1>{{ _('What our students say') }}</h1>
+<div class="rating">
+  <span class="stars big" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+  <b class="rnum">{{ g_rating }}</b><span class="muted">{{ _('out of 5') }} · {{ g_count }} {{ _('reviews on Google') }}</span>
+  <a class="g-link" href="https://www.google.com/maps?cid=16530678478681637156" target="_blank" rel="noopener noreferrer">{{ _('See the reviews on Google') }}</a>
+</div>
+<p class="lead2">{{ _('The words below are the students’ own, in the language they wrote them in. Nothing is rewritten.') }}</p>
+</div></section>
+
+<section class="sec pale"><div class="wrap">
+<div class="tgrid">{% for r in reviews %}<div class="tcard">{% for i in range(5) %}{% if i < r.s %}&#9733;{% else %}<span class="off">&#9734;</span>{% endif %}{% endfor %}<p class="ttext" dir="auto">{{ r.t }}</p><div class="tname" dir="auto">{{ r.n }}</div></div>{% endfor %}</div>
+</div></section>
+
+<section class="sec white"><div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a></div></section>
+{% endblock %}

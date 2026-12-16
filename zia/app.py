@@ -768,6 +768,15 @@ def register(app):
         g.page_meta = seo.meta("why_page", g.get("lang", "ar"))
         return render_template("public/why.html")
 
+    @app.route("/reviews")
+    def reviews_page():
+        """The reviews on their own page, with the rating the academy actually has as structured data."""
+        from .reviews import REVIEWS
+        lang = g.get("lang", "ar")
+        g.page_meta = seo.meta("reviews_page", lang)
+        return render_template("public/reviews.html", reviews=REVIEWS, g_rating="4.9", g_count=65,
+                               jsonld=seo.reviews_jsonld(lang, REVIEWS, 4.9, 65, seo.site()))
+
     @app.route("/faq")
     def faq_page():
         """The questions and answers, on their own page, with their own structured data."""

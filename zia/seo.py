@@ -94,7 +94,7 @@ LANGS = ("ar", "en")
 # check, the language switch) is private: those responses carry X-Robots-Tag: noindex and are
 # disallowed in robots.txt.
 INDEXABLE = ("index", "register_student", "login", "articles", "article", "course_index", "course_page",
-             "why_page", "faq_page", "robots_txt", "sitemap_xml")
+             "why_page", "faq_page", "reviews_page", "robots_txt", "sitemap_xml")
 
 PUBLISHED = "2026-12-07"          # the day the articles section went live
 
@@ -138,6 +138,12 @@ PAGES = {
         "en": ("Why Zia — how we teach English | Zia Academy",
                "Our vision and mission, why we teach English this way, and how a learner moves step by step from the "
                "first level up to C1."),
+    },
+    "reviews_page": {
+        "ar": ("تقييمات طلبة Zia — 4.9 من 5 على جوجل | Zia Academy",
+               "تقييمات طلبة أكاديمية Zia على جوجل بكلامهم: 4.9 من 5. الكلام منقول زي ما هو، من غير إعادة صياغة."),
+        "en": ("Zia student reviews — 4.9 out of 5 on Google | Zia Academy",
+               "What Zia Academy students wrote on Google: 4.9 out of 5, in their own words, nothing rewritten."),
     },
     "faq_page": {
         "ar": ("أسئلة بتتكرر عن الكورسات | Zia Academy",
@@ -245,7 +251,7 @@ def robots_txt():
 def sitemap_paths():
     """Public pages worth listing. The articles section adds its pages here when it goes live."""
     from . import courses as C
-    return ("/", "/register", "/courses", "/why", "/faq") + C.paths()
+    return ("/", "/register", "/courses", "/why", "/faq", "/reviews") + C.paths()
 
 
 def sitemap_xml(extra_paths=()):
@@ -420,3 +426,33 @@ def faq_jsonld(lang, landing, base):
           for f in faq if f.get("q") and f.get("a")]
     return json.dumps([{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang,
                         "mainEntity": qa}], ensure_ascii=False)
+
+
+def reviews_jsonld(lang, reviews, rating, count, base):
+    """The reviews as data: the rating the academy actually has on its Google listing, and each review as a review.
+
+    The words are the reviewers' own and are not edited here. Nothing is invented: the rating and the count are the
+    two numbers the site already shows, read off the listing, and the reviews are the ones on the page.
+    """
+    import json
+    base = (base or "").rstrip("/")
+    items = []
+    for r in reviews:
+        item = {"@type": "Review",
+                "author": {"@type": "Person", "name": r["n"]},
+                "reviewRating": {"@type": "Rating", "ratingValue": r["s"], "bestRating": 5},
+                "reviewBody": r["t"],
+                "itemReviewed": {"@id": base + "/#org"}}
+        items.append(item)
+    return json.dumps([{
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": base + "/#org",
+        "name": "Zia Academy",
+        "url": base,
+        "telephone": PHONE_E164,
+        "address": {"@type": "PostalAddress", **ADDRESS},
+        "aggregateRating": {"@type": "AggregateRating", "ratingValue": rating, "reviewCount": count,
+                            "bestRating": 5, "worstRating": 1},
+        "review": items,
+    }], ensure_ascii=False)

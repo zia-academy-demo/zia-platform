@@ -73,8 +73,7 @@
   <a class="g-link" href="https://www.google.com/maps?cid=16530678478681637156" target="_blank" rel="noopener noreferrer">{{ _('See the reviews on Google') }}</a>
 </div>
 <div class="tgrid">{% for r in reviews[:9] %}<div class="tcard">{{ revstars(r.s) }}<p class="ttext" dir="auto">{{ r.t }}</p><div class="tname" dir="auto">{{ r.n }}</div></div>{% endfor %}</div>
-{% if reviews|length > 9 %}<details class="allrev"><summary><span class="btn">{{ _('See all reviews') }} ({{ reviews|length }})</span></summary>
-<div class="tgrid">{% for r in reviews[9:] %}<div class="tcard">{{ revstars(r.s) }}<p class="ttext" dir="auto">{{ r.t }}</p><div class="tname" dir="auto">{{ r.n }}</div></div>{% endfor %}</div></details>{% endif %}
+{% if reviews|length > 9 %}<p class="c" style="margin-top:16px"><a class="btn" href="{{ url_for('reviews_page') }}">{{ _('See all reviews') }} ({{ reviews|length }})</a></p>{% endif %}
 </div></section>
 
 <section class="sec pale" id="place"><div class="wrap">
