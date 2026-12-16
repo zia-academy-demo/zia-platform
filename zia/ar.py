@@ -2496,6 +2496,34 @@ Each one works once, if the phone is lost. This is the only time they are shown:
 Start again: there is no secret to confirm. ||| ابدأ تاني: مفيش مفتاح يتأكد.
 Enter a current code to turn it off. ||| اكتب كود حالي عشان تقفله.
 Two-factor is off for this account. ||| الدخول بخطوتين اتقفل للحساب ده.
+Who came in today ||| دخلوا النهاردة
+Everyone who created an account or left a number today, and where each one stopped. Live from the site's own records, so a new arrival is here on the next look. ||| كل اللي عملوا حساب أو سابوا رقم النهاردة، وواقفين فين. من سجلات الموقع نفسه، فالواحد الجديد بيظهر على طول.
+Created an account ||| عملوا حساب
+Left a number ||| سابوا رقم
+Everyone today ||| كل اللي دخلوا النهاردة
+Came in as ||| جه إزاي
+At ||| الساعة
+Where he stopped ||| وقف فين
+Pages ||| الصفحات
+The courses ||| الكورسات
+The placement test ||| تحديد المستوى
+Free lecture or meeting ||| محاضرة مجانية أو اجتماع
+Registered in a group ||| اتسجل في مجموعة
+An account ||| حساب
+A number ||| رقم
+finished ||| خلّص
+started ||| بدأ
+free lecture ||| محاضرة مجانية
+meeting ||| اجتماع
+Open his file ||| افتح ملفه
+Nobody came in on this day yet. ||| محدش دخل في اليوم ده لسه.
+A person appears the moment he creates an account or leaves a number: nothing here waits for a nightly run. A visitor who only browsed without either is counted in «الزيارات», not listed as a lead. ||| الشخص بيظهر أول ما يعمل حساب أو يسيب رقم: مفيش حاجة هنا مستنية تشغيل ليلي. الزائر اللي اتفرج بس من غير حاجة من دول بيتحسب في «الزيارات»، مش بيتكتب كليد.
+The free development plan ||| خطة التطوير المجانية
+A course page ||| صفحة كورس
+The free lecture ||| المحاضرة المجانية
+The oral placement test ||| تحديد المستوى الشفوي
+Registration ||| التسجيل
+Sign-in ||| الدخول
 """
 
 AR = {}

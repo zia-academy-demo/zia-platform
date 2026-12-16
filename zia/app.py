@@ -27,6 +27,7 @@ from .articles import ARTICLES
 from . import prices as PR
 from . import services as S
 from . import zoom
+from . import today as _today
 from . import twofa
 from .db import audit, close_db, connect, ex, get_db, get_setting, init_schema, q, set_setting, throttle
 from .i18n import DAY_AR, tr
@@ -4806,6 +4807,7 @@ def register(app):
     from . import hr as _hr
     _prices.register_prices(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))
     _audit.register_audit(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))
+    _today.register_today(app, SimpleNamespace(need=need, get_db=get_db, flash_=flash_, tr=tr, clean=clean, to_int=to_int))
     _hr.register_hr(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr,
                                         save_upload=save_upload))
     from . import team as _team

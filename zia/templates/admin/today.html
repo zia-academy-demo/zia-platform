@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Who came in today') }}</h1>
+<div class="muted small">{{ _('Everyone who created an account or left a number today, and where each one stopped. Live from the site\'s own records, so a new arrival is here on the next look.') }}</div></div>
+<form method="get" class="row gap"><label>{{ _('The day') }}<input type="date" name="day" value="{{ day }}" data-dt-show="d" onchange="this.form.submit()"></label>
+{% if day != today %}<a class="btn small" href="{{ url_for('admin_today') }}">{{ _('Today') }}</a>{% endif %}</form></div>
+<div class="stats mini"><div class="stat"><span>{{ _('Created an account') }}</span><b>{{ accounts|arn }}</b></div>
+<div class="stat"><span>{{ _('Left a number') }}</span><b>{{ numbers|arn }}</b></div>
+<div class="stat"><span>{{ _('Everyone today') }}</span><b>{{ rows|length|arn }}</b></div></div>
+<div class="card"><div class="tablewrap"><table class="xls"><thead><tr>
+<th>{{ _('Person') }}</th><th>{{ _('Came in as') }}</th><th>{{ _('At') }}</th><th>{{ _('Where he stopped') }}</th><th>{{ _('Pages') }}</th>
+<th>{{ _('The courses') }}</th><th>{{ _('The placement test') }}</th><th>{{ _('Free lecture or meeting') }}</th><th>{{ _('Registered in a group') }}</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr>
+<td>{{ r.name }}{% if r.phone %}<div class="muted small en" dir="ltr" style="white-space:nowrap">{{ r.phone }}</div>{% endif %}{% if r.note %}<div class="muted small">{{ r.note }}</div>{% endif %}</td>
+<td>{{ _('An account') if r.kind=='account' else _('A number') }}</td>
+<td class="small en">{{ r.at[11:16] if r.at else '—' }}</td>
+<td class="small">{% if r.last_path %}{{ _(step_name(r.last_path)) }}<div class="muted small en">{{ r.last_path }}</div>{% else %}—{% endif %}</td>
+<td class="en">{{ r.pages|arn }}</td>
+<td>{% if r.viewed %}✓{% else %}—{% endif %}</td>
+<td>{% if r.p_done %}✓ {{ _('finished') }}{% elif r.p_started %}✓ {{ _('started') }}{% else %}—{% endif %}</td>
+<td>{% if r.trial %}✓ {{ _('free lecture') }}{% elif r.intro %}✓ {{ _('meeting') }}{% else %}—{% endif %}</td>
+<td>{% if r.enrolled %}✓{% else %}—{% endif %}</td>
+<td>{% if r.uid %}<a class="btn small" href="{{ url_for('admin_student', sid=r.uid) }}">{{ _('Open his file') }}</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="10" class="muted">{{ _('Nobody came in on this day yet.') }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="muted small" style="margin-top:10px">{{ _('A person appears the moment he creates an account or leaves a number: nothing here waits for a nightly run. A visitor who only browsed without either is counted in «الزيارات», not listed as a lead.') }}</p></div>
+{% endblock %}

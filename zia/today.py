@@ -1,0 +1,121 @@
+"""Who came in today, and what each one actually did.
+
+The screen exists so a person can be called while the interest is still warm: an account created this morning, a
+number left on the site, and the exact place each one stopped. Everything here is read live from the tables the site
+already writes, so a new arrival shows up on the next look, not after a nightly run.
+"""
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+from flask import abort, g, render_template, request
+
+from . import services as S
+from .db import q
+
+CAIRO = ZoneInfo("Africa/Cairo")
+
+STEP_NAMES = (
+    ("/placement", "The placement test"),
+    ("/stories", "The free development plan"),
+    ("/courses", "The courses"),
+    ("/course", "A course page"),
+    ("/trial", "The free lecture"),
+    ("/meeting", "The oral placement test"),
+    ("/register", "Registration"),
+    ("/login", "Sign-in"),
+)
+
+
+def utc_bounds(day):
+    """The academy's day as UTC strings. Everything the site writes carries a UTC time, so a student who registers
+    at one in the morning in Cairo must land on today's list, not yesterday's."""
+    start = datetime.strptime(day, "%Y-%m-%d").replace(tzinfo=CAIRO)
+    end = start + timedelta(days=1)
+    fmt = "%Y-%m-%d %H:%M:%S"
+    return start.astimezone(ZoneInfo("UTC")).strftime(fmt), end.astimezone(ZoneInfo("UTC")).strftime(fmt)
+
+
+def step_name(path):
+    """The place a person stopped, in words rather than a URL."""
+    p = (path or "").split("?")[0]
+    for prefix, label in STEP_NAMES:
+        if p.startswith(prefix):
+            return label
+    return p or "—"
+
+
+def rows_for(db, day):
+    """Everyone who arrived that day: accounts created, and numbers left without an account. One row per person,
+    with the journey counted from what the site already recorded."""
+    lo, hi = utc_bounds(day)
+    accounts = q("""SELECT u.id, u.name, u.phone, u.email, u.created_at,
+                      (SELECT COUNT(*) FROM site_views v WHERE v.user_id=u.id AND v.day=?) pages,
+                      (SELECT MAX(v.at) FROM site_views v WHERE v.user_id=u.id AND v.day=?) last_at,
+                      (SELECT v.path FROM site_views v WHERE v.user_id=u.id AND v.day=?
+                        ORDER BY v.at DESC, v.id DESC LIMIT 1) last_path,
+                      (SELECT COUNT(*) FROM audit a WHERE a.user_id=u.id AND a.action='viewed_course'
+                        AND a.at>=? AND a.at<?) viewed,
+                      (SELECT COUNT(*) FROM audit a WHERE a.user_id=u.id AND a.action='placement_started'
+                        AND a.at>=? AND a.at<?) p_started,
+                      (SELECT COUNT(*) FROM audit a WHERE a.user_id=u.id AND a.action='placement_done'
+                        AND a.at>=? AND a.at<?) p_done
+                    FROM users u WHERE u.created_at>=? AND u.created_at<? AND u.role='student'
+                    ORDER BY u.created_at""", (day, day, day, lo, hi, lo, hi, lo, hi, lo, hi), db=db)
+    out = []
+    seen_phone = set()
+    for a in accounts:
+        out.append(dict(kind="account", uid=a["id"], name=a["name"], phone=a["phone"] or "", email=a["email"] or "",
+                        at=a["created_at"], pages=a["pages"], last_at=a["last_at"], last_path=a["last_path"],
+                        viewed=a["viewed"], p_started=a["p_started"], p_done=a["p_done"],
+                        trial=0, intro=0, enrolled=0, lead_id=None, note="", follow=None))
+        if a["phone"]:
+            seen_phone.add(S.norm_phone(a["phone"]) or a["phone"])
+    for l in q("""SELECT * FROM leads WHERE created_at>=? AND created_at<? ORDER BY created_at""", (lo, hi), db=db):
+        ph = S.norm_phone(l["phone"]) or (l["phone"] or "")
+        if ph and ph in seen_phone:
+            # the same person registered as well: one row, the account one, with the number it came from
+            for r in out:
+                if (S.norm_phone(r["phone"]) or r["phone"]) == ph:
+                    r["note"] = l["note"] or r["note"]
+            continue
+        out.append(dict(kind="number", uid=None, name=l["name"], phone=l["phone"] or "", email="",
+                        at=l["created_at"], pages=0, last_at=None, last_path=None, viewed=0, p_started=0, p_done=0,
+                        trial=0, intro=0, enrolled=0, lead_id=l["id"], note=l["note"] or "",
+                        follow=(l["next_action_at"] or ""), stage=l["stage"]))
+    ids = [r["uid"] for r in out if r["uid"]]
+    if ids:
+        marks = ",".join("?" * len(ids))
+        trial = {x["student_id"]: x["c"] for x in q(
+            """SELECT student_id, COUNT(*) c FROM trial_requests WHERE created_at>=? AND created_at<?
+               AND student_id IN (%s) GROUP BY student_id""" % marks, [lo, hi] + ids, db=db)}
+        intro = {x["student_id"]: x["c"] for x in q(
+            """SELECT student_id, COUNT(*) c FROM intro_requests WHERE created_at>=? AND created_at<?
+               AND student_id IN (%s) GROUP BY student_id""" % marks, [lo, hi] + ids, db=db)}
+        enr = {x["student_id"]: x["c"] for x in q(
+            """SELECT student_id, COUNT(*) c FROM enrollments WHERE created_at>=? AND created_at<?
+               AND student_id IN (%s) GROUP BY student_id""" % marks, [lo, hi] + ids, db=db)}
+        for r in out:
+            if r["uid"]:
+                r["trial"] = trial.get(r["uid"], 0)
+                r["intro"] = intro.get(r["uid"], 0)
+                r["enrolled"] = enr.get(r["uid"], 0)
+    out.sort(key=lambda r: (r["at"] or ""), reverse=True)
+    return out
+
+
+def register_today(app, ns):
+    need = ns.need
+
+    @app.route("/admin/today")
+    @need("owner", "admin", "ops")
+    def admin_today():
+        """دخلوا النهاردة: who arrived today and where each one stopped, live from the site's own tables."""
+        if not g.user or g.user["role"] not in ("owner", "admin", "ops"):
+            abort(403)
+        db = ns.get_db()
+        day = (request.args.get("day") or "")[:10] or S.today().isoformat()
+        rows = rows_for(db, day)
+        return render_template("admin/today.html", rows=rows, day=day, today=S.today().isoformat(),
+                               accounts=len([r for r in rows if r["kind"] == "account"]),
+                               numbers=len([r for r in rows if r["kind"] == "number"]),
+                               step_name=step_name)
