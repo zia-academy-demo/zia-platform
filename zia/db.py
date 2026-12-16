@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 66
+SCHEMA_VERSION = 67
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -341,6 +341,8 @@ def init_schema(db):
         _migrate_53(db)
     if ver < 54:
         _migrate_54(db)
+    if ver < 67:
+        _migrate_67(db)
     if ver < 66:
         _migrate_66(db)
     if ver < 65:
@@ -1159,6 +1161,18 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_67(db):
+    """Schema 67: two-factor sign-in. Off by default for the whole platform and for every account: nothing changes
+    until the owner switches it on, and even then only an account that has enrolled is asked for a code."""
+    cols = [r[1] for r in db.execute("PRAGMA table_info(users)")]
+    for col, kind in (("totp_secret", "TEXT"), ("totp_enabled", "INTEGER NOT NULL DEFAULT 0"),
+                      ("totp_recovery", "TEXT"), ("totp_confirmed_at", "TEXT")):
+        if col not in cols:
+            db.execute("ALTER TABLE users ADD COLUMN %s %s" % (col, kind))
+    db.execute("INSERT INTO settings(key,value) VALUES('twofa_enabled','0') ON CONFLICT(key) DO NOTHING")
     db.commit()
 
 

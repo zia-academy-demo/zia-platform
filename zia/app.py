@@ -27,6 +27,7 @@ from .articles import ARTICLES
 from . import prices as PR
 from . import services as S
 from . import zoom
+from . import twofa
 from .db import audit, close_db, connect, ex, get_db, get_setting, init_schema, q, set_setting, throttle
 from .i18n import DAY_AR, tr
 from .landing import LANDING
@@ -855,6 +856,13 @@ def register(app):
                 return render_template("login.html"), 429
             u = find_login(ident)
             if u and check_password_hash(u["password_hash"], request.form.get("password", "")):
+                if second_factor_needed(u):
+                    # the password was right; the code comes before any session exists
+                    session["pending_2fa"] = u["id"]
+                    session["pending_2fa_next"] = safe_next(url_for("index"))
+                    session.permanent = False
+                    commit()
+                    return redirect(url_for("login_2fa"))
                 start_session(u)
                 ex("DELETE FROM login_attempts WHERE email=?", (ident,))
                 audit(u["id"], "login")
@@ -865,6 +873,116 @@ def register(app):
             flash_(tr(g.lang, "Wrong email, phone or password."), "err")
             return render_template("login.html"), 401
         return render_template("login.html")
+
+    def twofa_on():
+        return get_setting("twofa_enabled") == "1"
+
+    def second_factor_needed(u):
+        """Only an owner or admin account that has enrolled is asked for a code, and only while the platform switch
+        is on. An account that never enrolled signs in exactly as it does today."""
+        return bool(twofa_on() and u and u["role"] in ("owner", "admin")
+                    and u["totp_enabled"] and u["totp_secret"])
+
+    @app.route("/login/2fa", methods=["GET", "POST"])
+    def login_2fa():
+        """The second step: a six-digit code, or one of the recovery codes if the phone is gone."""
+        uid = session.get("pending_2fa")
+        if not uid:
+            return redirect(url_for("login"))
+        db = get_db()
+        u = q("SELECT * FROM users WHERE id=? AND active=1", (uid,), one=True)
+        if not u:
+            session.pop("pending_2fa", None)
+            return redirect(url_for("login"))
+        if request.method == "POST":
+            from .secrets import decrypt as _dec
+            code = clean(request.form.get("code"), 20)
+            if request.form.get("use_recovery"):
+                left, used = twofa.take_recovery(u["totp_recovery"], code)
+                if used:
+                    ex("UPDATE users SET totp_recovery=? WHERE id=?", (left, uid), db=db)
+                    audit(uid, "login_2fa_recovery", "", db=db)
+                    commit()
+                    nxt = session.pop("pending_2fa_next", None) or url_for("index")
+                    session.pop("pending_2fa", None)
+                    start_session(u)
+                    flash_(tr(g.lang, "One recovery code was used. The rest still work."))
+                    return redirect(nxt)
+                flash_(tr(g.lang, "That recovery code is not right, or it was used already."), "err")
+            elif twofa.verify(_dec(u["totp_secret"] or ""), code):
+                audit(uid, "login_2fa", "", db=db)
+                commit()
+                nxt = session.pop("pending_2fa_next", None) or url_for("index")
+                session.pop("pending_2fa", None)
+                start_session(u)
+                return redirect(nxt)
+            else:
+                audit(uid, "login_2fa_failed", "", db=db)
+                commit()
+                flash_(tr(g.lang, "The code is not right. Check the app and try again."), "err")
+            return render_template("login_2fa.html"), 401
+        return render_template("login_2fa.html")
+
+    @app.route("/admin/twofa", methods=["GET", "POST"])
+    @need("owner", "admin")
+    def admin_twofa():
+        """Switching two-factor on: the platform switch (owner only) and the account's own enrolment. Nothing here
+        can lock anyone out, because the switch alone asks nobody for a code."""
+        from .secrets import decrypt as _dec, encrypt as _enc
+        db = get_db()
+        u = q("SELECT * FROM users WHERE id=?", (g.user["id"],), one=True, db=db)
+        new_codes = None
+        if request.method == "POST":
+            act = request.form.get("action")
+            if act == "switch":
+                if g.user["role"] != "owner":
+                    abort(403)
+                set_setting("twofa_enabled", "1" if request.form.get("on") else "0")
+                audit(g.user["id"], "twofa_switch", get_setting("twofa_enabled"), db=db)
+                commit()
+                flash_(tr(g.lang, "Saved."))
+                return redirect(url_for("admin_twofa"))
+            if act == "start":
+                secret = twofa.new_secret()
+                ex("UPDATE users SET totp_secret=?, totp_enabled=0, totp_recovery=NULL WHERE id=?",
+                   (_enc(secret), u["id"]), db=db)
+                commit()
+                return redirect(url_for("admin_twofa"))
+            if act == "confirm":
+                secret = _dec(u["totp_secret"] or "")
+                if not secret:
+                    flash_(tr(g.lang, "Start again: there is no secret to confirm."), "err")
+                    return redirect(url_for("admin_twofa"))
+                if not twofa.verify(secret, clean(request.form.get("code"), 10)):
+                    flash_(tr(g.lang, "The code is not right. Check the app and try again."), "err")
+                    return redirect(url_for("admin_twofa"))
+                codes = twofa.new_recovery_codes()
+                import json as _json
+                ex("UPDATE users SET totp_enabled=1, totp_confirmed_at=datetime('now'), totp_recovery=? WHERE id=?",
+                   (_json.dumps([twofa.hash_code(c) for c in codes]), u["id"]), db=db)
+                audit(g.user["id"], "twofa_enabled", "", db=db)
+                commit()
+                new_codes = codes
+            if act == "off":
+                secret = _dec(u["totp_secret"] or "")
+                ok = twofa.verify(secret, clean(request.form.get("code"), 10))
+                if not ok:
+                    left, used = twofa.take_recovery(u["totp_recovery"], clean(request.form.get("code"), 20))
+                    ok = used
+                if not ok:
+                    flash_(tr(g.lang, "Enter a current code to turn it off."), "err")
+                    return redirect(url_for("admin_twofa"))
+                ex("UPDATE users SET totp_enabled=0, totp_secret=NULL, totp_recovery=NULL WHERE id=?", (u["id"],), db=db)
+                audit(g.user["id"], "twofa_disabled", "", db=db)
+                commit()
+                flash_(tr(g.lang, "Two-factor is off for this account."))
+                return redirect(url_for("admin_twofa"))
+        u = q("SELECT * FROM users WHERE id=?", (g.user["id"],), one=True, db=db)
+        secret = _dec(u["totp_secret"] or "") if u["totp_secret"] else ""
+        return render_template("admin/twofa.html", u=u, on=twofa_on(), secret=secret,
+                               uri=twofa.otpauth_uri(secret, u["email"] or u["phone"] or str(u["id"])) if secret else "",
+                               new_codes=new_codes, enrolled=bool(u["totp_enabled"]),
+                               codes_left=len(__import__("json").loads(u["totp_recovery"] or "[]")))
 
     @app.route("/register", methods=["GET", "POST"])
     def register_student():

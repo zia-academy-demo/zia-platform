@@ -1,0 +1,29 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Two-factor sign-in') }}</h1>
+<div class="muted small">{{ _('A six-digit code from an app on the phone, on top of the password. Off by default, and nobody is asked for a code until it is switched on.') }}</div></div></div>
+{% if new_codes %}<div class="card" style="border-color:#8a1c14"><h3 style="margin:0;color:#8a1c14">{{ _('Keep these recovery codes now') }}</h3>
+<p class="small">{{ _('Each one works once, if the phone is lost. This is the only time they are shown: copy them somewhere safe.') }}</p>
+<div class="en" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">{% for c in new_codes %}<span style="font-family:monospace;font-size:15px;background:#fff;border:1px solid #e2c9cf;border-radius:6px;padding:6px 10px">{{ c }}</span>{% endfor %}</div></div>{% endif %}
+{% if me.role=='owner' %}<div class="card"><h3>{{ _('The platform switch') }}</h3>
+<p class="small">{{ _('While this is off, nobody is asked for a code at all, even an account that has set it up. Turning it on asks only the owner and admin accounts that have finished setting it up.') }}</p>
+<form method="post" class="row gap" style="align-items:center">{{ m.csrf_in() }}<input type="hidden" name="action" value="switch">
+<label class="row gap" style="align-items:center;gap:8px"><input type="checkbox" name="on" value="1" {{ 'checked' if on }}> {{ _('Ask for a code at sign-in') }}</label>
+<button class="btn primary">{{ _('Save') }}</button></form></div>{% endif %}
+<div class="card"><h3>{{ _('This account') }}</h3>
+{% if enrolled %}<p>{{ _('Two-factor is on for your account.') }}{% if codes_left %} {{ _('Recovery codes left:') }} <b>{{ codes_left|arn }}</b>{% endif %}</p>
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="off">
+<label>{{ _('A current code, or a recovery code, to turn it off') }}<input name="code" dir="ltr" maxlength="20" required></label>
+<button class="btn danger" style="width:auto;align-self:flex-start">{{ _('Turn it off for this account') }}</button></form>
+{% elif secret %}<p class="small">{{ _('Add this account to an authenticator app: open the app, choose to add an account by entering a key, and type this key. Then type the six digits it shows to confirm.') }}</p>
+<div class="li"><b>{{ _('The key') }}</b> <span class="en" style="letter-spacing:1px">{{ secret }}</span></div>
+<div class="li"><b>{{ _('Or the link') }}</b> <span class="en small" style="word-break:break-all">{{ uri }}</span></div>
+<form method="post" class="stack" style="margin-top:10px">{{ m.csrf_in() }}<input type="hidden" name="action" value="confirm">
+<label>{{ _('The six digits now') }}<input name="code" inputmode="numeric" maxlength="10" dir="ltr" required></label>
+<button class="btn primary">{{ _('Confirm and turn it on') }}</button></form>
+<form method="post" style="margin-top:8px">{{ m.csrf_in() }}<input type="hidden" name="action" value="start"><button class="btn small">{{ _('Start over with a new key') }}</button></form>
+{% else %}<p>{{ _('Two-factor is off for your account.') }}</p>
+<p class="muted small">{{ _('Turning it on takes a minute: a key for your phone, then one code to confirm. Nothing changes at sign-in until the platform switch above is on as well.') }}</p>
+<form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="start"><button class="btn primary">{{ _('Set it up') }}</button></form>
+{% endif %}
+<p class="muted small">{{ _('If the phone is lost and the recovery codes are gone too, the account can still be recovered: someone with access to the hosting account can switch it off. That is the last resort, and it needs me, not you.') }}</p></div>
+{% endblock %}

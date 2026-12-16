@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block guest %}
+<div class="card auth"><h1 class="c">{{ _('One more step') }}</h1>
+<p class="muted c">{{ _('Open the app on your phone and type the six digits it shows for Zia Academy.') }}</p>
+<form method="post" class="stack">{{ m.csrf_in() }}
+<label>{{ _('The six digits') }}<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="20" dir="ltr" required autofocus></label>
+<button class="btn primary">{{ _('Continue') }}</button></form>
+<details style="margin-top:10px"><summary>{{ _('I lost the phone, use a recovery code') }}</summary>
+<form method="post" class="stack" style="margin-top:8px">{{ m.csrf_in() }}<input type="hidden" name="use_recovery" value="1">
+<label>{{ _('A recovery code') }}<input name="code" dir="ltr" maxlength="20" required></label>
+<button class="btn">{{ _('Use the recovery code') }}</button></form></details>
+<p class="muted small c" style="margin-top:12px"><a href="{{ url_for('login') }}">{{ _('Back to sign-in') }}</a></p></div>
+{% endblock %}

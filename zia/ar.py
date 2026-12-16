@@ -2460,6 +2460,42 @@ Turn on two-factor sign-in for his own account when it is built. ||| يفعّل 
 Review who holds an admin or owner account, and remove the ones that are not needed. ||| يراجع مين ماسك حساب أدمن أو مالك، ويشيل اللي مش محتاج.
 Keep the off-site copy of the backup switched on. ||| يخلّي النسخة اللي برة الحساب شغالة.
 Change any password from the accounts screen; nobody needs to know the old one. ||| يغيّر أي كلمة سر من شاشة الحسابات؛ محدش محتاج يعرف القديمة.
+Two-factor sign-in ||| الدخول بخطوتين
+A six-digit code from an app on the phone, on top of the password. Off by default, and nobody is asked for a code until it is switched on. ||| ست أرقام من تطبيق على الموبايل، فوق كلمة السر. مقفول في الأصل، ومحدش بيتطلب منه كود غير لما يتشغّل.
+One more step ||| خطوة كمان
+Open the app on your phone and type the six digits it shows for Zia Academy. ||| افتح التطبيق على موبايلك واكتب الست أرقام اللي بيوريها لـ Zia Academy.
+The six digits ||| الست أرقام
+Continue ||| كمّل
+I lost the phone, use a recovery code ||| ضاع الموبايل، استخدم كود استرجاع
+A recovery code ||| كود استرجاع
+Use the recovery code ||| استخدم كود الاسترجاع
+Back to sign-in ||| رجوع للدخول
+That recovery code is not right, or it was used already. ||| كود الاسترجاع ده مش صح، أو اتستخدم قبل كده.
+The code is not right. Check the app and try again. ||| الكود مش صح. شوف التطبيق وجرّب تاني.
+One recovery code was used. The rest still work. ||| كود استرجاع واحد اتستخدم. الباقي شغال.
+The platform switch ||| مفتاح المنصة
+While this is off, nobody is asked for a code at all, even an account that has set it up. Turning it on asks only the owner and admin accounts that have finished setting it up. ||| طول ما ده مقفول، محدش بيتطلب منه كود خالص، حتى الحساب اللي ظبطه. ولما يتشغّل، بيسأل بس حسابات المالك والأدمن اللي خلصت الضبط.
+Ask for a code at sign-in ||| اطلب كود عند الدخول
+This account ||| الحساب ده
+Two-factor is on for your account. ||| الدخول بخطوتين شغال على حسابك.
+Recovery codes left: ||| أكواد الاسترجاع الباقية:
+A current code, or a recovery code, to turn it off ||| كود حالي، أو كود استرجاع، عشان تقفله
+Turn it off for this account ||| اقفله للحساب ده
+Add this account to an authenticator app: open the app, choose to add an account by entering a key, and type this key. Then type the six digits it shows to confirm. ||| ضيف الحساب ده لتطبيق المصادقة: افتح التطبيق، اختار إنك تضيف حساب بمفتاح، واكتب المفتاح ده. وبعدها اكتب الست أرقام اللي بيوريها للتأكيد.
+The key ||| المفتاح
+Or the link ||| أو اللينك
+The six digits now ||| الست أرقام دلوقتي
+Confirm and turn it on ||| أكّد وشغّله
+Start over with a new key ||| ابدأ من جديد بمفتاح جديد
+Two-factor is off for your account. ||| الدخول بخطوتين مقفول على حسابك.
+Turning it on takes a minute: a key for your phone, then one code to confirm. Nothing changes at sign-in until the platform switch above is on as well. ||| تشغيله بياخد دقيقة: مفتاح للموبايل، وبعده كود واحد للتأكيد. مفيش حاجة بتتغير عند الدخول لحد ما مفتاح المنصة اللي فوق يتشغّل كمان.
+Set it up ||| ظبّطه
+If the phone is lost and the recovery codes are gone too, the account can still be recovered: someone with access to the hosting account can switch it off. That is the last resort, and it needs me, not you. ||| لو الموبايل ضاع وأكواد الاسترجاع كمان، الحساب لسه ينفع يترجع: أي حد ماسك حساب الاستضافة يقدر يقفله. دي آخر حل، ومحتاجة أنا مش انت.
+Keep these recovery codes now ||| احفظ أكواد الاسترجاع دي دلوقتي
+Each one works once, if the phone is lost. This is the only time they are shown: copy them somewhere safe. ||| كل واحد بيشتغل مرة، لو الموبايل ضاع. دي المرة الوحيدة اللي بيظهروا فيها: انسخهم في مكان أمين.
+Start again: there is no secret to confirm. ||| ابدأ تاني: مفيش مفتاح يتأكد.
+Enter a current code to turn it off. ||| اكتب كود حالي عشان تقفله.
+Two-factor is off for this account. ||| الدخول بخطوتين اتقفل للحساب ده.
 """
 
 AR = {}
