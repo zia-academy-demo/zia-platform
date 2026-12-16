@@ -134,6 +134,23 @@ def due_today(db, day=None):
     return [r for r in rows if r["state"] in ("due", "overdue")]
 
 
+def _mirror(db, lead_id, user_id, note):
+    """If the person already has an account with an open المتابعات record, the same words land there too, so there is
+    one record and not two. Nothing new is created: no account, no follow-up."""
+    if not note:
+        return 0
+    row = q("SELECT student_id FROM leads WHERE id=?", (lead_id,), one=True, db=db)
+    sid = row["student_id"] if row else None
+    if not sid:
+        return 0
+    f = q("SELECT id FROM followups WHERE student_id=? AND status!='resolved' ORDER BY id DESC LIMIT 1", (sid,), one=True, db=db)
+    if not f:
+        return 0
+    from .services import log_contact_for
+    log_contact_for(db, [f["id"]], "phone", note, user_id)
+    return 1
+
+
 def done(db, step_id, user_id, note=""):
     """A contact happened: the step closes with its date and the person who made it, and the lead's own log keeps
     the note, so the next step knows what was said."""
@@ -147,6 +164,7 @@ def done(db, step_id, user_id, note=""):
     ex("""UPDATE leads SET updated_at=datetime('now'),
           next_action_at=(SELECT MIN(due_on) FROM lead_steps WHERE lead_id=? AND status='due') WHERE id=?""",
        (st["lead_id"], st["lead_id"]), db=db)
+    _mirror(db, st["lead_id"], user_id, note)
     return st["lead_id"]
 
 
@@ -165,6 +183,7 @@ def contact(db, lead_id, user_id, note=""):
     ex("""UPDATE leads SET updated_at=datetime('now'),
           next_action_at=(SELECT MIN(due_on) FROM lead_steps WHERE lead_id=? AND status='due') WHERE id=?""",
        (lead_id, lead_id), db=db)
+    _mirror(db, lead_id, user_id, note)
     return lead_id
 
 
