@@ -341,21 +341,41 @@ def register(app):
     cairo_tz = ZoneInfo("Africa/Cairo")
 
     @app.template_global()
-    def lvcount(n):
-        """How many levels, said the way a person says it: مستوى واحد / مستويين / تلات مستويات."""
+    def lvword(n):
+        """The word after a count of levels, in the form Arabic actually uses: ١ مستوى، مستويان، ٣ مستويات، ١٤ مستوى."""
         try:
             n = int(n or 1)
         except (TypeError, ValueError):
             n = 1
-        if g.get("lang", "ar") == "ar":
-            return {1: "مستوى واحد", 2: "مستويين", 3: "تلات مستويات"}.get(n, "%d مستويات" % n)
-        return "1 level" if n == 1 else "%d levels" % n
+        if g.get("lang", "ar") != "ar":
+            return "level" if n == 1 else "levels"
+        if n == 2:
+            return "مستويان"
+        return "مستوى" if (n == 1 or n >= 11) else "مستويات"
+
+    @app.template_global()
+    def lvcount(n):
+        """How many levels, said the way a person says it: ١ مستوى، ٣ مستويات، ١٤ مستوى."""
+        try:
+            n = int(n or 1)
+        except (TypeError, ValueError):
+            n = 1
+        if g.get("lang", "ar") != "ar":
+            return "%d %s" % (n, lvword(n))
+        if n == 2:
+            return "مستويان"
+        return "%s %s" % (_arn(n), lvword(n))
 
     @app.template_filter("arn")
     def _arn(n):
         """Numbers in the reader's digits: ٣ in Arabic, 3 in English."""
         txt = str(n)
         return txt.translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")) if getattr(g, "lang", "ar") == "ar" else txt
+
+    @app.template_filter("nbparen")
+    def _nbparen(text):
+        """Keep a bracketed name in one piece, so «(General English)» never splits across two lines on a phone."""
+        return Markup(re.sub(r"\(([^)]*)\)", r'<span class="nb">(\1)</span>', escape(str(text or ""))))
 
     @app.template_filter("dt")
     def _dt(value, fmt=None):

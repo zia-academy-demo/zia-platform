@@ -3,9 +3,9 @@
 {% block guest %}
 <section class="sec white chead"><div class="wrap">
 <p class="muted small"><a href="{{ url_for('index') }}">Zia Academy</a> · <a href="{{ url_for('course_index') }}">{{ _('Our Courses') }}</a> · {{ c.h1 }}</p>
-<h1>{{ c.h1 }}</h1>
+<h1>{{ c.h1|nbparen }}</h1>
 <p class="lead2">{{ c.lead }}</p>
-<div class="cnum">{% if nums.levels %}<span><b>{{ nums.levels|arn }}</b>{{ _('levels') }}</span><span><b>{{ nums.total|arn }}</b>{{ _('lectures in the whole path') }}</span>{% endif %}<span><b>{{ nums.lectures|arn }}</b>{{ _('lectures in the level') }}</span><span><b>{{ nums.weeks|arn }}</b>{{ _('weeks per level') }}</span></div>
+<div class="cnum">{% if nums.levels %}<span><b>{{ nums.levels|arn }}</b>{{ lvword(nums.levels) }}</span><span><b>{{ nums.total|arn }}</b>{{ _('lectures in the whole path') }}</span>{% endif %}<span><b>{{ nums.lectures|arn }}</b>{{ _('lectures in the level') }}</span><span><b>{{ nums.weeks|arn }}</b>{{ _('weeks per level') }}</span></div>
 <div class="cta cta2"><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a><a class="btn gold" href="{{ url_for('placement') }}">{{ _('Free placement test') }}</a></div>
 </div></section>
 
@@ -15,7 +15,7 @@
 <thead><tr><th>{{ _('Stage') }}</th><th>{{ _('Levels') }}</th><th>{{ _('Their names') }}</th></tr></thead>
 <tbody>{% for st in stg %}<tr>
 <td class="sname"><span class="en" dir="ltr">{{ st.name }}</span></td>
-<td class="scount">{{ st.count|arn }} {{ _('levels') }}</td>
+<td class="scount">{{ lvcount(st.count) }}</td>
 <td class="slevels">{% for n in st.levels %}<span class="lvn en" dir="ltr">{{ n }}</span>{% endfor %}</td></tr>{% endfor %}</tbody>
 </table>
 <p class="muted small">{{ _('Each level runs five weeks with ten lectures, and a test at the end of it decides the next level.') }}</p>
