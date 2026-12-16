@@ -540,6 +540,22 @@ def register(app):
             raise ValueError("Start date must be one of the group's days.")
 
     @app.template_global()
+    def asset_v(name):
+        """The version stamp on a static file, taken from the file itself.
+
+        Static files are cached for a year, so their address has to change whenever the file changes. A hand-written
+        stamp is exactly what broke the courses panel: the stylesheet was replaced and every browser that had already
+        downloaded it kept the old copy for a year. This reads the file's own size and modification time, so the
+        address changes the moment the file does and nobody has to remember to bump anything.
+        """
+        import os
+        try:
+            st = os.stat(os.path.join(app.static_folder, name))
+            return "%x%x" % (int(st.st_mtime), st.st_size)
+        except OSError:
+            return "1"
+
+    @app.template_global()
     def para(text):
         """Arabic paragraphs carry English words and phrases; without isolation the browser reorders
         the punctuation around them and the sentence reads wrong. <bdi> keeps each run in its own

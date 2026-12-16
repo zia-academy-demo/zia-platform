@@ -737,6 +737,9 @@ details.acc-num>summary b{font-size:17px}}
 /* «كورساتنا» in the top bar: a panel of course names. Opens on hover with the mouse and on focus with the keyboard,
    with no script and nothing added to the page weight beyond the list of names itself. */
 .navdd{position:relative;display:inline-flex}
+/* «كورساتنا» belongs with the menu links, not with the logo: it had no order of its own, so the flex layout put it
+   before the logo and it sat to the right of it. Order 2 is where the links sit in both languages. */
+.pub-top .navdd{order:2}
 .navdd-t{display:inline-flex;align-items:center;gap:4px}
 .navdd-t:after{content:'';width:0;height:0;border-inline-start:4px solid transparent;border-inline-end:4px solid transparent;border-top:5px solid currentColor;opacity:.65;margin-inline-start:5px}
 .dd{position:absolute;top:calc(100% + 10px);inset-inline-start:0;z-index:60;background:#fff;border:1px solid #eed9e2;border-radius:12px;box-shadow:0 16px 38px #7e133726;padding:8px;min-width:250px;display:none;grid-auto-rows:min-content;gap:2px}
