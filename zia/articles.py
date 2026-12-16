@@ -358,4 +358,40 @@ ARTICLES = [
             ],
         },
     },
+
+    {
+        "slug": "ielts-band-scores",
+        "ar": {
+            "title": "درجات الآيلتس: المقياس من 0 لـ 9 وإزاي بتتحسب",
+            "excerpt": "الآيلتس مش درجة واحدة: أربع مهارات، ومتوسط، وتقريب لنص درجة. وإيه اللي بتقدر تعمله بكل درجة.",
+            "body": [
+                "الآيلتس مقياس من صفر لتسعة، وليس نجاحاً أو رسوباً. لا توجد درجة «ناجح» عامة: كل جهة تطلب الدرجة التي تحتاجها، وأنت تقارن درجتك بها. فهم المقياس قبل الامتحان يوفّر شهوراً من التحضير في الاتجاه الخطأ.",
+                "الدرجة تسعة تعني تحكماً كاملاً في اللغة: دقيق وطليق وفاهم كل حاجة. ثمانية تحكم كامل مع أخطاء قليلة غير منتظمة. سبعة تحكم جيد مع بعض الأخطاء وسوء الفهم في مواقف معينة، لكنه يتعامل مع اللغة المعقدة جيداً.",
+                "ستة تعني تحكماً فعّالاً رغم الأخطاء: تفهم وتستخدم لغة معقدة إلى حد ما، خصوصاً في المواقف المألوفة. خمسة تحكم جزئي: تتعامل مع المعنى العام في أغلب المواقف لكن بأخطاء كثيرة. أربعة قدرة محدودة في المواقف المألوفة، وثلاثة فهم عام فقط مع انقطاعات كثيرة في التواصل.",
+                "الدرجة الكلية ليست مجموعاً، بل متوسط الأربع مهارات: الاستماع والقراءة والكتابة والكلام. ولو المتوسط انتهى بـ 0.25 يُقرَّب لأعلى إلى نصف الدرجة التالية، ولو انتهى بـ 0.75 يُقرَّب لأعلى إلى الدرجة الكاملة التالية. يعني متوسط 6.25 يصبح 6.5، ومتوسط 6.75 يصبح 7.0.",
+                "وهذا مهم عملياً: مهارة واحدة ضعيفة تسحب المتوسط كله. من يحصل على 7 و7 و7 و5.5 يكون متوسطه 6.625، أي 6.5، وليس 7. لو هدفك 7، فالكتابة أو الكلام الضعيف هما أول ما يجب أن تعمل عليه، لا المهارة التي تتقنها بالفعل.",
+                "فيه نوعان للامتحان: الأكاديمي والجنرال. الأكاديمي مطلوب للدراسة الجامعية وللتسجيل في نقابات مهنية، والجنرال للهجرة وللعمل في بعض المسارات. الاختلاف الحقيقي في القراءة والكتابة: الأكاديمي فيه نصوص أطول وأكثر أكاديمية وكتابة تقرير، والجنرال فيه نصوص من الحياة اليومية وكتابة رسالة.",
+                "أما السؤال «كام درجة محتاج؟» فجوابه ليس عندنا ولا عند أي مركز: الجهة نفسها هي التي تحدد. الجامعة تحدد للقبول، وجهة الهجرة تحدد لنوع التأشيرة، وكل مسار له رقمه. الرقم يتغير بالقواعد، فتحقق من الجهة مباشرة قبل أن تحجز الامتحان، ولا تعتمد على رقم سمعته من صديق.",
+                "مدة صلاحية النتيجة: الجهة الرسمية توصي باعتبار النتيجة صالحة لمدة سنتين من تاريخ الامتحان، وبعض الجهات تقبل أطول من ذلك. تحقق من الجهة التي ستقدم لها، لأنها صاحبة القرار.",
+                "خطة عملية قبل أن تحجز: حدد الدرجة التي تطلبها الجهة، ثم اعمل امتحاناً تجريبياً كاملاً بوقته، ثم قارن الأربع مهارات بالدرجة المطلوبة. الفرق بين درجتك والدرجة المطلوبة هو منهجك، وليس كتاباً عاماً للتحضير.",
+                "وأخيراً: التحضير للآيلتس مهارة مستقلة عن الإنجليزي نفسه. واحد مستواه جيد قد يحصل على درجة أقل لأنه لا يعرف شكل الأسئلة ووقتها. لهذا يفيد التدريب على نمط الامتحان نفسه، لا على اللغة وحدها.",
+            ],
+        },
+        "en": {
+            "title": "IELTS band scores: the 0 to 9 scale and how it is worked out",
+            "excerpt": "IELTS is not one score: four skills, an average, and rounding to the nearest half band. And what each band actually means.",
+            "body": [
+                "IELTS is a scale from zero to nine, not a pass or a fail. There is no general passing score: each organisation asks for the score it needs, and you compare yours to it. Understanding the scale before the test saves months of preparing in the wrong direction.",
+                "A nine means full command of the language: accurate, fluent and complete understanding. An eight is full command with only occasional unsystematic inaccuracies. A seven is good command with some inaccuracies and misunderstandings in some situations, but a solid handling of complex language.",
+                "A six is effective command despite inaccuracies: you use and understand reasonably complex language, particularly in familiar situations. A five is partial command: you cope with the overall meaning in most situations but make many mistakes. Four is limited to familiar situations, and three is general meaning only, with frequent breakdowns.",
+                "The overall band is not a total, it is the average of the four sections: listening, reading, writing and speaking. If the average ends in .25 it rounds up to the next half band, and if it ends in .75 it rounds up to the next whole band. So an average of 6.25 becomes 6.5, and 6.75 becomes 7.0.",
+                "That matters in practice: one weak skill drags the whole average. Someone with 7, 7, 7 and 5.5 has an average of 6.625, which is 6.5, not 7. If your target is 7, writing or speaking is the first thing to work on, not the skill you already do well.",
+                "There are two tests: Academic and General Training. Academic is asked for by universities and by professional registration bodies, General Training by immigration routes and some work routes. The real difference is in reading and writing: Academic has longer academic texts and a report to write, General Training has everyday texts and a letter.",
+                "As for «what score do I need?», the answer is not ours to give and not any centre's: the organisation sets it. A university sets it for admission, an immigration authority sets it for a visa route, and each route has its own number. Rules change, so check with the organisation itself before you book the test, and do not rely on a number you heard from a friend.",
+                "How long a result lasts: the official guidance is that results are considered valid for two years from the test date, and some organisations accept them for longer. Check with the organisation you are applying to, because that is who decides.",
+                "A practical plan before booking: find the score the organisation asks for, sit one full practice test under real timing, then compare your four sections with the target. The gap between your score and the target is your syllabus, not a general preparation book.",
+                "And finally: preparing for IELTS is a skill of its own, separate from English itself. Someone with good English can score lower because he does not know the shape of the questions or the timing. That is why practising the test format matters, not only the language.",
+            ],
+        },
+    },
 ]

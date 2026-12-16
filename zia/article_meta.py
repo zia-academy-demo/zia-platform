@@ -24,6 +24,7 @@ COVER = {
     "remember-vocabulary": "vocab",
     "english-at-work": "work",
     "start-english-from-zero": "adult",
+    "ielts-band-scores": "ielts",
 }
 
 CATEGORY = {
@@ -36,6 +37,7 @@ CATEGORY = {
     "remember-vocabulary": "skills",
     "english-at-work": "work",
     "start-english-from-zero": "skills",
+    "ielts-band-scores": "exams",
 }
 
 SECTIONS = {
@@ -107,4 +109,11 @@ SECTIONS["start-english-from-zero"] = {
     "en": {1: "Start with sound, not letters", 3: "The first 300 words", 4: "One sentence a day",
            5: "Listening before speaking", 6: "Reading aloud", 7: "Grammar is not the starting point",
            8: "The commonest mistake of month one", 9: "How to measure progress", 10: "A course or an app?"},
+}
+
+SECTIONS["ielts-band-scores"] = {
+    "ar": {1: "الدرجات من 9 لـ 0", 3: "إزاي الدرجة الكلية بتتحسب", 5: "الأكاديمي والجنرال",
+           6: "الدرجة المطلوبة بتحددها الجهة", 7: "مدة الصلاحية", 8: "خطة قبل ما تحجز"},
+    "en": {1: "The bands, from 9 to 0", 3: "How the overall band is worked out", 5: "Academic and General Training",
+           6: "The score is set by the organisation", 7: "How long a result lasts", 8: "A plan before you book"},
 }
