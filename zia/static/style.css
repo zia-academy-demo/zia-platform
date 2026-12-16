@@ -722,3 +722,15 @@ details.acc-num>summary b{font-size:17px}}
 .cf b{color:var(--p);font-size:17px;font-weight:800;line-height:1.4}
 .cf span{color:var(--mu);font-size:14px;line-height:1.6}
 @media (max-width:700px){.cfacts{grid-template-columns:1fr}.cf{padding:14px 16px}}
+/* the courses page: one card per course, the whole card is the link */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.ccard{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-decoration:none;color:inherit}
+.ccard:hover{border-color:var(--pk);box-shadow:0 10px 26px #7e133714}
+.ccard h2{margin:0;font-size:20px;color:var(--p2)}
+.ccard .tg{margin:0;color:var(--mu);font-size:15px;line-height:1.6}
+.ccard .more{margin-top:auto;color:var(--p);font-weight:700;font-size:14px}
+@media (max-width:560px){.cgrid{grid-template-columns:1fr}.ccard{padding:16px 18px}}
+/* an empty course page waiting for the owner's text: the frame is visible, nothing is written inside it */
+.slot{margin:14px 0}
+.slab{display:inline-block;background:var(--soft);color:var(--p);border:1px dashed var(--pk);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700}
+.slot .ph{margin:8px 0 0;border:1px dashed var(--line);border-radius:10px;padding:18px;color:var(--mu);font-size:14px;background:#fff}

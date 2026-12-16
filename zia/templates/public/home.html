@@ -49,31 +49,18 @@
 {% if pr.offer_days is not none and pr.offer_days >= 0 %}<p class="sub" style="margin-top:18px">{{ _('The offer ends on') }} <b class="en">{{ pr.offer_ends }}</b></p>{% endif %}
 </div></section>
 {% endif %}
-<section class="sec dark" id="why"><div class="wrap"><h2>{{ L.why.title }}</h2><p class="sub">{{ L.why.subtitle }}</p>
-<div class="fgrid">{% for w in L.why['items'] %}<div class="fc"><h3>{{ w.title }}</h3><p>{{ w.body }}</p></div>{% endfor %}</div></div></section>
+
 
 <section class="sec white" id="vision"><div class="wrap vm">
 <div class="vm-card"><h2>{{ L.vision.title }}</h2><p>{{ L.vision.body }}</p></div>
 <div class="vm-card"><h2>{{ L.mission.title }}</h2><p>{{ L.mission.body }}</p></div></div></section>
 
 
-<section class="sec pale" id="how"><div class="wrap"><h2>{{ L.how.title }}</h2><p class="sub">{{ L.how.subtitle }}</p>
-<p class="lead2">{{ L.how.body }}</p>
-<div class="steps">{% for s in L.how.steps %}<div class="s act"><h3>{% if loop.index == 1 %}<a href="{{ url_for('register_student') }}">{{ s.title }}</a>{% elif loop.index == 2 %}<a href="#courses">{{ s.title }}</a>{% elif loop.index == 3 %}<a href="https://wa.me/201558082392?text={{ _('Hello Zia Academy, I want to book a course.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a>{% elif loop.index == 4 %}<a href="https://wa.me/201558082392?text={{ _('Hello Zia Academy, I want to arrange my lecture times.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a>{% elif loop.index == 5 %}<a href="{{ url_for('login') }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</h3><p>{{ s.body }}</p></div>{% endfor %}</div>
-<p class="c steps-cta"><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a></p></div></section>
 
-<section class="sec white follow" id="follow"><div class="wrap"><h2>{{ L.follow.title }}</h2>
-<p class="sub fa">{{ L.follow.sub }}</p>
-<p class="fa"><b>{{ L.follow.body }}</b></p>
-<div class="fgrid fa">{% for it in L.follow['items'] %}<div class="fc"><h3>{{ it.n }}</h3><p>{{ it.body }}</p></div>{% endfor %}</div>
-<div class="fgrid fa" style="margin-top:14px">
-{% for m in L.follow.modes %}<div class="fc {{ 'on' if m.on else 'off' }}"><h3>{{ m.title }}</h3><p>{% for para in m.body %}{{ para }}{% if not loop.last %}<br><br>{% endif %}{% endfor %}</p></div>
-{% endfor %}</div></div></section>
 
-<section class="sec pale" id="faq"><div class="wrap"><h2>{{ L.faq.title }}</h2><p class="sub">{{ L.faq.subtitle }}</p>
-<p class="lead2">{{ L.faq.body }}</p>
-<div class="faq">{% for f in L.faq['items'] %}<details{% if loop.index <= 3 %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div>
-<p class="c faq-wa"><a class="btn" href="https://wa.me/201558082392?text={{ _('Hello Zia Academy, I have a question about the courses.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ _('Have another question? Message us on WhatsApp.') }}</a></p></div></section>
+
+
+
 
 {# Google rating and count read off the live listing (Zia Academy, Training center, cid 16530678478681637156)
    on 8 December 2026 at 10:34 Cairo: 4.9 stars, 65 reviews. Re-read the listing before changing these two numbers. #}

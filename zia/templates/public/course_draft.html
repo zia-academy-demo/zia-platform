@@ -1,0 +1,26 @@
+{% extends 'base.html' %}{% block body %}{{ self.guest() }}{% endblock %}
+{% block guest %}
+<section class="sec white"><div class="wrap">
+<p class="muted small"><a href="{{ url_for('index') }}">Zia Academy</a> · <a href="{{ url_for('course_index') }}">{{ _('Our Courses') }}</a></p>
+<div class="slot"><span class="slab">{{ _('The course name') }}</span><p class="ph">{{ _('Your text goes here') }}</p></div>
+<div class="slot"><span class="slab">{{ _('One line about the course, shown on the courses page') }}</span><p class="ph">{{ _('Your text goes here') }}</p></div>
+<div class="cta cta2"><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register now') }}</a><a class="btn gold" href="{{ url_for('placement') }}">{{ _('Free placement test') }}</a></div>
+</div></section>
+
+<section class="sec pale"><div class="wrap">
+<div class="slot"><span class="slab">{{ _('The introduction') }}</span><p class="ph">{{ _('Your text goes here') }}</p></div>
+</div></section>
+
+<section class="sec white"><div class="wrap">
+<div class="slot"><span class="slab">{{ _('The levels this course runs on') }}</span><p class="ph">{{ _('Your text goes here') }}</p></div>
+<div class="slot"><span class="slab">{{ _('Weeks and lectures a week') }}</span><p class="ph">{{ _('Your text goes here') }}</p></div>
+</div></section>
+
+<section class="sec pale"><div class="wrap">
+<div class="slot"><span class="slab">{{ _('The details: who it is for, who teaches it, what the learner needs') }}</span><p class="ph">{{ _('Your text goes here') }}</p></div>
+</div></section>
+
+<section class="sec white"><div class="wrap">
+<div class="slot"><span class="slab">{{ _('Questions and answers') }}</span><p class="ph">{{ _('Your text goes here') }}</p></div>
+</div></section>
+{% endblock %}

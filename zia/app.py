@@ -332,6 +332,8 @@ def register(app):
                 resp.headers["X-Robots-Tag"] = "noindex, nofollow"
         elif request.endpoint != "static" and request.endpoint not in seo.INDEXABLE:
             resp.headers["X-Robots-Tag"] = "noindex, nofollow"
+        if getattr(g, "force_noindex", False):
+            resp.headers["X-Robots-Tag"] = "noindex, nofollow"
         if getattr(g, "lang_pinned", False):
             resp.set_cookie("lang", g.lang, max_age=365 * 86400, samesite="Lax")
         return resp
@@ -548,7 +550,7 @@ def register(app):
     def jsonld_home():
         lang = g.get("lang", "ar")
         return seo.home_jsonld(lang, LANDING.get(lang, LANDING["en"]), prices()["contact_phone"],
-                               asset_base=seo.site())
+                               asset_base=seo.site(), include_faq=False)
 
     @app.errorhandler(403)
     def e403(e):
@@ -736,8 +738,9 @@ def register(app):
                                           ORDER BY kind, levels, position, id""", (c["id"],))]
             if rows:
                 price_courses.append(dict(c, rows=rows))
+        from . import courses as CS
         return render_template("public/home.html", levels=active_levels(), stages=level_stages(), reviews=REVIEWS,
-                               price_courses=price_courses)
+                               price_courses=price_courses, home_courses=CS.listed())
 
     @app.route("/t/seen", methods=["POST"])
     def site_seen():
@@ -757,6 +760,59 @@ def register(app):
             except Exception:
                 pass
         return ("", 204)
+
+    @app.route("/why")
+    def why_page():
+        """What Zia is, why it teaches the way it does, and how a learner moves through it: the long reading that
+        used to sit in the middle of the home page."""
+        g.page_meta = seo.meta("why_page", g.get("lang", "ar"))
+        return render_template("public/why.html")
+
+    @app.route("/faq")
+    def faq_page():
+        """The questions and answers, on their own page, with their own structured data."""
+        lang = g.get("lang", "ar")
+        g.page_meta = seo.meta("faq_page", lang)
+        return render_template("public/faq.html", jsonld=seo.faq_jsonld(lang, LANDING.get(lang, LANDING["en"]), seo.site()))
+
+    @app.route("/courses")
+    def course_index():
+        """The courses page: every course on its own line, so the home page can stay short."""
+        from . import courses as CS
+        lang = g.get("lang", "ar")
+        items = CS.listed()
+        g.page_meta = {"title": "الكورسات | Zia Academy" if lang == "ar" else "Our courses | Zia Academy",
+                       "description": ("كل كورس في صفحته: هو إيه، ولمين، وإزاي تبدأ. أو اعمل اختبار تحديد المستوى المجاني."
+                                       if lang == "ar" else
+                                       "Every course on its own page: what it is, who it is for, and how to start.")}
+        return render_template("public/courses.html", items=items, lang=lang,
+                               jsonld=CS.index_jsonld(items, lang, seo.site()))
+
+    @app.route("/courses/<slug>")
+    def course_page(slug):
+        """One page per search question: the answer at the top, the facts under it, then the questions people ask.
+        The level list comes from the levels table so the page cannot promise a level the academy does not run."""
+        from . import courses as CS
+        shell = CS.draft(slug)
+        if shell:
+            # a page with its frame built and the owner's text still to come: nothing is invented, and the page
+            # stays out of the index and out of the courses list until he writes it
+            g.force_noindex = True
+            g.page_meta = {"title": "Zia Academy", "description": ""}
+            return render_template("public/course_draft.html", slug=slug, slots=shell["slots"],
+                                   robots_meta="noindex, nofollow")
+        data = CS.get(slug)
+        if not data:
+            abort(404)
+        lang = g.get("lang", "ar")
+        page = data.get(lang) or data["ar"]
+        g.page_meta = {"title": page["meta_title"], "description": page["meta_desc"]}
+        levels = q("""SELECT number, name_en, cefr, weeks, lectures, per_week FROM levels
+                      WHERE active=1 ORDER BY number""")
+        from . import courses as CS2
+        others = [(k, v) for k, v in CS2.listed() if k != slug]
+        return render_template("public/course.html", c=page, slug=slug, levels=levels, others=others, lang=lang,
+                               jsonld=CS.jsonld(slug, page, lang, seo.site()))
 
     @app.route("/articles")
     def articles():

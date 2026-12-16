@@ -2587,6 +2587,25 @@ Who to call today ||| مين يتكلم النهاردة
 Nobody is contacted automatically; a person makes the call and writes what he said. ||| مفيش أي حد بيتكلم معاهم أوتوماتيك؛ واحد بيكلم ويكتب قال إيه.
 One customer asked and did not book, and today is his day. ||| فيه عميل واحد سأل وما حجزش، والنهاردة ميعاده.
 The rest: %s students ||| الباقي: %s طالب
+The levels, in order ||| المستويات بالترتيب
+Fourteen levels, each five weeks and ten lectures. A level test at the end of each one decides the next. ||| أربعتاشر مستوى، كل واحد خمسة أسابيع وعشر محاضرات. وامتحان في آخر كل مستوى هو اللي يحدد اللي بعده.
+weeks ||| أسابيع
+Questions people ask ||| أسئلة بتتكرر
+Articles on learning English ||| مقالات عن تعلم الإنجليزية
+Open the course ||| افتح الكورس
+All courses ||| كل الكورسات
+The other courses ||| الكورسات التانية
+Not sure which one? ||| مش عارف تختار أنهي؟
+Every course has its own page: what it is, who it is for, and how to start. Pick the one that fits you, or take the free placement test and we will tell you where you belong. ||| كل كورس في صفحته: هو إيه، ولمين، وإزاي تبدأ. اختار اللي يناسبك، أو اعمل اختبار تحديد المستوى المجاني وإحنا نقولك تبدأ منين.
+The placement test is free and takes a few minutes. Its result tells you the level to start from, and we call you to arrange the group and the times. ||| اختبار تحديد المستوى مجاني وبياخد دقايق. نتيجته بتقولك تبدأ من أنهي مستوى، وبنكلمك لترتيب المجموعة والمواعيد.
+The course name ||| اسم الكورس
+Your text goes here ||| النص بتاعك هنا
+One line about the course, shown on the courses page ||| سطر واحد عن الكورس، بيظهر في صفحة الكورسات
+The introduction ||| المقدمة
+The levels this course runs on ||| المستويات اللي الكورس بيمشي عليها
+Weeks and lectures a week ||| عدد الأسابيع والمحاضرات في الأسبوع
+The details: who it is for, who teaches it, what the learner needs ||| التفاصيل: لمين، ومين بيدرّسه، والطالب محتاج إيه
+Questions and answers ||| أسئلة وأجوبة
 """
 
 AR = {}

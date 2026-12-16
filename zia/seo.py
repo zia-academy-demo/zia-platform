@@ -93,7 +93,8 @@ LANGS = ("ar", "en")
 # Endpoints a search engine may index. Everything else (the signed-in platform, uploads, the health
 # check, the language switch) is private: those responses carry X-Robots-Tag: noindex and are
 # disallowed in robots.txt.
-INDEXABLE = ("index", "register_student", "login", "articles", "article", "robots_txt", "sitemap_xml")
+INDEXABLE = ("index", "register_student", "login", "articles", "article", "course_index", "course_page",
+             "why_page", "faq_page", "robots_txt", "sitemap_xml")
 
 PUBLISHED = "2026-12-07"          # the day the articles section went live
 
@@ -130,6 +131,20 @@ PAGES = {
         "en": ("الشروط والأحكام | Zia Academy",
                "شروط الاشتراك في محاضرات Zia Academy: المجموعات والمحاضرات الخاصة، المواعيد، "
                "الغياب والتعويض، والدفع."),
+    },
+    "why_page": {
+        "ar": ("ليه زيا — طريقتنا في تعليم الإنجليزي | Zia Academy",
+               "رؤيتنا ورسالتنا، وليه بنعلّم الإنجليزي بالطريقة دي، وإزاي المتعلم بيمشي خطوة خطوة من أول مستوى لحد C1."),
+        "en": ("Why Zia — how we teach English | Zia Academy",
+               "Our vision and mission, why we teach English this way, and how a learner moves step by step from the "
+               "first level up to C1."),
+    },
+    "faq_page": {
+        "ar": ("أسئلة بتتكرر عن الكورسات | Zia Academy",
+               "إجابات عن أسئلة الناس بتسألها قبل ما تحجز: المستويات، المواعيد، الغياب والتعويض، الأونلاين، وإزاي تبدأ."),
+        "en": ("Questions people ask about the courses | Zia Academy",
+               "Answers to what people ask before booking: levels, times, absence and make-up lectures, online, and "
+               "how to start."),
     },
     "articles": {
         "ar": ("مقالات عن تعلم الإنجليزية | Zia Academy",
@@ -229,7 +244,8 @@ def robots_txt():
 
 def sitemap_paths():
     """Public pages worth listing. The articles section adds its pages here when it goes live."""
-    return ("/", "/register")
+    from . import courses as C
+    return ("/", "/register", "/courses", "/why", "/faq") + C.paths()
 
 
 def sitemap_xml(extra_paths=()):
@@ -324,7 +340,7 @@ def _clean(text, limit=320):
     return text
 
 
-def home_jsonld(lang, landing, phone=None, asset_base=None):
+def home_jsonld(lang, landing, phone=None, asset_base=None, include_faq=True):
     """Structured data for the home page, built only from facts the page itself states.
 
     No reviews, ratings or prices: the site publishes none of those, and inventing them is exactly
@@ -386,7 +402,7 @@ def home_jsonld(lang, landing, phone=None, asset_base=None):
     qa = [{"@type": "Question", "name": _clean(f.get("q"), 200),
            "acceptedAnswer": {"@type": "Answer", "text": _clean(f.get("a"), 1200)}}
           for f in faq if f.get("q") and f.get("a")]
-    if qa:
+    if include_faq and qa:
         graph.append({"@type": "FAQPage", "@id": site() + "/#faq", "inLanguage": lang, "mainEntity": qa})
     return _script({"@context": "https://schema.org", "@graph": graph})
 
@@ -394,3 +410,13 @@ def home_jsonld(lang, landing, phone=None, asset_base=None):
 def _script(obj):
     """JSON-LD body, safe to drop inside a script element."""
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def faq_jsonld(lang, landing, base):
+    """The questions as structured data, on the page that actually shows them."""
+    import json
+    faq = (landing.get("faq", {}) or {}).get("items", []) or []
+    qa = [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+          for f in faq if f.get("q") and f.get("a")]
+    return json.dumps([{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang,
+                        "mainEntity": qa}], ensure_ascii=False)
