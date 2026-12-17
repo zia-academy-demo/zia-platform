@@ -6,7 +6,7 @@
 <h1>{{ c.h1|nbparen }}</h1>
 <p class="lead2">{{ c.lead }}</p>
 {% if nums.known %}<div class="cnum">{% if nums.levels %}<span><b>{{ nums.levels|arn }}</b>{{ lvword(nums.levels) }}</span><span><b>{{ nums.total|arn }}</b>{{ _('lectures in the whole path') }}</span>{% endif %}<span><b>{{ nums.lectures|arn }}</b>{{ _('lectures in the level') }}</span><span><b>{{ nums.weeks|arn }}</b>{{ _('weeks per level') }}</span></div>{% endif %}
-<div class="cta"><a class="btn primary lg" href="{{ url_for('register_student') }}?for=test }}">{{ _('Free placement test') }}</a></div>
+<div class="cta"><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Free placement test') }}</a></div>
 </div></section>
 
 {% if stg %}<section class="sec pale"><div class="wrap">
@@ -47,5 +47,5 @@
 <div class="faq">{% for qq, aa in c.faq %}<details{% if loop.index <= 2 %} open{% endif %}><summary>{{ qq }}</summary><p>{{ aa }}</p></details>{% endfor %}</div>
 </div></section>{% endif %}
 
-<div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}?for=test }}">{{ _('Free placement test') }}</a></div>
+<div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Free placement test') }}</a></div>
 {% endblock %}

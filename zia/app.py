@@ -1277,14 +1277,8 @@ def register(app):
 
     @app.route("/register", methods=["GET", "POST"])
     def register_student():
-        # the two doors of the site (the free level test and the free lecture) both open here, and the page says
-        # which one the visitor came for instead of leaving him on a course he never picked
-        want = (request.values.get("for") or "").strip()
-        if want not in ("test", "trial"):
-            want = ""
         if g.user:
-            return redirect(url_for("student_trial") if want == "trial" else
-                            url_for("placement") if want == "test" else url_for("index"))
+            return redirect(url_for("index"))
         if not S.owners_exist(get_db()):
             return redirect(url_for("setup"))
         if request.method == "POST":
@@ -1313,7 +1307,7 @@ def register(app):
                 err = "Too many attempts. Try again in 15 minutes."
             if err:
                 flash_(tr(g.lang, err), "err")
-                return render_template("register.html", form=f, want=want), 400
+                return render_template("register.html", form=f), 400
             ex("INSERT INTO login_attempts(email,ip) VALUES('register',?)", (request.remote_addr or "",))
             uid = ex("INSERT INTO users(name,email,phone,role,password_hash,lang) VALUES(?,?,?,?,?,?)",
                      (name, email or None, phone, "student", generate_password_hash(pw), g.lang))
@@ -1329,8 +1323,8 @@ def register(app):
                 ex("UPDATE site_views SET user_id=? WHERE sid=?", (uid, vid))
             commit()
             start_session(q("SELECT * FROM users WHERE id=?", (uid,), one=True))
-            return redirect(safe_next(url_for("student_trial") if want == "trial" else url_for("placement")))
-        return render_template("register.html", form={}, want=want)
+            return redirect(safe_next(url_for("placement")))
+        return render_template("register.html", form={})
 
     @app.route("/setup", methods=["GET", "POST"])
     def setup():
