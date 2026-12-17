@@ -904,9 +904,8 @@ details.acc-num>summary b{font-size:17px}}
 .side-foot .slogan,.foot .slogan{font-weight:700}
 
 /* the body text on a course page: the same reading treatment as the homepage intro - bigger, heavier, room to
-   breathe, and justified on a wide screen. The 840px column sits on the reading edge so it lines up with the
-   heading above it instead of drifting into the middle of the page. */
-.cbody>.wrap>p.big{max-width:840px;margin-block:0 18px;margin-inline:0 auto;font-size:clamp(17px,1.7vw,20px);font-weight:600;line-height:2;color:#33202c;text-align:justify;text-align-last:start}
+   breathe, and justified on a wide screen - but it runs the full width of the page, as it always has. */
+.cbody>.wrap>p.big{margin-block:0 18px;font-size:clamp(17px,1.7vw,20px);font-weight:600;line-height:2;color:#33202c;text-align:justify;text-align-last:start}
 .cbody>.wrap>p.big:last-child{margin-block-end:0}
 @media (max-width:640px){.cbody>.wrap>p.big{font-size:17px;line-height:1.9;text-align:right}}
 
