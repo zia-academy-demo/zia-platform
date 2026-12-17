@@ -974,6 +974,13 @@ def register(app):
         """One page per search question: the answer at the top, the facts under it, then the questions people ask.
         The level list comes from the levels table so the page cannot promise a level the academy does not run."""
         from . import courses as CS
+        if slug in CS.RETIRED:
+            # a page the owner retired: the old address goes to the list rather than sitting at 200 or 404, and an
+            # English visitor keeps his language on the way
+            target = CS.RETIRED[slug]
+            if request.args.get("lang") == "en":
+                target += "?lang=en"
+            return redirect(target, code=301)
         shell = CS.draft(slug)
         if shell:
             # a page with its frame built and the owner's text still to come: nothing is invented, and the page

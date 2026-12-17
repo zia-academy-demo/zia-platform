@@ -8,76 +8,6 @@ not run.
 """
 
 COURSES = {
-    "mansoura": {
-        # the owner's word, 17 December: this course does not exist and must not appear in any list again. The page
-        # itself still answers at its own address, but nothing offers it and nothing lists it.
-        "listed": False,
-        # the Mansoura page stays on the site and in the sitemap, but its place is not the «دوراتنا» list: the words
-        # that used to be here belong in the articles, so the menu does not carry them
-        "in_menu": False,
-        "ar": {
-            "meta_title": "كورس إنجليزي في المنصورة — مجموعات صغيرة ومحاضرات أونلاين | ZIA Academy",
-            "meta_desc": "أكاديمية ZIA: كورس إنجليزي في المنصورة للأطفال والمراهقين والكبار، من المستوى الأول حتى C1، "
-                         "ومحاضرات أونلاين لمن هو خارج المنصورة. أول خطوة اختبار تحديد مستوى مجاني.",
-            "h1": "كورس إنجليزي في المنصورة",
-            "lead": "أكاديمية ZIA تدرّس الإنجليزية في المنصورة في مجموعات صغيرة، مستوى بعد مستوى، من المستوى الأول "
-                    "حتى C1. أول خطوة اختبار تحديد مستوى مجاني، وعلى أساس نتيجته نضعك في المجموعة المناسبة لك.",
-            "sections": [
-                {"h": "الكورس لمين؟",
-                 "items": ["للأطفال: تأسيس من الحروف والأصوات، ثم القراءة والكلام.",
-                           "للمراهقين: تقوية المدرسة مع كلام حقيقي، مش حفظ قواعد.",
-                           "للكبار: من يبدأ من الصفر، ومن عنده أساس وعايز يتكلم بثقة.",
-                           "ولمن هو خارج المنصورة: نفس المنهج بمحاضرات أونلاين."]},
-                {"h": "إزاي بتمشي المحاضرات؟",
-                 "items": ["محاضرات في الفرع في المنصورة، ومحاضرات أونلاين لمن هو بره.",
-                           "كل مستوى 5 أسابيع ومحاضرتان في الأسبوع.",
-                           "امتحان في آخر كل مستوى، ونتيجته هي اللي تحدد المستوى اللي بعده.",
-                           "غيابك بيتسجل، والتعويض بيتظبط مع إدارة الأكاديمية."]},
-                {"h": "إزاي تبدأ؟",
-                 "items": ["سجّل حسابك على الموقع في دقيقة.",
-                           "اعمل اختبار تحديد المستوى، وهو مجاني.",
-                           "نكلمك ونحجز لك مكانك في المجموعة اللي تناسب مستواك ومواعيدك."]},
-            ],
-            "faq": [("هل فيه اختبار تحديد مستوى؟", "أيوه، مجاني، وبيحدد نقطة البداية الصح لك، مش أقل ولا أعلى من مستواك."),
-                    ("المحاضرات أونلاين ولا في الفرع؟", "الاتنين متاحين. الفرع في المنصورة، والأونلاين لمن هو خارجها."),
-                    ("عندكم دورات للأطفال؟", "أيوه، وللأطفال مسار تأسيس منفصل يبدأ من الحروف والأصوات."),
-                    ("الكورس بكام؟", "السعر بيتحدد حسب المستوى والمجموعة، وفريق الاستقبال بيشرح لك التفاصيل قبل ما تحجز."),
-                    ("إزاي أحجز مكاني؟", "سجّل على الموقع واعمل اختبار تحديد المستوى، وبنكلمك بعدها لترتيب المجموعة والمواعيد.")],
-            "related": [("kids", "كورس إنجليزي للأطفال في المنصورة")],
-        },
-        "en": {
-            "meta_title": "English course in Mansoura — small groups and online classes | ZIA Academy",
-            "meta_desc": "ZIA Academy teaches English in Mansoura for kids, teens and adults, from the first level "
-                         "up to C1, with online classes for anyone outside Mansoura. The first step is a free "
-                         "placement test.",
-            "h1": "English course in Mansoura",
-            "lead": "ZIA Academy teaches English in Mansoura in small groups, one level after another, from the "
-                    "first level up to C1. The first step is a free placement test, and its result decides which "
-                    "group you join.",
-            "sections": [
-                {"h": "Who it is for",
-                 "items": ["Kids: a foundation that starts with letters and sounds, then reading and speaking.",
-                           "Teens: school work strengthened with real speaking, not memorised rules.",
-                           "Adults: complete beginners, and people with a base who want to speak with confidence.",
-                           "Anyone outside Mansoura: the same programme with online lectures."]},
-                {"h": "How the lectures run",
-                 "items": ["Lectures at the branch in Mansoura, and online for anyone outside it.",
-                           "Each level is five weeks, two lectures a week.",
-                           "A test at the end of every level, and its result sets the next level.",
-                           "Absence is recorded, and make-up lectures are arranged with the academy office."]},
-                {"h": "How to start",
-                 "items": ["Create your account on the site in a minute.",
-                           "Take the placement test, which is free.",
-                           "We call you and hold a place in the group that fits your level and your times."]},
-            ],
-            "faq": [("Is there a placement test?", "Yes, and it is free. It finds the right starting point for you."),
-                    ("Are lectures online or at the branch?", "Both. The branch is in Mansoura, and online is for anyone outside it."),
-                    ("Do you teach kids?", "Yes, with a separate foundation track that starts with letters and sounds."),
-                    ("How much does the course cost?", "The price depends on the level and the group, and the office explains it before you book."),
-                    ("How do I book a place?", "Register on the site and take the placement test, then we call you to arrange the group and times.")],
-            "related": [("kids", "English course for kids in Mansoura")],
-        },
-    },
     "kids": {
         "listed": False,
         "ar": {
@@ -107,7 +37,7 @@ COURSES = {
                     ("هل المحاضرات في الفرع؟", "أيوه، في فرع المنصورة."),
                     ("هل فيه متابعة لولي الأمر؟", "أيوه، تقرير بعد كل محاضرة ونتيجة كل امتحان."),
                     ("الطفل محتاج يكون عنده أساس؟", "لأ، المسار بيبدأ من الحروف والأصوات.")],
-            "related": [("mansoura", "كورس إنجليزي في المنصورة")],
+            "related": [],
         },
         "en": {
             "meta_title": "English course for kids in Mansoura — letters and sounds first | ZIA Academy",
@@ -136,10 +66,15 @@ COURSES = {
                     ("Are the lectures at the branch?", "Yes, at the Mansoura branch."),
                     ("Does the parent get updates?", "Yes: a report after every lecture and the result of every test."),
                     ("Does the child need a base first?", "No. The track starts from letters and sounds.")],
-            "related": [("mansoura", "English course in Mansoura")],
+            "related": [],
         },
     },
 }
+
+
+# Pages that are gone for good. The owner said on 17 December that the Mansoura course does not exist, so the page
+# is deleted rather than left orphaned: its old address sends the visitor to the courses list instead of a 404.
+RETIRED = {"mansoura": "/courses"}
 
 
 def get(slug):
@@ -154,7 +89,7 @@ def paths():
 def listed():
     """The courses shown on the courses page, in the order the owner lists them."""
     order = ["general-english", "business-english", "ielts", "kids", "teens", "conversation",
-             "interview-preparation", "intensive", "mansoura"]
+             "interview-preparation", "intensive"]
     return [(k, COURSES[k]) for k in order if k in COURSES and COURSES[k].get("listed")]
 
 
@@ -514,7 +449,7 @@ def draft(slug):
 # its levels and its lectures from the levels table instead of a number typed into the text. A course that is not
 # here has no range stated anywhere, and its page shows no level count rather than an invented one.
 _RANGES = {"general-english": (1, 14), "kids": (1, 14), "teens": (2, 11), "conversation": (5, 14),
-           "interview-preparation": (8, 14), "mansoura": (1, 14)}
+           "interview-preparation": (8, 14)}
 for _slug, (_lo, _hi) in _RANGES.items():
     if _slug in COURSES:
         COURSES[_slug]["range"] = {"from": _lo, "to": _hi}
