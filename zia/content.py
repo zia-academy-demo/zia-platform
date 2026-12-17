@@ -12,14 +12,17 @@ LEVELS = [
 CEFR = ["Starter", "A1", "A2", "B1", "B2", "C1"]
 LEVEL_PRICE = 1100
 
+# The owner's own names for the courses, in the order he dictated them on 17 December. The keys are the stored
+# values and never change: a lead or a student already saved with "intensive" keeps its meaning when the label does.
 COURSE_TYPES = [
-    ("general", "General English", "إنجليزي عام"),
-    ("business", "Business English", "إنجليزي أعمال"),
-    ("kids", "Kids", "أطفال"),
-    ("teens", "Teens", "مراهقين"),
-    ("interview", "Interview", "مقابلات العمل"),
-    ("ielts", "IELTS", "آيلتس"),
-    ("intensive", "Crash course", "كورس مكثف"),
+    ("general", "General English", "اللغة الإنجليزية العامة"),
+    ("business", "Professional English", "اللغة الإنجليزية المهنية"),
+    ("ielts", "IELTS preparation", "الاستعداد لاختبار الآيلتس"),
+    ("kids", "English course for kids (Kids)", "كورس إنجليزي للأطفال (Kids)"),
+    ("teens", "English course for teens (Teens)", "كورس إنجليزي للمراهقين (Teens)"),
+    ("conversation", "English conversation course", "كورس محادثة إنجليزي"),
+    ("interview", "English for job interviews", "كورس تحضير مقابلات العمل بالإنجليزي"),
+    ("intensive", "The intensive course", "كورس المضغوطين"),
 ]
 CT_KEYS = [c[0] for c in COURSE_TYPES]
 MODES = ("online", "offline")

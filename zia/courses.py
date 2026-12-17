@@ -152,7 +152,7 @@ def paths():
 def listed():
     """The courses shown on the courses page, in the order the owner lists them."""
     order = ["general-english", "business-english", "ielts", "kids", "teens", "conversation",
-             "interview-preparation", "mansoura"]
+             "interview-preparation", "intensive", "mansoura"]
     return [(k, COURSES[k]) for k in order if k in COURSES and COURSES[k].get("listed")]
 
 
@@ -507,3 +507,24 @@ _RANGES = {"general-english": (1, 14), "kids": (1, 14), "teens": (2, 11), "conve
 for _slug, (_lo, _hi) in _RANGES.items():
     if _slug in COURSES:
         COURSES[_slug]["range"] = {"from": _lo, "to": _hi}
+
+# The owner's newest course, on his dictation of 17 December: the name and the one line are his, and nothing else is
+# written on the page. No duration, no price, no levels, no schedule: those are his to give before the page says them.
+COURSES["intensive"] = {
+    "listed": True,
+    "menu": {"ar": "كورس المضغوطين", "en": "The intensive course"},
+    "ar": {
+        "meta_title": "كورس المضغوطين — إنجليزي للناس اللي ما عندهاش وقت | ZIA Academy",
+        "meta_desc": "كورس المضغوطين في ZIA Academy للناس المضغوطة واللي ما عندهاش وقت أو اللي مش فاضية.",
+        "h1": "كورس المضغوطين",
+        "lead": "للناس المضغوطة واللي ما عندهاش وقت أو اللي مش فاضية.",
+        "sections": [],
+    },
+    "en": {
+        "meta_title": "The intensive course — English for people with no time | ZIA Academy",
+        "meta_desc": "The intensive course at ZIA Academy is for busy people who have no time.",
+        "h1": "The intensive course",
+        "lead": "For busy people who have no time.",
+        "sections": [],
+    },
+}

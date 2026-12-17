@@ -1000,6 +1000,8 @@ def register(app):
             "per_week": max([r["per_week"] for r in per], default=0),
             "weeks": max([r["weeks"] for r in per], default=0),
             "total": sum(r["lectures"] for r in picked),
+            # a course with no stretch of the ladder stated gets no numbers at all, rather than the general ones
+            "known": bool(rng.get("from")),
         }
         # the stages of the ladder this course covers: the stage names and the level names come from the settings
         # tables exactly as the owner wrote them, and a stage with no level inside the course's range is left out
