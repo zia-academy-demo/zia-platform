@@ -35,6 +35,9 @@ from .landing import LANDING
 from .reviews import REVIEWS
 from . import article_meta as AM
 
+# a real address shape, not a full RFC parser: something@something.tld, no spaces
+EMAIL_RE = re.compile(r"[^@\s]+@[^@\s]+\.[A-Za-z]{2,}")
+
 EXAM_AUDIO_EXT = {"mp3", "m4a", "wav", "ogg", "webm", "mp4", "aac"}
 PQ_DOC_EXT = {"pdf", "doc", "docx"}
 
@@ -1283,9 +1286,10 @@ def register(app):
             return redirect(url_for("setup"))
         if request.method == "POST":
             f = request.form
-            # the account is the mobile number: no email is asked for and none is stored, for anyone who registers
-            # himself. Staff accounts created by an owner still carry an email and can sign in with it.
-            name, phone, email = clean(f.get("name"), 80), S.norm_phone(f.get("phone")), None
+            # the account is the mobile number, and the email is now asked for as well: he signs in with either one.
+            # Staff accounts created by an owner keep their own email and sign in the same way.
+            name, phone = clean(f.get("name"), 80), S.norm_phone(f.get("phone"))
+            email = clean(f.get("email"), 120).lower()
             pw = f.get("password", "")
             ct, mode = f.get("course_type", ""), f.get("mode", "online")
             err = None
@@ -1293,6 +1297,10 @@ def register(app):
                 err = "Enter your name."
             elif not re.fullmatch(r"01[0125][0-9]{8}", phone):
                 err = "Enter an Egyptian mobile number, like 01012345678."
+            elif not EMAIL_RE.fullmatch(email or ""):
+                err = "Enter a valid email address, like name@example.com."
+            elif q("SELECT 1 FROM users WHERE lower(email)=?", (email,), one=True):
+                err = "This email is already used. Sign in instead."
             elif not clean(f.get("hear_about"), 120):
                 err = "Tell us how you heard about us."
             elif len(pw) < 8:
@@ -1310,10 +1318,10 @@ def register(app):
                 return render_template("register.html", form=f), 400
             ex("INSERT INTO login_attempts(email,ip) VALUES('register',?)", (request.remote_addr or "",))
             uid = ex("INSERT INTO users(name,email,phone,role,password_hash,lang) VALUES(?,?,?,?,?,?)",
-                     (name, email or None, phone, "student", generate_password_hash(pw), g.lang))
+                     (name, email, phone, "student", generate_password_hash(pw), g.lang))
             ex("INSERT INTO students(user_id,course_type,mode,format,hear_about) VALUES(?,?,?,?,?)",
                (uid, ct, mode, "private" if f.get("format") == "private" else "group", clean(f.get("hear_about"), 120)))
-            S.notify_staff(get_db(), "registered", "New client registered: %s (%s).", args=(name, phone or email),
+            S.notify_staff(get_db(), "registered", "New client registered: %s (%s, %s).", args=(name, phone, email),
                            link="/admin/students/%d" % uid, dedupe="reg-u%d" % uid, admins_first=True)
             audit(uid, "registered")
             # the visitor who was here a minute ago is this account now: his own session's visits are marked with it,
