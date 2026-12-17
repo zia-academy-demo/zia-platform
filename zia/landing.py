@@ -216,13 +216,13 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                                                      'do not need anything outside: everything you need is inside '
                                                      'the course. This part matters a lot if you want to progress '
                                                      'faster.'}],
-                            'modes': [   {   'title': 'Online course',
+                            'modes': [   {   'title': 'Online',
                                              'on': True,
                                              'body': [   'The lecture is live on Zoom, and attending matters. Taking part and interacting in the lecture makes a real difference, because the instructor assesses everything that happens in it, and all of that feeds into your evaluation.',
                                                          'After every lecture the recording, the material and the tasks required of you are available to you, and you can go back to any part of the lecture.',
                                                          'Sending what is required of you and finishing it before the next lecture matters.',
                                                          'Administration is with you step by step, from the moment we spoke until you finish the course and reach the goal you want.']},
-                                         {   'title': 'Offline course',
+                                         {   'title': 'Offline',
                                              'on': False,
                                              'body': [   'The lecture takes place at our premises, and attending matters. Taking part and interacting in the lecture makes a real difference, because the instructor assesses everything that happens in it, and all of that feeds into your evaluation. After every lecture the material and your tasks are sent, and sending everything required of you before the next lecture matters.']}]}},
     'ar': {   'more': {   'title': 'أكثر من مجرد تعلّم اللغة الإنجليزية',
@@ -416,13 +416,13 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                                                      'والمصادر كتير. علشان كده ضفنا جزء Self study، فكل اللي محتاجه '
                                                      'جوه الكورس ومش هتحتاج تدور بره. الجزء ده مهم لو عايز تتقدم '
                                                      'أسرع.'}],
-                            'modes': [   {   'title': 'الكورس الأونلاين',
+                            'modes': [   {   'title': 'الأونلاين',
                                              'on': True,
                                              'body': [   'المحاضرة لايف على زوم، والالتزام بالحضور مهم جدًا. مشاركتك وتفاعلك في المحاضرة بيفرقوا كتير، لأن المدرس بيقيّم كل اللي بيحصل فيها، وكل ده بيدخل في تقييمك.',
                                                          'بعد كل محاضرة بيكون متاح ليك التسجيل والمادة العلمية والمطلوب منك من تاسكات، وتقدر ترجع لأي جزء في المحاضرة.',
                                                          'ومهم تبعت اللي مطلوب منك وتخلصه قبل المحاضرة اللي بعدها.',
                                                          'والإدارة معاك خطوة بخطوة، من أول ما اتكلمنا لحد ما تخلص الدورة وتوصل للهدف اللي انت عايزه.']},
-                                         {   'title': 'الكورس الأوفلاين',
+                                         {   'title': 'الأوفلاين',
                                              'on': False,
                                              'body': [   'المحاضرة بتبقى في مقر الأكاديمية، والالتزام بالحضور مهم جدًا. مشاركتك وتفاعلك في المحاضرة بيفرقوا كتير، لأن المدرس بيقيّم كل اللي بيحصل فيها، وكل ده بيدخل في تقييمك. بعد كل محاضرة بتتبعت المادة العلمية والتاسكات بتاعتك، ومهم تبعت كل المطلوب منك قبل المحاضرة اللي بعدها.']}]}}}
 
