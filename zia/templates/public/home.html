@@ -76,7 +76,7 @@
 {% if request.args.get('sent') == '0' %}<p class="cerr">{{ _('Please write your name and a correct mobile number.') }}</p>{% endif %}
 <label>{{ _('Your name') }}<input name="name" type="text" autocomplete="name" required></label>
 <label>{{ _('Your mobile') }}<input name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="(\+?20|0)?1[0125][0-9]{8}" required></label>
-<label>{{ _('Which course do you want?') }}<select name="course" required>
+<label>{{ _('Course') }}<select name="course" required>
 {% for slug, name in pick_courses %}<option value="{{ slug }}">{{ name }}</option>{% endfor %}
 </select></label>
 <div class="seg2"><span class="seglbl">{{ _('Online or the branch?') }}</span>

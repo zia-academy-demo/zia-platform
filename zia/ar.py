@@ -750,7 +750,7 @@ Show the prices on the home page ||| أظهر الأسعار في الصفحة �
 On: the prices show on the public home page. Off: they are hidden from it completely. ||| لما تكون شغالة: الأسعار تظهر في الصفحة الرئيسية للناس. لما تكون مقفولة: تختفي منها خالص.
 The offer ends on ||| العرض لحد يوم
 One price for each package. Everything you see is what you pay, with no extra fees. ||| سعر واحد لكل باقة، واللي بتشوفه هو اللي بتدفعه بالظبط من غير أي رسوم زيادة.
-Course ||| كورس
+Course ||| اختر الدورة المناسبة
 Add a course ||| أضف كورس
 No levels in this course yet ||| مفيش مستويات في الكورس ده لسه
 Type the course name. ||| اكتب اسم الكورس.
@@ -2706,7 +2706,6 @@ Three steps, and you are in a group. ||| تلات خطوات وتبقى في م�
 Find your level ||| حدّد مستواك
 Attend a free trial lecture ||| احضر محاضرة تجريبية
 Start in your group ||| ابدأ في مجموعتك
-Which course do you want? ||| تحب تاخد أنهي دورة؟
 """
 
 AR = {}
