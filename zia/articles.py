@@ -407,3 +407,8 @@ ARTICLES.extend(_DRAFTS)
 from .articles_geo import GEO as _GEO  # noqa: E402
 
 ARTICLES.extend(_GEO)
+
+# The articles grouped by what the reader needs, written for the whole Arabic-speaking market.
+from .articles_more import MORE as _MORE  # noqa: E402
+
+ARTICLES.extend(_MORE)

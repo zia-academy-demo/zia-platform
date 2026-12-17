@@ -23,6 +23,9 @@ COURSE = {
     "english-course-online-gulf": "general-english",
     "english-for-arabic-speakers-in-europe": "general-english",
     "english-course-prices": "general-english",
+    "placement-test-what-it-measures": "general-english",
+    "online-english-for-kids": "kids",
+    "conversation-with-nobody-to-practise-with": "conversation",
     "ielts-academic-vs-general": "ielts",
     "ielts-band-scores": "ielts",
     "job-interview-questions": "interview-preparation",
@@ -52,6 +55,9 @@ COVER = {
     "english-for-arabic-speakers-in-europe": "startzero",
     "english-course-kids-first-level": "kidslevel",
     "english-course-prices": "prices",
+    "placement-test-what-it-measures": "class",
+    "online-english-for-kids": "kidslevel",
+    "conversation-with-nobody-to-practise-with": "speaking",
 }
 
 CATEGORY = {
@@ -61,6 +67,9 @@ CATEGORY = {
     "english-course-online-gulf": "skills",
     "english-for-arabic-speakers-in-europe": "skills",
     "english-course-kids-first-level": "parents",
+    "placement-test-what-it-measures": "skills",
+    "online-english-for-kids": "parents",
+    "conversation-with-nobody-to-practise-with": "skills",
     "learn-english-as-an-adult": "skills",
     "raise-a-child-who-loves-english": "parents",
     "job-interview-questions": "work",
@@ -81,6 +90,18 @@ SECTIONS = {
     "english-for-arabic-speakers-in-europe": {
         "ar": {0: "الإجابة المختصرة", 1: "السمع لوحده مش كفاية", 4: "ساعة ثابتة في الأسبوع", 9: "أسئلة قبل ما تدفع"},
         "en": {0: "The short answer", 1: "Input is not enough", 4: "One fixed hour a week", 9: "Questions before you pay"},
+    },
+    "placement-test-what-it-measures": {
+        "ar": {0: "الإجابة المختصرة", 1: "بيقيس إيه بالظبط", 3: "إزاي بتتعمل", 5: "أشهر غلطة", 8: "بتعمل إيه بالنتيجة"},
+        "en": {0: "The short answer", 1: "What it measures", 3: "How it works", 5: "The commonest mistake", 8: "What you do with the result"},
+    },
+    "online-english-for-kids": {
+        "ar": {0: "من سن كام؟", 1: "إيه اللي بيحصل في المحاضرة", 3: "المجموعة الصغيرة", 5: "ولي الأمر بيعرف إيه", 7: "الواجب في البيت"},
+        "en": {0: "What age?", 1: "What happens in the lesson", 3: "The small group", 5: "What the parent hears", 7: "Homework at home"},
+    },
+    "conversation-with-nobody-to-practise-with": {
+        "ar": {0: "الإجابة المختصرة", 1: "الكلام مع نفسك", 2: "سجّل نفسك", 4: "اللي مبيشتغلش", 7: "لو النت مش مضمون", 8: "الروتين الأسبوعي"},
+        "en": {0: "The short answer", 1: "Talking to yourself", 2: "Record yourself", 4: "What does not work", 7: "When the connection is weak", 8: "The weekly routine"},
     },
     "english-course-prices": {
         "ar": {0: "الإجابة المختصرة", 2: "المستوى", 6: "إزاي تقارن عرضين", 8: "قبل ما تدفع"},
@@ -181,6 +202,9 @@ SECTIONS["ielts-band-scores"] = {
 DATES = {
     "english-course-online-gulf": ("2026-12-17", "2026-12-17"),
     "english-for-arabic-speakers-in-europe": ("2026-12-17", "2026-12-17"),
+    "placement-test-what-it-measures": ("2026-12-17", "2026-12-17"),
+    "online-english-for-kids": ("2026-12-17", "2026-12-17"),
+    "conversation-with-nobody-to-practise-with": ("2026-12-17", "2026-12-17"),
 }
 
 _MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو",
