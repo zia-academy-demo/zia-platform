@@ -961,7 +961,9 @@ def register(app):
         """The courses page: every course on its own line, so the home page can stay short."""
         from . import courses as CS
         lang = g.get("lang", "ar")
-        items = CS.listed()
+        # the card carries the same name as the menu and the register list, so the site never spells a course twice
+        items = [(slug, entry, C.course_label(entry["type"], lang) if entry.get("type") else entry[lang]["h1"])
+                 for slug, entry in CS.listed()]
         g.page_meta = {"title": "دوراتنا | ZIA Academy" if lang == "ar" else "Our courses | ZIA Academy",
                        "description": ("كل كورس في صفحته: هو إيه، ولمين، وإزاي تبدأ. أو اعمل اختبار تحديد المستوى المجاني."
                                        if lang == "ar" else
