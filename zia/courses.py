@@ -312,13 +312,12 @@ COURSES.update({
                          "مع متابعة مستوى بعد مستوى.",
             "h1": "كورس إنجليزي للمراهقين",
             "lead": "تقوية الإنجليزي بتاع المدرسة، وكلام حقيقي في نفس الوقت. بنمشي مستوى ورا مستوى، وبنقيس كل خطوة.",
-            "facts": [("من A1 لـ B2", "بيبدأ من المستوى اللي هو فيه، وبيطلع درجة درجة."),
-                      ("امتحان كل مستوى", "بيحدد المستوى اللي بعده.")],
+            "facts": [],
             "sections": [
                 {"h": "الكورس لمين؟",
-                 "items": ["لمراهق عايز يحسن درجاته في المدرسة.",
-                           "ومراهق فاهم القواعد لكن بيتلخبط لما يتكلم.",
-                           "ومراهق بيستعد لامتحان أو سفر بعد كام سنة."]},
+                 "items": ["للطالب اللي عايز يحسّن درجاته في المدرسة.",
+                           "وللطالب اللي فاهم القواعد لكن بيتلخبط لما يتكلم.",
+                           "وللطالب اللي بيستعد لامتحان أو سفر بعد كام سنة."]},
                 {"h": "بنشتغل على إيه؟",
                  "items": ["قواعد بسيطة ومترابطة، مش محفوظة.",
                            "قراءة نصوص أطول شوية من اللي في المدرسة.",
@@ -343,13 +342,12 @@ COURSES.update({
             "h1": "English course for teens",
             "lead": "School English strengthened, and real speaking at the same time. One level after another, with "
                     "every step measured.",
-            "facts": [("A1 to B2", "It starts where he is and climbs one step at a time."),
-                      ("A test every level", "Its result sets the level after it.")],
+            "facts": [],
             "sections": [
                 {"h": "Who it is for",
-                 "items": ["A teen who wants better marks at school.",
-                           "A teen who knows the rules but loses them when he speaks.",
-                           "A teen preparing for an exam or a move abroad later on."]},
+                 "items": ["A student who wants better marks at school.",
+                           "A student who knows the rules but loses them when he speaks.",
+                           "A student preparing for an exam or a move abroad later on."]},
                 {"h": "What we work on",
                  "items": ["Simple grammar that connects, not memorised rules.",
                            "Reading a little longer than what school asks for.",
@@ -506,11 +504,11 @@ def draft(slug):
 # The stretch of the academy's own ladder each course covers, taken from the course's own copy, so a page can count
 # its levels and its lectures from the levels table instead of a number typed into the text. A course that is not
 # here has no range stated anywhere, and its page shows no level count rather than an invented one.
-# «kids» is not here on the owner's instruction of 17 December: the number of levels on that course and the names
-# of its levels are not settled yet («عدد المستويات فيه ومسميات الليفلات دي مش موجودة لسه»), so the page shows
-# neither a count nor a stage card until he gives them.
-_RANGES = {"general-english": (1, 14), "teens": (2, 11), "conversation": (5, 14),
-           "interview-preparation": (8, 14)}
+# «kids» and «teens» are not here on the owner's instruction of 17 December: the number of levels, the level names,
+# the lecture counts and the weeks per level are not settled for either course («عدد المستويات فيه ومسميات الليفلات
+# دي مش موجودة لسه» / «مش زي الجنرال، وأنا هبقى مارلك هيتقسم إزاي»), so neither page shows a count, a stage card or
+# the weeks-per-level line until he gives them.
+_RANGES = {"general-english": (1, 14), "conversation": (5, 14), "interview-preparation": (8, 14)}
 for _slug, (_lo, _hi) in _RANGES.items():
     if _slug in COURSES:
         COURSES[_slug]["range"] = {"from": _lo, "to": _hi}
