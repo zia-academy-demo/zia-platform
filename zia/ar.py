@@ -148,7 +148,7 @@ The note was deleted. ||| الملاحظة اتمسحت.
 No group for this level yet ||| مفيش مجموعة للمستوى ده لسه
 Open a new group for this level ||| افتح مجموعة جديدة للمستوى ده
 The status in the old system ||| الحالة في النظام القديم
-At least 8 characters. ||| ٨ حروف أو أرقام على الأقل.
+At least 8 characters. ||| 8 حروف أو أرقام على الأقل.
 The test has 5 short parts: grammar, vocabulary, reading, listening and writing. ||| الاختبار 5 أجزاء قصيرة: قواعد، مفردات، قراءة، استماع، وكتابة.
 After the test you see your suggested level. The academy then contacts you for a short chat with an instructor, and you join a group. ||| بعد الاختبار بتشوف مستواك المقترح، وبعدها الأكاديمية بتكلمك لمحادثة قصيرة مع مدرس، وبعدها بتنضم لمجموعة.
 Prefer to ask first? Message us on WhatsApp. ||| عايز تسأل الأول؟ كلمنا على واتساب.
@@ -1621,7 +1621,7 @@ Presentation ||| التقديم
 Grade ||| التقدير
 Fail ||| راسب
 Your final result ||| نتيجتك النهائية
-out of 100 ||| من ١٠٠
+out of 100 ||| من 100
 Absence and the written test fill themselves. The rest is yours to type, and the total and the grade follow. ||| الغياب والامتحان التحريري بيتملوا لوحدهم. الباقي بتكتبه، والمجموع والتقدير بيطلعوا لوحدهم.
 Final exam questions ||| أسئلة امتحانات آخر المستوى
 Placement exam questions ||| أسئلة امتحان تحديد المستوى
@@ -1676,7 +1676,7 @@ Closed ||| مقفولة
 Close the year ||| اقفل السنة
 Open it again ||| افتحها تاني
 Open a new year ||| افتح سنة جديدة
-A year runs from the first of January to the end of December. Money counts in the year it was actually paid, and a closed year keeps its figures as they were. ||| السنة من ١ يناير لـ ٣١ ديسمبر. الفلوس بتتحسب في السنة اللي اتدفعت فيها فعلًا، والسنة المقفولة أرقامها بتفضل زي ما هي.
+A year runs from the first of January to the end of December. Money counts in the year it was actually paid, and a closed year keeps its figures as they were. ||| السنة من 1 يناير لـ 31 ديسمبر. الفلوس بتتحسب في السنة اللي اتدفعت فيها فعلًا، والسنة المقفولة أرقامها بتفضل زي ما هي.
 The groups that are still running carry into the new year with their students; the money of a closed year stays in it. ||| المجموعات اللي لسه شغالة بتكمل في السنة الجديدة بطلابها، وفلوس السنة المقفولة بتفضل جواها.
 The year is open. ||| السنة اتفتحت.
 The year is closed. ||| السنة اتقفلت.
@@ -1685,7 +1685,7 @@ Type the year. ||| اكتب السنة.
 This year is already there. ||| السنة دي موجودة بالفعل.
 Close the open year before you open a new one. ||| اقفل السنة المفتوحة قبل ما تفتح سنة جديدة.
 The years ||| السنوات
-The home tracker runs for lectures 1 to 8; lectures 9 and 10 have none. Pick the level and the lecture, then add the questions one by one or upload them from a file. Multiple choice and listening are corrected automatically. Writing is corrected by the instructor. Speaking: the student records their voice. ||| الهوم تراكر للمحاضرات من ١ لـ ٨ بس؛ المحاضرة ٩ و١٠ مفيش لهم هوم تراكر. اختار المستوى والمحاضرة، وبعدين ضيف الأسئلة سؤال سؤال أو ارفعها من ملف. الاختيار من متعدد والاستماع بيتصححوا أوتوماتيك. الكتابة بيصححها المدرس. التحدث: الطالب بيسجل صوته.
+The home tracker runs for lectures 1 to 8; lectures 9 and 10 have none. Pick the level and the lecture, then add the questions one by one or upload them from a file. Multiple choice and listening are corrected automatically. Writing is corrected by the instructor. Speaking: the student records their voice. ||| الهوم تراكر للمحاضرات من 1 لـ 8 بس؛ المحاضرة 9 و10 مفيش لهم هوم تراكر. اختار المستوى والمحاضرة، وبعدين ضيف الأسئلة سؤال سؤال أو ارفعها من ملف. الاختيار من متعدد والاستماع بيتصححوا أوتوماتيك. الكتابة بيصححها المدرس. التحدث: الطالب بيسجل صوته.
 Audio for this question ||| الصوت بتاع السؤال ده
 Save the audio ||| احفظ الصوت
 Pick the audio file first. ||| اختار ملف الصوت الأول.
@@ -1707,11 +1707,11 @@ Six options kept ||| ست اختيارات محفوظة
 Nothing is ready to save yet: every question still needs its text, and a choice question needs its options and the correct one. ||| لسه مفيش سؤال جاهز للحفظ: كل سؤال محتاج نصه، وسؤال الاختيار محتاج اختياراته والإجابة الصح.
 Placement test results ||| نتيجة اختبار تحديد المستوى
 No placement questions yet. ||| لسه مفيش أسئلة لاختبار تحديد المستوى.
-There is one placement test for everybody, so there is no level to pick. Grammar and vocabulary are scored automatically by CEFR step (a step is passed with 60% correct); the essay is reviewed by an instructor. Add the questions one by one, or upload them from a file and check them before saving. ||| فيه اختبار تحديد مستوى واحد للكل، فمفيش مستوى تختاره. القواعد والمفردات بيتصححوا أوتوماتيك على حسب خطوة الـ CEFR (الخطوة بتتعدي بـ ٦٠٪ صح)، والمقال بيراجعه مدرس. ضيف الأسئلة سؤال سؤال، أو ارفعها من ملف وراجعها قبل الحفظ.
+There is one placement test for everybody, so there is no level to pick. Grammar and vocabulary are scored automatically by CEFR step (a step is passed with 60% correct); the essay is reviewed by an instructor. Add the questions one by one, or upload them from a file and check them before saving. ||| فيه اختبار تحديد مستوى واحد للكل، فمفيش مستوى تختاره. القواعد والمفردات بيتصححوا أوتوماتيك على حسب خطوة الـ CEFR (الخطوة بتتعدي بـ 60% صح)، والمقال بيراجعه مدرس. ضيف الأسئلة سؤال سؤال، أو ارفعها من ملف وراجعها قبل الحفظ.
 Our branch is in Mansoura ||| فرعنا في المنصورة
 Mansoura branch ||| فرع المنصورة
 Free development plan ||| خطة تطوير مجانية
-Free placement test ||| امتحان تحديد المستوى المجاني
+Free placement test ||| امتحان تحديد المستوى مجاني
 Free trial lecture ||| المحاضرة المجانية
 Sign up now ||| سجل الآن
 Mobile number or email ||| رقم الموبايل أو الإيميل
@@ -2032,9 +2032,9 @@ The level is showing again. ||| المستوى ظاهر تاني.
 Everything about the levels is on this page: the stages, and for each level its name in both languages, its price, its weeks, its lectures, how many lectures a week, and its final exam. Change it here once and it is changed everywhere the level shows: the groups that sit in it, the students on it, and the roadmap on the public page. ||| كل حاجة عن المستويات هنا: المراحل، ولكل مستوى اسمه بالعربي والإنجليزي، وسعره، وأسابيعه، وعدد محاضراته، وكام محاضرة في الأسبوع، وامتحان آخر المستوى. تعدّلها هنا مرة واحدة فتتعدل في كل مكان المستوى بيظهر فيه: المجموعات اللي فيه، والطلبة اللي عليه، والخريطة في الصفحة الخارجية.
 A price change applies from today: new groups and new bookings pay the new price, and every group or student already booked keeps the price they were booked at. ||| تعديل السعر بيسري من النهارده: المجموعات الجديدة والحجوزات الجديدة بتدفع السعر الجديد، وكل مجموعة أو طالب محجوز قبل كده بيفضل على السعر اللي اتحجز بيه.
 What a student pays for a package is on the offers page, not here: the level price is the unit, and the package price is what is charged. ||| اللي الطالب بيدفعه على الباكدج في صفحة العروض والأسعار، مش هنا: سعر المستوى هو الوحدة، وسعر الباكدج هو اللي بيتحصل.
-1. The question text (type it here, or leave it empty and attach a file) ||| ١. نص السؤال (اكتبه هنا، أو سيبها فاضية وارفع ملف)
-2. A PDF or Word file for the question (you can pick more than one) ||| ٢. مرفق PDF أو وورد للسؤال (تقدر تختار أكتر من ملف)
-3. The audio for the question (you can pick more than one) ||| ٣. أوديو السؤال (تقدر تختار أكتر من ملف)
+1. The question text (type it here, or leave it empty and attach a file) ||| 1. نص السؤال (اكتبه هنا، أو سيبها فاضية وارفع ملف)
+2. A PDF or Word file for the question (you can pick more than one) ||| 2. مرفق PDF أو وورد للسؤال (تقدر تختار أكتر من ملف)
+3. The audio for the question (you can pick more than one) ||| 3. أوديو السؤال (تقدر تختار أكتر من ملف)
 Type the question, or attach a PDF or Word file for it, and fill the 4 options. ||| اكتب السؤال أو ارفع ملف ليه، واملا الاختيارات الأربعة.
 The question is in the attached file ||| السؤال في الملف المرفق
 The question text ||| نص السؤال
@@ -2113,7 +2113,7 @@ His actions ||| حركاته
 No actions in this range. ||| مفيش حركات في الفترة دي.
 the actions, the clients, the bookings and the follow-ups follow this range; the evaluation stays monthly ||| الحركات والعملاء والحجوزات والمتابعات بيتبعوا الفترة دي؛ التقييم بيفضل شهري
 Attendance and absence ||| الحضور والغياب
-the last 7 days ||| آخر ٧ أيام
+the last 7 days ||| آخر 7 أيام
 Who attended and who did not, student by student, from the same record the alerts page reads. ||| مين حضر ومين غاب، طالب طالب، من نفس السجل اللي صفحة التنبيهات بتقراه.
 absences ||| غياب
 did not attend ||| ما حضروش
@@ -2209,7 +2209,7 @@ No copy leaves the hosting account now, and the nightly archive stays on the ser
 Previous ||| اللي قبل
 Too many tries. Wait a few minutes, then try again. ||| حاولت كتير. استنى شوية وجرب تاني.
 The request could not be understood. Go back and try again. ||| الطلب مش مفهوم. ارجع وجرب تاني.
-File too large (max 15 MB). ||| الملف كبير أوي (الحد ١٥ ميجا).
+File too large (max 15 MB). ||| الملف كبير أوي (الحد 15 ميجا).
 Page not found. ||| الصفحة مش موجودة.
 You do not have access to this page. ||| مش مسموح لك تفتح الصفحة دي.
 Password changed. Every other open session of this account is signed out. ||| كلمة السر اتغيرت. أي جلسة تانية مفتوحة على الحساب ده اتقفلت.
@@ -2588,7 +2588,7 @@ Nobody is contacted automatically; a person makes the call and writes what he sa
 One customer asked and did not book, and today is his day. ||| فيه عميل واحد سأل وما حجزش، والنهاردة ميعاده.
 The rest: %s students ||| الباقي: %s طالب
 The levels, in order ||| المستويات بالترتيب
-Fourteen levels, each five weeks and ten lectures. A level test at the end of each one decides the next. ||| أربعتاشر مستوى، كل واحد خمسة أسابيع وعشر محاضرات. وامتحان في آخر كل مستوى هو اللي يحدد اللي بعده.
+Fourteen levels, each five weeks and ten lectures. A level test at the end of each one decides the next. ||| 14 مستوى، كل واحد 5 أسابيع و10 محاضرات. وامتحان في آخر كل مستوى هو اللي يحدد اللي بعده.
 weeks ||| أسابيع
 Questions people ask ||| أسئلة بتتكرر
 Articles on learning English ||| مقالات عن تعلم الإنجليزية
@@ -2631,7 +2631,7 @@ No certificate is issued from this test. ||| الاختبار ده مش بيطل
 Hello ZIA Academy, I took the online test and I want to book the oral test. ||| أهلاً ZIA Academy، عملت الاختبار الأونلاين وعايز أحجز الاختبار الشفوي.
 Book the oral test ||| احجز الاختبار الشفوي
 Take the test again ||| اعمل الاختبار تاني
-A free placement test, in five minutes ||| اختبار تحديد مستوى مجاني في خمس دقايق
+A free placement test, in five minutes ||| اختبار تحديد مستوى مجاني في 5 دقايق
 A short test, no account and no payment. At the end you get your approximate level, and we call you to arrange the oral test that confirms it. ||| اختبار قصير، من غير حساب ومن غير فلوس. في الآخر بتشوف مستواك التقريبي، وبنكلمك نرتب الاختبار الشفوي اللي بيأكده.
 Your phone ||| رقم الموبايل
 Show my approximate level ||| اعرف مستواي التقريبي
@@ -2642,13 +2642,13 @@ Your mobile number is the ID you sign in with. ||| رقم موبايلك هو ا
 The result gives you an approximate level, and the oral test is the one that confirms it. ||| النتيجة بتديك مستوى تقريبي، والاختبار الشفوي هو اللي بيأكده.
 One right answer for each question ||| لكل سؤال إجابة واحدة صح
 The test is short, and your result stays in your account. ||| الاختبار قصير، ونتيجته بتفضل محفوظة في حسابك.
-A free placement test in five minutes ||| اختبار تحديد المستوى المجاني في خمس دقايق
-Twelve questions in five minutes. Register first, it is free with one password, then the test opens for you straight away and you see your result in your account. ||| ١٢ سؤال في خمس دقايق. سجّل الأول مجانًا بكلمة سر واحدة، وبعدها الاختبار بيفتح لك على طول وبتشوف نتيجتك في حسابك.
+A free placement test in five minutes ||| اختبار تحديد المستوى المجاني في 5 دقايق
+Twelve questions in five minutes. Register first, it is free with one password, then the test opens for you straight away and you see your result in your account. ||| 12 سؤال في 5 دقايق. سجّل الأول مجانًا بكلمة سر واحدة، وبعدها الاختبار بيفتح لك على طول وبتشوف نتيجتك في حسابك.
 The result gives you an approximate level, and the oral test is the one that confirms it. ||| النتيجة بتديك مستوى تقريبي، والاختبار الشفوي هو اللي بيأكده.
 Nothing about you is shown publicly: your name and number only, and the academy uses them to call you. ||| مفيش حاجة عنك بتظهر للناس — اسمك ورقمك وبس، والأكاديمية بتستخدمهم عشان نكلمك.
 Already have an account? Sign in and take the test ||| عندك حساب؟ ادخل وامتحن
 The result is a guide only. Your final level is set by the oral test. ||| النتيجة استرشادية، ومستواك النهائي بيتحدد في الاختبار الشفوي.
-Twelve questions and five minutes. Registration comes first, it is free and it takes a minute, then the test opens for you straight away and your result stays in your account. ||| ١٢ سؤال في خمس دقايق. التسجيل الأول، مجاني وباخد دقيقة، وبعدها الاختبار يفتح لك على طول ونتيجتك تفضل محفوظة في حسابك.
+Twelve questions and five minutes. Registration comes first, it is free and it takes a minute, then the test opens for you straight away and your result stays in your account. ||| 12 سؤال في 5 دقايق. التسجيل الأول، مجاني وباخد دقيقة، وبعدها الاختبار يفتح لك على طول ونتيجتك تفضل محفوظة في حسابك.
 Registration is free: no money and no card. ||| التسجيل مجاني: مفيش فلوس ومفيش كارت.
 Then the placement test opens for you straight away. ||| وبعدها اختبار تحديد المستوى يفتح لك على طول.
 Your mobile number is your account: you sign in with it, and there is no email at all. ||| رقم موبايلك هو حسابك — بتدخل بيه، ومفيش إيميل خالص.
@@ -2656,9 +2656,9 @@ The result is an approximate level. The oral test is the one that confirms it. |
 Nothing about you is shown publicly. Your name, number and result are what the academy uses to call you. ||| مفيش حاجة عنك بتظهر للناس. اسمك ورقمك ونتيجتك هي اللي الأكاديمية بتستخدمها عشان تكلمك.
 Register free and start the test ||| سجّل مجانًا وابدأ الاختبار
 Already have an account? Sign in and start ||| عندك حساب؟ ادخل وابدأ
-The test has twelve multiple-choice questions from the academy question bank, and it does not issue a certificate. ||| الاختبار ١٢ سؤال اختيار من متعدد من بنك أسئلة الأكاديمية، ومش بيصدر شهادة.
-The test is twelve questions in five minutes, and your result stays in your account. ||| الاختبار ١٢ سؤال في خمس دقايق، ونتيجتك تفضل محفوظة في حسابك.
-Twelve questions, one right answer each ||| ١٢ سؤال، لكل سؤال إجابة واحدة صح
+The test has twelve multiple-choice questions from the academy question bank, and it does not issue a certificate. ||| الاختبار 12 سؤال اختيار من متعدد من بنك أسئلة الأكاديمية، ومش بيصدر شهادة.
+The test is twelve questions in five minutes, and your result stays in your account. ||| الاختبار 12 سؤال في 5 دقايق، ونتيجتك تفضل محفوظة في حسابك.
+Twelve questions, one right answer each ||| 12 سؤال، لكل سؤال إجابة واحدة صح
 You are in as %s, and your number is saved in your account: ||| داخل باسم %s، ورقمك محفوظ في حسابك:
 Your answers stay in your account with the result, so the academy can call you about it. ||| إجاباتك بتتحفظ مع النتيجة في حسابك، عشان الأكاديمية تكلمك عليها.
 You tried the test more than once in a short time. Try again in a little while. ||| جرّبت الاختبار أكتر من مرة في وقت قصير. جرّب تاني بعد شوية.
@@ -2678,7 +2678,7 @@ lectures in the level ||| محاضرات في المستوى
 weeks per level ||| أسابيع للمستوى
 The stages, and the levels inside each one ||| المراحل، والمستويات اللي جواها
 Their names ||| أسماء المستويات
-Each level runs five weeks with ten lectures, and a test at the end of it decides the next level. ||| كل مستوى خمسة أسابيع و١٠ محاضرات، وامتحان في آخر كل مستوى هو اللي يحدد اللي بعده.
+Each level runs five weeks with ten lectures, and a test at the end of it decides the next level. ||| كل مستوى 5 أسابيع و10 محاضرات، وامتحان في آخر كل مستوى هو اللي يحدد اللي بعده.
 The course that covers this is our ||| الكورس اللي بيغطي الموضوع ده عندنا هو
 Start from the course itself ||| ابدأ من الكورس نفسه
 The course page has the levels, the lectures in each level, and how to start. ||| صفحة الكورس فيها المستويات، وعدد المحاضرات في كل مستوى، وإزاي تبدأ.

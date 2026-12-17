@@ -354,18 +354,6 @@ def register(app):
         return "مستوى" if (n == 1 or n >= 11) else "مستويات"
 
     @app.template_global()
-    def wkword(n):
-        """The weeks figure in words in Arabic: the digit five «٥» reads as a zero at chip size, so it says «خمسة»."""
-        words = {3: "ثلاثة", 4: "أربعة", 5: "خمسة", 6: "ستة", 7: "سبعة", 8: "ثمانية", 9: "تسعة", 10: "عشرة"}
-        try:
-            n = int(n or 0)
-        except (TypeError, ValueError):
-            n = 0
-        if g.get("lang", "ar") != "ar":
-            return None
-        return words.get(n)
-
-    @app.template_global()
     def lvcount(n):
         """How many levels, said the way a person says it: ١ مستوى، ٣ مستويات، ١٤ مستوى."""
         try:
@@ -380,9 +368,9 @@ def register(app):
 
     @app.template_filter("arn")
     def _arn(n):
-        """Numbers in the reader's digits: ٣ in Arabic, 3 in English."""
-        txt = str(n)
-        return txt.translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")) if getattr(g, "lang", "ar") == "ar" else txt
+        """Every figure on the site is written in Latin digits, 3 in Arabic and in English alike: the owner's rule is
+        that a number never changes shape with the language, and never sits beside a word for the same figure."""
+        return str(n)
 
     @app.template_filter("nbparen")
     def _nbparen(text):
