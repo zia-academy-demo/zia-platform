@@ -2679,6 +2679,9 @@ weeks per level ||| أسابيع للمستوى
 The stages, and the levels inside each one ||| المراحل، والمستويات اللي جواها
 Their names ||| أسماء المستويات
 Each level runs five weeks with ten lectures, and a test at the end of it decides the next level. ||| كل مستوى خمسة أسابيع و١٠ محاضرات، وامتحان في آخر كل مستوى هو اللي يحدد اللي بعده.
+The course that covers this is our ||| الكورس اللي بيغطي الموضوع ده عندنا هو
+Start from the course itself ||| ابدأ من الكورس نفسه
+The course page has the levels, the lectures in each level, and how to start. ||| صفحة الكورس فيها المستويات، وعدد المحاضرات في كل مستوى، وإزاي تبدأ.
 """
 
 AR = {}
