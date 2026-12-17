@@ -1,14 +1,13 @@
-"""Three articles written from the content plan, held as drafts.
+"""Three articles written from the content plan, published.
 
-A draft is in ARTICLES so the page renders for a preview link, and marked with draft=True so it stays out of the
-articles list, out of the sitemap, out of the "read next" boxes and out of the index (X-Robots-Tag: noindex).
-Nothing here is visible to a visitor until the owner says so and the flag comes off.
+They were held as drafts until the owner read them and said go: a draft renders for a preview link and stays out of the
+articles list, the sitemap, the "read next" boxes and the index. The draft flag is gone, so they are ordinary articles
+now. Any future draft uses the same flag.
 """
 
 DRAFTS = [
     {
         "slug": "english-course-mansoura",
-        "draft": True,
         "ar": {
             "title": "كورس إنجليزي في المنصورة: إزاي تختار المكان الصح قبل ما تحجز",
             "excerpt": "قبل ما تحجز في أي مكان، فيه سبع أسئلة بتفرق بين كورس بيرفع مستواك فعلاً وكورس بتدفع فيه وتخرج زي ما دخلت. دي الأسئلة، وإزاي تسألها.",
@@ -76,7 +75,6 @@ DRAFTS = [
     },
     {
         "slug": "english-course-online-egypt",
-        "draft": True,
         "ar": {
             "title": "كورس إنجليزي أونلاين في مصر: إيه اللي بيفرق بين كورس وكورس",
             "excerpt": "كل الكورسات الأونلاين شكلها واحد في الإعلان: فيديو ومدرس وشهادة. الفرق الحقيقي في أربع حاجات بس، ودي اللي بتحدد إذا كنت هتتكلم ولا لأ.",
@@ -144,7 +142,6 @@ DRAFTS = [
     },
     {
         "slug": "english-course-kids-first-level",
-        "draft": True,
         "ar": {
             "title": "كورس إنجليزي للأطفال: من كام سنة، وإيه اللي الطفل بيعمله في أول مستوى",
             "excerpt": "السؤال اللي كل أب وأم بيسأله: ابني يبدأ إمتى؟ والإجابة العملية: يبدأ لما يكون قادر يسمع الحرف ويقول صوته، والمسار عندنا بيبدأ من سن المدرسة الابتدائية بعد مقابلة قصيرة.",
