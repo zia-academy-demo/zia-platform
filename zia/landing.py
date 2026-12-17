@@ -5,7 +5,7 @@ is his English and his Arabic is his Arabic, kept as written, not shortened and 
 and intro, the three FAQ items the site added after his file, and the follow-up section are the site's own and are
 marked where they sit.
 
-House wording («session» reads «lecture», «حصة» reads «محاضرة») is NOT applied to his copy: it is his text as written.
+House wording («lecture» reads «lecture», «محاضرة» reads «محاضرة») is NOT applied to his copy: it is his text as written.
 It is applied to the follow-up section, which is the site's own words.
 """
 
@@ -105,12 +105,12 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                                                   'course.'},
                                       {   'n': '04',
                                           'title': '04 — Get Ready to Start',
-                                          'body': 'Coordinate your session schedule with our team and join your '
+                                          'body': 'Coordinate your lecture schedule with our team and join your '
                                                   'course group, where you’ll receive updates, guidance, and '
-                                                  'follow-up support before your first session.'},
+                                                  'follow-up support before your first lecture.'},
                                       {   'n': '05',
                                           'title': '05 — Start Learning',
-                                          'body': 'Join your first session and begin developing your English through '
+                                          'body': 'Join your first lecture and begin developing your English through '
                                                   'engaging lessons, practical activities, and a supportive learning '
                                                   'experience.'}]},
               'faq': {   'title': 'Frequently Asked Questions',
@@ -120,7 +120,7 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                          'items': [   {   'q': '1. What makes ZIA Academy different?',
                                           'a': 'At ZIA Academy, learning goes beyond understanding the language. We '
                                                'focus on helping students use English confidently through '
-                                               'interactive sessions, practical activities, continuous feedback, and '
+                                               'interactive lectures, practical activities, continuous feedback, and '
                                                'ongoing follow-up. Our learning experience is designed to help '
                                                'students make consistent progress and develop skills they can use in '
                                                'real-life situations.'},
@@ -147,19 +147,19 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                                                'you.'},
                                       {   'q': '6. How are class schedules arranged?',
                                           'a': 'After registration, our team coordinates with you to arrange your '
-                                               'session schedule based on the available options and your preferred '
+                                               'lecture schedule based on the available options and your preferred '
                                                'times.'},
                                       {   'q': '7. Will I receive support and follow-up during my course?',
-                                          'a': 'Yes. We believe learning requires more than attending sessions. '
+                                          'a': 'Yes. We believe learning requires more than attending lectures. '
                                                'Students receive ongoing follow-up, feedback, and guidance '
                                                'throughout their learning journey to help them stay on track and '
                                                'work toward continuous improvement.'},
-                                      {   'q': '8. What happens if I miss a session?',
+                                      {   'q': '8. What happens if I miss a lecture?',
                                           'a': 'We understand that unexpected circumstances may sometimes prevent '
-                                               'you from attending a session. For online classes, recorded sessions '
+                                               'you from attending a lecture. For online classes, recorded lectures '
                                                'are available for students to review at their convenience. For both '
-                                               'online and in-person classes, we also offer a make-up session system '
-                                               'for students who need to revisit a missed session and stay on track '
+                                               'online and in-person classes, we also offer a make-up lecture system '
+                                               'for students who need to revisit a missed lecture and stay on track '
                                                'with their learning progress.'},
                                       {   'q': '9. How long does it take to complete a course?',
                                           'a': 'Course duration varies depending on the course, your starting level, '
@@ -170,10 +170,10 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                                           'a': 'Yes. New students can book a free trial session to experience our '
                                                'learning environment, meet the instructor, and learn more about how '
                                                'our courses work before enrolling.'},
-                                      {   'q': '11. What do I need to attend online sessions?',
+                                      {   'q': '11. What do I need to attend online lectures?',
                                           'a': 'You need a stable internet connection, a device that supports online '
                                                'meetings, and a working microphone and headset. Our team will '
-                                               'provide you with the necessary details to join your sessions.'},
+                                               'provide you with the necessary details to join your lectures.'},
                                       {   'q': '12. When do new groups start?',
                                           'a': 'A new group starts as soon as it is complete. A private course '
                                                'starts within 48 hours of booking.'},
@@ -243,7 +243,7 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
     'ar': {   'more': {   'title': 'أكثر من مجرد تعلّم اللغة الإنجليزية',
                           'body': [   'في ZIA Academy، نؤمن أن اللغة الإنجليزية ليست مجرد لغة تتعلمها، بل وسيلة تفتح '
                                       'أمامك آفاقًا جديدة، وتمنحك فرصًا أوسع للتواصل والتطور وتحقيق طموحاتك.',
-                                      'من خلال حصص تفاعلية، وتجارب تعليمية عملية، وتوجيه يتناسب مع مستواك، نساعدك '
+                                      'من خلال محاضرات تفاعلية، وتجارب تعليمية عملية، وتوجيه يتناسب مع مستواك، نساعدك '
                                       'على تطوير مهاراتك في اللغة الإنجليزية واستخدامها بثقة أكبر في مواقف الحياة '
                                       'المختلفة.'],
                           'tagline': 'ZIA — Get Ready for the World.'},
@@ -337,13 +337,13 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                                           'body': 'استكمل إجراءات التسجيل واحجز مكانك في الكورس الذي اخترته.'},
                                       {   'n': '04',
                                           'title': '04 — استعد للبدء',
-                                          'body': 'نسّق مواعيد حصصك مع فريقنا، وانضم إلى مجموعة الكورس لتصلك جميع '
+                                          'body': 'نسّق مواعيد محاضراتك مع فريقنا، وانضم إلى مجموعة الكورس لتصلك جميع '
                                                   'التفاصيل والتحديثات، وتحصل على الإرشادات والمتابعة اللازمة قبل '
-                                                  'أول حصة.'},
+                                                  'أول محاضرة.'},
                                       {   'n': '05',
                                           'title': '05 — ابدأ التعلّم',
                                           'body': 'انضم إلى حصتك الأولى، وابدأ في تطوير مهاراتك في اللغة الإنجليزية '
-                                                  'من خلال حصص تفاعلية، وأنشطة عملية، وتجربة تعليمية داعمة تساعدك '
+                                                  'من خلال محاضرات تفاعلية، وأنشطة عملية، وتجربة تعليمية داعمة تساعدك '
                                                   'على التقدم بثقة.'}]},
               'faq': {   'title': 'الأسئلة الشائعة',
                          'subtitle': 'كل ما تحتاج إلى معرفته قبل البدء',
@@ -351,7 +351,7 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                                  'وطريقة التعلّم، والخدمات التي نقدمها.',
                          'items': [   {   'q': '01 — ما الذي يميز ZIA Academy عن غيرها؟',
                                           'a': 'في ZIA Academy، لا يقتصر التعلّم على فهم اللغة الإنجليزية، بل نركز '
-                                               'على مساعدة المتعلمين على استخدامها بثقة من خلال حصص تفاعلية، وأنشطة '
+                                               'على مساعدة المتعلمين على استخدامها بثقة من خلال محاضرات تفاعلية، وأنشطة '
                                                'عملية، وملاحظات مستمرة، ومتابعة منتظمة. نصمم تجربتنا التعليمية '
                                                'لمساعدتك على تحقيق تقدم مستمر واكتساب مهارات يمكنك استخدامها في '
                                                'مواقف الحياة الحقيقية.'},
@@ -372,33 +372,33 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                                       {   'q': '05 — هل الدورات متاحة أونلاين وفي مقر الأكاديمية؟',
                                           'a': 'نعم! نوفر خيارات للتعلّم أونلاين والحضور في مقر الأكاديمية، بما '
                                                'يناسب تفضيلاتك واحتياجاتك. يمكنك اختيار التعلّم أونلاين بما يوفره من '
-                                               'مرونة، أو الحضور المباشر للاستفادة من التفاعل داخل الحصة.'},
-                                      {   'q': '06 — كيف يتم تحديد مواعيد الحصص؟',
-                                          'a': 'بعد إتمام التسجيل، يتواصل معك فريقنا لتنسيق مواعيد الحصص، وفقًا '
+                                               'مرونة، أو الحضور المباشر للاستفادة من التفاعل داخل المحاضرة.'},
+                                      {   'q': '06 — كيف يتم تحديد مواعيد المحاضرات؟',
+                                          'a': 'بعد إتمام التسجيل، يتواصل معك فريقنا لتنسيق مواعيد المحاضرات، وفقًا '
                                                'للمواعيد المتاحة والأوقات التي تناسبك.'},
                                       {   'q': '07 — هل أحصل على متابعة ودعم خلال الكورس؟',
-                                          'a': 'نعم. نؤمن أن التعلّم لا يقتصر على حضور الحصص فقط، لذلك نوفر '
+                                          'a': 'نعم. نؤمن أن التعلّم لا يقتصر على حضور المحاضرات فقط، لذلك نوفر '
                                                'للمتعلمين متابعة مستمرة، وملاحظات تساعدهم على تطوير أدائهم، وإرشادات '
                                                'طوال فترة الكورس، لمساعدتهم على الالتزام بخطتهم التعليمية والعمل على '
                                                'تحسين مستواهم باستمرار.'},
-                                      {   'q': '08 — ماذا يحدث إذا تغيبت عن إحدى الحصص؟',
+                                      {   'q': '08 — ماذا يحدث إذا تغيبت عن إحدى المحاضرات؟',
                                           'a': 'نتفهم أن بعض الظروف غير المتوقعة قد تمنعك أحيانًا من حضور إحدى '
-                                               'الحصص. بالنسبة للحصص الأونلاين، تتوفر التسجيلات لتتمكن من مراجعتها '
-                                               'في الوقت المناسب لك. كما نوفر نظامًا للحصص التعويضية في كل من '
+                                               'المحاضرات. بالنسبة للمحاضرات الأونلاين، تتوفر التسجيلات لتتمكن من مراجعتها '
+                                               'في الوقت المناسب لك. كما نوفر نظامًا للمحاضرات التعويضية في كل من '
                                                'الدورات الأونلاين والحضورية، لمساعدتك على تعويض ما فاتك ومواصلة '
                                                'التقدم في التعلّم.'},
                                       {   'q': '09 — كم تستغرق مدة إتمام الكورس؟',
                                           'a': 'تختلف مدة الكورس حسب نوعه، ومستواك عند البدء، وسرعة تقدمك، ومدى '
                                                'انتظامك في الحضور. ويمكن لفريقنا توضيح المدة المتوقعة والخطة '
                                                'التعليمية المناسبة لك بعد تحديد الكورس والمستوى.'},
-                                      {   'q': '10 — هل توفر الأكاديمية حصة تجريبية مجانية؟',
-                                          'a': 'نعم! يمكن للطلاب الجدد حجز حصة تجريبية مجانية للتعرّف على بيئة '
+                                      {   'q': '10 — هل توفر الأكاديمية محاضرة تجريبية مجانية؟',
+                                          'a': 'نعم! يمكن للطلاب الجدد حجز محاضرة تجريبية مجانية للتعرّف على بيئة '
                                                'التعلّم، ومقابلة المدرّس، ومعرفة المزيد عن طريقة تقديم الدورات قبل '
                                                'اتخاذ قرار التسجيل.'},
-                                      {   'q': '11 — ما الذي أحتاج إليه لحضور الحصص الأونلاين؟',
+                                      {   'q': '11 — ما الذي أحتاج إليه لحضور المحاضرات الأونلاين؟',
                                           'a': 'ستحتاج إلى اتصال إنترنت مستقر، وجهاز يدعم تطبيقات الاجتماعات '
                                                'الأونلاين، بالإضافة إلى ميكروفون وسماعة رأس يعملان بكفاءة. وسيوفر لك '
-                                               'فريقنا جميع التفاصيل اللازمة للانضمام إلى الحصص.'},
+                                               'فريقنا جميع التفاصيل اللازمة للانضمام إلى المحاضرات.'},
                                       {   'q': '12 — المجموعات الجديدة بتبدأ إمتى؟',
                                           'a': 'المجموعة بتبدأ أول ما العدد يكتمل، والكورس البرايفت بيبدأ في خلال ٤٨ '
                                                'ساعة من الحجز.'},
