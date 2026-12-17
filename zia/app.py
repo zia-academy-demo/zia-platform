@@ -613,6 +613,15 @@ def register(app):
         return Markup(_LATIN_RUN.sub(r"<bdi>\1</bdi>", str(escape(text))))
 
     @app.template_global()
+    def mixed(text):
+        """A heading that puts a Latin term and its Arabic gloss together flips the number and the word
+        around; isolating just that Latin run keeps the term whole and the gloss beside it."""
+        if not isinstance(text, str) or not re.search(r"[\u0600-\u06FF]", text):
+            return text
+        return Markup(re.sub(r"^(\d+\s*-\s*[A-Za-z][A-Za-z0-9 .&'-]*?)\s*(?=\()",
+                             r"<bdi>\1</bdi> ", str(escape(text))))
+
+    @app.template_global()
     def jsonld_home():
         lang = g.get("lang", "ar")
         # the home page shows the organisation, the introduction and the vision, so its structured data says exactly

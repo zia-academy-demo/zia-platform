@@ -13,7 +13,7 @@
 <section class="sec white follow" id="follow"><div class="wrap"><h2>{{ L.follow.title }}</h2>
 <p class="sub fa">{{ L.follow.sub }}</p>
 <p class="fa"><b>{{ L.follow.body }}</b></p>
-<div class="fgrid fa">{% for it in L.follow['items'] %}<div class="fc"><h3>{{ it.n }}</h3><p>{{ it.body }}</p></div>{% endfor %}</div>
+<div class="fgrid fa">{% for it in L.follow['items'] %}<div class="fc"><h3>{{ mixed(it.n) }}</h3><p>{{ it.body }}</p></div>{% endfor %}</div>
 <div class="fgrid fa" style="margin-top:14px">
 {% for m in L.follow.modes %}<div class="fc {{ 'on' if m.on else 'off' }}"><h3>{{ m.title }}</h3><p>{% for para in m.body %}{{ para }}{% if not loop.last %}<br><br>{% endif %}{% endfor %}</p></div>
 {% endfor %}</div></div></section>

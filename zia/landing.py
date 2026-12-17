@@ -189,7 +189,7 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                             'body': 'That is why we run a full follow-up system before, during and after every '
                                     'lecture, split into four parts: Cracker, Self-tracking, Home tracker and Self '
                                     'study, so we are always with you and you never feel like you are on your own.',
-                            'items': [   {   'n': '1- Cracker',
+                            'items': [   {   'n': '1- Cracker (your personal assessor)',
                                              'body': 'A qualified assessor who evaluates you continuously. Your '
                                                      'instructor does not just follow up with you every lecture; '
                                                      'they also sit with you twice per level, one to one, to see '
@@ -412,7 +412,7 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                                    'تايه.',
                             'body': 'علشان كده عندنا نظام متابعة كامل قبل المحاضرة وفي أثنائها وبعدها، وهو متقسم '
                                     'لأربعة أجزاء هتلاقيهم تحت. الهدف إننا نبقى معاك دايمًا ومتحسش إنك لوحدك.',
-                            'items': [   {   'n': '1- Cracker',
+                            'items': [   {   'n': '1- Cracker (المتابع الشخصي بتاعك)',
                                              'body': 'شخص مؤهل بيقيمك باستمرار. المدرس مش بس بيتابعك في كل محاضرة، '
                                                      'كمان بيقعد معاك لوحدك مرتين في كل مستوى، يوضحلك وصلت لفين، '
                                                      'وإيه اللي محتاج تعدله أو تشتغل عليه، وهل ماشي صح ولا لأ.'},
