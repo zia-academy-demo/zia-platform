@@ -877,9 +877,10 @@ details.acc-num>summary b{font-size:17px}}
 @media(max-width:760px){.st3{grid-template-columns:1fr}}
 
 /* the 4-year anniversary offer: its own block, gone by itself after its end date */
-.anniv{padding:20px 0 6px}
-.anniv .annivbox{background:linear-gradient(135deg,#7e1337,#a81b4a);color:#fff;border-radius:18px;padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}
-.anniv h2{margin:0;font-size:22px;line-height:1.3;color:#fff}
-.anniv .annivl{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:700;font-size:16px}
+.anniv{max-width:1180px;margin:0 auto;padding:26px 18px 6px}
+.anniv .annivbox{background:linear-gradient(135deg,#7e1337,#a81b4a);color:#fff;border-radius:18px;padding:24px 28px;display:flex;flex-direction:column;gap:12px}
+.anniv h2{margin:0;font-size:22px;line-height:1.35;color:#fff}
+.anniv .annivl{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 14px;font-weight:700;font-size:17px}
+.anniv .annivl li{background:#ffffff1f;border:1px solid #ffffff33;border-radius:999px;padding:6px 14px}
 .anniv .annivend{margin:0;font-size:13px;opacity:.92}
-@media(max-width:640px){.anniv .annivbox{padding:18px}.anniv h2{font-size:19px}.anniv .annivl{font-size:15px;gap:6px 18px}}
+@media(max-width:640px){.anniv .annivbox{padding:18px;gap:10px}.anniv h2{font-size:19px}.anniv .annivl{font-size:15px;gap:8px 10px}.anniv .annivl li{padding:5px 11px}}
