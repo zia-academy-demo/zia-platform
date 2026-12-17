@@ -839,3 +839,10 @@ details.acc-num>summary b{font-size:17px}}
 /* the line under an article title: the reading time comes first, so a separator never sits next to the digit and «٢»
    can never be read as «٢٠» */
 .ameta .artime{unicode-bidi:isolate}
+
+/* an article sends its reader to the course page that answers the same question */
+.artlink{margin:26px 0 0}
+.artcta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:28px 0 0}
+.artcta b{color:var(--p);font-size:17px}
+.artcta p{margin:5px 0 0;color:var(--mu);font-size:14px}
+.artcta .btn{white-space:nowrap}

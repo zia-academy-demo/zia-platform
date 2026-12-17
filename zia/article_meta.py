@@ -13,6 +13,24 @@ CATEGORIES = {
     "skills": ("Skills", "المهارات"),
 }
 
+# The course page each article sends its reader to: the article and the course answer the same question.
+COURSE = {
+    "30-day-speaking-plan": "conversation",
+    "english-at-work": "business-english",
+    "english-course-kids-first-level": "kids",
+    "english-course-mansoura": "mansoura",
+    "english-course-online-egypt": "general-english",
+    "english-course-prices": "general-english",
+    "ielts-academic-vs-general": "ielts",
+    "ielts-band-scores": "ielts",
+    "job-interview-questions": "interview-preparation",
+    "learn-english-as-an-adult": "general-english",
+    "pronunciation-mistakes": "general-english",
+    "raise-a-child-who-loves-english": "kids",
+    "remember-vocabulary": "general-english",
+    "start-english-from-zero": "general-english",
+}
+
 # The cover photo for each article: the key names the files img/cover-<key>.jpg and .webp.
 # Same map for the article page and the list cards, so a swap happens in one place.
 COVER = {

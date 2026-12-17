@@ -978,6 +978,7 @@ def register(app):
 
     @app.route("/articles/<slug>")
     def article(slug):
+        from . import courses as CS
         for a in ARTICLES:
             if a["slug"] == slug:
                 if a.get("draft"):
@@ -985,7 +986,9 @@ def register(app):
                     g.force_noindex = True
                 g.page_meta = seo.article_meta(a, g.lang)
                 published = [x for x in ARTICLES if not x.get("draft")]
-                return render_template("public/article.html", a=a, AM=AM,
+                cs = AM.COURSE.get(slug)
+                course = (cs, CS.COURSES[cs][g.lang]["h1"]) if cs and cs in CS.COURSES else None
+                return render_template("public/article.html", a=a, AM=AM, course=course,
                                        related=AM.related(slug, published), jsonld=seo.article_jsonld(a, g.lang))
         abort(404)
 
