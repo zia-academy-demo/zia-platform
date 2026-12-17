@@ -401,8 +401,8 @@ section[id]{scroll-margin-top:84px}
 .cinfo b{display:block;color:var(--p2);font-family:Cairo;font-size:14px;margin-bottom:2px}
 .cform{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 24px #7e13370f}
 .cform label{display:block;font-size:14px;font-weight:700;color:var(--p2);margin:0 0 12px}
-.cform input,.cform textarea{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1px solid #e7dbe1;border-radius:12px;font-family:inherit;font-size:15px;background:#fff;color:var(--tx)}
-.cform input:focus,.cform textarea:focus{outline:2px solid #f2cb05;border-color:var(--p2)}
+.cform input,.cform textarea,.cform select{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:6px;padding:11px 13px;border:1px solid #e7dbe1;border-radius:12px;font-family:inherit;font-size:15px;background:#fff;color:var(--tx)}
+.cform input:focus,.cform textarea:focus,.cform select:focus{outline:2px solid #f2cb05;border-color:var(--p2)}
 .cform button{width:100%}
 .cform .hint{font-size:12.5px;color:var(--mu);margin:10px 0 0}
 
