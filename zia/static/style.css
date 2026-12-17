@@ -1,6 +1,6 @@
 @font-face{font-family:"Gothic";src:url(gothic.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Cairo";src:url(cairo.woff2) format("woff2");font-weight:200 1000;font-display:swap}
-:root{--p:#7e1337;--p2:#5c0e29;--pl:#f1d7e1;--pk:#f2bdd0;--gold:#f2cb05;--gold2:#d9b400;--bg:#fcf7f9;--card:#fff;--line:#ecd9e1;--tx:#2b1520;--mu:#7a6670;--ok:#17803d;--warn:#b7791f;--bad:#b00020;--soft:#f8eaf0}
+:root{--p:#7e1337;--p2:#5c0e29;--pl:#f1d7e1;--pk:#f2bdd0;--gold:#f2cb05;--gold2:#d9b400;--bg:#fcf7f9;--card:#fff;--line:#ecd9e1;--tx:#2b1520;--mu:#7a6670;--ok:#17803d;--warn:#b7791f;--bad:#b00020;--soft:#f8eaf0;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:"Gothic","Cairo","Segoe UI",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.6}
 a{color:var(--p);text-decoration:none}a:hover{text-decoration:underline}

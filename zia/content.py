@@ -27,6 +27,13 @@ COURSE_TYPES = [
 CT_KEYS = [c[0] for c in COURSE_TYPES]
 
 
+# His open question: the lists used to carry the English name in brackets after the Arabic one. One word from him
+# and this becomes True: every list in the site and the platform then reads «اللغة الإنجليزية العامة (General English)».
+GLOSS_EN = False
+if GLOSS_EN:
+    COURSE_TYPES = [(k, en, "%s (%s)" % (ar, en)) for k, en, ar in COURSE_TYPES]
+
+
 def course_label(key, lang="ar"):
     """The one place a course name is spelled. Every list that offers a course reads it from here, so the menu, the
     register form, the contact form and the platform's own forms can never drift apart again."""
