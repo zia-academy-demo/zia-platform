@@ -1046,6 +1046,6 @@ details.acc-num>summary b{font-size:17px}}
 .cl-rule .cmotif .cm1{width:66px;inset-inline-end:5%;top:34px}
 .cl-rule .cmotif .cm2{width:30px;inset-inline-end:13%;top:104px}
 
-.cl-stripe .chead::before{content:"";position:absolute;inset-inline-start:-6%;top:-60px;width:46%;height:260%;background:linear-gradient(118deg,transparent 44%,var(--gold) 44%,var(--gold) 52%,transparent 52%);opacity:.22}
+.cl-stripe .chead::before{content:"";position:absolute;inset-inline-end:-6%;top:-60px;width:46%;height:260%;background:linear-gradient(118deg,transparent 44%,var(--gold) 44%,var(--gold) 52%,transparent 52%);opacity:.22}
 .cl-stripe .cmotif .cm1{width:70px;inset-inline-end:6%;top:30px}
 .cl-stripe .cmotif .cm2{width:40px;inset-inline-end:16%;top:96px}
