@@ -35,3 +35,13 @@ JPEG (progressive) plus WebP. All under the Pexels License (free to use, no attr
 | cover-online.jpg / .webp | english-course-online-egypt | https://www.pexels.com/photo/a-woman-with-a-hijab-working-on-her-laptop-9218635/ |
 | cover-kidslevel.jpg / .webp | english-course-kids-first-level | https://www.pexels.com/photo/girl-in-yellow-long-sleeve-dress-learning-to-count-with-her-teacher-8613088/ |
 | cover-prices.jpg / .webp | english-course-prices | https://www.pexels.com/photo/pensive-woman-taking-notes-at-table-with-laptop-and-cup-of-coffee-7034439/ |
+
+## Article covers, fourth set (added 17 Dec 2026)
+
+Two cards on /articles were sharing a cover with another card. These two replace the duplicates so every
+card has its own photo. Same treatment: 1400x700, JPEG (progressive) plus WebP, Pexels License.
+
+| File | Article | Pexels source page |
+| --- | --- | --- |
+| cover-startzero.jpg / .webp | start-english-from-zero | https://www.pexels.com/photo/pensive-female-student-writing-notes-while-studying-in-light-room-6237957/ |
+| cover-bands.jpg / .webp | ielts-band-scores | https://www.pexels.com/photo/young-man-in-beige-hoodie-reading-and-studying-at-home-6958538/ |
