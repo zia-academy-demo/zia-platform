@@ -9,7 +9,7 @@ MORE = [
         "slug": 'placement-test-what-it-measures',
         'ar': {
             "title": "اختبار تحديد المستوى: إيه اللي بيقيسه فعلاً، وليه هو أول خطوة قبل أي دورة",
-            "excerpt": "لو سألت حد مستواه إيه هيقول «فاهم بس مش بتكلم». ده إحساس مش مستوى. اختبار تحديد المستوى بيحوّل الإحساس ده لنقطة بداية، وهنا شرح لما بيقيسه فعلاً وما هو مش بيقيسه.",
+            "excerpt": "الاختبار بيقيس اللي تقدر تعمله دلوقتي، وبيوقف عند سقفك مش عند آخر سؤال. هنا إيه اللي بيتقاس فعلاً، وليه الكلام محتاج مقابلة، وإيه اللي تعمله بالنتيجة بعدها.",
             "body": [
                 "لو سألت حد «مستواك إيه في الإنجليزي؟» هيقولك «ضعيف»، أو «كويس»، أو «فاهم بس مش بتكلم». الإجابات دي مش مستويات، دي إحساس. اختبار تحديد المستوى موجود عشان يحوّل الإحساس ده لنقطة بداية واضحة، مش عشان يحكم عليك.",
                 "الاختبار بيقيس اللي إنت قادر تعمله في اللغة دلوقتي، مش اللي حفظته الأسبوع اللي فات. أغلب الاختبارات السريعة بتقيس القراءة والاستماع والقواعد، لأنهم أسرع حاجة تتقاس في نص ساعة. الكلام لوحده محتاج مقابلة قصيرة، لأن محدش بيعرف يتكلم في ورقة.",
@@ -19,7 +19,7 @@ MORE = [
                 "أشهر غلطة: ناس بتقول «أنا أعتبر نفسي مبتدئ» وفعلاً عندهم أساس قديم مدفون. الاختبار بيكشف الأساس ده، وساعات الواحد بيكتشف إنه يبدأ من مستوى أعلى مما كان متوقع.",
                 "والعكس بيحصل كتير: حد شغال في بيئة إنجليزي وبيفهم كل حاجة، لكن مبيتكلمش. الاختبار بيكشف الفرق ده، وده بيغيّر الخطة: محتاج كلام وممارسة، مش قواعد تاني.",
                 "الاختبار مش شهادة ومش آيلتس. نتيجته بتقول تبدأ من فين، ومالهاش علاقة بدرجة آيلتس ولا بشهادة دولية. أي حد يقولك إن نتيجة اختبار تحديد المستوى بتتحسب لك في مكان تاني بيبيعك حاجة تانية.",
-                "بتعمل إيه بالنتيجة: بتختار الدورة اللي تخدم هدفك — إنجليزي عام، أو محادثة، أو شغل، أو استعداد لاختبار، أو مسار للأطفال — وبتحدد المستوى اللي تبدأ منه، وبعدها الخطة بتبقى واضحة.",
+                "بتعمل إيه بالنتيجة: بتختار الدورة اللي تخدم هدفك، إنجليزي عام أو محادثة أو شغل أو استعداد لاختبار أو مسار للأطفال، وبتحدد المستوى اللي تبدأ منه، وبعدها الخطة بتبقى واضحة.",
                 "عندنا اختبار تحديد المستوى مجاني، وأونلاين، ونتيجته هي اللي بتحدد نقطة البداية. لو النتيجة قالت إنك محتاج تبدأ من الأول، ده مش حكم عليك؛ ده أرخص من إنك تقعد شهرين في مستوى مش بتفهمه.",
                 "واعمله قبل ما تدفع في أي مكان، مش عندنا بس. أي أكاديمية بتاخد فلوس قبل ما تعرف مستواك بتخليك إنت اللي بيخسر، لأنك بتشتري مستوى على العميان.",
             ],
@@ -40,17 +40,17 @@ MORE = [
         },
         'en': {
             "title": "Placement Tests: What They Actually Measure, and Why They Come First",
-            "excerpt": "Ask someone their English level and you get «I understand, I just can't speak». That is a feeling, not a level. A placement test turns the feeling into a starting point. Here is what it measures and what it does not.",
+            "excerpt": "The test measures what you can do now, and it stops at your ceiling rather than at the last question. Here is what gets measured, why speaking needs an interview, and what to do with the result.",
             "body": [
-                "Ask anyone their English level and you get one of three answers: weak, fine, or «I understand but I can't speak». None of those is a level. They are a feeling. A placement test exists to turn that feeling into a clear starting point, not to judge you.",
+                "Ask anyone their English level and you get one of three answers: weak, fine, or \"I understand but I can't speak\". None of those is a level. They are a feeling. A placement test exists to turn that feeling into a clear starting point, not to judge you.",
                 "The test measures what you can do in the language now, not what you memorised last week. Most quick tests cover reading, listening and grammar, because those are the fastest things to measure in half an hour. Speaking on its own needs a short interview, because nobody can speak inside a form.",
                 "Why it comes first: a course that starts above your level leaves you sitting silent, and one that starts below it makes you pay in time for things you already know. The difference between the two is starting at the right point.",
                 "How it works: questions that get harder as you go, stopping when the answers start going wrong. The test is trying to find your ceiling, not to see you finish it.",
                 "Guessing gets you nowhere. Guess your way into a higher level and the first lecture tells you that you are in the wrong room, and you start again. This is not a school exam; there is no mark to be ashamed of.",
-                "The commonest mistake is the person who says «I'd call myself a beginner» while an old foundation sits buried underneath. The test finds that foundation, and sometimes people discover they start higher than they assumed.",
+                "The commonest mistake is the person who says \"I'd call myself a beginner\" while an old foundation sits buried underneath. The test finds that foundation, and sometimes people discover they start higher than they assumed.",
                 "The opposite happens just as often: someone working in an English environment who understands everything and never speaks. The test shows that gap, and it changes the plan. That person needs speaking and practice, not another grammar round.",
                 "The test is not a certificate and not IELTS. Its result says where you start, and it has nothing to do with an IELTS band or an international qualification. Anyone who tells you a placement result counts elsewhere is selling you something else.",
-                "What you do with the result: pick the course that serves your aim — general English, conversation, work English, exam preparation, or the kids track — and set the level you start from. After that the plan is no longer a guess.",
+                "What you do with the result: pick the course that serves your aim, whether general English, conversation, work English, exam preparation or the kids track, and set the level you start from. After that the plan is no longer a guess.",
                 "Our placement test is free, it runs online, and its result sets your starting point. If it says you need to start at the beginning, that is not a verdict on you; it is cheaper than two months in a level you cannot follow.",
                 "And take one before you pay anywhere, not only with us. A centre that takes money before it knows your level leaves you buying a level blind, and you are the one who loses.",
             ],
@@ -74,7 +74,7 @@ MORE = [
         "slug": 'online-english-for-kids',
         'ar': {
             "title": "إنجليزي للأطفال أونلاين: من سن كام، وإيه اللي بيحصل في المحاضرة",
-            "excerpt": "أول سؤال بيسأله كل ولي أمر: من سن كام؟ والإجابة الصادقة مرتبطة بأن الطفل يقعد ويركز ويقرأ حروف. هنا كمان إيه اللي بيحصل في المحاضرة، وولي الأمر بيعرف إيه بعدها.",
+            "excerpt": "المحاضرة بتبدأ من الحروف وأصواتها، والطفل بياخد دوره في الكلام جواها، وولي الأمر بيوصله تقرير بعد كل محاضرة. هنا السن، وإيه اللي بيحصل جوّه، وإزاي المتابعة بتحصل.",
             "body": [
                 "أول سؤال بيسأله كل أب وأم: من سن كام؟ الإجابة الصادقة: من سن المدرسة الابتدائية، لما الطفل يبقى قادر يقعد عشر دقايق مركز ويقرأ حروف. قبل كده الأنسب أغاني وحكايات مع حد من البيت، مش محاضرة.",
                 "إيه اللي بيحصل في المحاضرة: الحروف وأصواتها الأول، عشان الطفل يقرأ الكلمة لأنه سمع صوتها، مش لأنه حفظ شكلها. بعدها القراءة من كلمة لجملة قصيرة، وبعدها قصة صغيرة. القواعد بتيجي بعد كده، مش قبل كده.",
@@ -106,12 +106,12 @@ MORE = [
         },
         'en': {
             "title": "Online English for Kids: What Age to Start, and What Happens in the Lesson",
-            "excerpt": "Every parent asks the same first question: what age? The honest answer depends on whether the child can sit, focus and read letters. Here is also what happens inside the lesson, and what the parent hears afterwards.",
+            "excerpt": "The lesson starts with letters and their sounds, the child speaks inside it, and a report reaches the parent afterwards. Here is the age question, what happens in the lesson, and how the follow-up works.",
             "body": [
                 "Every parent asks the same first question: what age? The honest answer is primary-school age, when the child can sit still for ten focused minutes and read letters. Before that, songs and stories with someone at home do more than a lecture.",
                 "What happens in the lesson: letters and their sounds first, so the child reads a word because he heard its sound, not because he memorised its shape. Then reading, from a word to a short sentence, then a short story. Grammar comes after that, not before.",
                 "Speaking happens in the same lesson: questions and answers, and every child takes his turn. A child who only listens does not learn to speak, exactly like an adult.",
-                "The group is small on purpose. In a large group a child can sit through two lectures without speaking once, and that is how parents end up saying «it did nothing» after two months.",
+                "The group is small on purpose. In a large group a child can sit through two lectures without speaking once, and that is how parents end up saying \"it did nothing\" after two months.",
                 "Online works for kids, on three conditions: a focused lesson, an activity after every point, and a parent who follows up. The screen is not the problem if the person on it asks the child and waits for the answer.",
                 "What the parent hears: a report after every lecture, with attendance and the homework. Then the result of each level test, the teacher's notes, and a notice when the child is absent.",
                 "Homework at home: ten minutes a day beats an hour on Friday. A child forgets at the speed he learned, and daily repetition is what makes it stay.",
@@ -141,7 +141,7 @@ MORE = [
         "slug": 'conversation-with-nobody-to-practise-with',
         'ar': {
             "title": "المحادثة لما مفيش حد حواليك بيتكلم إنجليزي",
-            "excerpt": "المشكلة مش إنك مش عارف كلمات. المشكلة إن مفيش حد حواليك بيتكلم، فالكلام اللي في دماغك مش بيطلع. دي أربع طرق بتبني الكلام من غير شريك، وواحدة منهم بتديك حد يسمعك.",
+            "excerpt": "الاستماع بيفيد الفهم، لكنه مش بيبني كلام. هنا أربع طرق بتبني الكلام من غير شريك: بصوت عالي، وتسجيل، وترديد، وقراءة. وطريقة واحدة منهم بتديك حد يسمعك ويصحح لك.",
             "body": [
                 "المشكلة الحقيقية مش إنك مش عارف كلمات. إن مفيش حد حواليك بيتكلم إنجليزي، فالكلام اللي في دماغك مش بيطلع. المحادثة مهارة عضلية، ومفيش عضلة بتقوى من غير استخدام.",
                 "الكلام مع نفسك بيساعد، بشرط إنه يكون بصوت عالي وبموضوع محدد عشر دقايق كل يوم. اللي بتقوله في دماغك مش بيتدرب، واللي بتقوله بصوتك بيتدرب.",
@@ -172,7 +172,7 @@ MORE = [
         },
         'en': {
             "title": "Conversation When Nobody Around You Speaks English",
-            "excerpt": "The problem is not a shortage of words. It is that nobody around you speaks, so the words in your head never come out. Here are four ways to build speech without a partner, and one that gives you a listener.",
+            "excerpt": "Listening improves comprehension but does not build speech. Here are four ways to build it without a partner, out loud, recorded, shadowed and read aloud, and the one that gives you a listener who corrects you.",
             "body": [
                 "The real problem is not that you lack vocabulary. It is that nobody around you speaks English, so the words in your head never come out. Conversation is a muscle skill, and no muscle gets stronger unused.",
                 "Talking to yourself helps, on conditions: out loud, on one fixed topic, ten minutes a day. What you say inside your head is not practice; what you say with your voice is.",
