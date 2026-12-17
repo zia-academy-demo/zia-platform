@@ -1041,6 +1041,11 @@ def register(app):
     def robots_txt():
         return Response(seo.robots_txt(), mimetype="text/plain")
 
+    @app.route("/llms.txt")
+    def llms_txt():
+        """The site in one plain-text file, for the answer engines that look for it."""
+        return Response(seo.llms_txt(), content_type="text/plain; charset=utf-8")
+
     @app.route("/sitemap.xml")
     def sitemap_xml():
         extra = ["/articles"] + ["/articles/" + a["slug"] for a in ARTICLES if not a.get("draft")]

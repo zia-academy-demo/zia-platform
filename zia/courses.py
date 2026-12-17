@@ -168,7 +168,7 @@ def jsonld(slug, data, lang, base):
         "description": data["meta_desc"],
         "url": url,
         "inLanguage": lang,
-        "provider": {"@type": "EducationalOrganization", "name": "ZIA Academy", "@id": base + "/#org",
+        "provider": {"@type": "EducationalOrganization", "name": "ZIA Academy", "@id": base + "/#organization",
                      "url": base},
     }, {
         "@context": "https://schema.org",

@@ -240,7 +240,25 @@ def robots_txt():
             "Allow: /",
             "",
         ])
+    private = ["/admin", "/student", "/teacher", "/management", "/files/", "/password", "/setup", "/logout",
+               "/notifications", "/healthz", "/lang/"]
     lines = [
+        "# AI assistants are welcome on the same public pages as everyone else: naming them means an answer",
+        "# engine does not have to guess, and the platform behind the sign-in stays closed to all of them.",
+        "User-agent: GPTBot",
+        "User-agent: OAI-SearchBot",
+        "User-agent: ChatGPT-User",
+        "User-agent: PerplexityBot",
+        "User-agent: Perplexity-User",
+        "User-agent: ClaudeBot",
+        "User-agent: Claude-Web",
+        "User-agent: Google-Extended",
+        "User-agent: Applebot-Extended",
+        "User-agent: Bingbot",
+        "User-agent: CCBot",
+        "Allow: /",
+    ] + ["Disallow: " + x for x in private] + [
+        "",
         "User-agent: *",
         "Allow: /",
         # the platform behind the sign-in: nothing there is a public page
@@ -260,6 +278,57 @@ def robots_txt():
         "",
     ]
     return "\n".join(lines)
+
+
+def llms_txt():
+    """A short map of the site for an answer engine: what ZIA Academy is, the courses, the questions it answers and
+    the articles it publishes. Built from the same copy the pages show, so the file cannot drift from the site."""
+    from .landing import LANDING
+    from .courses import COURSES
+    from .articles import ARTICLES
+    from .article_meta import COURSE as ART_COURSE
+    base = site()
+    en = LANDING["en"]
+    ar = LANDING["ar"]
+    org = home_jsonld("en", en, None, None, include_faq=False, include_courses=False)
+    addr = ADDRESS
+    out = []
+    out.append("# ZIA Academy")
+    out.append("")
+    out.append("> " + _clean(en["more"]["body"][0] + " " + en["more"]["body"][1], 400))
+    out.append("")
+    out.append("ZIA Academy (أكاديمية ZIA) teaches English in Mansoura, Egypt, and online. "
+               "Arabic and English are both served: the Arabic page is the default and `?lang=en` gives the English one.")
+    out.append("")
+    out.append("## Courses")
+    for slug in ("general-english", "business-english", "ielts", "kids", "teens", "conversation", "interview-preparation", "mansoura"):
+        c = COURSES.get(slug)
+        if not c or not c.get("listed"):
+            continue
+        name = c["en"]["h1"]
+        line = c["en"].get("lead") or ""
+        out.append("- [%s](%s/courses/%s): %s" % (name, base, slug, _clean(line, 220)))
+    out.append("")
+    out.append("## Questions the site answers")
+    for f in en["faq"]["items"]:
+        out.append("- %s — %s" % (_clean(f["q"], 160), _clean(f["a"], 1200)))
+    out.append("")
+    out.append("## Articles")
+    for a in ARTICLES:
+        if a.get("draft"):
+            continue
+        out.append("- [%s](%s/articles/%s): %s" % (_clean(a["en"]["title"], 160), base, a["slug"],
+                                                   _clean(a["en"]["excerpt"], 220)))
+    out.append("")
+    out.append("## Contact")
+    out.append("- Address: %s" % ", ".join(x for x in [addr.get("streetAddress"), addr.get("addressLocality"),
+                                                       addr.get("addressRegion"), addr.get("addressCountry")] if x))
+    out.append("- Phone and WhatsApp: %s" % (_setting("contact_phone", "") or ""))
+    out.append("- Hours: every day 10:00-22:00, closed Friday")
+    out.append("- Pages: %s/ · %s/courses · %s/why · %s/how-it-works · %s/faq · %s/articles · %s/reviews"
+               % (base, base, base, base, base, base, base))
+    out.append("")
+    return "\n".join(out)
 
 
 def sitemap_paths():
