@@ -258,7 +258,11 @@ def register(app):
         # ?lang=en serves the English version at an address of its own, so search engines can
         # index the two languages separately (the cookie alone leaves them one address).
         q_lang = request.args.get("lang")
-        if q_lang in ("ar", "en") and request.method == "GET":
+        if q_lang == "fr" and request.method == "GET" and request.endpoint == "article":
+            # French exists on the articles written for the Maghreb, and nowhere else on the site.
+            g.lang = "fr"
+            g.lang_pinned = True
+        elif q_lang in ("ar", "en") and request.method == "GET":
             g.lang = q_lang
             g.lang_pinned = True
         if request.method == "POST" and request.endpoint != "site_seen":
@@ -512,7 +516,7 @@ def register(app):
         return dict(_=_, csrf=csrf, lang=lang, L=LANDING.get(lang, LANDING["en"]), nav_courses=nav_courses, pick_courses=pick_courses,
                     meta_title=info["title"], meta_description=info["description"],
                     robots_meta=seo.robots_meta(), asset_base=seo.site(),
-                    canonical=canon, alternates=seo.alternates(request.path) if canon else [], ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, fup_count=fup_count, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
+                    canonical=canon, alternates=getattr(g, "page_alternates", None) or (seo.alternates(request.path) if canon else []), ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, fup_count=fup_count, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
                     me=g.get("user"), who=who, once=once, wa_link=S.wa_link, money=lambda v: "{:,}".format(int(v or 0)), today=S.today().isoformat())
 
     MONTH_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
@@ -1051,13 +1055,21 @@ def register(app):
         from . import courses as CS
         for a in ARTICLES:
             if a["slug"] == slug:
+                langs = seo.article_langs(a)
+                if g.lang not in langs:
+                    # French is written only for the articles that carry it; the rest have no French page
+                    if g.lang == "fr":
+                        abort(404)
+                    g.lang = "ar" if "ar" in langs else "en"
                 if a.get("draft"):
                     # a draft is reachable by its link for a preview and stays out of every index
                     g.force_noindex = True
                 g.page_meta = seo.article_meta(a, g.lang)
+                g.page_alternates = seo.article_alternates(a)
                 published = [x for x in ARTICLES if not x.get("draft")]
                 cs = AM.COURSE.get(slug)
-                course = (cs, CS.COURSES[cs][g.lang]["h1"]) if cs and cs in CS.COURSES else None
+                cpage = CS.COURSES.get(cs) if cs else None
+                course = (cs, (cpage.get(g.lang) or cpage["en"])["h1"]) if cpage else None
                 return render_template("public/article.html", a=a, AM=AM, course=course,
                                        related=AM.related(slug, published), jsonld=seo.article_jsonld(a, g.lang))
         abort(404)

@@ -215,18 +215,28 @@ def meta(endpoint, lang):
 
 
 def canonical(path, lang):
+    """The address of one page in one language. French exists only on articles, so it gets its own suffix."""
     path = path or "/"
+    if lang == "fr":
+        return site() + path + "?lang=fr"
     return site() + path + ("?lang=en" if _lang(lang) == "en" else "")
 
 
-def alternates(path):
-    """The Arabic page, the English page and the default, as hreflang wants them."""
+def alternates(path, langs=("ar", "en")):
+    """The page in each language it exists in, plus the default, as hreflang wants them."""
     path = path or "/"
-    return [
-        {"hreflang": "ar", "href": site() + path},
-        {"hreflang": "en", "href": site() + path + "?lang=en"},
-        {"hreflang": "x-default", "href": site() + path},
-    ]
+    out = [{"hreflang": l, "href": canonical(path, l)} for l in langs]
+    out.append({"hreflang": "x-default", "href": site() + path})
+    return out
+
+
+def article_langs(a):
+    """The languages one article is written in. French exists only where the article carries it."""
+    return [l for l in ("ar", "en", "fr") if l in a]
+
+
+def article_alternates(a):
+    return alternates("/articles/" + a["slug"], article_langs(a))
 
 
 def robots_meta():
@@ -318,7 +328,7 @@ def _desc(text, limit=158):
 
 def article_meta(a, lang):
     """Title and description for one article, taken from the article itself."""
-    lang = _lang(lang)
+    lang = lang if lang in a else _lang(lang)
     t = a[lang]
     return {"title": "%s | %s" % (t["title"], BRAND), "description": _desc(t["excerpt"])}
 
@@ -328,7 +338,7 @@ def article_url(a, lang):
 
 
 def article_jsonld(a, lang):
-    lang = _lang(lang)
+    lang = lang if lang in a else _lang(lang)
     t = a[lang]
     url = article_url(a, lang)
     org = {"@id": site() + "/#organization"}
@@ -338,11 +348,11 @@ def article_jsonld(a, lang):
          "mainEntityOfPage": {"@type": "WebPage", "@id": url},
          "author": {"@type": "Person", "name": "عبير سعيد" if lang == "ar" else "Abeer Saeed"}, "publisher": org,
          "datePublished": _dates(a["slug"])[0], "dateModified": _dates(a["slug"])[1],
-         "articleSection": "Learning English" if lang == "en" else "تعلم الإنجليزية",
+         "articleSection": {"en": "Learning English", "fr": "Apprendre l'anglais"}.get(lang, "تعلم الإنجليزية"),
          "isPartOf": {"@id": site() + "/#website"}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": BRAND, "item": site() + "/"},
-            {"@type": "ListItem", "position": 2, "name": "Articles" if lang == "en" else "مقالات",
+            {"@type": "ListItem", "position": 2, "name": "مقالات" if lang == "ar" else "Articles",
              "item": site() + "/articles"},
             {"@type": "ListItem", "position": 3, "name": t["title"], "item": url}]},
     ]

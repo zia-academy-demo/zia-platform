@@ -175,7 +175,18 @@ SECTIONS = {
 }
 
 
+CATEGORIES_FR = {
+    "local": "À Mansoura",
+    "parents": "Pour les parents",
+    "work": "Travail",
+    "exams": "Examens",
+    "skills": "Compétences",
+}
+
+
 def label(slug, lang):
+    if lang == "fr":
+        return CATEGORIES_FR.get(CATEGORY[slug], CATEGORIES[CATEGORY[slug]][0])
     """The category name in the reader's language."""
     en, ar = CATEGORIES[CATEGORY[slug]]
     return ar if lang == "ar" else en
@@ -191,6 +202,8 @@ def reading_label(n, lang):
     """The words after the number: Arabic takes a singular for one minute."""
     if lang == "ar":
         return "دقيقة قراءة" if n == 1 else "دقائق قراءة"
+    if lang == "fr":
+        return "min de lecture" if n == 1 else "min de lecture"
     return "min read"
 
 
@@ -233,6 +246,9 @@ DATES = {
 
 _MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو",
            7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
+_FR_MONTHS = {1: "janvier", 2: "février", 3: "mars", 4: "avril", 5: "mai", 6: "juin",
+              7: "juillet", 8: "août", 9: "septembre", 10: "octobre", 11: "novembre", 12: "décembre"}
+
 _EN_MONTHS = {1: "Jan", 2: "Feb", 3: "Mar", 4: "Apr", 5: "May", 6: "Jun",
               7: "Jul", 8: "Aug", 9: "Sep", 10: "Oct", 11: "Nov", 12: "Dec"}
 
@@ -240,7 +256,8 @@ _EN_MONTHS = {1: "Jan", 2: "Feb", 3: "Mar", 4: "Apr", 5: "May", 6: "Jun",
 def _day(iso, lang):
     """A date as the page writes it: Latin digits in both languages, the month in words."""
     y, m, d = (int(x) for x in iso.split("-"))
-    return "%d %s %d" % (d, _MONTHS[m] if lang == "ar" else _EN_MONTHS[m], y)
+    months = _MONTHS if lang == "ar" else (_FR_MONTHS if lang == "fr" else _EN_MONTHS)
+    return "%d %s %d" % (d, months[m], y)
 
 
 def date_line(slug, lang):
@@ -251,4 +268,6 @@ def date_line(slug, lang):
     pub, upd = got
     if lang == "ar":
         return "نُشر %s · آخر تحديث %s" % (_day(pub, "ar"), _day(upd, "ar"))
+    if lang == "fr":
+        return "Publié le %s · Mis à jour le %s" % (_day(pub, "fr"), _day(upd, "fr"))
     return "Published %s · Updated %s" % (_day(pub, "en"), _day(upd, "en"))
