@@ -838,6 +838,40 @@ def register(app):
                 pass
         return ("", 204)
 
+    @app.route("/contact", methods=["POST"])
+    def contact_send():
+        """The short form on the home page: a name, a number, who the course is for, and online or the branch.
+
+        It writes a lead in the sales queue, so the person is in one place the academy can act on, and answers on the
+        page itself. WhatsApp stays as the second way to reach us, not the only proof that the message went anywhere.
+        """
+        from . import sales as SL
+        lang = g.get("lang", "ar")
+        db = get_db()
+        name = (request.form.get("name") or "").strip()[:80]
+        phone = (request.form.get("phone") or "").strip()[:20]
+        who = (request.form.get("who") or "").strip()[:30]
+        mode = (request.form.get("mode") or "").strip()[:10]
+        if who not in ("self", "child", "teen", "work", "ielts"):
+            who = ""
+        if mode not in ("online", "branch"):
+            mode = ""
+        flat = re.sub(r"[\s-]", "", phone)
+        ok_phone = re.fullmatch(r"(\+?20|0)?1[0125]\d{8}", flat) is not None
+        if not name or not ok_phone:
+            return redirect(url_for("index") + "?sent=0#contact")
+        if not throttle("contact:%s" % (request.remote_addr or "-"), 4, 3600, db=db):
+            return redirect(url_for("index") + "?sent=0#contact")
+        who_word = {"self": "لنفسي", "child": "لطفل", "teen": "لمراهق", "work": "للشغل", "ielts": "لاختبار IELTS"}.get(who, "—")
+        mode_word = {"online": "أونلاين", "branch": "الفرع في المنصورة"}.get(mode, "—")
+        owner = q("""SELECT id FROM users WHERE active=1 AND role IN ('sales','ops','admin')
+                     ORDER BY role='sales' DESC, id LIMIT 1""", one=True, db=db)
+        SL.add_lead(db, name, phone, "فورم الموقع", owner["id"] if owner else None,
+                    note="فورم التواصل: %s · %s" % (who_word, mode_word))
+        S.notify_staff(db, "contact_form", "%s left a number on the site (%s, %s).", args=(name, who_word, mode_word))
+        db.commit()
+        return redirect(url_for("index") + "?sent=1#contact")
+
     @app.route("/why")
     def why_page():
         """What ZIA is, why it teaches the way it does, and how a learner moves through it: the long reading that

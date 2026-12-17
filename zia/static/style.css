@@ -846,3 +846,10 @@ details.acc-num>summary b{font-size:17px}}
 .artcta b{color:var(--p);font-size:17px}
 .artcta p{margin:5px 0 0;color:var(--mu);font-size:14px}
 .artcta .btn{white-space:nowrap}
+
+/* the short contact form: four fields, then the answer on the page itself */
+.csent{background:#f2fbf5;border:1px solid #bfe6cd;border-radius:16px;padding:18px 20px}
+.csent b{display:block;color:#1c7c4a;font-size:17px;margin-bottom:4px}
+.csent p{margin:0 0 12px;color:#3b5a46;font-size:14px}
+.cerr{background:#fdf1f3;border:1px solid #f0c6d0;border-radius:10px;padding:8px 12px;color:#a3213f;font-size:13.5px;margin:0 0 8px}
+.seglbl{display:block;font-weight:700;color:var(--tx);margin-bottom:6px}

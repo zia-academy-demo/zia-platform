@@ -64,20 +64,37 @@
 <figure><picture><source type="image/webp" srcset="{{ url_for('static', filename='img/branch-classroom.webp') }}"><img src="{{ url_for('static', filename='img/branch-classroom.jpg') }}" loading="lazy" decoding="async" alt="{{ _('A classroom with a whiteboard and a screen') }}"></picture></figure>
 </div></div></section>
 
-<section class="sec white" id="contact"><div class="wrap"><h2>{{ _('Talk to us') }}</h2><p class="sub">{{ _('Leave your name and number and we will answer you on WhatsApp, or come to the branch.') }}</p>
+<section class="sec white" id="contact"><div class="wrap"><h2>{{ _('Talk to us') }}</h2>
+<p class="sub">{{ _('Leave your name and number and we will call you.') }}</p>
 <div class="cgrid">
-<form class="cform" id="waform" data-wa="201558082392" data-intro="{{ _('Hello ZIA Academy, my name is') }}">
+{% if request.args.get('sent') == '1' %}
+<div class="csent"><b>{{ _('Your message reached us.') }}</b>
+<p>{{ _('We will call you on the number you wrote.') }}</p>
+<a class="btn gold" href="https://wa.me/201558082392?text={{ _('Hello ZIA Academy, I left my number on the site.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ _('Or message us on WhatsApp now') }}</a></div>
+{% else %}
+<form class="cform" method="post" action="{{ url_for('contact_send') }}">
+<input type="hidden" name="_csrf" value="{{ csrf() }}">
+{% if request.args.get('sent') == '0' %}<p class="cerr">{{ _('Please write your name and a correct mobile number.') }}</p>{% endif %}
 <label>{{ _('Your name') }}<input name="name" type="text" autocomplete="name" required></label>
 <label>{{ _('Your mobile') }}<input name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="(\+?20|0)?1[0125][0-9]{8}" required></label>
-<label>{{ _('What do you want to ask about?') }} ({{ _('Optional') }})<textarea name="msg" rows="3"></textarea></label>
-<button class="btn primary lg" type="submit">{{ _('Send on WhatsApp') }}</button>
-<p class="hint">{{ _('This opens WhatsApp with your message ready to send.') }}</p>
+<label>{{ _('Who is the course for?') }}<select name="who">
+<option value="self">{{ _('For me') }}</option>
+<option value="child">{{ _('For my child') }}</option>
+<option value="teen">{{ _('For my teenager') }}</option>
+<option value="work">{{ _('For work') }}</option>
+<option value="ielts">{{ _('For IELTS') }}</option>
+</select></label>
+<div class="seg2"><span class="seglbl">{{ _('Online or the branch?') }}</span>
+<label><input type="radio" name="mode" value="online" checked>{{ _('Online') }}</label>
+<label><input type="radio" name="mode" value="branch">{{ _('The branch in Mansoura') }}</label></div>
+<button class="btn primary lg" type="submit">{{ _('Send') }}</button>
+<p class="hint">{{ _('Or message us on WhatsApp') }}: <a href="https://wa.me/201558082392?text={{ _('Hello ZIA Academy, my name is')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ _('WhatsApp') }}</a></p>
 </form>
+{% endif %}
 <div class="cinfo">
 <p><b>{{ _('Address') }}</b><a class="addr" href="https://www.google.com/maps?cid=16530678478681637156" target="_blank" rel="noopener noreferrer">{{ _('1 Al-Mostasharin St., behind McDonald\'s, Al-Zafaran, University District, Mansoura, Dakahlia') }}</a></p>
 <p><b>{{ _('Call or WhatsApp') }}</b><a href="tel:{{ prices().contact_phone }}" dir="ltr">{{ prices().contact_phone }}</a></p>
 <p><b>{{ _('Opening hours') }}</b>{{ _('Every day 10 am to 10 pm, closed Friday.') }}</p>
-</div>
 </div></div></section>
 
 <section class="sec white"><div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register free and start') }}</a></div></section>

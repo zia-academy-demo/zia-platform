@@ -2682,6 +2682,22 @@ Each level runs five weeks with ten lectures, and a test at the end of it decide
 The course that covers this is our ||| الكورس اللي بيغطي الموضوع ده عندنا هو
 Start from the course itself ||| ابدأ من الكورس نفسه
 The course page has the levels, the lectures in each level, and how to start. ||| صفحة الكورس فيها المستويات، وعدد المحاضرات في كل مستوى، وإزاي تبدأ.
+Leave your name and number and we will call you. ||| سيب اسمك ورقمك وهنكلمك.
+Who is the course for? ||| الدورة لمين؟
+For me ||| لنفسي
+For my child ||| لابني أو بنتي
+For my teenager ||| لمراهق
+For work ||| للشغل
+For IELTS ||| لاختبار IELTS
+Online or the branch? ||| أونلاين ولا في الفرع؟
+The branch in Mansoura ||| الفرع في المنصورة
+Send ||| ابعت
+Your message reached us. ||| رسالتك وصلتنا.
+We will call you on the number you wrote. ||| هنكلمك على الرقم اللي كتبته.
+Or message us on WhatsApp now ||| أو كلمنا على واتساب دلوقتي
+Hello ZIA Academy, I left my number on the site. ||| أهلاً ZIA Academy، سبت رقمي على الموقع.
+Please write your name and a correct mobile number. ||| اكتب اسمك ورقم موبايل صح.
+WhatsApp ||| واتساب
 """
 
 AR = {}
