@@ -316,9 +316,10 @@ def register(app):
             if vid:
                 resp.set_cookie("zia_vid", vid, max_age=180 * 24 * 3600, httponly=True, samesite="Lax")
         if request.endpoint == "static":
-            # style.css and app.js carry ?v= stamps, so a changed file arrives under a new address and the old one
-            # can be kept for a year instead of a week
-            resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+            # style.css and app.js carry ?v= stamps built from their own bytes, so a changed file arrives under a new
+            # address at once; an hour of caching is enough for an unchanged one, and no browser can hold a copy that
+            # outlives a deploy
+            resp.headers["Cache-Control"] = "public, max-age=3600"
         elif request.endpoint == "story_audio":
             # a recording is a whole megabyte or two: the browser should keep it for the day and
             # stop asking, but a shared cache must not hold a copy. no-store here would push every
@@ -570,19 +571,32 @@ def register(app):
 
     @app.template_global()
     def asset_v(name):
-        """The version stamp on a static file, taken from the file itself.
+        """The version stamp on a static file: a hash of the file's own bytes.
 
-        Static files are cached for a year, so the address has to change whenever the file changes. A hand-written
-        stamp is exactly what broke the courses panel: the stylesheet was replaced and every browser that had already
-        downloaded it kept the old copy for a year. This reads the file's own size and modification time, so the
-        address changes the moment the file does and nobody has to remember to bump anything.
+        Static files are cached, so the address has to change whenever the content changes, and only then. A stamp
+        built from the modification time and the size looks right until a deploy lands with the same size, or until a
+        browser keeps a copy it fetched just before the file changed: that is how a visitor was served an old
+        stylesheet and saw the contact form broken. The bytes cannot lie about themselves, so the hash is the stamp.
         """
+        import hashlib
         import os
+        path = os.path.join(app.static_folder, name)
         try:
-            st = os.stat(os.path.join(app.static_folder, name))
-            return "%x%x" % (int(st.st_mtime), st.st_size)
+            st = os.stat(path)
         except OSError:
-            return "1"
+            return "0"
+        key = (path, st.st_mtime_ns, st.st_size)
+        cache = app.config.setdefault("_asset_v_cache", {})
+        hit = cache.get(name)
+        if hit and hit[0] == key:
+            return hit[1]
+        try:
+            with open(path, "rb") as f:
+                stamp = hashlib.sha256(f.read()).hexdigest()[:12]
+        except OSError:
+            return "0"
+        cache[name] = (key, stamp)
+        return stamp
 
     @app.template_global()
     def para(text):
