@@ -326,6 +326,10 @@ section[id]{scroll-margin-top:84px}
    The category gradient stays behind the photo, so a slow or missing image leaves the old band. */
 .acard{border-top:0;display:flex;flex-direction:column}
 .acard .more{margin-top:auto}
+/* the «read the article» line is the way into the piece, so it is a button the eye can find, not faint text */
+.acard .more a{display:inline-flex;align-items:center;gap:6px;background:var(--p);color:#fff;padding:9px 16px;
+  border-radius:99px;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 4px 10px #7e133726}
+.acard .more a:hover,.acard .more a:focus-visible{background:var(--p2);color:#fff;text-decoration:none}
 .acard .acover{display:block;height:auto;aspect-ratio:2/1;padding:0;overflow:hidden;position:relative}
 .acard .acover picture,.acard .acover img{display:block;width:100%;height:100%;object-fit:cover}
 .acard .acover.has-photo::after{display:none}
