@@ -872,9 +872,9 @@ details.acc-num>summary b{font-size:17px}}
 
 /* the homepage: three steps to a group */
 .st3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
-.st3c{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;box-shadow:0 8px 20px #7e13370d}
-.st3c b{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:99px;background:var(--p);color:#fff;font-size:16px;font-weight:800;margin-bottom:10px}
-.st3c h3{margin:0;font-size:18px;color:var(--p2)}
+.st3c{background:#fdf3f4;border:1px solid #e8c2ce;border-radius:18px;padding:24px 20px;box-shadow:0 10px 24px #7e133712}
+.st3c b{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:99px;background:#7e1337;color:#fff;font-size:18px;font-weight:800;margin-bottom:12px;box-shadow:0 4px 10px #7e133740}
+.st3c h3{margin:0;font-size:20px;font-weight:800;color:#3d0a1e;line-height:1.35}
 @media(max-width:760px){.st3{grid-template-columns:1fr}}
 
 /* the slogan is part of the mark: it stays in English in both languages, bold, and never mirrors */
