@@ -2702,7 +2702,7 @@ About ZIA ||| عن ZIA
 Start free ||| ابدأ مجاناً
 How it starts ||| بنشتغل إزاي
 Three steps, and you are in a group. ||| تلات خطوات وتبقى في مجموعة.
-Find your level, free ||| حدد مستواك مجاني
+Take a free placement test ||| اعمل امتحان تحديد مستوى مجاني
 Attend a free trial lecture ||| احضر محاضرة تجريبية
 Start in your group ||| ابدأ في مجموعتك
 """
