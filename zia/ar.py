@@ -2694,6 +2694,7 @@ The branch in Mansoura ||| الفرع في المنصورة
 Send ||| ابعت
 Your message reached us. ||| رسالتك وصلتنا.
 We will call you on the number you wrote. ||| هنكلمك على الرقم اللي كتبته.
+Or message us on WhatsApp ||| أو كلمنا على واتساب
 Or message us on WhatsApp now ||| أو كلمنا على واتساب دلوقتي
 Hello ZIA Academy, I left my number on the site. ||| أهلاً ZIA Academy، سبت رقمي على الموقع.
 Please write your name and a correct mobile number. ||| اكتب اسمك ورقم موبايل صح.

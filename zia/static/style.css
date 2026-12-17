@@ -394,7 +394,7 @@ section[id]{scroll-margin-top:84px}
 .stats .st span{font-size:15px;color:var(--mu);font-weight:600}
 
 /* contact: details beside a WhatsApp form */
-.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;margin-top:6px}
+.ctgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;margin-top:6px}
 .cinfo{background:#fdf7f9;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
 .cinfo p{margin:0 0 14px;font-size:15.5px;line-height:1.8}
 .cinfo p:last-child{margin-bottom:0}
@@ -407,13 +407,14 @@ section[id]{scroll-margin-top:84px}
 .cform .seg2 input{display:inline-block;width:1px;height:1px;padding:0;margin:0;border:0;position:absolute;opacity:0}
 .cform button{width:100%}
 .cform .hint{font-size:12.5px;color:var(--mu);margin:10px 0 0}
+.cform .hint a{color:var(--p2);font-weight:700}
 
 /* article cover photo (distinct from the .acover category band) */
 .aphoto{margin:6px 0 16px;border-radius:18px;overflow:hidden;box-shadow:0 14px 30px #7e13371f}
 .aphoto img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
 
-@media(min-width:861px){.cgrid .cinfo{order:1}.cgrid .cform{order:2}}
-@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
+@media(min-width:861px){.ctgrid .cinfo{order:1}.ctgrid .cform{order:2}}
+@media(max-width:860px){.ctgrid{grid-template-columns:1fr}}
 @media(max-width:520px){.stats .in{gap:26px;padding:16px 14px}.stats .st b{font-size:24px}.stats .st span{font-size:14px}.cinfo,.cform{padding:16px 16px}}
 
 /* start-date calendar: only the group's own weekdays are offered */
@@ -857,6 +858,6 @@ details.acc-num>summary b{font-size:17px}}
 .seglbl{display:block;font-weight:700;color:var(--tx);margin-bottom:6px}
 
 /* a grid item's min-width is auto: the form's own fields must not widen the column past the screen */
-.cgrid>*{min-width:0}
+.ctgrid>*{min-width:0}
 .cform,.csent,.cinfo{min-width:0}
 .cform select{text-overflow:ellipsis}

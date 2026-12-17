@@ -65,7 +65,7 @@
 
 <section class="sec white" id="contact"><div class="wrap"><h2>{{ _('Talk to us') }}</h2>
 <p class="sub">{{ _('Leave your name and number and we will call you.') }}</p>
-<div class="cgrid">
+<div class="ctgrid">
 {% if request.args.get('sent') == '1' %}
 <div class="csent"><b>{{ _('Your message reached us.') }}</b>
 <p>{{ _('We will call you on the number you wrote.') }}</p>
@@ -87,7 +87,7 @@
 <label><input type="radio" name="mode" value="online" checked>{{ _('Online') }}</label>
 <label><input type="radio" name="mode" value="branch">{{ _('The branch in Mansoura') }}</label></div>
 <button class="btn primary lg" type="submit">{{ _('Send') }}</button>
-<p class="hint">{{ _('Or message us on WhatsApp') }}: <a href="https://wa.me/201558082392?text={{ _('Hello ZIA Academy, my name is')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ _('WhatsApp') }}</a></p>
+<p class="hint"><a href="https://wa.me/201558082392?text={{ _('Hello ZIA Academy, my name is')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ _('Or message us on WhatsApp') }}</a></p>
 </form>
 {% endif %}
 <div class="cinfo">
