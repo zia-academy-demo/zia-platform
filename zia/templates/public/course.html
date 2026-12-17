@@ -46,9 +46,10 @@
 </div></section>{% endif %}
 
 {% for s in c.sections %}
-<section class="sec {% if loop.index is even %}pale{% else %}white{% endif %}"><div class="wrap">
+<section class="sec csect {% if loop.index is even %}pale{% else %}white{% endif %}"><div class="wrap">
 <h2>{{ s.h }}</h2>
-<ul class="clist">{% for it in s['items'] %}<li>{{ it }}</li>{% endfor %}</ul>
+{% if s.get('text') %}<p class="big">{{ para(s.get('text')) }}</p>{% endif %}
+{% if s.get('items') %}<ul class="clist">{% for it in s.get('items') %}<li>{{ it }}</li>{% endfor %}</ul>{% endif %}
 </div></section>
 {% endfor %}
 

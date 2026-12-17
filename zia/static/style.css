@@ -986,3 +986,7 @@ details.acc-num>summary b{font-size:17px}}
 /* the closing band keeps its gold, with a rounder corner and a soft glow */
 .kid .cta-band{border-radius:34px;box-shadow:0 16px 34px #f2cb0533}
 .kid .cta-band h2{font-weight:900}
+
+/* a course section that is a paragraph rather than a list: the same reading treatment as the page's body text */
+.csect>.wrap>p.big{margin-block:0;font-size:clamp(17px,1.7vw,20px);font-weight:600;line-height:2;color:#33202c;text-align:justify;text-align-last:start}
+@media (max-width:640px){.csect>.wrap>p.big{font-size:17px;line-height:1.9;text-align:right}}

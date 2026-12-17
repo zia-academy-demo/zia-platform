@@ -524,13 +524,40 @@ COURSES["intensive"] = {
         "meta_desc": "كورس المضغوطين في ZIA Academy للناس المضغوطة واللي ما عندهاش وقت أو اللي مش فاضية.",
         "h1": "كورس المضغوطين",
         "lead": "للناس المضغوطة واللي ما عندهاش وقت أو اللي مش فاضية.",
-        "sections": [],
+        "sections": [
+            {"h": "مين المضغوطين؟",
+             "text": "المضغوطين هم اللي وقتهم مش بإيدهم. مدير ورا اجتماعات، صاحب شغل ورا عملاء، موظف ورا ورق "
+                     "ومراجعات، وأب أو أم ورا البيت. عارفين إن الإنجليزي محتاجينه، بس مش فاضيين تحضروا كتير "
+                     "بانتظام."},
+            {"h": "عندك نفس المشكلة؟",
+             "items": ["عندك شغل ومش فاضي تحضر كورس طويل.",
+                       "محتاج الإنجليزي في الشغل، مش في الامتحانات.",
+                       "بدأت قبل كده وأكتر من مرة ووقفت في النص.",
+                       "عايز حاجة عملية تستخدمها تاني يوم، مش قواعد على الورق."]},
+            {"h": "الدورة دي معمولة إزاي؟",
+             "text": "محاضرات مركّزة، والتركيز على اللي بتستخدمه فعلاً: إيميلات، اجتماعات، مكالمات، ومقابلات. "
+                     "وشغل بيت قليل ومركّز، ومتابعة بسيطة من غير ما تاخد من يومك."},
+        ],
     },
     "en": {
         "meta_title": "The intensive course — English for people with no time | ZIA Academy",
         "meta_desc": "The intensive course at ZIA Academy is for busy people who have no time.",
         "h1": "The intensive course",
         "lead": "For busy people who have no time.",
-        "sections": [],
+        "sections": [
+            {"h": "Who the busy people are",
+             "text": "The busy ones are the people whose time is not their own. A manager running from meeting to "
+                     "meeting, a business owner chasing clients, an employee buried in paperwork and reviews, a "
+                     "father or a mother with the house on their hands. They know they need English, but they are "
+                     "not free to attend regularly."},
+            {"h": "Does this sound like you?",
+             "items": ["You work, and you are not free to attend a long course.",
+                       "You need English at work, not in exams.",
+                       "You started before, more than once, and stopped halfway.",
+                       "You want something practical you can use the next day, not rules on paper."]},
+            {"h": "How this course is built",
+             "text": "Focused lectures, aimed at what you actually use: emails, meetings, calls, and interviews. A "
+                     "little homework, kept focused, and simple follow-up that does not take from your day."},
+        ],
     },
 }
