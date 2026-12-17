@@ -1,0 +1,7 @@
+{% set a = anniv %}{% if a %}
+<section class="anniv"><div class="wrap"><div class="annivbox">
+<h2>{{ a.title }}</h2>
+<ul class="annivl">{% for line in a.lines %}<li>{{ line }}</li>{% endfor %}</ul>
+<p class="annivend">{{ a.ends }}</p>
+</div></div></section>
+{% endif %}

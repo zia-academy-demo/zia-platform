@@ -21,6 +21,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
 
 from . import content as C
+from . import offer
 from . import seed
 from . import seo
 from .articles import ARTICLES
@@ -442,6 +443,11 @@ def register(app):
                 session["csrf"] = secrets.token_hex(16)
             return session["csrf"]
 
+        def anniv():
+            """The anniversary block, shown only while its end date is still ahead of the academy's today."""
+            end = get_setting("anniv_ends") or offer.DEFAULT_END
+            return offer.view(lang, end, S.today())
+
         def once():
             """A one-time token for a money form, so a double click cannot record the same payment twice."""
             tok = secrets.token_urlsafe(9)
@@ -508,7 +514,7 @@ def register(app):
                     meta_title=info["title"], meta_description=info["description"],
                     robots_meta=seo.robots_meta(), asset_base=seo.site(),
                     canonical=canon, alternates=seo.alternates(request.path) if canon else [], ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, fup_count=fup_count, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
-                    me=g.get("user"), who=who, once=once, wa_link=S.wa_link, money=lambda v: "{:,}".format(int(v or 0)), today=S.today().isoformat())
+                    anniv=anniv(), me=g.get("user"), who=who, once=once, wa_link=S.wa_link, money=lambda v: "{:,}".format(int(v or 0)), today=S.today().isoformat())
 
     MONTH_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
     MONTH_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]

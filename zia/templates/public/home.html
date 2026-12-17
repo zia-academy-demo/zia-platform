@@ -22,6 +22,8 @@
 <div class="st"><b>{{ _('Mansoura branch') }}</b></div>
 </div></section>
 
+{% include 'public/_anniv.html' %}
+
 <section class="sec white" id="about"><div class="wrap">
 <h2>{{ L.more.title }}</h2>
 {% for p in L.more.body %}<p class="big">{{ p }}</p>{% endfor %}

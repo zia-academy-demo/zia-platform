@@ -84,6 +84,30 @@ def test_every_page_renders(env, lang):
         assert s.get(u).status_code == 200, u
 
 
+def test_anniversary_offer_shows_until_its_end_date(env):
+    """The block carries the approved lines on the home page and the three named courses, and takes itself down
+    the day after its end date, with no template edit."""
+    from zia.db import set_setting
+    app, info = env
+    db = connect(app.config["DATABASE"])
+    for lang, title in (("ar", "عرض 4 سنين على ZIA"), ("en", "The 4-year ZIA offer")):
+        c = client(app, None, lang)
+        for u in ["/", "/courses/general-english", "/courses/business-english", "/courses/ielts"]:
+            assert title in c.get(u).get_data(as_text=True), (u, lang)
+        # nowhere else: not another course, not an article, and never in the structured data or the title
+        for u in ["/courses/kids", "/articles", "/why", "/faq"]:
+            html = c.get(u).get_data(as_text=True)
+            assert title not in html and "anniv" not in html, (u, lang)
+    set_setting("anniv_ends", "2026-01-01", db=db)
+    db.commit()
+    for lang in ("ar", "en"):
+        c = client(app, None, lang)
+        for u in ["/", "/courses/ielts"]:
+            html = c.get(u).get_data(as_text=True)
+            assert "anniv" not in html, (u, lang)
+    db.close()
+
+
 def test_absence_notifies_admin_and_student(env):
     app, info = env
     from zia import services as S

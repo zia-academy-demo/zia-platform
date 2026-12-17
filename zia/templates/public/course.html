@@ -9,6 +9,9 @@
 <div class="cta"><a class="btn primary lg" href="{{ url_for('placement') }}">{{ _('Free placement test') }}</a></div>
 </div></section>
 
+{# the anniversary offer sits at the top of the three course pages the owner named, and nowhere else #}
+{% if slug in ('general-english', 'business-english', 'ielts') %}{% include 'public/_anniv.html' %}{% endif %}
+
 {% if stg %}<section class="sec pale"><div class="wrap">
 <h2>{{ _('The stages, and the levels inside each one') }}</h2>
 <div class="stgcards">{% for st in stg %}<article class="stgc">
