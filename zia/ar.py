@@ -346,7 +346,6 @@ Free placement test ||| اختبار تحديد مستوى مجاني
 From Starter to C1. Each level is 10 sessions, and the 10th is your final exam. ||| من Starter لحد C1. كل مستوى 10 محاضرات، والعاشرة هي الامتحان النهائي.
 From registration to your first class ||| من التسجيل لحد أول محاضرة
 Full name ||| الاسم بالكامل
-Get ready for the world. ||| جهّز نفسك للعالم.
 Go home ||| الرئيسية
 Go to my course ||| روح للكورس بتاعي
 Grammar ||| القواعد

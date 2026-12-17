@@ -75,7 +75,7 @@
   {% endif %}
   {% set shown = namespace(e=[]) %}{% for ep, label in nav %}{% if ep not in shown.e %}{% set shown.e = shown.e + [ep] %}{% set p = ep[:-1] if ep.endswith('s') else ep %}<a href="{{ url_for(ep) }}" class="{{ 'on' if (request.endpoint or '') == ep or (ep != 'admin_home' and (request.endpoint or '').startswith(p)) else '' }}">{{ _(label) }}{% if ep == 'admin_followups' and fup_count() %}<span class="navcount">{{ fup_count() }}</span>{% endif %}</a>{% endif %}{% endfor %}
   </nav>
-  <div class="side-foot">{{ _('Get ready for the world.') }}</div>
+  <div class="side-foot"><span class="slogan" dir="ltr">Get ready for the world</span></div>
 </aside>
 <div class="main">
   <header class="top">
@@ -92,7 +92,7 @@
   {{ flashes() }}
   {% block body %}{% endblock %}
   </main>
-  <footer class="foot">© ZIA Academy · {{ _('Get ready for the world.') }}</footer>
+  <footer class="foot">© ZIA Academy · <span class="slogan" dir="ltr">Get ready for the world</span></footer>
 </div></div>
 {% else %}
 <header class="pub-top"><div class="in">
@@ -107,7 +107,7 @@
 </div></header>
 <div class="pub-wrap">{% block flashbar %}<div style="max-width:1180px;margin:10px auto 0;padding:0 18px">{{ flashes() }}</div>{% endblock %}
 {% block guest %}{% endblock %}</div>
-<footer class="pub-foot"><div class="in"><div><img class="logo-img" style="filter:brightness(0) invert(1)" src="{{ url_for('static', filename='logo.png') }}" alt="ZIA Academy"><br>{{ _('Get ready for the world.') }}</div>
+<footer class="pub-foot"><div class="in"><div><img class="logo-img" style="filter:brightness(0) invert(1)" src="{{ url_for('static', filename='logo.png') }}" alt="ZIA Academy"><br><span class="slogan" dir="ltr">Get ready for the world</span></div>
 <div class="st-flinks"><a href="{{ url_for('stories') }}">{{ _('Free development plan') }}</a><a href="{{ url_for('quick_test') }}">{{ _('Free placement test') }}</a><a href="{{ url_for('student_trial') }}">{{ _('Free trial lecture') }}</a><a href="{{ url_for('register_student') }}">{{ _('Sign up now') }}</a></div>
 <div>{{ _('Call or WhatsApp') }}: <a href="tel:{{ prices().contact_phone }}" dir="ltr">{{ prices().contact_phone }}</a><br>{{ _('Opening hours: every day 10 am to 10 pm, closed Friday.') }}<br><a class="addr" href="https://www.google.com/maps?cid=16530678478681637156" target="_blank" rel="noopener noreferrer" aria-label="{{ _('Open the ZIA Academy address on Google Maps') }}">{{ _('1 Al-Mostasharin St., behind McDonald\'s, Al-Zafaran, University District, Mansoura, Dakahlia') }}</a></div><div><div class="soc" role="list">
 <a role="listitem" href="https://www.facebook.com/people/ZIA-Academy/61561263837726/" target="_blank" rel="noopener noreferrer" aria-label="{{ _('ZIA Academy on Facebook') }}" title="{{ _('ZIA Academy on Facebook') }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.9S15.6 3.7 14.3 3.7c-2.7 0-4.400 1.6-4.400 4.5v2.3H7.100v3.3h2.8V22z"/></svg></a>

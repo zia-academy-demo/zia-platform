@@ -790,8 +790,8 @@ details.acc-num>summary b{font-size:17px}}
 .navdd{position:relative;display:inline-flex}
 /* the courses word is a button, not a link: it opens the list and never navigates, and it must sit in the row of
    links with exactly their spacing, so it borrows their padding, size and weight */
-.pub-top nav .navdd-t{padding:9px clamp(8px,.7vw,13px);border-radius:99px;background:none;border:0;font:inherit;font-weight:700;font-size:clamp(16.5px,1.22vw,18px);
-  font-weight:600;font-size:clamp(14px,1.01vw,14.5px);color:var(--tx);cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap}
+.pub-top nav .navdd-t{padding:9px clamp(8px,.7vw,13px);border-radius:99px;background:none;border:0;font:inherit;
+  font-weight:700;font-size:clamp(16.5px,1.22vw,18px);color:var(--tx);cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap}
 .pub-top nav .navdd-t:hover,.pub-top nav .navdd-t[aria-expanded=true]{background:var(--soft)}
 /* «دوراتنا» belongs with the menu links, not with the logo: without this it had no order of its own and the flex
    layout put it before the logo, so it sat to the right of it. Order 2 is where the links sit in both languages. */
@@ -876,3 +876,8 @@ details.acc-num>summary b{font-size:17px}}
 .st3c b{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:99px;background:var(--p);color:#fff;font-size:16px;font-weight:800;margin-bottom:10px}
 .st3c h3{margin:0;font-size:18px;color:var(--p2)}
 @media(max-width:760px){.st3{grid-template-columns:1fr}}
+
+/* the slogan is part of the mark: it stays in English in both languages, bold, and never mirrors */
+.slogan{font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.pub-foot .slogan{font-size:15.5px;color:#fff;letter-spacing:.2px;margin-top:6px}
+.side-foot .slogan,.foot .slogan{font-weight:700}

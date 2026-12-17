@@ -97,6 +97,18 @@ def test_reviews_page_shows_the_count_the_date_and_the_google_link(env):
         assert '"ratingValue": 4.9' in html and '"reviewCount": 65' in html
 
 
+def test_the_slogan_is_never_translated(env):
+    """«Get ready for the world» is part of the mark: it prints in English on the Arabic site too, and the old
+    Arabic translation is gone from the wording table so nothing can bring it back."""
+    from zia.ar import AR
+    assert "Get ready for the world." not in AR
+    app, info = env
+    for lang in ("ar", "en"):
+        html = client(app, None, lang).get("/").get_data(as_text=True)
+        assert 'class="slogan" dir="ltr">Get ready for the world</span>' in html, lang
+        assert "جهّز نفسك" not in html, lang
+
+
 def test_absence_notifies_admin_and_student(env):
     app, info = env
     from zia import services as S
