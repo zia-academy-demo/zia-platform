@@ -134,11 +134,7 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                                                'proficiency. Based on your results, we help you identify the most '
                                                'suitable course and level for your learning goals.'},
                                       {   'q': '4. What courses do you offer?',
-                                          'a': 'We offer a range of English courses, including General English, '
-                                               'Business English, and IELTS preparation. Each course is designed to '
-                                               "meet different learning needs, whether you're developing your "
-                                               'everyday communication skills, improving your professional English, '
-                                               'or preparing for an international exam.'},
+                                          'a': 'We offer General English, Business English, IELTS, English course for kids, English course for teens, English conversation course, English interview preparation, and the intensive course. Between them they cover a foundation for children, school English and real speaking for teens, everyday and professional communication for adults, exam and interview preparation, and people whose time is tight. After the free placement test we help you choose the right course and level.'},
                                       {   'q': '5. Are your courses available online and offline?',
                                           'a': 'Yes! We offer both online and in-person learning options to suit '
                                                'different preferences and learning needs. Whether you prefer the '
@@ -343,17 +339,13 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                                       {   'q': '02 — هل الدورات مناسبة للمبتدئين؟',
                                           'a': 'بالتأكيد! نوفر دورات تناسب مختلف مستويات اللغة الإنجليزية، بما في '
                                                'ذلك المبتدئين. نبدأ بتحديد مستواك الحالي لمساعدتك على الالتحاق '
-                                               'بالكورس الذي يتناسب مع مهاراتك واحتياجاتك التعليمية.'},
-                                      {   'q': '03 — كيف أعرف الكورس أو المستوى المناسب لي؟',
+                                               'بالدورة التي تتناسب مع مهاراتك واحتياجاتك التعليمية.'},
+                                      {   'q': '03 — كيف أعرف الدورة أو المستوى المناسب لي؟',
                                           'a': 'نبدأ باختبار تحديد المستوى للتعرّف على مستواك الحالي في اللغة '
-                                               'الإنجليزية. وبناءً على نتيجتك، نساعدك على اختيار الكورس والمستوى '
+                                               'الإنجليزية. وبناءً على نتيجتك، نساعدك على اختيار الدورة والمستوى '
                                                'الأنسب لأهدافك التعليمية.'},
                                       {   'q': '04 — ما الدورات التي تقدمها الأكاديمية؟',
-                                          'a': 'نقدم مجموعة من دورات اللغة الإنجليزية، تشمل اللغة الإنجليزية العامة '
-                                               '(General English)، واللغة الإنجليزية المهنية (Business English)، '
-                                               'والتحضير لاختبار IELTS. صُمم كل كورس ليلبي احتياجات تعليمية مختلفة، '
-                                               'سواء كنت تسعى إلى تطوير مهارات التواصل في حياتك اليومية، أو تحسين '
-                                               'لغتك الإنجليزية في المجال المهني، أو الاستعداد لاختبار دولي.'},
+                                          'a': 'نقدّم دورات اللغة الإنجليزية العامة (General English)، واللغة الإنجليزية المهنية (Business English)، والاستعداد لاختبار الآيلتس (IELTS)، ودورة إنجليزية للأطفال (Kids)، ودورة إنجليزية للمراهقين (Teens)، ودورة محادثة إنجليزية (Conversation)، ودورة تحضير مقابلات العمل بالإنجليزية (Interviews)، ودورة المضغوطين. تغطي هذه الدورات احتياجات مختلفة: التأسيس للأطفال، وتقوية لغة المدرسة والتحدث للمراهقين، والتواصل اليومي والمهني للكبار، والاستعداد للاختبارات والمقابلات، ولمن وقته ضيق. وبعد اختبار تحديد المستوى المجاني نساعدك على اختيار الدورة والمستوى المناسب.'},
                                       {   'q': '05 — هل الدورات متاحة أونلاين وفي مقر الأكاديمية؟',
                                           'a': 'نعم! نوفر خيارات للتعلّم أونلاين والحضور في مقر الأكاديمية، بما '
                                                'يناسب تفضيلاتك واحتياجاتك. يمكنك اختيار التعلّم أونلاين بما يوفره من '
@@ -361,10 +353,10 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                                       {   'q': '06 — كيف يتم تحديد مواعيد المحاضرات؟',
                                           'a': 'بعد إتمام التسجيل، يتواصل معك فريقنا لتنسيق مواعيد المحاضرات، وفقًا '
                                                'للمواعيد المتاحة والأوقات التي تناسبك.'},
-                                      {   'q': '07 — هل أحصل على متابعة ودعم خلال الكورس؟',
+                                      {   'q': '07 — هل أحصل على متابعة ودعم خلال الدورة؟',
                                           'a': 'نعم. نؤمن أن التعلّم لا يقتصر على حضور المحاضرات فقط، لذلك نوفر '
                                                'للمتعلمين متابعة مستمرة، وملاحظات تساعدهم على تطوير أدائهم، وإرشادات '
-                                               'طوال فترة الكورس، لمساعدتهم على الالتزام بخطتهم التعليمية والعمل على '
+                                               'طوال فترة الدورة، لمساعدتهم على الالتزام بخطتهم التعليمية والعمل على '
                                                'تحسين مستواهم باستمرار.'},
                                       {   'q': '08 — ماذا يحدث إذا تغيبت عن إحدى المحاضرات؟',
                                           'a': 'نتفهم أن بعض الظروف غير المتوقعة قد تمنعك أحيانًا من حضور إحدى '
