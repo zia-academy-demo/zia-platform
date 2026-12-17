@@ -28,6 +28,23 @@ COURSE_TYPES = [
 CT_KEYS = [c[0] for c in COURSE_TYPES]
 
 
+# The French name of each course, used on the French article pages. The site itself stays Arabic and English.
+COURSE_TYPES_FR = {
+    "general": "Cours d'anglais général",
+    "business": "Anglais professionnel",
+    "ielts": "Préparation à l'IELTS",
+    "kids": "Cours d'anglais pour enfants",
+    "teens": "Cours d'anglais pour adolescents",
+    "conversation": "Cours de conversation en anglais",
+    "interview": "Préparation aux entretiens d'embauche",
+    "intensive": "Le cours intensif",
+}
+
+
+def course_label_fr(key):
+    return COURSE_TYPES_FR.get(key, key)
+
+
 def course_label(key, lang="ar"):
     """The one place a course name is spelled. Every list that offers a course reads it from here, so the menu, the
     register form, the contact form and the platform's own forms can never drift apart again."""

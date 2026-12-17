@@ -1069,7 +1069,12 @@ def register(app):
                 published = [x for x in ARTICLES if not x.get("draft")]
                 cs = AM.COURSE.get(slug)
                 cpage = CS.COURSES.get(cs) if cs else None
-                course = (cs, (cpage.get(g.lang) or cpage["en"])["h1"]) if cpage else None
+                if cpage and g.lang == "fr":
+                    course = (cs, C.course_label_fr(cpage.get("type") or ""))
+                elif cpage:
+                    course = (cs, (cpage.get(g.lang) or cpage["en"])["h1"])
+                else:
+                    course = None
                 return render_template("public/article.html", a=a, AM=AM, course=course,
                                        related=AM.related(slug, published), jsonld=seo.article_jsonld(a, g.lang))
         abort(404)

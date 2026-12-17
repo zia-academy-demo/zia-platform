@@ -14,6 +14,13 @@ FR = {
     "Articles": "Articles",
     "min read": "min de lecture",
     "Also in": "Aussi en",
+    "The course that covers this is our": "Le cours qui correspond : notre",
+    "Start from the course itself": "Commencez par le cours lui-même",
+    "The course page has the levels, the lectures in each level, and how to start.":
+        "La page du cours donne les niveaux, les séances de chaque niveau, et comment commencer.",
+    "Ready to find your level?": "Prêt à trouver votre niveau ?",
+    "Registering and the placement test are free.": "L'inscription et le test de niveau sont gratuits.",
+    "Free placement test": "Test de niveau gratuit",
 }
 
 
