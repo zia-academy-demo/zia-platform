@@ -104,7 +104,7 @@ DRAFTS = [
                 ("المحاضرات مسجلة ولا لايف؟", "لايف على Zoom، وبيتبعت تسجيلها على مجموعة الكورس بعد المحاضرة عشان ترجع لأي جزء."),
                 ("محتاج إيه عشان أحضر أونلاين؟", "نت كويس، وجهاز يشغل برامج الاجتماعات، ومايك وسماعة شغالين. وتفاصيل الانضمام بتبعتلك قبل أول محاضرة."),
                 ("المواعيد بتبقى ثابتة؟", "أيوه. بنظبطها معاك قبل ما تبدأ، وبعدها بتبقى ثابتة، والالتزام بالحضور جزء من التقييم."),
-                ("الشهادة معتمدة دولياً؟", "لأ. الشهادة من ZIA باسمك ومستواك. اللي محتاج شهادة دولية بيعمل اختبار زي الآيلتس."),
+                ("الشهادة دي إيه؟", "لأ. الشهادة من ZIA باسمك ومستواك. اللي محتاج شهادة دولية بيعمل اختبار زي الآيلتس."),
             ],
         },
         "en": {
@@ -136,7 +136,7 @@ DRAFTS = [
                 ("Are the lectures recorded or live?", "Live on Zoom, and the recording goes to the course group afterwards so you can go back to any part."),
                 ("What do I need to attend online?", "A good connection, a device that runs the meeting app, and a working microphone and headset. The joining details come before your first lecture."),
                 ("Are the times fixed?", "Yes. They are set with you before you start, then they hold, and attendance is part of the evaluation."),
-                ("Is the certificate internationally accredited?", "No. It is a certificate from ZIA with your name and your level. If you need an international certificate, that is an exam like IELTS."),
+                ("What exactly is the certificate?", "No. It is a certificate from ZIA with your name and your level. If you need an international certificate, that is an exam like IELTS."),
             ],
         },
     },

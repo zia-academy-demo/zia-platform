@@ -19,7 +19,7 @@ GEO = [
                 "المواعيد: الدورة اللي مواعيدها مش ثابتة بتموت في الشهر التاني. اسأل قبل ما تحجز: المحاضرة يوم إيه ووقت إيه، وإيه اللي بيحصل لو فوّتت محاضرة. المحاضرات عندنا بتتسجل، وفيه نظام محاضرات تعويضية.",
                 "بعد كل محاضرة فيه شغل بيحصل، ومش عند كل حد: تسجيل المحاضرة، والمادة العلمية، والتاسكات المطلوبة، ومتابعة على التاسكات دي. اللي بيبعت شغله بيتابع، واللي مبيبعش بيكمّل من غير ما حد ياخد باله إنه واقف.",
                 "إزاي تعرف إنك بتتقدم؟ مش بإحساسك. فيه امتحان في آخر كل مستوى، ونتيجته هي اللي بتقول تكمّل ولا تعيد. الإحساس بيتحسن من غير ما المستوى يتحسن، والامتحان مبيكدبش.",
-                "الشهادة: بنسلّم شهادة من ZIA باسمك ومستواك. دي شهادة من أكاديمية، مش شهادة دولية معتمدة، وأي حد يوريك ورقة غير كده بيبيعك كلام.",
+                "الشهادة: بنسلّم شهادة من ZIA باسمك ومستواك. دي شهادة من أكاديمية، مش شهادة دولية، وأي حد يوريك ورقة غير كده بيبيعك كلام.",
                 "خمس أسئلة تسألها لأي مكان قبل ما تحجز: مين بيدرّس؟ كام واحد في المجموعة؟ إيه اللي بيحصل بعد المحاضرة؟ فيه امتحان بيقيس المستوى؟ ولو فوّتت محاضرة، الحل إيه؟ الإجابات دي بتفرق أكتر من أي خصم.",
                 "الحضور في الفرع في المنصورة متاح برضه لو إنت هناك. الأونلاين مش نسخة أقل: نفس المحتوى ونفس المتابعة، والفرق في المكان.",
                 "ابدأ باختبار تحديد المستوى المجاني. نتيجته بتقولك تبدأ من فين، وبعدها تشوف الدورة اللي تناسب هدفك: إنجليزي عام، أو شغل، أو محادثة، أو استعداد لاختبار.",
@@ -64,7 +64,7 @@ GEO = [
                                     "باختبار تحديد المستوى المجاني قبل الحجز، ونتيجته هي اللي بتحدد تبدأ من أنهي مستوى."
                     ],
                     [
-                                    "الشهادة معتمدة دوليًا؟",
+                                    "الشهادة دي إيه بالظبط؟",
                                     "الشهادة شهادة من ZIA باسمك ومستواك. مش شهادة دولية، ومبنقولش غير كده."
                     ]
     ],
@@ -80,7 +80,7 @@ GEO = [
                 "The schedule: a course with no fixed times dies in the second month. Before you book, ask which day and time the lecture runs, and what happens if you miss one. Ours are recorded, and there is a make-up lecture system.",
                 "Something happens after every lecture, and not everywhere: the recording, the material, the required tasks, and follow-up on those tasks. Whoever sends the work gets followed up; whoever does not keeps going without anyone noticing they have stopped.",
                 "How do you know you are moving? Not by feel. There is a test at the end of every level, and its result decides whether you go on or repeat. Feel improves without your level improving. A test does not lie.",
-                "The certificate: we issue a ZIA certificate with your name and your level. It is an academy certificate, not an internationally accredited one, and anyone who shows you a different piece of paper is selling you words.",
+                "The certificate: we issue a ZIA certificate with your name and your level. It is an academy certificate, not an international one, and anyone who shows you a different piece of paper is selling you words.",
                 "Five questions to ask anywhere before you book: who teaches? how many are in the group? what happens after the lecture? is there a test that measures the level? and if I miss a lecture, what then? Those answers separate places more than any discount.",
                 "Attending at the branch in Mansoura is open too, if you are there. Online is not a lesser copy: same content, same follow-up, a different place.",
                 "Start with the free placement test. Its result tells you where to begin, and then you look at the course that fits your goal: general English, work, conversation, or exam preparation.",
@@ -125,7 +125,7 @@ GEO = [
                                     "With the free placement test before you book. Its result decides which level you start from."
                     ],
                     [
-                                    "Is the certificate internationally accredited?",
+                                    "What exactly is the certificate?",
                                     "The certificate is a ZIA certificate with your name and your level. It is not an international one, and we do not say otherwise."
                     ]
     ],
@@ -145,7 +145,7 @@ GEO = [
                 "بعد كل محاضرة: التسجيل، والمادة العلمية، والتاسكات المطلوبة منك، ومتابعة على التاسكات دي. الدورة اللي مفيش فيها حاجة بين المحاضرات بتسيب تقدمك لذكراك.",
                 "القياس هو اللي بيفرق بين دورة وعادة. فيه امتحان في آخر كل مستوى، ونتيجته هي اللي بتقول تكمّل ولا تعيد. هتحس إنك أحسن قبل ما تبقى أحسن فعلاً، والامتحان هو اللي بيوضح الفرق.",
                 "المواعيد بتتظبط معاك قبل ما تبدأ، فالساعة تبقى مناسبة لأسبوعك في أي مكان وفارق توقيت.",
-                "الشهادة شهادة من ZIA باسمك ومستواك. مش شهادة دولية معتمدة، ومبنوصفهاش كده.",
+                "الشهادة شهادة من ZIA باسمك ومستواك. مش شهادة دولية، ومبنوصفهاش كده.",
                 "خمس أسئلة تسألها قبل ما تدفع في أي مكان: مين بيدرّس؟ كام واحد في المجموعة؟ إيه اللي بيحصل بعد المحاضرة؟ فيه امتحان بيقيس المستوى؟ ولو فوّتت محاضرة، الحل إيه؟",
                 "ابدأ باختبار تحديد المستوى المجاني. نتيجته بتقولك إنت واقف فين، وبعدها تشوف الدورة اللي تناسب هدفك: إنجليزي عام، أو شغل، أو محادثة، أو استعداد لاختبار.",
             ],
@@ -189,7 +189,7 @@ GEO = [
                                     "لأ. المحاضرات أونلاين، والمواعيد بتتظبط معاك قبل ما تبدأ."
                     ],
                     [
-                                    "الشهادة معتمدة دوليًا؟",
+                                    "الشهادة دي إيه بالظبط؟",
                                     "لأ. هي شهادة من ZIA باسمك ومستواك."
                     ]
     ],
@@ -206,7 +206,7 @@ GEO = [
                 "After every lecture: the recording, the material, the tasks required of you, and follow-up on those tasks. A course where nothing happens between lectures leaves the progress to your memory of it.",
                 "Measuring is what separates a course from a habit. There is a test at the end of every level, and the result decides whether you go on or repeat. You will feel better before you are better, and the test is what tells the difference.",
                 "The schedule is agreed with you before you start, so the hour fits your week wherever you are, whatever the time zone you keep.",
-                "The certificate is a ZIA certificate with your name and your level. It is not an internationally accredited certificate, and we do not describe it as one.",
+                "The certificate is a ZIA certificate with your name and your level. It is not an international certificate, and we do not describe it as one.",
                 "Five questions before you pay anywhere: who teaches? how many are in the group? what happens after the lecture? is there a test that measures the level? and if I miss a lecture, what then?",
                 "Start with the free placement test. Its result tells you where you stand, and then the course that fits your goal: general English, work, conversation, or exam preparation.",
             ],
@@ -250,7 +250,7 @@ GEO = [
                                     "No. The lectures are online, and the times are agreed with you before you start."
                     ],
                     [
-                                    "Is the certificate internationally accredited?",
+                                    "What exactly is the certificate?",
                                     "No. It is a ZIA certificate with your name and your level."
                     ]
     ],

@@ -29,7 +29,6 @@ COURSE = {
     "call-centre-english-egypt": "interview-preparation",
     "english-you-forgot": "general-english",
     "child-between-three-languages": "kids",
-    "accredited-english-certificate": "general-english",
     "ielts-academic-vs-general": "ielts",
     "ielts-band-scores": "ielts",
     "job-interview-questions": "interview-preparation",
@@ -65,7 +64,6 @@ COVER = {
     "call-centre-english-egypt": "interview",
     "english-you-forgot": "adult",
     "child-between-three-languages": "child",
-    "accredited-english-certificate": "bands",
 }
 
 CATEGORY = {
@@ -81,7 +79,6 @@ CATEGORY = {
     "call-centre-english-egypt": "work",
     "english-you-forgot": "skills",
     "child-between-three-languages": "parents",
-    "accredited-english-certificate": "exams",
     "learn-english-as-an-adult": "skills",
     "raise-a-child-who-loves-english": "parents",
     "job-interview-questions": "work",
@@ -126,10 +123,6 @@ SECTIONS = {
     "child-between-three-languages": {
         "ar": {0: "الإجابة المختصرة", 1: "اللي بيحصل فعلاً", 2: "وقت ومكان ثابتين", 3: "القراءة أسرع طريق", 7: "المحاضرة بتدي إيه"},
         "en": {0: "The short answer", 1: "What actually happens", 2: "A fixed time and place", 3: "Reading is the fastest route", 7: "What a lecture adds"},
-    },
-    "accredited-english-certificate": {
-        "ar": {0: "الإجابة المختصرة", 1: "تلات أنواع من الشهادات", 4: "سؤال قبل ما تدفع", 6: "إمتى الشهادة بتفرق", 7: "عندنا إيه"},
-        "en": {0: "The short answer", 1: "Three kinds of certificate", 4: "A question before you pay", 6: "When a certificate matters", 7: "What we issue"},
     },
     "english-course-prices": {
         "ar": {0: "الإجابة المختصرة", 2: "المستوى", 6: "إزاي تقارن عرضين", 8: "قبل ما تدفع"},
@@ -236,7 +229,6 @@ DATES = {
     "call-centre-english-egypt": ("2026-12-17", "2026-12-17"),
     "english-you-forgot": ("2026-12-17", "2026-12-17"),
     "child-between-three-languages": ("2026-12-17", "2026-12-17"),
-    "accredited-english-certificate": ("2026-12-17", "2026-12-17"),
 }
 
 _MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو",
