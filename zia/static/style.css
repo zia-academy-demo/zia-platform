@@ -27,6 +27,9 @@ h1{font-size:26px;margin:.2em 0 .4em}h2{margin:.2em 0}h3{margin:.2em 0 .6em;font
 label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--mu)}label.chk{flex-direction:row;align-items:center;gap:6px;color:var(--tx)}
 input,select,textarea{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--tx);width:100%}
 .card.auth input,.card.auth select,.card.auth textarea{border:1px solid #cfa2b6;background:#fff}
+/* a chosen row in a course list is the brand's tint, never the browser's grey or a dark block */
+option{background:#fff;color:var(--tx)}
+option:checked{background:var(--pl);color:var(--p2)}
 .card.auth input:focus,.card.auth select:focus,.card.auth textarea:focus{border-color:var(--p);outline:2px solid var(--p)}
 input[type=checkbox],input[type=radio]{width:auto}input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var(--p);outline-offset:1px}
 .btn{display:inline-block;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--tx);cursor:pointer;font:inherit;text-align:center}.btn:hover{background:var(--soft);text-decoration:none}

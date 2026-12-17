@@ -861,8 +861,8 @@ def register(app):
         mode = (request.form.get("mode") or "").strip()[:10]
         from . import courses as _CS
         # the picker offers exactly the courses the site lists, and the lead carries the one he chose
-        wanted = dict((slug, entry.get("menu", {}).get(lang) or entry[lang]["h1"])
-                      for slug, entry in _CS.listed())
+        wanted = dict((slug, C.course_label(entry["type"], lang))
+                      for slug, entry in _CS.listed() if entry.get("type"))
         if course not in wanted:
             course = ""
         if mode not in ("online", "branch"):
