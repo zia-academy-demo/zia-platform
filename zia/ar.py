@@ -2699,6 +2699,13 @@ Or message us on WhatsApp now ||| أو كلمنا على واتساب دلوقت
 Hello ZIA Academy, I left my number on the site. ||| أهلاً ZIA Academy، سبت رقمي على الموقع.
 Please write your name and a correct mobile number. ||| اكتب اسمك ورقم موبايل صح.
 WhatsApp ||| واتساب
+About ZIA ||| عن ZIA
+Start free ||| ابدأ مجاناً
+How it starts ||| بنشتغل إزاي
+Three steps, and you are in a group. ||| تلات خطوات وتبقى في مجموعة.
+Find your level ||| حدّد مستواك
+Attend a free trial lecture ||| احضر محاضرة تجريبية
+Start in your group ||| ابدأ في مجموعتك
 """
 
 AR = {}
