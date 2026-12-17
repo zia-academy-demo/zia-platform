@@ -20,7 +20,7 @@ DRAFTS = [
                 "اسأل: إيه اللي بيحصل بعد كل محاضرة؟ في ZIA في تقرير وتقييم وواجب بيتصحح، وفي كل مستوى امتحان بيحدد إذا كنت بتتقدم فعلاً ولا واقف مكانك. الكورس اللي مفيهوش قياس بعد المحاضرة بيعتمد على إحساسك، وإحساسك بيتحسن من غير ما مستواك يتحسن.",
                 "اسأل عن المستويات وطريقة الترتيب. أي مكان جاد عنده سلم مستويات واضح، ويعرف يقولك المستوى اللي بعده فيه إيه. لو الإجابة «بنمشي على الكتاب» بس، يبقى مفيش خطة.",
                 "الحضور في الفرع في المنصورة بيفيد اللي محتاج يخرج من البيت ويلتزم بموعد ثابت، والأونلاين بيفيد اللي مواعيده متغيرة أو اللي بره المنصورة. الاتنين متاحين عندنا، والمحتوى واحد.",
-                "قبل ما تدفع، اسأل عن الشهادة وعن معناها بالظبط: شهادة من ZIA باسمك ومستواك، مش شهادة دولية. اللي يقولك إن شهادته معتمدة دولياً من غير ما يوريك الجهة، بيبيعك كلام.",
+                "قبل ما تدفع، اسأل عن الشهادة وعن معناها بالظبط: شهادة من ZIA باسمك ومستواك، ومش شهادة دولية.",
                 "أخيراً، فيه اختبار مجاني لتحديد المستوى قبل أي حجز. اعمله الأول، وشوف نتيجته، وبعدها قرر. الاختيار الصح أسهل بكتير لما تبدأ من مستوى حقيقي مش من تخمين.",
             ],
             "facts": [
@@ -52,7 +52,7 @@ DRAFTS = [
                 "Ask what happens after every lecture. At ZIA there is a report, an evaluation and homework that gets corrected, and at the end of every level a test that shows whether you are moving or standing still. A course with no measurement after the lecture runs on your feeling, and your feeling improves faster than your level.",
                 "Ask about the levels and how they are ordered. Any serious place has a clear ladder and can tell you what the next level contains. If the answer is only 'we follow the book', there is no plan.",
                 "Attending at the branch in Mansoura suits someone who needs a fixed appointment and a reason to leave the house. Online suits changing schedules, or living outside Mansoura. Both are available here, with the same content.",
-                "Before you pay, ask what the certificate actually is: a certificate from ZIA with your name and your level, not an international one. Anyone who says their certificate is internationally accredited without naming the body is selling you words.",
+                "Before you pay, ask what the certificate actually is: a certificate from ZIA with your name and your level, and not an international one.",
                 "Finally, there is a free placement test before any booking. Take it first, read the result, then decide. Choosing is much easier when you start from a real level instead of a guess.",
             ],
             "facts": [
