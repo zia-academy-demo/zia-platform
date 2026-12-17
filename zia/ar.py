@@ -2606,7 +2606,7 @@ The levels this course runs on ||| المستويات اللي الكورس بي
 Weeks and lectures a week ||| عدد الأسابيع والمحاضرات في الأسبوع
 The details: who it is for, who teaches it, what the learner needs ||| التفاصيل: لمين، ومين بيدرّسه، والطالب محتاج إيه
 Questions and answers ||| أسئلة وأجوبة
-The words below are the students’ own, in the language they wrote them in. Nothing is rewritten. ||| كلام الطلبة زي ما هو، باللغة اللي كتبوه بيها. مفيش حاجة اتغيرت.
+Selected student reviews, in the language they wrote them in. Nothing is rewritten. ||| مختارات من تقييمات الطلبة، باللغة اللي كتبوها بيها. مفيش حاجة اتغيرت.
 Old links ||| اللينكات القديمة
 Every address the old site answered should keep answering here, with a permanent redirect to the page that owns it now. Anything missing from this list, and not covered by the catch-all, answers 404 — and a 404 on an address Google knows is a ranking lost. ||| كل لينك كان الموقع القديم بيرد عليه لازم يفضل بيرد هنا، بتحويل دايم للصفحة اللي بقت مسؤولة عنه. أي لينك مش في القايمة ومش داخل في التحويل العام بيرد 404، والـ404 على لينك جوجل عارفه معناه ترتيب بيضيع.
 One link ||| لينك واحد
