@@ -8,8 +8,8 @@
 </div></section>
 
 <section class="sec pale"><div class="wrap">
-<div class="cgrid">{% for slug, entry in items %}<a class="ccard" href="{{ url_for('course_page', slug=slug) }}">
-<h2>{{ entry[lang].h1 }}</h2>
+<div class="cgrid">{% for slug, entry, name in items %}<a class="ccard" href="{{ url_for('course_page', slug=slug) }}">
+<h2>{{ name }}</h2>
 <p class="tg">{{ entry[lang].lead }}</p>
 <span class="more">{{ _('Open the course') }} ←</span></a>{% endfor %}</div>
 </div></section>

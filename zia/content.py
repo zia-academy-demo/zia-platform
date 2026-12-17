@@ -12,16 +12,17 @@ LEVELS = [
 CEFR = ["Starter", "A1", "A2", "B1", "B2", "C1"]
 LEVEL_PRICE = 1100
 
-# The owner's own names for the courses, in the order he dictated them on 17 December. The keys are the stored
-# values and never change: a lead or a student already saved with "intensive" keeps its meaning when the label does.
+# The owner's own names for the courses, dictated 17 December: the Arabic carries the English name in brackets after
+# it, except the last one, which he left bare. The keys are the stored values and never change, so a lead or a student
+# saved as "intensive" keeps its meaning when the label does.
 COURSE_TYPES = [
-    ("general", "General English", "اللغة الإنجليزية العامة"),
-    ("business", "Professional English", "اللغة الإنجليزية المهنية"),
-    ("ielts", "IELTS preparation", "الاستعداد لاختبار الآيلتس"),
-    ("kids", "English course for kids (Kids)", "دورة إنجليزية للأطفال (Kids)"),
-    ("teens", "English course for teens (Teens)", "دورة إنجليزية للمراهقين (Teens)"),
-    ("conversation", "English conversation course", "دورة محادثة إنجليزية"),
-    ("interview", "English for job interviews", "دورة تحضير مقابلات العمل بالإنجليزية"),
+    ("general", "General English", "اللغة الإنجليزية العامة (General English)"),
+    ("business", "Business English", "اللغة الإنجليزية المهنية (Business English)"),
+    ("ielts", "IELTS", "استعداد لاختبار الآيلتس (IELTS)"),
+    ("kids", "English course for kids", "دورة إنجليزية للأطفال (Kids)"),
+    ("teens", "English course for teens", "دورة إنجليزية للمراهقين (Teens)"),
+    ("conversation", "English conversation course", "دورة محادثة إنجليزية (Conversation)"),
+    ("interview", "English interview preparation", "دورة تحضير مقابلات العمل بالإنجليزية (Interviews)"),
     ("intensive", "The intensive course", "دورة المضغوطين"),
 ]
 CT_KEYS = [c[0] for c in COURSE_TYPES]

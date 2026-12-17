@@ -168,9 +168,9 @@ def index_jsonld(items, lang, base):
         "name": "دوراتنا" if lang == "ar" else "Courses",
         "itemListElement": [
             {"@type": "ListItem", "position": i + 1,
-             "name": entry[lang]["h1"],
+             "name": name,
              "url": "%s/courses/%s%s" % (base, slug, "?lang=en" if lang == "en" else "")}
-            for i, (slug, entry) in enumerate(items)],
+            for i, (slug, entry, name) in enumerate(items)],
     }], ensure_ascii=False)
 
 # ---------- the four course pages the owner asked for ----------
