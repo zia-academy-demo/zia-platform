@@ -273,7 +273,7 @@ Contacted ||| اتكلمنا معاه
 Converted ||| اتحوّل
 Correct option ||| الإجابة الصح
 Course name ||| اسم الكورس
-Course type ||| نوع الكورس
+Course type ||| نوع الدورة
 Courses ||| دوراتنا
 Courses for every goal ||| دورات لكل هدف
 Create ||| إنشاء

@@ -18,11 +18,11 @@ COURSE_TYPES = [
     ("general", "General English", "اللغة الإنجليزية العامة"),
     ("business", "Professional English", "اللغة الإنجليزية المهنية"),
     ("ielts", "IELTS preparation", "الاستعداد لاختبار الآيلتس"),
-    ("kids", "English course for kids (Kids)", "كورس إنجليزي للأطفال (Kids)"),
-    ("teens", "English course for teens (Teens)", "كورس إنجليزي للمراهقين (Teens)"),
-    ("conversation", "English conversation course", "كورس محادثة إنجليزي"),
-    ("interview", "English for job interviews", "كورس تحضير مقابلات العمل بالإنجليزي"),
-    ("intensive", "The intensive course", "كورس المضغوطين"),
+    ("kids", "English course for kids (Kids)", "دورة إنجليزية للأطفال (Kids)"),
+    ("teens", "English course for teens (Teens)", "دورة إنجليزية للمراهقين (Teens)"),
+    ("conversation", "English conversation course", "دورة محادثة إنجليزية"),
+    ("interview", "English for job interviews", "دورة تحضير مقابلات العمل بالإنجليزية"),
+    ("intensive", "The intensive course", "دورة المضغوطين"),
 ]
 CT_KEYS = [c[0] for c in COURSE_TYPES]
 MODES = ("online", "offline")
