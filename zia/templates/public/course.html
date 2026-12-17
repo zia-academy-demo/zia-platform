@@ -5,7 +5,7 @@
 <p class="muted small"><a href="{{ url_for('index') }}">ZIA Academy</a> · <a href="{{ url_for('course_index') }}">{{ _('Our Courses') }}</a> · {{ c.h1 }}</p>
 <h1>{{ c.h1|nbparen }}</h1>
 <p class="lead2">{{ c.lead }}</p>
-<div class="cnum">{% if nums.levels %}<span><b>{{ nums.levels|arn }}</b>{{ lvword(nums.levels) }}</span><span><b>{{ nums.total|arn }}</b>{{ _('lectures in the whole path') }}</span>{% endif %}<span><b>{{ nums.lectures|arn }}</b>{{ _('lectures in the level') }}</span><span><b>{{ nums.weeks|arn }}</b>{{ _('weeks per level') }}</span></div>
+<div class="cnum">{% if nums.levels %}<span><b>{{ nums.levels|arn }}</b>{{ lvword(nums.levels) }}</span><span><b>{{ nums.total|arn }}</b>{{ _('lectures in the whole path') }}</span>{% endif %}<span><b>{{ nums.lectures|arn }}</b>{{ _('lectures in the level') }}</span><span>{% if wkword(nums.weeks) %}<b>{{ wkword(nums.weeks) }}</b>{{ _('weeks per level') }}{% else %}<b>{{ nums.weeks|arn }}</b>{{ _('weeks per level') }}{% endif %}</span></div>
 <div class="cta cta2"><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Register free and start') }}</a><a class="btn gold" href="{{ url_for('placement') }}">{{ _('Free placement test') }}</a></div>
 </div></section>
 
