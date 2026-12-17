@@ -30,6 +30,7 @@ COURSE = {
     "english-you-forgot": "general-english",
     "child-between-three-languages": "kids",
     "cours-anglais-en-ligne-maghreb": "general-english",
+    "accredited-english-certificate": "general-english",
     "ielts-academic-vs-general": "ielts",
     "ielts-band-scores": "ielts",
     "job-interview-questions": "interview-preparation",
@@ -66,6 +67,7 @@ COVER = {
     "english-you-forgot": "adult",
     "child-between-three-languages": "child",
     "cours-anglais-en-ligne-maghreb": "online",
+    "accredited-english-certificate": "bands",
 }
 
 CATEGORY = {
@@ -82,6 +84,7 @@ CATEGORY = {
     "english-you-forgot": "skills",
     "child-between-three-languages": "parents",
     "cours-anglais-en-ligne-maghreb": "skills",
+    "accredited-english-certificate": "exams",
     "learn-english-as-an-adult": "skills",
     "raise-a-child-who-loves-english": "parents",
     "job-interview-questions": "work",
@@ -131,6 +134,10 @@ SECTIONS = {
         "ar": {0: "الإجابة المختصرة", 1: "المستوى قبل أي حاجة", 2: "اللي بيحدد نجاح الدورة", 4: "المواعيد", 8: "الشهادة"},
         "en": {0: "The short answer", 1: "The level comes first", 2: "What decides whether it works", 4: "The times", 8: "The certificate"},
         "fr": {0: "La réponse courte", 1: "Le niveau d'abord", 2: "Ce qui décide de la réussite", 4: "Les horaires", 8: "Le certificat"},
+    },
+    "accredited-english-certificate": {
+        "ar": {0: "الإجابة المختصرة", 1: "تلات أنواع من الشهادات", 4: "سؤال قبل ما تدفع", 6: "إمتى الشهادة بتفرق", 7: "عندنا إيه"},
+        "en": {0: "The short answer", 1: "Three kinds of certificate", 4: "A question before you pay", 6: "When a certificate matters", 7: "What we issue"},
     },
     "english-course-prices": {
         "ar": {0: "الإجابة المختصرة", 2: "المستوى", 6: "إزاي تقارن عرضين", 8: "قبل ما تدفع"},
@@ -256,6 +263,7 @@ DATES = {
     "english-you-forgot": ("2026-12-17", "2026-12-17"),
     "child-between-three-languages": ("2026-12-17", "2026-12-17"),
     "cours-anglais-en-ligne-maghreb": ("2026-12-17", "2026-12-17"),
+    "accredited-english-certificate": ("2026-12-17", "2026-12-17"),
 }
 
 _MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو",
