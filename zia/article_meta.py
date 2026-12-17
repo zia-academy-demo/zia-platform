@@ -29,6 +29,7 @@ COURSE = {
     "call-centre-english-egypt": "interview-preparation",
     "english-you-forgot": "general-english",
     "child-between-three-languages": "kids",
+    "cours-anglais-en-ligne-maghreb": "general-english",
     "ielts-academic-vs-general": "ielts",
     "ielts-band-scores": "ielts",
     "job-interview-questions": "interview-preparation",
@@ -64,6 +65,7 @@ COVER = {
     "call-centre-english-egypt": "interview",
     "english-you-forgot": "adult",
     "child-between-three-languages": "child",
+    "cours-anglais-en-ligne-maghreb": "online",
 }
 
 CATEGORY = {
@@ -79,6 +81,7 @@ CATEGORY = {
     "call-centre-english-egypt": "work",
     "english-you-forgot": "skills",
     "child-between-three-languages": "parents",
+    "cours-anglais-en-ligne-maghreb": "skills",
     "learn-english-as-an-adult": "skills",
     "raise-a-child-who-loves-english": "parents",
     "job-interview-questions": "work",
@@ -123,6 +126,11 @@ SECTIONS = {
     "child-between-three-languages": {
         "ar": {0: "الإجابة المختصرة", 1: "اللي بيحصل فعلاً", 2: "وقت ومكان ثابتين", 3: "القراءة أسرع طريق", 7: "المحاضرة بتدي إيه"},
         "en": {0: "The short answer", 1: "What actually happens", 2: "A fixed time and place", 3: "Reading is the fastest route", 7: "What a lecture adds"},
+    },
+    "cours-anglais-en-ligne-maghreb": {
+        "ar": {0: "الإجابة المختصرة", 1: "المستوى قبل أي حاجة", 2: "اللي بيحدد نجاح الدورة", 4: "المواعيد", 8: "الشهادة"},
+        "en": {0: "The short answer", 1: "The level comes first", 2: "What decides whether it works", 4: "The times", 8: "The certificate"},
+        "fr": {0: "La réponse courte", 1: "Le niveau d'abord", 2: "Ce qui décide de la réussite", 4: "Les horaires", 8: "Le certificat"},
     },
     "english-course-prices": {
         "ar": {0: "الإجابة المختصرة", 2: "المستوى", 6: "إزاي تقارن عرضين", 8: "قبل ما تدفع"},
@@ -192,9 +200,14 @@ def label(slug, lang):
     return ar if lang == "ar" else en
 
 
+def view(a, lang):
+    """The block to render for one article: its own language, or English when it is not written in that one."""
+    return a.get(lang) or a.get("en") or a.get("ar")
+
+
 def reading_minutes(a, lang):
     """Words at a reading pace of 200 a minute, never less than one minute."""
-    words = sum(len(p.split()) for p in a[lang]["body"])
+    words = sum(len(p.split()) for p in view(a, lang)["body"])
     return max(1, round(words / 200))
 
 
@@ -242,6 +255,7 @@ DATES = {
     "call-centre-english-egypt": ("2026-12-17", "2026-12-17"),
     "english-you-forgot": ("2026-12-17", "2026-12-17"),
     "child-between-three-languages": ("2026-12-17", "2026-12-17"),
+    "cours-anglais-en-ligne-maghreb": ("2026-12-17", "2026-12-17"),
 }
 
 _MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو",

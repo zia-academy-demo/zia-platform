@@ -285,7 +285,7 @@ def sitemap_paths():
     return ("/", "/register", "/courses", "/why", "/how-it-works", "/faq", "/reviews", "/test") + C.paths()
 
 
-def sitemap_xml(extra_paths=()):
+def sitemap_xml(extra_paths=(), fr_paths=()):
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
            'xmlns:xhtml="http://www.w3.org/1999/xhtml">']
@@ -294,6 +294,15 @@ def sitemap_xml(extra_paths=()):
             out.append("  <url>")
             out.append("    <loc>%s</loc>" % escape(canonical(path, lang)))
             for alt in alternates(path):
+                out.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>'
+                           % (alt["hreflang"], escape(alt["href"])))
+            out.append("    <changefreq>weekly</changefreq>")
+            out.append("  </url>")
+        # a page that also exists in French gets that address listed, with all three languages as alternates
+        if path in tuple(fr_paths):
+            out.append("  <url>")
+            out.append("    <loc>%s</loc>" % escape(canonical(path, "fr")))
+            for alt in alternates(path, ("ar", "en", "fr")):
                 out.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>'
                            % (alt["hreflang"], escape(alt["href"])))
             out.append("    <changefreq>weekly</changefreq>")

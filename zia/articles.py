@@ -412,3 +412,8 @@ ARTICLES.extend(_GEO)
 from .articles_more import MORE as _MORE  # noqa: E402
 
 ARTICLES.extend(_MORE)
+
+# The French article for the Maghreb: the only place French exists on the site.
+from .articles_fr import FRENCH as _FRENCH  # noqa: E402
+
+ARTICLES.extend(_FRENCH)

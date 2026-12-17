@@ -1126,7 +1126,8 @@ def register(app):
     @app.route("/sitemap.xml")
     def sitemap_xml():
         extra = ["/articles"] + ["/articles/" + a["slug"] for a in ARTICLES if not a.get("draft")]
-        return Response(seo.sitemap_xml(extra), mimetype="application/xml")
+        fr = ["/articles/" + a["slug"] for a in ARTICLES if not a.get("draft") and "fr" in a]
+        return Response(seo.sitemap_xml(extra, fr), mimetype="application/xml")
 
     def find_login(ident):
         ident = clean(ident).lower()
