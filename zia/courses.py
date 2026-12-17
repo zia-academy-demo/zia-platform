@@ -9,7 +9,9 @@ not run.
 
 COURSES = {
     "mansoura": {
-        "listed": True,
+        # the owner's word, 17 December: this course does not exist and must not appear in any list again. The page
+        # itself still answers at its own address, but nothing offers it and nothing lists it.
+        "listed": False,
         # the Mansoura page stays on the site and in the sitemap, but its place is not the «دوراتنا» list: the words
         # that used to be here belong in the articles, so the menu does not carry them
         "in_menu": False,
