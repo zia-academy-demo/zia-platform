@@ -138,9 +138,8 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                                       {   'q': '5. Are your courses available online and offline?',
                                           'a': 'Yes! We offer both online and in-person learning options to suit '
                                                'different preferences and learning needs. Whether you prefer the '
-                                               'flexibility of online learning or the interaction of face-to-face '
-                                               'classes, you can choose the learning format that works best for '
-                                               'you.'},
+                                               'flexibility of online learning or attending in person at the academy, '
+                                               'you can choose the learning format that works best for you.'},
                                       {   'q': '6. How are class schedules arranged?',
                                           'a': 'After registration, our team coordinates with you to arrange your '
                                                'lecture schedule based on the available options and your preferred '
@@ -349,7 +348,7 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                                       {   'q': '05 — هل الدورات متاحة أونلاين وفي مقر الأكاديمية؟',
                                           'a': 'نعم! نوفر خيارات للتعلّم أونلاين والحضور في مقر الأكاديمية، بما '
                                                'يناسب تفضيلاتك واحتياجاتك. يمكنك اختيار التعلّم أونلاين بما يوفره من '
-                                               'مرونة، أو الحضور المباشر للاستفادة من التفاعل داخل المحاضرة.'},
+                                               'مرونة، أو الحضور المباشر في مقر الأكاديمية.'},
                                       {   'q': '06 — كيف يتم تحديد مواعيد المحاضرات؟',
                                           'a': 'بعد إتمام التسجيل، يتواصل معك فريقنا لتنسيق مواعيد المحاضرات، وفقًا '
                                                'للمواعيد المتاحة والأوقات التي تناسبك.'},
