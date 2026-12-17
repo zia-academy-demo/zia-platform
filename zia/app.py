@@ -500,7 +500,10 @@ def register(app):
         # «دوراتنا» shows the menu name when a course has one, and skips the pages the owner keeps out of the list
         nav_courses = [(slug, entry.get("menu", {}).get(lang) or entry[lang]["h1"])
                        for slug, entry in _CS.listed() if entry.get("in_menu", True)]
-        return dict(_=_, csrf=csrf, lang=lang, L=LANDING.get(lang, LANDING["en"]), nav_courses=nav_courses,
+        # every course the academy teaches, the ones kept out of the menu included: the contact form offers them all
+        pick_courses = [(slug, entry.get("menu", {}).get(lang) or entry[lang]["h1"])
+                        for slug, entry in _CS.listed()]
+        return dict(_=_, csrf=csrf, lang=lang, L=LANDING.get(lang, LANDING["en"]), nav_courses=nav_courses, pick_courses=pick_courses,
                     meta_title=info["title"], meta_description=info["description"],
                     robots_meta=seo.robots_meta(), asset_base=seo.site(),
                     canonical=canon, alternates=seo.alternates(request.path) if canon else [], ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, fup_count=fup_count, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
@@ -828,7 +831,7 @@ def register(app):
 
     @app.route("/contact", methods=["POST"])
     def contact_send():
-        """The short form on the home page: a name, a number, who the course is for, and online or the branch.
+        """The short form on the home page: a name, a number, the course he wants, and online or the branch.
 
         It writes a lead in the sales queue, so the person is in one place the academy can act on, and answers on the
         page itself. WhatsApp stays as the second way to reach us, not the only proof that the message went anywhere.
@@ -838,10 +841,14 @@ def register(app):
         db = get_db()
         name = (request.form.get("name") or "").strip()[:80]
         phone = (request.form.get("phone") or "").strip()[:20]
-        who = (request.form.get("who") or "").strip()[:30]
+        course = (request.form.get("course") or "").strip()[:60]
         mode = (request.form.get("mode") or "").strip()[:10]
-        if who not in ("self", "child", "teen", "work", "ielts"):
-            who = ""
+        from . import courses as _CS
+        # the picker offers exactly the courses the site lists, and the lead carries the one he chose
+        wanted = dict((slug, entry.get("menu", {}).get(lang) or entry[lang]["h1"])
+                      for slug, entry in _CS.listed())
+        if course not in wanted:
+            course = ""
         if mode not in ("online", "branch"):
             mode = ""
         flat = re.sub(r"[\s-]", "", phone)
@@ -850,13 +857,13 @@ def register(app):
             return redirect(url_for("index") + "?sent=0#contact")
         if not throttle("contact:%s" % (request.remote_addr or "-"), 4, 3600, db=db):
             return redirect(url_for("index") + "?sent=0#contact")
-        who_word = {"self": "لنفسي", "child": "لطفل", "teen": "لمراهق", "work": "للشغل", "ielts": "لاختبار IELTS"}.get(who, "—")
+        course_word = wanted.get(course, "—")
         mode_word = {"online": "أونلاين", "branch": "الفرع في المنصورة"}.get(mode, "—")
         owner = q("""SELECT id FROM users WHERE active=1 AND role IN ('sales','ops','admin')
                      ORDER BY role='sales' DESC, id LIMIT 1""", one=True, db=db)
         SL.add_lead(db, name, phone, "فورم الموقع", owner["id"] if owner else None,
-                    note="فورم التواصل: %s · %s" % (who_word, mode_word))
-        S.notify_staff(db, "contact_form", "%s left a number on the site (%s, %s).", args=(name, who_word, mode_word))
+                    note="فورم التواصل: %s · %s" % (course_word, mode_word))
+        S.notify_staff(db, "contact_form", "%s left a number on the site (%s, %s).", args=(name, course_word, mode_word))
         db.commit()
         return redirect(url_for("index") + "?sent=1#contact")
 

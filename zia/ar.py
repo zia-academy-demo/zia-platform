@@ -2706,6 +2706,7 @@ Three steps, and you are in a group. ||| تلات خطوات وتبقى في م�
 Find your level ||| حدّد مستواك
 Attend a free trial lecture ||| احضر محاضرة تجريبية
 Start in your group ||| ابدأ في مجموعتك
+Which course do you want? ||| تحب تاخد أنهي دورة؟
 """
 
 AR = {}

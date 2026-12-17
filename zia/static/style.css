@@ -405,6 +405,13 @@ section[id]{scroll-margin-top:84px}
 .cform input:focus,.cform textarea:focus,.cform select:focus{outline:2px solid #f2cb05;border-color:var(--p2)}
 /* the radios inside the pill labels stay invisible and 1px: the field rule above must not stretch them */
 .cform .seg2 input{display:inline-block;width:1px;height:1px;padding:0;margin:0;border:0;position:absolute;opacity:0}
+/* the pills are a block of their own: the label on one line, the choices wrapping under it, never on top of it */
+.cform .seg2{display:block}
+.cform .seglbl{display:block;margin:0 0 8px}
+.cform .seg2 label{display:inline-flex;align-items:center;gap:6px;position:relative;margin:0 6px 6px 0;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;cursor:pointer}
+[dir="rtl"] .cform .seg2 label{margin:0 0 6px 6px}
+.cform .seg2 label:has(input:checked){background:var(--p);color:#fff;border-color:var(--p)}
+.cform .seg2 label:focus-within{outline:2px solid var(--p);outline-offset:2px}
 .cform button{width:100%}
 .cform .hint{font-size:12.5px;color:var(--mu);margin:10px 0 0}
 .cform .hint a{color:var(--p2);font-weight:700}
