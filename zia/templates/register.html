@@ -3,10 +3,11 @@
 {% set from_test = request.values.get('next','') == url_for('quick_test') %}
 <div class="card auth"><h1 class="c">{{ _('Create your account') }}</h1>
 <div class="freebar"><b>{{ _('Registration is free') }}</b><span>{{ _('Then the placement test opens for you straight away.') }}</span></div>
-<p class="muted c">{{ _('Your mobile number is your account: you sign in with it, and there is no email at all.') if from_test else _('After you register you take a short placement test to find your level.') }}</p>
+<p class="muted c">{{ _('You sign in with your mobile number or your email.') if from_test else _('After you register you take a short placement test to find your level.') }}</p>
 <form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="next" value="{{ request.values.get('next','') }}">
 <label>{{ _('Full name') }}<input name="name" required value="{{ form.get('name','') }}" autocomplete="name"></label>
 <label>{{ _('Phone number') }}<input name="phone" type="tel" inputmode="tel" required pattern="(\+?20|0)?1[0125][0-9]{8}" value="{{ form.get('phone','') }}" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" aria-describedby="ph-h"></label><p class="hint" id="ph-h">{{ _('An Egyptian mobile number, like 01012345678. We use it to contact you.') }}</p>
+<label>{{ _('Email') }}<input name="email" type="email" required maxlength="120" value="{{ form.get('email','') }}" autocomplete="email" dir="ltr" placeholder="name@example.com" aria-describedby="em-h"></label><p class="hint" id="em-h">{{ _('We use it to reach you. You can sign in with it or with your mobile number.') }}</p>
 <label>{{ _('How did you hear about us?') }}<input name="hear_about" required maxlength="80" value="{{ form.get('hear_about','') }}" placeholder="{{ _('A friend, Facebook, Google...') }}"></label>
 <label>{{ _('Course type') }}<select name="course_type" required><option value="" disabled {{ 'selected' if not form.get('course_type') }}>{{ _('Choose a course type') }}</option>{% for k,en,ar in course_types %}<option value="{{ k }}" {{ 'selected' if form.get('course_type')==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select></label>
 <div><div class="lbl" id="mode-l">{{ _('How do you want to study?') }}</div><div class="seg2" role="radiogroup" aria-labelledby="mode-l">

@@ -57,6 +57,35 @@ def test_setup_creates_two_owners_with_forced_change(tmp_path, monkeypatch):
     assert c.get("/setup").status_code == 404
 
 
+def _reg_client(app):
+    c = app.test_client()
+    c.set_cookie("lang", "ar")
+    c.get("/register")
+    with c.session_transaction() as s:
+        tok = s["csrf"]
+    return c, tok
+
+
+def test_register_asks_for_a_required_email(env):
+    """The email is a required part of the account now, next to the mobile number, and it is stored on the user."""
+    app, info = env
+    base = {"name": "New Person", "phone": "01099998888", "hear_about": "Facebook", "course_type": "general",
+            "mode": "online", "format": "group", "password": "LongEnough-1", "password2": "LongEnough-1"}
+    c, tok = _reg_client(app)
+    assert c.post("/register", data=dict(base, _csrf=tok)).status_code == 400  # no email at all
+    c, tok = _reg_client(app)
+    assert c.post("/register", data=dict(base, _csrf=tok, email="not-an-email")).status_code == 400
+    c, tok = _reg_client(app)
+    assert c.post("/register", data=dict(base, _csrf=tok, email="New.Person@Example.com")).status_code == 302
+    db = connect(app.config["DATABASE"])
+    u = q("SELECT email, phone FROM users WHERE phone=?", ("01099998888",), one=True, db=db)
+    db.close()
+    assert u["email"] == "new.person@example.com" and u["phone"] == "01099998888"
+    # the same address on a second account is refused instead of hitting the unique index
+    c, tok = _reg_client(app)
+    assert c.post("/register", data=dict(base, _csrf=tok, phone="01099997777", email="new.person@example.com")).status_code == 400
+
+
 @pytest.mark.parametrize("lang", ["ar", "en"])
 def test_every_page_renders(env, lang):
     app, info = env

@@ -317,6 +317,10 @@ Enter a date and a valid time range. ||| اكتب تاريخ ومواعيد صح
 Enter a phone number or an email. ||| اكتب رقم تليفون أو إيميل.
 Enter a valid date. ||| اكتب تاريخ صح.
 Enter a valid email. ||| اكتب إيميل صح.
+Enter a valid email address, like name@example.com. ||| اكتب إيميل صح، زي name@example.com.
+This email is already used. Sign in instead. ||| الإيميل ده مستخدم بالفعل. سجّل دخول بدل ما تعمل حساب جديد.
+We use it to reach you. You can sign in with it or with your mobile number. ||| بنستخدمه عشان نوصلك، وتقدر تدخل بيه أو برقم موبايلك.
+You sign in with your mobile number or your email. ||| بتدخل برقم موبايلك أو بالإيميل.
 Enter your name. ||| اكتب اسمك.
 Enter your name and a valid phone number. ||| اكتب اسمك ورقم تليفون صح.
 Essay ||| المقال
