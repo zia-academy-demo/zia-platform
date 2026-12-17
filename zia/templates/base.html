@@ -32,7 +32,7 @@
 <meta name="twitter:image" content="{{ asset_base }}/static/og-image.png">
 {% block jsonld %}{% endblock %}
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ asset_v('style.css') }}"></head>
-<body class="role-{{ me.role if me else 'guest' }}" translate="no">
+<body class="role-{{ me.role if me else 'guest' }}{% block bodyclass %}{% endblock %}" translate="no">
 {% macro flashes() %}{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, t in msgs %}<div class="flash {{ c }}" role="status">{{ t }}</div>{% endfor %}{% endwith %}{% endmacro %}
 {% if me %}
 <div class="shell">

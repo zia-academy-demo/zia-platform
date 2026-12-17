@@ -1,9 +1,16 @@
 {% extends 'base.html' %}{% block jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endblock %}
 {% block body %}{{ self.guest() }}{% endblock %}
+{% block bodyclass %}{% if slug == 'kids' %} kid{% endif %}{% endblock %}
 {% block guest %}
-<section class="sec white chead"><div class="wrap">
+<section class="sec white chead">{% if slug == 'kids' %}<div class="kdoodles" aria-hidden="true">
+<svg class="kd kd-sun" viewBox="0 0 64 64" focusable="false"><circle cx="32" cy="32" r="13" fill="#ffd93d"/><g stroke="#f2a900" stroke-width="4" stroke-linecap="round"><path d="M32 6v7M32 51v7M6 32h7M51 32h7M13 13l5 5M46 46l5 5M51 13l-5 5M18 46l-5 5"/></g><circle cx="27" cy="30" r="2" fill="#5a3b06"/><circle cx="37" cy="30" r="2" fill="#5a3b06"/><path d="M26 37c3 3 9 3 12 0" fill="none" stroke="#5a3b06" stroke-width="2" stroke-linecap="round"/></svg>
+<svg class="kd kd-star1" viewBox="0 0 32 32" focusable="false"><path d="M16 3l3.6 7.8 8.4 1-6.2 5.7 1.7 8.4L16 22l-7.5 3.9 1.7-8.4L4 11.8l8.4-1z" fill="#ffd93d" stroke="#e0a800" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<svg class="kd kd-star2" viewBox="0 0 32 32" focusable="false"><path d="M16 3l3.6 7.8 8.4 1-6.2 5.7 1.7 8.4L16 22l-7.5 3.9 1.7-8.4L4 11.8l8.4-1z" fill="#d6ecff" stroke="#7cb8e8" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<svg class="kd kd-pencil" viewBox="0 0 48 48" focusable="false"><g transform="rotate(-18 24 24)"><rect x="17" y="5" width="14" height="26" rx="3" fill="#ffc9c2" stroke="#e2837a" stroke-width="2"/><path d="M17 31h14l-7 12z" fill="#ffe9cf" stroke="#e2837a" stroke-width="2" stroke-linejoin="round"/><rect x="17" y="5" width="14" height="8" rx="3" fill="#e6d9fb" stroke="#b79be0" stroke-width="2"/></g></svg>
+<svg class="kd kd-blocks" viewBox="0 0 96 48" focusable="false"><g font-family="Cairo,sans-serif" font-weight="900" font-size="22" text-anchor="middle"><rect x="1" y="16" width="28" height="28" rx="9" fill="#d6ecff" stroke="#7cb8e8" stroke-width="2"/><text x="15" y="37" fill="#1c6ea4">A</text><rect x="34" y="16" width="28" height="28" rx="9" fill="#d3f2e0" stroke="#7fc79b" stroke-width="2"/><text x="48" y="37" fill="#1f7a4d">B</text><rect x="67" y="16" width="28" height="28" rx="9" fill="#ffc9c2" stroke="#e2837a" stroke-width="2"/><text x="81" y="37" fill="#a8322a">C</text></g></svg>
+</div>{% endif %}<div class="wrap">
 <p class="muted small"><a href="{{ url_for('index') }}">ZIA Academy</a> · <a href="{{ url_for('course_index') }}">{{ _('Our Courses') }}</a> · {{ c.h1 }}</p>
-<h1>{{ c.h1|nbparen }}</h1>
+<h1>{{ c.h1|nbparen }}</h1>{% if slug == 'kids' %}<svg class="ksquig" viewBox="0 0 240 14" aria-hidden="true" focusable="false"><path d="M4 9c20-7 36-7 56 0s36 7 56 0 36-7 56 0 36 7 64 0" fill="none" stroke="#f2cb05" stroke-width="5" stroke-linecap="round"/></svg>{% endif %}
 <p class="lead2">{{ c.lead }}</p>
 {% if nums.known %}<div class="cnum">{% if nums.levels %}<span><b>{{ nums.levels|arn }}</b>{{ lvword(nums.levels) }}</span><span><b>{{ nums.total|arn }}</b>{{ _('lectures in the whole path') }}</span>{% endif %}<span><b>{{ nums.lectures|arn }}</b>{{ _('lectures in the level') }}</span><span><b>{{ nums.weeks|arn }}</b>{{ _('weeks per level') }}</span></div>{% endif %}
 <div class="cta"><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Free placement test') }}</a></div>
