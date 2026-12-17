@@ -2705,6 +2705,9 @@ Three steps, and you are in a group. ||| تلات خطوات وتبقى في م�
 Take a free placement test ||| اعمل امتحان تحديد مستوى مجاني
 Attend a free trial lecture ||| احضر محاضرة تجريبية
 Start in your group ||| ابدأ في مجموعتك
+Then we book you a free lecture in a group that fits your level. ||| وبعدها بنحجز لك محاضرة مجانية في مجموعة على مقاس مستواك.
+You came here for a free lecture. ||| انت جاي تحضر محاضرة مجانية.
+You came here for the free level test. ||| انت جاي تعمل امتحان تحديد المستوى المجاني.
 """
 
 AR = {}

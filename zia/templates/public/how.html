@@ -8,7 +8,7 @@
 <section class="sec pale" id="how"><div class="wrap">
 <p class="sub">{{ L.how.subtitle }}</p>
 <div class="steps">{% for s in L.how.steps %}<div class="s act"><h3>{% if loop.index == 1 %}<a href="{{ url_for('register_student') }}">{{ s.title }}</a>{% elif loop.index == 2 %}<a href="{{ url_for('course_index') }}">{{ s.title }}</a>{% elif loop.index == 3 %}<a href="https://wa.me/201558082392?text={{ _('Hello ZIA Academy, I want to book a course.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a>{% elif loop.index == 4 %}<a href="https://wa.me/201558082392?text={{ _('Hello ZIA Academy, I want to arrange my lecture times.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a>{% elif loop.index == 5 %}<a href="{{ url_for('login') }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</h3><p>{{ s.body }}</p></div>{% endfor %}</div>
-<p class="c steps-cta"><a class="btn primary lg" href="{{ url_for('placement') }}">{{ _('Free placement test') }}</a></p></div></section>
+<p class="c steps-cta"><a class="btn primary lg" href="{{ url_for('register_student') }}?for=test }}">{{ _('Free placement test') }}</a></p></div></section>
 
 <section class="sec white follow" id="follow"><div class="wrap"><h2>{{ L.follow.title }}</h2>
 <p class="sub fa">{{ L.follow.sub }}</p>
@@ -17,5 +17,5 @@
 <div class="fgrid fa" style="margin-top:14px">
 {% for m in L.follow.modes %}<div class="fc {{ 'on' if m.on else 'off' }}"><h3>{{ m.title }}</h3><p>{% for para in m.body %}{{ para }}{% if not loop.last %}<br><br>{% endif %}{% endfor %}</p></div>
 {% endfor %}</div></div></section>
-<section class="sec white"><div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('placement') }}">{{ _('Free placement test') }}</a></div></section>
+<section class="sec white"><div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}?for=test }}">{{ _('Free placement test') }}</a></div></section>
 {% endblock %}

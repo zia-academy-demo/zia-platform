@@ -7,5 +7,5 @@
 <section class="sec dark" id="why"><div class="wrap">
 <div class="fgrid">{% for w in L.why['items'] %}<div class="fc"><h3>{{ w.title }}</h3><p>{{ w.body }}</p></div>{% endfor %}</div></div></section>
 
-<section class="sec white"><div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('placement') }}">{{ _('Free placement test') }}</a></div></section>
+<section class="sec white"><div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}?for=test }}">{{ _('Free placement test') }}</a></div></section>
 {% endblock %}
