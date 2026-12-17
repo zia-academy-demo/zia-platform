@@ -396,8 +396,9 @@ ARTICLES = [
     },
 ]
 
-# The three articles from the content plan, held as drafts: in the list so a preview link renders them, flagged so they
-# stay out of the articles page, the sitemap, the "read next" boxes and the index.
+# The four articles from the content plan: appended here so they live with the rest of the article data. A draft carries
+# a "draft" flag and stays out of the articles page, the sitemap, the "read next" boxes and the index while it renders
+# for a preview link. None of them is flagged now.
 from .articles_drafts import DRAFTS as _DRAFTS  # noqa: E402
 
 ARTICLES.extend(_DRAFTS)

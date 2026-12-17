@@ -1,8 +1,8 @@
-"""Three articles written from the content plan, published.
+"""The four articles written from the content plan, all published.
 
 They were held as drafts until the owner read them and said go: a draft renders for a preview link and stays out of the
-articles list, the sitemap, the "read next" boxes and the index. The draft flag is gone, so they are ordinary articles
-now. Any future draft uses the same flag.
+articles list, the sitemap, the "read next" boxes and the index. The draft flag is gone on all four, so they are ordinary
+articles now. Any future draft uses the same flag.
 """
 
 DRAFTS = [
@@ -209,7 +209,6 @@ DRAFTS = [
     },
     {
         "slug": "english-course-prices",
-        "draft": True,
         "ar": {
             "title": "أسعار كورسات الإنجليزي: إيه اللي بيحدد السعر، وإزاي تقارن عرضين بعدل",
             "excerpt": "السعر مش رقم واحد بيتقال لكل الناس. اللي بيحدده حاجات واضحة، واللي بيفرق بين عرض وعرض مش الرقم اللي في الإعلان.",
