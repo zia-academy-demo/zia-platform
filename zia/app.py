@@ -1041,7 +1041,9 @@ def register(app):
                             # a chip under a card that already says A1 does not say A1 again: «A1 Low» reads «Low»
                             "chips": [r["name_en"][len(st["name"]) + 1:] if r["name_en"].startswith(st["name"] + " ")
                                       else r["name_en"] for r in inside]})
+        from . import course_theme as CT
         return render_template("public/course.html", c=page, slug=slug, levels=levels, nums=nums, stg=stg, lang=lang,
+                               theme=CT.get(slug),
                                jsonld=CS.jsonld(slug, page, lang, seo.site()))
 
     @app.route("/articles")

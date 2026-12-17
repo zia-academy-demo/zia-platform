@@ -1,8 +1,8 @@
 {% extends 'base.html' %}{% block jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endblock %}
 {% block body %}{{ self.guest() }}{% endblock %}
-{% block bodyclass %}{% if slug == 'kids' %} kid{% endif %}{% endblock %}
+{% block bodyclass %}{% if slug == 'kids' %} kid{% endif %}{% if theme %} ctheme ct-{{ theme.key }}{% endif %}{% endblock %}
 {% block guest %}
-<section class="sec white chead">{% if slug == 'kids' %}<div class="kdoodles" aria-hidden="true">
+<section class="sec white chead">{% if theme %}<div class="cmotif" aria-hidden="true">{{ theme.svg|safe }}</div>{% endif %}{% if slug == 'kids' %}<div class="kdoodles" aria-hidden="true">
 <svg class="kd kd-sun" viewBox="0 0 64 64" focusable="false"><circle cx="32" cy="32" r="13" fill="#ffd93d"/><g stroke="#f2a900" stroke-width="4" stroke-linecap="round"><path d="M32 6v7M32 51v7M6 32h7M51 32h7M13 13l5 5M46 46l5 5M51 13l-5 5M18 46l-5 5"/></g><circle cx="27" cy="30" r="2" fill="#5a3b06"/><circle cx="37" cy="30" r="2" fill="#5a3b06"/><path d="M26 37c3 3 9 3 12 0" fill="none" stroke="#5a3b06" stroke-width="2" stroke-linecap="round"/></svg>
 <svg class="kd kd-star1" viewBox="0 0 32 32" focusable="false"><path d="M16 3l3.6 7.8 8.4 1-6.2 5.7 1.7 8.4L16 22l-7.5 3.9 1.7-8.4L4 11.8l8.4-1z" fill="#ffd93d" stroke="#e0a800" stroke-width="1.4" stroke-linejoin="round"/></svg>
 <svg class="kd kd-star2" viewBox="0 0 32 32" focusable="false"><path d="M16 3l3.6 7.8 8.4 1-6.2 5.7 1.7 8.4L16 22l-7.5 3.9 1.7-8.4L4 11.8l8.4-1z" fill="#d6ecff" stroke="#7cb8e8" stroke-width="1.4" stroke-linejoin="round"/></svg>

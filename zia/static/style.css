@@ -990,3 +990,30 @@ details.acc-num>summary b{font-size:17px}}
 /* a course section that is a paragraph rather than a list: the same reading treatment as the page's body text */
 .csect>.wrap>p.big{margin-block:0;font-size:clamp(17px,1.7vw,20px);font-weight:600;line-height:2;color:#33202c;text-align:justify;text-align-last:start}
 @media (max-width:640px){.csect>.wrap>p.big{font-size:17px;line-height:1.9;text-align:right}}
+
+/* ---- one visual identity per course page ----
+   Each course page carries an accent colour, a tinted hero and a small motif that belongs to its audience:
+   a book for general English, a chart for business, an answer sheet for IELTS, headphones for teens, two
+   speech bubbles for conversation, a briefcase for interviews, a speedometer for the intensive course.
+   The copy is untouched; this is presentation only, and the maroon stays the brand anchor. */
+.ctheme .chead{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,var(--ctint) 100%)}
+.ctheme .chead h1::after{content:"";display:block;width:74px;height:5px;border-radius:3px;background:var(--cacc);margin-top:12px}
+.ctheme .chead .lead2{max-width:none}
+.ctheme .cnum span b{color:var(--cacc)}
+.ctheme .cfacts .cf{border-top:3px solid var(--cacc);border-radius:12px;background:#fff}
+.ctheme .sec h2::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--cacc);margin-inline-end:10px;vertical-align:middle}
+.ctheme .clist li::marker{color:var(--cacc)}
+.ctheme .cmotif{position:absolute;inset:0;pointer-events:none}
+.ctheme .cm{position:absolute;display:block}
+.ctheme .cm1{width:76px;inset-inline-end:4.5%;top:26px}
+.ctheme .cm2{width:44px;inset-inline-end:13%;top:88px}
+.ctheme .cm3{width:34px;inset-inline-end:7.5%;top:150px}
+@media (max-width:760px){.ctheme .cm{display:none}.ctheme .chead{padding-block:26px}}
+
+.ct-general{--cacc:#1c6ea4;--ctint:#eef6ff}
+.ct-business{--cacc:#24506b;--ctint:#eef3f7}
+.ct-ielts{--cacc:#2b3a8f;--ctint:#eef0fb}
+.ct-teens{--cacc:#7a3fa8;--ctint:#f4eefb}
+.ct-conversation{--cacc:#0f7a72;--ctint:#e9f7f5}
+.ct-interview{--cacc:#3c3c46;--ctint:#f2f2f5}
+.ct-intensive{--cacc:#b3450f;--ctint:#fdf0e8}
