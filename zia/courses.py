@@ -248,7 +248,7 @@ COURSES.update({
                          "مع تقرير لولي الأمر بعد كل محاضرة.",
             "h1": "كورس إنجليزي للأطفال",
             "lead": "تأسيس من الحروف وأصواتها، وبعدها القراءة والكلام. الطفل بيبدأ من الأول، ومحدش بيستعجله.",
-            "facts": [("من مستوى Starter", "بيبدأ من مستوى Starter، وبعدها بيكمل على مستويات ZIA زي باقي الدورات.")],
+            "facts": [],
             "sections": [
                 {"h": "الكورس لمين؟",
                  "items": ["للأطفال اللي بيبدأوا الإنجليزي من الأول.",
@@ -278,8 +278,7 @@ COURSES.update({
             "h1": "English course for kids",
             "lead": "A foundation that starts with letters and their sounds, then reading and speaking. The child "
                     "starts from the beginning, and nobody rushes him.",
-            "facts": [("From the Starter level", "Then on through the ZIA levels like every other course."),
-                      ("A report to the parent", "After every lecture: attended or not, and the homework.")],
+            "facts": [("A report to the parent", "After every lecture: attended or not, and the homework.")],
             "sections": [
                 {"h": "Who it is for",
                  "items": ["Kids starting English from the beginning.",
@@ -507,7 +506,10 @@ def draft(slug):
 # The stretch of the academy's own ladder each course covers, taken from the course's own copy, so a page can count
 # its levels and its lectures from the levels table instead of a number typed into the text. A course that is not
 # here has no range stated anywhere, and its page shows no level count rather than an invented one.
-_RANGES = {"general-english": (1, 14), "kids": (1, 14), "teens": (2, 11), "conversation": (5, 14),
+# «kids» is not here on the owner's instruction of 17 December: the number of levels on that course and the names
+# of its levels are not settled yet («عدد المستويات فيه ومسميات الليفلات دي مش موجودة لسه»), so the page shows
+# neither a count nor a stage card until he gives them.
+_RANGES = {"general-english": (1, 14), "teens": (2, 11), "conversation": (5, 14),
            "interview-preparation": (8, 14)}
 for _slug, (_lo, _hi) in _RANGES.items():
     if _slug in COURSES:
