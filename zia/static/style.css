@@ -853,3 +853,8 @@ details.acc-num>summary b{font-size:17px}}
 .csent p{margin:0 0 12px;color:#3b5a46;font-size:14px}
 .cerr{background:#fdf1f3;border:1px solid #f0c6d0;border-radius:10px;padding:8px 12px;color:#a3213f;font-size:13.5px;margin:0 0 8px}
 .seglbl{display:block;font-weight:700;color:var(--tx);margin-bottom:6px}
+
+/* a grid item's min-width is auto: the form's own fields must not widen the column past the screen */
+.cgrid>*{min-width:0}
+.cform,.csent,.cinfo{min-width:0}
+.cform select{text-overflow:ellipsis}
