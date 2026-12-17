@@ -1,6 +1,23 @@
 """Student reviews from the academy's Google page. Names, star ratings and wording are the reviewers' own.
 Long reviews are trimmed at a sentence boundary; obvious typos were tidied. Nothing was rewritten."""
 
+import datetime
+
+# The rating on the academy's own Google listing, read from it on the date in "checked".
+# Change the rating, the count and that date together, and only after looking at the listing itself.
+GOOGLE = {"rating": "4.9", "count": 65, "checked": "2026-12-17", "cid": "16530678478681637156"}
+
+_MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+              "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def checked_note(lang="ar"):
+    """When the figures were last read from Google, in the reader's language and in Latin digits."""
+    d = datetime.date.fromisoformat(GOOGLE["checked"])
+    if lang == "ar":
+        return "الأرقام من جوجل · آخر تحديث %d %s %d" % (d.day, _MONTHS_AR[d.month - 1], d.year)
+    return "From Google · last checked %d %s %d" % (d.day, d.strftime("%B"), d.year)
+
 REVIEWS = [
     {"n": "Heba Kamel", "s": 5, "t": "A very special place that gives you the ability to increase your confidence in talking English and start your own learning journey. Also it helps you in all the 4 main English skills. Teachers are very helpful and supportive."},
     {"n": "هانم خالد", "s": 5, "t": "جميلة جدًا وممتعة جدًا، معاهم ZIA الله يبارك، تجربتي مع جربت إني أتكلم لأول مرة وأعبّر بالإنجليزي عن أي حاجة وأغلط براحتي من غير خوف ولا إحراج ولا توتر ولا قلق، والمحادثة دي كانت بالنسبة لي أكبر عائق في تعلم اللغة، فالحمد لله تخطيت معاهم العقبة دي. مستوى المعلمات رائع جدًا ومتعاونين جدًا، السيشن كلها تفاعل ما شاء الله ومشاركة، بنمارس فيها محادثة واستماع وكتابة وقراءة وبناخد كيفية النطق الصحيح وجرامر كل سيشن."},

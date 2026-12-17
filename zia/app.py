@@ -939,11 +939,13 @@ def register(app):
     @app.route("/reviews")
     def reviews_page():
         """The reviews on their own page, with the rating the academy actually has as structured data."""
-        from .reviews import REVIEWS
+        from .reviews import REVIEWS, GOOGLE, checked_note
         lang = g.get("lang", "ar")
         g.page_meta = seo.meta("reviews_page", lang)
-        return render_template("public/reviews.html", reviews=REVIEWS, g_rating="4.9", g_count=65,
-                               jsonld=seo.reviews_jsonld(lang, REVIEWS, 4.9, 65, seo.site()))
+        # the rating, the count and the day they were read from Google all come from one place, so they cannot drift apart
+        return render_template("public/reviews.html", reviews=REVIEWS, g_rating=GOOGLE["rating"],
+                               g_count=GOOGLE["count"], g_checked=checked_note(lang), g_cid=GOOGLE["cid"],
+                               jsonld=seo.reviews_jsonld(lang, REVIEWS, float(GOOGLE["rating"]), GOOGLE["count"], seo.site()))
 
     @app.route("/faq")
     def faq_page():

@@ -84,6 +84,19 @@ def test_every_page_renders(env, lang):
         assert s.get(u).status_code == 200, u
 
 
+def test_reviews_page_shows_the_count_the_date_and_the_google_link(env):
+    """The rating block is only honest if the count, the day it was read and a way to check it all show together."""
+    from zia.reviews import GOOGLE
+    app, info = env
+    for lang, date_words in (("ar", "%d %s %d" % (17, "ديسمبر", 2026)), ("en", "17 December 2026")):
+        html = client(app, None, lang).get("/reviews").get_data(as_text=True)
+        assert GOOGLE["rating"] in html
+        assert "%d %s" % (GOOGLE["count"], "تقييم على جوجل" if lang == "ar" else "reviews on Google") in html
+        assert "cid=%s" % GOOGLE["cid"] in html
+        assert date_words in html, lang
+        assert '"ratingValue": 4.9' in html and '"reviewCount": 65' in html
+
+
 def test_absence_notifies_admin_and_student(env):
     app, info = env
     from zia import services as S

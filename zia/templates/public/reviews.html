@@ -6,7 +6,8 @@
 <div class="rating">
   <span class="stars big" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
   <b class="rnum">{{ g_rating }}</b><span class="muted">{{ _('out of 5') }} · {{ g_count }} {{ _('reviews on Google') }}</span>
-  <a class="g-link" href="https://www.google.com/maps?cid=16530678478681637156" target="_blank" rel="noopener noreferrer">{{ _('See the reviews on Google') }}</a>
+  <a class="g-link" href="https://www.google.com/maps?cid={{ g_cid }}" target="_blank" rel="noopener noreferrer">{{ _('See the reviews on Google') }}</a>
+  <div class="gdate">{{ g_checked }}</div>
 </div>
 <p class="lead2">{{ _('The words below are the students’ own, in the language they wrote them in. Nothing is rewritten.') }}</p>
 </div></section>

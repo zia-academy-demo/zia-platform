@@ -304,6 +304,7 @@ section[id]{scroll-margin-top:84px}
 .rating .rnum{font-size:26px;line-height:1;color:var(--p2)}
 .rating .g-link{margin-inline-start:6px;font-weight:700;color:#7e1337}
 .rating .g-link:hover{text-decoration:underline}
+.rating .gdate{flex-basis:100%;text-align:center;font-size:13px;color:var(--mu)}
 .tcard .stars .off{color:#c8adb9}
 .tcard .stars{letter-spacing:1px}
 .allrev{margin-top:6px}
