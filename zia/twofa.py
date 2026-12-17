@@ -50,7 +50,7 @@ def verify(secret, given, at=None):
     return False
 
 
-def otpauth_uri(secret, account, issuer="Zia Academy"):
+def otpauth_uri(secret, account, issuer="ZIA Academy"):
     label = urllib.parse.quote("%s:%s" % (issuer, account))
     q = urllib.parse.urlencode({"secret": secret, "issuer": issuer, "algorithm": "SHA1",
                                 "digits": DIGITS, "period": STEP})

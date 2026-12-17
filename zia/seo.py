@@ -20,7 +20,7 @@ from xml.sax.saxutils import escape
 # move to the real domain is a value typed in the platform and not a code change. The environment variables stay as a
 # fallback for a build that has not been through the setup screen yet.
 DEFAULT_SITE = os.environ.get("ZIA_PUBLIC_URL", "https://ziaacademy-eg.com").rstrip("/")
-BRAND = "Zia Academy"
+BRAND = "ZIA Academy"
 
 
 def _setting(key, default=""):
@@ -48,8 +48,8 @@ def indexing():
 
 def social_links():
     """The academy's own profiles, for sameAs. Never invented: an invented profile is worse than none, because it
-    points the entity at somebody else's page. Facebook (verified 16 Dec as «Zia Academy | Mansoura») and Instagram
-    (verified as «Zia Academy», @_zia_academy_) are set; YouTube stays empty until he sends it."""
+    points the entity at somebody else's page. Facebook (verified 16 Dec as «ZIA Academy | Mansoura») and Instagram
+    (verified as «ZIA Academy», @_zia_academy_) are set; YouTube stays empty until he sends it."""
     raw = _setting("social_links", "") or ""
     return [x.strip() for x in raw.replace("\n", ",").split(",") if x.strip().startswith("http")]
 
@@ -77,7 +77,7 @@ ADDRESS = {
 # 0x14f79d990ab18c15:0xe568c47e3a038124). The listing carries its own generated code 7650013;
 # 35516 is the Egypt Post code for the university district the pin sits in.
 GEO = {"@type": "GeoCoordinates", "latitude": 31.0346793, "longitude": 31.357644}
-MAP_URL = ("https://www.google.com/maps/place/Zia+Academy/data="
+MAP_URL = ("https://www.google.com/maps/place/ZIA+Academy/data="
            "!4m2!3m1!1s0x14f79d990ab18c15:0xe568c47e3a038124")
 
 # The owner's hours, given on 2026-12-07: every day 10:00-22:00, closed Friday. Friday is left out
@@ -101,84 +101,84 @@ PUBLISHED = "2026-12-07"          # the day the articles section went live
 PAGES = {
     "index": {
         # The owner's own words, given on 2026-12-09. Do not reword: the two languages mirror each other.
-        "ar": ("كورسات إنجليزي أوفلاين في المنصورة وأونلاين من أي مكان | Zia Academy",
-               "أكاديمية Zia: كورسات إنجليزي أوفلاين في المنصورة، وأونلاين من أي مكان — للأطفال والمراهقين "
+        "ar": ("دورات إنجليزي أوفلاين في المنصورة وأونلاين من أي مكان | ZIA Academy",
+               "أكاديمية ZIA: دورات إنجليزي أوفلاين في المنصورة، وأونلاين من أي مكان — للأطفال والمراهقين "
                "والكبار، مجموعات صغيرة، واختبار تحديد مستوى مجاني."),
         "en": ("English courses offline in Mansoura and online from anywhere",
-               "Zia Academy: English courses offline in Mansoura and online from anywhere, for kids, teens "
+               "ZIA Academy: English courses offline in Mansoura and online from anywhere, for kids, teens "
                "and adults, small groups, and a free placement test."),
     },
     "register_student": {
-        "ar": ("سجّل وابدأ اختبار تحديد المستوى المجاني | Zia Academy",
+        "ar": ("سجّل وابدأ اختبار تحديد المستوى المجاني | ZIA Academy",
                "أنشئ حسابك في دقيقة، ثم اختبار قصير يحدد مستواك ويضعك في المجموعة المناسبة. "
                "التسجيل واختبار تحديد المستوى مجانيان."),
-        "en": ("Register and take the free placement test | Zia Academy",
+        "en": ("Register and take the free placement test | ZIA Academy",
                "Create your account in a minute, then a short test that finds your level and puts you in "
                "the right group. Registration and the placement test are free."),
     },
     "login": {
-        "ar": ("تسجيل الدخول | Zia Academy",
-               "سجّل دخولك إلى حسابك في Zia Academy لمتابعة مستواك ومجموعتك ومحاضراتك."),
-        "en": ("Sign in | Zia Academy",
-               "Sign in to your Zia Academy account to follow your level, your group and your lectures."),
+        "ar": ("تسجيل الدخول | ZIA Academy",
+               "سجّل دخولك إلى حسابك في ZIA Academy لمتابعة مستواك ومجموعتك ومحاضراتك."),
+        "en": ("Sign in | ZIA Academy",
+               "Sign in to your ZIA Academy account to follow your level, your group and your lectures."),
     },
     "terms": {
-        "ar": ("الشروط والأحكام | Zia Academy",
-               "شروط الاشتراك في محاضرات Zia Academy: المجموعات والمحاضرات الخاصة، المواعيد، "
+        "ar": ("الشروط والأحكام | ZIA Academy",
+               "شروط الاشتراك في محاضرات ZIA Academy: المجموعات والمحاضرات الخاصة، المواعيد، "
                "الغياب والتعويض، والدفع."),
         # The page itself is the Arabic contract, so the English slot carries the same Arabic text:
         # a title has to say what the page actually shows.
-        "en": ("الشروط والأحكام | Zia Academy",
-               "شروط الاشتراك في محاضرات Zia Academy: المجموعات والمحاضرات الخاصة، المواعيد، "
+        "en": ("الشروط والأحكام | ZIA Academy",
+               "شروط الاشتراك في محاضرات ZIA Academy: المجموعات والمحاضرات الخاصة، المواعيد، "
                "الغياب والتعويض، والدفع."),
     },
     "why_page": {
-        "ar": ("ليه زيا — طريقتنا في تعليم الإنجليزي | Zia Academy",
+        "ar": ("ليه ZIA — طريقتنا في تعليم الإنجليزي | ZIA Academy",
                "رؤيتنا ورسالتنا، وليه بنعلّم الإنجليزي بالطريقة دي، وإزاي المتعلم بيمشي خطوة خطوة من أول مستوى لحد C1."),
-        "en": ("Why Zia — how we teach English | Zia Academy",
+        "en": ("Why ZIA — how we teach English | ZIA Academy",
                "Our vision and mission, why we teach English this way, and how a learner moves step by step from the "
                "first level up to C1."),
     },
     "quick_test": {
-        "ar": ("اختبار تحديد المستوى المجاني — اعرف مستواك التقريبي | Zia Academy",
+        "ar": ("اختبار تحديد المستوى المجاني — اعرف مستواك التقريبي | ZIA Academy",
                "اختبار قصير لتحديد مستواك. التسجيل مجاني وباخد دقيقة، وبعدها تبدأ الاختبار فورًا وتشوف مستواك "
                "التقريبي، والنتيجة بتتحفظ في حسابك وبنكلمك عليها."),
-        "en": ("Free placement test — find your approximate level | Zia Academy",
+        "en": ("Free placement test — find your approximate level | ZIA Academy",
                "A short placement test. Registration is free and takes a minute, then the test opens straight "
                "away, your result stays in your account and we call you about it."),
     },
     "how_page": {
-        "ar": ("إزاي تبدأ مع Zia — الخطوات ونظام المتابعة | Zia Academy",
+        "ar": ("إزاي تبدأ مع ZIA — الخطوات ونظام المتابعة | ZIA Academy",
                "الطريق من أول تسجيل لحد ما تتكلم: خمس خطوات واضحة، ونظام متابعة بعد كل محاضرة."),
-        "en": ("How Zia works — the steps and the follow-up | Zia Academy",
+        "en": ("How ZIA works — the steps and the follow-up | ZIA Academy",
                "The road from signing up to speaking: five clear steps, and a follow-up system after every lecture."),
     },
     "reviews_page": {
-        "ar": ("تقييمات طلبة Zia — 4.9 من 5 على جوجل | Zia Academy",
-               "تقييمات طلبة أكاديمية Zia على جوجل بكلامهم: 4.9 من 5. الكلام منقول زي ما هو، من غير إعادة صياغة."),
-        "en": ("Zia student reviews — 4.9 out of 5 on Google | Zia Academy",
-               "What Zia Academy students wrote on Google: 4.9 out of 5, in their own words, nothing rewritten."),
+        "ar": ("تقييمات طلبة ZIA — 4.9 من 5 على جوجل | ZIA Academy",
+               "تقييمات طلبة أكاديمية ZIA على جوجل بكلامهم: 4.9 من 5. الكلام منقول زي ما هو، من غير إعادة صياغة."),
+        "en": ("ZIA student reviews — 4.9 out of 5 on Google | ZIA Academy",
+               "What ZIA Academy students wrote on Google: 4.9 out of 5, in their own words, nothing rewritten."),
     },
     "faq_page": {
-        "ar": ("أسئلة بتتكرر عن الكورسات | Zia Academy",
+        "ar": ("أسئلة بتتكرر عن الدورات | ZIA Academy",
                "إجابات عن أسئلة الناس بتسألها قبل ما تحجز: المستويات، المواعيد، الغياب والتعويض، الأونلاين، وإزاي تبدأ."),
-        "en": ("Questions people ask about the courses | Zia Academy",
+        "en": ("Questions people ask about the courses | ZIA Academy",
                "Answers to what people ask before booking: levels, times, absence and make-up lectures, online, and "
                "how to start."),
     },
     "articles": {
-        "ar": ("مقالات عن تعلم الإنجليزية | Zia Academy",
+        "ar": ("مقالات عن تعلم الإنجليزية | ZIA Academy",
                "مقالات عملية عن تعلم الإنجليزية للكبار وللآباء والأمهات: خطة واضحة، وأخطاء شائعة، "
                "وطرق تحفظ بها ما تتعلمه."),
-        "en": ("Articles on learning English | Zia Academy",
+        "en": ("Articles on learning English | ZIA Academy",
                "Practical articles on learning English, for adults and for parents: clear plans, common "
                "mistakes, and ways to keep what you learn."),
     },
 }
 
 DEFAULT = {
-    "ar": ("Zia Academy", "أكاديمية Zia لتعليم اللغة الإنجليزية في المنصورة وأونلاين."),
-    "en": ("Zia Academy", "Zia Academy teaches English in Mansoura and online."),
+    "ar": ("ZIA Academy", "أكاديمية ZIA لتعليم اللغة الإنجليزية في المنصورة وأونلاين."),
+    "en": ("ZIA Academy", "ZIA Academy teaches English in Mansoura and online."),
 }
 
 
@@ -469,7 +469,7 @@ def reviews_jsonld(lang, reviews, rating, count, base):
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
         "@id": base + "/#org",
-        "name": "Zia Academy",
+        "name": "ZIA Academy",
         "url": base,
         "telephone": PHONE_E164,
         "address": {"@type": "PostalAddress", **ADDRESS},

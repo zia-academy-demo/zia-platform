@@ -162,7 +162,7 @@ def certificate_ready():
     back = Image.open(os.path.join(ASSETS, "cert-back.jpg")).convert("RGB")
     d = ImageDraw.Draw(front)
     f = ImageFont.truetype(os.path.join(ASSETS, "Quicksand-Medium.ttf"), 40)
-    d.text((760, 470), "Zia", font=f, fill="white", anchor="ls")
+    d.text((760, 470), "ZIA", font=f, fill="white", anchor="ls")
     buf = io.BytesIO()
     front.save(buf, "PDF", resolution=150.0, save_all=True, append_images=[back], quality=95)
     return buf.getvalue()[:5] == b"%PDF-"
@@ -1187,7 +1187,7 @@ def register_r3(app, H):
         if not sheet(db(), uid, gid)["passed"]:
             abort(404)
         pdf, _ = build_certificate(db(), uid, gid)
-        return send_file(io.BytesIO(pdf), mimetype="application/pdf", download_name="Zia-certificate.pdf")
+        return send_file(io.BytesIO(pdf), mimetype="application/pdf", download_name="ZIA-certificate.pdf")
 
 
 def reminders(db, at):

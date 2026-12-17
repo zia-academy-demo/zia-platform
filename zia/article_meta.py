@@ -55,7 +55,7 @@ SECTIONS = {
         "en": {0: "The short answer", 3: "The lecture is what tells you", 5: "After every lecture", 8: "Ask about the certificate"},
     },
     "english-course-online-egypt": {
-        "ar": {0: "الإجابة المختصرة", 2: "تلات أنواع من الكورسات الأونلاين", 6: "القياس: امتحان كل مستوى", 8: "الشهادة"},
+        "ar": {0: "الإجابة المختصرة", 2: "تلات أنواع من الدورات الأونلاين", 6: "القياس: امتحان كل مستوى", 8: "الشهادة"},
         "en": {0: "The short answer", 2: "Three kinds of online course", 6: "Measurement: a test every level", 8: "The certificate"},
     },
     "english-course-kids-first-level": {

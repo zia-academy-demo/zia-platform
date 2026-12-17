@@ -1,4 +1,4 @@
-"""Zia Academy management platform: Flask application."""
+"""ZIA Academy management platform: Flask application."""
 import csv
 import io
 import json
@@ -828,17 +828,17 @@ def register(app):
 
     @app.route("/why")
     def why_page():
-        """What Zia is, why it teaches the way it does, and how a learner moves through it: the long reading that
+        """What ZIA is, why it teaches the way it does, and how a learner moves through it: the long reading that
         used to sit in the middle of the home page."""
         g.page_meta = seo.meta("why_page", g.get("lang", "ar"))
         return render_template("public/why.html")
 
     @app.route("/how-it-works")
     def how_page():
-        """How a learner actually moves through Zia: the five steps and the follow-up system, on their own page.
+        """How a learner actually moves through ZIA: the five steps and the follow-up system, on their own page.
 
-        They used to sit inside «لماذا زيا», where a visitor reading about the academy got the whole method as well.
-        Two questions, two pages: why Zia, and how it works.
+        They used to sit inside «لماذا ZIA», where a visitor reading about the academy got the whole method as well.
+        Two questions, two pages: why ZIA, and how it works.
         """
         g.page_meta = seo.meta("how_page", g.get("lang", "ar"))
         return render_template("public/how.html")
@@ -903,7 +903,7 @@ def register(app):
         from . import courses as CS
         lang = g.get("lang", "ar")
         items = CS.listed()
-        g.page_meta = {"title": "الكورسات | Zia Academy" if lang == "ar" else "Our courses | Zia Academy",
+        g.page_meta = {"title": "دوراتنا | ZIA Academy" if lang == "ar" else "Our courses | ZIA Academy",
                        "description": ("كل كورس في صفحته: هو إيه، ولمين، وإزاي تبدأ. أو اعمل اختبار تحديد المستوى المجاني."
                                        if lang == "ar" else
                                        "Every course on its own page: what it is, who it is for, and how to start.")}
@@ -920,7 +920,7 @@ def register(app):
             # a page with its frame built and the owner's text still to come: nothing is invented, and the page
             # stays out of the index and out of the courses list until he writes it
             g.force_noindex = True
-            g.page_meta = {"title": "Zia Academy", "description": ""}
+            g.page_meta = {"title": "ZIA Academy", "description": ""}
             return render_template("public/course_draft.html", slug=slug, slots=shell["slots"],
                                    robots_meta="noindex, nofollow")
         data = CS.get(slug)

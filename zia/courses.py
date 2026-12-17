@@ -14,11 +14,11 @@ COURSES = {
         # that used to be here belong in the articles, so the menu does not carry them
         "in_menu": False,
         "ar": {
-            "meta_title": "كورس إنجليزي في المنصورة — مجموعات صغيرة ومحاضرات أونلاين | Zia Academy",
-            "meta_desc": "أكاديمية Zia: كورس إنجليزي في المنصورة للأطفال والمراهقين والكبار، من المستوى الأول حتى C1، "
+            "meta_title": "كورس إنجليزي في المنصورة — مجموعات صغيرة ومحاضرات أونلاين | ZIA Academy",
+            "meta_desc": "أكاديمية ZIA: كورس إنجليزي في المنصورة للأطفال والمراهقين والكبار، من المستوى الأول حتى C1، "
                          "ومحاضرات أونلاين لمن هو خارج المنصورة. أول خطوة اختبار تحديد مستوى مجاني.",
             "h1": "كورس إنجليزي في المنصورة",
-            "lead": "أكاديمية Zia تدرّس الإنجليزية في المنصورة في مجموعات صغيرة، مستوى بعد مستوى، من المستوى الأول "
+            "lead": "أكاديمية ZIA تدرّس الإنجليزية في المنصورة في مجموعات صغيرة، مستوى بعد مستوى، من المستوى الأول "
                     "حتى C1. أول خطوة اختبار تحديد مستوى مجاني، وعلى أساس نتيجته نضعك في المجموعة المناسبة لك.",
             "sections": [
                 {"h": "الكورس لمين؟",
@@ -38,18 +38,18 @@ COURSES = {
             ],
             "faq": [("هل فيه اختبار تحديد مستوى؟", "أيوه، مجاني، وبيحدد نقطة البداية الصح لك، مش أقل ولا أعلى من مستواك."),
                     ("المحاضرات أونلاين ولا في الفرع؟", "الاتنين متاحين. الفرع في المنصورة، والأونلاين لمن هو خارجها."),
-                    ("عندكم كورسات للأطفال؟", "أيوه، وللأطفال مسار تأسيس منفصل يبدأ من الحروف والأصوات."),
+                    ("عندكم دورات للأطفال؟", "أيوه، وللأطفال مسار تأسيس منفصل يبدأ من الحروف والأصوات."),
                     ("الكورس بكام؟", "السعر بيتحدد حسب المستوى والمجموعة، وفريق الاستقبال بيشرح لك التفاصيل قبل ما تحجز."),
                     ("إزاي أحجز مكاني؟", "سجّل على الموقع واعمل اختبار تحديد المستوى، وبنكلمك بعدها لترتيب المجموعة والمواعيد.")],
             "related": [("kids", "كورس إنجليزي للأطفال في المنصورة")],
         },
         "en": {
-            "meta_title": "English course in Mansoura — small groups and online classes | Zia Academy",
-            "meta_desc": "Zia Academy teaches English in Mansoura for kids, teens and adults, from the first level "
+            "meta_title": "English course in Mansoura — small groups and online classes | ZIA Academy",
+            "meta_desc": "ZIA Academy teaches English in Mansoura for kids, teens and adults, from the first level "
                          "up to C1, with online classes for anyone outside Mansoura. The first step is a free "
                          "placement test.",
             "h1": "English course in Mansoura",
-            "lead": "Zia Academy teaches English in Mansoura in small groups, one level after another, from the "
+            "lead": "ZIA Academy teaches English in Mansoura in small groups, one level after another, from the "
                     "first level up to C1. The first step is a free placement test, and its result decides which "
                     "group you join.",
             "sections": [
@@ -79,8 +79,8 @@ COURSES = {
     "kids": {
         "listed": False,
         "ar": {
-            "meta_title": "كورس إنجليزي للأطفال في المنصورة — تأسيس من الحروف والأصوات | Zia Academy",
-            "meta_desc": "تأسيس الإنجليزية للأطفال في المنصورة في أكاديمية Zia: حروف وأصوات، قراءة، وكلام من أول "
+            "meta_title": "كورس إنجليزي للأطفال في المنصورة — تأسيس من الحروف والأصوات | ZIA Academy",
+            "meta_desc": "تأسيس الإنجليزية للأطفال في المنصورة في أكاديمية ZIA: حروف وأصوات، قراءة، وكلام من أول "
                          "مستوى، ومتابعة مع ولي الأمر بعد كل محاضرة.",
             "h1": "كورس إنجليزي للأطفال في المنصورة",
             "lead": "مسار تأسيس للأطفال في المنصورة يبدأ من الحروف والأصوات، ويبني القراءة والكلام خطوة خطوة، "
@@ -108,8 +108,8 @@ COURSES = {
             "related": [("mansoura", "كورس إنجليزي في المنصورة")],
         },
         "en": {
-            "meta_title": "English course for kids in Mansoura — letters and sounds first | Zia Academy",
-            "meta_desc": "A foundation in English for kids in Mansoura at Zia Academy: letters and sounds, reading "
+            "meta_title": "English course for kids in Mansoura — letters and sounds first | ZIA Academy",
+            "meta_desc": "A foundation in English for kids in Mansoura at ZIA Academy: letters and sounds, reading "
                          "and speaking from the first level, with a report to the parent after every lecture.",
             "h1": "English course for kids in Mansoura",
             "lead": "A foundation track for kids in Mansoura that starts with letters and sounds and builds reading "
@@ -168,13 +168,13 @@ def jsonld(slug, data, lang, base):
         "description": data["meta_desc"],
         "url": url,
         "inLanguage": lang,
-        "provider": {"@type": "EducationalOrganization", "name": "Zia Academy", "@id": base + "/#org",
+        "provider": {"@type": "EducationalOrganization", "name": "ZIA Academy", "@id": base + "/#org",
                      "url": base},
     }, {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Zia Academy", "item": base + "/"},
+            {"@type": "ListItem", "position": 1, "name": "ZIA Academy", "item": base + "/"},
             {"@type": "ListItem", "position": 2, "name": data["h1"], "item": url},
         ],
     }]
@@ -202,7 +202,7 @@ def _from_landing():
         for lang in ("ar", "en"):
             c = LANDING[lang]["courses"]["items"][idx]
             entry[lang] = {
-                "meta_title": "%s | Zia Academy" % c["title"],
+                "meta_title": "%s | ZIA Academy" % c["title"],
                 "meta_desc": c["tagline"],
                 "h1": c["title"],
                 "lead": c["tagline"],
@@ -223,7 +223,7 @@ def index_jsonld(items, lang, base):
     return json.dumps([{
         "@context": "https://schema.org",
         "@type": "ItemList",
-        "name": "الكورسات" if lang == "ar" else "Courses",
+        "name": "دوراتنا" if lang == "ar" else "Courses",
         "itemListElement": [
             {"@type": "ListItem", "position": i + 1,
              "name": entry[lang]["h1"],
@@ -233,20 +233,20 @@ def index_jsonld(items, lang, base):
 
 # ---------- the four course pages the owner asked for ----------
 # Placeholder copy, written on his instruction of 16 December 12:23 («اكتب عليهم أي حاجة لغاية لما أبقى أبعت لك»).
-# Every paragraph here is his to replace. Rules kept: Egyptian colloquial, «Zia» in Latin letters, «محاضرات» never
+# Every paragraph here is his to replace. Rules kept: Egyptian colloquial, «ZIA» in Latin letters, «محاضرات» never
 # «حصص», «مدرسين» and «مجموعة», no prices, no exam fee, no accreditation, no promise of fluency, and the certificate
-# is «شهادة من Zia».
+# is «شهادة من ZIA».
 COURSES.update({
     "kids": {
         "listed": True,
         "menu": {"ar": "كورس إنجليزي للأطفال (Kids)", "en": "English course for kids (Kids)"},
         "ar": {
-            "meta_title": "كورس إنجليزي للأطفال — تأسيس من الحروف والأصوات | Zia Academy",
-            "meta_desc": "تأسيس الإنجليزي للأطفال في Zia: بنبدأ بالحروف وأصواتها، وبعدها القراءة والكلام، "
+            "meta_title": "كورس إنجليزي للأطفال — تأسيس من الحروف والأصوات | ZIA Academy",
+            "meta_desc": "تأسيس الإنجليزي للأطفال في ZIA: بنبدأ بالحروف وأصواتها، وبعدها القراءة والكلام، "
                          "مع تقرير لولي الأمر بعد كل محاضرة.",
             "h1": "كورس إنجليزي للأطفال",
             "lead": "تأسيس من الحروف وأصواتها، وبعدها القراءة والكلام. الطفل بيبدأ من الأول، ومحدش بيستعجله.",
-            "facts": [("من مستوى Starter", "بيبدأ من مستوى Starter، وبعدها بيكمل على مستويات زيا زي باقي الكورسات.")],
+            "facts": [("من مستوى Starter", "بيبدأ من مستوى Starter، وبعدها بيكمل على مستويات ZIA زي باقي الدورات.")],
             "sections": [
                 {"h": "الكورس لمين؟",
                  "items": ["للأطفال اللي بيبدأوا الإنجليزي من الأول.",
@@ -261,7 +261,7 @@ COURSES.update({
                  "items": ["تقرير بعد كل محاضرة: الحضور والواجب.",
                            "نتيجة امتحان كل مستوى، وملاحظات المدرس.",
                            "إشعار بالغياب، والتعويض بيتظبط مع الإدارة.",
-                           "وفي آخر كل مستوى الطفل بياخد شهادة من Zia باسمه والمستوى."]},
+                           "وفي آخر كل مستوى الطفل بياخد شهادة من ZIA باسمه والمستوى."]},
             ],
             "faq": [("الطفل محتاج يكون عنده أساس؟", "لأ، الكورس بيبدأ من الحروف وأصواتها."),
                     ("فيه متابعة لولي الأمر؟", "أيوه، تقرير بعد كل محاضرة ونتيجة كل امتحان."),
@@ -270,13 +270,13 @@ COURSES.update({
             "related": [],
         },
         "en": {
-            "meta_title": "English course for kids — letters and sounds first | Zia Academy",
-            "meta_desc": "English for kids at Zia: we start with letters and their sounds, then reading and speaking, "
+            "meta_title": "English course for kids — letters and sounds first | ZIA Academy",
+            "meta_desc": "English for kids at ZIA: we start with letters and their sounds, then reading and speaking, "
                          "with a report to the parent after every lecture.",
             "h1": "English course for kids",
             "lead": "A foundation that starts with letters and their sounds, then reading and speaking. The child "
                     "starts from the beginning, and nobody rushes him.",
-            "facts": [("From the Starter level", "Then on through the Zia levels like every other course."),
+            "facts": [("From the Starter level", "Then on through the ZIA levels like every other course."),
                       ("A report to the parent", "After every lecture: attended or not, and the homework.")],
             "sections": [
                 {"h": "Who it is for",
@@ -292,7 +292,7 @@ COURSES.update({
                  "items": ["A report after every lecture: attendance and homework.",
                            "The result of every level test, and the teacher's notes.",
                            "Absence notifications, with make-up lectures arranged by the office.",
-                           "At the end of each level the child takes a certificate from Zia with his name and level."]},
+                           "At the end of each level the child takes a certificate from ZIA with his name and level."]},
             ],
             "faq": [("Does the child need a base first?", "No, the course starts with letters and sounds."),
                     ("Does the parent get updates?", "Yes: a report after every lecture and every test result."),
@@ -305,8 +305,8 @@ COURSES.update({
         "listed": True,
         "menu": {"ar": "كورس إنجليزي للمراهقين (Teens)", "en": "English course for teens (Teens)"},
         "ar": {
-            "meta_title": "كورس إنجليزي للمراهقين — المدرسة والكلام مع بعض | Zia Academy",
-            "meta_desc": "كورس إنجليزي للمراهقين في Zia: تقوية منهج المدرسة، وكلام حقيقي في نفس الوقت، "
+            "meta_title": "كورس إنجليزي للمراهقين — المدرسة والكلام مع بعض | ZIA Academy",
+            "meta_desc": "كورس إنجليزي للمراهقين في ZIA: تقوية منهج المدرسة، وكلام حقيقي في نفس الوقت، "
                          "مع متابعة مستوى بعد مستوى.",
             "h1": "كورس إنجليزي للمراهقين",
             "lead": "تقوية الإنجليزي بتاع المدرسة، وكلام حقيقي في نفس الوقت. بنمشي مستوى ورا مستوى، وبنقيس كل خطوة.",
@@ -326,7 +326,7 @@ COURSES.update({
                  "items": ["حضور وغياب مسجل، وإشعار لولي الأمر.",
                            "امتحان في آخر كل مستوى ونتيجته مكتوبة.",
                            "تعويض المحاضرات اللي فاتت بيتظبط مع الإدارة.",
-                           "شهادة من Zia في آخر كل مستوى."]},
+                           "شهادة من ZIA في آخر كل مستوى."]},
             ],
             "faq": [("بيبدأ من أنهي مستوى؟", "من المستوى اللي بيحدده اختبار تحديد المستوى، وهو مجاني."),
                     ("فيه متابعة لولي الأمر؟", "أيوه، الحضور والغياب ونتيجة كل امتحان."),
@@ -335,8 +335,8 @@ COURSES.update({
             "related": [],
         },
         "en": {
-            "meta_title": "English course for teens — school and speaking together | Zia Academy",
-            "meta_desc": "English for teens at Zia: school work strengthened and real speaking at the same time, "
+            "meta_title": "English course for teens — school and speaking together | ZIA Academy",
+            "meta_desc": "English for teens at ZIA: school work strengthened and real speaking at the same time, "
                          "level after level, with every step measured.",
             "h1": "English course for teens",
             "lead": "School English strengthened, and real speaking at the same time. One level after another, with "
@@ -357,7 +357,7 @@ COURSES.update({
                  "items": ["Attendance recorded, and the parent notified.",
                            "A test at the end of every level, with its result written down.",
                            "Missed lectures made up through the office.",
-                           "A certificate from Zia at the end of every level."]},
+                           "A certificate from ZIA at the end of every level."]},
             ],
             "faq": [("Which level does it start from?", "Whichever the free placement test sets."),
                     ("Does the parent get updates?", "Yes: attendance and every test result."),
@@ -370,8 +370,8 @@ COURSES.update({
         "listed": True,
         "menu": {"ar": "كورس محادثة إنجليزي (Conversation)", "en": "English conversation course (Conversation)"},
         "ar": {
-            "meta_title": "كورس محادثة إنجليزي — كلام أكتر من قواعد | Zia Academy",
-            "meta_desc": "كورس محادثة في Zia لمن عنده أساس وعايز يتكلم: مواقف يومية، تصحيح في نفس المحاضرة، "
+            "meta_title": "كورس محادثة إنجليزي — كلام أكتر من قواعد | ZIA Academy",
+            "meta_desc": "كورس محادثة في ZIA لمن عنده أساس وعايز يتكلم: مواقف يومية، تصحيح في نفس المحاضرة، "
                          "ومجموعات صغيرة.",
             "h1": "كورس محادثة إنجليزي",
             "lead": "لمن عنده أساس وعايز يتكلم. المحاضرة كلها كلام في مواقف حقيقية، والتصحيح بيحصل في نفس اللحظة.",
@@ -390,7 +390,7 @@ COURSES.update({
                 {"h": "بتطلع بإيه؟",
                  "items": ["جُمل جاهزة تستخدمها في مواقف حقيقية.",
                            "نطق أوضح.",
-                           "شهادة من Zia في آخر كل مستوى."]},
+                           "شهادة من ZIA في آخر كل مستوى."]},
             ],
             "faq": [("محتاج مستوى معين قبل ما أبدأ؟", "أيوه، من A2 وطالع. لو أقل من كده، ابدأ بكورس الإنجليزي العام."),
                     ("المحاضرات أونلاين ولا في الفرع؟", "الاتنين متاحين."),
@@ -399,8 +399,8 @@ COURSES.update({
             "related": [],
         },
         "en": {
-            "meta_title": "English conversation course — more speaking, less grammar | Zia Academy",
-            "meta_desc": "A conversation course at Zia for anyone with a base who wants to speak: everyday "
+            "meta_title": "English conversation course — more speaking, less grammar | ZIA Academy",
+            "meta_desc": "A conversation course at ZIA for anyone with a base who wants to speak: everyday "
                          "situations, correction in the same lecture, and small groups.",
             "h1": "English conversation course",
             "lead": "For anyone with a base who wants to speak. The lecture is speaking in real situations, and the "
@@ -420,7 +420,7 @@ COURSES.update({
                 {"h": "What you leave with",
                  "items": ["Sentences ready for real situations.",
                            "Clearer pronunciation.",
-                           "A certificate from Zia at the end of every level."]},
+                           "A certificate from ZIA at the end of every level."]},
             ],
             "faq": [("Do I need a level before starting?", "Yes, A2 and up. Below that, start with general English."),
                     ("Online or at the branch?", "Both."),
@@ -433,8 +433,8 @@ COURSES.update({
         "listed": True,
         "menu": {"ar": "كورس تحضير مقابلات العمل بالإنجليزي (Interview)", "en": "English job-interview preparation (Interview)"},
         "ar": {
-            "meta_title": "كورس تحضير مقابلات العمل بالإنجليزي | Zia Academy",
-            "meta_desc": "تحضير لمقابلة العمل بالإنجليزي في Zia: أسئلة المقابلات الشائعة، تقديم نفسك، وتدريب عملي "
+            "meta_title": "كورس تحضير مقابلات العمل بالإنجليزي | ZIA Academy",
+            "meta_desc": "تحضير لمقابلة العمل بالإنجليزي في ZIA: أسئلة المقابلات الشائعة، تقديم نفسك، وتدريب عملي "
                          "قبل المقابلة.",
             "h1": "كورس تحضير مقابلات العمل بالإنجليزي",
             "lead": "لمن عنده مقابلة قريبة أو بيفكر يقدم على شغل بيطلب إنجليزي. بنتدرب على اللي بيتقال فعلاً في المقابلة.",
@@ -458,12 +458,12 @@ COURSES.update({
             "faq": [("محتاج مستوى معين؟", "من B1 وطالع، عشان تقدر تتكلم جُمل كاملة."),
                     ("الكورس بيضمن وظيفة؟", "لأ، الكورس بيدربك على المقابلة بس."),
                     ("المحاضرات أونلاين ولا في الفرع؟", "الاتنين متاحين."),
-                    ("فيه شهادة؟", "أيوه، شهادة من Zia في آخر الكورس.")],
+                    ("فيه شهادة؟", "أيوه، شهادة من ZIA في آخر الكورس.")],
             "related": [],
         },
         "en": {
-            "meta_title": "English job-interview preparation course | Zia Academy",
-            "meta_desc": "Interview preparation in English at Zia: the questions that actually come up, presenting "
+            "meta_title": "English job-interview preparation course | ZIA Academy",
+            "meta_desc": "Interview preparation in English at ZIA: the questions that actually come up, presenting "
                          "yourself, and practical practice before the interview.",
             "h1": "English job-interview preparation",
             "lead": "For anyone with an interview coming up, or applying to a job that asks for English. We practise "
@@ -488,7 +488,7 @@ COURSES.update({
             "faq": [("Do I need a level?", "B1 and up, so you can speak in full sentences."),
                     ("Does the course guarantee a job?", "No. It trains you for the interview itself."),
                     ("Online or at the branch?", "Both."),
-                    ("Is there a certificate?", "Yes, a certificate from Zia at the end.")],
+                    ("Is there a certificate?", "Yes, a certificate from ZIA at the end.")],
             "related": [],
         },
     },

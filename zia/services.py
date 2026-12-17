@@ -1,4 +1,4 @@
-"""Business rules for Zia Academy: levels, groups, sessions, payments, waitlist, follow-ups, reminders."""
+"""Business rules for ZIA Academy: levels, groups, sessions, payments, waitlist, follow-ups, reminders."""
 import json
 import os
 import urllib.parse

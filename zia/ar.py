@@ -104,15 +104,15 @@ Every record now carries the account that made it, so the log below is the recor
 10 sessions per level ||| 10 محاضرات في كل مستوى
 One clear roadmap ||| طريق واضح قدامك
 1 Al-Mostasharin St., behind McDonald's, Al-Zafaran, University District, Mansoura, Dakahlia ||| 1 شارع المستشارين - خلف مطعم ماكدونالدز - الزعفران - حى الجامعة - المنصورة - الدقهلية
-Open the Zia Academy address on Google Maps ||| افتح عنوان أكاديمية زيا على خرائط جوجل
+Open the ZIA Academy address on Google Maps ||| افتح عنوان ZIA Academy على خرائط جوجل
 Our Courses ||| دوراتنا
-Why ZIA ||| ليه زيا
+Why ZIA ||| ليه ZIA
 FAQ ||| الأسئلة الشائعة
 Close menu ||| قفل القائمة
-English courses for kids, teens and adults, in Mansoura and online. ||| كورسات إنجليزي أونلاين وأوفلاين للأطفال والكبار
-Hello Zia Academy, I have a question about the courses. ||| أهلاً زيا أكاديمي، عندي سؤال عن الكورسات.
-Hello Zia Academy, I have a question about registering. ||| أهلاً زيا أكاديمي، عندي سؤال عن التسجيل.
-Hello Zia Academy, I read your article and have a question. ||| أهلاً زيا أكاديمي، قرأت مقالكم وعندي سؤال.
+English courses for kids, teens and adults, in Mansoura and online. ||| دورات إنجليزي أونلاين وأوفلاين للأطفال والكبار
+Hello ZIA Academy, I have a question about the courses. ||| أهلاً ZIA Academy، عندي سؤال عن الدورات.
+Hello ZIA Academy, I have a question about registering. ||| أهلاً ZIA Academy، عندي سؤال عن التسجيل.
+Hello ZIA Academy, I read your article and have a question. ||| أهلاً ZIA Academy، قرأت مقالكم وعندي سؤال.
 Enter an Egyptian mobile number, like 01012345678. ||| اكتب رقم موبايل مصري، زي 01012345678.
 An Egyptian mobile number, like 01012345678. We use it to contact you. ||| رقم موبايل مصري، زي 01012345678. هنكلمك عليه.
 Email (optional) ||| الإيميل (اختياري)
@@ -152,8 +152,8 @@ At least 8 characters. ||| ٨ حروف أو أرقام على الأقل.
 The test has 5 short parts: grammar, vocabulary, reading, listening and writing. ||| الاختبار 5 أجزاء قصيرة: قواعد، مفردات، قراءة، استماع، وكتابة.
 After the test you see your suggested level. The academy then contacts you for a short chat with an instructor, and you join a group. ||| بعد الاختبار بتشوف مستواك المقترح، وبعدها الأكاديمية بتكلمك لمحادثة قصيرة مع مدرس، وبعدها بتنضم لمجموعة.
 Prefer to ask first? Message us on WhatsApp. ||| عايز تسأل الأول؟ كلمنا على واتساب.
-Hello Zia Academy, I want to book a course. ||| أهلاً زيا أكاديمي، عايز أحجز كورس.
-Hello Zia Academy, I want to arrange my lecture times. ||| أهلاً زيا أكاديمي، عايز أنسق مواعيد المحاضرات.
+Hello ZIA Academy, I want to book a course. ||| أهلاً ZIA Academy، عايز أحجز كورس.
+Hello ZIA Academy, I want to arrange my lecture times. ||| أهلاً ZIA Academy، عايز أنسق مواعيد المحاضرات.
 Have another question? Message us on WhatsApp. ||| عندك سؤال تاني؟ كلمنا على واتساب.
 out of 5 ||| من 5
 reviews on Google ||| تقييم على جوجل
@@ -165,9 +165,9 @@ For parents ||| للأهل
 Work ||| العمل
 Exams ||| الامتحانات
 Skills ||| المهارات
-Zia Academy on Facebook ||| أكاديمية زيا على فيسبوك
-Zia Academy on Instagram ||| أكاديمية زيا على إنستجرام
-Zia Academy on Google: location and reviews ||| أكاديمية زيا على جوجل: الموقع والتقييمات
+ZIA Academy on Facebook ||| ZIA Academy على فيسبوك
+ZIA Academy on Instagram ||| ZIA Academy على إنستجرام
+ZIA Academy on Google: location and reviews ||| ZIA Academy على جوجل: الموقع والتقييمات
 A 10 to 15 minute Zoom chat confirms your level. ||| مكالمة زوم من 10 لـ 15 دقيقة مع مدرس بتأكد مستواك.
 A group meets exactly %d days a week. ||| المجموعة بتتقابل %d أيام بالظبط في الأسبوع.
 A group meets exactly 2 days a week. ||| المجموعة بتتقابل يومين بالظبط في الأسبوع.
@@ -196,7 +196,7 @@ Admin only ||| للأدمن بس
 After you register you take a short placement test to find your level. ||| بعد التسجيل هتعمل اختبار تحديد مستوى قصير علشان نعرف مستواك.
 All ||| الكل
 All active students ||| كل الطلاب الحاليين
-All course types ||| كل أنواع الكورسات
+All course types ||| كل أنواع الدورات
 All levels ||| كل المستويات
 All methods ||| كل الطرق
 All modes ||| كل الأنواع
@@ -274,8 +274,8 @@ Converted ||| اتحوّل
 Correct option ||| الإجابة الصح
 Course name ||| اسم الكورس
 Course type ||| نوع الكورس
-Courses ||| الكورسات
-Courses for every goal ||| كورسات لكل هدف
+Courses ||| دوراتنا
+Courses for every goal ||| دورات لكل هدف
 Create ||| إنشاء
 Create group ||| إنشاء مجموعة
 Create owners ||| إنشاء المالكين
@@ -590,7 +590,7 @@ Session number ||| رقم المحاضرة
 Several students match. Type the full phone number. ||| فيه أكتر من طالب بنفس الرقم. اكتب الرقم كامل.
 Sessions ||| المحاضرات
 Sign in ||| دخول
-Sign in to your Zia Academy account ||| سجّل دخولك لحسابك في Zia Academy
+Sign in to your ZIA Academy account ||| سجّل دخولك لحسابك في ZIA Academy
 Sign in with your mobile number or email ||| ادخل برقم موبايلك أو الإيميل
 Sign out ||| خروج
 Small groups, real instructors, clear levels from the first step up. Take a free placement test, meet your instructor on Zoom, and start in the right group. ||| مجموعات صغيرة، مدرسين حقيقيين، ومستويات واضحة من أول خطوة. اعمل اختبار تحديد مستوى مجاني، وقابل مدرسك على زوم، وابدأ في المجموعة المناسبة ليك.
@@ -675,7 +675,7 @@ Wallet ||| محفظة
 We add you to a group and you get the class link automatically. ||| بنضيفك لمجموعة واللينك بيوصلك لوحده.
 Weeks ||| الأسابيع
 Welcome back ||| أهلًا بيك تاني
-What Zia gives you ||| إيه اللي Zia بتديهولك
+What ZIA gives you ||| إيه اللي ZIA بتديهولك
 What happened? ||| إيه اللي حصل؟
 When ||| إمتى
 When connected, "Start meeting" in a group creates a Zoom meeting and sends the link to the students. Until then the instructor pastes a link. ||| لما يتوصل، زرار "ابدأ الاجتماع" في المجموعة بيعمل اجتماع زوم ويبعت اللينك للطلاب. لحد وقتها المدرس بيلصق اللينك.
@@ -703,7 +703,7 @@ Your path ||| طريقك
 Levels from the first step to mastery ||| مستويات من أول خطوة للاحتراف
 Your payment is not confirmed yet. ||| الدفع بتاعك لسه ماتأكدش.
 Your score ||| درجتك
-Zia Academy ||| Zia Academy
+ZIA Academy ||| ZIA Academy
 Zoom & WhatsApp ||| زوم وواتساب
 Zoom could not create the meeting: %s ||| زوم ماقدرش يعمل الاجتماع: %s
 Zoom is not connected yet. Paste your meeting link to start. ||| زوم لسه مش متوصل. الصق لينك الاجتماع علشان تبدأ.
@@ -713,7 +713,7 @@ absent ||| غايب
 Absent ||| غايب
 attendance ||| حضور
 broadcast ||| رسالة جماعية
-course types ||| أنواع كورسات
+course types ||| أنواع دورات
 days left ||| يوم فاضلين
 description ||| الوصف
 levels ||| مستوى
@@ -765,7 +765,7 @@ Remove this level? ||| تمسح المستوى ده؟
 optional ||| اختياري
 not in a course yet ||| لسه مش في كورس
 Pick one group or more. ||| اختار مجموعة أو أكتر.
-Each course holds its own levels. The levels you add inside a course are the ones it sells, and nothing else changes for the courses already running. ||| كل كورس جواه مستوياته. المستويات اللي تضيفها جوه كورس هي اللي بيبيعها، ومفيش أي حاجة بتتغير في الكورسات الشغالة.
+Each course holds its own levels. The levels you add inside a course are the ones it sells, and nothing else changes for the courses already running. ||| كل كورس جواه مستوياته. المستويات اللي تضيفها جوه كورس هي اللي بيبيعها، ومفيش أي حاجة بتتغير في الدورات الشغالة.
 On the question ||| على السؤال
 Not on any question yet ||| مش مربوط بسؤال
 The audio: %(n)s files kept. Each one went to its own question in the order you uploaded them: the first file on the first question, the second on the second, and so on. Check the order on the review page and change any of them there. ||| الصوت: %(n)s ملفات اتحفظوا. كل ملف راح على سؤاله بالترتيب اللي رفعته بيه: الأول على السؤال الأول، والتاني على التاني، وهكذا. راجع الترتيب في صفحة المراجعة وغيّر أي واحد منهم من هناك.
@@ -1400,10 +1400,10 @@ That amount is too large. The most this field accepts is 1,000,000. ||| المب
 Group or private? ||| المجموعة ولا برايفت؟
 
 Mansoura Branch ||| فرع المنصورة
-The Zia Academy reception and logo wall ||| استقبال أكاديمية Zia وحائط اللوجو
-The waiting area at Zia Academy ||| منطقة الانتظار في أكاديمية Zia
+The ZIA Academy reception and logo wall ||| استقبال أكاديمية ZIA وحائط اللوجو
+The waiting area at ZIA Academy ||| منطقة الانتظار في أكاديمية ZIA
 A classroom with a whiteboard and a screen ||| فصل فيه سبورة وشاشة
-The Zia Academy building at night ||| مبنى الأكاديمية بالليل
+The ZIA Academy building at night ||| مبنى الأكاديمية بالليل
 Talk to us ||| كلمنا
 Leave your name and number and we will answer you on WhatsApp, or come to the branch. ||| سيب اسمك ورقمك وهنرد عليك على واتساب، أو تعالى الفرع.
 Address ||| العنوان
@@ -1415,7 +1415,7 @@ What do you want to ask about? ||| عايز تسأل عن إيه؟
 Optional ||| اختياري
 Send on WhatsApp ||| ابعت على واتساب
 This opens WhatsApp with your message ready to send. ||| هيتفتح واتساب والرسالة جاهزة للإرسال.
-Hello Zia Academy, my name is ||| أهلاً زيا أكاديمي، أنا
+Hello ZIA Academy, my name is ||| أهلاً ZIA Academy، أنا
 years of experience ||| سنين خبرة
 Abeer Saeed ||| عبير سعيد
 Article by ||| بقلم
@@ -2133,7 +2133,7 @@ Paid so far ||| اتدفع منها
 The site visits ||| زيارات الموقع
 Visits ||| زيارات
 Unique visitors ||| زوار مختلفين
-Reached the courses ||| وصلوا للكورسات
+Reached the courses ||| وصلوا للدورات
 Created an account ||| عملوا حساب
 Left without an account ||| مشيوا من غير حساب
 Day ||| اليوم
@@ -2463,7 +2463,7 @@ Change any password from the accounts screen; nobody needs to know the old one. 
 Two-factor sign-in ||| الدخول بخطوتين
 A six-digit code from an app on the phone, on top of the password. Off by default, and nobody is asked for a code until it is switched on. ||| ست أرقام من تطبيق على الموبايل، فوق كلمة السر. مقفول في الأصل، ومحدش بيتطلب منه كود غير لما يتشغّل.
 One more step ||| خطوة كمان
-Open the app on your phone and type the six digits it shows for Zia Academy. ||| افتح التطبيق على موبايلك واكتب الست أرقام اللي بيوريها لـ Zia Academy.
+Open the app on your phone and type the six digits it shows for ZIA Academy. ||| افتح التطبيق على موبايلك واكتب الست أرقام اللي بيوريها لـ ZIA Academy.
 The six digits ||| الست أرقام
 Continue ||| كمّل
 I lost the phone, use a recovery code ||| ضاع الموبايل، استخدم كود استرجاع
@@ -2505,7 +2505,7 @@ Came in as ||| جه إزاي
 At ||| الساعة
 Where he stopped ||| وقف فين
 Pages ||| الصفحات
-The courses ||| الكورسات
+The courses ||| الدورات
 The placement test ||| تحديد المستوى
 Free lecture or meeting ||| محاضرة مجانية أو اجتماع
 Registered in a group ||| اتسجل في مجموعة
@@ -2593,14 +2593,14 @@ weeks ||| أسابيع
 Questions people ask ||| أسئلة بتتكرر
 Articles on learning English ||| مقالات عن تعلم الإنجليزية
 Open the course ||| افتح الكورس
-All courses ||| كل الكورسات
-The other courses ||| الكورسات التانية
+All courses ||| كل الدورات
+The other courses ||| الدورات التانية
 Not sure which one? ||| مش عارف تختار أنهي؟
 Every course has its own page: what it is, who it is for, and how to start. Pick the one that fits you, or take the free placement test and we will tell you where you belong. ||| كل كورس في صفحته: هو إيه، ولمين، وإزاي تبدأ. اختار اللي يناسبك، أو اعمل اختبار تحديد المستوى المجاني وإحنا نقولك تبدأ منين.
 The placement test is free and takes a few minutes. Its result tells you the level to start from, and we call you to arrange the group and the times. ||| اختبار تحديد المستوى مجاني وبياخد دقايق. نتيجته بتقولك تبدأ من أنهي مستوى، وبنكلمك لترتيب المجموعة والمواعيد.
 The course name ||| اسم الكورس
 Your text goes here ||| النص بتاعك هنا
-One line about the course, shown on the courses page ||| سطر واحد عن الكورس، بيظهر في صفحة الكورسات
+One line about the course, shown on the courses page ||| سطر واحد عن الدورة، بيظهر في صفحة الدورات
 The introduction ||| المقدمة
 The levels this course runs on ||| المستويات اللي الكورس بيمشي عليها
 Weeks and lectures a week ||| عدد الأسابيع والمحاضرات في الأسبوع
@@ -2628,7 +2628,7 @@ Approximate level ||| المستوى التقريبي
 You answered %s of %s correctly. ||| جاوبت %s صح من %s.
 This is an approximate level from a short test. Your level is confirmed by the oral test, and that is the one that decides your group. ||| ده مستوى تقريبي من اختبار قصير. مستواك بيتأكد في الاختبار الشفوي، وهو اللي بيحدد مجموعتك.
 No certificate is issued from this test. ||| الاختبار ده مش بيطلع شهادة.
-Hello Zia Academy, I took the online test and I want to book the oral test. ||| أهلاً Zia Academy، عملت الاختبار الأونلاين وعايز أحجز الاختبار الشفوي.
+Hello ZIA Academy, I took the online test and I want to book the oral test. ||| أهلاً ZIA Academy، عملت الاختبار الأونلاين وعايز أحجز الاختبار الشفوي.
 Book the oral test ||| احجز الاختبار الشفوي
 Take the test again ||| اعمل الاختبار تاني
 A free placement test, in five minutes ||| اختبار تحديد مستوى مجاني في خمس دقايق

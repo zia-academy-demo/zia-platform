@@ -13,7 +13,7 @@
 </div>
 <div class="ph"><picture>
 <source type="image/webp" srcset="{{ url_for('static', filename='img/hero-branch-800.webp') }} 800w, {{ url_for('static', filename='img/hero-branch-1200.webp') }} 1200w" sizes="(max-width:900px) 100vw, 46vw">
-<img src="{{ url_for('static', filename='img/hero-branch-1200.jpg') }}" srcset="{{ url_for('static', filename='img/hero-branch-800.jpg') }} 800w, {{ url_for('static', filename='img/hero-branch-1200.jpg') }} 1200w" sizes="(max-width:900px) 100vw, 46vw" width="1200" height="900" alt="{{ _('The Zia Academy reception and logo wall') }}" fetchpriority="high" decoding="async">
+<img src="{{ url_for('static', filename='img/hero-branch-1200.jpg') }}" srcset="{{ url_for('static', filename='img/hero-branch-800.jpg') }} 800w, {{ url_for('static', filename='img/hero-branch-1200.jpg') }} 1200w" sizes="(max-width:900px) 100vw, 46vw" width="1200" height="900" alt="{{ _('The ZIA Academy reception and logo wall') }}" fetchpriority="high" decoding="async">
 </picture></div>
 </div></section>
 
@@ -57,16 +57,16 @@
 
 <section class="sec pale" id="place"><div class="wrap">
 <h2>{{ _('Mansoura Branch') }}</h2>
-<figure class="pwide"><picture><source type="image/webp" srcset="{{ url_for('static', filename='img/branch-exterior.webp') }}"><img src="{{ url_for('static', filename='img/branch-exterior.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The Zia Academy building at night') }}"></picture></figure>
+<figure class="pwide"><picture><source type="image/webp" srcset="{{ url_for('static', filename='img/branch-exterior.webp') }}"><img src="{{ url_for('static', filename='img/branch-exterior.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The ZIA Academy building at night') }}"></picture></figure>
 <div class="pgrid">
-<figure><picture><source type="image/webp" srcset="{{ url_for('static', filename='img/branch-logo-wall.webp') }}"><img src="{{ url_for('static', filename='img/branch-logo-wall.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The Zia Academy reception and logo wall') }}"></picture></figure>
-<figure><picture><source type="image/webp" srcset="{{ url_for('static', filename='img/branch-waiting.webp') }}"><img src="{{ url_for('static', filename='img/branch-waiting.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The waiting area at Zia Academy') }}"></picture></figure>
+<figure><picture><source type="image/webp" srcset="{{ url_for('static', filename='img/branch-logo-wall.webp') }}"><img src="{{ url_for('static', filename='img/branch-logo-wall.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The ZIA Academy reception and logo wall') }}"></picture></figure>
+<figure><picture><source type="image/webp" srcset="{{ url_for('static', filename='img/branch-waiting.webp') }}"><img src="{{ url_for('static', filename='img/branch-waiting.jpg') }}" loading="lazy" decoding="async" alt="{{ _('The waiting area at ZIA Academy') }}"></picture></figure>
 <figure><picture><source type="image/webp" srcset="{{ url_for('static', filename='img/branch-classroom.webp') }}"><img src="{{ url_for('static', filename='img/branch-classroom.jpg') }}" loading="lazy" decoding="async" alt="{{ _('A classroom with a whiteboard and a screen') }}"></picture></figure>
 </div></div></section>
 
 <section class="sec white" id="contact"><div class="wrap"><h2>{{ _('Talk to us') }}</h2><p class="sub">{{ _('Leave your name and number and we will answer you on WhatsApp, or come to the branch.') }}</p>
 <div class="cgrid">
-<form class="cform" id="waform" data-wa="201558082392" data-intro="{{ _('Hello Zia Academy, my name is') }}">
+<form class="cform" id="waform" data-wa="201558082392" data-intro="{{ _('Hello ZIA Academy, my name is') }}">
 <label>{{ _('Your name') }}<input name="name" type="text" autocomplete="name" required></label>
 <label>{{ _('Your mobile') }}<input name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="(\+?20|0)?1[0125][0-9]{8}" required></label>
 <label>{{ _('What do you want to ask about?') }} ({{ _('Optional') }})<textarea name="msg" rows="3"></textarea></label>

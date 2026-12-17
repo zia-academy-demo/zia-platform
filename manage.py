@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zia Academy command line.  python manage.py init | run"""
+"""ZIA Academy command line.  python manage.py init | run"""
 import argparse
 import os
 import sys
@@ -85,7 +85,7 @@ def main():
         return
     if a.cmd == "run":
         from waitress import serve
-        print("Zia Academy is running at http://%s:%d  (open /setup the first time)" % (a.host, a.port))
+        print("ZIA Academy is running at http://%s:%d  (open /setup the first time)" % (a.host, a.port))
         serve(app, host=a.host, port=a.port, threads=8)
     else:
         print("Database ready. Open /setup in the browser to create the owner accounts.")

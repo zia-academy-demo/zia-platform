@@ -5,6 +5,6 @@
 <h1>{{ L.faq.title }}</h1><p class="sub">{{ L.faq.subtitle }}</p>
 <p class="lead2">{{ L.faq.body }}</p>
 <div class="faq">{% for f in L.faq['items'] %}<details{% if loop.index <= 3 %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div>
-<p class="c faq-wa"><a class="btn" href="https://wa.me/201558082392?text={{ _('Hello Zia Academy, I have a question about the courses.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ _('Have another question? Message us on WhatsApp.') }}</a></p>
+<p class="c faq-wa"><a class="btn" href="https://wa.me/201558082392?text={{ _('Hello ZIA Academy, I have a question about the courses.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ _('Have another question? Message us on WhatsApp.') }}</a></p>
 </div></section>
 {% endblock %}

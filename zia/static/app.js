@@ -894,7 +894,7 @@ document.addEventListener('keydown', function (e) {
   if (a && a.closest && a.closest('.navdd')) { a.blur(); }
 });
 
-/* the six cards on «لماذا زيا» come in with a short fade and lift. Nothing moves for a visitor who asked for less
+/* the six cards on «لماذا ZIA» come in with a short fade and lift. Nothing moves for a visitor who asked for less
    motion, and with no script at all the cards are simply on the page. */
 (function(){
   var cards=[].slice.call(document.querySelectorAll('#why .fgrid .fc'));

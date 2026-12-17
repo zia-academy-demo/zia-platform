@@ -2,7 +2,7 @@
 {% block guest %}
 {% if stage == 'result' %}
 <section class="sec white"><div class="wrap">
-<p class="muted small"><a href="{{ url_for('index') }}">Zia Academy</a> · {{ _('The free placement test') }}</p>
+<p class="muted small"><a href="{{ url_for('index') }}">ZIA Academy</a> · {{ _('The free placement test') }}</p>
 <h1>{{ _('Your approximate level') }}</h1>
 <div class="resultbox">
   <b class="rlvl en" dir="ltr">{{ result.level.name }}</b>
@@ -23,7 +23,7 @@
 </div></section>
 {% elif stage == 'test' %}
 <section class="sec white"><div class="wrap">
-<p class="muted small"><a href="{{ url_for('index') }}">Zia Academy</a> · {{ _('The free placement test') }}</p>
+<p class="muted small"><a href="{{ url_for('index') }}">ZIA Academy</a> · {{ _('The free placement test') }}</p>
 <h1>{{ _('One right answer for each question') }}</h1>
 <p class="lead2">{{ _('You are in as %s, and your number is saved in your account:')|format(me.name) }} <span class="en" dir="ltr">{{ me.phone }}</span></p>
 {% if error %}<div class="flash err" role="alert">{{ error }}</div>{% endif %}
@@ -38,7 +38,7 @@
 </div></section>
 {% else %}
 <section class="sec white"><div class="wrap">
-<p class="muted small"><a href="{{ url_for('index') }}">Zia Academy</a> · {{ _('The free placement test') }}</p>
+<p class="muted small"><a href="{{ url_for('index') }}">ZIA Academy</a> · {{ _('The free placement test') }}</p>
 <h1>{{ _('A free placement test') }}</h1>
 <div class="freebar"><b>{{ _('Registration is free') }}</b></div>
 <ul class="reassure">

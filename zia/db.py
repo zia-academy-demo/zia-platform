@@ -1,4 +1,4 @@
-"""SQLite helpers and schema for Zia Academy."""
+"""SQLite helpers and schema for ZIA Academy."""
 import os
 import re
 import sqlite3

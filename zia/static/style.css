@@ -728,7 +728,7 @@ details.acc-num>summary b{font-size:17px}}
 .nb{white-space:nowrap}
 @media (max-width:600px){.chead .cta{flex-direction:column;align-items:stretch;gap:10px}.chead .cta .btn{width:100%}}
 
-/* the six cards in the red band on «لماذا زيا»: two per row and room to read them, one per row on a phone */
+/* the six cards in the red band on «لماذا ZIA»: two per row and room to read them, one per row on a phone */
 #why .fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px}
 #why .fc{padding:26px 28px;border-radius:18px}
 #why .fc h3{font-size:20px;line-height:1.4;margin:0 0 10px}
@@ -774,7 +774,7 @@ details.acc-num>summary b{font-size:17px}}
 .slot{margin:14px 0}
 .slab{display:inline-block;background:var(--soft);color:var(--p);border:1px dashed var(--pk);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700}
 .slot .ph{margin:8px 0 0;border:1px dashed var(--line);border-radius:10px;padding:18px;color:var(--mu);font-size:14px;background:#fff}
-/* «كورساتنا» in the top bar: a panel of course names. Opens on hover with the mouse and on focus with the keyboard,
+/* «دوراتنا» in the top bar: a panel of course names. Opens on hover with the mouse and on focus with the keyboard,
    with no script and nothing added to the page weight beyond the list of names itself. */
 .navdd{position:relative;display:inline-flex}
 /* the courses word is a button, not a link: it opens the list and never navigates, and it must sit in the row of
@@ -782,7 +782,7 @@ details.acc-num>summary b{font-size:17px}}
 .pub-top nav .navdd-t{padding:8px clamp(4px,.45vw,6px);border-radius:99px;background:none;border:0;font:inherit;
   font-weight:600;font-size:clamp(14px,1.01vw,14.5px);color:var(--tx);cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap}
 .pub-top nav .navdd-t:hover,.pub-top nav .navdd-t[aria-expanded=true]{background:var(--soft)}
-/* «كورساتنا» belongs with the menu links, not with the logo: without this it had no order of its own and the flex
+/* «دوراتنا» belongs with the menu links, not with the logo: without this it had no order of its own and the flex
    layout put it before the logo, so it sat to the right of it. Order 2 is where the links sit in both languages. */
 .navdd-t{display:inline-flex;align-items:center;gap:4px}
 .navdd-t:after{content:'';width:0;height:0;border-inline-start:4px solid transparent;border-inline-end:4px solid transparent;border-top:5px solid currentColor;opacity:.65;margin-inline-start:5px}
