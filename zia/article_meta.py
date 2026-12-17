@@ -29,6 +29,7 @@ COVER = {
 }
 
 CATEGORY = {
+    "english-course-prices": "skills",
     "english-course-mansoura": "local",
     "english-course-online-egypt": "skills",
     "english-course-kids-first-level": "parents",
@@ -45,6 +46,10 @@ CATEGORY = {
 }
 
 SECTIONS = {
+    "english-course-prices": {
+        "ar": {0: "الإجابة المختصرة", 2: "المستوى", 6: "إزاي تقارن عرضين", 8: "قبل ما تدفع"},
+        "en": {0: "The short answer", 2: "The level", 6: "How to compare two offers", 8: "Before you pay"},
+    },
     "english-course-mansoura": {
         "ar": {0: "الإجابة المختصرة", 3: "المحاضرة هي اللي تحكم", 5: "بعد كل محاضرة", 8: "اسأل عن الشهادة"},
         "en": {0: "The short answer", 3: "The lecture is what tells you", 5: "After every lecture", 8: "Ask about the certificate"},
