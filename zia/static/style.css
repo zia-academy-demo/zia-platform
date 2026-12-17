@@ -309,7 +309,7 @@ section[id]{scroll-margin-top:84px}
 .steps .s.act h3 a::after{content:"";position:absolute;inset:0}
 .steps .s.act h3 a:focus-visible{outline:3px solid #f2cb05;outline-offset:4px;border-radius:8px}
 .steps-cta{margin-top:22px}
-.faq-wa{margin-top:20px}
+.faq-wa{margin-top:20px}.faq-wa .btn{font-weight:700}
 
 /* batch C: reviews */
 .rating{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0 20px}
