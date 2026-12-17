@@ -402,3 +402,8 @@ ARTICLES = [
 from .articles_drafts import DRAFTS as _DRAFTS  # noqa: E402
 
 ARTICLES.extend(_DRAFTS)
+
+# The articles written for the Gulf and for Arabs in Europe: their own module so they stay easy to review.
+from .articles_geo import GEO as _GEO  # noqa: E402
+
+ARTICLES.extend(_GEO)

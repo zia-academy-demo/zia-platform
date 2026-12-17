@@ -20,6 +20,8 @@ COURSE = {
     "english-course-kids-first-level": "kids",
     "english-course-mansoura": "mansoura",
     "english-course-online-egypt": "general-english",
+    "english-course-online-gulf": "general-english",
+    "english-for-arabic-speakers-in-europe": "general-english",
     "english-course-prices": "general-english",
     "ielts-academic-vs-general": "ielts",
     "ielts-band-scores": "ielts",
@@ -46,6 +48,8 @@ COVER = {
     "ielts-band-scores": "bands",
     "english-course-mansoura": "class",
     "english-course-online-egypt": "online",
+    "english-course-online-gulf": "online",
+    "english-for-arabic-speakers-in-europe": "startzero",
     "english-course-kids-first-level": "kidslevel",
     "english-course-prices": "prices",
 }
@@ -54,6 +58,8 @@ CATEGORY = {
     "english-course-prices": "skills",
     "english-course-mansoura": "local",
     "english-course-online-egypt": "skills",
+    "english-course-online-gulf": "skills",
+    "english-for-arabic-speakers-in-europe": "skills",
     "english-course-kids-first-level": "parents",
     "learn-english-as-an-adult": "skills",
     "raise-a-child-who-loves-english": "parents",
@@ -68,6 +74,14 @@ CATEGORY = {
 }
 
 SECTIONS = {
+    "english-course-online-gulf": {
+        "ar": {0: "الإجابة المختصرة", 2: "ليه المحاضرة المباشرة بتفرق", 4: "المواعيد والالتزام", 8: "أسئلة تسألها قبل الحجز"},
+        "en": {0: "The short answer", 2: "Why a live lecture is different", 4: "The times, and keeping them", 8: "Questions before you book"},
+    },
+    "english-for-arabic-speakers-in-europe": {
+        "ar": {0: "الإجابة المختصرة", 1: "السمع لوحده مش كفاية", 4: "ساعة ثابتة في الأسبوع", 9: "أسئلة قبل ما تدفع"},
+        "en": {0: "The short answer", 1: "Input is not enough", 4: "One fixed hour a week", 9: "Questions before you pay"},
+    },
     "english-course-prices": {
         "ar": {0: "الإجابة المختصرة", 2: "المستوى", 6: "إزاي تقارن عرضين", 8: "قبل ما تدفع"},
         "en": {0: "The short answer", 2: "The level", 6: "How to compare two offers", 8: "Before you pay"},
@@ -160,3 +174,33 @@ SECTIONS["ielts-band-scores"] = {
     "en": {1: "The bands, from 9 to 0", 3: "How the overall band is worked out", 5: "Academic and General Training",
            6: "The score is set by the organisation", 7: "How long a result lasts", 8: "A plan before you book"},
 }
+
+
+# The day each article was written and last changed, and the line under the title that says so.
+# An article without an entry prints no date line, so the older articles are untouched.
+DATES = {
+    "english-course-online-gulf": ("2026-12-17", "2026-12-17"),
+    "english-for-arabic-speakers-in-europe": ("2026-12-17", "2026-12-17"),
+}
+
+_MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو",
+           7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
+_EN_MONTHS = {1: "Jan", 2: "Feb", 3: "Mar", 4: "Apr", 5: "May", 6: "Jun",
+              7: "Jul", 8: "Aug", 9: "Sep", 10: "Oct", 11: "Nov", 12: "Dec"}
+
+
+def _day(iso, lang):
+    """A date as the page writes it: Latin digits in both languages, the month in words."""
+    y, m, d = (int(x) for x in iso.split("-"))
+    return "%d %s %d" % (d, _MONTHS[m] if lang == "ar" else _EN_MONTHS[m], y)
+
+
+def date_line(slug, lang):
+    """Published and last updated, for the line under the title. Empty when the article has no entry."""
+    got = DATES.get(slug)
+    if not got:
+        return ""
+    pub, upd = got
+    if lang == "ar":
+        return "نُشر %s · آخر تحديث %s" % (_day(pub, "ar"), _day(upd, "ar"))
+    return "Published %s · Updated %s" % (_day(pub, "en"), _day(upd, "en"))

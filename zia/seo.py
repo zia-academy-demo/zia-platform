@@ -98,6 +98,13 @@ INDEXABLE = ("index", "register_student", "login", "articles", "article", "cours
 
 PUBLISHED = "2026-12-07"          # the day the articles section went live
 
+
+def _dates(slug):
+    """The article's own dates when it has them, so the structured data and the line under the title agree."""
+    from . import article_meta as AM
+    got = AM.DATES.get(slug)
+    return got if got else (PUBLISHED, PUBLISHED)
+
 PAGES = {
     "index": {
         # The owner's own words, given on 2026-12-09. Do not reword: the two languages mirror each other.
@@ -330,7 +337,7 @@ def article_jsonld(a, lang):
          "description": _clean(t["excerpt"], 200), "inLanguage": lang,
          "mainEntityOfPage": {"@type": "WebPage", "@id": url},
          "author": {"@type": "Person", "name": "عبير سعيد" if lang == "ar" else "Abeer Saeed"}, "publisher": org,
-         "datePublished": PUBLISHED, "dateModified": PUBLISHED,
+         "datePublished": _dates(a["slug"])[0], "dateModified": _dates(a["slug"])[1],
          "articleSection": "Learning English" if lang == "en" else "تعلم الإنجليزية",
          "isPartOf": {"@id": site() + "/#website"}},
         {"@type": "BreadcrumbList", "itemListElement": [

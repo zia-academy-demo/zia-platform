@@ -8,6 +8,7 @@
 <a class="achip" href="{{ url_for('articles') }}">{{ AM.label(a.slug, lang) }}</a>
 <h1>{{ a[lang].title }}</h1>
 <p class="ameta"><span class="artime">{{ AM.reading_minutes(a, lang)|arn }} {{ AM.reading_label(AM.reading_minutes(a, lang), lang) }}</span> · {{ _('Article by') }} {{ _('Abeer Saeed') }}</p>
+{% set dl = AM.date_line(a.slug, lang) %}{% if dl %}<p class="adate muted small">{{ dl }}</p>{% endif %}
 <p class="lead2">{{ a[lang].excerpt }}</p>
 {% for p in a[lang].body %}{% if loop.index0 in AM.SECTIONS[a.slug][lang] %}<h2 class="ash">{{ AM.SECTIONS[a.slug][lang][loop.index0] }}</h2>{% endif %}<p class="big">{{ para(p) }}</p>{% endfor %}
 {% if course %}<p class="big artlink">{{ _('The course that covers this is our') }} <a href="{{ url_for('course_page', slug=course[0]) }}">{{ course[1] }}</a>.</p>{% endif %}
