@@ -157,6 +157,65 @@ def _from_landing():
 
 COURSES.update(_from_landing())
 
+# ---------- the IELTS page: the two tests, and what changed in the test itself ----------
+# The owner asked for this on 17 December: say plainly that ZIA prepares for both IELTS Academic and IELTS General
+# Training, and add what is new in the test. Every claim below was checked against the official sources:
+# ielts.org/take-a-test/test-types (what each test is for, and that Listening and Speaking are the same in both),
+# ielts.org/news-and-insights/updates-to-ielts-test-delivery (no paper test from mid-2026; Writing on Paper;
+# One Skill Retake in the same delivery mode), ielts.idp.com/egypt (all tests on computer in Egypt from 21 March
+# 2026), and britishcouncil.org.eg/en/exam/ielts/dates-fees-locations (Writing on Paper not for UKVI; results in
+# 1-5 days, usually two). IELTS Online is left out on purpose: it is Academic only and its availability in Egypt
+# is not confirmed by an official source.
+_IELTS_TESTS = {
+    "ar": {
+        "h": "بنحضّرك لنوعين الامتحان",
+        "items": [
+            {"name": "IELTS Academic",
+             "line": "للدراسة الجامعية والتسجيل المهني. القراءة والكتابة بمفردات ونصوص أكاديمية."},
+            {"name": "IELTS General Training",
+             "line": "للهجرة والعمل والدراسة تحت مستوى الجامعة. القراءة والكتابة بنصوص من الحياة اليومية والشغل."},
+        ],
+        "note": "الاستماع والمحادثة زي بعض في النوعين؛ الفرق في القراءة والكتابة.",
+    },
+    "en": {
+        "h": "We prepare you for both IELTS tests",
+        "items": [
+            {"name": "IELTS Academic",
+             "line": "For university study and professional registration. Reading and writing use academic texts and vocabulary."},
+            {"name": "IELTS General Training",
+             "line": "For immigration, work, and study below degree level. Reading and writing use everyday and workplace texts."},
+        ],
+        "note": "Listening and Speaking are the same in both; Reading and Writing are what differ.",
+    },
+}
+
+_IELTS_UPDATES = {
+    "ar": {
+        "h": "آخر تحديثات الامتحان",
+        "items": [
+            "امتحان IELTS بقى على الكمبيوتر في مصر؛ مفيش امتحان ورقي.",
+            "لو بتحب تكتب بإيدك، فيه اختيار «الكتابة على الورق» جوه امتحان الكمبيوتر (مش متاح لامتحانات UKVI).",
+            "النتائج بتطلع خلال 1-5 أيام، وغالباً خلال يومين.",
+            "لو جبت أقل من المطلوب في مهارة واحدة، تقدر تعيدها لوحدها (One Skill Retake) خلال 60 يوم من امتحانك "
+            "الأصلي، مرة واحدة لكل امتحان، وبنفس طريقة تقديم الامتحان.",
+        ],
+    },
+    "en": {
+        "h": "The latest on the test itself",
+        "items": [
+            "IELTS is now taken on computer in Egypt; there is no paper test.",
+            "If you prefer to write by hand, Writing on Paper is an option inside the computer test (not available for UKVI tests).",
+            "Results come out in 1-5 days, usually within two.",
+            "If one skill falls short, you can retake that skill alone (One Skill Retake) within 60 days of your "
+            "original test, once per test, and in the same delivery mode.",
+        ],
+    },
+}
+
+for _lang in ("ar", "en"):
+    COURSES["ielts"][_lang]["tests"] = _IELTS_TESTS[_lang]
+    COURSES["ielts"][_lang]["updates"] = _IELTS_UPDATES[_lang]
+
 
 def index_jsonld(items, lang, base):
     """The courses page as a list: what it holds, in order, each pointing at its own page."""

@@ -914,3 +914,23 @@ details.acc-num>summary b{font-size:17px}}
 .cta-band-hold{max-width:1180px;margin:18px auto 0;padding-block:0 34px}
 @media (max-width:1215px){.cta-band-hold{padding-inline:18px}}
 .cta-band-hold .cta-band p{font-size:16.5px;font-weight:600;margin:6px 0 0}
+
+/* the two IELTS tests: one card each, side by side, with the difference spelled out in a single line, and one
+   line under them saying what is shared. The names stay in Latin letters and are never mirrored. */
+.tygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.tycard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--p);border-radius:16px;padding:20px 22px;box-shadow:0 10px 26px #7e13370f}
+.tycard h3{margin:0 0 8px;font-size:19px;color:var(--p2);font-family:Cairo;font-weight:800}
+.tycard h3 bdi{direction:ltr;unicode-bidi:isolate}
+.tycard p{margin:0;font-size:16px;line-height:1.9;color:#33202c}
+.tynote{margin:14px 0 0;font-size:15.5px;line-height:1.8;color:var(--mu)}
+@media (max-width:760px){.tygrid{grid-template-columns:1fr;gap:12px}.tycard{padding:18px 18px}}
+
+/* what changed in the test: four short lines, a brand dot each, no numbering to count */
+.updlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:14px;max-width:980px}
+.updlist li{position:relative;padding-inline-start:24px;font-size:16.5px;line-height:1.9;color:#33202c}
+.updlist li::before{content:"";position:absolute;inset-inline-start:0;top:11px;width:9px;height:9px;border-radius:50%;background:var(--p)}
+
+/* the two new blocks on the IELTS page are sub-sections of it, so their headings sit a notch under the page
+   title, and they start a little closer to the intro above them than a fresh section would. */
+.ctypes,.cupd{padding-top:36px}
+.ctypes h2,.cupd h2{font-size:clamp(20px,2.2vw,24px);margin:0 0 2px}

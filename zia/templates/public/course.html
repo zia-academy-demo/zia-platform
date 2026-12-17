@@ -27,6 +27,17 @@
 {% for p in c.body %}<p class="big">{{ para(p) }}</p>{% endfor %}
 </div></section>{% endif %}
 
+{% if c.tests %}<section class="sec white ctypes"><div class="wrap">
+<h2>{{ c.tests.h }}</h2>
+<div class="tygrid">{% for t in c.tests['items'] %}<article class="tycard"><h3><bdi>{{ t.name }}</bdi></h3><p>{{ t.line }}</p></article>{% endfor %}</div>
+<p class="tynote">{{ c.tests.note }}</p>
+</div></section>{% endif %}
+
+{% if c.updates %}<section class="sec pale cupd"><div class="wrap">
+<h2>{{ c.updates.h }}</h2>
+<ul class="updlist">{% for u in c.updates['items'] %}<li>{{ u }}</li>{% endfor %}</ul>
+</div></section>{% endif %}
+
 {% for s in c.sections %}
 <section class="sec {% if loop.index is even %}pale{% else %}white{% endif %}"><div class="wrap">
 <h2>{{ s.h }}</h2>
