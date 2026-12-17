@@ -26,6 +26,8 @@ COURSE = {
     "placement-test-what-it-measures": "general-english",
     "online-english-for-kids": "kids",
     "conversation-with-nobody-to-practise-with": "conversation",
+    "call-centre-english-egypt": "interview-preparation",
+    "english-you-forgot": "general-english",
     "ielts-academic-vs-general": "ielts",
     "ielts-band-scores": "ielts",
     "job-interview-questions": "interview-preparation",
@@ -58,6 +60,8 @@ COVER = {
     "placement-test-what-it-measures": "class",
     "online-english-for-kids": "kidslevel",
     "conversation-with-nobody-to-practise-with": "speaking",
+    "call-centre-english-egypt": "interview",
+    "english-you-forgot": "adult",
 }
 
 CATEGORY = {
@@ -70,6 +74,8 @@ CATEGORY = {
     "placement-test-what-it-measures": "skills",
     "online-english-for-kids": "parents",
     "conversation-with-nobody-to-practise-with": "skills",
+    "call-centre-english-egypt": "work",
+    "english-you-forgot": "skills",
     "learn-english-as-an-adult": "skills",
     "raise-a-child-who-loves-english": "parents",
     "job-interview-questions": "work",
@@ -102,6 +108,14 @@ SECTIONS = {
     "conversation-with-nobody-to-practise-with": {
         "ar": {0: "الإجابة المختصرة", 1: "الكلام مع نفسك", 2: "سجّل نفسك", 4: "اللي مبيشتغلش", 7: "لو النت مش مضمون", 8: "الروتين الأسبوعي"},
         "en": {0: "The short answer", 1: "Talking to yourself", 2: "Record yourself", 4: "What does not work", 7: "When the connection is weak", 8: "The weekly routine"},
+    },
+    "call-centre-english-egypt": {
+        "ar": {0: "الإجابة المختصرة", 1: "المقابلة بتقيس إيه", 3: "سؤال العميل الغضبان", 5: "أول شيفت", 7: "التدريب اللي بيفرق"},
+        "en": {0: "The short answer", 1: "What the interview measures", 3: "The angry-customer question", 5: "The first shift", 7: "The practice that changes things"},
+    },
+    "english-you-forgot": {
+        "ar": {0: "الإجابة المختصرة", 1: "الفرق بين الناسي والمبتدئ", 3: "اتكلم من أول أسبوع", 4: "تلات حاجات يومية", 6: "اللي مش هيرجع لوحده", 8: "المواعيد"},
+        "en": {0: "The short answer", 1: "Forgotten is not beginner", 3: "Speak in the first week", 4: "Three daily things", 6: "What does not come back on its own", 8: "The schedule"},
     },
     "english-course-prices": {
         "ar": {0: "الإجابة المختصرة", 2: "المستوى", 6: "إزاي تقارن عرضين", 8: "قبل ما تدفع"},
@@ -205,6 +219,8 @@ DATES = {
     "placement-test-what-it-measures": ("2026-12-17", "2026-12-17"),
     "online-english-for-kids": ("2026-12-17", "2026-12-17"),
     "conversation-with-nobody-to-practise-with": ("2026-12-17", "2026-12-17"),
+    "call-centre-english-egypt": ("2026-12-17", "2026-12-17"),
+    "english-you-forgot": ("2026-12-17", "2026-12-17"),
 }
 
 _MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو",
