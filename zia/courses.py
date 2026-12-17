@@ -195,10 +195,7 @@ _SLUGS = {"general-english": "general", "business-english": "business", "ielts":
 
 # the names the «دوراتنا» menu shows, the owner's wording of 17 December: the same eight names, in the same order,
 # as the course-type list on the register page. The course pages keep their own titles.
-NAV_AR = {"general-english": "اللغة الإنجليزية العامة", "business-english": "اللغة الإنجليزية المهنية",
-          "ielts": "الاستعداد لاختبار الآيلتس"}
-NAV_EN = {"general-english": "General English", "business-english": "Professional English",
-          "ielts": "IELTS preparation"}
+COURSE_TYPE_OF = {"general-english": "general", "business-english": "business", "ielts": "ielts"}
 
 
 def _from_landing():
@@ -206,7 +203,7 @@ def _from_landing():
     out = {}
     for slug, idx in (("general-english", 0), ("business-english", 1), ("ielts", 2)):
         entry = {"listed": True}
-        entry["nav"] = {"ar": NAV_AR[slug], "en": NAV_EN[slug]}
+        entry["type"] = COURSE_TYPE_OF[slug]
         for lang in ("ar", "en"):
             c = LANDING[lang]["courses"]["items"][idx]
             entry[lang] = {
@@ -248,7 +245,7 @@ COURSES.update({
     "kids": {
         "listed": True,
         "menu": {"ar": "كورس إنجليزي للأطفال (Kids)", "en": "English course for kids (Kids)"},
-        "nav": {"ar": "دورة إنجليزية للأطفال (Kids)", "en": "English course for kids (Kids)"},
+        "type": "kids",
         "ar": {
             "meta_title": "كورس إنجليزي للأطفال — تأسيس من الحروف والأصوات | ZIA Academy",
             "meta_desc": "تأسيس الإنجليزي للأطفال في ZIA: بنبدأ بالحروف وأصواتها، وبعدها القراءة والكلام، "
@@ -313,7 +310,7 @@ COURSES.update({
     "teens": {
         "listed": True,
         "menu": {"ar": "كورس إنجليزي للمراهقين (Teens)", "en": "English course for teens (Teens)"},
-        "nav": {"ar": "دورة إنجليزية للمراهقين (Teens)", "en": "English course for teens (Teens)"},
+        "type": "teens",
         "ar": {
             "meta_title": "كورس إنجليزي للمراهقين — المدرسة والكلام مع بعض | ZIA Academy",
             "meta_desc": "كورس إنجليزي للمراهقين في ZIA: تقوية منهج المدرسة، وكلام حقيقي في نفس الوقت، "
@@ -379,7 +376,7 @@ COURSES.update({
     "conversation": {
         "listed": True,
         "menu": {"ar": "كورس محادثة إنجليزي (Conversation)", "en": "English conversation course (Conversation)"},
-        "nav": {"ar": "دورة محادثة إنجليزية", "en": "English conversation course"},
+        "type": "conversation",
         "ar": {
             "meta_title": "كورس محادثة إنجليزي — كلام أكتر من قواعد | ZIA Academy",
             "meta_desc": "كورس محادثة في ZIA لمن عنده أساس وعايز يتكلم: مواقف يومية، تصحيح في نفس المحاضرة، "
@@ -443,7 +440,7 @@ COURSES.update({
     "interview-preparation": {
         "listed": True,
         "menu": {"ar": "كورس تحضير مقابلات العمل بالإنجليزي (Interview)", "en": "English job-interview preparation (Interview)"},
-        "nav": {"ar": "دورة تحضير مقابلات العمل بالإنجليزية", "en": "English for job interviews"},
+        "type": "interview",
         "ar": {
             "meta_title": "كورس تحضير مقابلات العمل بالإنجليزي | ZIA Academy",
             "meta_desc": "تحضير لمقابلة العمل بالإنجليزي في ZIA: أسئلة المقابلات الشائعة، تقديم نفسك، وتدريب عملي "
@@ -525,7 +522,7 @@ for _slug, (_lo, _hi) in _RANGES.items():
 COURSES["intensive"] = {
     "listed": True,
     "menu": {"ar": "كورس المضغوطين", "en": "The intensive course"},
-    "nav": {"ar": "دورة المضغوطين", "en": "The intensive course"},
+    "type": "intensive",
     "ar": {
         "meta_title": "كورس المضغوطين — إنجليزي للناس اللي ما عندهاش وقت | ZIA Academy",
         "meta_desc": "كورس المضغوطين في ZIA Academy للناس المضغوطة واللي ما عندهاش وقت أو اللي مش فاضية.",

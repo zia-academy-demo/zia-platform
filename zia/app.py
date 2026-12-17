@@ -499,11 +499,13 @@ def register(app):
         canon = seo.canonical(request.path, lang) if page in seo.INDEXABLE else ""
         from . import courses as _CS
         # «دوراتنا» shows the menu name when a course has one, and skips the pages the owner keeps out of the list
-        nav_courses = [(slug, entry.get("nav", {}).get(lang) or entry.get("menu", {}).get(lang) or entry[lang]["h1"])
-                       for slug, entry in _CS.listed() if entry.get("in_menu", True)]
+        # the name of a course is spelled in one place only: the course-type list. The menu, the contact form and
+        # every form inside the platform all read it from there, so the same eight names show up everywhere.
+        nav_courses = [(slug, C.course_label(entry["type"], lang))
+                       for slug, entry in _CS.listed() if entry.get("type") and entry.get("in_menu", True)]
         # every course the academy teaches, the ones kept out of the menu included: the contact form offers them all
-        pick_courses = [(slug, entry.get("menu", {}).get(lang) or entry[lang]["h1"])
-                        for slug, entry in _CS.listed()]
+        pick_courses = [(slug, C.course_label(entry["type"], lang))
+                        for slug, entry in _CS.listed() if entry.get("type")]
         return dict(_=_, csrf=csrf, lang=lang, L=LANDING.get(lang, LANDING["en"]), nav_courses=nav_courses, pick_courses=pick_courses,
                     meta_title=info["title"], meta_description=info["description"],
                     robots_meta=seo.robots_meta(), asset_base=seo.site(),

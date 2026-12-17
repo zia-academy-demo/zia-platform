@@ -25,6 +25,15 @@ COURSE_TYPES = [
     ("intensive", "The intensive course", "دورة المضغوطين"),
 ]
 CT_KEYS = [c[0] for c in COURSE_TYPES]
+
+
+def course_label(key, lang="ar"):
+    """The one place a course name is spelled. Every list that offers a course reads it from here, so the menu, the
+    register form, the contact form and the platform's own forms can never drift apart again."""
+    for k, en, ar in COURSE_TYPES:
+        if k == key:
+            return ar if lang == "ar" else en
+    return key
 MODES = ("online", "offline")
 
 # A group meets one or two days a week, any weekday (Monday=0 ... Sunday=6).
