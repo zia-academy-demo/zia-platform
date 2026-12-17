@@ -218,28 +218,13 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                                                      'faster.'}],
                             'modes': [   {   'title': 'Online course',
                                              'on': True,
-                                             'body': [   'The lecture is live, and attending matters. Taking part '
-                                                         'and interacting in the lecture makes a real difference, '
-                                                         'both for you and for the instructor, who assesses '
-                                                         'everything that happens in the lecture and that feeds into '
-                                                         'your evaluation. After the lecture we send a recording of '
-                                                         'every lecture, available in the group so you can review '
-                                                         'any part of it, plus the lecture material, the required '
-                                                         'tasks and the self study. Sending your tasks to the group '
-                                                         'before the next lecture matters a lot.',
-                                                         'Administration handles everything from the moment you '
-                                                         'contact us until you finish the course and reach your '
-                                                         'goal, step by step.']},
+                                             'body': [   'The lecture is live on Zoom, and attending matters. Taking part and interacting in the lecture makes a real difference, because the instructor assesses everything that happens in it, and all of that feeds into your evaluation.',
+                                                         'After every lecture the recording, the material and the tasks required of you are available to you, and you can go back to any part of the lecture.',
+                                                         'Sending what is required of you and finishing it before the next lecture matters.',
+                                                         'Administration is with you step by step, from the moment we spoke until you finish the course and reach the goal you want.']},
                                          {   'title': 'Offline course',
                                              'on': False,
-                                             'body': [   'The lecture takes place at our premises, and attending '
-                                                         'matters. Taking part and interacting in the lecture makes '
-                                                         'a real difference, both for you and for the instructor, '
-                                                         'who assesses everything that happens in the lecture and '
-                                                         'that feeds into your evaluation. After the lecture we send '
-                                                         'the lecture material, the required tasks and the self '
-                                                         'study. Sending your tasks to the group before the next '
-                                                         'lecture matters a lot.']}]}},
+                                             'body': [   'The lecture takes place at our premises, and attending matters. Taking part and interacting in the lecture makes a real difference, because the instructor assesses everything that happens in it, and all of that feeds into your evaluation. After every lecture the material and your tasks are sent, and sending everything required of you before the next lecture matters.']}]}},
     'ar': {   'more': {   'title': 'أكثر من مجرد تعلّم اللغة الإنجليزية',
                           'body': [   'في ZIA Academy، نؤمن أن اللغة الإنجليزية ليست مجرد لغة تتعلمها، بل وسيلة تفتح '
                                       'أمامك آفاقًا جديدة، وتمنحك فرصًا أوسع للتواصل والتطور وتحقيق طموحاتك.',
@@ -433,22 +418,13 @@ LANDING = {   'en': {   'more': {   'title': 'More Than Learning English',
                                                      'أسرع.'}],
                             'modes': [   {   'title': 'الكورس الأونلاين',
                                              'on': True,
-                                             'body': [   'المحاضرة بتبقى لايف على Zoom، والالتزام بالحضور مهم جدًا. '
-                                                         'مشاركتك وتفاعلك في المحاضرة بيفرقوا كتير، لأن المدرس بيقيم '
-                                                         'كل اللي بيحصل فيها، وده بيدخل في تقييمك. بعد كل محاضرة '
-                                                         'بيتبعت تسجيلها على جروب الكورس، فتقدر ترجع لأي جزء فيها. '
-                                                         'وكمان بيتبعت على الجروب مادة المحاضرة والمطلوب منك '
-                                                         'والـSelf study. ومهم تبعت المطلوب منك على الجروب قبل '
-                                                         'المحاضرة اللي بعدها.',
-                                                         'الإدارة معاك خطوة بخطوة، من أول ما تكلمنا لحد ما تخلص '
-                                                         'الكورس وتوصل للهدف اللي عايزه.']},
+                                             'body': [   'المحاضرة لايف على زوم، والالتزام بالحضور مهم جدًا. مشاركتك وتفاعلك في المحاضرة بيفرقوا كتير، لأن المدرس بيقيّم كل اللي بيحصل فيها، وكل ده بيدخل في تقييمك.',
+                                                         'بعد كل محاضرة بيكون متاح ليك التسجيل والمادة العلمية والمطلوب منك من تاسكات، وتقدر ترجع لأي جزء في المحاضرة.',
+                                                         'ومهم تبعت اللي مطلوب منك وتخلصه قبل المحاضرة اللي بعدها.',
+                                                         'والإدارة معاك خطوة بخطوة، من أول ما اتكلمنا لحد ما تخلص الدورة وتوصل للهدف اللي انت عايزه.']},
                                          {   'title': 'الكورس الأوفلاين',
                                              'on': False,
-                                             'body': [   'المحاضرة بتبقى في مقر الأكاديمية، والالتزام بالحضور مهم '
-                                                         'جدًا. مشاركتك وتفاعلك في المحاضرة بيفرقوا كتير، لأن المدرس '
-                                                         'بيقيم كل اللي بيحصل فيها، وده بيدخل في تقييمك. بعد كل '
-                                                         'محاضرة بتتبعت مادتها والمطلوب منك والـSelf study. ومهم '
-                                                         'تبعت المطلوب منك على الجروب قبل المحاضرة اللي بعدها.']}]}}}
+                                             'body': [   'المحاضرة بتبقى في مقر الأكاديمية، والالتزام بالحضور مهم جدًا. مشاركتك وتفاعلك في المحاضرة بيفرقوا كتير، لأن المدرس بيقيّم كل اللي بيحصل فيها، وكل ده بيدخل في تقييمك. بعد كل محاضرة بتتبعت المادة العلمية والتاسكات بتاعتك، ومهم تبعت كل المطلوب منك قبل المحاضرة اللي بعدها.']}]}}}
 
 # House wording applies to the follow-up section, which the site wrote. His own copy is left exactly as he wrote it.
 from .wording import fix_tree as _fix_tree  # noqa: E402
