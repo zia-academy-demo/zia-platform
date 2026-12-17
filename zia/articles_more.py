@@ -432,7 +432,7 @@ MORE = [
         },
         'en': {
             "title": "An Accredited English Certificate: What It Is Actually Worth",
-            "excerpt": "\"Accredited certificate\" appears in every advert, and nobody answers the question: accredited by whom? There are three kinds of English certificate, and mixing them up is how people pay and end up disappointed.",
+            "excerpt": "Three kinds of English certificate, and each opens a different door: internal from an academy, international with a score such as IELTS, and professional from an awarding body. What hurts is buying one when you needed another.",
             "body": [
                 "\"Accredited certificate\" is the phrase that repeats in every English-course advert across the Arab world. The question nobody answers is: accredited by whom?",
                 "There are three kinds, and mixing them up causes the disappointment: an internal certificate from a school or academy, an international certificate with a recognised score such as IELTS or TOEFL, and a professional certificate from an awarding body that one particular market asks for.",
