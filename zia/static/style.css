@@ -991,29 +991,61 @@ details.acc-num>summary b{font-size:17px}}
 .csect>.wrap>p.big{margin-block:0;font-size:clamp(17px,1.7vw,20px);font-weight:600;line-height:2;color:#33202c;text-align:justify;text-align-last:start}
 @media (max-width:640px){.csect>.wrap>p.big{font-size:17px;line-height:1.9;text-align:right}}
 
-/* ---- one visual identity per course page ----
-   Each course page carries an accent colour, a tinted hero and a small motif that belongs to its audience:
-   a book for general English, a chart for business, an answer sheet for IELTS, headphones for teens, two
-   speech bubbles for conversation, a briefcase for interviews, a speedometer for the intensive course.
-   The copy is untouched; this is presentation only, and the maroon stays the brand anchor. */
-.ctheme .chead{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,var(--ctint) 100%)}
-.ctheme .chead h1::after{content:"";display:block;width:74px;height:5px;border-radius:3px;background:var(--cacc);margin-top:12px}
+/* ---- one visual identity per course page, inside the brand ----
+   Same palette on every page: maroon, burgundy, gold, cream. What changes from course to course is the drawn
+   mark, the composition of the hero, and which brand tone carries the background. Nothing here introduces a
+   second colour family, and the copy is untouched. */
+.ctheme .chead{position:relative;overflow:hidden}
+.ctheme .chead h1::after{content:"";display:block;width:74px;height:5px;border-radius:3px;background:var(--p);margin-top:12px}
 .ctheme .chead .lead2{max-width:none}
-.ctheme .cnum span b{color:var(--cacc)}
-.ctheme .cfacts .cf{border-top:3px solid var(--cacc);border-radius:12px;background:#fff}
-.ctheme .sec h2::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--cacc);margin-inline-end:10px;vertical-align:middle}
-.ctheme .clist li::marker{color:var(--cacc)}
+.ctheme .cnum span b{color:var(--p)}
+.ctheme .cfacts .cf{border-top:3px solid var(--p);border-radius:12px;background:#fff}
+.ctheme .sec h2::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--p);margin-inline-end:10px;vertical-align:middle}
+.ctheme .clist li::marker{color:var(--p)}
 .ctheme .cmotif{position:absolute;inset:0;pointer-events:none}
 .ctheme .cm{position:absolute;display:block}
-.ctheme .cm1{width:76px;inset-inline-end:4.5%;top:26px}
-.ctheme .cm2{width:44px;inset-inline-end:13%;top:88px}
-.ctheme .cm3{width:34px;inset-inline-end:7.5%;top:150px}
-@media (max-width:760px){.ctheme .cm{display:none}.ctheme .chead{padding-block:26px}}
+.ctheme .cm1{width:74px;inset-inline-end:5%;top:28px}
+.ctheme .cm2{width:42px;inset-inline-end:14%;top:92px}
+@media (max-width:760px){.ctheme .cm{display:none}}
 
-.ct-general{--cacc:#1c6ea4;--ctint:#eef6ff}
-.ct-business{--cacc:#24506b;--ctint:#eef3f7}
-.ct-ielts{--cacc:#2b3a8f;--ctint:#eef0fb}
-.ct-teens{--cacc:#7a3fa8;--ctint:#f4eefb}
-.ct-conversation{--cacc:#0f7a72;--ctint:#e9f7f5}
-.ct-interview{--cacc:#3c3c46;--ctint:#f2f2f5}
-.ct-intensive{--cacc:#b3450f;--ctint:#fdf0e8}
+/* tones: which brand colour carries the hero */
+.ctone-soft .chead{background:linear-gradient(180deg,#fff 0%,var(--soft) 100%)}
+.ctone-pl .chead{background:linear-gradient(180deg,#fff 0%,var(--pl) 100%)}
+.ctone-gold .chead{background:linear-gradient(180deg,#fff 0%,#fff8e6 100%)}
+.ctone-plain .chead{background:#fff}
+
+/* compositions */
+.cl-center .chead{padding-block:96px 40px;text-align:center}
+.cl-center .chead .wrap{position:relative}
+.cl-center .chead h1::after{margin-inline:auto}
+.cl-center .cmotif .cm1{width:64px;inset-inline-start:50%;top:26px;transform:translateX(-50%)}
+.cl-center .cmotif .cm2{display:none}
+.cl-center .cnum{justify-content:center}
+
+.cl-split .chead::before{content:"";position:absolute;inset-block:0;inset-inline-end:0;width:30%;background:var(--p)}
+.cl-split .chead .wrap{position:relative;padding-inline-end:34%}
+.cl-split .cmotif .cm1{width:80px;inset-inline-end:8.5%;top:40px}
+.cl-split .cmotif .cm2{width:50px;inset-inline-end:17%;top:126px}
+@media (max-width:760px){.cl-split .chead::before{display:none}.cl-split .chead .wrap{padding-inline-end:0}}
+
+.cl-band .chead::before{content:"";position:absolute;inset-block-start:0;inset-inline:0;height:12px;background:var(--p)}
+.cl-band .chead::after{content:"";position:absolute;inset-block-start:12px;inset-inline:0;height:4px;background:var(--gold)}
+.cl-band .chead{padding-block:44px 34px}
+
+.cl-card .chead .wrap{background:#fff;border:1px solid var(--line);border-inline-start:7px solid var(--p);border-radius:18px;padding:26px 30px;box-shadow:0 10px 30px #7e133714}
+.cl-card .chead{padding-block:30px}
+.cl-card .cmotif .cm1{width:62px;inset-inline-end:6%;top:48px}
+.cl-card .cmotif .cm2{width:34px;inset-inline-end:13%;top:116px}
+
+.cl-bubbles .chead h1{display:inline-block}
+.cl-bubbles .cmotif .cm1{width:70px;inset-inline-end:5%;top:26px}
+.cl-bubbles .cmotif .cm2{width:54px;inset-inline-end:15%;top:104px}
+
+.cl-rule .chead h1{border-top:7px solid var(--gold);display:inline-block;padding-top:16px}
+.cl-rule .chead h1::after{background:var(--p2)}
+.cl-rule .cmotif .cm1{width:66px;inset-inline-end:5%;top:34px}
+.cl-rule .cmotif .cm2{width:30px;inset-inline-end:13%;top:104px}
+
+.cl-stripe .chead::before{content:"";position:absolute;inset-inline-start:-6%;top:-60px;width:46%;height:260%;background:linear-gradient(118deg,transparent 44%,var(--gold) 44%,var(--gold) 52%,transparent 52%);opacity:.22}
+.cl-stripe .cmotif .cm1{width:70px;inset-inline-end:6%;top:30px}
+.cl-stripe .cmotif .cm2{width:40px;inset-inline-end:16%;top:96px}
