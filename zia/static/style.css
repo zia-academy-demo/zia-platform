@@ -902,3 +902,16 @@ details.acc-num>summary b{font-size:17px}}
 .slogan{font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block}
 .pub-foot .slogan{font-size:15.5px;color:#fff;letter-spacing:.2px;margin-top:6px}
 .side-foot .slogan,.foot .slogan{font-weight:700}
+
+/* the body text on a course page: the same reading treatment as the homepage intro - bigger, heavier, room to
+   breathe, and justified on a wide screen. The 840px column sits on the reading edge so it lines up with the
+   heading above it instead of drifting into the middle of the page. */
+.cbody>.wrap>p.big{max-width:840px;margin-block:0 18px;margin-inline:0 auto;font-size:clamp(17px,1.7vw,20px);font-weight:600;line-height:2;color:#33202c;text-align:justify;text-align-last:start}
+.cbody>.wrap>p.big:last-child{margin-block-end:0}
+@media (max-width:640px){.cbody>.wrap>p.big{font-size:17px;line-height:1.9;text-align:right}}
+
+/* the closing band on a course page: the same 1180px column as the content above, so its rounded corners show
+   instead of being cut by the edge of the screen */
+.cta-band-hold{max-width:1180px;margin:18px auto 0;padding-block:0 34px}
+@media (max-width:1215px){.cta-band-hold{padding-inline:18px}}
+.cta-band-hold .cta-band p{font-size:16.5px;font-weight:600;margin:6px 0 0}

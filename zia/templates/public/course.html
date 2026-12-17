@@ -23,7 +23,7 @@
 {% for b, s in c.facts %}<div class="cf"><b>{{ b }}</b><span>{{ s }}</span></div>{% endfor %}
 </div></div></section>{% endif %}
 
-{% if c.body %}<section class="sec white"><div class="wrap">
+{% if c.body %}<section class="sec white cbody"><div class="wrap">
 {% for p in c.body %}<p class="big">{{ para(p) }}</p>{% endfor %}
 </div></section>{% endif %}
 
@@ -47,5 +47,5 @@
 <div class="faq">{% for qq, aa in c.faq %}<details{% if loop.index <= 2 %} open{% endif %}><summary>{{ qq }}</summary><p>{{ aa }}</p></details>{% endfor %}</div>
 </div></section>{% endif %}
 
-<div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Free placement test') }}</a></div>
+<div class="cta-band-hold"><div class="cta-band"><div><h2>{{ _('Ready to find your level?') }}</h2><p>{{ _('Registering and the placement test are free.') }}</p></div><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ _('Free placement test') }}</a></div></div>
 {% endblock %}
