@@ -23,3 +23,15 @@ All five are under the Pexels License (free to use, no attribution required, mod
 | cover-pronunciation.jpg / .webp | pronunciation-mistakes | https://www.pexels.com/photo/a-woman-wearing-headphones-8412316/ | (see page) |
 | cover-vocab.jpg / .webp | remember-vocabulary | https://www.pexels.com/photo/close-up-shot-of-a-person-writing-on-a-notebook-on-a-wooden-desk-4841704/ | (see page) |
 | cover-work.jpg / .webp | english-at-work | https://www.pexels.com/photo/photograph-of-a-woman-with-curly-hair-working-on-her-laptop-6925373/ | (see page) |
+
+## Article covers, third set (added 17 Dec 2026)
+
+The four course articles that had no cover. Same treatment: cropped from the Pexels original to 1400x700,
+JPEG (progressive) plus WebP. All under the Pexels License (free to use, no attribution required, modification allowed).
+
+| File | Article | Pexels source page |
+| --- | --- | --- |
+| cover-class.jpg / .webp | english-course-mansoura | https://www.pexels.com/photo/focused-diverse-students-studying-at-table-6237964/ |
+| cover-online.jpg / .webp | english-course-online-egypt | https://www.pexels.com/photo/a-woman-with-a-hijab-working-on-her-laptop-9218635/ |
+| cover-kidslevel.jpg / .webp | english-course-kids-first-level | https://www.pexels.com/photo/girl-in-yellow-long-sleeve-dress-learning-to-count-with-her-teacher-8613088/ |
+| cover-prices.jpg / .webp | english-course-prices | https://www.pexels.com/photo/pensive-woman-taking-notes-at-table-with-laptop-and-cup-of-coffee-7034439/ |

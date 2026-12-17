@@ -44,6 +44,10 @@ COVER = {
     "english-at-work": "work",
     "start-english-from-zero": "adult",
     "ielts-band-scores": "ielts",
+    "english-course-mansoura": "class",
+    "english-course-online-egypt": "online",
+    "english-course-kids-first-level": "kidslevel",
+    "english-course-prices": "prices",
 }
 
 CATEGORY = {
