@@ -348,8 +348,12 @@ section[id]{scroll-margin-top:84px}
 .art>.back{display:block}
 .art>.achip{margin-top:4px}
 .ameta{color:#6b5560;font-size:13px;font-weight:700;margin:4px 0 8px}
-.achip{display:inline-block;color:#fff;font-weight:800;font-size:12px;border-radius:99px;padding:4px 12px;text-decoration:none;margin-bottom:10px}
-.achip:hover{color:#fff;filter:brightness(1.08)}
+/* one chip for every article category: the label says which kind it is, the colour is always the brand, so a card
+   reads as one piece whatever it is about */
+.achip{display:inline-block;color:#fff;font-weight:800;font-size:12px;line-height:1.5;border-radius:99px;padding:4px 12px;
+  text-decoration:none;margin-bottom:10px;background:linear-gradient(120deg,#8a5a00,#966200);
+  box-shadow:0 2px 6px rgba(138,90,0,.25)}
+.achip:hover,.achip:focus-visible{color:#fff;background:linear-gradient(120deg,#7d5200,#8a5a00);filter:none}
 .art h2.ash{font-size:clamp(20px,2.2vw,26px);color:var(--p2);margin:26px 0 6px}
 .relbox{margin-top:34px;border-top:1px solid var(--line);padding-top:20px}
 .relbox h2{font-size:20px;margin:0 0 14px;color:var(--p2)}
