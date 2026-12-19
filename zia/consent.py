@@ -4,15 +4,24 @@ The text itself lives in the terms page (templates/public/terms.html), and this 
 the record. A new version is a new date here; an old agreement keeps pointing at the version it was made on.
 """
 
-TERMS_VERSION = "1.1"
+TERMS_VERSION = "1.2"
 TERMS_DATE = "19 ديسمبر 2026"
 
 
-def record(db, user_id, ip="", ua=""):
-    """Write the agreement of one account to the current version of the terms."""
+def record(db, user_id, ip="", ua="", text=""):
+    """Write the agreement of one account to the current version of the terms, with the words he ticked."""
     from .db import ex
-    ex("INSERT INTO consents(user_id,version,ip,ua) VALUES(?,?,?,?)",
-       (user_id, TERMS_VERSION, (ip or "")[:60], (ua or "")[:200]), db=db)
+    ex("INSERT INTO consents(user_id,version,text,ip,ua) VALUES(?,?,?,?,?)",
+       (user_id, TERMS_VERSION, (text or "")[:2000], (ip or "")[:60], (ua or "")[:200]), db=db)
+
+
+def label(lang="ar"):
+    """The sentence a visitor ticks, as it reads in his language: the line and the two under it."""
+    from .i18n import tr
+    return " ".join(tr(lang, k) for k in (
+        "I agree to", "the terms and conditions of ZIA Academy",
+        "ZIA Academy's team may contact me by phone and send me messages on WhatsApp.",
+        'You can send the word "stop" at any time when you do not want to receive any WhatsApp messages.'))
 
 
 def rows(db, limit=300):

@@ -1373,7 +1373,8 @@ def register(app):
             ex("INSERT INTO students(user_id,course_type,mode,format,hear_about) VALUES(?,?,?,?,?)",
                (uid, ct, mode, "private" if f.get("format") == "private" else "group", clean(f.get("hear_about"), 120)))
             from . import consent as CNS
-            CNS.record(get_db(), uid, request.remote_addr or "", request.headers.get("User-Agent", ""))
+            CNS.record(get_db(), uid, request.remote_addr or "", request.headers.get("User-Agent", ""),
+                       text=CNS.label(g.lang))
             S.notify_staff(get_db(), "registered", "New client registered: %s (%s, %s).", args=(name, phone, email),
                            link="/admin/students/%d" % uid, dedupe="reg-u%d" % uid, admins_first=True)
             audit(uid, "registered")

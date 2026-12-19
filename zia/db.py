@@ -5,7 +5,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 72
+SCHEMA_VERSION = 73
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -354,6 +354,8 @@ def init_schema(db):
         _migrate_71(db)
     if ver < 72:
         _migrate_72(db)
+    if ver < 73:
+        _migrate_73(db)
     if ver < 69:
         _migrate_69(db)
     if ver < 67:
@@ -1176,6 +1178,18 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_73(db):
+    """Schema 73: the agreement keeps the words it was made on, not only the version number.
+
+    The version still names the text (and the terms page carries it), but a log that says only "1.2" cannot show
+    what a person actually ticked. The label he agreed to is written beside it, in the language he registered in.
+    """
+    cols = [r[1] for r in db.execute("PRAGMA table_info(consents)")]
+    if "text" not in cols:
+        db.execute("ALTER TABLE consents ADD COLUMN text TEXT DEFAULT ''")
     db.commit()
 
 

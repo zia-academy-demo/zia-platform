@@ -1056,4 +1056,5 @@ details.acc-num>summary b{font-size:17px}}
 .consent input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--p);cursor:pointer}
 .consent a{color:var(--p);font-weight:700;text-decoration:underline}
 .consent span{color:var(--tx)}
+.consent-line{display:block;margin-top:6px;font-size:.95em}
 .btn[disabled]{opacity:.5;cursor:not-allowed;box-shadow:none}
