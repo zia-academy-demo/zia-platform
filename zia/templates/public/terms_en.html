@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+{% block body %}{{ self.guest() }}{% endblock %}
+{% block guest %}
+<style>
+.tp{max-width:900px;margin:0 auto}
+.tp h1{font-family:Cairo;font-weight:800;font-size:clamp(26px,3.4vw,36px);color:var(--p2);margin:0 0 6px}
+.tp .lead2{margin:0 0 18px;color:var(--mu)}
+.tp p,.tp li{font-size:15.5px;line-height:1.95;color:var(--tx)}
+.tp ul{padding-inline-start:20px;margin:6px 0}
+.tp .jump{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.tp .jump a{display:inline-block;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid #e7dbe1;color:var(--p2);font-size:14.5px;font-weight:600;text-decoration:none}
+.tp .jump a:hover{border-color:var(--p2)}
+.tp .ver{border:1px solid #ece2e7;border-radius:20px;padding:24px 26px;margin:0 0 24px;background:#fff;box-shadow:0 8px 20px #7e13370d}
+.tp .ver > h2{display:flex;align-items:center;gap:10px;font-family:Cairo;font-weight:800;font-size:23px;color:var(--p2);margin:0 0 4px}
+.tp .vtag{font-size:13px;font-weight:700;background:var(--gold);color:#3b2a00;border-radius:999px;padding:4px 12px}
+.tp .vsub{margin:0 0 6px;color:var(--mu);font-size:15px}
+.tp .ver h3{font-family:Cairo;font-weight:700;font-size:17px;color:var(--p2);margin:20px 0 4px;padding-top:14px;border-top:1px solid #f2e9ee}
+.tp .ver h3:first-of-type{border-top:0;padding-top:4px}
+.tp .ver li{margin:2px 0}
+.tp .ver,.tp .privacy{scroll-margin-top:90px}
+.tp .ph{background:#fff6d6;border-bottom:1px dashed #c9a227;padding:0 4px;border-radius:4px;font-weight:600}
+.tp .privacy h2{font-family:Cairo;font-weight:800;font-size:22px;color:var(--p2);margin:30px 0 8px}
+.tp .privacy h3{font-size:16.5px;color:var(--p2);margin:18px 0 4px}
+.tp .upd{margin-top:30px;font-size:13.5px;color:var(--mu)}
+@media(max-width:520px){.tp .ver{padding:18px 16px;border-radius:16px}.tp .ver > h2{font-size:20px;flex-wrap:wrap}.tp p,.tp li{font-size:15px}}
+</style>
+<section class="sec"><div class="wrap"><div class="tp">
+<h1>Terms and conditions</h1>
+<p class="lead2">Last updated: 19 December 2026 · Text version <span class="en">{{ terms_version }}</span></p>
+
+<div class="ver" id="terms">
+<h2>Terms and conditions <span class="vtag">version <span class="en">{{ terms_version }}</span></span></h2>
+<p class="vsub">These are the terms you agree to when you create an account on the site. Without your agreement to this text, the account is not created.</p>
+
+<h3>Who we are</h3>
+<p>ZIA Academy, an English language academy in Mansoura and online. Address: 1 Al-Mostasharin St., behind McDonald's, Al-Zafaran, University District, Mansoura, Dakahlia. WhatsApp: <a href="tel:+201558082392" dir="ltr">01558082392</a>.</p>
+
+<h3>The data we take from you</h3>
+<ul>
+<li>Your name, mobile number, email, and your account password.</li>
+<li>The course you are interested in, how you want to study (online or at the academy, group or private), and how you heard about us.</li>
+<li>Your placement test answers and result, and anything recorded on your account: attendance, assessments, and payments.</li>
+<li>Like any website, the server records basic technical data about the visit, and a cookie that is needed for signing in to work.</li>
+</ul>
+
+<h3>What we use the data for</h3>
+<ul>
+<li>To talk to you by phone and on WhatsApp about your registration, your placement test, lecture times and follow-up.</li>
+<li>To send you ZIA offers on WhatsApp.</li>
+<li>To run your account, your level and your payments.</li>
+</ul>
+
+<h3>Offers and WhatsApp — the choice is yours</h3>
+<p>When you tick the agreement box, you agree that ZIA Academy may call you by phone and send you messages on WhatsApp. You can write "stop" at any time if you do not want the offers or the WhatsApp messages — write it to the same WhatsApp number and we stop them straight away, without it affecting your account or your lectures. You can also ask us by phone to stop them.</p>
+
+<h3>We do not sell your data</h3>
+<p>We do not sell your data and we do not share it with anyone for marketing. Only the academy team sees it, and only as far as their work needs: the administration that creates the account and follows payments, and the teacher responsible for your group, who sees your attendance and assessments.</p>
+
+<h3>Your rights over your data</h3>
+<p>At any time you can find out what data we hold about you and get a copy of it, correct anything wrong, and delete your account and your personal data — noting that we keep payment records for the period the law requires.</p>
+
+<h3>Who to write to</h3>
+<p>Message us on WhatsApp <a href="tel:+201558082392" dir="ltr">01558082392</a>, or from the "Contact us" page on the site, and we reply as soon as we can.</p>
+
+<h3>Your agreement is recorded</h3>
+<p>When you tick the agreement box, we record on your account that you agreed, the date of the agreement, and the version of the text you agreed to. If you want to know what we have recorded, ask us.</p>
+
+<h3>Changes to this text</h3>
+<p>If we change anything in the text, we publish a new version with its date, and your earlier agreement stays recorded against its own version.</p>
+</div>
+
+<p>Below this text are the enrollment terms (group and private) and the privacy policy. If anything is unclear, message us on WhatsApp and we will explain it.</p>
+
+<div class="jump">
+<a href="#group">Group terms</a>
+<a href="#private">Private terms</a>
+<a href="#privacy">Privacy policy</a>
+</div>
+
+<div class="ver" id="group">
+<h2>Enrollment terms <span class="vtag">group</span></h2>
+<p class="vsub">These terms apply if you enrolled in a group, offline at the academy or online.</p>
+
+<h3>Lectures and absence</h3>
+<ul>
+<li>A level is 5 weeks, 10 lectures, two days a week, and a lecture lasts two hours.</li>
+<li>The last lecture of the level is the final exam.</li>
+<li>If you are absent or late for any reason, the lecture counts and is deducted from the number of lectures, with no replacement for it.</li>
+<li>If you want to make up a lecture you missed, it is booked for an extra fee, so that you do not repeat the level.</li>
+<li>To sit the final exam you must have attended at least 9 lectures.</li>
+<li>If you do not sit the exam at its time, you cannot move up to the next level; it is postponed to the following course and the level is counted as taken. The exception is booking an extra exam for an extra fee.</li>
+</ul>
+
+<h3>Postponement</h3>
+<ul>
+<li>Postponement is at least one full week before the start of study for a new student.</li>
+<li>A student already in a level cannot postpone after the sixth lecture, and must tell us six lectures before the end of the batch that they want to postpone.</li>
+<li>There is no postponement after study has started, even if you are absent or do not attend at all, and the level is counted against you.</li>
+</ul>
+
+<h3>Refunds</h3>
+<ul>
+<li>There is no refund of fees if the level is cancelled or the student is dismissed for breaking the rules.</li>
+<li>There is no refund if study is postponed or cancelled for reasons beyond control, such as a natural or man-made disaster (earthquake, curfew, regulatory measures...).</li>
+<li>There is no refund of fees, or any part of them, if the payment was part of an offer.</li>
+</ul>
+
+<h3>Payment</h3>
+<ul>
+<li>The cost of the level is paid in full before the first lecture, and you cannot attend if you have paid only part of the level's price.</li>
+<li>In the 3-level offer: you pay at least half before the first lecture of the first level, the rest before the first lecture of the second level, and after that you attend the third level with no extra fees.</li>
+<li>If you paid part of it as a booking deposit, you must pay the rest within 7 days, otherwise the booking is removed and the deposit is not refunded.</li>
+</ul>
+
+<h3>Number of students in a group</h3>
+<ul>
+<li>A maximum of 12 students in an offline group, and 8 students online.</li>
+<li>If a class does not reach 50% of its bookings, the level is postponed once at most, and we tell everyone who booked before the start of study.</li>
+</ul>
+
+<h3>General rules</h3>
+<ul>
+<li>The administration chooses the teacher for each level according to the student's interest, and a student has no right to ask for a particular teacher.</li>
+<li>In discounted offers you cannot cancel or postpone, and you cannot pass the level on to anyone else.</li>
+<li>Breaking the general rules or the rules of general conduct stops the student from continuing the level, and they are dismissed with no refund of anything due.</li>
+</ul>
+</div>
+
+<div class="ver" id="private">
+<h2>Enrollment terms <span class="vtag">private</span></h2>
+<p class="vsub">These terms apply to a private level, alone or with your friends.</p>
+
+<h3>Lectures and absence</h3>
+<ul>
+<li>A level is 5 weeks, 10 lectures, and a lecture lasts an hour and a half.</li>
+<li>Times and days are arranged with you from the start.</li>
+<li>If you are absent or late for any reason, there is no replacement for the lecture.</li>
+</ul>
+
+<h3>Postponement</h3>
+<ul>
+<li>Postponement is at least one full week before the level starts.</li>
+<li>There is no postponement after the level has started, and if you are absent the lecture counts.</li>
+<li>If something urgent comes up, you must tell us at least 24 hours before.</li>
+</ul>
+
+<h3>Refunds</h3>
+<ul>
+<li>There is no refund of fees, or of what remains of them, if the payment was part of an offer (private).</li>
+<li>If you ask for a refund for reasons beyond control after the level has started, we count the hours taken and deduct them from the total.</li>
+</ul>
+
+<h3>Payment</h3>
+<ul>
+<li>You pay at least half at the time of booking, and the rest at the start of the first lecture.</li>
+</ul>
+
+<h3>Number of students in a group</h3>
+<ul>
+<li>A maximum of 3 students in the class, and they are friends at the same level.</li>
+</ul>
+
+<h3>General rules</h3>
+<ul>
+<li>The administration chooses the teacher for each level according to the student's interest, and a student has no right to ask for a particular teacher.</li>
+<li>Breaking the general rules or the rules of general conduct stops the student from continuing the level, and they are dismissed with no refund of anything due.</li>
+</ul>
+</div>
+
+<div class="privacy" id="privacy">
+<h2>Privacy policy</h2>
+
+<h3>Who we are</h3>
+<p>This page belongs to the ZIA Academy for teaching English in Mansoura and online. The official name of the entity: ZIA Academy.</p>
+<p>Address: 1 Al-Mostasharin St., behind McDonald's, Al-Zafaran, University District, Mansoura, Dakahlia<br>
+Mobile and WhatsApp: <a href="tel:+201558082392" dir="ltr">+20 15 58082392</a><br>
+Email: <span class="ph">[official academy email]</span></p>
+
+<h3>The data we collect on the site</h3>
+<p>When you register on the site, we ask you for:</p>
+<ul>
+<li>Your full name.</li>
+<li>Your mobile number (required, because we contact you on it).</li>
+<li>Your email (optional).</li>
+<li>The course you are interested in, and how you want to study (online or at the academy, group or private).</li>
+<li>A password for your account on the site.</li>
+</ul>
+<p>After that, your placement test answers, the result and the suggested level, and anything followed up on your account (attendance, assessments, payments) are recorded with us on the same account.</p>
+<p>Like any website, the server records basic technical data at the time of the visit (such as the browser type and the pages opened), and we use a cookie that is needed for signing in to work. We do not use advertising or advertising tracking tools.</p>
+
+<h3>What we use the data for</h3>
+<ul>
+<li>To contact you about registration, the placement test and lecture times.</li>
+<li>To set your level and suggest the right group for you.</li>
+<li>To run your account: attendance, assessments, payments, and the certificate.</li>
+<li>To answer your questions and follow up with you.</li>
+</ul>
+<p>We do not sell your data and we do not share it with any party for marketing.</p>
+
+<h3>Who sees your data</h3>
+<p>Only the academy team, and only as far as their work needs: the administration that creates your account and follows payments, and the teacher responsible for your group, who sees your attendance and assessments. The data is kept on the hosting server the site runs on, and we keep it as long as your account exists, and after that for the period the law requires for financial records: <span class="ph">[record retention period — to be set]</span>.</p>
+
+<h3>Your rights</h3>
+<p>At any time you can ask:</p>
+<ul>
+<li>To know what data we hold about you, and to get a copy of it.</li>
+<li>To correct anything wrong (such as an old mobile number).</li>
+<li>To delete your account and your personal data, noting that we keep payment records for the period the law requires.</li>
+</ul>
+<p>Send the request to: <span class="ph">[privacy requests channel: email or WhatsApp number]</span>, and we reply within at most <span class="ph">[number of days]</span>.</p>
+
+<h3>Changes to this page</h3>
+<p>If we change anything on this page, we update the last-updated date at the top, and if the change affects your data we tell you about it.</p>
+</div>
+
+<p class="upd">If anything on this page is unclear, message us on the same WhatsApp number and we will explain it.</p>
+</div></div></section>
+{% endblock %}

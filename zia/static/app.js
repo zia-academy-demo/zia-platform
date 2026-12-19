@@ -904,3 +904,13 @@ document.addEventListener('keydown', function (e) {
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:0.18});
   cards.forEach(function(c){ io.observe(c); });
 })();
+
+/* the terms box on the register page: the button stays shut until the box is ticked, and the server refuses the
+   registration anyway if it arrives without the box */
+(function () {
+  var b = document.getElementById('reg-submit'), c = document.querySelector('.consent input[name="terms"]');
+  if (!b || !c) return;
+  function upd() { b.disabled = !c.checked; }
+  c.addEventListener('change', upd);
+  upd();
+})();

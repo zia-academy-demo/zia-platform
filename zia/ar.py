@@ -1,6 +1,16 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
+, and that ZIA Academy may call me and send me messages on WhatsApp, and I can write "stop" at any time if I do not want the offers or WhatsApp messages. ||| ، وإن ZIA Academy تكلمني تليفون وتبعتلي رسائل على الواتساب، وتقدر تكتب «توقف» في أي وقت لو مش عايز العروض أو رسائل الواتساب.
+I agree to ||| موافق على
+the terms and conditions of ZIA Academy ||| شروط وأحكام ZIA Academy
+Tick the box to agree to the terms and conditions first. ||| لازم توافق على الشروط والأحكام الأول.
+Consent log ||| سجل الموافقات
+Everyone who agreed to the terms at registration: the date, the version of the text, and the number he registered with. ||| كل اللي وافقوا على الشروط وقت التسجيل: التاريخ، ونسخة النص، والرقم اللي سجل بيه.
+Agreements ||| عدد الموافقات
+Current version ||| النسخة الحالية
+No agreements yet. ||| مفيش موافقات لسه.
+Version ||| النسخة
 The reason for the discount ||| سبب الخصم
 Scholarship, a brother, a special case ||| منحة، أخوه، حالة خاصة
 Write the reason for the discount. ||| اكتب سبب الخصم.
@@ -167,6 +177,7 @@ Exams ||| الامتحانات
 Skills ||| المهارات
 ZIA Academy on Facebook ||| ZIA Academy على فيسبوك
 ZIA Academy on Instagram ||| ZIA Academy على إنستجرام
+ZIA Academy on TikTok ||| ZIA Academy على تيك توك
 ZIA Academy on Google: location and reviews ||| ZIA Academy على جوجل: الموقع والتقييمات
 A 10 to 15 minute Zoom chat confirms your level. ||| مكالمة زوم من 10 لـ 15 دقيقة مع مدرس بتأكد مستواك.
 A group meets exactly %d days a week. ||| المجموعة بتتقابل %d أيام بالظبط في الأسبوع.

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Consent log') }}</h1><div class="muted">{{ _('Everyone who agreed to the terms at registration: the date, the version of the text, and the number he registered with.') }}</div></div></div>
+<div class="stats"><div class="stat"><span>{{ _('Agreements') }}</span><b>{{ total|arn }}</b></div><div class="stat"><span>{{ _('Current version') }}</span><b class="en">{{ version }}</b></div></div>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('When') }}</th><th>{{ _('Who') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Role') }}</th><th>{{ _('Version') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td class="en small">{{ r.accepted_at|dt }}</td><td>{{ r.uname or '—' }}</td><td class="en">{{ r.uphone or '—' }}</td><td class="small">{{ roles.get(r.urole, r.urole or '—') }}</td><td class="en small">{{ r.version }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">{{ _('No agreements yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}
