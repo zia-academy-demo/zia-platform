@@ -3,17 +3,17 @@
 <div class="page-h"><h1>{{ _('Students') }}</h1><button class="btn primary" data-open="news">＋ {{ _('Add student') }}</button></div>
 <div class="filters">
 <a class="btn {{ 'primary' if not f.status and not lstate }}" href="{{ url_for('admin_students', **keep) }}">{{ _('All') }} · {{ counts.all }}</a>
-{% for k,en,ar_ in statuses %}<a class="btn {{ 'primary' if f.status==k }}" href="{{ url_for('admin_students', **dict(keep, status=k, last=lstate)) }}">{{ ar_ if lang=='ar' else en }} · {{ counts[k] }}</a>{% endfor %}
-<a class="btn {{ 'primary' if lstate=='last' }}" href="{{ url_for('admin_students', **dict(keep, status=f.status, last='last')) }}">{{ _('Last level of the package') }} · {{ lvl_counts.last }}</a>
-<a class="btn {{ 'primary' if lstate=='done' }}" href="{{ url_for('admin_students', **dict(keep, status=f.status, last='done')) }}">{{ _('Package finished') }} · {{ lvl_counts.done }}</a>
+{% for k,en,ar_ in statuses %}<a class="btn {{ 'primary' if f.status==k }}" href="{{ url_for('admin_students', **dict(keep, status=k)) }}">{{ ar_ if lang=='ar' else en }} · {{ counts[k] }}</a>{% endfor %}
+<a class="btn {{ 'primary' if lstate=='last' }}" href="{{ url_for('admin_students', **dict(keep, status='last:last')) }}">{{ _('Last level of the package') }} · {{ lvl_counts.last }}</a>
+<a class="btn {{ 'primary' if lstate=='done' }}" href="{{ url_for('admin_students', **dict(keep, status='last:done')) }}">{{ _('Package finished') }} · {{ lvl_counts.done }}</a>
 </div>
-<form class="filters" method="get">{% if f.status %}<input type="hidden" name="status" value="{{ f.status }}">{% endif %}{% if lstate %}<input type="hidden" name="last" value="{{ lstate }}">{% endif %}<input name="q" value="{{ f.q }}" placeholder="{{ _('Search name, phone, email') }}">
+<form class="filters" method="get"><input name="q" value="{{ f.q }}" placeholder="{{ _('Search name, phone, email') }}">
 <select name="level" data-autosubmit><option value="">{{ _('All levels') }}</option>{% for l in levels %}<option value="{{ l.number }}" {{ 'selected' if f.level==l.number|string }}>{{ lvl(l) }}</option>{% endfor %}</select>
 <select name="ct" data-autosubmit><option value="">{{ _('All course types') }}</option>{% for k,en,ar in course_types %}<option value="{{ k }}" {{ 'selected' if f.ct==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select>
 <select name="mode" data-autosubmit><option value="">{{ _('Online and offline') }}</option><option value="online" {{ 'selected' if f.mode=='online' }}>{{ _('Online') }}</option><option value="offline" {{ 'selected' if f.mode=='offline' }}>{{ _('Offline') }}</option></select>
 <select name="stage" data-autosubmit><option value="">{{ _('All stages') }}</option>{% for s_,l_ in [('registered','Registered'),('tested','Tested'),('interviewed','Instructor chat done'),('placed','In a group')] %}<option value="{{ s_ }}" {{ 'selected' if f.stage==s_ }}>{{ _(l_) }}</option>{% endfor %}</select>
 <input name="course" value="{{ f.course }}" placeholder="{{ _('Course name') }}">
-<select name="status" data-autosubmit><option value="">{{ _('All statuses') }}</option>{% for k,en,ar in C.STATUSES %}<option value="{{ k }}" {{ 'selected' if f.status==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select>
+<select name="status" data-autosubmit><option value="">{{ _('All statuses') }}</option>{% for k,en,ar in C.STATUSES %}<option value="{{ k }}" {{ 'selected' if f.status==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}<option value="last:last" {{ 'selected' if lstate=='last' }}>{{ _('Last level of the package') }}</option><option value="last:done" {{ 'selected' if lstate=='done' }}>{{ _('Package finished') }}</option></select>
 {% if years|length > 1 %}<select name="year" data-autosubmit>{% for y in years %}<option value="{{ y.id }}" {{ 'selected' if year and y.id==year.id }}>{{ y.name }}</option>{% endfor %}</select>{% endif %}<noscript><button class="btn">{{ _('Search') }}</button></noscript>
 <a class="btn" href="{{ url_for('export_csv', what='students') }}">CSV</a></form>
 <div class="card"><div class="tablewrap" data-hscroll><table class="grid-table"><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Course type') }}</th><th>{{ _('Online') }} / {{ _('Offline') }}</th><th>{{ _('Status') }}</th><th>{{ _('Level') }}</th><th>{{ _('How they found us') }}</th><th>{{ _('Joined on') }}</th><th>{{ _('Last payment on') }}</th><th>{{ _('Paid so far') }}</th><th>{{ _('Still to pay') }}</th></tr></thead><tbody>

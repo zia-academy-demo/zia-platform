@@ -2266,7 +2266,12 @@ def register(app):
     def admin_students():
         a = request.args
         lstate = a.get("last", "")
-        f = dict(q=a.get("q", ""), level=a.get("level", ""), status=a.get("status", ""), ct=a.get("ct", ""), mode=a.get("mode", ""),
+        status = a.get("status", "")
+        # the two level choices sit in the same list as the six statuses: one control, one value, so what the screen
+        # shows and what the table holds can never disagree
+        if status in ("last:last", "last:done"):
+            lstate, status = status.split(":", 1)[1], ""
+        f = dict(q=a.get("q", ""), level=a.get("level", ""), status=status, ct=a.get("ct", ""), mode=a.get("mode", ""),
                  stage=a.get("stage", ""), course=a.get("course", ""))
         # The chips and the table have to describe the same set: the rows are read once with every filter except the
         # two chip choices, then the chips are counted from those very rows and the table is that same list narrowed
