@@ -7,6 +7,8 @@
 <div class="row gap">{% if u.phone %}<a class="btn" target="_blank" rel="noopener" href="{{ wa_link(u.phone, '') }}">WhatsApp</a>{% endif %}
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" data-confirm="{{ _('Reset password?') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="reset"><button class="btn">{{ _('Reset password') }}</button></form></div></div>
 
+{# the terms he agreed to at registration: the record behind the box on the register page #}
+<div class="small" style="margin:-4px 0 10px">{% if consent %}<span class="badge b-active">{{ _('Agreed to the terms and conditions') }}</span> <span class="en">{{ consent.accepted_at|d }}</span> <span class="muted">· {{ _('Version') }} <span class="en">{{ consent.version }}</span></span>{% else %}<span class="badge b-pending">{{ _('No agreement recorded') }}</span>{% endif %}</div>
 <div class="stats mini">
 <div class="stat"><span>{{ _('Registered on') }}</span><b class="en" style="font-size:17px">{{ (u.created_at or '')|d }}</b></div>
 <div class="stat"><span>{{ _('How did you hear about us?') }}</span><b style="font-size:17px">{{ u.hear_about or '—' }}</b></div>

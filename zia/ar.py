@@ -6,6 +6,10 @@ I agree to ||| موافق على
 the terms and conditions of ZIA Academy ||| شروط وأحكام ZIA Academy
 Tick the box to agree to the terms and conditions first. ||| لازم توافق على الشروط والأحكام الأول.
 Consent log ||| سجل الموافقات
+Agreed to the terms and conditions ||| وافق على الشروط والأحكام
+No agreement recorded ||| مفيش موافقة مسجلة
+You agreed to the terms and conditions ||| انت وافقت على الشروط والأحكام
+Read the terms and conditions ||| اقرأ الشروط والأحكام
 Everyone who agreed to the terms at registration: the date, the version of the text, and the number he registered with. ||| كل اللي وافقوا على الشروط وقت التسجيل: التاريخ، ونسخة النص، والرقم اللي سجل بيه.
 Agreements ||| عدد الموافقات
 Current version ||| النسخة الحالية

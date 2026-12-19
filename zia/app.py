@@ -2332,6 +2332,7 @@ def register(app):
                  LEFT JOIN levels l ON l.id=s.level_id WHERE u.id=?""", (sid,), one=True)
         if not u:
             abort(404)
+        consent_row = q("SELECT * FROM consents WHERE user_id=? ORDER BY id DESC LIMIT 1", (sid,), one=True)
         enr = []
         enr_rows = q("""SELECT e.*, l.number lnum, l.price, l.name_en lname, g.name gname, g.start_date gstart
                         FROM enrollments e JOIN levels l ON l.id=e.level_id LEFT JOIN groups g ON g.id=e.group_id
@@ -2466,7 +2467,7 @@ def register(app):
                         WHERE student_id=? AND status='approved'""", (sid,), one=True)["s"]
         money_back = q("""SELECT COALESCE(SUM(amount),0) s FROM refunds
                           WHERE student_id=? AND kind='cash' AND status='confirmed'""", (sid,), one=True)["s"]
-        return render_template("admin/student.html", u=u, enr=enr, accounts=enr, enr_levels=enr_levels,
+        return render_template("admin/student.html", consent=consent_row, u=u, enr=enr, accounts=enr, enr_levels=enr_levels,
                                acct_tot=acct_tot, lvl_price=prefill_price, book_form=book_form,
                                refunds=refs_rows,
                                money_in=money_in, money_back=money_back, today=S.today().isoformat(), att=att, per=per, open_groups=open_groups, levels=active_levels(),
@@ -5087,13 +5088,15 @@ def register(app):
             _m = S.enrollment_money(get_db(), e["id"])
             _open = [i for i in S.installments_for(get_db(), e["id"]) if i["state"] in ("late", "due")]
             money_ = dict(_m, next_due=(_open[0]["due_date"] if _open else ""))
+        consent_row = q("SELECT * FROM consents WHERE user_id=? ORDER BY id DESC LIMIT 1", (g.user["id"],), one=True)
         return render_template("student/course.html", e=e, st=st, att=att, nxt=nxt, live=live, exam=exam, new_mat=new_mat, sess=sess, certs=certs, my_rating=my_rating,
                                makeups=S.student_makeups(get_db(), g.user["id"]) if e else [],
                                money=money_,
                                left=max(0, (e["lectures"] if e else 0) - ((att or {}).get("present") or 0)),
                                pay=S.payment_state(get_db(), e["id"]) if e else None,
                                attempt=S.placement_attempt_for(get_db(), g.user["id"]), result=_sh if e and e["group_id"] else None,
-                               held=S.held_count(get_db(), e["group_id"]) if e and e["group_id"] else 0)
+                               held=S.held_count(get_db(), e["group_id"]) if e and e["group_id"] else 0,
+                               consent=consent_row)
 
     @app.route("/student/exam/<int:sid>", methods=["GET", "POST"])
     @need("student")
