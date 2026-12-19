@@ -1,9 +1,9 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
-I agree to the ||| موافق على
-terms and conditions ||| الشروط والأحكام
-: ZIA may call me and send me offers on WhatsApp, and I can write "stop" at any time to stop the offers. ||| وإن ZIA تكلمني تليفون وتبعتلي العروض على الواتساب، ولو مش عايز العروض أكتب «وقف» وقت ما أحب.
+, and that ZIA Academy may call me and send me messages on WhatsApp, and I can write "stop" at any time if I do not want the offers or WhatsApp messages. ||| ، وإن ZIA Academy تكلمني تليفون وتبعتلي رسائل على الواتساب، وتقدر تكتب «توقف» في أي وقت لو مش عايز العروض أو رسائل الواتساب.
+I agree to ||| موافق على
+the terms and conditions of ZIA Academy ||| شروط وأحكام ZIA Academy
 Tick the box to agree to the terms and conditions first. ||| لازم توافق على الشروط والأحكام الأول.
 Consent log ||| سجل الموافقات
 Everyone who agreed to the terms at registration: the date, the version of the text, and the number he registered with. ||| كل اللي وافقوا على الشروط وقت التسجيل: التاريخ، ونسخة النص، والرقم اللي سجل بيه.

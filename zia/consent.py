@@ -4,7 +4,7 @@ The text itself lives in the terms page (templates/public/terms.html), and this 
 the record. A new version is a new date here; an old agreement keeps pointing at the version it was made on.
 """
 
-TERMS_VERSION = "1.0"
+TERMS_VERSION = "1.1"
 TERMS_DATE = "19 ديسمبر 2026"
 
 

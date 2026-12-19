@@ -133,11 +133,9 @@ PAGES = {
         "ar": ("الشروط والأحكام | ZIA Academy",
                "شروط الاشتراك في محاضرات ZIA Academy: المجموعات والمحاضرات الخاصة، المواعيد، "
                "الغياب والتعويض، والدفع."),
-        # The page itself is the Arabic contract, so the English slot carries the same Arabic text:
-        # a title has to say what the page actually shows.
-        "en": ("الشروط والأحكام | ZIA Academy",
-               "شروط الاشتراك في محاضرات ZIA Academy: المجموعات والمحاضرات الخاصة، المواعيد، "
-               "الغياب والتعويض، والدفع."),
+        "en": ("Terms and conditions | ZIA Academy",
+               "The terms of enrolling in ZIA Academy lectures: groups and private lectures, times, "
+               "absence and replacement, and payment."),
     },
     "why_page": {
         "ar": ("ليه ZIA — طريقتنا في تعليم الإنجليزي | ZIA Academy",

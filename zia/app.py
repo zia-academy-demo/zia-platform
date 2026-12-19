@@ -911,7 +911,8 @@ def register(app):
         """The terms a visitor agrees to at registration, and the enrollment terms and privacy policy under them."""
         from . import consent as CNS
         g.page_meta = seo.meta("terms", g.get("lang", "ar"))
-        return render_template("public/terms.html", terms_version=CNS.TERMS_VERSION)
+        tpl = "public/terms_en.html" if g.get("lang", "ar") == "en" else "public/terms.html"
+        return render_template(tpl, terms_version=CNS.TERMS_VERSION)
 
     @app.route("/admin/consents")
     @need("owner")
