@@ -1381,13 +1381,42 @@ def send_message(db, user_id, kind, body, dedupe=None, args=(), link="", wa=True
         return None
     if dedupe and q("SELECT 1 FROM messages WHERE student_id=? AND dedupe=?", (user_id, dedupe), one=True, db=db):
         return None
-    body = tr(u["lang"], body)
+    key = body
+    targs = json.dumps([str(a) for a in args], ensure_ascii=False) if args else ""
+    body = tr(u["lang"], key)
     if args:
         body = body % tuple(args)
     wa_status = deliver_whatsapp(db, u, body, link) if wa else ""
     via = "both" if (wa and inapp) else ("whatsapp" if wa else "platform")
-    return ex("INSERT INTO messages(student_id,channel,kind,body,link,dedupe,status,wa_status,via) VALUES(?,?,?,?,?,?,?,?,?)",
-              (user_id, "inapp", kind, body, link, dedupe, "unread", wa_status, via), db=db)
+    return ex("INSERT INTO messages(student_id,channel,kind,body,tkey,targs,link,dedupe,status,wa_status,via)"
+              " VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+              (user_id, "inapp", kind, body, key, targs, link, dedupe, "unread", wa_status, via), db=db)
+
+
+def msg_text(row, lang=None):
+    """One notification as the reader reads it now, not as it was written the day it was sent.
+
+    The row keeps the sentence it came from (tkey) and its arguments (targs); a row written before that existed has
+    only its body, and is shown exactly as it was stored.
+    """
+    try:
+        key = row["tkey"] or ""
+    except (IndexError, KeyError, TypeError):
+        key = ""
+    if not key:
+        return row["body"]
+    from flask import g as _g
+    txt = tr(lang or getattr(_g, "lang", "ar"), key)
+    try:
+        raw = row["targs"] or ""
+    except (IndexError, KeyError, TypeError):
+        raw = ""
+    if raw:
+        try:
+            return txt % tuple(json.loads(raw))
+        except (TypeError, ValueError):
+            return row["body"]
+    return txt
 
 
 def notify_staff(db, kind, body, args=(), link="", dedupe=None, admins_first=False):

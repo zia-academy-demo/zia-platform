@@ -166,7 +166,7 @@ At least 8 characters. ||| 8 حروف أو أرقام على الأقل.
 The test has 5 short parts: grammar, vocabulary, reading, listening and writing. ||| الاختبار 5 أجزاء قصيرة: قواعد، مفردات، قراءة، استماع، وكتابة.
 After the test you see your suggested level. The academy then contacts you for a short chat with an instructor, and you join a group. ||| بعد الاختبار بتشوف مستواك المقترح، وبعدها الأكاديمية بتكلمك لمحادثة قصيرة مع مدرس، وبعدها بتنضم لمجموعة.
 Prefer to ask first? Message us on WhatsApp. ||| عايز تسأل الأول؟ كلمنا على واتساب.
-Hello ZIA Academy, I want to book a course. ||| أهلاً ZIA Academy، عايز أحجز كورس.
+Hello ZIA Academy, I want to book a course. ||| أهلاً ZIA Academy، عايز أحجز دورة.
 Hello ZIA Academy, I want to arrange my lecture times. ||| أهلاً ZIA Academy، عايز أنسق مواعيد المحاضرات.
 Have another question? Message us on WhatsApp. ||| عندك سؤال تاني؟ كلمنا على واتساب.
 out of 5 ||| من 5
@@ -177,7 +177,7 @@ min read ||| دقائق قراءة
 Read next ||| اقرأ أيضًا
 For parents ||| للأهل
 Work ||| العمل
-Exams ||| الامتحانات
+Exams ||| الاختبارات
 Skills ||| المهارات
 ZIA Academy on Facebook ||| ZIA Academy على فيسبوك
 ZIA Academy on Instagram ||| ZIA Academy على إنستجرام
@@ -198,7 +198,7 @@ Active students ||| الطلاب الشغالين
 Add ||| إضافة
 Add a question ||| ضيف سؤال
 Add a student by phone number ||| ضيف طالب برقم التليفون
-Add even if the level or course type differs ||| ضيفه حتى لو المستوى أو نوع الكورس مختلف
+Add even if the level or course type differs ||| ضيفه حتى لو المستوى أو نوع الدورة مختلف
 Add follow-up ||| إضافة متابعة
 Add material ||| إضافة مادة
 Add question ||| إضافة سؤال
@@ -272,7 +272,7 @@ Change password ||| تغيير كلمة السر
 Change the schedule (sessions will be regenerated): ||| غيّر المواعيد (المحاضرات هتتعمل من جديد):
 Chat with an instructor ||| اتكلم مع مدرس
 Checks done: ||| الفحص خلص:
-Choose a course type. ||| اختار نوع الكورس.
+Choose a course type. ||| اختار نوع الدورة.
 Choose a different password. ||| اختار كلمة سر تانية.
 Choose a level. ||| اختار مستوى.
 Choose a student enrollment. ||| اختار تسجيل الطالب.
@@ -287,7 +287,7 @@ Contact phone shown on the site ||| رقم التليفون اللي بيظهر 
 Contacted ||| اتكلمنا معاه
 Converted ||| اتحوّل
 Correct option ||| الإجابة الصح
-Course name ||| اسم الكورس
+Course name ||| اسم الدورة
 Course type ||| نوع الدورة
 Courses ||| دوراتنا
 Courses for every goal ||| دورات لكل هدف
@@ -340,10 +340,10 @@ Enter your name. ||| اكتب اسمك.
 Enter your name and a valid phone number. ||| اكتب اسمك ورقم تليفون صح.
 Essay ||| المقال
 Essay review note ||| ملاحظة على المقال
-Every course type is available as a group or as private sessions. ||| كل نوع كورس متاح مجموعة أو برايفت.
-Every level is 10 sessions. The 10th session is the final exam. ||| كل مستوى 10 محاضرات. المحاضرة العاشرة هي الامتحان النهائي.
+Every course type is available as a group or as private sessions. ||| كل نوع دورة متاح مجموعة أو برايفت.
+Every level is 10 sessions. The 10th session is the final exam. ||| كل مستوى 10 محاضرات. المحاضرة العاشرة هي الاختبار النهائي.
 Excused ||| بعذر
-Exam sent ||| الامتحان اتبعت
+Exam sent ||| الاختبار اتبعت
 Export payments ||| تصدير المدفوعات
 Failed ||| فشل
 File ||| ملف
@@ -362,11 +362,11 @@ Format ||| النظام
 Forming ||| بتتكوّن
 forming ||| بتتكوّن
 Free placement test ||| اختبار تحديد مستوى مجاني
-From Starter to C1. Each level is 10 sessions, and the 10th is your final exam. ||| من Starter لحد C1. كل مستوى 10 محاضرات، والعاشرة هي الامتحان النهائي.
+From Starter to C1. Each level is 10 sessions, and the 10th is your final exam. ||| من Starter لحد C1. كل مستوى 10 محاضرات، والعاشرة هي الاختبار النهائي.
 From registration to your first class ||| من التسجيل لحد أول محاضرة
 Full name ||| الاسم بالكامل
 Go home ||| الرئيسية
-Go to my course ||| روح للكورس بتاعي
+Go to my course ||| روح لدورتي
 Grammar ||| القواعد
 Grammar and vocabulary questions ||| أسئلة الجرامر والمفردات
 Grammar, vocabulary, reading, listening and a short essay. ||| جرامر، مفردات، قراءة، استماع ومقال قصير.
@@ -408,7 +408,7 @@ Lectures ||| المحاضرات
 Lectures attended ||| المحاضرات اللي حضرتها
 Left ||| سابوا
 Level ||| المستوى
-Final Exam ||| امتحان نهائي
+Final Exam ||| اختبار نهائي
 Level reported by the instructor ||| المستوى اللي قاله المدرس
 Levels ||| المستويات
 Levels & exams ||| إعدادات المستويات
@@ -436,11 +436,11 @@ Method ||| الطريقة
 Minimum to start ||| أقل عدد علشان نبدأ
 Mode ||| النوع
 Multiple choice ||| اختيار من متعدد
-My Course ||| كورسي
+My Course ||| دورتي
 My Groups ||| مجموعاتي
 Name ||| الاسم
 Name and a valid email are required. ||| لازم الاسم وإيميل صح.
-Name, a phone or email, course type and mode are required. ||| لازم الاسم ورقم تليفون أو إيميل ونوع الكورس والنوع (أونلاين/أوفلاين).
+Name, a phone or email, course type and mode are required. ||| لازم الاسم ورقم تليفون أو إيميل ونوع الدورة والنوع (أونلاين/أوفلاين).
 Needs ||| محتاج
 Needs review ||| محتاج مراجعة
 New here? ||| أول مرة تزورنا؟
@@ -455,7 +455,7 @@ Next action ||| الخطوة الجاية
 Next session ||| المحاضرة الجاية
 No active level. Contact the academy. ||| مفيش مستوى شغال. كلّم الأكاديمية.
 No clients yet. ||| لسه مفيش عملاء.
-No exam questions for this level yet. The owner uploads them under Levels & exams. ||| لسه مفيش أسئلة امتحان للمستوى ده. المالك بيرفعها من إعداد المستويات.
+No exam questions for this level yet. The owner uploads them under Levels & exams. ||| لسه مفيش أسئلة اختبار للمستوى ده. المالك بيرفعها من إعداد المستويات.
 No groups yet. ||| لسه مفيش مجموعات.
 No materials uploaded yet. Upload them from a group page. ||| لسه مفيش مواد. ارفعها من صفحة المجموعة.
 No materials yet. ||| لسه مفيش مواد.
@@ -494,7 +494,7 @@ Online and offline ||| أونلاين وأوفلاين
 Online class ||| محاضرة أونلاين
 Online link ||| لينك الأونلاين
 Online or offline ||| أونلاين أو أوفلاين
-Online written exam plus a short oral on Zoom. ||| امتحان كتابي أونلاين وشفوي قصير على زوم.
+Online written exam plus a short oral on Zoom. ||| اختبار كتابي أونلاين وشفوي قصير على زوم.
 Open ||| افتح
 Open groups ||| المجموعات المفتوحة
 Option ||| اختيار
@@ -599,7 +599,7 @@ Seats ||| الأماكن
 Section ||| القسم
 See the offers ||| شوف العروض
 Send ||| ابعت
-Send exam link now ||| ابعت لينك الامتحان دلوقتي
+Send exam link now ||| ابعت لينك الاختبار دلوقتي
 Send for review ||| ابعت للمراجعة
 Send link again ||| ابعت اللينك تاني
 Sent. The academy will review your payment. ||| اتبعت. الأكاديمية هتراجع الدفع بتاعك.
@@ -618,7 +618,7 @@ Stage ||| المرحلة
 Start ||| البداية
 Start date must be one of the group's days. ||| تاريخ البداية لازم يكون من أيام المجموعة.
 Enter a valid start date. ||| اكتب تاريخ بداية صحيح.
-Start exam ||| ابدأ الامتحان
+Start exam ||| ابدأ الاختبار
 Start meeting ||| ابدأ الاجتماع
 Start now ||| ابدأ دلوقتي
 Start the meeting and the link goes to every student in the group. ||| ابدأ الاجتماع واللينك بيوصل لكل طلاب المجموعة.
@@ -636,9 +636,9 @@ Students at risk ||| طلاب في خطر
 Students by level ||| الطلاب حسب المستوى
 Students in groups ||| طلاب في مجموعات
 Students take the test right after they register. Grammar, vocabulary, reading and listening are scored automatically by CEFR step (a step is passed with 60% correct). The essay is reviewed by an instructor. The score is a suggestion: the final level comes from the instructor chat. ||| الطلاب بيعملوا الاختبار بعد التسجيل على طول. الجرامر والمفردات والقراءة والاستماع بيتصححوا أوتوماتيك على حسب مرحلة CEFR (المرحلة بتتعدّى بـ 60% صح). المقال بيراجعه مدرس. النتيجة اقتراح بس: المستوى النهائي بييجي من كلام المدرس.
-Submit exam ||| سلّم الامتحان
+Submit exam ||| سلّم الاختبار
 Submit test ||| سلّم الاختبار
-Submit the exam? You cannot change your answers. ||| تسلّم الامتحان؟ مش هتقدر تغيّر إجاباتك.
+Submit the exam? You cannot change your answers. ||| تسلّم الاختبار؟ مش هتقدر تغيّر إجاباتك.
 Submit the test? You cannot change your answers. ||| تسلّم الاختبار؟ مش هتقدر تغيّر إجاباتك.
 Suggested level ||| المستوى المقترح
 Suggested starting level ||| مستوى البداية المقترح
@@ -653,23 +653,23 @@ Thank you ||| شكرًا
 The academy will contact you for a 10 to 15 minute Zoom chat with an instructor, then add you to a group. You will get a notification here. ||| الأكاديمية هتكلمك لمكالمة زوم من 10 لـ 15 دقيقة مع مدرس، وبعدها هنضيفك لمجموعة. هيوصلك إشعار هنا.
 The academy will contact you for a short Zoom chat, then add you to a group. ||| الأكاديمية هتكلمك لمكالمة زوم قصيرة، وبعدها هنضيفك لمجموعة.
 The academy will contact you on WhatsApp to confirm your level and group. ||| الأكاديمية هتكلمك على واتساب علشان نأكد المستوى والمجموعة.
-The exam is not open yet. ||| الامتحان لسه ماتفتحش.
-The exam is not open yet. You will get a notification when it starts. ||| الامتحان لسه ماتفتحش. هيوصلك إشعار لما يبدأ.
-The exam link was sent to all students in the group. ||| لينك الامتحان اتبعت لكل طلاب المجموعة.
-The exam notice and link go out automatically at the session time. ||| إشعار الامتحان واللينك بيتبعتوا أوتوماتيك في ميعاد المحاضرة.
+The exam is not open yet. ||| الاختبار لسه ماتفتحش.
+The exam is not open yet. You will get a notification when it starts. ||| الاختبار لسه ماتفتحش. هيوصلك إشعار لما يبدأ.
+The exam link was sent to all students in the group. ||| لينك الاختبار اتبعت لكل طلاب المجموعة.
+The exam notice and link go out automatically at the session time. ||| إشعار الاختبار واللينك بيتبعتوا أوتوماتيك في ميعاد المحاضرة.
 The meeting link was sent to all students in the group. ||| لينك الاجتماع اتبعت لكل طلاب المجموعة.
 The student has not taken the test yet. ||| الطالب لسه ماعملش الاختبار.
 The system opens follow-ups automatically: 2+ absences, unpaid level, finished level (renewal). Contact the student, log what happened, then resolve. ||| السيستم بيفتح المتابعات لوحده: غياب مرتين أو أكتر، مستوى مش مدفوع، مستوى خلص (تجديد). كلّم الطالب، وسجّل اللي حصل، وبعدين خلّص المتابعة.
 The system opens follow-ups by itself in five cases: two absences or more in the current level, a level payment still short, a finished level (renewal), a placement test waiting for a call, and any follow-up you add yourself. Contact the student, log what happened, then resolve. ||| السيستم بيفتح المتابعات لوحده في خمس حالات: غياب مرتين أو أكتر في المستوى الحالي، مستوى لسه مش مدفوع كامل، مستوى خلص (تجديد)، اختبار تحديد المستوى خلص ومستني مكالمة، ومتابعة تفتحها انت بإيدك. كلّم الطالب، وسجّل اللي حصل، وبعدين خلّص المتابعة.
-The system runs these checks every 10 minutes: class reminders, sending the exam link at the exam session time, absence follow-ups, unpaid follow-ups, and starting groups that reached their minimum. ||| السيستم بيشغّل الفحوصات دي لوحده كل 10 دقايق (وكمان أول ما حد يفتح أي صفحة لو عدّى 9 دقايق): تذكير بالمحاضرة قبلها بـ24 ساعة وقبلها بساعة، لينك الامتحان في ميعاد محاضرة الامتحان، متابعة الغياب، متابعة اللي لسه مدفعش، تفعيل المجموعات اللي وصلت للحد الأدنى، وتنبيه بأي متابعة ميعادها النهاردة.
+The system runs these checks every 10 minutes: class reminders, sending the exam link at the exam session time, absence follow-ups, unpaid follow-ups, and starting groups that reached their minimum. ||| السيستم بيشغّل الفحوصات دي لوحده كل 10 دقايق (وكمان أول ما حد يفتح أي صفحة لو عدّى 9 دقايق): تذكير بالمحاضرة قبلها بـ24 ساعة وقبلها بساعة، لينك الاختبار في ميعاد محاضرة الاختبار، متابعة الغياب، متابعة اللي لسه مدفعش، تفعيل المجموعات اللي وصلت للحد الأدنى، وتنبيه بأي متابعة ميعادها النهاردة.
 The teacher already has a session at that time. ||| المدرس عنده محاضرة في الميعاد ده.
 These prices show on the public home page. Leave a "was" price empty to hide it. ||| الأسعار دي بتظهر في الصفحة الرئيسية للموقع. سيب السعر القديم فاضي لو مش عايز يظهر.
 This email is already registered. Sign in instead. ||| الإيميل ده مسجل قبل كده. ادخل بيه.
 This email is already used. ||| الإيميل ده مستخدم قبل كده.
 This email or phone is already used. ||| الإيميل أو التليفون ده مستخدم قبل كده.
-This level has no exam questions yet. Add them under Levels > Exam. ||| المستوى ده لسه مفيهوش أسئلة امتحان. ضيفها من المستويات > الامتحان.
+This level has no exam questions yet. Add them under Levels > Exam. ||| المستوى ده لسه مفيهوش أسئلة اختبار. ضيفها من المستويات > الاختبار.
 This phone number is already registered. Sign in instead. ||| الرقم ده مسجل قبل كده. ادخل بيه.
-This session is not the final exam. ||| المحاضرة دي مش الامتحان النهائي.
+This session is not the final exam. ||| المحاضرة دي مش الاختبار النهائي.
 This student is already in the group. ||| الطالب ده في المجموعة أصلًا.
 Time ||| الوقت
 Title ||| العنوان
@@ -705,7 +705,7 @@ Written ||| الكتابي
 Written answer ||| إجابة كتابية
 Written answer, reviewed by the instructor ||| إجابة كتابية، المدرس هو اللي بيراجعها
 Wrong email, phone or password. ||| الإيميل أو التليفون أو كلمة السر غلط.
-You already submitted this exam. ||| إنت سلّمت الامتحان ده قبل كده.
+You already submitted this exam. ||| إنت سلّمت الاختبار ده قبل كده.
 You are on the waiting list. We will seat you as soon as a group opens. ||| إنت في قائمة الانتظار. هنحطك في أول مجموعة تفتح.
 You cannot change your own role. ||| مينفعش تغيّر دورك إنت.
 You cannot deactivate yourself. ||| مينفعش توقّف نفسك.
@@ -714,9 +714,9 @@ You have no groups yet. ||| لسه مفيش عندك مجموعات.
 You save ||| وفّرت
 Your class is live ||| محاضرتك شغالة دلوقتي
 Your essay is reviewed by an instructor. It is not scored by the computer. ||| المقال بيراجعه مدرس. الكمبيوتر مابيصححوش.
-Your exam was submitted. Your instructor will share the result. ||| الامتحان اتسلّم. المدرس هيعرّفك النتيجة.
+Your exam was submitted. Your instructor will share the result. ||| الاختبار اتسلّم. المدرس هيعرّفك النتيجة.
 Your group ||| مجموعتك
-Your final exam is open ||| امتحانك النهائي اتفتح
+Your final exam is open ||| اختبارك النهائي اتفتح
 Your path ||| طريقك
 Levels from the first step to mastery ||| مستويات من أول خطوة للاحتراف
 Your payment is not confirmed yet. ||| الدفع بتاعك لسه ماتأكدش.
@@ -769,21 +769,21 @@ On: the prices show on the public home page. Off: they are hidden from it comple
 The offer ends on ||| العرض لحد يوم
 One price for each package. Everything you see is what you pay, with no extra fees. ||| سعر واحد لكل باقة، واللي بتشوفه هو اللي بتدفعه بالظبط من غير أي رسوم زيادة.
 Course ||| الدورة
-Add a course ||| أضف كورس
-No levels in this course yet ||| مفيش مستويات في الكورس ده لسه
-Type the course name. ||| اكتب اسم الكورس.
-This course is already there. ||| الكورس ده موجود بالفعل.
-Course added. Add its levels inside it. ||| الكورس اتضاف. ضيف مستوياته جواه.
+Add a course ||| أضف دورة
+No levels in this course yet ||| مفيش مستويات في الدورة دي لسه
+Type the course name. ||| اكتب اسم الدورة.
+This course is already there. ||| الدورة دي موجودة بالفعل.
+Course added. Add its levels inside it. ||| الدورة اتضافت. ضيف مستوياتها جواها.
 This level has groups or students on it, so it cannot be removed. Hide it instead. ||| المستوى ده عليه مجموعات أو طلاب، فمينفعش يتمسح. اخفيه بدل ما تمسحه.
 Level removed. ||| المستوى اتمسح.
-Pick the course the level belongs to. ||| اختار الكورس اللي المستوى بتاعه.
-The course ||| الكورس
+Pick the course the level belongs to. ||| اختار الدورة اللي المستوى بتاعها.
+The course ||| الدورة
 Its levels ||| مستوياته
 Remove this level? ||| تمسح المستوى ده؟
 optional ||| اختياري
-not in a course yet ||| لسه مش في كورس
+not in a course yet ||| لسه مش في دورة
 Pick one group or more. ||| اختار مجموعة أو أكتر.
-Each course holds its own levels. The levels you add inside a course are the ones it sells, and nothing else changes for the courses already running. ||| كل كورس جواه مستوياته. المستويات اللي تضيفها جوه كورس هي اللي بيبيعها، ومفيش أي حاجة بتتغير في الدورات الشغالة.
+Each course holds its own levels. The levels you add inside a course are the ones it sells, and nothing else changes for the courses already running. ||| كل دورة جواها مستوياتها. المستويات اللي تضيفها جوه دورة هي اللي بيبيعها، ومفيش أي حاجة بتتغير في الدورات الشغالة.
 On the question ||| على السؤال
 Not on any question yet ||| مش مربوط بسؤال
 The audio: %(n)s files kept. Each one went to its own question in the order you uploaded them: the first file on the first question, the second on the second, and so on. Check the order on the review page and change any of them there. ||| الصوت: %(n)s ملفات اتحفظوا. كل ملف راح على سؤاله بالترتيب اللي رفعته بيه: الأول على السؤال الأول، والتاني على التاني، وهكذا. راجع الترتيب في صفحة المراجعة وغيّر أي واحد منهم من هناك.
@@ -802,8 +802,8 @@ We missed you in %s (session %s). Is everything okay? Please tell your instructo
  Join: %s ||| ، اللينك: %s
 Reminder: %s is tomorrow at %s (%s). ||| تذكير: %s بكرة الساعة %s (%s).
 Your class %s is starting now. Join here: %s ||| محاضرتك %s بتبدأ دلوقتي. ادخل من هنا: %s
-Your final exam for %s is open. Solve it now. ||| امتحانك النهائي في %s اتفتح. حلّه دلوقتي.
-%s submitted the final exam (%s). ||| %s سلّم الامتحان النهائي (%s).
+Your final exam for %s is open. Solve it now. ||| اختبارك النهائي في %s اتفتح. حلّه دلوقتي.
+%s submitted the final exam (%s). ||| %s سلّم الاختبار النهائي (%s).
 %s finished the placement test: level %s (%s/%s). ||| %s خلّص اختبار تحديد المستوى: المستوى %s (%s/%s).
 New client registered: %s (%s). ||| عميل جديد سجّل: %s (%s).
 New material in %s: %s ||| مادة جديدة في %s: %s
@@ -822,8 +822,8 @@ From registration to your first lecture ||| من التسجيل لحد أول م
 We add you to your group. ||| بنضيفك لمجموعتك
 Grammar, vocabulary, reading, listening and a short essay. ||| جرامر، كلمات، قراءة، استماع ومقال قصير.
 Following-up system ||| نظام المتابعة
-Online course ||| الكورس الأونلاين
-Offline course ||| الكورس الأوفلاين
+Online course ||| الدورة الأونلاين
+Offline course ||| الدورة الأوفلاين
 What our students say ||| الطلاب بيقولوا إيه عننا
 Real reviews from our Google page. ||| تقييمات حقيقية من صفحتنا على جوجل.
 Feedback ||| التقييمات
@@ -891,7 +891,7 @@ Corrected ||| مصححة
 Day ||| اليوم
 Done ||| تم
 Download the certificate ||| نزّل الشهادة
-Every student is scored out of 100. Attendance and the written test fill in automatically; type the rest. The certificate is issued automatically when the total is a pass and every part is filled. ||| كل طالب بيتقيّم من 100. الحضور والامتحان التحريري بيتحسبوا لوحدهم، والباقي تكتبه بنفسك. الشهادة بتطلع لوحدها لما المجموع يبقى ناجح وكل الأجزاء مكتملة.
+Every student is scored out of 100. Attendance and the written test fill in automatically; type the rest. The certificate is issued automatically when the total is a pass and every part is filled. ||| كل طالب بيتقيّم من 100. الحضور والاختبار التحريري بيتحسبوا لوحدهم، والباقي تكتبه بنفسك. الشهادة بتطلع لوحدها لما المجموع يبقى ناجح وكل الأجزاء مكتملة.
 Feedback form ||| فورم التقييم
 Feedback from your instructor ||| تقييم المدرس
 Feedback sent to the student. ||| التقييم اتبعت للطالب.
@@ -954,7 +954,7 @@ Session recording link ||| لينك تسجيل المحاضرة
 Session task ||| واجب المحاضرة
 Speaking ||| التحدث
 Start the task ||| ابدأ الواجب
-Stop ||| وقف
+Stop ||| توقف
 Strengths and weaknesses ||| نقاط القوة والضعف
 Students ask for a one-to-one meeting and pick 3 slots. Choose a slot and the instructor, and the instructor gets a notification to send the Zoom link. ||| الطالب بيطلب اجتماع فردي وبيختار 3 مواعيد. اختار ميعاد ومدرس، والمدرس هيوصله إشعار يبعت فيه لينك الزوم.
 Submit the task ||| ابعت الواجب
@@ -982,7 +982,7 @@ What to work on ||| تشتغل على إيه
 WhatsApp ||| واتساب
 Write the feedback first. ||| اكتب التقييم الأول.
 Write the question; multiple-choice needs at least 2 options. ||| اكتب السؤال؛ الاختيار من متعدد محتاج اختيارين على الأقل.
-Written test ||| الامتحان التحريري
+Written test ||| الاختبار التحريري
 You submitted the task ||| انت بعت الواجب
 Your answer ||| إجابتك
 Your browser cannot record. Upload an audio file instead. ||| المتصفح بتاعك مش بيسجل. ارفع ملف صوتي بدل كده.
@@ -1157,7 +1157,7 @@ Late ||| متأخر
 Attendance ||| الحضور
 marks ||| تسجيل
 Quiz average ||| متوسط الكويزات
-Exam ||| الامتحان
+Exam ||| الاختبار
 Material uploaded ||| المادة اتنزلت
 Student rating ||| تقييم الطلاب
 ratings ||| تقييم
@@ -1502,7 +1502,7 @@ Teachers ||| المدرسين
 Review the questions before saving ||| راجع الأسئلة قبل الحفظ
 The file was read and the questions below were taken from it. Check each question, fix anything wrong, delete what does not belong, then save. Nothing reaches the students before you press save. ||| الملف اتقرأ والأسئلة اللي تحت اتاخدت منه. راجع كل سؤال، صلّح اللي غلط، امسح اللي مش من الأسئلة، وبعدين احفظ. مفيش حاجة بتوصل للطلاب قبل ما تدوس حفظ.
 Session quiz ||| كويز المحاضرة
-Final exam ||| الامتحان النهائي
+Final exam ||| الاختبار النهائي
 The text read from the file ||| النص اللي اتقرأ من الملف
 If a question came out wrong, fix the text here and press read again, or fix the single question in the list below. ||| لو سؤال طلع غلط، صلّح النص هنا ودوس اقرأ تاني، أو صلّح السؤال نفسه في اللستة اللي تحت.
 Read the questions again ||| اقرأ الأسئلة تاني
@@ -1621,7 +1621,7 @@ Groups: the group page, hold, defer and compensate ||| المجموعات: صف�
 Groups: create, edit, add and remove students ||| المجموعات: إنشاء وتعديل وزيادة ومسح طلاب
 Attendance taking ||| تسجيل الحضور
 Materials, the homework and quiz publish ||| المواد والواجب والاختبار
-Exams, grades and the score sheet ||| الامتحانات والدرجات وشيت الدرجات
+Exams, grades and the score sheet ||| الاختبارات والدرجات وشيت الدرجات
 Students: the list and the student profile ||| الطلاب: القائمة وملف الطالب
 Money: payments, receivables and payroll ||| الفلوس: المدفوعات والمتأخرات والرواتب
 The students' phone numbers and the money on the group page ||| أرقام تليفونات الطلاب والفلوس في صفحة المجموعة
@@ -1634,15 +1634,15 @@ Permission ||| الصلاحية
 Absence ||| الغياب
 Interaction ||| التفاعل
 Home tracker ||| متابعة البيت
-Written Test ||| الامتحان التحريري
+Written Test ||| الاختبار التحريري
 Presentation ||| التقديم
 Grade ||| التقدير
 Fail ||| راسب
 Your final result ||| نتيجتك النهائية
 out of 100 ||| من 100
-Absence and the written test fill themselves. The rest is yours to type, and the total and the grade follow. ||| الغياب والامتحان التحريري بيتملوا لوحدهم. الباقي بتكتبه، والمجموع والتقدير بيطلعوا لوحدهم.
-Final exam questions ||| أسئلة امتحانات آخر المستوى
-Placement exam questions ||| أسئلة امتحان تحديد المستوى
+Absence and the written test fill themselves. The rest is yours to type, and the total and the grade follow. ||| الغياب والاختبار التحريري بيتملوا لوحدهم. الباقي بتكتبه، والمجموع والتقدير بيطلعوا لوحدهم.
+Final exam questions ||| أسئلة اختبارات آخر المستوى
+Placement exam questions ||| أسئلة اختبار تحديد المستوى
 The offer shown on the home page ||| العرض اللي بيظهر في الصفحة الرئيسية
 The price book ||| دفتر الأسعار
 Two halves: the offer shown on the home page, and the price book that keeps a date on every price. ||| نصين: العرض اللي بيظهر في الصفحة الرئيسية، ودفتر الأسعار اللي بيحفظ تاريخ مع كل سعر.
@@ -1654,9 +1654,9 @@ Placement test, free ||| اختبار تحديد المستوى مجاني
 Home tracker questions ||| أسئلة الهوم تراكر
 Operations manager ||| أوبريشن مانجر
 Results ||| النتائج
-End-of-level exam ||| امتحانات آخر المستوى
+End-of-level exam ||| اختبارات آخر المستوى
 Home tracker ||| الهوم تراكر
-Placement test ||| امتحان تحديد المستوى
+Placement test ||| اختبار تحديد المستوى
 Group ||| المجموعة
 No groups ||| مفيش مجموعات
 Show ||| اعرض
@@ -1676,13 +1676,13 @@ Nobody in this group yet. ||| مفيش حد في المجموعة دي لسه.
 The mark comes from the answers the student sent; nothing is typed by hand here. ||| الدرجة جاية من الإجابات اللي الطالب بعتها؛ مفيش درجة بتتكتب بإيد هنا.
 My results ||| نتائجي
 Level ||| المستوى
-No exam result yet. ||| مفيش نتيجة امتحان لسه.
+No exam result yet. ||| مفيش نتيجة اختبار لسه.
 answers ||| إجابة
 No homework result yet. ||| مفيش نتيجة هوم تراكر لسه.
-You have not taken the placement test yet. ||| انت لسه معمولتش امتحان تحديد المستوى.
+You have not taken the placement test yet. ||| انت لسه معمولتش اختبار تحديد المستوى.
 Every mark here comes from the answers you sent. ||| كل درجة هنا جاية من الإجابات اللي انت بعتها.
-Exam & homework results ||| نتائج الامتحانات والهوم تراكر
-Final exam results ||| نتائج امتحانات آخر المستوى
+Exam & homework results ||| نتائج الاختبارات والهوم تراكر
+Final exam results ||| نتائج اختبارات آخر المستوى
 Home tracker results ||| نتائج الهوم تراكر
 The years ||| السنوات
 The year ||| السنة
@@ -1710,8 +1710,8 @@ Pick the audio file first. ||| اختار ملف الصوت الأول.
 A listening question needs its audio file. Upload it and add the question again. ||| سؤال الاستماع محتاج ملف الصوت بتاعه. ارفعه وضيف السؤال تاني.
 Home tracker section ||| هوم تراكر
 Levels setup ||| إعدادات المستويات
-Every level is 10 sessions. The 10th session is the level exam. ||| كل مستوى 10 محاضرات. المحاضرة العاشرة هي امتحان المستوى.
-Each level here holds its name, its price, its weeks, its lectures and its final exam. Every level is 10 lectures, and the 10th is the level exam. ||| الصفحة دي فيها كل مستوى: اسمه، وسعره، وعدد أسابيعه، وعدد محاضراته، وامتحان آخر المستوى. وكل مستوى 10 محاضرات، والمحاضرة العاشرة هي امتحان المستوى.
+Every level is 10 sessions. The 10th session is the level exam. ||| كل مستوى 10 محاضرات. المحاضرة العاشرة هي اختبار المستوى.
+Each level here holds its name, its price, its weeks, its lectures and its final exam. Every level is 10 lectures, and the 10th is the level exam. ||| الصفحة دي فيها كل مستوى: اسمه، وسعره، وعدد أسابيعه، وعدد محاضراته، واختبار آخر المستوى. وكل مستوى 10 محاضرات، والمحاضرة العاشرة هي اختبار المستوى.
 The correct option ||| الإجابة الصح
 No answer yet ||| لسه مفيش إجابة
 Check this one before saving ||| راجع السؤال ده قبل الحفظ
@@ -1729,7 +1729,7 @@ There is one placement test for everybody, so there is no level to pick. Grammar
 Our branch is in Mansoura ||| فرعنا في المنصورة
 Mansoura branch ||| فرع المنصورة
 Free development plan ||| خطة تطوير مجانية
-Free placement test ||| امتحان تحديد المستوى مجاني
+Free placement test ||| اختبار تحديد المستوى مجاني
 Free trial lecture ||| المحاضرة المجانية
 Sign up now ||| سجل الآن
 Mobile number or email ||| رقم الموبايل أو الإيميل
@@ -1749,7 +1749,7 @@ Last payment on ||| تاريخ آخر دفع
 Still to pay ||| فاضل كام
 Add the questions from a file ||| ضيف الأسئلة من ملف
 Admin note ||| ملاحظة الإدارة
-Exam average ||| متوسط الامتحانات
+Exam average ||| متوسط الاختبارات
 For example: pays late, prefers mornings, a brother is enrolled too ||| مثلاً: بيتأخر في الدفع، بيفضل الصبح، وأخوه معانا كمان
 Last saved by the office ||| آخر حفظ من المكتب
 My payments ||| مدفوعاتي
@@ -1758,9 +1758,9 @@ Part-time is per hour and the hours are the session length: a group session is 2
 Save the note ||| احفظ الملاحظة
 Staff only ||| للمكتب فقط
 This session moved here from %s ||| المحاضرة دي اتنقلت هنا من %s
-Upload the exam as a PDF, a Word file or a text file. I read it and show you every question on a review page; nothing is saved until you press save. ||| ارفع الامتحان PDF أو Word أو ملف نص. أنا بقراه وبعرض عليك كل سؤال في صفحة مراجعة، ومفيش حاجة بتتحفظ غير لما تدوس حفظ.
+Upload the exam as a PDF, a Word file or a text file. I read it and show you every question on a review page; nothing is saved until you press save. ||| ارفع الاختبار PDF أو Word أو ملف نص. أنا بقراه وبعرض عليك كل سؤال في صفحة مراجعة، ومفيش حاجة بتتحفظ غير لما تدوس حفظ.
 Upload the placement test as a PDF, a Word file or a text file. I read it and show you every question on a review page; nothing is saved until you press save. ||| ارفع ملف الاختبار (PDF أو Word أو ملف نص)، وأنا هقراه وأعرض عليك كل سؤال في صفحة مراجعة. مفيش حاجة بتتحفظ غير لما تدوس حفظ.
-Your level exam is open ||| امتحان مستواك مفتوح
+Your level exam is open ||| اختبار مستواك مفتوح
 Yes ||| أيوه
 lead ||| ليد
 Placement results ||| نتائج تحديد المستوى
@@ -1859,7 +1859,7 @@ Bank account ||| حساب بنكى
 Pick 3 time slots. ||| اختار 3 مواعيد.
 Your instructor chat ||| محادثة مع مدرس
 due follow-up reminders ||| تنبيهات متابعات مستحقة
-exam links sent ||| لينكات امتحان اتبعتت
+exam links sent ||| لينكات اختبار اتبعتت
 groups started ||| مجموعات اتفعلت
 Congratulations! Your result is ready (%s) and your certificate can be downloaded. ||| مبروك! نتيجتك جاهزة (%s) والشهادة تقدر تنزّلها.
 %s asked for a one-to-one meeting. Choose a slot and an instructor. ||| %s طلب اجتماع فردي. اختار ميعاد ومدرس.
@@ -1867,12 +1867,12 @@ Your free trial lecture was cancelled. We will offer you another time. ||| مح�
 New one-to-one meeting: %s on %s. Open Intro meetings to send the Zoom link. ||| اجتماع فردي جديد: %s يوم %s. افتح اجتماعات التعريف وابعت لينك الزوم.
 New content for session %s of %s is ready: recording, material and task. ||| محتوى المحاضرة %s في %s بقى جاهز: التسجيل والمادة والتاسك.
 Your one-to-one meeting is on %s with %s. Join here: %s ||| اجتماعك الفردي يوم %s مع %s. ادخل من هنا: %s
-Your instructor %s sent you feedback after the meeting. Open My Course to read it. ||| المدرس %s بعتلك تقييم بعد الاجتماع. افتح كورسك تقراه.
+Your instructor %s sent you feedback after the meeting. Open My Course to read it. ||| المدرس %s بعتلك تقييم بعد الاجتماع. افتح دورتك تقراه.
 %s submitted the task of session %s (%s). ||| %s سلّم تاسك المحاضرة %s (%s).
 Your meeting with %s starts in about 30 minutes (%s). ||| اجتماعك مع %s هيبدأ بعد حوالي 30 دقيقة (%s).
 Reminder: you have a meeting with %s tomorrow (%s). ||| تذكير: عندك اجتماع مع %s بكرة (%s).
-Your level exam for %s is open. Solve it now. ||| امتحان آخر المستوى بتاع %s فتح. حلّه دلوقتي.
-%s submitted the level exam (%s). ||| %s سلّم امتحان آخر المستوى (%s).
+Your level exam for %s is open. Solve it now. ||| اختبار آخر المستوى بتاع %s فتح. حلّه دلوقتي.
+%s submitted the level exam (%s). ||| %s سلّم اختبار آخر المستوى (%s).
 %s starts in 1 hour (%s). Join: %s ||| %s هتبدأ كمان ساعة (%s). ادخل من هنا: %s
 Choose students ||| اختار طلاب
 Leave out ||| استثني ناس
@@ -2034,7 +2034,7 @@ Lectures a week ||| محاضرات في الأسبوع
 Hidden ||| مخفي
 Hide ||| إخفاء
 Show ||| إظهار
-exam questions ||| سؤال امتحان
+exam questions ||| سؤال اختبار
 On it now ||| عليه دلوقتي
 Add a level ||| ضيف مستوى
 Level added: it is in the roadmap and in the pickers now. ||| المستوى اتضاف: بقى في الخريطة وفي الاختيارات.
@@ -2042,12 +2042,12 @@ Type the level name. ||| اكتب اسم المستوى.
 Pick the stage the level belongs to. ||| اختار المرحلة اللي المستوى بتاعها.
 The level is deleted. ||| المستوى اتمسح.
 Delete this level ||| امسح المستوى ده
-Delete this level for good? Its exam questions go with it. ||| تمسح المستوى ده خالص؟ أسئلة امتحانه هتروح معاه.
+Delete this level for good? Its exam questions go with it. ||| تمسح المستوى ده خالص؟ أسئلة اختباره هتروح معاه.
 It has groups or students, so it will not delete: hide it instead. ||| عليه مجموعات أو طلبة، فمش هيتمسح: خفيه بدل كده.
-This level has groups, students or an exam on it, so it cannot be deleted. Hide it instead: it leaves the public page and keeps everyone on it. ||| المستوى ده عليه مجموعات أو طلبة أو امتحان، فمش ينفع يتمسح. خفيه بدل كده: هيطلع من الصفحة الخارجية وكل اللي عليه هيفضل شغال.
+This level has groups, students or an exam on it, so it cannot be deleted. Hide it instead: it leaves the public page and keeps everyone on it. ||| المستوى ده عليه مجموعات أو طلبة أو اختبار، فمش ينفع يتمسح. خفيه بدل كده: هيطلع من الصفحة الخارجية وكل اللي عليه هيفضل شغال.
 The level is hidden: it left the public page and the pickers, and the groups and students already on it keep working. ||| المستوى اتخفى: طلع من الصفحة الخارجية ومن الاختيارات، والمجموعات والطلبة اللي عليه شغالين زي ما هما.
 The level is showing again. ||| المستوى ظاهر تاني.
-Everything about the levels is on this page: the stages, and for each level its name in both languages, its price, its weeks, its lectures, how many lectures a week, and its final exam. Change it here once and it is changed everywhere the level shows: the groups that sit in it, the students on it, and the roadmap on the public page. ||| كل حاجة عن المستويات هنا: المراحل، ولكل مستوى اسمه بالعربي والإنجليزي، وسعره، وأسابيعه، وعدد محاضراته، وكام محاضرة في الأسبوع، وامتحان آخر المستوى. تعدّلها هنا مرة واحدة فتتعدل في كل مكان المستوى بيظهر فيه: المجموعات اللي فيه، والطلبة اللي عليه، والخريطة في الصفحة الخارجية.
+Everything about the levels is on this page: the stages, and for each level its name in both languages, its price, its weeks, its lectures, how many lectures a week, and its final exam. Change it here once and it is changed everywhere the level shows: the groups that sit in it, the students on it, and the roadmap on the public page. ||| كل حاجة عن المستويات هنا: المراحل، ولكل مستوى اسمه بالعربي والإنجليزي، وسعره، وأسابيعه، وعدد محاضراته، وكام محاضرة في الأسبوع، واختبار آخر المستوى. تعدّلها هنا مرة واحدة فتتعدل في كل مكان المستوى بيظهر فيه: المجموعات اللي فيه، والطلبة اللي عليه، والخريطة في الصفحة الخارجية.
 A price change applies from today: new groups and new bookings pay the new price, and every group or student already booked keeps the price they were booked at. ||| تعديل السعر بيسري من النهارده: المجموعات الجديدة والحجوزات الجديدة بتدفع السعر الجديد، وكل مجموعة أو طالب محجوز قبل كده بيفضل على السعر اللي اتحجز بيه.
 What a student pays for a package is on the offers page, not here: the level price is the unit, and the package price is what is charged. ||| اللي الطالب بيدفعه على الباكدج في صفحة العروض والأسعار، مش هنا: سعر المستوى هو الوحدة، وسعر الباكدج هو اللي بيتحصل.
 1. The question text (type it here, or leave it empty and attach a file) ||| 1. نص السؤال (اكتبه هنا، أو سيبها فاضية وارفع ملف)
@@ -2118,8 +2118,8 @@ Hide it ||| خبيه
 Show it again ||| ظهره تاني
 The old price must be higher than the price. ||| السعر القديم لازم يكون أعلى من السعر.
 This row is on a registration, so it cannot be removed. Hide it instead. ||| الصف ده على تسجيل، فمش ينفع يتشال. خبيه بداله.
-Each row is a fixed number of levels at its own price, with the old price beside it. Add as many rows as the course sells: a row for two levels, a row for three levels, a private row, and so on. ||| كل صف عدد مستويات ثابت بسعره، والسعر القديم جنبه. ضيف قد ما الكورس بيبيع: صف لمستويين، صف لتلات مستويات، صف برايفت، وهكذا.
-These are the rows the student sees when he books this course, and the ones the homepage shows for it. ||| دي الصفوف اللي الطالب بيشوفها لما يحجز الكورس ده، واللي الصفحة الرئيسية بتعرضها عنه.
+Each row is a fixed number of levels at its own price, with the old price beside it. Add as many rows as the course sells: a row for two levels, a row for three levels, a private row, and so on. ||| كل صف عدد مستويات ثابت بسعره، والسعر القديم جنبه. ضيف قد ما الدورة بتبيع: صف لمستويين، صف لتلات مستويات، صف برايفت، وهكذا.
+These are the rows the student sees when he books this course, and the ones the homepage shows for it. ||| دي الصفوف اللي الطالب بيشوفها لما يحجز الدورة دي، واللي الصفحة الرئيسية بتعرضها عنها.
 Instructor alerts ||| تنبيهات المدرسين
 All alerts ||| كل التنبيهات
 Groups running ||| المجموعات الشغالة
@@ -2194,7 +2194,7 @@ applied ||| مستخدم
 tasks ||| مهام
 hours ||| ساعات
 Remove this row? ||| أشيل السطر ده؟
-No rows for this course yet. ||| مفيش سطور للكورس ده لسه.
+No rows for this course yet. ||| مفيش سطور للدورة دي لسه.
 Platform messages ||| رسائل المنصة
 WhatsApp messages sent ||| رسائل واتساب اتبعتت
 Recorded for WhatsApp, not delivered ||| اتسجلت على واتساب ومحدش اتبعتت
@@ -2232,7 +2232,7 @@ Page not found. ||| الصفحة مش موجودة.
 You do not have access to this page. ||| مش مسموح لك تفتح الصفحة دي.
 Password changed. Every other open session of this account is signed out. ||| كلمة السر اتغيرت. أي جلسة تانية مفتوحة على الحساب ده اتقفلت.
 Signed out everywhere else. ||| اتقفلت في كل مكان تاني.
-Open sessions ||| الجلسات المفتوحة
+Open sessions ||| محاضرات مفتوحة
 Changing the password signs out every other device already signed in as you. This button does the same without changing it. ||| تغيير كلمة السر بيقفل أي جهاز تاني داخل بحسابك. الزرار ده بيعمل نفس الحاجة من غير ما تغيرها.
 Sign out everywhere else ||| اقفل الجلسات التانية
 The nightly backup has not run ||| نسخة الليل ماشتغلتش
@@ -2537,7 +2537,7 @@ Open his file ||| افتح ملفه
 Nobody came in on this day yet. ||| محدش دخل في اليوم ده لسه.
 A person appears the moment he creates an account or leaves a number: nothing here waits for a nightly run. A visitor who only browsed without either is counted in «الزيارات», not listed as a lead. ||| الشخص بيظهر أول ما يعمل حساب أو يسيب رقم: مفيش حاجة هنا مستنية تشغيل ليلي. الزائر اللي اتفرج بس من غير حاجة من دول بيتحسب في «الزيارات»، مش بيتكتب كليد.
 The free development plan ||| خطة التطوير المجانية
-A course page ||| صفحة كورس
+A course page ||| صفحة دورة
 The free lecture ||| المحاضرة المجانية
 The oral placement test ||| تحديد المستوى الشفوي
 Registration ||| التسجيل
@@ -2606,21 +2606,21 @@ Nobody is contacted automatically; a person makes the call and writes what he sa
 One customer asked and did not book, and today is his day. ||| فيه عميل واحد سأل وما حجزش، والنهاردة ميعاده.
 The rest: %s students ||| الباقي: %s طالب
 The levels, in order ||| المستويات بالترتيب
-Fourteen levels, each five weeks and ten lectures. A level test at the end of each one decides the next. ||| 14 مستوى، كل واحد 5 أسابيع و10 محاضرات. وامتحان في آخر كل مستوى هو اللي يحدد اللي بعده.
+Fourteen levels, each five weeks and ten lectures. A level test at the end of each one decides the next. ||| 14 مستوى، كل واحد 5 أسابيع و10 محاضرات. واختبار في آخر كل مستوى هو اللي يحدد اللي بعده.
 weeks ||| أسابيع
 Questions people ask ||| أسئلة بتتكرر
 Articles on learning English ||| مقالات عن تعلم الإنجليزية
-Open the course ||| افتح الكورس
+Open the course ||| افتح الدورة
 All courses ||| كل الدورات
 The other courses ||| الدورات التانية
 Not sure which one? ||| مش عارف تختار أنهي؟
-Every course has its own page: what it is, who it is for, and how to start. Pick the one that fits you, or take the free placement test and we will tell you where you belong. ||| كل كورس في صفحته: هو إيه، ولمين، وإزاي تبدأ. اختار اللي يناسبك، أو اعمل اختبار تحديد المستوى المجاني وإحنا نقولك تبدأ منين.
+Every course has its own page: what it is, who it is for, and how to start. Pick the one that fits you, or take the free placement test and we will tell you where you belong. ||| كل دورة في صفحتها: هي إيه، ولمين، وإزاي تبدأ. اختار اللي يناسبك، أو اعمل اختبار تحديد المستوى المجاني وإحنا نقولك تبدأ منين.
 The placement test is free and takes a few minutes. Its result tells you the level to start from, and we call you to arrange the group and the times. ||| اختبار تحديد المستوى مجاني وبياخد دقايق. نتيجته بتقولك تبدأ من أنهي مستوى، وبنكلمك لترتيب المجموعة والمواعيد.
-The course name ||| اسم الكورس
+The course name ||| اسم الدورة
 Your text goes here ||| النص بتاعك هنا
 One line about the course, shown on the courses page ||| سطر واحد عن الدورة، بيظهر في صفحة الدورات
 The introduction ||| المقدمة
-The levels this course runs on ||| المستويات اللي الكورس بيمشي عليها
+The levels this course runs on ||| المستويات اللي الدورة بتمشي عليها
 Weeks and lectures a week ||| عدد الأسابيع والمحاضرات في الأسبوع
 The details: who it is for, who teaches it, what the learner needs ||| التفاصيل: لمين، ومين بيدرّسه، والطالب محتاج إيه
 Questions and answers ||| أسئلة وأجوبة
@@ -2696,10 +2696,10 @@ lectures in the level ||| محاضرات في المستوى
 weeks per level ||| أسابيع للمستوى
 The stages, and the levels inside each one ||| المراحل، والمستويات اللي جواها
 Their names ||| أسماء المستويات
-Each level runs five weeks with ten lectures, and a test at the end of it decides the next level. ||| كل مستوى 5 أسابيع و10 محاضرات، وامتحان في آخر كل مستوى هو اللي يحدد اللي بعده.
-The course that covers this is our ||| الكورس اللي بيغطي الموضوع ده عندنا هو
-Start from the course itself ||| ابدأ من الكورس نفسه
-The course page has the levels, the lectures in each level, and how to start. ||| صفحة الكورس فيها المستويات، وعدد المحاضرات في كل مستوى، وإزاي تبدأ.
+Each level runs five weeks with ten lectures, and a test at the end of it decides the next level. ||| كل مستوى 5 أسابيع و10 محاضرات، واختبار في آخر كل مستوى هو اللي يحدد اللي بعده.
+The course that covers this is our ||| الدورة اللي بتغطي الموضوع ده عندنا هي
+Start from the course itself ||| ابدأ من الدورة نفسها
+The course page has the levels, the lectures in each level, and how to start. ||| صفحة الدورة فيها المستويات، وعدد المحاضرات في كل مستوى، وإزاي تبدأ.
 Leave your name and number and we will call you. ||| سيب اسمك ورقمك وهنكلمك.
 Who is the course for? ||| الدورة لمين؟
 For me ||| لنفسي
@@ -2721,12 +2721,12 @@ About ZIA ||| عن ZIA
 Start free ||| ابدأ مجاناً
 How it starts ||| بيبدأ إزاي
 Three steps, and you are in a group. ||| تلات خطوات وتبقى في مجموعة.
-Take a free placement test ||| اعمل امتحان تحديد مستوى مجاني
+Take a free placement test ||| اعمل اختبار تحديد مستوى مجاني
 Attend a free trial lecture ||| احضر محاضرة تجريبية
 Start in your group ||| ابدأ في مجموعتك
 Then we book you a free lecture in a group that fits your level. ||| وبعدها بنحجز لك محاضرة مجانية في مجموعة على مقاس مستواك.
 You came here for a free lecture. ||| انت جاي تحضر محاضرة مجانية.
-You came here for the free level test. ||| انت جاي تعمل امتحان تحديد المستوى المجاني.
+You came here for the free level test. ||| انت جاي تعمل اختبار تحديد المستوى المجاني.
 Choose a course type ||| اختار نوع الدورة
 Also in ||| موجود كمان بـ
 The test that confirms your level and settles your group for good. ||| الاختبار اللي بيأكد مستواك ويثبّت مجموعتك نهائي.

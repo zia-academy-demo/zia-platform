@@ -4,7 +4,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 69
+SCHEMA_VERSION = 70
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -347,6 +347,8 @@ def init_schema(db):
         _migrate_54(db)
     if ver < 68:
         _migrate_68(db)
+    if ver < 70:
+        _migrate_70(db)
     if ver < 69:
         _migrate_69(db)
     if ver < 67:
@@ -1169,6 +1171,32 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_70(db):
+    """Schema 70: a notification keeps the sentence it was written from, so it can be read in the reader's language.
+
+    Until now the body was translated once, at the moment it was sent, into the language the account had that day;
+    a reader who switched language afterwards kept reading the old one. The body stays exactly as it was (nothing is
+    rewritten and no old notification is lost), and the sentence and its arguments are stored beside it: the screen
+    translates them when it draws the row. Old rows that are a known sentence word for word are matched back to it,
+    so they follow the language too; a sentence with numbers in it cannot be matched safely and stays as written.
+    """
+    cols = [r[1] for r in db.execute("PRAGMA table_info(messages)")]
+    for col, ddl in (("tkey", "TEXT DEFAULT ''"), ("targs", "TEXT DEFAULT ''")):
+        if col not in cols:
+            db.execute("ALTER TABLE messages ADD COLUMN %s %s" % (col, ddl))
+    from .ar import AR
+    back = {}
+    for k, v in AR.items():
+        v = (v or "").strip()
+        if v and "%" not in v and v not in back:
+            back[v] = k
+    for row in db.execute("SELECT id, body FROM messages WHERE COALESCE(tkey, '') = ''").fetchall():
+        key = back.get((row[1] or "").strip())
+        if key:
+            db.execute("UPDATE messages SET tkey=? WHERE id=?", (key, row[0]))
     db.commit()
 
 

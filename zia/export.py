@@ -95,7 +95,7 @@ def sheet_list(db):
                        (SELECT COUNT(*) FROM sessions s WHERE s.group_id=g.id) total
                 FROM groups g JOIN levels l ON l.id=g.level_id LEFT JOIN users t ON t.id=g.teacher_id
                 ORDER BY g.status, g.start_date DESC""", db=db)
-    s.append(("المجموعات", ["المجموعة", "المستوى", "الإنستراكتور", "النظام", "نوع الكورس", "الأيام", "من", "إلى", "السعة",
+    s.append(("المجموعات", ["المجموعة", "المستوى", "الإنستراكتور", "النظام", "نوع الدورة", "الأيام", "من", "إلى", "السعة",
                           "عدد الطلاب", "الحالة", "تاريخ البداية", "المكان", "لينك أونلاين", "محاضرات اتعملت", "إجمالي المحاضرات"],
               [[r["name"], "مستوى %s" % r["lnum"], r["tname"], MODE_AR.get(r["mode"], r["mode"]), r["course_type"],
                 days_ar(r["days"]), r["start_time"], r["end_time"], r["capacity"], r["seats"],

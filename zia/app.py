@@ -516,7 +516,7 @@ def register(app):
         return dict(_=_, csrf=csrf, lang=lang, L=LANDING.get(lang, LANDING["en"]), nav_courses=nav_courses, pick_courses=pick_courses,
                     meta_title=info["title"], meta_description=info["description"],
                     robots_meta=seo.robots_meta(), asset_base=seo.site(),
-                    canonical=canon, alternates=getattr(g, "page_alternates", None) or (seo.alternates(request.path) if canon else []), ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, fup_count=fup_count, prices=prices, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
+                    canonical=canon, alternates=getattr(g, "page_alternates", None) or (seo.alternates(request.path) if canon else []), ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, fup_count=fup_count, prices=prices, msg_text=S.msg_text, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
                     me=g.get("user"), who=who, once=once, wa_link=S.wa_link, money=lambda v: "{:,}".format(int(v or 0)), today=S.today().isoformat())
 
     MONTH_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
@@ -1001,7 +1001,7 @@ def register(app):
         items = [(slug, entry, C.course_label(entry["type"], lang) if entry.get("type") else entry[lang]["h1"])
                  for slug, entry in CS.listed()]
         g.page_meta = {"title": "دوراتنا | ZIA Academy" if lang == "ar" else "Our courses | ZIA Academy",
-                       "description": ("كل كورس في صفحته: هو إيه، ولمين، وإزاي تبدأ. أو اعمل اختبار تحديد المستوى المجاني."
+                       "description": ("كل دورة في صفحتها: هي إيه، ولمين، وإزاي تبدأ. أو اعمل اختبار تحديد المستوى المجاني."
                                        if lang == "ar" else
                                        "Every course on its own page: what it is, who it is for, and how to start.")}
         return render_template("public/courses.html", items=items, lang=lang,

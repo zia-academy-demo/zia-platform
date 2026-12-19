@@ -249,5 +249,5 @@
 {% if not pays and not refunds %}<p class="muted">—</p>{% endif %}
 {% set pend = pays|selectattr('status','equalto','pending')|list %}<p class="small muted">{{ _('Total paid') }}: <b>{{ money(money_in) }}</b> · {{ _('Refunded') }}: <b>{{ money(money_back) }}</b> · {{ _('Net') }}: <b>{{ money(money_in - money_back) }}</b>{% if pend %} · {{ _('Waiting for review') }}: <b>{{ money(pend|sum(attribute='amount')) }}</b>{% endif %}</p></div>
 <div class="card"><h3>{{ _('Follow-ups') }}</h3>{% for f in fups %}<div class="li row"><span>{{ _(f.kind|capitalize) }} · <small class="muted">{{ f.note }}</small></span>{{ m.badge(f.status) }}</div>{% else %}<p class="muted">—</p>{% endfor %}</div></div>
-{% if msgs %}<div class="card"><h3>{{ _('Recent messages') }}</h3>{% for x in msgs %}<div class="li small">{{ x.created_at|dt }} · {{ x.kind }}<div class="muted">{{ x.body }}</div></div>{% endfor %}</div>{% endif %}
+{% if msgs %}<div class="card"><h3>{{ _('Recent messages') }}</h3>{% for x in msgs %}<div class="li small">{{ x.created_at|dt }} · {{ x.kind }}<div class="muted">{{ msg_text(x) }}</div></div>{% endfor %}</div>{% endif %}
 {% endblock %}
