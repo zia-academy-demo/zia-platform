@@ -16,11 +16,7 @@
 <a class="btn small" href="{{ url_for('admin_today') }}">{{ _('Who to call today') }}</a></div>
 <p class="small" style="margin:8px 0 0">{{ _('%s people asked and did not book, and today is their day.')|format(leads_due|length|arn) if leads_due|length != 1 else _('One customer asked and did not book, and today is his day.') }} {{ _('Nobody is contacted automatically; a person makes the call and writes what he said.') }}</p>
 {% for r in leads_due[:5] %}<div class="row"><span>{{ r.name }}</span><span class="grow"></span><span class="muted small">{{ r.due_on|d }}</span></div>{% endfor %}</div>{% endif %}
-{% if hr is defined %}<div class="card"><div class="row gap wrap" style="align-items:center">
-<h3 style="margin:0">{{ _('The HR section') }}</h3><span class="grow"></span>
-<a class="btn small" href="{{ url_for('hr_attendance') }}">{{ _('Team attendance') }}</a>
-<a class="btn small" href="{{ url_for('hr_home') }}">{{ _('Open the HR section') }}</a></div>
-<p class="small" style="margin:8px 0 0">{{ _('On the team') }} <b>{{ hr.team|arn }}</b> · {{ _('Contracts ending soon') }} <b>{{ hr.ending|length|arn }}</b>{% if hr.ending %} · {{ _('Soonest:') }} {% for c in hr.ending[:3] %}<a href="{{ url_for('hr_person', uid=c.user_id) }}">{{ c.name }}</a> ({{ c.ends_on|d }}){% if not loop.last %} · {% endif %}{% endfor %}{% endif %}</p></div>{% endif %}
+
 <div class="stats">
 <a class="stat" href="{{ url_for('admin_students') }}"><b>{{ k.students }}</b><span>{{ _('Students') }}</span></a>
 <a class="stat" href="{{ url_for('admin_groups') }}"><b>{{ k.groups }}</b><span>{{ _('Open groups') }}</span></a>
@@ -33,23 +29,16 @@
 <a class="stat" href="{{ url_for('admin_trial') }}"><b>{{ k.trials }}</b><span>{{ _('Trial lectures to arrange') }}</span></a>
 </div>
 
-<div class="card"><div class="row gap wrap" style="align-items:center">
-<h3 style="margin:0">{{ _('Arrivals') }}</h3><span class="grow"></span>
-<div class="row gap wrap">
-{{ m.rangebar('admin_home', rng, a, b) }}</div></div>
-<p class="muted small" style="margin:6px 0 0">{{ _('From') }} {{ a }} {{ _('to') }} {{ b }} · {{ _('every count below opens the people behind it') }}</p>
-<div class="stats mini" style="margin-top:10px">
-{% for kind, labels in kinds.items() %}<a class="stat" href="{{ url_for('admin_overview_list', kind=kind) }}?from={{ a }}&to={{ b }}"><b>{{ ov[kind] }}</b><span>{{ _(labels[0]) }}</span></a>{% endfor %}</div></div>
+
 {% if visits %}
-<div class="card"><div class="page-h"><h3 style="margin:0">{{ _('The site visits') }}</h3><span class="grow"></span>
-<a class="btn small" href="{{ url_for('admin_visits') }}?from={{ a }}&to={{ b }}">{{ _('Day by day') }}</a></div>
+<div class="card"><div class="row gap wrap" style="align-items:center">
+<h3 style="margin:0">{{ _('The site visits') }}</h3><span class="grow"></span>
+{{ m.visitbar('admin_home', a, b, rng) }}</div>
 <div class="stats mini" style="margin-top:10px">
-<div class="stat"><b>{{ visits.visits|arn }}</b><span>{{ _('Visits') }}</span></div>
-<div class="stat"><b>{{ visits.visitors|arn }}</b><span>{{ _('Unique visitors') }}</span></div>
-<div class="stat"><b>{{ visits.looked|arn }}</b><span>{{ _('Reached the courses') }}</span></div>
-<div class="stat"><b>{{ visits.created|arn }}</b><span>{{ _('Created an account') }}</span></div>
-<div class="stat"><b>{{ visits.left|arn }}</b><span>{{ _('Left without an account') }}</span></div></div>
-<p class="muted small" style="margin-top:8px">{{ _("A visitor is a first-party session id on our own site, not a person: a visitor who blocks cookies, or comes back on another device, is counted as a new one. Bots and the staff's own browsing are not counted.") }}</p></div>
+<a class="stat" href="{{ url_for('admin_visits') }}?from={{ a }}&to={{ b }}"><b>{{ visits.visits|arn }}</b><span>{{ _('Visits') }}</span></a>
+<a class="stat" href="{{ url_for('admin_visits') }}?from={{ a }}&to={{ b }}"><b>{{ visits.sessions|arn }}</b><span>{{ _('Unique visitors') }}</span></a>
+{% for k, label in visit_cards %}<a class="stat" href="{{ url_for('admin_visits') }}?from={{ a }}&to={{ b }}&act={{ k }}"><b>{{ visits.counts[k]|arn }}</b><span>{{ _(label) }}</span></a>{% endfor %}</div>
+<p class="muted small" style="margin-top:8px">{{ _('Every number opens the sessions behind it, with the name, the number, what he did and where he stopped. A visitor is a first-party session id on our own site, not a person: the same man on two devices counts twice, and one who never signed up has no name to call.') }}</p></div>
 {% endif %}
 <div class="grid2"><div class="card"><h3>{{ _('Every student, step by step') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Where they are') }}</th><th>{{ _('Last activity') }}</th></tr></thead><tbody>
 {% for r in journey[:12] %}<tr><td><a href="{{ url_for('admin_student', sid=r.id) }}">{{ r.name }}</a></td><td><span class="badge j{{ r.step }}">{{ _(r.label) }}</span></td><td class="muted small">{{ (r.last_at or r.created_at)|dt }}</td></tr>{% else %}<tr><td colspan="3" class="muted">{{ _('No clients yet.') }}</td></tr>{% endfor %}

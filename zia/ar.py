@@ -2780,6 +2780,21 @@ His follow-up has started, and he is in the follow-ups list. ||| متابعته 
 A person appears the moment he creates an account or leaves a number: nothing here waits for a nightly run. A visitor who only browsed without either is counted in the box above, not listed as a lead. ||| الواحد بيظهر أول ما يعمل حساب أو يسيب رقم: مفيش حاجة هنا مستنية تشغيل بالليل. اللي بيتفرج بس من غير حساب بيتحسب في المربع اللي فوق، ومش بيتكتب كليد.
 The home page ||| الصفحة الرئيسية
 pages ||| صفحة
+Opened the home page ||| فتح الصفحة الرئيسية
+Reached the levels ||| وصلوا للمستويات
+Read the articles ||| قرأوا المقالات
+Opened the free plan ||| فتحوا خطة التطوير
+Opened the registration ||| فتحوا صفحة التسجيل
+Signed in ||| سجلوا دخول
+A specific date ||| تاريخ معين
+All visitors ||| كل الزوار
+The session ||| الجلسة
+What it did ||| عمل إيه
+Where it stopped ||| واقف عند
+All the sessions ||| كل الجلسات
+Nobody visited the site in this period. ||| محدش زار الموقع في الفترة دي.
+Every session that came to the site in the period, what it did and where it stopped. A session is not a person: the same man on two devices is two rows, and one who never signed up has no name to call. ||| كل جلسة دخلت الموقع في الفترة، عملت إيه ووقفت فين. الجلسة مش شخص: نفس الواحد على جهازين بيتحسب مرتين، واللي ما سجلش حساب مفيش اسم ولا رقم يتكلم.
+Every number opens the sessions behind it, with the name, the number, what he did and where he stopped. A visitor is a first-party session id on our own site, not a person: the same man on two devices counts twice, and one who never signed up has no name to call. ||| كل رقم بيفتح الجلسات اللي وراه: الاسم، الرقم، عمل إيه، ووقف فين. الزائر جلسة على موقعنا مش شخص: نفس الواحد على جهازين بيتحسب مرتين، واللي ما سجلش حساب مفيش اسم ولا رقم يتكلم.
 """
 
 AR = {}

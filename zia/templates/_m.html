@@ -13,6 +13,12 @@
 <a class="btn small {{ 'primary' if rng=='year' }}" href="{{ url_for(endpoint) }}?range=year">{{ _('This year') }}</a>
 <form method="get" class="row gap" style="margin:0"><input type="date" name="from" value="{{ a }}" data-dt-show="d"><input type="date" name="to" value="{{ b }}" data-dt-show="d"><button class="btn small">{{ _('Pick a range') }}</button></form>
 </div>{% endmacro %}
+{% macro visitbar(endpoint, a, b, rng, act='') %}<div class="row gap wrap">
+<a class="btn small {{ 'primary' if rng=='today' }}" href="{{ url_for(endpoint) }}?range=today{% if act %}&act={{ act }}{% endif %}">{{ _('Today') }}</a>
+<a class="btn small {{ 'primary' if rng=='month' }}" href="{{ url_for(endpoint) }}?range=month{% if act %}&act={{ act }}{% endif %}">{{ _('This month') }}</a>
+<a class="btn small {{ 'primary' if rng=='year' }}" href="{{ url_for(endpoint) }}?range=year{% if act %}&act={{ act }}{% endif %}">{{ _('This year') }}</a>
+<form method="get" class="row gap" style="margin:0">{% if act %}<input type="hidden" name="act" value="{{ act }}">{% endif %}<input type="date" name="day" value="{{ b }}" data-dt-show="d" aria-label="{{ _('A specific date') }}" onchange="this.form.submit()"><noscript><button class="btn small">{{ _('Show') }}</button></noscript></form>
+</div>{% endmacro %}
 {% macro pager(pg, endpoint, keep) %}
 {% if pg and pg.pages > 1 %}
 <div class="pager row gap wrap" style="align-items:center;margin-top:10px">

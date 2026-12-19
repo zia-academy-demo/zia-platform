@@ -1766,18 +1766,13 @@ def register(app):
             t_booked=one("SELECT COUNT(*) c FROM enrollments WHERE created_at>=?", (today,)),
             bookings=one("SELECT COUNT(*) c FROM enrollments WHERE status IN ('active','pending_payment','waitlist')"))
         alerts = q("SELECT * FROM messages WHERE student_id=? AND via!='whatsapp' ORDER BY id DESC LIMIT 6", (g.user["id"],))
-        # the arrivals block: who did what inside the period the admin picks, not a fixed "today"
         a, b, b_next = overview_range()
-        ov = {kind: len(overview_rows(kind, a, b, b_next)) for kind in OVERVIEW_KINDS}
         # the site's own numbers are the owner's: no other role sees them, in the page or in the menu
-        visits = site_visits(a, b_next) if g.user["role"] == "owner" else None
+        visits = visits_report(get_db(), a, b_next) if g.user["role"] == "owner" else None
         # the copy that lives outside the hosting account: shown here so a silent failure is not silent
         from . import backup as B
         offsite = B.offsite_status(os.path.dirname(app.config["DATABASE"]))
         from . import errors as E
-        # the HR section's numbers on the owner's own overview: who is on the team, whose paper runs out soon
-        hr_team = one("SELECT COUNT(*) c FROM users WHERE active=1 AND role IN ('teacher','admin','management','supervisor','ops')")
-        hr_ending = _hr.contracts_ending(get_db())
         last_bk = B.last_backup(os.path.join(os.path.dirname(app.config["DATABASE"]), "backups"))
         bk_age_h = None
         if last_bk:
@@ -1787,10 +1782,10 @@ def register(app):
             except OSError:
                 bk_age_h = None
         return render_template("admin/home.html", k=k, journey=journey_rows(), instructors=instructor_rows(), alerts=alerts,
-                               ov=ov, kinds=OVERVIEW_KINDS, a=a, b=b, rng=request.args.get("range", "custom"),
-                               visits=visits, offsite=offsite, last_bk=last_bk, bk_age_h=bk_age_h,
+                               a=a, b=b, rng=request.args.get("range", "custom"),
+                               visits=visits, visit_cards=[(vk, VISIT_LABELS[vk]) for vk in VISIT_ACTIONS],
+                               offsite=offsite, last_bk=last_bk, bk_age_h=bk_age_h,
                                err_new=E.unseen(get_db()) if g.user["role"] in ("owner", "admin") else 0,
-                               hr=dict(team=hr_team, ending=hr_ending),
                                leads_due=C.due_today(get_db()))
 
     OVERVIEW_KINDS = {
@@ -1810,7 +1805,10 @@ def register(app):
         """The period the arrivals block counts over: today by default, or whatever two dates the admin picks."""
         today = S.today()
         preset = request.args.get("range", "")
-        if preset == "month":
+        day = (request.args.get("day") or "")[:10]
+        if day:
+            a = b = day
+        elif preset == "month":
             a, b = today.replace(day=1).isoformat(), today.isoformat()
         elif preset == "year":
             a, b = today.replace(month=1, day=1).isoformat(), today.isoformat()
@@ -1830,35 +1828,80 @@ def register(app):
             a, b = b, a
         return a, b, (db_ + timedelta(days=1)).isoformat()
 
-    def site_visits(a, b_next):
-        """What the public site did in the period, from our own log: visits, visitors, who reached the courses, who
-        made an account, and who looked and left without one. A visitor is a first-party session id, not a person."""
-        db = get_db()
-        one = lambda sql, args=(): q(sql, args, one=True, db=db)["c"]
-        visits = one("""SELECT COUNT(*) c FROM site_views WHERE kind='page' AND path<>'/login'
-                        AND day>=? AND day<?""", (a, b_next))
-        visitors = one("""SELECT COUNT(DISTINCT sid) c FROM site_views WHERE kind='page' AND path<>'/login'
-                          AND day>=? AND day<?""", (a, b_next))
-        looked = one("""SELECT COUNT(DISTINCT sid) c FROM site_views WHERE kind IN ('courses','levels')
-                        AND day>=? AND day<?""", (a, b_next))
-        created = one("""SELECT COUNT(*) c FROM users WHERE role='student'
-                         AND substr(created_at,1,10)>=? AND substr(created_at,1,10)<?""", (a, b_next))
-        # a visitor who never got an account on any visit: he came, looked, and went
-        left = one("""SELECT COUNT(DISTINCT sid) c FROM site_views
-                      WHERE kind='page' AND path<>'/login' AND day>=? AND day<? AND user_id IS NULL
-                        AND sid NOT IN (SELECT sid FROM site_views WHERE user_id IS NOT NULL)""", (a, b_next))
-        per_day = [dict(r) for r in q("""SELECT day,
-                       SUM(CASE WHEN kind='page' AND path<>'/login' THEN 1 ELSE 0 END) visits,
-                       COUNT(DISTINCT CASE WHEN kind='page' AND path<>'/login' THEN sid END) visitors,
-                       COUNT(DISTINCT CASE WHEN kind<>'page' THEN sid END) looked
-                     FROM site_views WHERE day>=? AND day<? GROUP BY day ORDER BY day DESC LIMIT 62""",
-                   (a, b_next), db=db)]
-        made = {r["d"]: r["c"] for r in q("""SELECT substr(created_at,1,10) d, COUNT(*) c FROM users
-                                             WHERE role='student' AND substr(created_at,1,10)>=?
-                                               AND substr(created_at,1,10)<? GROUP BY 1""", (a, b_next), db=db)}
-        for d in per_day:
-            d["created"] = made.pop(d["day"], 0)
-        return dict(visits=visits, visitors=visitors, looked=looked, created=created, left=left, days=per_day)
+    VISIT_ACTIONS = ("home", "courses", "levels", "articles", "stories", "register", "login", "account", "tested", "booked")
+    VISIT_LABELS = {
+        "home": "Opened the home page",
+        "courses": "Reached the courses",
+        "levels": "Reached the levels",
+        "articles": "Read the articles",
+        "stories": "Opened the free plan",
+        "register": "Opened the registration",
+        "login": "Signed in",
+        "account": "Created an account",
+        "tested": "Took the placement test",
+        "booked": "Booked a group",
+    }
+    WHERE_NAMES = {"/": "The home page", "/register": "Registration", "/articles": "The articles",
+                   "/login": "Sign-in", "/stories": "The free development plan",
+                   "/#courses": "The courses", "/#levels": "The levels"}
+
+    def visits_report(db, a, b_next, act=""):
+        """What the public site did in the period, from our own log, one row per session: the name and the number when
+        the person signed up, what he did, and where he stopped. A visitor is a first-party session id, not a person:
+        the same man on two devices is two rows, and one who never signed up has no name to call."""
+        rows = q("""SELECT v.sid, COUNT(*) pages, MAX(v.at) last_at,
+                      MAX(CASE WHEN v.user_id IS NOT NULL THEN v.user_id END) uid,
+                      MAX(CASE WHEN v.kind='page' AND v.path='/' THEN 1 ELSE 0 END) home,
+                      MAX(CASE WHEN v.kind='courses' OR v.path LIKE '/courses%' OR v.path LIKE '/course/%' THEN 1 ELSE 0 END) courses,
+                      MAX(CASE WHEN v.kind='levels' THEN 1 ELSE 0 END) levels,
+                      MAX(CASE WHEN v.path LIKE '/articles%' THEN 1 ELSE 0 END) articles,
+                      MAX(CASE WHEN v.path LIKE '/stories%' THEN 1 ELSE 0 END) stories,
+                      MAX(CASE WHEN v.path LIKE '/register%' THEN 1 ELSE 0 END) register,
+                      MAX(CASE WHEN v.path LIKE '/login%' THEN 1 ELSE 0 END) login
+                    FROM site_views v WHERE v.day>=? AND v.day<? GROUP BY v.sid ORDER BY last_at DESC""",
+                 (a, b_next), db=db)
+        sids = [r["sid"] for r in rows]
+        last = {}
+        if sids:
+            marks = ",".join("?" * len(sids))
+            for r in q("""SELECT sid, path FROM site_views WHERE id IN
+                          (SELECT MAX(id) FROM site_views WHERE sid IN (%s) AND day>=? AND day<?
+                            GROUP BY sid)""" % marks, sids + [a, b_next], db=db):
+                last[r["sid"]] = r["path"]
+        uids = sorted({r["uid"] for r in rows if r["uid"]})
+        people, tested, booked = {}, set(), set()
+        if uids:
+            marks = ",".join("?" * len(uids))
+            people = {r["id"]: r for r in q("SELECT id, name, phone FROM users WHERE id IN (%s)" % marks, uids, db=db)}
+            tested = {r["user_id"] for r in q(
+                "SELECT DISTINCT user_id FROM audit WHERE action='placement_done' AND user_id IN (%s)" % marks, uids, db=db)}
+            booked = {r["student_id"] for r in q(
+                "SELECT DISTINCT student_id FROM enrollments WHERE status!='dropped' AND student_id IN (%s)" % marks,
+                uids, db=db)}
+        out = []
+        for r in rows:
+            d = dict(r)
+            tags = [k for k in ("home", "courses", "levels", "articles", "stories", "register", "login") if d.get(k)]
+            if r["uid"]:
+                tags.append("account")
+                if r["uid"] in tested:
+                    tags.append("tested")
+                if r["uid"] in booked:
+                    tags.append("booked")
+            d["tags"] = tags
+            d["last_path"] = last.get(r["sid"]) or ""
+            d["where"] = WHERE_NAMES.get(d["last_path"], "")
+            p = people.get(r["uid"]) or {}
+            d["name"] = p["name"] if p else ""
+            d["phone"] = (p["phone"] or "") if p else ""
+            d["when"] = (r["last_at"] or "")[:16]
+            out.append(d)
+        counts = {k: len([r for r in out if k in r["tags"]]) for k in VISIT_ACTIONS}
+        visits = q("""SELECT COUNT(*) c FROM site_views WHERE kind='page' AND path<>'/login'
+                      AND day>=? AND day<?""", (a, b_next), one=True, db=db)["c"]
+        shown = [r for r in out if act in r["tags"]] if act else out
+        return dict(rows=shown, counts=counts, visits=visits, sessions=len(out),
+                    left=len([r for r in out if not r["uid"]]))
 
     def overview_rows(kind, a, b, b_next, term="", status=""):
         """Who did the thing in this period: the name, the phone, when they registered, their level and state."""
@@ -1926,10 +1969,16 @@ def register(app):
     @app.route("/admin/visits")
     @need("owner")
     def admin_visits():
-        """The public site's own numbers, day by day, over the same period the arrivals use."""
+        """The visits of the period as rows: who came, what he did, and where he stopped. No day-by-day table: the
+        owner reads it to see what the site is losing, not to audit the calendar."""
         a, b, b_next = overview_range()
-        return render_template("admin/visits.html", v=site_visits(a, b_next), a=a, b=b,
-                               rng=request.args.get("range", "custom"))
+        act = request.args.get("act", "")
+        if act not in VISIT_ACTIONS:
+            act = ""
+        v = visits_report(get_db(), a, b_next, act)
+        return render_template("admin/visits.html", v=v, a=a, b=b, act=act,
+                               actions=[(k, VISIT_LABELS[k]) for k in VISIT_ACTIONS],
+                               rng=request.args.get("range", "day" if request.args.get("day") else "custom"))
 
     @app.route("/admin/security")
     @need("owner")
