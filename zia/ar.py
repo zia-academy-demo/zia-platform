@@ -177,6 +177,7 @@ Exams ||| الامتحانات
 Skills ||| المهارات
 ZIA Academy on Facebook ||| ZIA Academy على فيسبوك
 ZIA Academy on Instagram ||| ZIA Academy على إنستجرام
+ZIA Academy on TikTok ||| ZIA Academy على تيك توك
 ZIA Academy on Google: location and reviews ||| ZIA Academy على جوجل: الموقع والتقييمات
 A 10 to 15 minute Zoom chat confirms your level. ||| مكالمة زوم من 10 لـ 15 دقيقة مع مدرس بتأكد مستواك.
 A group meets exactly %d days a week. ||| المجموعة بتتقابل %d أيام بالظبط في الأسبوع.
