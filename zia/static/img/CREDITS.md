@@ -45,3 +45,22 @@ card has its own photo. Same treatment: 1400x700, JPEG (progressive) plus WebP, 
 | --- | --- | --- |
 | cover-startzero.jpg / .webp | start-english-from-zero | https://www.pexels.com/photo/pensive-female-student-writing-notes-while-studying-in-light-room-6237957/ |
 | cover-bands.jpg / .webp | ielts-band-scores | https://www.pexels.com/photo/young-man-in-beige-hoodie-reading-and-studying-at-home-6958538/ |
+
+## Article covers, fifth set (added 19 Dec 2026)
+
+Every article now has its own photo: these ten replace the covers that two or three articles were sharing.
+Same treatment: cropped to 1400x700, JPEG (progressive) plus WebP, Pexels License (free for commercial use,
+no attribution required, modification allowed). No branch photo is used on an article.
+
+| File | Article | Pexels source page |
+| --- | --- | --- |
+| cover-forgot.jpg / .webp | english-you-forgot | https://www.pexels.com/photo/stack-of-opened-books-on-wooden-table-192928/ |
+| cover-threelangs.jpg / .webp | child-between-three-languages | https://www.pexels.com/photo/kids-looking-at-the-alphabet-placards-on-the-table-8087863/ |
+| cover-callcentre.jpg / .webp | call-centre-english-egypt | https://www.pexels.com/photo/a-call-center-agent-wearing-headphones-8204385/ |
+| cover-alone.jpg / .webp | conversation-with-nobody-to-practise-with | https://www.pexels.com/photo/calm-woman-talking-on-phone-in-kitchen-7014594/ |
+| cover-europe.jpg / .webp | english-for-arabic-speakers-in-europe | https://www.pexels.com/photo/woman-relaxing-with-phone-in-sicilian-street-32733422/ |
+| cover-certificate.jpg / .webp | accredited-english-certificate | https://www.pexels.com/photo/photograph-of-people-s-hands-holding-white-diplomas-7972735/ |
+| cover-placement.jpg / .webp | placement-test-what-it-measures | https://www.pexels.com/photo/students-sitting-at-their-desks-6683965/ |
+| cover-onlinekids.jpg / .webp | online-english-for-kids | https://www.pexels.com/photo/a-boy-in-an-online-class-5303580/ |
+| cover-gulf.jpg / .webp | english-course-online-gulf | https://www.pexels.com/photo/a-man-studying-at-home-8553908/ |
+| cover-maghreb.jpg / .webp | cours-anglais-en-ligne-maghreb | https://www.pexels.com/photo/urban-street-scene-in-casablanca-morocco-30478496/ |
