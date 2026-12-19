@@ -1058,3 +1058,13 @@ details.acc-num>summary b{font-size:17px}}
 .consent span{color:var(--tx)}
 .consent-line{display:block;margin-top:6px;font-size:.95em}
 .btn[disabled]{opacity:.5;cursor:not-allowed;box-shadow:none}
+
+/* «ترجم» under a note: a quiet link, and the translation sits under the text it belongs to */
+.tr-btn{border:0;background:none;color:var(--p,#7e1337);font:inherit;font-size:13px;padding:2px 0;margin:2px 0 0;
+  cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tr-btn[hidden]{display:none}
+.tr-btn:disabled{opacity:.6;cursor:default}
+.tr-out{margin-top:6px;padding:8px 10px;border-inline-start:3px solid var(--gold,#c8a24a);
+  background:#fbf6ee;border-radius:8px;font-size:14px;line-height:1.7}
+.tr-out[hidden]{display:none}
+.tr-src{display:block;margin-top:4px;font-size:11px;color:#6d5f63}

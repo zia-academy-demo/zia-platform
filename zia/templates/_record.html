@@ -33,7 +33,7 @@
 <p class="small">{{ _('Only the owner can delete a note.') }}</p>
 {% for n in notes %}<div class="li"><div class="row small"><b>{{ who(n.author_id) }}</b><span class="muted">{{ _(role_name(n.arole)) if n.arole else '' }} · {{ n.created_at|dt }}</span><span class="grow"></span><span class="badge {{ 'b-active' if n.roles_open else 'b-pending' }}">{{ n.roles_label }}</span>
 {% if me.role == 'owner' %}<form method="post" action="{{ url_for('student_note_delete', sid=u.id, nid=n.id) }}" style="display:inline" data-confirm="{{ _('Delete this note?') }}">{{ m.csrf_in() }}<button class="btn small">{{ _('Delete') }}</button></form>{% endif %}</div>
-<div>{{ n.body }}</div>{% if n.video %}<a class="btn small" href="{{ url_for('student_note_video', sid=u.id, nid=n.id) }}" target="_blank" rel="noopener">{{ _('Open the video') }}</a>{% endif %}</div>
+<div class="note-body">{{ n.body }}</div><button type="button" class="tr-btn" hidden>{{ _('Translate') }}</button><div class="tr-out" hidden></div>{% if n.video %}<a class="btn small" href="{{ url_for('student_note_video', sid=u.id, nid=n.id) }}" target="_blank" rel="noopener">{{ _('Open the video') }}</a>{% endif %}</div>
 {% else %}<p class="muted">{{ _('No notes yet.') }}</p>{% endfor %}
 {% if can_note %}<form method="post" action="{{ url_for('student_note_add', sid=u.id) }}" enctype="multipart/form-data" class="stack">{{ m.csrf_in() }}<input type="hidden" name="next" value="{{ next_url }}">
 <textarea name="body" rows="3" maxlength="4000" placeholder="{{ _('Write the evaluation here') }}"></textarea>

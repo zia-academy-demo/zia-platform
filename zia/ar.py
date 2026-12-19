@@ -2740,6 +2740,12 @@ The opening balance is saved. ||| الرصيد الافتتاحي اتحفظ.
 Transfer ||| تحويل
 Card ||| فيزا/كارت
 Visa ||| فيزا
+Translate ||| ترجم
+Translating… ||| بيترجم…
+Machine translation ||| ترجمة آلية
+browser translator ||| مترجم المتصفح
+This note is already in the interface language. ||| النص ده مكتوب بلغة الواجهة أصلاً.
+Translation is not available right now. ||| الترجمة مش متاحة دلوقتي.
 ZIA Academy's team may contact me by phone and send me messages on WhatsApp. ||| أن يتواصل معي فريق ZIA هاتفيًا ويُرسل لي الرسائل على الواتساب.
 You can send the word "stop" at any time when you do not want to receive any WhatsApp messages. ||| ويمكنك إرسال كلمة «توقف» في أي وقت عندما لا تريد أن يصلك أي رسائل على الواتساب.
 """

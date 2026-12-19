@@ -148,4 +148,8 @@
 </script>
 <script src="{{ url_for('static', filename='app.js') }}?v={{ asset_v('app.js') }}"></script>
 <script src="{{ url_for('static', filename='r3.js') }}"></script>
+<script src="{{ url_for('static', filename='translate.js') }}" id="tr-script" defer
+        data-working="{{ _('Translating…') }}" data-machine="{{ _('Machine translation') }}"
+        data-source="{{ _('browser translator') }}" data-same="{{ _('This note is already in the interface language.') }}"
+        data-failed="{{ _('Translation is not available right now.') }}"></script>
 </body></html>
