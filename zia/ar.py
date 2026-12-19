@@ -2737,6 +2737,9 @@ The expense is recorded. ||| المصروف اتسجل.
 It is deleted. ||| اتشال.
 The receipt number is saved. ||| رقم الإيصال اتحفظ.
 The opening balance is saved. ||| الرصيد الافتتاحي اتحفظ.
+Transfer ||| تحويل
+Card ||| فيزا/كارت
+Visa ||| فيزا
 """
 
 AR = {}

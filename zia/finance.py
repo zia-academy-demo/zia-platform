@@ -10,6 +10,8 @@ from .i18n import tr
 METHODS = ("cash", "bank", "wallet")
 EXPENSE_METHODS = ("cash", "bank", "wallet", "transfer", "card")
 METHOD_AR = {"cash": "كاش", "bank": "حساب بنكى", "wallet": "محفظة", "transfer": "تحويل", "card": "فيزا/كارت", "visa": "فيزا"}
+METHOD_EN = {"cash": "Cash", "bank": "Bank account", "wallet": "Wallet", "transfer": "Transfer",
+             "card": "Card", "visa": "Visa"}
 CATEGORIES = ["إيجار", "مرتبات", "كهربا ومياه", "إنترنت", "صيانة", "دعاية وإعلانات", "مستلزمات", "مواصلات", "مصاريف بنكية", "أخرى"]
 
 
@@ -190,7 +192,8 @@ def day_cash(db, day):
 
 
 def register_finance(app, ns):
-    app.jinja_env.globals["method_ar"] = lambda mm: METHOD_AR.get(mm or "", mm or "")
+    # the method of a payment is a label, not data: it reads in the language of whoever is looking at it
+    app.jinja_env.globals["method_ar"] = lambda mm: tr(g.lang, METHOD_EN.get(mm or "", mm or ""))
     need = ns.need
     commit = ns.commit
     flash_ = ns.flash_

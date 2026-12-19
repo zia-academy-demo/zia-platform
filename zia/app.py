@@ -2606,8 +2606,9 @@ def register(app):
                 return redirect(url_for("admin_student", sid=sid))
             try:
                 check_start_day(f.get("start_date", ""), form_days(f))
-                gname = clean(f.get("name"), 80) or ("%s · %s · %s" % (lvl(lv["number"]), ct_name(stu["course_type"]),
-                                                                      tr(g.lang, "Offline") if stu["mode"] == "offline" else tr(g.lang, "Online")))
+                # the name is built from the group's own parts (level, its number, the instructor) when it is
+                # drawn, so it can never freeze in the language of whoever opened it
+                gname = clean(f.get("name"), 80)
                 gid = S.create_group(get_db(), gname, lv["id"], to_int(f.get("teacher_id")) or None,
                                      stu["mode"] or "offline", form_days(f), f.get("start_time", ""), f.get("end_time", ""),
                                      to_int(f.get("capacity"), 10), f.get("start_date", ""), to_int(f.get("min_students"), 4),

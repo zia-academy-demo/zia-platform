@@ -1397,6 +1397,33 @@ def send_message(db, user_id, kind, body, dedupe=None, args=(), link="", wa=True
               (user_id, "inapp", kind, body, key, targs, link, dedupe, "unread", wa_status, via), db=db)
 
 
+# A group used to be named with the words of whoever opened it («A1 Low · إنجليزي عام · أونلاين»), and that
+# label went into the notification written at the time. The words are few and fixed, so an old notification can
+# still read in English: each part is looked up here. Nothing else in an argument is touched.
+LEGACY_PART_EN = {
+    "أونلاين": "Online",
+    "أوفلاين": "Offline",
+    "أوفلاين — فرع المنصورة": "Offline — Mansoura branch",
+    "أوفلاين (خلصت)": "Offline (finished)",
+    "برايفت": "Private",
+    "إنجليزي عام": "General English",
+    "إنجليزي أعمال": "Business English",
+    "مراهقين": "Teens",
+    "أطفال": "Kids",
+    "كورس مكثف": "Intensive",
+    "آيلتس": "IELTS",
+}
+
+
+def arg_text(value, lang):
+    """An argument of a notification, in the reader's language: a sentence becomes its translation, and an old
+    group label has each of its parts read in the same words the platform uses today."""
+    text = str(value)
+    if lang != "en" or " · " not in text:
+        return tr(lang, text)
+    return " · ".join(LEGACY_PART_EN.get(p.strip(), p.strip()) for p in text.split(" · "))
+
+
 def msg_text(row, lang=None):
     """One notification as the reader reads it now, not as it was written the day it was sent.
 
@@ -1417,7 +1444,7 @@ def msg_text(row, lang=None):
         raw = ""
     if raw:
         try:
-            args = tuple(tr(lang or getattr(_g, "lang", "ar"), str(a)) for a in json.loads(raw))
+            args = tuple(arg_text(a, lang or getattr(_g, "lang", "ar")) for a in json.loads(raw))
             return txt % args
         except (TypeError, ValueError):
             return row["body"]
