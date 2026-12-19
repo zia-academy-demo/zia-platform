@@ -33,7 +33,7 @@ STEP_NAMES = (
     ("/articles", "The articles"),
 )
 
-SEGMENTS = ("", "accounts", "visitors", "tested", "untested")
+SEGMENTS = ("", "all", "accounts", "visitors", "tested", "untested")
 
 
 def utc_bounds(day):
@@ -210,6 +210,103 @@ def visitors_for(db, a, b):
 
 
 
+FOLLOWUP_KINDS = {"absence": "Was absent", "unpaid": "Owes money", "renewal": "Renewal",
+                  "placement": "Wants the placement test", "manual": "Asked for something"}
+
+
+def touch_words(n, lang):
+    """How many times he was spoken to, in the words of the office: first time, second time, third time."""
+    if not n:
+        return "Not yet" if lang != "ar" else "لسه"
+    if lang == "ar":
+        return {1: "أول مرة", 2: "تاني مرة", 3: "تالت مرة", 4: "رابعة مرة", 5: "خامسة مرة"}.get(n, "%d مرة" % n)
+    return {1: "First time", 2: "Second time", 3: "Third time", 4: "Fourth time", 5: "Fifth time"}.get(n, "%d times" % n)
+
+
+def called_today(db, lo, hi):
+    """How many people were actually spoken to today: one person counts once, whether he is a lead, a student with a
+    follow-up record, or both."""
+    keys = set()
+    for r in q("""SELECT e.lead_id, (SELECT student_id FROM leads WHERE id=e.lead_id) sid FROM lead_events e
+                  WHERE e.at>=? AND e.at<? AND e.note LIKE 'اتصال%'""", (lo, hi), db=db):
+        keys.add(("u", r["sid"]) if r["sid"] else ("l", r["lead_id"]))
+    for r in q("""SELECT f.student_id sid FROM followup_log l JOIN followups f ON f.id=l.followup_id
+                  WHERE l.at>=? AND l.at<?""", (lo, hi), db=db):
+        keys.add(("u", r["sid"]))
+    return len(keys)
+
+
+def calls_for(db, day):
+    """The call list of the day, built only from what the platform already records: the follow-up plan's own steps,
+    the people who came in today, whoever is waiting for a placement test, and every open follow-up record. One row
+    per person, with how many times he was spoken to, when the last time was, and the last words written on him.
+    Whoever was spoken to today leaves the list until his next step comes round."""
+    d = day.isoformat()
+    lo, hi = utc_bounds(d)
+    out = {}
+    for l in q("""SELECT l.id, l.name, l.phone, l.stage, l.note, l.created_at, l.student_id,
+                   (SELECT MIN(s.due_on) FROM lead_steps s WHERE s.lead_id=l.id AND s.status='due') due_on,
+                   (SELECT s.id FROM lead_steps s WHERE s.lead_id=l.id AND s.status='due' ORDER BY s.due_on LIMIT 1) step_id,
+                   (SELECT COUNT(*) FROM lead_events e WHERE e.lead_id=l.id AND e.note LIKE 'اتصال%') touches,
+                   (SELECT MAX(e.at) FROM lead_events e WHERE e.lead_id=l.id AND e.note LIKE 'اتصال%') last_contact,
+                   (SELECT e.note FROM lead_events e WHERE e.lead_id=l.id ORDER BY e.id DESC LIMIT 1) last_note,
+                   (SELECT COUNT(*) FROM enrollments e WHERE e.student_id=l.student_id AND e.status!='dropped') enrolled,
+                   (SELECT COUNT(*) FROM lead_events e WHERE e.lead_id=l.id AND e.at>=? AND e.at<? AND e.note LIKE 'اتصال%') today
+                 FROM leads l WHERE l.stage NOT IN ('registered','lost')""", (lo, hi), db=db):
+        if l["enrolled"] or l["today"]:
+            continue
+        why = []
+        if l["due_on"] and l["due_on"] <= d:
+            why.append("The follow-up plan")
+        if lo <= (l["created_at"] or "") < hi:
+            why.append("Came in today")
+        if l["stage"] == "placement":
+            why.append("Wants the placement test")
+        if not why:
+            continue
+        key = ("u", l["student_id"]) if l["student_id"] else ("l", l["id"])
+        out[key] = dict(kind="lead", lead_id=l["id"], followup_id=None, uid=l["student_id"], name=l["name"],
+                        phone=l["phone"] or "", why=why, touches=l["touches"], last_contact=l["last_contact"],
+                        last_note=l["last_note"] or l["note"] or "", step_id=l["step_id"], due_on=l["due_on"])
+    for f in q("""SELECT f.id, f.kind, f.note, f.next_action_at, u.id uid, u.name, u.phone,
+                  (SELECT COUNT(*) FROM followup_log l WHERE l.followup_id=f.id) touches,
+                  (SELECT MAX(l.at) FROM followup_log l WHERE l.followup_id=f.id) last_contact,
+                  (SELECT l.note FROM followup_log l WHERE l.followup_id=f.id ORDER BY l.id DESC LIMIT 1) last_note,
+                  (SELECT COUNT(*) FROM followup_log l WHERE l.followup_id=f.id AND l.at>=? AND l.at<?) today
+                FROM followups f JOIN users u ON u.id=f.student_id WHERE f.status!='resolved'""", (lo, hi), db=db):
+        if f["today"]:
+            continue
+        if f["next_action_at"] and (f["next_action_at"] or "")[:10] > d:
+            continue
+        key = ("u", f["uid"])
+        row = dict(kind="followup", lead_id=None, followup_id=f["id"], uid=f["uid"], name=f["name"],
+                   phone=f["phone"] or "", why=[FOLLOWUP_KINDS.get(f["kind"], "Asked for something")],
+                   touches=f["touches"], last_contact=f["last_contact"],
+                   last_note=f["last_note"] or f["note"] or "", step_id=None, due_on=f["next_action_at"])
+        if key in out:
+            out[key]["why"] = out[key]["why"] + [w for w in row["why"] if w not in out[key]["why"]]
+            out[key]["followup_id"] = f["id"]
+        else:
+            out[key] = row
+    for a in q("""SELECT u.id, u.name, u.phone FROM users u WHERE u.role='student' AND u.created_at>=? AND u.created_at<?""",
+               (lo, hi), db=db):
+        key = ("u", a["id"])
+        if key in out:
+            continue
+        out[key] = dict(kind="account", lead_id=None, followup_id=None, uid=a["id"], name=a["name"],
+                        phone=a["phone"] or "", why=["Came in today"], touches=0, last_contact=None,
+                        last_note="", step_id=None, due_on=None)
+    rows = []
+    for r in out.values():
+        r["days"] = days_waiting(r["last_contact"], day) if r["last_contact"] else None
+        r["touch_text"] = touch_words(r["touches"], g.get("lang", "ar"))
+        r["days_text"] = wait_words(r["days"] or 0, g.get("lang", "ar"))
+        rows.append(r)
+    # the plan's own steps first, the most overdue at the top, then the people who came in today
+    rows.sort(key=lambda r: (0 if "The follow-up plan" in r["why"] else 1, r["due_on"] or "9999", r["name"] or ""))
+    return rows
+
+
 def period_args():
     """The period on screen: two dates, one date, or the day an old link carried. A month back by default, because a
     single quiet day shows nothing and the page is read to find out who is still waiting."""
@@ -258,7 +355,7 @@ def register_today(app, ns):
                     step_id = ns.to_int(request.form.get("step"))
                     lead_id = ns.to_int(request.form.get("lead"))
                     if step_id:
-                        lid = C.done(step_id, g.user["id"], note)
+                        lid = C.done(db, step_id, g.user["id"], note)
                     elif lead_id:
                         lid = C.contact(db, lead_id, g.user["id"], note)
                     else:
@@ -266,6 +363,49 @@ def register_today(app, ns):
                     audit(g.user["id"], "lead_contacted", str(lid), db=db)
                     db.commit()
                     ns.flash_(ns.tr(g.lang, "The contact is recorded with its date and your name."))
+                except ValueError as e:
+                    db.rollback()
+                    ns.flash_(ns.tr(g.lang, str(e)), "err")
+                return redirect(url_for("admin_today", **back))
+            if request.form.get("action") == "called":
+                kind = request.form.get("kind") or ""
+                note = ns.clean(request.form.get("note"), 300)
+                try:
+                    if kind == "lead":
+                        lid = ns.to_int(request.form.get("lead"))
+                        step = ns.to_int(request.form.get("step"))
+                        if step:
+                            C.done(db, step, g.user["id"], note)
+                        elif lid:
+                            C.contact(db, lid, g.user["id"], note)
+                        else:
+                            raise ValueError("Choose a person first.")
+                    elif kind == "followup":
+                        fid = ns.to_int(request.form.get("followup"))
+                        f = q("SELECT * FROM followups WHERE id=?", (fid,), one=True, db=db)
+                        if not f:
+                            raise ValueError("This follow-up does not exist.")
+                        n = q("SELECT COUNT(*) c FROM followup_log WHERE followup_id=?", (fid,), one=True, db=db)["c"]
+                        nxt = (S.today() + timedelta(days=C.gap_after(n + 1))).isoformat()
+                        S.log_contact_for(db, [fid], "call", note or "اتصال", g.user["id"], next_action_at=nxt)
+                    elif kind == "account":
+                        uid = ns.to_int(request.form.get("uid"))
+                        u = q("SELECT * FROM users WHERE id=? AND role='student'", (uid,), one=True, db=db)
+                        if not u:
+                            raise ValueError("This person does not exist.")
+                        lid = SALES.add_lead(db, u["name"], u["phone"] or "", "site", g.user["id"], note,
+                                             user_id=g.user["id"])
+                        db.execute("UPDATE leads SET student_id=? WHERE id=?", (uid, lid))
+                        db.commit()
+                        st = q("SELECT id FROM lead_steps WHERE lead_id=? ORDER BY step_no LIMIT 1", (lid,),
+                               one=True, db=db)
+                        if st:
+                            C.done(db, st["id"], g.user["id"], note)
+                    else:
+                        raise ValueError("Choose a person first.")
+                    audit(g.user["id"], "lead_contacted", kind, db=db)
+                    db.commit()
+                    ns.flash_(ns.tr(g.lang, "The call is recorded with its date, your name and what was said."))
                 except ValueError as e:
                     db.rollback()
                     ns.flash_(ns.tr(g.lang, str(e)), "err")
@@ -293,13 +433,19 @@ def register_today(app, ns):
                       visitors=len(visitors))
         if seg == "visitors":
             rows = []
+        elif seg == "all":
+            rows = people
         elif seg:
             rows = [r for r in people if seg in r["segs"]]
         else:
-            rows = people
+            rows = []
+        today_day = S.today()
+        calls = calls_for(db, today_day) if not seg else []
+        lo, hi = utc_bounds(today_day.isoformat())
         today = S.today()
         return render_template("admin/today.html", rows=rows, visitors=visitors if seg == "visitors" else [],
-                               seg=seg, a=a, b=b, counts=counts,
+                               seg=seg, a=a, b=b, counts=counts, calls=calls,
+                               called=called_today(db, lo, hi),
                                today=today.isoformat(),
                                week=(today - timedelta(days=6)).isoformat(),
                                month=(today - timedelta(days=29)).isoformat(),

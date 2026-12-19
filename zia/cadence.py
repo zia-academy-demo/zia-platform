@@ -13,6 +13,36 @@ from .db import ex, q
 CADENCE = (3, 6, 13, 20, 27, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 365)
 
 
+def gap_after(step_no):
+    """The days the plan leaves between one touch and the next: three, three, a week, a week, a week, then the month
+    steps the plan carries. A step number past the end keeps the last gap."""
+    if step_no < 1:
+        step_no = 1
+    if step_no == 1:
+        return CADENCE[0]
+    if step_no > len(CADENCE):
+        return CADENCE[-1] - CADENCE[-2]
+    return CADENCE[step_no - 1] - CADENCE[step_no - 2]
+
+
+def reanchor(db, lead_id, step_no, day=None):
+    """After a real contact, the rest of the plan is anchored on the day of that contact: the next call comes the
+    number of days the plan puts between the two touches, not the number it puts after the day he first asked. So a
+    call made late does not leave the next one already overdue."""
+    day = day or S.today()
+    if isinstance(day, str):
+        day = datetime.strptime(day[:10], "%Y-%m-%d").date()
+    if not step_no:
+        return 0
+    moved = 0
+    for st in q("SELECT id, step_no FROM lead_steps WHERE lead_id=? AND status='due' AND step_no>?",
+                (lead_id, step_no), db=db):
+        off = CADENCE[min(st["step_no"], len(CADENCE)) - 1] - CADENCE[min(step_no, len(CADENCE)) - 1]
+        ex("UPDATE lead_steps SET due_on=? WHERE id=?", ((day + timedelta(days=off)).isoformat(), st["id"]), db=db)
+        moved += 1
+    return moved
+
+
 def plan(db, lead_id, start=None):
     """Writes the whole schedule for a lead, once. Calling it again changes nothing."""
     start = start or S.today()
@@ -164,6 +194,7 @@ def done(db, step_id, user_id, note=""):
     ex("""UPDATE leads SET updated_at=datetime('now'),
           next_action_at=(SELECT MIN(due_on) FROM lead_steps WHERE lead_id=? AND status='due') WHERE id=?""",
        (st["lead_id"], st["lead_id"]), db=db)
+    reanchor(db, st["lead_id"], st["step_no"])
     _mirror(db, st["lead_id"], user_id, note)
     return st["lead_id"]
 
@@ -175,11 +206,12 @@ def contact(db, lead_id, user_id, note=""):
         raise ValueError("This lead does not exist.")
     ex("""INSERT INTO lead_events(lead_id,stage,note,by_user) VALUES(?,?,?,?)""",
        (lead_id, "", ("اتصال: " + (note or ""))[:200], user_id), db=db)
-    nxt = q("""SELECT id FROM lead_steps WHERE lead_id=? AND status='due' ORDER BY due_on LIMIT 1""",
+    nxt = q("""SELECT id, step_no FROM lead_steps WHERE lead_id=? AND status='due' ORDER BY due_on LIMIT 1""",
             (lead_id,), one=True, db=db)
     if nxt:
         ex("""UPDATE lead_steps SET status='done', done_at=datetime('now'), done_by=?, note=? WHERE id=?""",
            (user_id, (note or "")[:300], nxt["id"]), db=db)
+        reanchor(db, lead_id, nxt["step_no"])
     ex("""UPDATE leads SET updated_at=datetime('now'),
           next_action_at=(SELECT MIN(due_on) FROM lead_steps WHERE lead_id=? AND status='due') WHERE id=?""",
        (lead_id, lead_id), db=db)

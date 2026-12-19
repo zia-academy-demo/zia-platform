@@ -2795,6 +2795,30 @@ All the sessions ||| كل الجلسات
 Nobody visited the site in this period. ||| محدش زار الموقع في الفترة دي.
 Every session that came to the site in the period, what it did and where it stopped. A session is not a person: the same man on two devices is two rows, and one who never signed up has no name to call. ||| كل جلسة دخلت الموقع في الفترة، عملت إيه ووقفت فين. الجلسة مش شخص: نفس الواحد على جهازين بيتحسب مرتين، واللي ما سجلش حساب مفيش اسم ولا رقم يتكلم.
 Every number opens the sessions behind it, with the name, the number, what he did and where he stopped. A visitor is a first-party session id on our own site, not a person: the same man on two devices counts twice, and one who never signed up has no name to call. ||| كل رقم بيفتح الجلسات اللي وراه: الاسم، الرقم، عمل إيه، ووقف فين. الزائر جلسة على موقعنا مش شخص: نفس الواحد على جهازين بيتحسب مرتين، واللي ما سجلش حساب مفيش اسم ولا رقم يتكلم.
+The calls of today ||| مكالمات النهاردة
+Called today ||| كلمت النهاردة
+The call list ||| قايمة المكالمات
+The customer ||| العميل
+Spoken to ||| اتكلمت معاه
+Last contact ||| آخر تواصل
+The last note ||| آخر نوت
+Nobody is waiting for a call today. ||| محدش مستني مكالمة النهاردة.
+Called ||| تم التواصل
+The follow-up plan ||| خطة المتابعة
+Came in today ||| دخل النهاردة
+Wants the placement test ||| عايز امتحان تحديد المستوى
+Was absent ||| غاب
+Owes money ||| عليه فلوس
+Renewal ||| تجديد
+Asked for something ||| عايز حاجة
+The steps of the follow up plan, the people who came in today, whoever is waiting for a placement test, and every open follow up record. Whoever is spoken to leaves the list until his next step comes round. ||| خطوات خطة المتابعة، واللي دخلوا المنصة النهاردة، واللي عايزين يحجزوا امتحان تحديد المستوى، وأي حد عنده متابعة مفتوحة. أول ما تكلم حد بيخرج من اللستة ويرجع في ميعاد خطوته الجاية.
+The call is recorded with its date, your name and what was said. ||| المكالمة اتسجلت بتاريخها واسمك واللي اتقال.
+First time ||| أول مرة
+Second time ||| تاني مرة
+Third time ||| تالت مرة
+Fourth time ||| رابعة مرة
+Fifth time ||| خامسة مرة
+Not yet ||| لسه
 """
 
 AR = {}
