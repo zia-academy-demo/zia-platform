@@ -53,7 +53,7 @@
 {% if not seg %}
 <div class="card"><div class="row gap wrap" style="align-items:center">
 <h3 style="margin:0">{{ _('The calls of today') }}</h3><span class="badge">{{ calls|length|arn }}</span><span class="grow"></span>
-<span class="badge" style="background:#8a1c14">{{ _('Called today') }}: {{ called|arn }}</span></div>
+<span class="badge" style="background:#8a1c14;color:#fff">{{ _('Called today') }}: {{ called|arn }}</span></div>
 <p class="muted small" style="margin:6px 0 0">{{ _('The steps of the follow up plan, the people who came in today, whoever is waiting for a placement test, and every open follow up record. Whoever is spoken to leaves the list until his next step comes round.') }}</p>
 <div class="only-desk"><div class="tablewrap"><table class="xls" style="min-width:940px"><colgroup><col style="width:22%"><col style="width:13%"><col style="width:13%"><col style="width:24%"><col style="width:28%"></colgroup>
 <thead><tr><th>{{ _('The customer') }}</th><th>{{ _('Spoken to') }}</th><th>{{ _('Last contact') }}</th><th>{{ _('The last note') }}</th><th></th></tr></thead><tbody>
