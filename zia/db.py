@@ -1,10 +1,11 @@
 """SQLite helpers and schema for ZIA Academy."""
+import json
 import os
 import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 70
+SCHEMA_VERSION = 71
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -349,6 +350,8 @@ def init_schema(db):
         _migrate_68(db)
     if ver < 70:
         _migrate_70(db)
+    if ver < 71:
+        _migrate_71(db)
     if ver < 69:
         _migrate_69(db)
     if ver < 67:
@@ -1171,6 +1174,56 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_71(db):
+    """Schema 71: an old notification is matched back to the sentence it was written from.
+
+    A notification stored before schema 70 carries only its finished text, with the names and numbers already inside
+    it. Most of those sentences are still in the dictionary, so the text is matched against every sentence that has
+    a placeholder in it, word for word and in order: a full match gives back the sentence and its arguments, and from
+    then on the row follows the reader's language. The stored body is never touched, and a sentence whose wording has
+    since changed simply does not match: it keeps showing exactly what it said.
+    """
+    import re
+
+    from .ar import AR
+    from .wording import fix
+    exact = {}
+    pats = []
+    for key, ar in AR.items():
+        ar = (ar or "").strip()
+        if not ar:
+            continue
+        if "%" not in ar:
+            exact.setdefault(ar, key)
+            continue
+        if re.search(r"%\([^)]*\)s", ar):
+            continue
+        parts = ar.split("%s")
+        if len(parts) < 2 or len("".join(parts)) < 10:
+            continue
+        pats.append((key, re.compile("^" + "(.+?)".join(re.escape(p) for p in parts) + "$", re.S),
+                     len("".join(parts))))
+    pats.sort(key=lambda t: -t[2])
+    rows = db.execute("SELECT id, body FROM messages WHERE COALESCE(tkey, '') = ''").fetchall()
+    for row in rows:
+        body = fix("ar", (row[1] or "").strip())
+        if not body:
+            continue
+        key = exact.get(body)
+        args = []
+        if not key:
+            found = [(k, rx.match(body), ln) for k, rx, ln in pats if rx.match(body)]
+            if not found:
+                continue
+            if len(found) > 1 and found[0][2] == found[1][2]:
+                continue  # two sentences fit equally well: leave the row alone rather than guess
+            key = found[0][0]
+            args = list(found[0][1].groups())
+        db.execute("UPDATE messages SET tkey=?, targs=? WHERE id=?",
+                   (key, json.dumps(args, ensure_ascii=False) if args else "", row[0]))
     db.commit()
 
 
