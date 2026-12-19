@@ -1049,3 +1049,11 @@ details.acc-num>summary b{font-size:17px}}
 .cl-stripe .chead::before{content:"";position:absolute;inset-inline-end:-6%;top:-60px;width:46%;height:260%;background:linear-gradient(118deg,transparent 44%,var(--gold) 44%,var(--gold) 52%,transparent 52%);opacity:.22}
 .cl-stripe .cmotif .cm1{width:70px;inset-inline-end:6%;top:30px}
 .cl-stripe .cmotif .cm2{width:40px;inset-inline-end:16%;top:96px}
+
+/* the terms box on the register page: one box, empty until he ticks it, and the button stays shut until he does */
+.consent{display:flex;gap:11px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-inline-start:4px solid var(--gold);border-radius:14px;padding:13px 15px;font-size:14.5px;line-height:1.8}
+.consent input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--p);cursor:pointer}
+.consent a{color:var(--p);font-weight:700;text-decoration:underline}
+.consent span{color:var(--tx)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;box-shadow:none}

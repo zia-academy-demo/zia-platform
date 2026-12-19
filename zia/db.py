@@ -155,6 +155,10 @@ CREATE TABLE IF NOT EXISTS one_to_ones(
   status TEXT NOT NULL DEFAULT 'scheduled' CHECK(status IN ('scheduled','done','missed')),
   note TEXT DEFAULT '', created_at TEXT NOT NULL DEFAULT (datetime('now')),
   UNIQUE(student_id, group_id, slot));
+CREATE TABLE IF NOT EXISTS consents(
+  id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  version TEXT NOT NULL, accepted_at TEXT NOT NULL DEFAULT (datetime('now')),
+  ip TEXT DEFAULT '', ua TEXT DEFAULT '');
 CREATE TABLE IF NOT EXISTS student_notes(
   id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   author_id INTEGER REFERENCES users(id), audience TEXT NOT NULL DEFAULT 'all' CHECK(audience IN ('all','admin')),

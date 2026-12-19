@@ -1,6 +1,16 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
+I agree to the ||| موافق على
+terms and conditions ||| الشروط والأحكام
+: ZIA may call me and send me offers on WhatsApp, and I can write "stop" at any time to stop the offers. ||| وإن ZIA تكلمني تليفون وتبعتلي العروض على الواتساب، ولو مش عايز العروض أكتب «وقف» وقت ما أحب.
+Tick the box to agree to the terms and conditions first. ||| لازم توافق على الشروط والأحكام الأول.
+Consent log ||| سجل الموافقات
+Everyone who agreed to the terms at registration: the date, the version of the text, and the number he registered with. ||| كل اللي وافقوا على الشروط وقت التسجيل: التاريخ، ونسخة النص، والرقم اللي سجل بيه.
+Agreements ||| عدد الموافقات
+Current version ||| النسخة الحالية
+No agreements yet. ||| مفيش موافقات لسه.
+Version ||| النسخة
 The reason for the discount ||| سبب الخصم
 Scholarship, a brother, a special case ||| منحة، أخوه، حالة خاصة
 Write the reason for the discount. ||| اكتب سبب الخصم.

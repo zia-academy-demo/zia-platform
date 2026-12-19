@@ -70,7 +70,8 @@ def test_register_asks_for_a_required_email(env):
     """The email is a required part of the account now, next to the mobile number, and it is stored on the user."""
     app, info = env
     base = {"name": "New Person", "phone": "01099998888", "hear_about": "Facebook", "course_type": "general",
-            "mode": "online", "format": "group", "password": "LongEnough-1", "password2": "LongEnough-1"}
+            "mode": "online", "format": "group", "password": "LongEnough-1", "password2": "LongEnough-1",
+            "terms": "1"}
     c, tok = _reg_client(app)
     assert c.post("/register", data=dict(base, _csrf=tok)).status_code == 400  # no email at all
     c, tok = _reg_client(app)
@@ -180,3 +181,22 @@ def test_admin_dashboard_and_stepwise_placement(env):
     r = p.get("/placement")
     assert r.status_code == 200
     assert p.get("/placement?s=2").status_code in (200, 302)
+
+def test_register_needs_the_terms_box(env):
+    """No account without the box: the registration is refused, and when it goes through the agreement is recorded."""
+    app, info = env
+    c, tok = _reg_client(app)
+    base = {"name": "Terms Person", "phone": "01099990001", "email": "terms@example.com", "hear_about": "Google",
+            "course_type": "general", "mode": "online", "format": "group",
+            "password": "LongEnough-1", "password2": "LongEnough-1"}
+    assert c.post("/register", data=dict(base, _csrf=tok)).status_code == 400
+    db = connect(app.config["DATABASE"])
+    assert q("SELECT 1 FROM users WHERE phone=?", ("01099990001",), one=True, db=db) is None
+    db.close()
+    c, tok = _reg_client(app)
+    assert c.post("/register", data=dict(base, _csrf=tok, terms="1")).status_code == 302
+    db = connect(app.config["DATABASE"])
+    u = q("SELECT id FROM users WHERE phone=?", ("01099990001",), one=True, db=db)
+    row = q("SELECT version FROM consents WHERE user_id=?", (u["id"],), one=True, db=db)
+    db.close()
+    assert row and row["version"]

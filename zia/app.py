@@ -906,6 +906,25 @@ def register(app):
         g.page_meta = seo.meta("why_page", g.get("lang", "ar"))
         return render_template("public/why.html")
 
+    @app.route("/terms")
+    def terms_page():
+        """The terms a visitor agrees to at registration, and the enrollment terms and privacy policy under them."""
+        from . import consent as CNS
+        g.page_meta = seo.meta("terms", g.get("lang", "ar"))
+        return render_template("public/terms.html", terms_version=CNS.TERMS_VERSION)
+
+    @app.route("/admin/consents")
+    @need("owner")
+    def admin_consents():
+        """Who agreed to the terms, when, and to which version: the record behind the box on the register page."""
+        from . import consent as CNS
+        db = get_db()
+        roles = {"student": tr(g.lang, "Student"), "teacher": tr(g.lang, "Teacher"), "owner": tr(g.lang, "Owner"),
+                 "admin": tr(g.lang, "Admin"), "management": tr(g.lang, "Management"),
+                 "supervisor": tr(g.lang, "Supervisor"), "accountant": tr(g.lang, "Accountant")}
+        return render_template("admin/consents.html", rows=CNS.rows(db), version=CNS.TERMS_VERSION,
+                               total=CNS.count(db), roles=roles)
+
     @app.route("/how-it-works")
     def how_page():
         """How a learner actually moves through ZIA: the five steps and the follow-up system, on their own page.
@@ -1336,6 +1355,8 @@ def register(app):
                 err = "Password must be at least 8 characters."
             elif pw != f.get("password2", ""):
                 err = "Passwords do not match."
+            elif f.get("terms") != "1":
+                err = "Tick the box to agree to the terms and conditions first."
             elif ct not in C.CT_KEYS or mode not in C.MODES:
                 err = "Choose a course type."
             elif phone and q("SELECT 1 FROM users WHERE phone=?", (phone,), one=True):
@@ -1350,6 +1371,8 @@ def register(app):
                      (name, email, phone, "student", generate_password_hash(pw), g.lang))
             ex("INSERT INTO students(user_id,course_type,mode,format,hear_about) VALUES(?,?,?,?,?)",
                (uid, ct, mode, "private" if f.get("format") == "private" else "group", clean(f.get("hear_about"), 120)))
+            from . import consent as CNS
+            CNS.record(get_db(), uid, request.remote_addr or "", request.headers.get("User-Agent", ""))
             S.notify_staff(get_db(), "registered", "New client registered: %s (%s, %s).", args=(name, phone, email),
                            link="/admin/students/%d" % uid, dedupe="reg-u%d" % uid, admins_first=True)
             audit(uid, "registered")
