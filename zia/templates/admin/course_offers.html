@@ -32,7 +32,7 @@
 
 <details style="margin-top:10px"><summary class="btn primary">{{ _('Add a row') }}</summary>
 <form method="post" class="stack" style="margin-top:10px">{{ m.csrf_in() }}<input type="hidden" name="act" value="add">
-<label>{{ _('The offer') }}<input name="label" maxlength="80" placeholder="3 مستويات جروب" required></label>
+<label>{{ _('The offer') }}<input name="label" maxlength="80" placeholder="{{ '3 مستويات جروب' if lang=='ar' else '3 levels group' }}" required></label>
 <div class="grid3">
 <label>{{ _('Kind') }}<select name="kind"><option value="group">{{ _('Group') }}</option><option value="private">{{ _('Private') }}</option></select></label>
 <label>{{ _('Number of levels') }}<input type="number" name="levels" min="1" max="20" value="1"></label>

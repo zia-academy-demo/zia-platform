@@ -116,7 +116,7 @@
 
 {# 6 — the money: one account per booking, and every number opens what it is made of #}
 {% if accounts %}<div class="card"><h3>{{ _('The money at a glance') }}</h3>
-<p class="small" style="margin:0">{{ acct_tot.n|arn }} {{ _('bookings') }} · {{ _('booked') }} <b>{{ money(acct_tot.net) }}</b> · {{ _('paid') }} <b>{{ money(acct_tot.paid) }}</b> · {{ _('the rest') }} <b>{{ money(acct_tot.balance) }}</b></p></div>{% endif %}
+<p class="small" style="margin:0">{{ acct_tot.n|arn }} {{ _('bookings') }} · {{ _('Total booked') }} <b>{{ money(acct_tot.net) }}</b> · {{ _('paid') }} <b>{{ money(acct_tot.paid) }}</b> · {{ _('the rest') }} <b>{{ money(acct_tot.balance) }}</b></p></div>{% endif %}
 {% for a in accounts %}<div class="card" id="acc-{{ a.id }}">
 <div class="page-h"><h3>{{ _('The account') }} · {{ lvl(a.lnum) }}{% if a.start_date %} · <span class="en">{{ a.start_date|d }}</span>{% endif %}</h3>
 <span class="badge">{{ _('Package') }}: {{ lvcount(a.package_levels) }}</span>
@@ -247,7 +247,7 @@
 {% for p in pays %}<div class="li row"><span>{{ money(p.amount) }} {{ _('EGP') }} · {{ p.paid_at|d }}{% if p.lnum %} · {{ lvl(p.lnum) }}{% endif %}{% if p.note %} · {{ p.note }}{% endif %}{% if p.channel=='placement' %} · {{ _('Placement test fee') }}{% endif %}</span>{{ m.badge(p.status) }}</div>{% endfor %}
 {% for r in refunds %}<div class="li row"><span><b>{{ _('Refunded') }}</b> {{ money(r.amount) }} {{ _('EGP') }} · {{ r.date|d }} · {{ method_ar(r.method) }}{% if r.kind=='credit' %} · {{ _('kept as credit') }}{% endif %}{% if r.reason %} · {{ r.reason }}{% endif %}{% if r.by_user %} · {{ who(r.by_user) }}{% endif %}</span>{{ m.badge(r.status or 'pending') }}</div>{% endfor %}
 {% if not pays and not refunds %}<p class="muted">—</p>{% endif %}
-{% set pend = pays|selectattr('status','equalto','pending')|list %}<p class="small muted">{{ _('Paid in') }}: <b>{{ money(money_in) }}</b> · {{ _('Refunded') }}: <b>{{ money(money_back) }}</b> · {{ _('Net') }}: <b>{{ money(money_in - money_back) }}</b>{% if pend %} · {{ _('Waiting for review') }}: <b>{{ money(pend|sum(attribute='amount')) }}</b>{% endif %}</p></div>
+{% set pend = pays|selectattr('status','equalto','pending')|list %}<p class="small muted">{{ _('Total paid') }}: <b>{{ money(money_in) }}</b> · {{ _('Refunded') }}: <b>{{ money(money_back) }}</b> · {{ _('Net') }}: <b>{{ money(money_in - money_back) }}</b>{% if pend %} · {{ _('Waiting for review') }}: <b>{{ money(pend|sum(attribute='amount')) }}</b>{% endif %}</p></div>
 <div class="card"><h3>{{ _('Follow-ups') }}</h3>{% for f in fups %}<div class="li row"><span>{{ _(f.kind|capitalize) }} · <small class="muted">{{ f.note }}</small></span>{{ m.badge(f.status) }}</div>{% else %}<p class="muted">—</p>{% endfor %}</div></div>
 {% if msgs %}<div class="card"><h3>{{ _('Recent messages') }}</h3>{% for x in msgs %}<div class="li small">{{ x.created_at|dt }} · {{ x.kind }}<div class="muted">{{ x.body }}</div></div>{% endfor %}</div>{% endif %}
 {% endblock %}

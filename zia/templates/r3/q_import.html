@@ -16,7 +16,7 @@
 {% if answers_info %}
 <p class="small">{% if imp.answers_filename %}<span class="badge">{{ imp.answers_filename }}</span> {% endif %}{{ _('Answers matched to their questions:') }} <b>{{ answers_info.matched|default(0)|arn }}</b> · {{ _('Questions still without a correct answer:') }} <b>{{ answers_info.missing|default(0)|arn }}</b>{% if answers_info.read is defined %} · {{ _('Numbers in the answers file:') }} {{ answers_info.read|default(0)|arn }}{% endif %}</p>
 {% if answers_info.missing %}<p class="small" style="color:#8a1c14">{{ _('The answers file did not cover every question. Those are marked below: pick the correct one by hand, or add the answer to the file and read it again. Nothing is guessed.') }}</p>{% endif %}
-{% if answers_info.extra %}<p class="small" style="color:#8a1c14">{{ _('The answers file has numbers with no question:') }} {{ answers_info.extra|map('arn')|join('، ') }}</p>{% endif %}
+{% if answers_info.extra %}<p class="small" style="color:#8a1c14">{{ _('The answers file has numbers with no question:') }} {{ answers_info.extra|map('arn')|join('، ' if lang=='ar' else ', ') }}</p>{% endif %}
 {% if answers_info.odd %}<p class="small muted">{{ _('These lines in the answers file could not be read:') }} {{ answers_info.odd|join(' · ') }}</p>{% endif %}
 {% else %}<p class="small muted">{{ _('No answers file yet. The answers can come in a file of their own, or after the questions in the same file.') }}</p>{% endif %}
 <form method="post" action="{{ url_for('q_import_answers', iid=imp.id) }}" enctype="multipart/form-data" class="stack" style="margin-top:8px">{{ m.csrf_in() }}
@@ -33,7 +33,7 @@
 {% if audio %}<div class="card"><h3>{{ _('The audio that came with the questions') }}</h3>
 <p class="muted small">{{ _('The files took the questions in the order you uploaded them: the first file on the first question, the second on the second. Every question below shows its own file and you can change it there before saving.') }}</p>
 {% for a in audio %}<div class="li" style="padding:8px 0"><div class="row gap wrap"><span class="badge">{{ loop.index }}</span><b>{{ a.filename }}</b>
-<span class="small muted">{% if a.questions %}{{ _('On the question') }} {{ a.questions|map('arn')|join('، ') }}{% else %}{{ _('Not on any question yet') }}{% endif %}</span>
+<span class="small muted">{% if a.questions %}{{ _('On the question') }} {{ a.questions|map('arn')|join('، ' if lang=='ar' else ', ') }}{% else %}{{ _('Not on any question yet') }}{% endif %}</span>
 <span class="grow"></span>
 <form method="post" action="{{ url_for('q_import_audio_all', iid=imp.id, aid=a.id) }}">{{ m.csrf_in() }}<button class="btn small">{{ _('Attach it to every question') }}</button></form></div>
 <audio controls preload="none" src="{{ url_for('file_q_import_audio', aid=a.id) }}" style="width:100%;margin-top:6px"></audio></div>{% endfor %}</div>{% endif %}

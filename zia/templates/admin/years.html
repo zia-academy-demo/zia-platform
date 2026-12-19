@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% block body %}
 <h1>{{ _('The years') }}</h1>
 <p class="muted">{{ _('A year runs from the first of January to the end of December. Money counts in the year it was actually paid, and a closed year keeps its figures as they were.') }}</p>
-<div class="card"><div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('The year') }}</th><th>{{ _('From') }}</th><th>{{ _('To') }}</th><th>{{ _('Groups') }}</th><th>{{ _('Students') }}</th><th>{{ _('Paid in') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>
+<div class="card"><div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('The year') }}</th><th>{{ _('From') }}</th><th>{{ _('To') }}</th><th>{{ _('Groups') }}</th><th>{{ _('Students') }}</th><th>{{ _('Total paid') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>
 {% for y in years %}<tr><td><a href="{{ url_for('admin_year_report', yid=y.id) }}"><b>{{ y.name }}</b></a><div class="muted small">{{ _("The year's report") }}</div></td><td class="en">{{ y.starts_on }}</td><td class="en">{{ y.ends_on }}</td>
 <td>{{ y.groups|arn }}</td><td>{{ y.students|arn }}</td><td>{{ money(y.paid) }}</td>
 <td>{% if y.status=='open' %}<span class="badge b-active">{{ _('Open') }}</span>{% else %}<span class="badge">{{ _('Closed') }}</span>{% endif %}</td>

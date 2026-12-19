@@ -3117,7 +3117,8 @@ def register(app):
             where = loc or tr(g.lang, "Offline") if mode == "offline" else tr(g.lang, "Online")
             S.send_message(db_, t, "compensatory",
                            "Compensatory lecture with %s on %s, %s–%s (%s). It counts in your lectures.",
-                           args=("، ".join(n for n in names if n), f["date"], f["start_time"], f["end_time"], where),
+                           args=(("، " if g.lang == "ar" else ", ").join(n for n in names if n), f["date"],
+                                 f["start_time"], f["end_time"], where),
                            link="/teacher/schedule")
             for st in picked:
                 S.send_message(db_, st, "compensatory",

@@ -721,7 +721,7 @@ def register_r3(app, H):
                            "ok" if not info["missing"] else "err")
                     if info["extra"]:
                         flash_(tr(g.lang, "The answers file has numbers with no question: %s") %
-                               "، ".join(_nums(x) for x in info["extra"]))
+                               ("، " if g.lang == "ar" else ", ").join(_nums(x) for x in info["extra"]))
                 else:
                     flash_(tr(g.lang, "Nothing readable came out of the answers file."), "err")
         # the sound of the questions: one or more files uploaded with the questions, kept with the import, and
@@ -835,7 +835,7 @@ def register_r3(app, H):
                           "correct answer.") % {"n": _nums(info["matched"]), "m": _nums(info["missing"])},
                "ok" if not info["missing"] else "err")
         if info["extra"]:
-            flash_(tr(g.lang, "The answers file has numbers with no question: %s") % "، ".join(_nums(x) for x in info["extra"]))
+            flash_(tr(g.lang, "The answers file has numbers with no question: %s") % ("، " if g.lang == "ar" else ", ").join(_nums(x) for x in info["extra"]))
         return redirect(url_for("q_import_review", iid=iid))
 
     @app.route("/admin/questions/<int:iid>/row/<int:rid>", methods=["POST"])

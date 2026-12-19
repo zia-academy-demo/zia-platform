@@ -123,7 +123,7 @@ Our Courses ||| دوراتنا
 Why ZIA ||| ليه ZIA
 FAQ ||| الأسئلة الشائعة
 Close menu ||| قفل القائمة
-English courses for kids, teens and adults, in Mansoura and online. ||| دورات إنجليزي أونلاين وأوفلاين للأطفال والكبار
+English courses for kids, teens and adults, in Mansoura and online. ||| دورات إنجليزي للأطفال والمراهقين والكبار، في المنصورة وأونلاين.
 Hello ZIA Academy, I have a question about the courses. ||| أهلاً ZIA Academy، عندي سؤال عن الدورات.
 Hello ZIA Academy, I have a question about registering. ||| أهلاً ZIA Academy، عندي سؤال عن التسجيل.
 Hello ZIA Academy, I read your article and have a question. ||| أهلاً ZIA Academy، قرأت مقالكم وعندي سؤال.
@@ -566,7 +566,7 @@ Register and start the placement test ||| سجّل وابدأ اختبار تح�
 Register and take the free placement test ||| سجّل واعمل اختبار تحديد المستوى المجاني
 Register for more than one level and pay less. ||| سجّل في أكتر من مستوى وادفع أقل.
 Register free and start ||| سجّل مجانًا وابدأ
-Registered ||| سجّل
+Registered ||| مسجّل
 Registered, not tested ||| سجّل ولسه ماعملش الاختبار
 Registering and the placement test are free. ||| التسجيل واختبار تحديد المستوى مجانيين.
 Reject ||| رفض
@@ -768,7 +768,7 @@ Show the prices on the home page ||| أظهر الأسعار في الصفحة �
 On: the prices show on the public home page. Off: they are hidden from it completely. ||| لما تكون شغالة: الأسعار تظهر في الصفحة الرئيسية للناس. لما تكون مقفولة: تختفي منها خالص.
 The offer ends on ||| العرض لحد يوم
 One price for each package. Everything you see is what you pay, with no extra fees. ||| سعر واحد لكل باقة، واللي بتشوفه هو اللي بتدفعه بالظبط من غير أي رسوم زيادة.
-Course ||| اختر الدورة المناسبة
+Course ||| الدورة
 Add a course ||| أضف كورس
 No levels in this course yet ||| مفيش مستويات في الكورس ده لسه
 Type the course name. ||| اكتب اسم الكورس.
@@ -1064,7 +1064,7 @@ Trial lectures to arrange ||| محاضرات تجريبية محتاجة ترت�
 Your free trial lecture ||| محاضرتك التجريبية المجانية
 No free trial lecture yet. ||| لسه مفيش محاضرة تجريبية.
 Quiz questions ||| أسئلة الكويزات
-Waiting for the instructor to correct ||| مستنية تصحيح المدرس
+Waiting for the instructor to correct ||| مستني تصحيح المدرس
 Intro meetings to arrange ||| اجتماعات تعريف محتاجة ترتيب
 Articles ||| مقالات
 Practical notes on learning English, for adults and for parents. ||| ملاحظات عملية عن تعلم الإنجليزية، للكبار وللآباء والأمهات.
@@ -1688,7 +1688,7 @@ The years ||| السنوات
 The year ||| السنة
 From ||| من
 To ||| لحد
-Paid in ||| إجمالي المدفوع
+Total paid ||| إجمالي المدفوع
 Open ||| مفتوحة
 Closed ||| مقفولة
 Close the year ||| اقفل السنة
@@ -1914,7 +1914,7 @@ From the price list ||| من قايمة الأسعار
 A price I type myself ||| سعر بكتبه بنفسي
 Net after the discount ||| الصافي بعد الخصم
 Refunded ||| مرتجع
-Paid in ||| إجمالي المدفوع
+Total paid ||| إجمالي المدفوع
 kept as credit ||| اتحولت رصيد
 A refund is its own record: money handed back, or kept with the academy as credit. It is never erased: the payment stays and the refund stays under it in the student history. A cash refund comes off what he has paid, so what he still owes goes up by it; a credit refund stays with the academy as credit. ||| المرتجع سجل لوحده: فلوس اترجعت، أو اتحولت رصيد مع الأكاديمية. ومش بيتمسح: الدفعة بتفضل والمرتجع بيتسجل تحتها في سجل الطالب. المرتجع الكاش بيتخصم من اللي دفعه، فالباقي عليه بيزيد بيه؛ والمرتجع اللي بيتحول رصيد بيفضل مع الأكاديمية كرصيد.
 Operations Manager ||| مدير تشغيل
@@ -2061,7 +2061,7 @@ The payment ||| الدفع
 The status ||| الحالة
 Who booked it ||| مين حجز
 bookings ||| حجز
-booked ||| إجمالي الحجز
+Total booked ||| إجمالي الحجز
 paid ||| مدفوع
 the rest ||| الباقي
 The money at a glance ||| الفلوس في نظرة واحدة
@@ -2262,7 +2262,7 @@ Open the error log ||| افتح سجل الأخطاء
 New page errors ||| أخطاء جديدة في الموقع
 %s faults broke a page and nobody has looked yet. ||| %s خطأ أوقف صفحة ولسه محدش بص.
 Every page that broke, one row per fault with a count. Nothing here shows the person a technical message. ||| كل صفحة وقعت، سطر لكل خطأ ومعاه عدد المرات. مفيش حاجة هنا بتوصل للشخص برسالة تقنية.
-What happened ||| الخطأ
+What happened ||| اللي حصل
 Page ||| الصفحة
 Times ||| المرات
 First time ||| أول مرة
@@ -2719,7 +2719,7 @@ Please write your name and a correct mobile number. ||| اكتب اسمك ورق
 WhatsApp ||| واتساب
 About ZIA ||| عن ZIA
 Start free ||| ابدأ مجاناً
-How it starts ||| بنشتغل إزاي
+How it starts ||| بيبدأ إزاي
 Three steps, and you are in a group. ||| تلات خطوات وتبقى في مجموعة.
 Take a free placement test ||| اعمل امتحان تحديد مستوى مجاني
 Attend a free trial lecture ||| احضر محاضرة تجريبية
@@ -2728,6 +2728,14 @@ Then we book you a free lecture in a group that fits your level. ||| وبعده�
 You came here for a free lecture. ||| انت جاي تحضر محاضرة مجانية.
 You came here for the free level test. ||| انت جاي تعمل امتحان تحديد المستوى المجاني.
 Choose a course type ||| اختار نوع الدورة
+Also in ||| موجود كمان بـ
+The test that confirms your level and settles your group for good. ||| الاختبار اللي بيأكد مستواك ويثبّت مجموعتك نهائي.
+Where it goes ||| بيروح فين
+The day is closed. ||| اليوم اتقفل.
+The expense is recorded. ||| المصروف اتسجل.
+It is deleted. ||| اتشال.
+The receipt number is saved. ||| رقم الإيصال اتحفظ.
+The opening balance is saved. ||| الرصيد الافتتاحي اتحفظ.
 """
 
 AR = {}

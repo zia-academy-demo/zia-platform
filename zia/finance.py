@@ -5,6 +5,7 @@ from flask import abort, g, redirect, render_template, request, url_for
 
 from . import services as S
 from .db import audit, ex, get_db, get_setting, q, set_setting
+from .i18n import tr
 
 METHODS = ("cash", "bank", "wallet")
 EXPENSE_METHODS = ("cash", "bank", "wallet", "transfer", "card")
@@ -293,7 +294,7 @@ def register_finance(app, ns):
                        g.user["id"]), db=db)
                     audit(g.user["id"], "transfer", "%s->%s %s" % (a1, a2, amount), db=db)
                     commit()
-                    flash_("تم النقل.")
+                    flash_(tr(g.lang, "Money moved between the accounts"))
                 elif act == "close":
                     day = clean(f.get("date"), 10) or S.today().isoformat()
                     counted = to_int(f.get("counted"))
@@ -304,7 +305,7 @@ def register_finance(app, ns):
                       (day, expected, counted, clean(f.get("note"), 200), g.user["id"]), db=db)
                     audit(g.user["id"], "cash_close", "%s expected=%s counted=%s" % (day, expected, counted), db=db)
                     commit()
-                    flash_("تم تقفيل اليوم.")
+                    flash_(tr(g.lang, "The day is closed."))
             except ValueError as e:
                 db.rollback()
                 flash_(str(e), "err")
@@ -339,7 +340,7 @@ def register_finance(app, ns):
                         S.year_id(db)), db=db)
                     audit(g.user["id"], "expense_recorded", str(amount), db=db)
                     commit()
-                    flash_("تم تسجيل المصروف.")
+                    flash_(tr(g.lang, "The expense is recorded."))
                 except ValueError as err:
                     db.rollback()
                     flash_(str(err), "err")
@@ -347,7 +348,7 @@ def register_finance(app, ns):
                 ex("DELETE FROM expenses WHERE id=?", (to_int(f.get("eid")),), db=db)
                 audit(g.user["id"], "expense_deleted", f.get("eid", ""), db=db)
                 commit()
-                flash_("اتشال.")
+                flash_(tr(g.lang, "It is deleted."))
             return redirect(url_for("finance_expenses"))
         a, b, bn, rng = period_arg()
         year, years = chosen_year()
@@ -381,7 +382,7 @@ def register_finance(app, ns):
                 ex("UPDATE payments SET receipt_no=? WHERE id=?", (clean(request.form.get("receipt_no"), 40), pid), db=db)
                 audit(g.user["id"], "payment_receipt", "%s:%s" % (pid, clean(request.form.get("receipt_no"), 40)), db=db)
                 commit()
-                flash_("اتحفظ رقم الإيصال.")
+                flash_(tr(g.lang, "The receipt number is saved."))
             return redirect(request.form.get("next") or url_for("finance_payments"))
         a, b, bn, rng = period_arg()
         status = request.args.get("status", "")
@@ -445,5 +446,5 @@ def register_finance(app, ns):
         set_setting("opening_balance", str(to_int(request.form.get("opening_balance"))), db=db)
         audit(g.user["id"], "opening_balance", request.form.get("opening_balance", ""), db=db)
         commit()
-        flash_("اتحفظ الرصيد الافتتاحي.")
+        flash_(tr(g.lang, "The opening balance is saved."))
         return redirect(url_for("finance_home"))

@@ -276,9 +276,8 @@ COURSES.update({
             "meta_desc": "English for kids at ZIA: we start with letters and their sounds, then reading and speaking, "
                          "with a report to the parent after every lecture.",
             "h1": "English course for kids",
-            "lead": "A foundation that starts with letters and their sounds, then reading and speaking. The child "
-                    "starts from the beginning, and nobody rushes him.",
-            "facts": [("A report to the parent", "After every lecture: attended or not, and the homework.")],
+            "lead": "A foundation that starts with letters and their sounds, then reading and speaking.",
+            "facts": [],
             "sections": [
                 {"h": "Who it is for",
                  "items": ["Kids starting English from the beginning.",
