@@ -8,7 +8,8 @@
  */
 (function () {
   var UI = (document.documentElement.getAttribute('lang') || 'ar').slice(0, 2);
-  var L = window.TR_LABELS || {};
+  var tag = document.getElementById('tr-script');
+  var L = (tag && tag.dataset) || {};
   var mem = {};
 
   function hash(text) {
@@ -36,26 +37,25 @@
 
   function show(btn, body, out, text) {
     var cached = stored(text);
-    if (cached) { line(out, cached); out.insertAdjacentHTML('beforeend',
-      '<span class="tr-src">' + (L.machine || '') + ' · ' + (L.source || '') + '</span>'); return; }
+    if (cached) { render(out, cached); return; }
+    var src = guess(text);
+    if (src === UI) { line(out, L.same || '', 'muted'); return; }
     btn.disabled = true;
     var was = btn.textContent;
     btn.textContent = L.working || '…';
-    detect(text).then(function (src) {
-      if (src === UI) { line(out, L.same || '', 'muted'); return null; }
-      return Translator.create({
-        sourceLanguage: src,
-        targetLanguage: UI,
-        monitor: function (m) {
-          m.addEventListener('progress', function (e) {
-            if (e.total) { btn.textContent = (L.working || '…') + ' ' + Math.round(e.loaded / e.total * 100) + '%'; }
-          });
-        }
-      }).then(function (tr) { return tr.translate(text); }).then(function (txt) {
-        keep(text, txt);
-        line(out, txt);
-        out.insertAdjacentHTML('beforeend', '<span class="tr-src">' + (L.machine || '') + ' · ' + (L.source || '') + '</span>');
-      });
+    // the translator has to be created straight from the click: the browser only lets it download
+    // its model while the person is still in the middle of that click
+    Translator.create({
+      sourceLanguage: src,
+      targetLanguage: UI,
+      monitor: function (m) {
+        m.addEventListener('progress', function (e) {
+          if (e.total) { btn.textContent = (L.working || '…') + ' ' + Math.round(e.loaded / e.total * 100) + '%'; }
+        });
+      }
+    }).then(function (tr) { return tr.translate(text); }).then(function (txt) {
+      keep(text, txt);
+      render(out, txt);
     }).catch(function () {
       line(out, L.failed || '', 'muted');
     }).then(function () {
@@ -64,17 +64,16 @@
     });
   }
 
-  function detect(text) {
-    if (!('LanguageDetector' in window)) {
-      return Promise.resolve(UI === 'ar' ? 'en' : 'ar');
-    }
-    return LanguageDetector.create().then(function (d) {
-      return d.detect(text).then(function (res) {
-        var best = (res && res[0] && res[0].detectedLanguage) || '';
-        if (!best) { return UI === 'ar' ? 'en' : 'ar'; }
-        return best.slice(0, 2);
-      });
-    }).catch(function () { return UI === 'ar' ? 'en' : 'ar'; });
+  /* Two languages live on this platform, so the note says which one it is written in: an Arabic letter means
+     Arabic. No detector, no request, and nothing to wait for before the translation starts. */
+  function guess(text) {
+    return /[\u0600-\u06FF]/.test(text) ? 'ar' : 'en';
+  }
+
+  function render(out, txt) {
+    line(out, txt);
+    out.insertAdjacentHTML('beforeend',
+      '<span class="tr-src">' + (L.machine || '') + ' · ' + (L.source || '') + '</span>');
   }
 
   function wire() {
