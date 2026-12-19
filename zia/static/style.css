@@ -1068,3 +1068,13 @@ details.acc-num>summary b{font-size:17px}}
   background:#fbf6ee;border-radius:8px;font-size:14px;line-height:1.7}
 .tr-out[hidden]{display:none}
 .tr-src{display:block;margin-top:4px;font-size:11px;color:#6d5f63}
+/* the box that is open: the same gold edge as the rest, in maroon, and the card tinted so the list under it reads as
+   its own */
+.stat.on{border-top-color:var(--p2);background:var(--soft)}
+a.stat{text-decoration:none;color:inherit}
+a.stat:hover{border-color:var(--p2)}
+/* a phone: a table with five columns cannot be read on it, so the same rows come back as cards and the table
+   waits for a screen that can hold it */
+.only-mob{display:none}.mcard{border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-bottom:8px;background:#fff}
+.mcard:last-child{margin-bottom:0}
+@media(max-width:700px){.only-mob{display:block}.only-desk{display:none}}

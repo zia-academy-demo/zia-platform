@@ -2748,6 +2748,38 @@ This note is already in the interface language. ||| النص ده مكتوب ب�
 Translation is not available right now. ||| الترجمة مش متاحة دلوقتي.
 ZIA Academy's team may contact me by phone and send me messages on WhatsApp. ||| أن يتواصل معي فريق ZIA هاتفيًا ويُرسل لي الرسائل على الواتساب.
 You can send the word "stop" at any time when you do not want to receive any WhatsApp messages. ||| ويمكنك إرسال كلمة «توقف» في أي وقت عندما لا تريد أن يصلك أي رسائل على الواتساب.
+Who do I call today ||| أكلم مين النهاردة؟
+Everyone who came in during the period, what each one did on the site, and what he is waiting for since when. The one who has been waiting longest is at the top. Nothing is sent from here: a person makes the call and writes what was said. ||| كل اللي دخلوا في الفترة، وكل واحد عمل إيه على المنصة، ومستني إيه ومن إمتى. اللي بقاله أطول مدة مستني فوق. مفيش حاجة بتتبعت من هنا: حد بيكلم وبيكتب اللي اتقال.
+Came in without an account ||| دخلوا من غير حساب
+Subscribed and took the placement test ||| اشتركوا وعملوا اختبار تحديد المستوى
+Subscribed and did not take the test ||| اشتركوا وما عملوش اختبار تحديد المستوى
+Last 7 days ||| آخر 7 أيام
+Last 30 days ||| آخر 30 يوم
+Everyone in the period ||| كل اللي دخلوا في الفترة
+Took the placement test ||| عملوا اختبار تحديد المستوى
+Did not take the placement test ||| ما عملوش اختبار تحديد المستوى
+What he did on the site ||| عمل إيه على المنصة
+Waiting since ||| مستني من إمتى
+Waiting %s ||| بقاله %s
+Made an account ||| عمل حساب
+Left his number ||| ساب رقمه
+Began the placement test ||| بدأ اختبار تحديد المستوى
+Completed the placement test ||| خلّص اختبار تحديد المستوى
+Booked himself in a group ||| حجز في مجموعة
+Created an account and nobody called him since %s ||| عمل حساب ومحدش كلمه من %s
+Left his number and is waiting for a call since %s ||| ساب رقمه ومستني مكالمة من %s
+Finished the placement test, waiting for a group since %s ||| خلّص الاختبار ومستني مجموعة من %s
+Start his follow-up ||| ابدأ متابعته
+A visitor without an account ||| زائر من غير حساب
+The visitor ||| الزائر
+Last visit ||| آخر زيارة
+Show everyone ||| اعرض الكل
+Nobody came in during this period. ||| محدش دخل في الفترة دي.
+A session, not a person: the same man on two devices counts twice, and there is no name or number to call. He is the clearest sign of what the site is losing. ||| الجلسة مش شخص: نفس الواحد على جهازين بتتحسب مرتين، ومفيش اسم ولا رقم يتكلم. بس هو أوضح دليل على اللي الموقع بيضيعه.
+His follow-up has started, and he is in the follow-ups list. ||| متابعته بدأت، وهو في قايمة المتابعات.
+A person appears the moment he creates an account or leaves a number: nothing here waits for a nightly run. A visitor who only browsed without either is counted in the box above, not listed as a lead. ||| الواحد بيظهر أول ما يعمل حساب أو يسيب رقم: مفيش حاجة هنا مستنية تشغيل بالليل. اللي بيتفرج بس من غير حساب بيتحسب في المربع اللي فوق، ومش بيتكتب كليد.
+The home page ||| الصفحة الرئيسية
+pages ||| صفحة
 """
 
 AR = {}
