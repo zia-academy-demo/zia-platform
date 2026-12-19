@@ -1228,11 +1228,15 @@ def check_followups_due(db, at=None):
             u = q("SELECT lang FROM users WHERE id=?", (uid,), one=True, db=db)
             if not u:
                 continue
-            body = tr(u["lang"], "A follow-up is due: %s.") % r["name"]
+            # the reason is a sentence of its own, handed over as an argument rather than glued to the text,
+            # so the notification can be read again in the other language with its reason translated too
             reason = FOLLOWUP_REASONS.get(r["kind"], "")
             if reason:
-                body += " " + tr(u["lang"], reason)
-            if send_message(db, uid, "followup_due", body, dedupe="fudue-%d-%s" % (r["id"], day), wa=False, link="/admin/followups"):
+                body, args = "A follow-up is due: %s. %s", (r["name"], reason)
+            else:
+                body, args = "A follow-up is due: %s.", (r["name"],)
+            if send_message(db, uid, "followup_due", body, args=args, dedupe="fudue-%d-%s" % (r["id"], day),
+                            wa=False, link="/admin/followups"):
                 n += 1
     return n
 
@@ -1413,7 +1417,8 @@ def msg_text(row, lang=None):
         raw = ""
     if raw:
         try:
-            return txt % tuple(json.loads(raw))
+            args = tuple(tr(lang or getattr(_g, "lang", "ar"), str(a)) for a in json.loads(raw))
+            return txt % args
         except (TypeError, ValueError):
             return row["body"]
     return txt

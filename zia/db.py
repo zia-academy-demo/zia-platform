@@ -5,7 +5,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 71
+SCHEMA_VERSION = 72
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -352,6 +352,8 @@ def init_schema(db):
         _migrate_70(db)
     if ver < 71:
         _migrate_71(db)
+    if ver < 72:
+        _migrate_72(db)
     if ver < 69:
         _migrate_69(db)
     if ver < 67:
@@ -1174,6 +1176,34 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_72(db):
+    """Schema 72: a follow-up notification carries its reason as an argument, not glued to the person's name.
+
+    The reason was already translated when the notification was written, so it froze in that language. Split out, it
+    is translated again whenever the row is drawn, the same way the sentence around it is.
+    """
+    from .ar import AR
+    back = {}
+    for k, v in AR.items():
+        if k.startswith("Reason: "):
+            back.setdefault(v.strip().rstrip("."), k)
+    rows = db.execute("SELECT id, targs FROM messages WHERE tkey = 'A follow-up is due: %s.'").fetchall()
+    for row in rows:
+        try:
+            args = json.loads(row[1] or "[]")
+        except ValueError:
+            continue
+        if len(args) != 1 or ". السبب: " not in args[0]:
+            continue
+        name, reason = args[0].split(". السبب: ", 1)
+        key = back.get(("السبب: " + reason.strip()).rstrip("."))
+        if not key:
+            continue
+        db.execute("UPDATE messages SET tkey=?, targs=? WHERE id=?",
+                   ("A follow-up is due: %s. %s", json.dumps([name.strip(), key], ensure_ascii=False), row[0]))
     db.commit()
 
 

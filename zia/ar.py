@@ -1847,6 +1847,7 @@ Follow-ups updated: %d. ||| اتحدّثت متابعات: %d.
 Messages delivered inside the platform: %d. ||| رسايل وصلت جوه المنصة: %d.
 Write the message first. ||| اكتب الرسالة الأول.
 A follow-up is due: %s. ||| متابعة مستحقة: %s.
+A follow-up is due: %s. %s ||| متابعة مستحقة: %s. %s
 Reason: absences in the current level. ||| السبب: غياب في المستوى الحالي.
 Reason: the level payment is not complete. ||| السبب: دفع المستوى لسه مش كامل.
 Reason: the level is finished (renewal). ||| السبب: المستوى خلص (تجديد).
