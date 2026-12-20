@@ -82,7 +82,7 @@ def sheet_list(db):
                        (SELECT COUNT(*) FROM attendance a JOIN sessions s ON s.id=a.session_id JOIN groups g ON g.id=s.group_id WHERE g.teacher_id=u.id) marks,
                        (SELECT COUNT(*) FROM attendance a JOIN sessions s ON s.id=a.session_id JOIN groups g ON g.id=s.group_id WHERE g.teacher_id=u.id AND a.status IN ('present','late')) present,
                        (SELECT ROUND(AVG(r.stars),2) FROM instructor_ratings r WHERE r.teacher_id=u.id) rating
-                FROM users u WHERE u.role='teacher' ORDER BY u.name""", db=db)
+                FROM users u WHERE u.role='teacher' AND COALESCE(u.deleted_at,'')='' ORDER BY u.name""", db=db)
     s.append(("الإنستراكتورز", ["الاسم", "الإيميل", "الموبايل", "نشط", "عدد المجموعات", "عدد الطلاب", "محاضرات اتعملت",
                              "مرات تسجيل الحضور", "مرات الحضور", "تقييم الطلاب"],
               [[r["name"], r["email"], r["phone"], YES(r["active"]), r["gn"], r["sn"], r["held"], r["marks"], r["present"],
@@ -173,7 +173,7 @@ def sheet_list(db):
               [[_dt(r["created_at"]), r["gname"], r["session_number"], r["title"], r["kind"], r["src"], r["uploader"]] for r in rows]))
 
     rows = q("""SELECT u.name, u.email, u.phone, u.role, u.supervisor, u.active, u.must_change_password, u.created_at
-                FROM users u ORDER BY u.role, u.name""", db=db)
+                FROM users u WHERE COALESCE(u.deleted_at,'')='' ORDER BY u.role, u.name""", db=db)
     s.append(("الحسابات", ["الاسم", "الإيميل", "الموبايل", "الدور", "مشرف كمان", "نشط", "لازم يغير الباسورد", "تاريخ الإنشاء"],
               [[r["name"], r["email"], r["phone"], ROLE_AR.get(r["role"], r["role"]), YES(r["supervisor"]), YES(r["active"]),
                 YES(r["must_change_password"]), _dt(r["created_at"])] for r in rows]))

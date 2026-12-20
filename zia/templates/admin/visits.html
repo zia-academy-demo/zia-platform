@@ -12,6 +12,7 @@
 <a class="stat{{ ' on' if not act }}" href="{{ url_for('admin_visits') }}?from={{ a }}&to={{ b }}"><b>{{ v.sessions|arn }}</b><span>{{ _('Unique visitors') }}</span></a>
 {% for k, label in actions %}<a class="stat{{ ' on' if act==k }}" href="{{ url_for('admin_visits') }}?from={{ a }}&to={{ b }}&act={{ k }}"><b>{{ v.counts[k]|arn }}</b><span>{{ _(label) }}</span></a>{% endfor %}
 </div>
+{% if v.hidden %}<p class="muted small">{{ _('Not counted: %s visits from the team.') % (v.hidden|arn) }}</p>{% endif %}
 {% if act %}<a class="btn small" href="{{ url_for('admin_visits') }}?from={{ a }}&to={{ b }}">{{ _('All visitors') }}</a>{% endif %}
 
 {% set titles = {} %}{% for k, label in actions %}{% if act==k %}{% set _x = titles.update({k: label}) %}{% endif %}{% endfor %}

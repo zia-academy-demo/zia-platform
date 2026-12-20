@@ -5,15 +5,28 @@
 {% for u in rows %}<tr><td>{{ u.name }}</td><td class="en">{{ u.email }}</td><td class="en">{{ u.phone }}</td><td>{{ _(role_name(u.role)) }}{% if u.supervisor %} · {{ _('Supervisor') }}{% endif %}{% if u.mname %}<div class="muted small">{{ _('Reports to') }}: {{ u.mname }}</div>{% endif %}</td><td>{{ m.badge('active' if u.active else 'left') }}</td><td class="row gap">
 <button class="btn small" data-open="ed{{ u.id }}">{{ _('Edit') }}</button>
 <form method="post" data-confirm="{{ _('Reset password?') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="reset"><input type="hidden" name="uid" value="{{ u.id }}"><button class="btn small">{{ _('Reset password') }}</button></form>
-<form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="toggle"><input type="hidden" name="uid" value="{{ u.id }}"><button class="btn small">{{ _('Deactivate') if u.active else _('Activate') }}</button></form></td></tr>{% endfor %}</tbody></table></div></div>
+<form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="toggle"><input type="hidden" name="uid" value="{{ u.id }}"><button class="btn small">{{ _('Deactivate') if u.active else _('Activate') }}</button></form>
+{% if u.role != 'owner' %}<button class="btn small danger" data-open="del{{ u.id }}">{{ _('Delete') }}</button>{% endif %}</td></tr>{% endfor %}</tbody></table></div></div>
 {% for u in rows %}{% call m.modal('ed' ~ u.id, _('Edit account')) %}<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="edit"><input type="hidden" name="uid" value="{{ u.id }}">
 <label>{{ _('Full name') }}<input name="name" value="{{ u.name }}" required></label><div class="grid2"><label>{{ _('Email') }}<input type="email" name="email" value="{{ u.email }}" required dir="ltr"></label><label>{{ _('Phone') }}<input name="phone" value="{{ u.phone }}" dir="ltr"></label></div>
 <label>{{ _('Role') }}<select name="role">{% for r in ['teacher','accountant','supervisor','ops','management','admin','owner'] %}<option value="{{ r }}" {{ 'selected' if u.role==r }}>{{ _(role_name(r)) }}</option>{% endfor %}</select></label>
 <label>{{ _('Reports to') }}<select name="manager_id"><option value="">{{ _('Nobody') }}</option>{% for mm in managers if mm.id != u.id %}<option value="{{ mm.id }}" {{ 'selected' if u.manager_id==mm.id }}>{{ mm.name }} · {{ _(role_name(mm.role)) }}</option>{% endfor %}</select></label>
 <label class="row gap"><input type="checkbox" name="sv" value="1" {{ 'checked' if u.supervisor }}> {{ _('Also a supervisor') }}</label><button class="btn primary">{{ _('Save') }}</button></form>{% endcall %}{% endfor %}
+{% for u in rows %}{% if u.role != 'owner' %}{% call m.modal('del' ~ u.id, _('Delete the account')) %}
+<p><b>{{ u.name }}</b> · {{ _(role_name(u.role)) }}</p>
+<p class="muted small en" dir="ltr">{{ u.email }}</p>
+<p class="muted small">{{ _('It disappears from every list and it cannot sign in. The lectures, the payments and the payroll stay in the reports under his name. You can bring it back from the deleted accounts below.') }}</p>
+<form method="post" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="uid" value="{{ u.id }}">
+<button class="btn danger" style="background:var(--bad);color:#fff">{{ _('Delete the account') }}</button>
+<button type="button" class="btn" data-close>{{ _('Cancel') }}</button></form>{% endcall %}{% endif %}{% endfor %}
 {% call m.modal('newu', _('Add account')) %}<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="new">
 <label>{{ _('Full name') }}<input name="name" required></label><div class="grid2"><label>{{ _('Email') }}<input type="email" name="email" required dir="ltr"></label><label>{{ _('Phone') }}<input name="phone" dir="ltr"></label></div>
 <label>{{ _('Role') }}<select name="role"><option value="teacher">{{ _('Teacher') }}</option><option value="accountant">{{ _('Accountant') }}</option><option value="supervisor">{{ _('Supervisor') }}</option><option value="ops">{{ _('Operations') }}</option><option value="management">{{ _('Management') }}</option><option value="admin">{{ _('Admin') }}</option><option value="owner">{{ _('Owner') }}</option></select></label>
 <label>{{ _('Starting password (leave it empty and the platform makes one)') }}<input name="password" type="text" dir="ltr" minlength="8" autocomplete="off"></label>
 <label class="row gap"><input type="checkbox" name="sv" value="1"> {{ _('Also a supervisor') }}</label><button class="btn primary">{{ _('Create') }}</button></form>{% endcall %}
+{% if gone %}<div class="card"><h3>{{ _('Deleted accounts') }}</h3>
+<p class="muted small">{{ _('Gone from every list and from sign-in. Bringing one back puts it in the lists again, deactivated, until you activate it.') }}</p>
+<div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Role') }}</th><th>{{ _('Email') }}</th><th>{{ _('Deleted') }}</th><th></th></tr></thead><tbody>
+{% for u in gone %}<tr><td>{{ u.name }}</td><td>{{ _(role_name(u.role)) }}</td><td class="en" dir="ltr">{{ u.email }}</td><td class="small"><bdi>{{ u.deleted_at[:16] }}</bdi></td>
+<td><form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="restore"><input type="hidden" name="uid" value="{{ u.id }}"><button class="btn small">{{ _('Bring it back') }}</button></form></td></tr>{% endfor %}</tbody></table></div></div>{% endif %}
 {% endblock %}

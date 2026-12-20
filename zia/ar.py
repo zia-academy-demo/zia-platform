@@ -2848,6 +2848,19 @@ Send on WhatsApp ||| ابعت على واتساب
 Mark as sent ||| اتسجل إنه اتبعت
 The request is closed. ||| الطلب اتقفل.
 Nobody is waiting for a code. ||| مفيش حد مستني كود.
+Delete ||| حذف
+Delete the account ||| احذف الحساب
+You cannot delete your own account. ||| مينفعش تحذف حسابك.
+The owner's account is not deleted. ||| حساب المالك مايتحذفش.
+He still runs these groups. Hand them to another instructor first: ||| لسه بيدرّس المجموعات دي. سلّمها لمدرس تاني الأول:
+The account is deleted. His records stay in the reports. ||| الحساب اتحذف. سجلاته فضلت في التقارير.
+The account is back. It stays deactivated until you activate it. ||| الحساب رجع. هيفضل موقوف لحد ما تفعّله.
+It disappears from every list and it cannot sign in. The lectures, the payments and the payroll stay in the reports under his name. You can bring it back from the deleted accounts below. ||| هيختفي من كل القوايم ومش هيقدر يدخل. المحاضرات والمدفوعات ومسير الرواتب هتفضل في التقارير باسمه. وتقدر ترجّعه من قسم المحذوفين تحت.
+Deleted accounts ||| الحسابات المحذوفة
+Gone from every list and from sign-in. Bringing one back puts it in the lists again, deactivated, until you activate it. ||| مش موجودة في أي قايمة ومش بتدخل. لو رجّعتها هترجع للقوايم موقوفة لحد ما تفعّلها.
+Deleted ||| اتحذف في
+Bring it back ||| رجّعه
+Not counted: %s visits from the team. ||| مش محسوب: %s زيارة من فريق العمل.
 """
 
 AR = {}

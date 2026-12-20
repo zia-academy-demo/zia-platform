@@ -295,8 +295,10 @@ def register(app):
         if not sid or len(sid) < 12:
             sid = secrets.token_hex(12)
             g.new_vid = sid
+        # the team's own browsing is not a visitor: the mark rides on the row, and the row stays in the log
+        team = 1 if (g.user and g.user["role"] != "student") else 0
         g.site_view = (S.now().strftime("%Y-%m-%d %H:%M:%S"), S.today().isoformat(), sid,
-                       request.path[:120], "page", g.user["id"] if g.user else None)
+                       request.path[:120], "page", g.user["id"] if g.user else None, team)
 
     def write_site_view():
         row = getattr(g, "site_view", None)
@@ -304,7 +306,7 @@ def register(app):
             return
         try:
             db = get_db()
-            db.execute("""INSERT INTO site_views(at,day,sid,path,kind,user_id) VALUES(?,?,?,?,?,?)""", row)
+            db.execute("""INSERT INTO site_views(at,day,sid,path,kind,user_id,staff) VALUES(?,?,?,?,?,?,?)""", row)
             db.commit()
         except Exception:
             pass
@@ -854,9 +856,10 @@ def register(app):
         sid = request.cookies.get("zia_vid") or ""
         if sid:
             try:
-                ex("""INSERT INTO site_views(at,day,sid,path,kind,user_id) VALUES(?,?,?,?,?,?)""",
+                ex("""INSERT INTO site_views(at,day,sid,path,kind,user_id,staff) VALUES(?,?,?,?,?,?,?)""",
                    (S.now().strftime("%Y-%m-%d %H:%M:%S"), S.today().isoformat(), sid, "/#" + which, which,
-                    g.user["id"] if g.user else None))
+                    g.user["id"] if g.user else None,
+                    1 if (g.user and g.user["role"] != "student") else 0))
                 commit()
             except Exception:
                 pass
@@ -1168,6 +1171,17 @@ def register(app):
         session.clear()
         session.permanent = True
         session["uid"] = u["id"]
+        # this browser session is this account from now on: the team's visits are marked, so the site's numbers
+        # count the visitors and not the people running the place
+        vid = request.cookies.get("zia_vid") or ""
+        if vid:
+            try:
+                db_ = get_db()
+                db_.execute("UPDATE site_views SET user_id=?, staff=? WHERE sid=?",
+                            (u["id"], 0 if u["role"] == "student" else 1, vid))
+                db_.commit()
+            except Exception:
+                pass
         # the stamp this session was born with: change the password and every older session stops matching
         try:
             session["se"] = int(u["session_epoch"] or 0)
@@ -1859,7 +1873,8 @@ def register(app):
                       MAX(CASE WHEN v.path LIKE '/stories%' THEN 1 ELSE 0 END) stories,
                       MAX(CASE WHEN v.path LIKE '/register%' THEN 1 ELSE 0 END) register,
                       MAX(CASE WHEN v.path LIKE '/login%' THEN 1 ELSE 0 END) login
-                    FROM site_views v WHERE v.day>=? AND v.day<? GROUP BY v.sid ORDER BY last_at DESC""",
+                    FROM site_views v WHERE COALESCE(v.staff,0)=0 AND v.day>=? AND v.day<?
+                    GROUP BY v.sid ORDER BY last_at DESC""",
                  (a, b_next), db=db)
         sids = [r["sid"] for r in rows]
         last = {}
@@ -1899,9 +1914,12 @@ def register(app):
             out.append(d)
         counts = {k: len([r for r in out if k in r["tags"]]) for k in VISIT_ACTIONS}
         visits = q("""SELECT COUNT(*) c FROM site_views WHERE kind='page' AND path<>'/login'
-                      AND day>=? AND day<?""", (a, b_next), one=True, db=db)["c"]
+                      AND COALESCE(staff,0)=0 AND day>=? AND day<?""", (a, b_next), one=True, db=db)["c"]
+        # the team's own visits, kept in the log and left out of the numbers, so the page can say so
+        hidden = q("""SELECT COUNT(*) c FROM site_views WHERE kind='page' AND path<>'/login'
+                      AND COALESCE(staff,0)=1 AND day>=? AND day<?""", (a, b_next), one=True, db=db)["c"]
         shown = [r for r in out if act in r["tags"]] if act else out
-        return dict(rows=shown, counts=counts, visits=visits, sessions=len(out),
+        return dict(rows=shown, counts=counts, visits=visits, sessions=len(out), hidden=hidden,
                     left=len([r for r in out if not r["uid"]]))
 
     def overview_rows(kind, a, b, b_next, term="", status=""):
@@ -4361,7 +4379,7 @@ def register(app):
                     audit(g.user["id"], "user_edited", "%s:%s" % (role, email))
                     commit()
                     flash_(tr(g.lang, "Saved."))
-            elif a in ("reset", "toggle", "role"):
+            elif a in ("reset", "toggle", "role", "delete", "restore"):
                 uid = to_int(f.get("uid"))
                 u = q("SELECT * FROM users WHERE id=? AND role!='student'", (uid,), one=True)
                 if u and a == "reset":
@@ -4382,10 +4400,40 @@ def register(app):
                     else:
                         ex("UPDATE users SET active=1-active WHERE id=?", (uid,))
                         commit()
+                elif u and a == "delete":
+                    if u["id"] == g.user["id"]:
+                        flash_(tr(g.lang, "You cannot delete your own account."), "err")
+                    elif u["role"] == "owner":
+                        flash_(tr(g.lang, "The owner's account is not deleted."), "err")
+                    else:
+                        # a running group without a teacher breaks the sessions under it: hand it over first
+                        held = [r["name"] for r in q("""SELECT name FROM groups WHERE teacher_id=?
+                                                        AND status IN ('forming','active') ORDER BY name""", (uid,))]
+                        if held:
+                            flash_(tr(g.lang, "He still runs these groups. Hand them to another instructor first:")
+                                   + " " + "، ".join(held), "err")
+                        else:
+                            # gone from every list and from sign-in, but the row stays: the lectures, the payments
+                            # and the payroll keep their man, and last month's report still adds up
+                            ex("""UPDATE users SET deleted_at=datetime('now'), active=0, password_hash=?,
+                                  totp_secret='', totp_enabled=0, totp_recovery='',
+                                  session_epoch=COALESCE(session_epoch,0)+1 WHERE id=?""",
+                               (generate_password_hash(secrets.token_urlsafe(24)), uid))
+                            audit(g.user["id"], "user_deleted", "%s:%s" % (u["role"], u["email"]))
+                            commit()
+                            flash_(tr(g.lang, "The account is deleted. His records stay in the reports."))
+                elif u and a == "restore":
+                    ex("UPDATE users SET deleted_at='' WHERE id=?", (uid,))
+                    audit(g.user["id"], "user_restored", "%s:%s" % (u["role"], u["email"]))
+                    commit()
+                    flash_(tr(g.lang, "The account is back. It stays deactivated until you activate it."))
             return redirect(url_for("admin_users"))
         return render_template("admin/users.html",
                                rows=q("""SELECT u.*, m.name mname FROM users u LEFT JOIN users m ON m.id=u.manager_id
-                                         WHERE u.role!='student' ORDER BY (u.role='owner') DESC, u.role, u.name"""),
+                                         WHERE u.role!='student' AND COALESCE(u.deleted_at,'')=''
+                                         ORDER BY (u.role='owner') DESC, u.role, u.name"""),
+                               gone=q("""SELECT * FROM users WHERE COALESCE(deleted_at,'')!=''
+                                         ORDER BY deleted_at DESC"""),
                                managers=q("""SELECT id,name FROM users WHERE role IN ('ops','owner','management','admin')
                                              AND active=1 ORDER BY role, name"""))
 

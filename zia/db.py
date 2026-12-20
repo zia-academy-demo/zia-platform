@@ -358,6 +358,8 @@ def init_schema(db):
         _migrate_73(db)
     if ver < 74:
         _migrate_74(db)
+    if ver < 75:
+        _migrate_75(db)
     if ver < 69:
         _migrate_69(db)
     if ver < 67:
@@ -1180,6 +1182,27 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_75(db):
+    """Schema 75: the team's own browsing is not a visitor, and a closed account leaves a hole, not a row.
+
+    Two marks. site_views.staff keeps the team's visits out of the site's numbers while leaving every row in the log,
+    so nothing is deleted and the history still reads. users.deleted_at hides a closed account from every list and
+    from sign-in without touching a single row that refers to it: the lectures, the payments and the payroll keep
+    their man, and last month's report still adds up.
+    """
+    cols = {r[1] for r in db.execute("PRAGMA table_info(users)")}
+    if "deleted_at" not in cols:
+        db.execute("ALTER TABLE users ADD COLUMN deleted_at TEXT NOT NULL DEFAULT ''")
+    cols = {r[1] for r in db.execute("PRAGMA table_info(site_views)")}
+    if "staff" not in cols:
+        db.execute("ALTER TABLE site_views ADD COLUMN staff INTEGER NOT NULL DEFAULT 0")
+        # the team's visits already in the log: a browser session that carried a staff account is the team's session
+        db.execute("""UPDATE site_views SET staff=1 WHERE sid IN
+                      (SELECT sid FROM site_views WHERE user_id IN
+                         (SELECT id FROM users WHERE role<>'student'))""")
     db.commit()
 
 
