@@ -1602,6 +1602,9 @@ def register(app):
         m = re.match(r"^(\d+) absences in the current level\.$", n)
         if m:
             return "%s غياب في المستوى الحالي." % m.group(1)
+        m = re.match(r"^(Absent|Late): (.+), lecture (\d+)\.$", n)
+        if m:
+            return ("غاب عن" if m.group(1) == "Absent" else "اتأخر في") + " %s، المحاضرة %s." % (m.group(2), m.group(3))
         m = re.match(r"^Finished level (\d+)\. Next: level (\d+)\.$", n)
         if m:
             return "خلص المستوى %s. اللي بعده: المستوى %s." % (m.group(1), m.group(2))
@@ -3324,13 +3327,47 @@ def register(app):
         grp = to_int(request.args.get("group"))
         term = clean(request.args.get("q"), 60)
         today = S.today().isoformat()
-        sql = "SELECT f.*, u.name, u.phone FROM followups f JOIN users u ON u.id=f.student_id WHERE 1=1"
+        sql = ("SELECT f.*, u.name, u.phone, c.name cname FROM followups f JOIN users u ON u.id=f.student_id "
+               "LEFT JOIN users c ON c.id=f.created_by WHERE 1=1")
         args = []
         if st == "open":
             sql += " AND f.status!='resolved'"
         elif st in ("contacted", "resolved"):
             sql += " AND f.status=?"
             args.append(st)
+        elif st == "due":
+            # late on its own: still open, and the day it was meant to be done has come and gone
+            sql += " AND f.status!='resolved' AND COALESCE(f.next_action_at,'')<>'' AND substr(f.next_action_at,1,10)<=?"
+            args.append(today)
+        # the period the follow-up was opened in, read the way the visits page reads a period
+        rng = request.args.get("range", "")
+        fa = clean(request.args.get("from"), 10)
+        fb = clean(request.args.get("to"), 10)
+        if rng == "today":
+            fa = fb = today
+        elif rng == "month":
+            fa, fb = today[:8] + "01", today
+        elif rng == "year":
+            fa, fb = today[:4] + "-01-01", today
+        elif rng == "all":
+            fa = fb = ""
+        elif not rng and not fa and not fb:
+            # the page is worked day by day: today is where it opens, and "all dates" is one click away
+            fa = fb = today
+        if fa and fb and fb < fa:
+            fa, fb = fb, fa
+        if fa:
+            sql += " AND substr(f.created_at,1,10)>=?"
+            args.append(fa)
+        if fb:
+            sql += " AND substr(f.created_at,1,10)<=?"
+            args.append(fb)
+        # one instructor's students: what he owes a call on, counted by reason
+        tid_ = to_int(request.args.get("teacher"))
+        if tid_:
+            sql += """ AND f.student_id IN (SELECT e.student_id FROM enrollments e JOIN groups g ON g.id=e.group_id
+                                            WHERE g.teacher_id=? AND e.status='active')"""
+            args.append(tid_)
         if kind:
             sql += " AND f.kind=?"
             args.append(kind)
@@ -3356,22 +3393,41 @@ def register(app):
         # the list runs to 153 rows and every row carries its log and a WhatsApp link, so the database hands over
         # one page and the count of the whole list, instead of every row being built in Python and then sliced
         per = max(5, min(100, to_int(request.args.get("per"), 0) or PAGE_SIZE))
-        total = q(sql.replace("SELECT f.*, u.name, u.phone", "SELECT COUNT(*) c"), args, one=True)["c"]
+        # one card per student while no reason is picked: the office wants "what is wrong with this boy", not a
+        # wall of rows. Pick a reason and the card is one per reason, so a filter still answers its own question.
+        grouped = not kind
+        count_sql = sql.replace("SELECT f.*, u.name, u.phone, c.name cname",
+                                "SELECT COUNT(DISTINCT f.student_id) c" if grouped else "SELECT COUNT(*) c")
+        total = q(count_sql, args, one=True)["c"]
         pages = max(1, (total + per - 1) // per)
         page = min(pages, max(1, to_int(request.args.get("page"), 1)))
         start = (page - 1) * per
+        order = (" ORDER BY f.status='resolved', "
+                 "(COALESCE(f.next_action_at,'')!='' AND substr(f.next_action_at,1,10)<=?), f.created_at DESC")
         rows = []
-        for r in q(sql + " ORDER BY f.status='resolved', (COALESCE(f.next_action_at,'')!='' AND substr(f.next_action_at,1,10)<=?), f.created_at DESC LIMIT ? OFFSET ?",
-                   args + [today, per, start]):
+        if grouped:
+            ids = [r["student_id"] for r in q(
+                sql.replace("SELECT f.*, u.name, u.phone, c.name cname",
+                            "SELECT f.student_id, MAX(CASE WHEN f.status!='resolved' THEN 1 ELSE 0 END) open_,"
+                            " MAX(f.created_at) last_")
+                + " GROUP BY f.student_id ORDER BY open_ DESC, last_ DESC LIMIT ? OFFSET ?", args + [per, start])]
+            if ids:
+                marks = ",".join("?" * len(ids))
+                rows = q(sql + " AND f.student_id IN (%s)" % marks + order, args + ids + [today])
+        else:
+            rows = q(sql + order + " LIMIT ? OFFSET ?", args + [today, per, start])
+        built = []
+        for r in rows:
             d = dict(r)
             d["note"] = follow_note(d.get("note"), g.lang)
             d["due"] = bool((d.get("next_action_at") or "")[:10] and d["next_action_at"][:10] <= today and d["status"] != "resolved")
             d["assignee"] = names.get(d.get("assigned_to") or 0, "")
             tmpl = {"absence": "Hi %s, we missed you in your last sessions. Is everything okay?",
+                    "late": "Hi %s, we noticed you came late. Is there anything we can help with?",
                     "unpaid": "Hi %s, your level payment is still pending. Can we help?",
                     "renewal": "Hi %s, congratulations on finishing your level! Ready for the next one?"}.get(r["kind"], "Hi %s,")
             d["wa"] = S.wa_link(r["phone"], tr(g.lang, tmpl) % r["name"].split()[0])
-            rows.append(d)
+            built.append(d)
         matches = []
         if term:
             digits = "".join(ch for ch in term if ch.isdigit())
@@ -3382,20 +3438,36 @@ def register(app):
                 matches = q("SELECT id, name, phone FROM users WHERE role='student' AND name LIKE ? ORDER BY name LIMIT 8",
                             ("%" + term + "%",))
         # the log is read for the rows on this page only
-        pg = {"rows": rows, "total": total, "page": page, "pages": pages, "per": per,
+        pg = {"rows": built, "total": total, "page": page, "pages": pages, "per": per,
               "first": (start + 1) if total else 0, "last": min(start + per, total)}
         for d in pg["rows"]:
             d["log"] = q("""SELECT l.*, u.name uname FROM followup_log l LEFT JOIN users u ON u.id=l.user_id
                             WHERE followup_id=? ORDER BY l.id DESC""", (d["id"],))
+        cards = []
+        if grouped:
+            by = {}
+            for d in pg["rows"]:
+                c_ = by.get(d["student_id"])
+                if not c_:
+                    c_ = by[d["student_id"]] = {"student_id": d["student_id"], "name": d["name"], "phone": d["phone"],
+                                                "items": [], "kinds": [], "due": False, "wa": d["wa"]}
+                c_["items"].append(d)
+                if d["kind"] not in c_["kinds"]:
+                    c_["kinds"].append(d["kind"])
+                c_["due"] = c_["due"] or d["due"]
+            cards = list(by.values())
         pg_keep = {k: v for k, v in (("status", st), ("kind", kind), ("who", who), ("q", term),
-                                     ("group", str(grp) if grp else "")) if v}
-        return render_template("admin/followups.html", rows=pg["rows"], pg=pg, pg_keep=pg_keep, matches=matches, staff=staff,
+                                     ("group", str(grp) if grp else ""), ("from", fa), ("to", fb),
+                                     ("teacher", str(tid_) if tid_ else "")) if v}
+        return render_template("admin/followups.html", rows=pg["rows"], cards=cards, grouped=grouped, pg=pg, pg_keep=pg_keep, matches=matches, staff=staff,
                                groups=q("SELECT id, name FROM groups WHERE status IN ('forming','active') ORDER BY name"),
-                               f=dict(status=st, kind=kind, who=who, group=grp, q=term),
+                               teachers=q("""SELECT id, name FROM users WHERE role='teacher' AND active=1 ORDER BY name"""),
+                               f=dict(status=st, kind=kind, who=who, group=grp, q=term, a=fa, b=fb,
+                                      teacher=str(tid_) if tid_ else "", rng=rng),
                                students=q("SELECT u.id,u.name FROM users u JOIN students s ON s.user_id=u.id ORDER BY u.name"))
 
     @app.route("/admin/followups/new", methods=["POST"])
-    @need("admin")
+    @need("admin", "ops")
     def admin_followup_new():
         sid = to_int(request.form.get("student_id"))
         if q("SELECT 1 FROM students WHERE user_id=?", (sid,), one=True):
@@ -3404,7 +3476,7 @@ def register(app):
         return redirect(url_for("admin_followups"))
 
     @app.route("/admin/followups/<int:fid>/assign", methods=["POST"])
-    @need("admin")
+    @need("admin", "ops")
     def admin_followup_assign(fid):
         if not q("SELECT 1 FROM followups WHERE id=?", (fid,), one=True):
             abort(404)
@@ -3426,7 +3498,7 @@ def register(app):
                                 group=request.args.get("group", ""), q=request.args.get("q", "")))
 
     @app.route("/admin/followups/bulk", methods=["POST"])
-    @need("admin")
+    @need("admin", "ops")
     def admin_followups_bulk():
         """The group actions. Nothing is sent outside the platform: a message lands in each student's bell."""
         db = get_db()
@@ -3445,6 +3517,9 @@ def register(app):
             commit()
             flash_(tr(g.lang, "Follow-ups opened: %d.") % made)
         elif act in ("log", "resolve"):
+            if act == "resolve" and not clean(request.form.get("log_note"), 300):
+                flash_(tr(g.lang, "Write a line about what happened before you close them."), "err")
+                return redirect(url_for("admin_followups", **back))
             fids = [x["id"] for x in q("""SELECT f.id FROM followups f JOIN enrollments e ON e.student_id=f.student_id
                                           WHERE e.group_id=? AND e.status='active' AND f.status!='resolved'""", (grp,))]
             n = S.log_contact_for(db, fids, request.form.get("channel") if request.form.get("channel") in ("whatsapp", "call", "in_person") else "whatsapp",
@@ -3463,7 +3538,7 @@ def register(app):
         return redirect(url_for("admin_followups", **back))
 
     @app.route("/admin/followups/<int:fid>/log", methods=["POST"])
-    @need("admin")
+    @need("admin", "ops")
     def admin_followup_log(fid):
         f = request.form
         note = clean(f.get("note"), 300)
@@ -3475,6 +3550,12 @@ def register(app):
             ex("UPDATE followups SET status='contacted', last_contact_at=datetime('now'), next_action_at=? WHERE id=? AND status!='resolved'",
                (f.get("next_action_at") or None, fid))
         if f.get("resolve"):
+            if not note:
+                # a closed follow-up with nothing written is a hole in the record: it says a call happened and
+                # cannot say what was said
+                commit()
+                flash_(tr(g.lang, "Write a line about what happened before you close it."), "err")
+                return redirect(url_for("admin_followups", status=request.args.get("status", "open")))
             ex("UPDATE followups SET status='resolved', resolved_at=datetime('now') WHERE id=?", (fid,))
         commit()
         return redirect(url_for("admin_followups", status=request.args.get("status", "open")))

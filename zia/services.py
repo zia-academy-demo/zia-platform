@@ -1156,7 +1156,15 @@ def group_attendance_pct(db, gid):
 
 
 # ---------- follow-ups ----------
-def open_followup(db, student_id, kind, note="", user_id=None):
+def open_followup(db, student_id, kind, note="", user_id=None, dedupe=""):
+    """One follow-up per event. With a dedupe name the same event never opens twice, so the daily check can run as
+    often as it likes; without one the rule is the old one — a single open follow-up of that kind per student."""
+    if dedupe:
+        had = q("SELECT id FROM followups WHERE dedupe=?", (dedupe,), one=True, db=db)
+        if had:
+            return had["id"]
+        return ex("INSERT INTO followups(student_id,kind,note,created_by,dedupe) VALUES(?,?,?,?,?)",
+                  (student_id, kind, note, user_id, dedupe), db=db)
     ex_ = q("SELECT id FROM followups WHERE student_id=? AND kind=? AND status!='resolved'", (student_id, kind), one=True, db=db)
     if ex_:
         return ex_["id"]
@@ -1169,20 +1177,28 @@ def resolve_followups(db, student_id, kinds):
        (student_id, *kinds), db=db)
 
 
-def check_absences(db, threshold=2):
-    """One query finds the students over the threshold; only they cost anything after that. It used to ask two
-    questions for every active enrollment on every run."""
+def check_absences(db, threshold=1):
+    """Every absence and every late arrival is its own follow-up: the office sees each event, not a running count.
+
+    One query finds the events that have no follow-up yet — the dedupe name is the event itself — so a run costs
+    only what is new, however often it runs."""
     n = 0
-    rows = q("""SELECT e.student_id, SUM(a.status='absent') ab
-                FROM enrollments e JOIN sessions s ON s.group_id=e.group_id
-                JOIN attendance a ON a.session_id=s.id AND a.student_id=e.student_id
-                WHERE e.status='active'
-                GROUP BY e.student_id HAVING ab >= ?""", (threshold,), db=db)
+    rows = q("""SELECT a.session_id, a.student_id, a.status, s.date, s.number, g.name gname,
+                       u.name sname, COALESCE(g.teacher_id,0) tid
+                FROM attendance a JOIN sessions s ON s.id=a.session_id
+                JOIN groups g ON g.id=s.group_id
+                JOIN users u ON u.id=a.student_id
+                JOIN enrollments e ON e.student_id=a.student_id AND e.group_id=g.id AND e.status='active'
+                WHERE a.status IN ('absent','late')
+                  AND NOT EXISTS (SELECT 1 FROM followups f
+                                  WHERE f.dedupe = a.status || '-s' || a.session_id || '-u' || a.student_id)""", db=db)
     for r in rows:
-        before = q("SELECT id FROM followups WHERE student_id=? AND kind='absence' AND status!='resolved'", (r["student_id"],), one=True, db=db)
-        open_followup(db, r["student_id"], "absence", "%d absences in the current level." % r["ab"])
-        if not before:
-            n += 1
+        kind = "absence" if r["status"] == "absent" else "late"
+        note = ("%s: %s, lecture %s." % ("Absent" if kind == "absence" else "Late",
+                                         r["gname"], r["number"]))
+        open_followup(db, r["student_id"], kind, note,
+                      dedupe="%s-s%d-u%d" % (r["status"], r["session_id"], r["student_id"]))
+        n += 1
     return n
 
 
@@ -1202,7 +1218,8 @@ def check_unpaid(db):
 
 
 FOLLOWUP_REASONS = {
-    "absence": "Reason: absences in the current level.",
+    "absence": "Reason: he was absent.",
+    "late": "Reason: he came late.",
     "unpaid": "Reason: the level payment is not complete.",
     "renewal": "Reason: the level is finished (renewal).",
     "placement": "Reason: the placement test is waiting for a call.",

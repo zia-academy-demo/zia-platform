@@ -108,7 +108,7 @@ CREATE TABLE IF NOT EXISTS oral_exams(
   when_text TEXT DEFAULT '', PRIMARY KEY(session_id, student_id));
 CREATE TABLE IF NOT EXISTS followups(
   id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  kind TEXT NOT NULL CHECK(kind IN ('absence','unpaid','renewal','placement','manual')),
+  kind TEXT NOT NULL CHECK(kind IN ('absence','late','unpaid','renewal','placement','manual')),
   status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','contacted','resolved')),
   note TEXT DEFAULT '', last_contact_at TEXT, next_action_at TEXT, created_by INTEGER REFERENCES users(id),
   assigned_to INTEGER REFERENCES users(id), reminded_at TEXT,
@@ -364,6 +364,10 @@ def init_schema(db):
         _migrate_76(db)
     if ver < 77:
         _migrate_77(db)
+    if ver < 78:
+        _migrate_78(db)
+    if ver < 79:
+        _migrate_79(db)
     if ver < 69:
         _migrate_69(db)
     if ver < 67:
@@ -1186,6 +1190,47 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_79(db):
+    """Schema 79: a late arrival is a reason of its own, so the list of reasons grows by one.
+
+    SQLite cannot change a CHECK in place, so the table is rebuilt with its rows carried over untouched. The dedupe
+    index is made again on the new table.
+    """
+    sql = db.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='followups'").fetchone()
+    if sql and "'late'" in (sql[0] or ""):
+        return
+    cols = {r[1] for r in db.execute("PRAGMA table_info(followups)")}
+    db.execute("""CREATE TABLE followups_new(
+      id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL CHECK(kind IN ('absence','late','unpaid','renewal','placement','manual')),
+      status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','contacted','resolved')),
+      note TEXT DEFAULT '', last_contact_at TEXT, next_action_at TEXT, created_by INTEGER REFERENCES users(id),
+      assigned_to INTEGER REFERENCES users(id), reminded_at TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')), resolved_at TEXT,
+      dedupe TEXT NOT NULL DEFAULT '')""")
+    keep = [c for c in ("id", "student_id", "kind", "status", "note", "last_contact_at", "next_action_at",
+                        "created_by", "assigned_to", "reminded_at", "created_at", "resolved_at", "dedupe") if c in cols]
+    marks = ",".join(keep)
+    db.execute("INSERT INTO followups_new(%s) SELECT %s FROM followups" % (marks, marks))
+    db.execute("DROP TABLE followups")
+    db.execute("ALTER TABLE followups_new RENAME TO followups")
+    db.execute("CREATE UNIQUE INDEX IF NOT EXISTS ix_followups_dedupe ON followups(dedupe) WHERE dedupe<>''")
+    db.commit()
+
+
+def _migrate_78(db):
+    """Schema 78: every absence and every late arrival is its own follow-up, so the office sees each one.
+
+    dedupe is the event's own name — the session and the student — so the daily check can run as often as it likes
+    and still open each event exactly once. Empty for a follow-up opened by hand, which needs no such key.
+    """
+    cols = {r[1] for r in db.execute("PRAGMA table_info(followups)")}
+    if "dedupe" not in cols:
+        db.execute("ALTER TABLE followups ADD COLUMN dedupe TEXT NOT NULL DEFAULT ''")
+        db.execute("CREATE UNIQUE INDEX IF NOT EXISTS ix_followups_dedupe ON followups(dedupe) WHERE dedupe<>''")
     db.commit()
 
 

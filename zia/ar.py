@@ -85,6 +85,14 @@ Waiting for a confirmation ||| مستنية تأكيد
 All lectures ||| كل المحاضرات
 Nobody yet ||| لسه محدش
 Confirm ||| أكد
+Late ||| متأخر
+All dates ||| كل الفترات
+Late arrival ||| تأخير
+Opened by ||| فتحها
+Last worked on ||| آخر حركة
+Write a line about what happened before you close it. ||| اكتب سطر عن اللي حصل قبل ما تقفل البند.
+Write a line about what happened before you close them. ||| اكتب سطر عن اللي حصل قبل ما تقفلهم.
+All instructors ||| كل المدرسين
 On the group ||| على المجموعة
 Nothing waiting. Every lecture has its instructor. ||| مفيش حاجة مستنية. كل محاضرة معروف مين عملها.
 A lecture counts for the instructor named here. Pick him and save, and the payroll reads it at once. ||| المحاضرة بتتحسب للمدرس المكتوب هنا. اختاره واحفظ، والمرتبات بتقراها على طول.
