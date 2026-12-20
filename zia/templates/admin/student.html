@@ -229,8 +229,9 @@
 {% endif %}
 {% for e in enr_levels %}<div class="li"><div class="row"><b>{{ lvl(e.lnum) }}</b>{{ m.badge(e.status) }}{% if e.times > 1 %}<span class="badge b-pending">{{ e.times|arn }} {{ _('bookings') }}</span>{% endif %}</div><div class="small muted">{{ e.gname or '—' }} · {{ _('Payment') }}: {{ m.badge(e.pay) }}{% if e.att and e.att.pct is not none %} · {{ _('Attendance') }} {{ e.att.pct }}%{% endif %}</div></div>{% endfor %}</div>
 
-{# 9 — the running record: every note, who wrote it, when, and who may read it #}
-{% set meetings_readonly = true %}{% include '_record.html' %}
+{# 9 — the running record: what the instructors wrote about him, from the placement test to today. The office
+   reads it; management does not, and the admin note has its own block above and never appears here. #}
+{% if me.role in ('owner', 'supervisor', 'admin', 'ops') %}{% set meetings_readonly = true %}{% include '_record.html' %}{% endif %}
 
 {# 10 — his data #}
 <div class="card"><h3>{{ _('Profile') }}</h3>

@@ -123,7 +123,7 @@ def start_background(app):
     threading.Thread(target=loop, daemon=True).start()
 
 
-NOTE_STAFF_ROLES = ("owner", "admin", "ops")   # who reads and writes the admin note log
+NOTE_STAFF_ROLES = ("owner", "management", "ops")   # who reads and writes the admin note log
 
 
 def register(app):
@@ -4661,7 +4661,7 @@ def register(app):
         db = get_db()
         rows = []
         for n in q("""SELECT n.*, a.name aname, a.role arole FROM student_notes n LEFT JOIN users a ON a.id=n.author_id
-                      WHERE n.student_id=? ORDER BY n.id""", (sid,), db=db):
+                      WHERE n.student_id=? AND n.kind!='admin' ORDER BY n.id""", (sid,), db=db):
             if note_visible(viewer_role, n):
                 d = dict(n)
                 d["roles_label"] = note_audience_label(n)
