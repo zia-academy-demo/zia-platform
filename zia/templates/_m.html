@@ -17,7 +17,10 @@
 <a class="btn small {{ 'primary' if rng=='today' }}" href="{{ url_for(endpoint) }}?range=today{% if act %}&act={{ act }}{% endif %}">{{ _('Today') }}</a>
 <a class="btn small {{ 'primary' if rng=='month' }}" href="{{ url_for(endpoint) }}?range=month{% if act %}&act={{ act }}{% endif %}">{{ _('This month') }}</a>
 <a class="btn small {{ 'primary' if rng=='year' }}" href="{{ url_for(endpoint) }}?range=year{% if act %}&act={{ act }}{% endif %}">{{ _('This year') }}</a>
-<form method="get" class="row gap" style="margin:0">{% if act %}<input type="hidden" name="act" value="{{ act }}">{% endif %}<input type="date" name="day" value="{{ b }}" data-dt-show="d" aria-label="{{ _('A specific date') }}" onchange="this.form.submit()"><noscript><button class="btn small">{{ _('Show') }}</button></noscript></form>
+<form method="get" class="row gap" style="margin:0;align-items:center">{% if act %}<input type="hidden" name="act" value="{{ act }}">{% endif %}
+<label class="small muted" for="vb-from">{{ _('From') }}</label><input id="vb-from" type="date" name="from" value="{{ a }}" data-dt-show="d" aria-label="{{ _('From') }}" onchange="this.form.submit()">
+<label class="small muted" for="vb-to">{{ _('To') }}</label><input id="vb-to" type="date" name="to" value="{{ b }}" data-dt-show="d" aria-label="{{ _('To') }}" onchange="this.form.submit()">
+<noscript><button class="btn small">{{ _('Show') }}</button></noscript></form>
 </div>{% endmacro %}
 {% macro pager(pg, endpoint, keep) %}
 {% if pg and pg.pages > 1 %}

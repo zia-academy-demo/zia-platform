@@ -1,15 +1,15 @@
-{% extends 'base.html' %}{% block body %}{% set docname = {'id':'ID card','degree':'Degree','training':'Training','permit':'Permit','other':'Other'} %}
+{% extends 'base.html' %}{% block body %}{% set money_ok = me.role in ('owner','management','supervisor') %}{% set docname = {'id':'ID card','degree':'Degree','training':'Training','permit':'Permit','other':'Other'} %}
 <p class="small"><a href="{{ url_for('hr_home', month=month) }}">← {{ _('The team') }}</a></p>
 <div class="page-h"><div><h1>{{ u.name }}</h1><div class="muted">{{ _(role_name(u.role)) }}{% if u.job %} · {{ _(u.job|capitalize) }}{% endif %} · {{ u.email }}</div></div>
-{% if posted %}<span class="badge">{{ _('Payroll posted') }} · {{ money(posted.amount) }}</span>{% endif %}</div>
+{% if posted and money_ok %}<span class="badge">{{ _('Payroll posted') }} · {{ money(posted.amount) }}</span>{% endif %}</div>
 <div class="stats"><div class="stat"><span>{{ _('Lectures') }}</span><b>{{ st.sessions }}</b><small>{{ st.private }} {{ _('private') }}</small></div>
 <div class="stat"><span>{{ _('Hours') }}</span><b>{{ st.hours }}</b><small>{{ st.group_hours }} + {{ st.private_hours }}</small></div>
 <div class="stat"><span>{{ _('Late this month') }}</span><b>{{ st.late }}</b><small>{{ st.late_minutes }} {{ _('min') }}</small></div>
 <div class="stat"><span>{{ _('Material') }}</span><b>{{ st.materials }}</b><small>{{ st.tasks }} {{ _('tasks') }}</small></div>
 <div class="stat"><span>{{ _('Postponed') }}</span><b>{{ st.postponements }}</b><small>{{ st.cancellations }} {{ _('cancelled') }}</small></div>
 <div class="stat"><span>{{ _('Score') }}</span><b>{{ st.total }}</b><small>{{ st.commitment }} + {{ st.manual }}/20</small></div></div>
-<div class="two-col"><div class="card"><h3>{{ _('Pay') }}</h3>
-{% if me.role in ('owner','admin') %}<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="pay">
+<div class="two-col">{% if money_ok %}<div class="card"><h3>{{ _('Pay') }}</h3>
+{% if me.role == 'owner' %}<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="pay">
 <div class="grid2"><label>{{ _('How they are paid') }}<select name="pay_type"><option value="">{{ _('Not set') }}</option>{% for p in pay_types %}<option value="{{ p }}" {{ 'selected' if u.pay_type==p }}>{{ _('Hourly') if p=='hourly' else _('Monthly') }}</option>{% endfor %}</select></label>
 <label>{{ _('Rate') }}<input name="rate" type="number" value="{{ u.rate or 0 }}"></label></div>
 <p class="muted small">{{ _('Part-time is per hour and the hours are the session length: a group session is 2 hours, a private one 1.5. Full-time and admin carry a monthly salary.') }}</p>
@@ -19,7 +19,7 @@
 <div class="grid2"><label>{{ _('Teaches up to') }}<input name="upto" value="{{ u.upto or '' }}"></label><label>{{ _('Date of birth') }}<input type="date" name="dob" value="{{ u.dob or '' }}" data-dt-show="d"></label></div>
 <button class="btn primary">{{ _('Save') }}</button></form>{% else %}
 <div class="li">{{ _('Pay') }}: {% if pay.kind=='monthly' %}{{ _('Monthly') }} {{ money(pay.amount) }}{% else %}{{ money(u.rate) }} / {{ _('hour') }} · {{ pay.hours }} {{ _('hours') }} = {{ money(pay.amount) }}{% endif %}</div>{% endif %}
-<div class="li">{{ _('This month') }}: {% if pay.kind=='monthly' %}{{ money(pay.amount) }}{% else %}{{ pay.sessions }} {{ _('sessions') }} · {{ pay.hours }} {{ _('hours') }} · <b>{{ money(pay.amount) }}</b>{% endif %}</div></div>
+<div class="li">{{ _('This month') }}: {% if pay.kind=='monthly' %}{{ money(pay.amount) }}{% else %}{{ pay.sessions }} {{ _('sessions') }} · {{ pay.hours }} {{ _('hours') }} · <b>{{ money(pay.amount) }}</b>{% endif %}</div></div>{% endif %}
 <div class="card"><h3>{{ _('The contract') }}</h3>
 {% if contract %}<div class="li">{{ _('Kind') }}: <b>{{ _(contract.kind|capitalize) }}</b>{% if contract.job %} · {{ _('Job') }}: {{ _(contract.job|capitalize) }}{% endif %}</div>
 <div class="li">{{ _('From') }} {{ contract.starts_on|d }}{% if contract.ends_on %} {{ _('to') }} {{ contract.ends_on|d }}{% if contract_left is not none and contract_left >= 0 %} <span class="badge">{{ _('%s days left')|format(contract_left) }}</span>{% elif contract_left is not none %} <span class="badge" style="background:#8a1c14">{{ _('ended') }}</span>{% endif %}{% else %} · {{ _('No end date') }}{% endif %}</div>
@@ -40,7 +40,7 @@
 <button class="btn primary">{{ _('Save the contract') }}</button></form></details>{% endif %}
 {% if contracts|length > 1 %}<div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>{{ _('Kind') }}</th><th>{{ _('Starts') }}</th><th>{{ _('Ends') }}</th><th>{{ _('Status') }}</th></tr></thead><tbody>
 {% for c in contracts %}<tr><td>{{ _(c.kind|capitalize) if c.kind else '—' }}</td><td class="en">{{ c.starts_on|d }}</td><td class="en">{{ c.ends_on|d if c.ends_on else '—' }}</td><td>{{ _('In force') if c.status=='active' else _('Ended') }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}</div>
-<div class="card"><h3>{{ _('Penalties and bonuses') }}</h3>
+{% if money_ok %}<div class="card"><h3>{{ _('Penalties and bonuses') }}</h3>
 <div class="li">{{ _('Approved this month') }}: {% if adj_month.bonus %}{{ _('Bonus') }} {{ money(adj_month.bonus) }}{% endif %}{% if adj_month.penalty %}{% if adj_month.bonus %} · {% endif %}{{ _('Penalty') }} {{ money(adj_month.penalty) }}{% endif %}{% if not adj_month.bonus and not adj_month.penalty %}—{% endif %}</div>
 {% for a in adjustments[:8] %}<div class="li row"><span>{{ _('Penalty') if a.kind=='penalty' else _('Bonus') }} · <b class="en">{{ money(a.amount) }}</b> · {{ a.month }}{% if a.reason %} · <span class="muted small">{{ a.reason }}</span>{% endif %}</span><span class="grow"></span>
 <span class="badge">{{ _('Waiting') if a.status=='proposed' else (_('Approved') if a.status=='approved' else _('Rejected')) }}</span></div>{% else %}<p class="muted">{{ _('Nothing recorded yet.') }}</p>{% endfor %}
@@ -51,7 +51,7 @@
 <div class="grid2"><label>{{ _('The month') }}<input name="month" type="month" value="{{ month }}" data-dt-show="m"></label><label>{{ _('The reason') }}<input name="reason" maxlength="200"></label></div>
 <p class="muted small">{{ _('It waits for the owner. Until he approves it, it changes no figure anywhere.') }}</p>
 <button class="btn primary">{{ _('Save it as a proposal') }}</button></form></details>{% endif %}
-<a class="btn small" href="{{ url_for('hr_adjustments', month=month) }}">{{ _('The whole record') }}</a></div>
+<a class="btn small" href="{{ url_for('hr_adjustments', month=month) }}">{{ _('The whole record') }}</a></div>{% endif %}
 <div class="card"><h3>{{ _('The supervisor evaluation') }}</h3>
 {% if me.role in ('supervisor','admin','management','owner') %}<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="evaluate">
 <label>{{ _('Out of 20') }}<input name="score" type="number" min="0" max="20" value="{{ st.manual }}"></label>

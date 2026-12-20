@@ -1738,9 +1738,10 @@ def register(app):
             counts[tid_] = counts.get(tid_, 0) + r["c"]
             sp = splits.setdefault(tid_, {"offline": 0, "online": 0})
             sp["online" if r["mode"] == "online" else "offline"] += r["c"]
-        return [dict(id=t["id"], name=t["name"], groups=counts.get(t["id"], 0),
+        return [dict(id=t["id"], name=t["name"], active=t["active"], groups=counts.get(t["id"], 0),
                      off=splits.get(t["id"], {}).get("offline", 0), on=splits.get(t["id"], {}).get("online", 0))
-                for t in q("SELECT id, name FROM users WHERE role='teacher' AND active=1 ORDER BY name")]
+                for t in q("""SELECT id, name, active FROM users WHERE role='teacher' AND COALESCE(deleted_at,'')=''
+                              ORDER BY name""")]
 
     @app.route("/admin")
     @need("admin")
@@ -1763,7 +1764,7 @@ def register(app):
         k = dict(
             students=one("SELECT COUNT(*) c FROM students"),
             groups=one("SELECT COUNT(*) c FROM groups WHERE status IN ('forming','active')"),
-            instructors=one("SELECT COUNT(*) c FROM users WHERE role='teacher' AND active=1"),
+            instructors=one("SELECT COUNT(*) c FROM users WHERE role='teacher' AND COALESCE(deleted_at,'')=''"),
             in_groups=one("SELECT COUNT(DISTINCT student_id) c FROM enrollments WHERE status='active'"),
             to_test=pipe.get("registered", 0),
             to_chat=pipe.get("tested", 0),
@@ -4746,7 +4747,7 @@ def register(app):
     def management_dashboard():
         one = lambda sql: q(sql, one=True)["c"]
         tot = dict(students=one("SELECT COUNT(*) c FROM students"),
-                   instructors=one("SELECT COUNT(*) c FROM users WHERE role='teacher' AND active=1"),
+                   instructors=one("SELECT COUNT(*) c FROM users WHERE role='teacher' AND COALESCE(deleted_at,'')=''"),
                    groups=one("SELECT COUNT(*) c FROM groups WHERE status IN ('forming','active')"))
         return render_template("management/dashboard.html", k=S.kpis(get_db()), tot=tot, instructors=instructor_rows())
 

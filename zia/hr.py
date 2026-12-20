@@ -27,6 +27,8 @@ APPLICANT_STAGES = ("new", "interview", "trial", "hired", "rejected")
 DOC_KINDS = ("id", "degree", "training", "permit", "other")
 DOC_EXT = {"pdf", "png", "jpg", "jpeg"}
 HR_TEAM_ROLES = ("teacher", "admin", "management", "supervisor", "ops")
+# what a person earns is the owner's, management's and the supervisor's business, and nobody else's
+MONEY_ROLES = ("owner", "management", "supervisor")
 
 
 def days_left(ends_on):
@@ -420,7 +422,7 @@ def register_hr(app, ns):
                     audit(g.user["id"], "hr_contract_end", "%s %s" % (uid, f.get("cid")), db=db)
                     flash_(tr(g.lang, "The contract is ended."))
                 elif a == "pay":
-                    if g.user["role"] not in ("owner", "admin"):
+                    if g.user["role"] != "owner":
                         abort(403)
                     ex("""UPDATE users SET pay_type=?, rate=?, job=?, start_date=?, voda_cash=?, instapay=?, upto=?, dob=?
                           WHERE id=?""",
@@ -619,6 +621,8 @@ def register_hr(app, ns):
     def hr_adjustments():
         """Penalties and bonuses: proposed by the office or the supervisor, decided by the owner alone. An approved
         one is a record; it still posts nothing to expenses, and the payroll is where it becomes money."""
+        if g.user["role"] not in MONEY_ROLES:
+            abort(403)
         if g.user["role"] not in ("owner", "admin", "ops", "management", "supervisor"):
             abort(403)
         db = get_db()
@@ -822,6 +826,8 @@ def register_hr(app, ns):
     def hr_payroll():
         """The month's payroll, line by line: what the work earned, plus the bonuses he approved, minus the penalties
         he approved, and the net. Nothing reaches the expenses until he approves the month himself."""
+        if g.user["role"] not in MONEY_ROLES:
+            abort(403)
         db = get_db()
         month = month_arg()
         rows = staff_rows(db, month)
