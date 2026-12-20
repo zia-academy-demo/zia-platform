@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Password reset requests') }}</h1>
+<div class="muted small">{{ _('Who is waiting for a code, the code itself, and one press that opens WhatsApp with the message already written. Nothing leaves this page by itself: a person sends it.') }}</div></div></div>
+<div class="card"><div class="row gap wrap" style="align-items:center"><h3 style="margin:0">{{ _('Waiting now') }}</h3><span class="badge">{{ rows|length|arn }}</span></div>
+<div class="tablewrap"><table class="xls" style="min-width:820px"><thead><tr><th>{{ _('The customer') }}</th><th>{{ _('The code') }}</th><th>{{ _('Asked') }}</th><th>{{ _('Expires') }}</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr>
+<td><b>{{ r.name }}</b><div class="muted small en" dir="ltr">{{ r.phone or r.email or '' }}</div>{% if r.sent_at %}<div class="muted small">{{ _('Sent') }}</div>{% endif %}</td>
+<td class="en" style="font-size:20px;letter-spacing:3px"><b>{{ r.code }}</b></td>
+<td class="small"><bdi>{{ r.asked }}</bdi></td>
+<td class="small"><bdi>{{ r.ends }}</bdi></td>
+<td style="min-width:260px"><div class="row gap wrap">
+<a class="btn small primary" href="{{ r.wa }}" target="_blank" rel="noopener">{{ _('Send on WhatsApp') }}</a>
+<form method="post" style="margin:0">{{ m.csrf_in() }}<input type="hidden" name="id" value="{{ r.id }}"><input type="hidden" name="act" value="sent"><button class="btn small">{{ _('Mark as sent') }}</button></form>
+<form method="post" style="margin:0">{{ m.csrf_in() }}<input type="hidden" name="id" value="{{ r.id }}"><input type="hidden" name="act" value="close"><button class="btn small">{{ _('Close') }}</button></form>
+</div></td></tr>
+{% else %}<tr><td colspan="5" class="muted">{{ _('Nobody is waiting for a code.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

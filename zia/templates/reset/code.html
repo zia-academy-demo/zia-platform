@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block guest %}
+<div class="card auth"><h1 class="c">{{ _('Set a new password') }}</h1>
+<p class="muted c">{{ _('Type the code the desk sent you on WhatsApp, then choose a new password.') }}</p>
+<form method="post" class="stack">{{ m.csrf_in() }}
+<label>{{ _('Your mobile number or your email') }}<input name="who" required dir="ltr" value="{{ who }}"></label>
+<label>{{ _('The code') }}<input name="code" required dir="ltr" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+<label>{{ _('New password') }}<input name="new" type="password" required minlength="8" autocomplete="new-password"></label>
+<label>{{ _('Repeat the new password') }}<input name="new2" type="password" required minlength="8" autocomplete="new-password"></label>
+<button class="btn primary lg">{{ _('Save the new password') }}</button></form>
+<p class="c small"><a href="{{ url_for('forgot_password') }}">{{ _('Ask for a new code') }}</a> · <a href="{{ url_for('login') }}">{{ _('Back to sign-in') }}</a></p></div>
+{% endblock %}

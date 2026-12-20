@@ -2819,6 +2819,35 @@ Third time ||| تالت مرة
 Fourth time ||| رابعة مرة
 Fifth time ||| خامسة مرة
 Not yet ||| لسه
+Forgot your password? ||| نسيت كلمة السر؟
+Ask the academy for a code and set a new one yourself. ||| اطلب كود من الأكاديمية وحدد واحدة جديدة بنفسك.
+Type the mobile number you registered with, or the email on your account. The desk sends you a code on WhatsApp, and you set a new password yourself. ||| اكتب رقم الموبايل اللي سجلت بيه، أو الإيميل اللي على حسابك. المكتب هيبعتلك كود على الواتساب، وانت بتحدد كلمة السر الجديدة بنفسك.
+Your mobile number or your email ||| رقم موبايلك أو إيميلك
+The code is valid for 30 minutes and works once. Nobody at the academy can see your password. ||| الكود صالح 30 دقيقة وبيشتغل مرة واحدة. محدش في الأكاديمية بيشوف كلمة السر بتاعتك.
+Send me a code ||| ابعتولي كود
+I have a code already ||| عندي كود خلاص
+Back to sign-in ||| رجوع للدخول
+Set a new password ||| حدد كلمة سر جديدة
+Type the code the desk sent you on WhatsApp, then choose a new password. ||| اكتب الكود اللي المكتب بعتهولك على الواتساب، وبعدين اختار كلمة سر جديدة.
+The code ||| الكود
+New password ||| كلمة السر الجديدة
+Repeat the new password ||| كرر كلمة السر الجديدة
+Save the new password ||| احفظ كلمة السر الجديدة
+Ask for a new code ||| اطلب كود جديد
+If that number or email is registered with us, the desk will send you a code on WhatsApp. Type it here with the new password. ||| لو الرقم أو الإيميل ده مسجل عندنا، المكتب هيبعتلك كود على الواتساب. اكتبه هنا مع كلمة السر الجديدة.
+The code is wrong or it has expired. Ask for a new one. ||| الكود غلط أو انتهت صلاحيته. اطلب كود جديد.
+Too many wrong tries on this code. Ask for a new one. ||| المحاولات الغلط كترت على الكود ده. اطلب كود جديد.
+Your password has been changed. Sign in with the new one. ||| كلمة السر اتغيرت. ادخل بيها.
+Password reset requests ||| طلبات استعادة كلمة السر
+Who is waiting for a code, the code itself, and one press that opens WhatsApp with the message already written. Nothing leaves this page by itself: a person sends it. ||| مين مستني كود، والكود نفسه، وزرار واحد بيفتح الواتساب والرسالة مكتوبة. مفيش حاجة بتتبعت من هنا لوحدها: حد هو اللي بيبعتها.
+Waiting now ||| مستنيين دلوقتي
+Asked ||| اتطلب
+Expires ||| ينتهي
+Sent ||| اتبعت
+Send on WhatsApp ||| ابعت على واتساب
+Mark as sent ||| اتسجل إنه اتبعت
+The request is closed. ||| الطلب اتقفل.
+Nobody is waiting for a code. ||| مفيش حد مستني كود.
 """
 
 AR = {}

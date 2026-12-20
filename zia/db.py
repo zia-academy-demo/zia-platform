@@ -5,7 +5,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 73
+SCHEMA_VERSION = 74
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -356,6 +356,8 @@ def init_schema(db):
         _migrate_72(db)
     if ver < 73:
         _migrate_73(db)
+    if ver < 74:
+        _migrate_74(db)
     if ver < 69:
         _migrate_69(db)
     if ver < 67:
@@ -1178,6 +1180,26 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_74(db):
+    """Schema 74: a code for a forgotten password, minted for the desk to send and good for one use.
+
+    The host cannot send mail and there is no SMS gateway, so the code is written here and a person sends it on
+    WhatsApp. It carries its own expiry and its own try count: a code nobody used is worth nothing after the hour.
+    """
+    db.execute("""CREATE TABLE IF NOT EXISTS password_resets(
+      id INTEGER PRIMARY KEY,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      code TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      expires_at TEXT NOT NULL,
+      sent_at TEXT, used_at TEXT,
+      tries INTEGER NOT NULL DEFAULT 0,
+      asked_by TEXT DEFAULT ''
+    )""")
+    db.execute("CREATE INDEX IF NOT EXISTS ix_pwreset_user ON password_resets(user_id, used_at)")
     db.commit()
 
 
