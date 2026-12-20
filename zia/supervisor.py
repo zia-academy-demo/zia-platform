@@ -392,6 +392,8 @@ def material_escalations(db, at=None):
         step = step_for(hours, steps, repeat)
         if step < 1:
             continue
+        if not s["teacher_id"]:
+            continue  # no instructor on the group yet: there is nobody who owes this material
         if material_done(db, s["id"], s["group_id"], s["number"]):
             continue
         last = q("SELECT MAX(step) m FROM material_alerts WHERE session_id=? AND kind='material'", (s["id"],), one=True, db=db)["m"] or 0

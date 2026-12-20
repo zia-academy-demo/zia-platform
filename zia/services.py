@@ -168,6 +168,9 @@ def create_group(db, name, level_id, teacher_id, mode, days, start_time, end_tim
                 VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
              (name, level_id, teacher_id or None, mode, ",".join(map(str, days)), start_time, end_time, int(capacity),
               int(min_students), "forming", start_date, location, online_link, course_type, fmt, year_id(db)), db=db)
+    if teacher_id:
+        # his from the first session: the group was his from the day it was opened
+        ex("UPDATE groups SET teacher_from=? WHERE id=?", (start_date, gid), db=db)
     make_sessions(db, gid, lvl["lectures"], sd, days, start_time, end_time, end_date=end_date)
     promote_waitlist(db, level_id)
     refresh_group_names(db)

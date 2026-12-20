@@ -5,14 +5,14 @@
 <select name="mode" data-autosubmit><option value="">{{ _('All modes') }}</option><option value="offline" {{ 'selected' if f.mode=='offline' }}>{{ _('Offline') }}</option><option value="online" {{ 'selected' if f.mode=='online' }}>{{ _('Online') }}</option></select>
 <select name="ct" data-autosubmit><option value="">{{ _('All course types') }}</option>{% for k,en,ar in course_types %}<option value="{{ k }}" {{ 'selected' if f.ct==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select>
 <select name="fmt" data-autosubmit><option value="">{{ _('Group and private') }}</option><option value="group" {{ 'selected' if f.fmt=='group' }}>{{ _('Group') }}</option><option value="private" {{ 'selected' if f.fmt=='private' }}>{{ _('Private') }}</option></select>
-<select name="teacher" data-autosubmit><option value="">{{ _('All instructors') }}</option>{% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if f.teacher==t.id|string }}>{{ t.name }}</option>{% endfor %}</select>
+<select name="teacher" data-autosubmit><option value="">{{ _('All instructors') }}</option><option value="none" {{ 'selected' if f.teacher=='none' }}>{{ _('No instructor yet') }}</option>{% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if f.teacher==t.id|string }}>{{ t.name }}</option>{% endfor %}</select>
 <input name="course" value="{{ f.course }}" placeholder="{{ _('Group name or instructor') }}"><noscript><button class="btn">{{ _('Search') }}</button></noscript>
 <select name="status" data-autosubmit><option value="">{{ _('All statuses') }}</option>{% for s in ['forming','active','completed','cancelled'] %}<option value="{{ s }}" {{ 'selected' if f.status==s }}>{{ _(s|capitalize) }}</option>{% endfor %}</select>
 {% if years|length > 1 %}<select name="year" data-autosubmit>{% for y in years %}<option value="{{ y.id }}" {{ 'selected' if year and y.id==year.id }}>{{ y.name }}</option>{% endfor %}</select>{% endif %}
 </form>
 <div class="two-col"><div class="cards">
 {% for r in groups %}<a class="card gcard" href="{{ url_for('admin_group', gid=r.id) }}">
-<div class="row">{{ m.badge(r.status) }}<span class="badge pill-gold">{{ ct_name(r.course_type) }}</span><span class="muted">{{ _('Online') if r.mode=='online' else _('Offline') }}</span></div>
+<div class="row">{{ m.badge(r.status) }}{% if not r.teacher_id %}<span class="badge pill-gold">{{ _('No instructor yet') }}</span>{% endif %}<span class="badge pill-gold">{{ ct_name(r.course_type) }}</span><span class="muted">{{ _('Online') if r.mode=='online' else _('Offline') }}</span></div>
 <h3>{{ r.title }}</h3>
 <div class="small">{{ days_text(r.days) }} · <span class="en">{{ r.start_time }}–{{ r.end_time }}</span></div>
 <div class="row small"><span>{{ _('Enrolled') }}</span><b>{{ (_('%s of %s student') if r.capacity|int == 1 else _('%s of %s students'))|format(r.used, r.capacity) }}</b></div>

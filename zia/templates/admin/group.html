@@ -1,7 +1,8 @@
 {% extends 'base.html' %}{% block body %}{% set can_manage = me.role in ('owner', 'admin') %}{% set show_money = me.role in ('owner', 'admin', 'ops', 'supervisor') %}
 <p class="small"><a href="{{ url_for('admin_groups') }}">← {{ _('Groups') }}</a></p>
-<div class="page-h"><div><h1>{{ g_.name }}</h1><div class="muted">{{ ct_name(g_.course_type) }} · {{ _(g_.format|capitalize) }} · {{ _('Online') if g_.mode=='online' else _('Offline') }}</div></div>
-<div class="row gap">{{ m.badge(g_.status) }}
+<div class="page-h"><div><h1>{{ g_.name }}</h1><div class="muted">{{ ct_name(g_.course_type) }} · {{ _(g_.format|capitalize) }} · {{ _('Online') if g_.mode=='online' else _('Offline') }}</div>
+{% if not g_.teacher_id %}<div class="small" style="margin-top:4px"><span class="badge pill-gold">{{ _('No instructor yet') }}</span> {{ _('The group does not start until an instructor is picked. Pick one from Edit.') }}</div>{% endif %}</div>
+<div class="row gap">{{ m.badge(g_.status) }}{% if not g_.teacher_id %}<span class="badge pill-gold">{{ _('No instructor yet') }}</span>{% endif %}
 {% if can_manage %}<button class="btn" data-open="editg">{{ _('Edit') }}</button>{% endif %}
 {% if can_manage and g_.status=='forming' %}<form method="post" action="{{ url_for('admin_group_action', gid=g_.id) }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="start"><button class="btn">{{ _('Start now') }}</button></form>{% endif %}
 {% if can_manage and g_.status=='active' %}<form method="post" action="{{ url_for('admin_group_action', gid=g_.id) }}" data-confirm="{{ _('Finish this level? Students move to the next level.') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="complete"><button class="btn">{{ _('Finish level') }}</button></form>{% endif %}

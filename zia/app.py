@@ -2159,7 +2159,9 @@ def register(app):
             if val:
                 sql += " AND %s=?" % col
                 args.append(to_int(val) if col == "l.number" else val)
-        if f_teacher:
+        if f_teacher == "none":
+            sql += " AND g.teacher_id IS NULL"
+        elif f_teacher:
             sql += " AND g.teacher_id=?"
             args.append(to_int(f_teacher))
         if f_course:
@@ -2227,18 +2229,29 @@ def register(app):
     def admin_group_edit(gid):
         f = request.form
         try:
+            was = q("SELECT teacher_id FROM groups WHERE id=?", (gid,), one=True)
+            new_t = to_int(f.get("teacher_id")) or None
             ex("UPDATE groups SET teacher_id=?, mode=?, course_type=?, capacity=?, min_students=?, location=?, online_link=? WHERE id=?",
-               (to_int(f.get("teacher_id")) or None, f.get("mode", "offline") if f.get("mode") in ("online", "offline") else "offline",
+               (new_t, f.get("mode", "offline") if f.get("mode") in ("online", "offline") else "offline",
                 f.get("course_type") if f.get("course_type") in C.CT_KEYS else "general",
                 max(1, to_int(f.get("capacity"), 10)), max(1, to_int(f.get("min_students"), 4)), clean(f.get("location")), clean(f.get("online_link")), gid))
             if f.get("days") or f.get("start_date"):
                 check_start_day(f.get("start_date") or "", form_days(f))
                 S.reschedule_group(get_db(), gid, f.get("start_date") or None, f.get("start_time") or None, f.get("end_time") or None,
                                    form_days(f) or None)
+            late_note = None
+            if new_t and not (was and was["teacher_id"]):
+                # the day he took it over. Sessions held before it were not his work, and he is not paid for them
+                today_ = S.today().isoformat()
+                ex("UPDATE groups SET teacher_from=? WHERE id=?", (today_, gid))
+                held_before = q("""SELECT COUNT(*) c FROM sessions WHERE group_id=? AND status='held' AND date<?""",
+                                (gid, today_), one=True)["c"]
+                if held_before:
+                    late_note = tr(g.lang, "He takes the group over today. %s lectures were held before that and are not counted for him.") % held_before
             S.promote_waitlist(get_db(), q("SELECT level_id FROM groups WHERE id=?", (gid,), one=True)["level_id"])
             S.refresh_group_names(get_db())  # the name follows the instructor and the dates, never a typed label
             commit()
-            flash_(tr(g.lang, "Saved."))
+            flash_(late_note or tr(g.lang, "Saved."), "err" if late_note else "ok")
         except (ValueError, TypeError) as e:
             get_db().rollback()
             flash_(tr(g.lang, str(e)), "err")
@@ -2256,6 +2269,8 @@ def register(app):
             if a == "start":
                 if S.seats_used(db, gid) < 1:
                     raise ValueError("A group needs at least one student to start.")
+                if not gr["teacher_id"]:
+                    raise ValueError("Pick the instructor first: a group does not start without one.")
                 ex("UPDATE groups SET status='active' WHERE id=?", (gid,))
             elif a == "complete":
                 S.complete_group(db, gid)

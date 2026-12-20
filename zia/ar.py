@@ -77,6 +77,10 @@ Money moved between the accounts ||| فلوس اتنقلت بين الحسابا
 Nothing moved yet. ||| مفيش نقل لسه.
 Prices ||| الأسعار
 Stopped ||| موقوف
+No instructor yet ||| بدون مدرس
+The group does not start until an instructor is picked. Pick one from Edit. ||| المجموعة مش هتبدأ غير لما تحدد مدرس. حدده من «تعديل».
+Pick the instructor first: a group does not start without one. ||| حدد المدرس الأول: المجموعة مش هتبدأ من غيره.
+He takes the group over today. %s lectures were held before that and are not counted for him. ||| استلم المجموعة النهاردة. فيه %s محاضرة اتعملت قبل كده ومش هتتحسب عليه.
 Saw the prices ||| شافوا الأسعار
 Created a new account ||| عملوا حساب جديد
 Signed in with an account ||| دخلوا بحساب

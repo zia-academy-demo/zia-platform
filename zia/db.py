@@ -360,6 +360,8 @@ def init_schema(db):
         _migrate_74(db)
     if ver < 75:
         _migrate_75(db)
+    if ver < 76:
+        _migrate_76(db)
     if ver < 69:
         _migrate_69(db)
     if ver < 67:
@@ -1182,6 +1184,22 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_76(db):
+    """Schema 76: a group opens before it has a teacher, and the money follows the day he took it over.
+
+    teacher_from is the day the group became his. Sessions before it are not his work: the office opens a group and
+    fills it, then hands it to an instructor once it is full. A group that was given a teacher at the start keeps its
+    first session date, so nothing already counted moves.
+    """
+    cols = {r[1] for r in db.execute("PRAGMA table_info(groups)")}
+    if "teacher_from" not in cols:
+        db.execute("ALTER TABLE groups ADD COLUMN teacher_from TEXT NOT NULL DEFAULT ''")
+        db.execute("""UPDATE groups SET teacher_from=COALESCE(
+                        (SELECT MIN(s.date) FROM sessions s WHERE s.group_id=groups.id), COALESCE(start_date,''))
+                      WHERE teacher_id IS NOT NULL AND COALESCE(teacher_from,'')=''""")
     db.commit()
 
 
