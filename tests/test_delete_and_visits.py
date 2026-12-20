@@ -99,3 +99,34 @@ def test_the_team_browsing_is_not_a_visitor(env):
     db.close()
     page = owner.get("/admin/visits").get_data(as_text=True)
     assert "Not counted" in page or "مش محسوب" in page
+
+
+def test_the_prices_section_counts_only_when_it_is_on_screen(env):
+    app, info = env
+    visitor = app.test_client()
+    visitor.get("/")  # a real visitor's session, with its own id
+    r = visitor.post("/t/seen", json={"section": "prices"})
+    assert r.status_code == 204
+    owner = sign_in(app, "owner@test.local")
+    page = owner.get("/admin/visits").get_data(as_text=True)
+    assert "Saw the prices" in page or "شافوا الأسعار" in page
+    db = connect(app.config["DATABASE"])
+    assert q("SELECT COUNT(*) c FROM site_views WHERE kind='prices'", one=True, db=db)["c"] == 1
+    db.close()
+
+
+def test_a_new_account_is_its_own_step(env):
+    app, info = env
+    c = app.test_client()
+    c.set_cookie("lang", "ar")
+    c.get("/register")
+    with c.session_transaction() as s:
+        tok = s["csrf"]
+    base = {"name": "Fresh Person", "phone": "01099991111", "email": "fresh@test.local", "hear_about": "Facebook",
+            "course_type": "general", "mode": "online", "format": "group", "password": "LongEnough-1",
+            "password2": "LongEnough-1", "terms": "1"}
+    r = c.post("/register", data=dict(base, _csrf=tok))
+    assert r.status_code == 302
+    db = connect(app.config["DATABASE"])
+    assert q("SELECT COUNT(*) c FROM site_views WHERE kind='signup'", one=True, db=db)["c"] >= 1
+    db.close()

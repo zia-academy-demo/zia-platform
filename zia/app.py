@@ -851,7 +851,7 @@ def register(app):
         site that is the only honest way to count "looked around", and it stays first-party."""
         data = request.get_json(silent=True) or {}
         which = data.get("section")
-        if which not in ("courses", "levels"):
+        if which not in ("courses", "levels", "prices"):
             return ("", 204)
         sid = request.cookies.get("zia_vid") or ""
         if sid:
@@ -1398,6 +1398,9 @@ def register(app):
             vid = request.cookies.get("zia_vid") or ""
             if vid:
                 ex("UPDATE site_views SET user_id=? WHERE sid=?", (uid, vid))
+                # his own mark: a new account is a different step in the funnel from a man signing back in
+                ex("""INSERT INTO site_views(at,day,sid,path,kind,user_id,staff) VALUES(?,?,?,?,?,?,?)""",
+                   (S.now().strftime("%Y-%m-%d %H:%M:%S"), S.today().isoformat(), vid, "/register", "signup", uid, 0))
             commit()
             start_session(q("SELECT * FROM users WHERE id=?", (uid,), one=True))
             return redirect(safe_next(url_for("placement")))
@@ -1844,22 +1847,25 @@ def register(app):
             a, b = b, a
         return a, b, (db_ + timedelta(days=1)).isoformat()
 
-    VISIT_ACTIONS = ("home", "courses", "levels", "articles", "stories", "register", "login", "account", "tested", "booked")
+    # the funnel, one counter per step: where he got to, and what he did there. "Reached the levels" is gone because
+    # "took the placement test" is the same man one step later, and "signed in" and "made an account" are two
+    # different steps, so they are counted apart.
+    VISIT_ACTIONS = ("home", "courses", "prices", "articles", "stories", "register", "login", "new_account", "tested", "booked")
     VISIT_LABELS = {
         "home": "Opened the home page",
         "courses": "Reached the courses",
-        "levels": "Reached the levels",
+        "prices": "Saw the prices",
         "articles": "Read the articles",
         "stories": "Opened the free plan",
         "register": "Opened the registration",
-        "login": "Signed in",
-        "account": "Created an account",
+        "login": "Signed in with an account",
+        "new_account": "Created a new account",
         "tested": "Took the placement test",
         "booked": "Booked a group",
     }
     WHERE_NAMES = {"/": "The home page", "/register": "Registration", "/articles": "The articles",
                    "/login": "Sign-in", "/stories": "The free development plan",
-                   "/#courses": "The courses", "/#levels": "The levels"}
+                   "/#courses": "The courses", "/#levels": "The levels", "/#prices": "The prices"}
 
     def visits_report(db, a, b_next, act=""):
         """What the public site did in the period, from our own log, one row per session: the name and the number when
@@ -1869,7 +1875,8 @@ def register(app):
                       MAX(CASE WHEN v.user_id IS NOT NULL THEN v.user_id END) uid,
                       MAX(CASE WHEN v.kind='page' AND v.path='/' THEN 1 ELSE 0 END) home,
                       MAX(CASE WHEN v.kind='courses' OR v.path LIKE '/courses%' OR v.path LIKE '/course/%' THEN 1 ELSE 0 END) courses,
-                      MAX(CASE WHEN v.kind='levels' THEN 1 ELSE 0 END) levels,
+                      MAX(CASE WHEN v.kind='prices' OR v.path LIKE '/prices%' THEN 1 ELSE 0 END) prices,
+                      MAX(CASE WHEN v.kind='signup' THEN 1 ELSE 0 END) signup,
                       MAX(CASE WHEN v.path LIKE '/articles%' THEN 1 ELSE 0 END) articles,
                       MAX(CASE WHEN v.path LIKE '/stories%' THEN 1 ELSE 0 END) stories,
                       MAX(CASE WHEN v.path LIKE '/register%' THEN 1 ELSE 0 END) register,
@@ -1898,9 +1905,10 @@ def register(app):
         out = []
         for r in rows:
             d = dict(r)
-            tags = [k for k in ("home", "courses", "levels", "articles", "stories", "register", "login") if d.get(k)]
+            tags = [k for k in ("home", "courses", "prices", "articles", "stories", "register", "login") if d.get(k)]
+            if r["signup"]:
+                tags.append("new_account")
             if r["uid"]:
-                tags.append("account")
                 if r["uid"] in tested:
                     tags.append("tested")
                 if r["uid"] in booked:

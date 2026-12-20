@@ -77,6 +77,9 @@ Money moved between the accounts ||| فلوس اتنقلت بين الحسابا
 Nothing moved yet. ||| مفيش نقل لسه.
 Prices ||| الأسعار
 Stopped ||| موقوف
+Saw the prices ||| شافوا الأسعار
+Created a new account ||| عملوا حساب جديد
+Signed in with an account ||| دخلوا بحساب
 The price list ||| الأسعار والعروض
 One price per thing, with the date it applies from. A change never rewrites what an existing student owes. ||| سعر واحد لكل حاجة، ومعاه التاريخ اللي بيسري منه. التغيير مش بيلغي اللي الطالب القديم عليه.
 The price ||| السعر
