@@ -87,6 +87,10 @@ Nobody yet ||| لسه محدش
 Confirm ||| أكد
 Late ||| متأخر
 All dates ||| كل الفترات
+Meeting fee paid ||| رسوم المقابلة مدفوعة
+Meeting fee not paid yet ||| رسوم المقابلة لسه متدفعتش
+This meeting is free. ||| المقابلة دي مجانية.
+The academy will tell you how to pay it. ||| الأكاديمية هتقولك تدفعها إزاي.
 Late arrival ||| تأخير
 Opened by ||| فتحها
 Last worked on ||| آخر حركة
@@ -1523,7 +1527,7 @@ Download ||| نزّل
 Book your one-to-one meeting ||| احجز اجتماعك الفردي
 Before you start, let us talk a little 👋 ||| قبل ما تبدأ، خلينا نتكلم شوية 👋
 Book your meeting ||| احجز اجتماعك
-Oral Placement Test ||| تحديد المستوى الشفوى
+Oral Placement Test ||| تحديد المستوى الشفوي
 Teachers ||| المدرسين
 Review the questions before saving ||| راجع الأسئلة قبل الحفظ
 The file was read and the questions below were taken from it. Check each question, fix anything wrong, delete what does not belong, then save. Nothing reaches the students before you press save. ||| الملف اتقرأ والأسئلة اللي تحت اتاخدت منه. راجع كل سؤال، صلّح اللي غلط، امسح اللي مش من الأسئلة، وبعدين احفظ. مفيش حاجة بتوصل للطلاب قبل ما تدوس حفظ.

@@ -8,6 +8,7 @@
 {% else %}<div class="card"><h3>{{ _('Your request') }}</h3>
 <div class="row gap"><span>{{ m.badge(req.status) }}</span><span class="muted">{{ req.created_at|dt }}</span></div>
 <p>{{ _('The times you chose') }}: {% for s in slots %}<span class="badge">{{ s }}</span> {% endfor %}</p>
+<p class="small">{% if req.free %}<span class="badge b-active">{{ _('Free') }}</span> {{ _('This meeting is free.') }}{% elif req.fee %}<span class="badge b-active">{{ _('Meeting fee paid') }}</span>{% else %}<span class="badge b-pending">{{ _('Meeting fee not paid yet') }}</span> {{ _('The academy will tell you how to pay it.') }}{% endif %}</p>
 {% if req.chosen %}<p><b>{{ _('Confirmed time') }}:</b> {{ req.chosen }}{% if req.tname %} · {{ req.tname }}{% endif %}</p>{% endif %}
 {% if req.join_url %}<p><a class="btn gold" href="{{ req.join_url }}" target="_blank" rel="noopener">{{ _('Join the meeting') }}</a></p>{% endif %}
 </div>
