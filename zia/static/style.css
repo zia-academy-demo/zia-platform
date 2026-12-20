@@ -1078,3 +1078,7 @@ a.stat:hover{border-color:var(--p2)}
 .only-mob{display:none}.mcard{border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-bottom:8px;background:#fff}
 .mcard:last-child{margin-bottom:0}
 @media(max-width:700px){.only-mob{display:block}.only-desk{display:none}}
+/* the footer's own words: the contact block was sizing itself to its longest line and running off the edge, so the
+   hours were cut on a narrow screen. It shrinks and wraps now, and it keeps clear of the WhatsApp button. */
+.pub-foot .in>div{min-width:0}
+.pub-foot .foot-contact{flex:1 1 300px;max-width:460px;overflow-wrap:anywhere}
