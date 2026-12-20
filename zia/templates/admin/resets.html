@@ -4,7 +4,7 @@
 <div class="card"><div class="row gap wrap" style="align-items:center"><h3 style="margin:0">{{ _('Waiting now') }}</h3><span class="badge">{{ rows|length|arn }}</span></div>
 <div class="tablewrap"><table class="xls" style="min-width:820px"><thead><tr><th>{{ _('The customer') }}</th><th>{{ _('The code') }}</th><th>{{ _('Asked') }}</th><th>{{ _('Expires') }}</th><th></th></tr></thead><tbody>
 {% for r in rows %}<tr>
-<td><b>{{ r.name }}</b><div class="muted small en" dir="ltr">{{ r.phone or r.email or '' }}</div>{% if r.sent_at %}<div class="muted small">{{ _('Sent') }}</div>{% endif %}</td>
+<td><b>{{ r.name }}</b><div class="muted small en" dir="ltr" style="display:block">{{ r.phone or r.email or '' }}</div>{% if r.sent_at %}<div class="muted small">{{ _('Sent') }}</div>{% endif %}</td>
 <td class="en" style="font-size:20px;letter-spacing:3px"><b>{{ r.code }}</b></td>
 <td class="small"><bdi>{{ r.asked }}</bdi></td>
 <td class="small"><bdi>{{ r.ends }}</bdi></td>
