@@ -1132,6 +1132,10 @@ def save_attendance(db, session_id, marks, user_id):
                          args=(g["name"], s["number"]), link="/student/materials", dedupe="absst-s%d" % session_id)
     if s["status"] == "scheduled":
         ex("UPDATE sessions SET status='held' WHERE id=?", (session_id,), db=db)
+    # a person marked this lecture, so it happened and it was the group's instructor who gave it until someone says
+    # otherwise: the payroll follows the man, not the name on the group
+    if not s["taught_by"] and g["teacher_id"]:
+        ex("UPDATE sessions SET taught_by=? WHERE id=?", (g["teacher_id"], session_id), db=db)
     if g["status"] == "forming":
         ex("UPDATE groups SET status='active' WHERE id=?", (g["id"],), db=db)
     check_absences(db)

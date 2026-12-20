@@ -1,0 +1,34 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Lectures to confirm') }}</h1>
+<div class="muted small">{{ _('Who taught each lecture. The payroll follows the instructor who gave it, not the name on the group: a lecture nobody confirmed is in nobody\'s pay.') }}</div></div>
+<a class="btn" href="{{ url_for('admin_groups') }}">{{ _('Groups') }}</a></div>
+
+<div class="card"><div class="row gap wrap" style="align-items:center">
+<form method="get" class="row gap" style="margin:0;align-items:center">
+<label class="small muted" for="ss-from">{{ _('From') }}</label><input id="ss-from" type="date" name="from" value="{{ a }}" data-dt-show="d" onchange="this.form.submit()">
+<label class="small muted" for="ss-to">{{ _('To') }}</label><input id="ss-to" type="date" name="to" value="{{ b }}" data-dt-show="d" onchange="this.form.submit()">
+{% if everything %}<input type="hidden" name="all" value="1">{% endif %}
+<noscript><button class="btn small">{{ _('Show') }}</button></noscript></form>
+<span class="grow"></span>
+<a class="btn small {{ 'primary' if not everything }}" href="{{ url_for('admin_sessions', **{'from': a, 'to': b}) }}">{{ _('Waiting for a confirmation') }} <span class="badge">{{ n_pending }}</span></a>
+<a class="btn small {{ 'primary' if everything }}" href="{{ url_for('admin_sessions', **{'from': a, 'to': b, 'all': '1'}) }}">{{ _('All lectures') }}</a>
+</div>
+<p class="muted small" style="margin:10px 0 0">{{ _('A lecture counts for the instructor named here. Pick him and save, and the payroll reads it at once.') }}</p></div>
+
+<div class="card"><div class="tablewrap"><table><thead><tr>
+<th>{{ _('The lecture') }}</th><th>{{ _('The group') }}</th><th>{{ _('The instructor who gave the lecture') }}</th><th>{{ _('Status') }}</th>
+</tr></thead><tbody>
+{% for r in rows %}<tr>
+<td class="small" style="white-space:nowrap"><bdi>{{ r.date|d }}</bdi> · <span class="en">{{ r.start_time }}</span> · {{ r.number }}</td>
+<td><a href="{{ url_for('admin_group', gid=r.gid) }}">{{ r.gname }}</a></td>
+<td>
+<form method="post" class="row gap" style="margin:0;align-items:center">{{ m.csrf_in() }}
+<input type="hidden" name="sid" value="{{ r.id }}"><input type="hidden" name="from" value="{{ a }}"><input type="hidden" name="to" value="{{ b }}">{% if everything %}<input type="hidden" name="all" value="1">{% endif %}
+<select name="taught_by" style="min-width:170px"><option value="">{{ _('Nobody yet') }}</option>
+{% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if r.taught_by==t.id }}>{{ t.name }}</option>{% endfor %}</select>
+<button class="btn small">{{ _('Confirm') }}</button></form>
+{% if not r.taught_by and r.tname %}<div class="muted small">{{ _('On the group') }}: {{ r.tname }}</div>{% endif %}
+</td>
+<td>{{ m.badge(r.status) }}{% if r.uname %}<div class="small">{{ r.uname }}</div>{% endif %}</td>
+</tr>{% else %}<tr><td colspan="4" class="muted">{{ _('Nothing waiting. Every lecture has its instructor.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

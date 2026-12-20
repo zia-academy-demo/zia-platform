@@ -2119,6 +2119,45 @@ def register(app):
         return render_template("admin/overview_list.html", rows=rows, kind=kind,
                                title=OVERVIEW_KINDS[kind][0], a=a, b=b, term=term, status=status)
 
+    @app.route("/admin/sessions", methods=["GET", "POST"])
+    @need("admin", "ops", "owner", "supervisor")
+    def admin_sessions():
+        """Who taught each lecture. The payroll follows the instructor who gave it, not the name on the group: a
+        lecture nobody confirmed is in nobody's pay, and it waits here until a person says who gave it."""
+        db = get_db()
+        if request.method == "POST":
+            sid_ = to_int(request.form.get("sid"))
+            who = to_int(request.form.get("taught_by")) or None
+            s_ = q("SELECT id FROM sessions WHERE id=?", (sid_,), one=True, db=db)
+            if s_ and (who is None or q("SELECT 1 FROM users WHERE id=? AND role='teacher'", (who,), one=True, db=db)):
+                ex("UPDATE sessions SET taught_by=? WHERE id=?", (who, sid_), db=db)
+                audit(g.user["id"], "session_taught_by", "%s:%s" % (sid_, who or 0))
+                commit()
+                flash_(tr(g.lang, "Saved."))
+            back = {"from": request.form.get("from", ""), "to": request.form.get("to", "")}
+            if request.form.get("all") == "1":
+                back["all"] = "1"
+            return redirect(url_for("admin_sessions", **back))
+        today = S.today()
+        since = clean(request.args.get("from"), 10) or (today - timedelta(days=30)).isoformat()
+        until = clean(request.args.get("to"), 10) or today.isoformat()
+        if until < since:
+            since, until = until, since
+        everything = request.args.get("all") == "1"
+        sql = """SELECT s.id, s.number, s.date, s.start_time, s.status, s.taught_by,
+                        g.id gid, g.name gname, g.teacher_id, t.name tname, u.name uname
+                 FROM sessions s JOIN groups g ON g.id=s.group_id
+                 LEFT JOIN users t ON t.id=g.teacher_id LEFT JOIN users u ON u.id=s.taught_by
+                 WHERE s.date>=? AND s.date<=? AND s.status!='cancelled'"""
+        if not everything:
+            sql += " AND s.taught_by IS NULL AND s.status='held'"
+        rows = q(sql + " ORDER BY s.date DESC, s.start_time", (since, until), db=db)
+        n_pending = q("""SELECT COUNT(*) c FROM sessions WHERE taught_by IS NULL AND status='held' AND date<=?""",
+                      (today.isoformat(),), one=True, db=db)["c"]
+        teachers = q("SELECT id, name FROM users WHERE role='teacher' AND active=1 ORDER BY name", db=db)
+        return render_template("admin/sessions.html", rows=rows, teachers=teachers, a=since, b=until,
+                               everything=everything, n_pending=n_pending)
+
     @app.route("/admin/instructors")
     @app.route("/admin/instructors/<int:tid>")
     @need("admin", "ops")

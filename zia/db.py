@@ -362,6 +362,8 @@ def init_schema(db):
         _migrate_75(db)
     if ver < 76:
         _migrate_76(db)
+    if ver < 77:
+        _migrate_77(db)
     if ver < 69:
         _migrate_69(db)
     if ver < 67:
@@ -1184,6 +1186,22 @@ def _migrate_51(db):
         if "year_id" not in cols:
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
+    db.commit()
+
+
+def _migrate_77(db):
+    """Schema 77: the lecture belongs to the man who taught it, not to whoever's name is on the group.
+
+    taught_by is filled by a person — the attendance was taken, or the office said who gave it — never by the clock.
+    A lecture nobody confirmed is in nobody's pay, and waits in the list of lectures to confirm. What was already
+    marked by hand is read back: a session whose attendance was taken was given by the group's instructor.
+    """
+    cols = {r[1] for r in db.execute("PRAGMA table_info(sessions)")}
+    if "taught_by" not in cols:
+        db.execute("ALTER TABLE sessions ADD COLUMN taught_by INTEGER")
+        db.execute("""UPDATE sessions SET taught_by=(SELECT g.teacher_id FROM groups g WHERE g.id=sessions.group_id)
+                      WHERE status='held' AND taught_by IS NULL
+                        AND EXISTS (SELECT 1 FROM attendance a WHERE a.session_id=sessions.id)""")
     db.commit()
 
 

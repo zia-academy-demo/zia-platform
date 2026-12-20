@@ -78,6 +78,17 @@ Nothing moved yet. ||| مفيش نقل لسه.
 Prices ||| الأسعار
 Stopped ||| موقوف
 No instructor yet ||| بدون مدرس
+Lectures to confirm ||| محاضرات محتاجة تأكيد
+Who taught each lecture. The payroll follows the instructor who gave it, not the name on the group: a lecture nobody confirmed is in nobody's pay. ||| مين عمل كل محاضرة. المرتبات بتتحسب على اللي عملها فعلًا، مش على اسم المدرس المسجل على المجموعة: المحاضرة اللي محدش أكدها مش بتتحسب لحد.
+Who taught it ||| مين عملها
+Waiting for a confirmation ||| مستنية تأكيد
+All lectures ||| كل المحاضرات
+Nobody yet ||| لسه محدش
+Confirm ||| أكد
+On the group ||| على المجموعة
+Nothing waiting. Every lecture has its instructor. ||| مفيش حاجة مستنية. كل محاضرة معروف مين عملها.
+A lecture counts for the instructor named here. Pick him and save, and the payroll reads it at once. ||| المحاضرة بتتحسب للمدرس المكتوب هنا. اختاره واحفظ، والمرتبات بتقراها على طول.
+The instructor who gave the lecture ||| المدرس اللي عمل المحاضرة
 The group does not start until an instructor is picked. Pick one from Edit. ||| المجموعة مش هتبدأ غير لما تحدد مدرس. حدده من «تعديل».
 Pick the instructor first: a group does not start without one. ||| حدد المدرس الأول: المجموعة مش هتبدأ من غيره.
 He takes the group over today. %s lectures were held before that and are not counted for him. ||| استلم المجموعة النهاردة. فيه %s محاضرة اتعملت قبل كده ومش هتتحسب عليه.
