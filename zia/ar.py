@@ -2785,8 +2785,8 @@ You can send the word "stop" at any time when you do not want to receive any Wha
 Who do I call today ||| أكلم مين النهاردة؟
 Everyone who came in during the period, what each one did on the site, and what he is waiting for since when. The one who has been waiting longest is at the top. Nothing is sent from here: a person makes the call and writes what was said. ||| كل اللي دخلوا في الفترة، وكل واحد عمل إيه على المنصة، ومستني إيه ومن إمتى. اللي بقاله أطول مدة مستني فوق. مفيش حاجة بتتبعت من هنا: حد بيكلم وبيكتب اللي اتقال.
 Came in without an account ||| دخلوا من غير حساب
-Subscribed and took the placement test ||| عملوا اختبار تحديد المستوى
-Subscribed and did not take the test ||| لسه ماعملوش الاختبار
+Subscribed and took the placement test ||| اشتركوا وعملوا اختبار تحديد المستوى
+Subscribed and did not take the test ||| اشتركوا ولسه ماعملوش الاختبار
 Last 7 days ||| آخر 7 أيام
 Last 30 days ||| آخر 30 يوم
 Everyone in the period ||| كل اللي دخلوا في الفترة
