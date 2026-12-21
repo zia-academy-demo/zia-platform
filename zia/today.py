@@ -17,6 +17,7 @@ from . import cadence as C
 from . import sales as SALES
 from . import services as S
 from .db import audit, q
+from .i18n import tr
 
 CAIRO = ZoneInfo("Africa/Cairo")
 UTC = ZoneInfo("UTC")
@@ -268,8 +269,9 @@ def calls_for(db, day):
         key = ("u", l["student_id"]) if l["student_id"] else ("l", l["id"])
         out[key] = dict(kind="lead", lead_id=l["id"], followup_id=None, uid=l["student_id"], name=l["name"],
                         phone=l["phone"] or "", why=why, touches=l["touches"], last_contact=l["last_contact"],
-                        last_note=l["last_note"] or l["note"] or "", step_id=l["step_id"], due_on=l["due_on"])
-    for f in q("""SELECT f.id, f.kind, f.note, f.next_action_at, u.id uid, u.name, u.phone,
+                        last_note=l["last_note"] or l["note"] or "", step_id=l["step_id"], due_on=l["due_on"],
+                        fids=[], kinds=[], assigned_to=None)
+    for f in q("""SELECT f.id, f.kind, f.note, f.next_action_at, f.assigned_to, u.id uid, u.name, u.phone,
                   (SELECT COUNT(*) FROM followup_log l WHERE l.followup_id=f.id) touches,
                   (SELECT MAX(l.at) FROM followup_log l WHERE l.followup_id=f.id) last_contact,
                   (SELECT l.note FROM followup_log l WHERE l.followup_id=f.id ORDER BY l.id DESC LIMIT 1) last_note,
@@ -283,10 +285,15 @@ def calls_for(db, day):
         row = dict(kind="followup", lead_id=None, followup_id=f["id"], uid=f["uid"], name=f["name"],
                    phone=f["phone"] or "", why=[FOLLOWUP_KINDS.get(f["kind"], "Asked for something")],
                    touches=f["touches"], last_contact=f["last_contact"],
-                   last_note=f["last_note"] or f["note"] or "", step_id=None, due_on=f["next_action_at"])
+                   last_note=f["last_note"] or f["note"] or "", step_id=None, due_on=f["next_action_at"],
+                   fids=[f["id"]], kinds=[f["kind"]], assigned_to=f["assigned_to"] or None)
         if key in out:
             out[key]["why"] = out[key]["why"] + [w for w in row["why"] if w not in out[key]["why"]]
             out[key]["followup_id"] = f["id"]
+            out[key]["fids"] = out[key].get("fids", []) + [f["id"]]
+            if f["kind"] not in out[key].setdefault("kinds", []):
+                out[key]["kinds"].append(f["kind"])
+            out[key]["assigned_to"] = out[key].get("assigned_to") or (f["assigned_to"] or None)
         else:
             out[key] = row
     # anyone who came in today, and anyone nobody has spoken to yet: the list keeps him until somebody calls, so a
@@ -315,7 +322,8 @@ def calls_for(db, day):
             continue
         out[key] = dict(kind="account", lead_id=None, followup_id=None, uid=a["id"], name=a["name"],
                         phone=a["phone"] or "", why=why, touches=a["calls"] + a["fcalls"],
-                        last_contact=None, last_note="", step_id=None, due_on=None)
+                        last_contact=None, last_note="", step_id=None, due_on=None,
+                        fids=[], kinds=[], assigned_to=None)
     rows = []
     for r in out.values():
         r["days"] = days_waiting(r["last_contact"], day) if r["last_contact"] else None
@@ -325,6 +333,42 @@ def calls_for(db, day):
     # the plan's own steps first, the most overdue at the top, then the people who came in today
     rows.sort(key=lambda r: (0 if "The follow-up plan" in r["why"] else 1, r["due_on"] or "9999", r["name"] or ""))
     return rows
+
+
+WA_OPENERS = {
+    "absence": "Hi %s, we missed you in your last sessions. Is everything okay?",
+    "late": "Hi %s, we noticed you came late. Is there anything we can help with?",
+    "unpaid": "Hi %s, your level payment is still pending. Can we help?",
+    "renewal": "Hi %s, congratulations on finishing your level! Ready for the next one?",
+}
+
+
+def wa_for(row, lang="ar"):
+    """The WhatsApp link for the number on the row, opening with the reason he is on the list."""
+    phone = (row.get("phone") or "").strip()
+    if not phone:
+        return ""
+    opener = WA_OPENERS.get((row.get("kinds") or [""])[0], "Hi %s,")
+    first = (row.get("name") or "").strip().split(" ")[0]
+    return S.wa_link(phone, tr(lang, opener) % first)
+
+
+def narrow_calls(rows, kind="", who="all", me=None):
+    """The call list after the two filters: the reason he is on it, and who owns him. A person carries every open
+    follow-up he has, so a reason filter keeps him when any of them is that reason."""
+    out = []
+    for r in rows:
+        if kind == "account":
+            if r.get("kind") != "account":
+                continue
+        elif kind and kind not in (r.get("kinds") or []):
+            continue
+        if who == "mine" and (r.get("assigned_to") or 0) != me:
+            continue
+        if who == "none" and r.get("assigned_to"):
+            continue
+        out.append(r)
+    return out
 
 
 def period_args():
@@ -356,7 +400,8 @@ def register_today(app, ns):
             abort(403)
         db = ns.get_db()
         if request.method == "POST":
-            back = {"from": request.form.get("from") or "", "to": request.form.get("to") or ""}
+            back = {"from": request.form.get("from") or "", "to": request.form.get("to") or "",
+                    "kind": request.form.get("kind") or "", "who": request.form.get("who") or ""}
             if request.form.get("action") == "promote":
                 uid = ns.to_int(request.form.get("uid"))
                 u = q("SELECT * FROM users WHERE id=? AND role='student'", (uid,), one=True, db=db)
@@ -401,13 +446,24 @@ def register_today(app, ns):
                         else:
                             raise ValueError("Choose a person first.")
                     elif kind == "followup":
+                        # one man can carry several open records: the call is written on every one of them, so the
+                        # office writes what was said once instead of once per reason
+                        fids = [ns.to_int(x) for x in (request.form.get("fids") or "").split(",") if ns.to_int(x)]
                         fid = ns.to_int(request.form.get("followup"))
-                        f = q("SELECT * FROM followups WHERE id=?", (fid,), one=True, db=db)
-                        if not f:
+                        if fid and fid not in fids:
+                            fids.insert(0, fid)
+                        if not fids:
                             raise ValueError("This follow-up does not exist.")
-                        n = q("SELECT COUNT(*) c FROM followup_log WHERE followup_id=?", (fid,), one=True, db=db)["c"]
-                        nxt = (S.today() + timedelta(days=C.gap_after(n + 1))).isoformat()
-                        S.log_contact_for(db, [fid], "call", note or "اتصال", g.user["id"], next_action_at=nxt)
+                        close = request.form.get("outcome") == "close"
+                        if close and not note:
+                            raise ValueError("Write a line about what happened before you close it.")
+                        for one in fids:
+                            if not q("SELECT 1 FROM followups WHERE id=?", (one,), one=True, db=db):
+                                raise ValueError("This follow-up does not exist.")
+                            n = q("SELECT COUNT(*) c FROM followup_log WHERE followup_id=?", (one,), one=True, db=db)["c"]
+                            nxt = (S.today() + timedelta(days=C.gap_after(n + 1))).isoformat()
+                            S.log_contact_for(db, [one], "call", note or "اتصال", g.user["id"],
+                                              next_action_at=None if close else nxt, resolve=close)
                     elif kind == "account":
                         uid = ns.to_int(request.form.get("uid"))
                         u = q("SELECT * FROM users WHERE id=? AND role='student'", (uid,), one=True, db=db)
@@ -425,10 +481,65 @@ def register_today(app, ns):
                         raise ValueError("Choose a person first.")
                     audit(g.user["id"], "lead_contacted", kind, db=db)
                     db.commit()
-                    ns.flash_(ns.tr(g.lang, "The call is recorded with its date, your name and what was said."))
+                    if request.form.get("outcome") == "close":
+                        ns.flash_(ns.tr(g.lang, "The follow-up is closed with what was said."))
+                    else:
+                        ns.flash_(ns.tr(g.lang, "The call is recorded with its date, your name and what was said."))
                 except ValueError as e:
                     db.rollback()
                     ns.flash_(ns.tr(g.lang, str(e)), "err")
+                return redirect(url_for("admin_today", **back))
+            if request.form.get("action") == "phone":
+                # the number is written where the person is already standing: the call list, without a trip to his file
+                raw = ns.clean(request.form.get("phone"), 20)
+                digits = "".join(ch for ch in raw if ch.isdigit())
+                uid = ns.to_int(request.form.get("uid"))
+                lead = ns.to_int(request.form.get("lead"))
+                try:
+                    if len(digits) < 7 or len(digits) > 15:
+                        raise ValueError("Write a number first.")
+                    if uid:
+                        if not q("SELECT 1 FROM users WHERE id=? AND role='student'", (uid,), one=True, db=db):
+                            raise ValueError("This person does not exist.")
+                        db.execute("UPDATE users SET phone=? WHERE id=?", (raw, uid))
+                        audit(g.user["id"], "phone_saved", "%s %s" % (uid, digits), db=db)
+                    elif lead:
+                        if not q("SELECT 1 FROM leads WHERE id=?", (lead,), one=True, db=db):
+                            raise ValueError("This person does not exist.")
+                        db.execute("UPDATE leads SET phone=? WHERE id=?", (raw, lead))
+                        audit(g.user["id"], "phone_saved_lead", "%s %s" % (lead, digits), db=db)
+                    else:
+                        raise ValueError("Choose a person first.")
+                    db.commit()
+                    ns.flash_(ns.tr(g.lang, "The number is saved."))
+                except ValueError as e:
+                    db.rollback()
+                    ns.flash_(ns.tr(g.lang, str(e)), "err")
+                return redirect(url_for("admin_today", **back))
+            if request.form.get("action") == "assign":
+                uid = ns.to_int(request.form.get("uid"))
+                to = ns.to_int(request.form.get("assigned_to"))
+                fids = [x["id"] for x in q("SELECT id FROM followups WHERE student_id=? AND status!='resolved'",
+                                           (uid,), db=db)]
+                if not fids:
+                    ns.flash_(ns.tr(g.lang, "This person has no open follow-up."), "err")
+                    return redirect(url_for("admin_today", **back))
+                if to and not q("""SELECT 1 FROM users WHERE id=? AND active=1 AND COALESCE(deleted_at,'')=''
+                                   AND role IN ('owner','admin','ops','supervisor','teacher')""", (to,), one=True, db=db):
+                    to = None
+                for one in fids:
+                    db.execute("UPDATE followups SET assigned_to=? WHERE id=?", (to or None, one))
+                audit(g.user["id"], "followup_assign", "%s:%s" % (uid, to or 0), db=db)
+                db.commit()
+                if to:
+                    him = q("SELECT name FROM users WHERE id=?", (uid,), one=True, db=db)
+                    lu = q("SELECT lang FROM users WHERE id=?", (to,), one=True, db=db)
+                    S.send_message(db, to, "followup_assigned",
+                                   ns.tr((lu or {}).get("lang") or g.lang,
+                                         "A follow-up was assigned to you: %s.") % ((him or {}).get("name") or ""),
+                                   wa=False, link="/admin/followups")
+                    db.commit()
+                ns.flash_(ns.tr(g.lang, "The follow-up is his now."))
                 return redirect(url_for("admin_today", **back))
             name = ns.clean(request.form.get("name"), 80)
             phone = ns.clean(request.form.get("phone"), 20)
@@ -461,6 +572,19 @@ def register_today(app, ns):
             rows = []
         today_day = S.today()
         calls = calls_for(db, today_day) if not seg else []
+        kind = request.args.get("kind", "")
+        if kind != "account" and kind not in FOLLOWUP_KINDS:
+            kind = ""
+        who = request.args.get("who", "all")
+        if who not in ("all", "mine", "none"):
+            who = "all"
+        calls_total = len(calls)
+        if calls and (kind or who != "all"):
+            calls = narrow_calls(calls, kind, who, g.user["id"])
+        for r in calls:
+            r["wa"] = wa_for(r, g.lang)
+        staff = q("""SELECT id, name FROM users WHERE role IN ('owner','admin','ops','supervisor','teacher')
+                     AND active=1 AND COALESCE(deleted_at,'')='' ORDER BY name""", db=db)
         lo, hi = utc_bounds(today_day.isoformat())
         today = S.today()
         return render_template("admin/today.html", rows=rows, visitors=visitors if seg == "visitors" else [],
@@ -469,4 +593,6 @@ def register_today(app, ns):
                                today=today.isoformat(),
                                week=(today - timedelta(days=6)).isoformat(),
                                month=(today - timedelta(days=29)).isoformat(),
-                               source_name=source_name, step_name=step_name)
+                               source_name=source_name, step_name=step_name,
+                               kind=kind, who=who, kinds=FOLLOWUP_KINDS, calls_total=calls_total,
+                               staff_people=staff, staff_names={x["id"]: x["name"] for x in staff})

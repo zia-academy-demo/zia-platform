@@ -2895,6 +2895,15 @@ Gone from every list and from sign-in. Bringing one back puts it in the lists ag
 Deleted ||| اتحذف في
 Bring it back ||| رجّعه
 Not counted: %s visits from the team. ||| مش محسوب: %s زيارة من فريق العمل.
+Add a number ||| ضيف رقم
+The number is saved. ||| الرقم اتحفظ.
+Write a number first. ||| اكتب الرقم الأول.
+This person has no open follow-up. ||| مفيش متابعة مفتوحة للشخص ده.
+The follow-up is closed with what was said. ||| المتابعة اتقفلت ومعاها اللي اتقال.
+The follow-up is his now. ||| المتابعة بقت عليه.
+Close it ||| اتقفلت
+The daily work is on the call sheet ||| الشغل اليومي في
+of %s ||| من %s
 """
 
 AR = {}

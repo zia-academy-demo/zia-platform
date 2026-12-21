@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% block body %}
-<div class="page-h"><h1>{{ _('Follow-ups') }}</h1><button class="btn" data-open="newf">＋ {{ _('Add follow-up') }}</button></div>
+<div class="page-h"><div><h1>{{ _('Follow-ups') }}</h1><div class="muted small">{{ _('The daily work is on the call sheet') }}: <a href="{{ url_for('admin_today') }}">{{ _('Who do I call today') }}</a></div></div><button class="btn" data-open="newf">＋ {{ _('Add follow-up') }}</button></div>
 <form class="filters" method="get">
 <input name="q" value="{{ f.q }}" placeholder="{{ _('Search by name or phone') }}" class="grow" style="min-width:180px">
 <select name="status" data-autosubmit>{% for s,l in [('open','Still open'),('due','Late'),('contacted','Contacted'),('resolved','Resolved'),('all','All')] %}<option value="{{ s }}" {{ 'selected' if f.status==s }}>{{ _(l) }}</option>{% endfor %}</select>

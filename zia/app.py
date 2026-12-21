@@ -3352,8 +3352,10 @@ def register(app):
         elif rng == "all":
             fa = fb = ""
         elif not rng and not fa and not fb:
-            # the page is worked day by day: today is where it opens, and "all dates" is one click away
-            fa = fb = today
+            # the daily calls live on the call sheet; this page is the record of every follow-up, so it opens on
+            # every date instead of the empty day in front of him
+            rng = "all"
+            fa = fb = ""
         if fa and fb and fb < fa:
             fa, fb = fb, fa
         if fa:
