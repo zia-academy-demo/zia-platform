@@ -108,7 +108,7 @@ CREATE TABLE IF NOT EXISTS oral_exams(
   when_text TEXT DEFAULT '', PRIMARY KEY(session_id, student_id));
 CREATE TABLE IF NOT EXISTS followups(
   id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  kind TEXT NOT NULL CHECK(kind IN ('absence','late','unpaid','renewal','placement','manual')),
+  kind TEXT NOT NULL CHECK(kind IN ('absence','late','cancelled','unpaid','renewal','placement','manual')),
   status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','contacted','resolved')),
   note TEXT DEFAULT '', last_contact_at TEXT, next_action_at TEXT, created_by INTEGER REFERENCES users(id),
   assigned_to INTEGER REFERENCES users(id), reminded_at TEXT,
@@ -368,6 +368,8 @@ def init_schema(db):
         _migrate_78(db)
     if ver < 79:
         _migrate_79(db)
+    if ver < 80:
+        _migrate_80(db)
     if ver < 69:
         _migrate_69(db)
     if ver < 67:
@@ -1193,6 +1195,30 @@ def _migrate_51(db):
     db.commit()
 
 
+def _migrate_80(db):
+    """Schema 80: a lecture that was postponed or cancelled is a reason to call the student, like an absence."""
+    sql = db.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='followups'").fetchone()
+    if sql and "'cancelled'" in (sql[0] or ""):
+        return
+    cols = {r[1] for r in db.execute("PRAGMA table_info(followups)")}
+    db.execute("""CREATE TABLE followups_new(
+      id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL CHECK(kind IN ('absence','late','cancelled','unpaid','renewal','placement','manual')),
+      status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','contacted','resolved')),
+      note TEXT DEFAULT '', last_contact_at TEXT, next_action_at TEXT, created_by INTEGER REFERENCES users(id),
+      assigned_to INTEGER REFERENCES users(id), reminded_at TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')), resolved_at TEXT,
+      dedupe TEXT NOT NULL DEFAULT '')""")
+    keep = [c for c in ("id", "student_id", "kind", "status", "note", "last_contact_at", "next_action_at",
+                        "created_by", "assigned_to", "reminded_at", "created_at", "resolved_at", "dedupe") if c in cols]
+    marks = ",".join(keep)
+    db.execute("INSERT INTO followups_new(%s) SELECT %s FROM followups" % (marks, marks))
+    db.execute("DROP TABLE followups")
+    db.execute("ALTER TABLE followups_new RENAME TO followups")
+    db.execute("CREATE UNIQUE INDEX IF NOT EXISTS ix_followups_dedupe ON followups(dedupe) WHERE dedupe<>''")
+    db.commit()
+
+
 def _migrate_79(db):
     """Schema 79: a late arrival is a reason of its own, so the list of reasons grows by one.
 
@@ -1205,7 +1231,7 @@ def _migrate_79(db):
     cols = {r[1] for r in db.execute("PRAGMA table_info(followups)")}
     db.execute("""CREATE TABLE followups_new(
       id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      kind TEXT NOT NULL CHECK(kind IN ('absence','late','unpaid','renewal','placement','manual')),
+      kind TEXT NOT NULL CHECK(kind IN ('absence','late','cancelled','unpaid','renewal','placement','manual')),
       status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','contacted','resolved')),
       note TEXT DEFAULT '', last_contact_at TEXT, next_action_at TEXT, created_by INTEGER REFERENCES users(id),
       assigned_to INTEGER REFERENCES users(id), reminded_at TEXT,

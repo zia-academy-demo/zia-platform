@@ -210,7 +210,8 @@ def visitors_for(db, a, b):
 
 
 
-FOLLOWUP_KINDS = {"absence": "Was absent", "unpaid": "Owes money", "renewal": "Renewal",
+FOLLOWUP_KINDS = {"absence": "Was absent", "late": "Came late", "cancelled": "A lecture was postponed",
+                  "unpaid": "Owes money", "renewal": "Renewal",
                   "placement": "Wants the placement test", "manual": "Asked for something"}
 
 
@@ -288,14 +289,33 @@ def calls_for(db, day):
             out[key]["followup_id"] = f["id"]
         else:
             out[key] = row
-    for a in q("""SELECT u.id, u.name, u.phone FROM users u WHERE u.role='student' AND u.created_at>=? AND u.created_at<?""",
-               (lo, hi), db=db):
+    # anyone who came in today, and anyone nobody has spoken to yet: the list keeps him until somebody calls, so a
+    # man who arrived after the shift is still at the top of the page in the morning. A student already in a group is
+    # not chased here — his reasons arrive as their own follow-ups.
+    since = (day - timedelta(days=30)).isoformat()
+    for a in q("""SELECT u.id, u.name, u.phone, u.created_at,
+                    (SELECT COUNT(*) FROM enrollments e WHERE e.student_id=u.id AND e.status!='dropped') enrolled,
+                    (SELECT COUNT(*) FROM leads l JOIN lead_events e ON e.lead_id=l.id
+                       WHERE l.student_id=u.id AND e.note LIKE 'اتصال%') calls,
+                    (SELECT COUNT(*) FROM followup_log fl JOIN followups f ON f.id=fl.followup_id
+                       WHERE f.student_id=u.id) fcalls,
+                    (SELECT COUNT(*) FROM site_views v WHERE v.user_id=u.id AND v.day=?) seen_today
+                  FROM users u WHERE u.role='student' AND u.created_at>=?""", (d, since), db=db):
         key = ("u", a["id"])
-        if key in out:
+        if key in out or a["enrolled"]:
+            continue
+        why = []
+        if lo <= (a["created_at"] or "") < hi:
+            why.append("Came in today")
+        if a["seen_today"]:
+            why.append("Opened the platform today")
+        if not (a["calls"] or a["fcalls"]):
+            why.append("Nobody has called him yet")
+        if not why:
             continue
         out[key] = dict(kind="account", lead_id=None, followup_id=None, uid=a["id"], name=a["name"],
-                        phone=a["phone"] or "", why=["Came in today"], touches=0, last_contact=None,
-                        last_note="", step_id=None, due_on=None)
+                        phone=a["phone"] or "", why=why, touches=a["calls"] + a["fcalls"],
+                        last_contact=None, last_note="", step_id=None, due_on=None)
     rows = []
     for r in out.values():
         r["days"] = days_waiting(r["last_contact"], day) if r["last_contact"] else None

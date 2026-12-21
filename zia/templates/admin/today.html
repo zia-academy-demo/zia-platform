@@ -58,17 +58,16 @@
 <div class="only-desk"><div class="tablewrap"><table class="xls" style="min-width:940px"><colgroup><col style="width:22%"><col style="width:13%"><col style="width:13%"><col style="width:24%"><col style="width:28%"></colgroup>
 <thead><tr><th>{{ _('The customer') }}</th><th>{{ _('Spoken to') }}</th><th>{{ _('Last contact') }}</th><th>{{ _('The last note') }}</th><th></th></tr></thead><tbody>
 {% for r in calls %}<tr>
-<td>{% if r.uid %}<a href="{{ url_for('admin_student', sid=r.uid) }}">{{ r.name }}</a>{% elif r.lead_id %}<a href="{{ url_for('sales_lead', lid=r.lead_id) }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}
-<div class="muted small en" dir="ltr">{{ r.phone or '' }}</div>
+<td><b>{% if r.uid %}<a href="{{ url_for('admin_student', sid=r.uid) }}">{{ r.name }}</a>{% elif r.lead_id %}<a href="{{ url_for('sales_lead', lid=r.lead_id) }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}</b>{% if r.phone %} · <span class="en" dir="ltr" style="font-weight:700;font-size:15px">{{ r.phone }}</span>{% else %} · <span class="muted small">{{ _('No number') }}</span>{% endif %}
 <div class="muted small">{% for w in r.why %}{{ _(w) }}{% if not loop.last %} · {% endif %}{% endfor %}</div></td>
 <td class="small">{{ r.touch_text }}</td>
-<td class="small">{% if r.last_contact %}<bdi>{{ r.last_contact|dt }}</bdi>{% if r.days %}<div class="muted small">{{ _('Waiting %s')|format(r.days_text) }}</div>{% endif %}{% else %}—{% endif %}</td>
+<td class="small">{% if r.last_contact %}<bdi>{{ r.last_contact|dt }}</bdi>{% if r.days %}<div class="muted small">{{ _('Waiting %s')|format(r.days_text) }}</div>{% endif %}{% else %}<span class="muted">{{ _('Nobody has called him yet') }}</span>{% endif %}</td>
 <td class="small">{{ r.last_note or '—' }}</td>
 <td style="min-width:230px">{{ callform(r) }}</td></tr>
 {% else %}<tr><td colspan="5" class="muted">{{ _('Nobody is waiting for a call today.') }}</td></tr>{% endfor %}</tbody></table></div></div>
 <div class="only-mob">{% for r in calls %}
 <div class="mcard"><div class="row gap" style="align-items:center"><b>{{ r.name }}</b><span class="grow"></span><span class="muted small">{{ r.touch_text }}</span></div>
-{% if r.phone %}<div class="small muted en" dir="ltr">{{ r.phone }}</div>{% endif %}
+{% if r.phone %}<div class="small en" dir="ltr" style="font-weight:700">{{ r.phone }}</div>{% else %}<div class="small muted">{{ _('No number') }}</div>{% endif %}
 <div class="small muted">{% for w in r.why %}{{ _(w) }}{% if not loop.last %} · {% endif %}{% endfor %}</div>
 {% if r.last_contact %}<div class="small">{{ _('Last contact') }}: <bdi>{{ r.last_contact|dt }}</bdi></div>{% endif %}
 {% if r.last_note %}<div class="small muted">{{ r.last_note }}</div>{% endif %}

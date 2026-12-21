@@ -296,6 +296,11 @@ def cancel_group_session(db, session_id, reason="", user_id=None):
     if grp["teacher_id"]:
         send_message(db, grp["teacher_id"], "schedule",
                      tr("ar", "Session %s in %s moved from %s to %s. The lectures after it moved with it.") % (s["number"], grp["name"], s["date"], to_date), wa=False)
+    # a lecture that moved is a reason to call: the student has to know, and the office has to know he knows
+    for m in members(db, s["group_id"]):
+        open_followup(db, m["id"], "cancelled",
+                      "Postponed: %s, lecture %s moved from %s to %s." % (grp["name"], s["number"], s["date"], to_date),
+                      dedupe="moved-s%d-u%d" % (session_id, m["id"]))
     return {"id": cid, "from": s["date"], "to": to_date, "moved": moved}
 
 
@@ -344,6 +349,9 @@ def cancel_student_session(db, session_id, student_id, reason="", user_id=None):
            (session_id, s["group_id"], student_id, (reason or "")[:200], s["date"], md, user_id), db=db)
         send_message(db, student_id, "schedule",
                      tr("ar", "You are excused from session %s on %s. A make-up session is booked for you on %s.") % (s["number"], s["date"], md), wa=False)
+    open_followup(db, student_id, "cancelled",
+                  "Missed a lecture: %s, lecture %s on %s. A make-up is booked." % (grp["name"], s["number"], s["date"]),
+                  dedupe="missed-s%d-u%d" % (session_id, student_id))
     return {"makeup_id": mid, "session_number": s["number"], "from": s["date"]}
 
 
@@ -1220,6 +1228,7 @@ def check_unpaid(db):
 FOLLOWUP_REASONS = {
     "absence": "Reason: he was absent.",
     "late": "Reason: he came late.",
+    "cancelled": "Reason: a lecture was postponed or he missed one.",
     "unpaid": "Reason: the level payment is not complete.",
     "renewal": "Reason: the level is finished (renewal).",
     "placement": "Reason: the placement test is waiting for a call.",
