@@ -489,33 +489,6 @@ def register_today(app, ns):
                     db.rollback()
                     ns.flash_(ns.tr(g.lang, str(e)), "err")
                 return redirect(url_for("admin_today", **back))
-            if request.form.get("action") == "phone":
-                # the number is written where the person is already standing: the call list, without a trip to his file
-                raw = ns.clean(request.form.get("phone"), 20)
-                digits = "".join(ch for ch in raw if ch.isdigit())
-                uid = ns.to_int(request.form.get("uid"))
-                lead = ns.to_int(request.form.get("lead"))
-                try:
-                    if len(digits) < 7 or len(digits) > 15:
-                        raise ValueError("Write a number first.")
-                    if uid:
-                        if not q("SELECT 1 FROM users WHERE id=? AND role='student'", (uid,), one=True, db=db):
-                            raise ValueError("This person does not exist.")
-                        db.execute("UPDATE users SET phone=? WHERE id=?", (raw, uid))
-                        audit(g.user["id"], "phone_saved", "%s %s" % (uid, digits), db=db)
-                    elif lead:
-                        if not q("SELECT 1 FROM leads WHERE id=?", (lead,), one=True, db=db):
-                            raise ValueError("This person does not exist.")
-                        db.execute("UPDATE leads SET phone=? WHERE id=?", (raw, lead))
-                        audit(g.user["id"], "phone_saved_lead", "%s %s" % (lead, digits), db=db)
-                    else:
-                        raise ValueError("Choose a person first.")
-                    db.commit()
-                    ns.flash_(ns.tr(g.lang, "The number is saved."))
-                except ValueError as e:
-                    db.rollback()
-                    ns.flash_(ns.tr(g.lang, str(e)), "err")
-                return redirect(url_for("admin_today", **back))
             if request.form.get("action") == "assign":
                 uid = ns.to_int(request.form.get("uid"))
                 to = ns.to_int(request.form.get("assigned_to"))

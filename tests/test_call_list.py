@@ -39,7 +39,7 @@ def token(c):
         return s["csrf"]
 
 
-def test_the_number_shows_as_a_call_link_and_a_missing_one_is_written_in_place(env):
+def test_the_number_shows_as_a_call_link_and_a_missing_one_is_a_dash(env):
     app, info = env
     owner = sign_in(app, "owner@test.local")
     sid = info["students"][0]
@@ -52,15 +52,9 @@ def test_the_number_shows_as_a_call_link_and_a_missing_one_is_written_in_place(e
     page = owner.get("/admin/today").get_data(as_text=True)
     assert "tel:01011111111" in page
     assert "wa.me/201011111111" in page
-    # and the man with no number gets the box to write it
-    assert "ضيف رقم" in page
-    tok = token(owner)
-    r = owner.post("/admin/today", data={"action": "phone", "uid": str(info["students"][2]), "phone": "01099990011",
-                                         "_csrf": tok})
-    assert r.status_code == 302
-    db = connect(app.config["DATABASE"])
-    assert q("SELECT phone FROM users WHERE id=?", (info["students"][2],), one=True, db=db)["phone"] == "01099990011"
-    db.close()
+    # no box to write a number on the row: the man with none shows a dash and nothing else
+    assert "ضيف رقم" not in page
+    assert "—" in page
 
 
 def test_the_reason_filter_keeps_the_man_and_the_owner_filter_follows_him(env):

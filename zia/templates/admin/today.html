@@ -21,11 +21,7 @@
 {% macro keep() %}<input type="hidden" name="from" value="{{ a }}"><input type="hidden" name="to" value="{{ b }}"><input type="hidden" name="kind" value="{{ kind }}"><input type="hidden" name="who" value="{{ who }}">{% endmacro %}
 {% macro phonecell(r) %}{% if r.phone %}<a class="en" dir="ltr" href="tel:{{ r.phone }}" style="font-weight:700;font-size:16px;white-space:nowrap">{{ r.phone }}</a>
 {% if r.wa %}<div style="margin-top:5px"><a class="btn small" href="{{ r.wa }}" target="_blank" rel="noopener">WhatsApp</a></div>{% endif %}
-{% else %}<span class="muted small">{{ _('No number') }}</span>
-<form method="post" style="margin-top:5px;display:flex;gap:4px;align-items:center;flex-wrap:nowrap">{{ m.csrf_in() }}{{ keep() }}
-<input type="hidden" name="action" value="phone"><input type="hidden" name="uid" value="{{ r.uid or '' }}"><input type="hidden" name="lead" value="{{ r.lead_id or '' }}">
-<input name="phone" dir="ltr" inputmode="tel" maxlength="20" placeholder="{{ _('Add a number') }}" style="width:96px;padding:3px 5px;font-size:13px;min-width:0">
-<button class="btn small" style="white-space:nowrap;padding:3px 8px">{{ _('Save') }}</button></form>{% endif %}{% endmacro %}
+{% else %}<span class="muted">—</span>{% endif %}{% endmacro %}
 {% macro callform(r) %}<form method="post" style="display:flex;flex-wrap:wrap;gap:5px;align-items:center">{{ m.csrf_in() }}{{ keep() }}
 <input type="hidden" name="action" value="called"><input type="hidden" name="kind" value="{{ r.kind }}">
 <input type="hidden" name="lead" value="{{ r.lead_id or '' }}"><input type="hidden" name="step" value="{{ r.step_id or '' }}">
