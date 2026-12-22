@@ -29,7 +29,7 @@
 .fb-why.on{display:block}
 .fb-why .h{color:var(--bad);font-size:13px;margin-bottom:6px}
 .fb-open{background:#fffdf3;border:1.5px solid var(--gold);border-radius:16px;padding:18px;margin-top:14px}
-.fb-open .q{font-weight:700;font-size:16px;line-height:1.6}
+.fb-open .oq{font-weight:700;font-size:16px;line-height:1.6}
 .fb-open textarea{min-height:96px;resize:vertical;margin-top:10px;line-height:1.6}
 .fb-send{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 8px}
 .fb-send .btn{padding:11px 30px;font-size:16px}
@@ -65,7 +65,7 @@
 </div>
 {% endfor %}
 <div class="fb-open">
-  <div class="q">{{ open_q }} <span class="muted small" style="font-weight:400">({{ _('optional') }})</span></div>
+  <div class="oq">{{ open_q }} <span class="muted small" style="font-weight:400">({{ _('optional') }})</span></div>
   <textarea name="open_text" maxlength="1000" placeholder="{{ _('Write here') }}"></textarea>
 </div>
 <div class="fb-send"><button class="btn primary">{{ _('Send') }}</button><span class="muted small">{{ _('This form stays until you send it.') }}</span></div>

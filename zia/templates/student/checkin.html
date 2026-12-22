@@ -14,8 +14,6 @@
 .ck-opt .hint{display:block;color:var(--mu);font-size:13.5px;line-height:1.5}
 .ck-opt.on{border-color:var(--p);background:var(--soft);box-shadow:0 0 0 3px #f1d7e1}
 .ck-opt.on .ck-ico{background:var(--p);color:#fff}
-.ck-tick{position:absolute;top:14px;inset-inline-end:14px;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px}
-.ck-opt.on .ck-tick{background:var(--p);border-color:var(--p)}
 .ck-comment{display:none;margin-top:12px}
 .ck-comment.on{display:block}
 .ck-comment textarea{min-height:110px;resize:vertical;line-height:1.6}
@@ -33,13 +31,11 @@
   <div class="ck-pick">
     <label class="ck-opt {{ 'on' if verdict == 'good' }}">
       <input type="radio" name="verdict" value="good" {{ 'checked' if verdict == 'good' }} onchange="ckPick()">
-      <span class="ck-tick">✓</span>
       <span class="ck-ico">✓</span>
       <span><b>{{ _('It was good') }}</b><span class="hint">{{ _('Nothing to add. Just send it.') }}</span></span>
     </label>
     <label class="ck-opt {{ 'on' if verdict == 'comment' }}">
       <input type="radio" name="verdict" value="comment" {{ 'checked' if verdict == 'comment' }} onchange="ckPick()">
-      <span class="ck-tick">✓</span>
       <span class="ck-ico">✎</span>
       <span><b>{{ _('I have a comment') }}</b><span class="hint">{{ _('Tell us what happened, in your own words.') }}</span></span>
     </label>
