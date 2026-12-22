@@ -5,7 +5,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 81
+SCHEMA_VERSION = 82
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -370,6 +370,8 @@ def init_schema(db):
         _migrate_79(db)
     if ver < 80:
         _migrate_80(db)
+    if ver < 82:
+        _migrate_82(db)
     if ver < 81:
         _migrate_81(db)
     if ver < 69:
@@ -1195,6 +1197,18 @@ def _migrate_51(db):
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
     db.commit()
+
+
+def _migrate_82(db):
+    """Schema 82: the owner's rate (2026-12-22): a hundred pounds an hour for every instructor on the team.
+
+    It is written once, on the accounts that carry no rate yet, so a copy that already has its own rates is never
+    overwritten. The rate is what the payroll reads for every month, so each month's figure comes out at the rate he
+    set without any month being edited by hand.
+    """
+    db.execute("""UPDATE users SET pay_type='hourly', rate=100
+                  WHERE role='teacher' AND (rate IS NULL OR rate=0)
+                    AND COALESCE(pay_type,'') IN ('', 'hourly')""")
 
 
 def _migrate_81(db):
