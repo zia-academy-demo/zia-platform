@@ -211,9 +211,18 @@ def visitors_for(db, a, b):
 
 
 
+# The reasons, in the order the office reads them. A reason is a reason: "nobody has called him yet" is a state,
+# not one of these, and a follow-up opened by hand is not a reason either.
 FOLLOWUP_KINDS = {"absence": "Was absent", "late": "Came late", "cancelled": "A lecture was postponed",
                   "unpaid": "Owes money", "renewal": "Renewal",
-                  "placement": "Wants the placement test", "manual": "Asked for something"}
+                  "placement": "Wants the placement test", "trial": "Wants a trial lecture"}
+
+
+def kind_label(kind):
+    """The words for one reason, wherever it is shown: the call sheet, the record, the badge."""
+    if kind in FOLLOWUP_KINDS:
+        return FOLLOWUP_KINDS[kind]
+    return "Opened by hand" if kind == "manual" else "Asked for something"
 
 
 def touch_words(n, lang):
@@ -283,7 +292,7 @@ def calls_for(db, day):
             continue
         key = ("u", f["uid"])
         row = dict(kind="followup", lead_id=None, followup_id=f["id"], uid=f["uid"], name=f["name"],
-                   phone=f["phone"] or "", why=[FOLLOWUP_KINDS.get(f["kind"], "Asked for something")],
+                   phone=f["phone"] or "", why=[kind_label(f["kind"])],
                    touches=f["touches"], last_contact=f["last_contact"],
                    last_note=f["last_note"] or f["note"] or "", step_id=None, due_on=f["next_action_at"],
                    fids=[f["id"]], kinds=[f["kind"]], assigned_to=f["assigned_to"] or None)
@@ -353,19 +362,21 @@ def wa_for(row, lang="ar"):
     return S.wa_link(phone, tr(lang, opener) % first)
 
 
-def narrow_calls(rows, kind="", who="all", me=None):
-    """The call list after the two filters: the reason he is on it, and who owns him. A person carries every open
-    follow-up he has, so a reason filter keeps him when any of them is that reason."""
+def narrow_calls(rows, kind="", who="all", me=None, spoken="all"):
+    """The call list after the filters: the reason he is on it, who owns him, and whether anyone has spoken to him
+    yet. A person carries every open follow-up he has, so a reason filter keeps him when any of them is that reason.
+    "Nobody has called him yet" is a state and lives here, not among the reasons."""
     out = []
     for r in rows:
-        if kind == "account":
-            if r.get("kind") != "account":
-                continue
-        elif kind and kind not in (r.get("kinds") or []):
+        if kind and kind not in (r.get("kinds") or []):
             continue
         if who == "mine" and (r.get("assigned_to") or 0) != me:
             continue
         if who == "none" and r.get("assigned_to"):
+            continue
+        if spoken == "never" and r.get("touches"):
+            continue
+        if spoken == "yes" and not r.get("touches"):
             continue
         out.append(r)
     return out
@@ -546,14 +557,17 @@ def register_today(app, ns):
         today_day = S.today()
         calls = calls_for(db, today_day) if not seg else []
         kind = request.args.get("kind", "")
-        if kind != "account" and kind not in FOLLOWUP_KINDS:
+        if kind not in FOLLOWUP_KINDS:
             kind = ""
         who = request.args.get("who", "all")
         if who not in ("all", "mine", "none"):
             who = "all"
+        spoken = request.args.get("spoken", "all")
+        if spoken not in ("all", "never", "yes"):
+            spoken = "all"
         calls_total = len(calls)
-        if calls and (kind or who != "all"):
-            calls = narrow_calls(calls, kind, who, g.user["id"])
+        if calls and (kind or who != "all" or spoken != "all"):
+            calls = narrow_calls(calls, kind, who, g.user["id"], spoken)
         for r in calls:
             r["wa"] = wa_for(r, g.lang)
         staff = q("""SELECT id, name FROM users WHERE role IN ('owner','admin','ops','supervisor','teacher')
@@ -567,5 +581,5 @@ def register_today(app, ns):
                                week=(today - timedelta(days=6)).isoformat(),
                                month=(today - timedelta(days=29)).isoformat(),
                                source_name=source_name, step_name=step_name,
-                               kind=kind, who=who, kinds=FOLLOWUP_KINDS, calls_total=calls_total,
+                               kind=kind, who=who, spoken=spoken, kinds=FOLLOWUP_KINDS, calls_total=calls_total,
                                staff_people=staff, staff_names={x["id"]: x["name"] for x in staff})

@@ -299,6 +299,8 @@ def register_r3(app, H):
             ex("INSERT INTO trial_requests(student_id,level,when_text,slots,note) VALUES(?,?,?,?,?)",
                (g.user["id"], clean(request.form.get("level"), 40), when_text, json.dumps(slots),
                 clean(request.form.get("note"), 300)), db=d_)
+            # the same reason the daily run would open: it goes on the call sheet the moment he asks
+            S.open_followup(d_, g.user["id"], "trial", "Asked for a free trial lecture.")
             S.notify_staff(d_, "trial_request", "%s asked for a free trial lecture.", args=(g.user["name"],),
                            link="/admin/trial", admins_first=True)
             audit(g.user["id"], "trial_requested")

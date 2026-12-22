@@ -681,6 +681,20 @@ def balance_of_student(db, student_id):
     return sum(enrollment_money(db, r["id"])["balance"] for r in rows)
 
 
+def lateness_bucket(days):
+    """The slice a single instalment falls in. Boundaries are inclusive at the top of each slice: 30 days is still
+    the first month, 31 is the second."""
+    if days > 90:
+        return "91+"
+    if days > 60:
+        return "61-90"
+    if days > 30:
+        return "31-60"
+    if days > 0:
+        return "1-30"
+    return "not_due"
+
+
 def receivables(db, only="all", term="", group="", a="", b=""):
     """Who owes money, how much, and for how long. only = all | late | due.
     term matches a student name or the digits of a phone. group narrows it to one group. A period (a, b) keeps only
@@ -723,18 +737,15 @@ def receivables(db, only="all", term="", group="", a="", b=""):
             bal = sum(i["left"] for i in open_inst)
         late = [i for i in open_inst if i["state"] == "late"]
         days = max([i["days_late"] for i in late], default=0)
-        if days > 90:
-            bucket = "90+"
-        elif days > 60:
-            bucket = "60-90"
-        elif days > 30:
-            bucket = "30-60"
-        elif days > 0:
-            bucket = "1-30"
-        else:
-            bucket = "not_due"
+        bucket = lateness_bucket(days)
+        # every late instalment counts on its own: a man with two of them is in two slices, and each slice carries
+        # the money that is actually late in it, not his whole balance
+        late_list = [dict(due=i["due_date"], amount=i["amount"], left=i["left"], days=i["days_late"],
+                          position=i["position"], bucket=lateness_bucket(i["days_late"])) for i in late]
+        late_list.sort(key=lambda x: -x["days"])
         out.append(dict(r, net=net, balance=bal, next_due=(open_inst[0]["due_date"] if open_inst else ""),
-                        days_late=days, bucket=bucket, parts=len(inst)))
+                        days_late=days, bucket=bucket, parts=len(inst), late_list=late_list,
+                        late_count=len(late_list), late_money=sum(x["left"] for x in late_list)))
     if only == "late":
         out = [r for r in out if r["days_late"] > 0]
     elif only == "due":
@@ -1211,16 +1222,37 @@ def check_absences(db, threshold=1):
 
 
 def check_unpaid(db):
-    """Who is still short of the level price, in one query instead of three per enrollment."""
+    """Who is still short of the money, and late with it. The running enrolment counts too, not only the one still
+    waiting to pay: a student in a group whose instalment has come and gone is the same chase. What is not chased is
+    a man on his plan who simply has not paid the next instalment yet — his date has not come."""
     n = 0
-    rows = q("""SELECT e.student_id FROM enrollments e JOIN levels l ON l.id=e.level_id
-                WHERE e.status IN ('pending_payment','waitlist')
+    rows = q("""SELECT DISTINCT e.student_id, e.id eid FROM enrollments e JOIN levels l ON l.id=e.level_id
+                WHERE e.status IN ('active','pending_payment','waitlist')
                   AND (SELECT COALESCE(SUM(p.amount),0) FROM payments p
                        WHERE p.enrollment_id=e.id AND p.status='approved') < l.price""", db=db)
+    late_eids = set()
+    for inst in installments_map(db, [r["eid"] for r in rows]).items():
+        if any(i["state"] == "late" for i in inst[1]):
+            late_eids.add(inst[0])
+    rows = [r for r in rows if r["eid"] in late_eids]
     for r in rows:
         had = q("SELECT id FROM followups WHERE student_id=? AND kind='unpaid' AND status!='resolved'", (r["student_id"],), one=True, db=db)
         open_followup(db, r["student_id"], "unpaid", "Level payment is not complete.")
         if not had:                      # the number the screen shows is what this run opened, not what it saw
+            n += 1
+    return n
+
+
+def check_trial_requests(db):
+    """A free trial lecture that was asked for and not yet given is a call to make. One open reason per student: the
+    daily run and the moment of asking open the same record, never two."""
+    n = 0
+    for r in q("""SELECT t.student_id, u.name FROM trial_requests t JOIN users u ON u.id=t.student_id
+                  WHERE t.status='requested'""", db=db):
+        had = q("SELECT id FROM followups WHERE student_id=? AND kind='trial' AND status!='resolved'",
+                (r["student_id"],), one=True, db=db)
+        open_followup(db, r["student_id"], "trial", "Asked for a free trial lecture.")
+        if not had:
             n += 1
     return n
 
@@ -1232,6 +1264,7 @@ FOLLOWUP_REASONS = {
     "unpaid": "Reason: the level payment is not complete.",
     "renewal": "Reason: the level is finished (renewal).",
     "placement": "Reason: the placement test is waiting for a call.",
+    "trial": "Reason: he asked for a free trial lecture.",
     "manual": "Reason: opened by hand.",
 }
 
@@ -1316,7 +1349,8 @@ def message_students_in_site(db, student_ids, body):
 def run_checks(db, at=None):
     """The scheduler job: activate groups, open follow-ups, queue 24h/1h reminders."""
     at = at or now()
-    out = {"activated": activate_due_groups(db), "absences": check_absences(db), "unpaid": check_unpaid(db), "reminders": 0}
+    out = {"activated": activate_due_groups(db), "absences": check_absences(db), "unpaid": check_unpaid(db),
+           "trials": check_trial_requests(db), "reminders": 0}
     horizon = (at + timedelta(hours=25)).strftime("%Y-%m-%d")
     for s in q("""SELECT s.*, g.name gname, g.mode, g.location, g.online_link FROM sessions s JOIN groups g ON g.id=s.group_id
                   WHERE s.status='scheduled' AND g.status IN ('forming','active') AND s.date>=? AND s.date<=?""",

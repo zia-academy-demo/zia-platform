@@ -110,3 +110,53 @@ def test_the_followups_page_opens_on_every_date(env):
     db.close()
     page = owner.get("/admin/followups").get_data(as_text=True)
     assert "غاب من زمان" in page
+
+
+def test_the_seven_reasons_are_arabic_and_a_trial_lecture_is_one_of_them(env):
+    from zia.today import FOLLOWUP_KINDS, kind_label
+    from zia.i18n import tr
+    assert list(FOLLOWUP_KINDS) == ["absence", "late", "cancelled", "unpaid", "renewal", "placement", "trial"]
+    for kind, label in FOLLOWUP_KINDS.items():
+        arabic = tr("ar", label)
+        assert arabic != label, "%s has no Arabic" % kind
+        assert all(not ("a" <= ch.lower() <= "z") for ch in arabic), "%s still carries Latin letters" % kind
+    assert tr("ar", kind_label("late")) == "تأخير"
+    # a follow-up opened by hand is not one of the reasons, and says so in the record
+    assert "manual" not in FOLLOWUP_KINDS
+    assert tr("ar", kind_label("manual")) == "متابعة يدوية"
+
+
+def test_a_trial_request_opens_its_own_reason(env):
+    app, info = env
+    db = connect(app.config["DATABASE"])
+    sid = info["students"][2]
+    ex("INSERT INTO trial_requests(student_id,slots) VALUES(?,?)", (sid, "[]"), db=db)
+    db.commit()
+    from zia import services as S
+    made = S.check_trial_requests(db)
+    db.commit()
+    assert made == 1
+    assert q("SELECT COUNT(*) c FROM followups WHERE student_id=? AND kind='trial'", (sid,), one=True, db=db)["c"] == 1
+    # running the check again does not double it
+    assert S.check_trial_requests(db) == 0
+    db.close()
+
+
+def test_the_unpaid_check_reaches_a_running_enrolment_only_when_it_is_late(env):
+    app, info = env
+    from zia import services as S
+    db = connect(app.config["DATABASE"])
+    sid = info["students"][0]
+    eid = q("SELECT id FROM enrollments WHERE student_id=? AND status='active'", (sid,), one=True, db=db)["id"]
+    # nothing late yet: a man on his plan is not chased
+    assert q("SELECT COUNT(*) c FROM followups WHERE kind='unpaid'", one=True, db=db)["c"] == 0
+    S.check_unpaid(db)
+    db.commit()
+    assert q("SELECT COUNT(*) c FROM followups WHERE kind='unpaid'", one=True, db=db)["c"] == 0
+    # an instalment whose date has come and gone is
+    ex("INSERT INTO installments(enrollment_id,position,amount,due_date) VALUES(?,1,500,date('now','-5 days'))", (eid,), db=db)
+    db.commit()
+    S.check_unpaid(db)
+    db.commit()
+    assert q("SELECT COUNT(*) c FROM followups WHERE kind='unpaid'", one=True, db=db)["c"] == 1
+    db.close()

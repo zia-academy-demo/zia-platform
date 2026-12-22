@@ -42,13 +42,14 @@
 <input type="hidden" name="seg" value="{{ seg }}">
 <label>{{ _('From') }} <input type="date" name="from" value="{{ a }}" data-dt-show="d" onchange="this.form.submit()"></label>
 <label>{{ _('to') }} <input type="date" name="to" value="{{ b }}" data-dt-show="d" onchange="this.form.submit()"></label>
-<label>{{ _('Reason') }} <select name="kind" onchange="this.form.submit()"><option value="">{{ _('All reasons') }}</option>{% for k, v in kinds.items() %}<option value="{{ k }}" {{ 'selected' if kind == k }}>{{ _(v) }}</option>{% endfor %}<option value="account" {{ 'selected' if kind == 'account' }}>{{ _('Nobody has called him yet') }}</option></select></label>
+<label>{{ _('Reason') }} <select name="kind" onchange="this.form.submit()"><option value="">{{ _('All reasons') }}</option>{% for k, v in kinds.items() %}<option value="{{ k }}" {{ 'selected' if kind == k }}>{{ _(v) }}</option>{% endfor %}</select></label>
+<label>{{ _('Spoken to') }} <select name="spoken" onchange="this.form.submit()"><option value="all">{{ _('Everyone') }}</option><option value="never" {{ 'selected' if spoken == 'never' }}>{{ _('Nobody has called him yet') }}</option><option value="yes" {{ 'selected' if spoken == 'yes' }}>{{ _('Spoken to') }}</option></select></label>
 <label>{{ _('Assigned to') }} <select name="who" onchange="this.form.submit()"><option value="all">{{ _('Everyone') }}</option><option value="mine" {{ 'selected' if who == 'mine' }}>{{ _('Mine') }}</option><option value="none" {{ 'selected' if who == 'none' }}>{{ _('Nobody') }}</option></select></label>
 <noscript><button class="btn small">{{ _('Show') }}</button></noscript>
 </form>
-<a class="btn small{{ ' primary' if a == today and b == today }}" href="{{ url_for('admin_today') }}?from={{ today }}&to={{ today }}&seg={{ seg }}&kind={{ kind }}&who={{ who }}">{{ _('Today') }}</a>
-<a class="btn small{{ ' primary' if a == week }}" href="{{ url_for('admin_today') }}?from={{ week }}&to={{ today }}&seg={{ seg }}&kind={{ kind }}&who={{ who }}">{{ _('Last 7 days') }}</a>
-<a class="btn small{{ ' primary' if a == month }}" href="{{ url_for('admin_today') }}?from={{ month }}&to={{ today }}&seg={{ seg }}&kind={{ kind }}&who={{ who }}">{{ _('Last 30 days') }}</a>
+<a class="btn small{{ ' primary' if a == today and b == today }}" href="{{ url_for('admin_today') }}?from={{ today }}&to={{ today }}&seg={{ seg }}&kind={{ kind }}&who={{ who }}&spoken={{ spoken }}">{{ _('Today') }}</a>
+<a class="btn small{{ ' primary' if a == week }}" href="{{ url_for('admin_today') }}?from={{ week }}&to={{ today }}&seg={{ seg }}&kind={{ kind }}&who={{ who }}&spoken={{ spoken }}">{{ _('Last 7 days') }}</a>
+<a class="btn small{{ ' primary' if a == month }}" href="{{ url_for('admin_today') }}?from={{ month }}&to={{ today }}&seg={{ seg }}&kind={{ kind }}&who={{ who }}&spoken={{ spoken }}">{{ _('Last 30 days') }}</a>
 <a class="btn small{{ ' primary' if seg == 'all' }}" href="{{ url_for('admin_today') }}?from={{ a }}&to={{ b }}&seg=all">{{ _('Everyone in the period') }}</a>
 {% if seg %}<a class="btn small" href="{{ url_for('admin_today') }}?from={{ a }}&to={{ b }}&kind={{ kind }}&who={{ who }}">{{ _('The call list') }}</a>{% endif %}
 </div></div>

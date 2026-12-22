@@ -416,13 +416,33 @@ def register_finance(app, ns):
         a = clean(request.args.get("from"), 10)
         b = clean(request.args.get("to"), 10)
         rows = S.receivables(db, only, term=term, group=group, a=a, b=b)
-        totals = {"balance": sum(r["balance"] for r in rows), "late": sum(r["balance"] for r in rows if r["days_late"] > 0),
-                  "count": len(rows), "late_count": sum(1 for r in rows if r["days_late"] > 0)}
-        buckets = {"1-30": 0, "30-60": 0, "60-90": 0, "90+": 0, "not_due": 0}
+        # the cards count instalments, not people: one man with two late instalments is in two slices, and each
+        # slice carries only the money that is late in it. The cards always describe the whole list, never the
+        # slice that is open, so the numbers do not move under him when he clicks from one to the next.
+        slices = {k: {"n": 0, "money": 0, "students": 0} for k in ("1-30", "31-60", "61-90", "91+")}
         for r in rows:
-            buckets[r["bucket"]] = buckets.get(r["bucket"], 0) + r["balance"]
-        return render_template("finance/receivables.html", rows=rows, only=only, totals=totals, buckets=buckets,
-                               q=term, group=group, a=a, b=b, today=S.today().isoformat(),
+            seen = set()
+            for part in r.get("late_list") or []:
+                cell = slices[part["bucket"]]
+                cell["n"] += 1
+                cell["money"] += part["left"]
+                seen.add(part["bucket"])
+            for b_ in seen:
+                slices[b_]["students"] += 1
+        totals = {"balance": sum(r["balance"] for r in rows),
+                  "late": sum(r.get("late_money") or 0 for r in rows),
+                  "count": len(rows),
+                  "late_count": sum(r.get("late_count") or 0 for r in rows)}
+        bucket = request.args.get("bucket", "")
+        if bucket not in slices:
+            bucket = ""
+        shown = [r for r in rows if not bucket or any(p["bucket"] == bucket for p in (r.get("late_list") or []))]
+        if bucket:
+            for r in shown:
+                r["slice_money"] = sum(p["left"] for p in r["late_list"] if p["bucket"] == bucket)
+                r["slice_count"] = len([p for p in r["late_list"] if p["bucket"] == bucket])
+        return render_template("finance/receivables.html", rows=shown, only=only, totals=totals, slices=slices,
+                               bucket=bucket, q=term, group=group, a=a, b=b, today=S.today().isoformat(),
                                groups=q("SELECT id, name FROM groups ORDER BY name", db=db))
 
     @app.route("/finance/reports")

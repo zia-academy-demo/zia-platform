@@ -3,7 +3,7 @@
 <form class="filters" method="get">
 <input name="q" value="{{ f.q }}" placeholder="{{ _('Search by name or phone') }}" class="grow" style="min-width:180px">
 <select name="status" data-autosubmit>{% for s,l in [('open','Still open'),('due','Late'),('contacted','Contacted'),('resolved','Resolved'),('all','All')] %}<option value="{{ s }}" {{ 'selected' if f.status==s }}>{{ _(l) }}</option>{% endfor %}</select>
-<select name="kind" data-autosubmit><option value="">{{ _('All reasons') }}</option>{% for k in ['absence','late','unpaid','renewal','placement','manual'] %}<option value="{{ k }}" {{ 'selected' if f.kind==k }}>{{ _(k|capitalize) }}</option>{% endfor %}</select>
+<select name="kind" data-autosubmit><option value="">{{ _('All reasons') }}</option>{% for k, v in kinds %}<option value="{{ k }}" {{ 'selected' if f.kind==k }}>{{ _(v) }}</option>{% endfor %}</select>
 <select name="who" data-autosubmit>{% for s,l in [('all','All'),('mine','Mine'),('none','Unassigned')] %}<option value="{{ s }}" {{ 'selected' if f.who==s }}>{{ _(l) }}</option>{% endfor %}</select>
 <select name="group" data-autosubmit><option value="">{{ _('All groups') }}</option>{% for g in groups %}<option value="{{ g.id }}" {{ 'selected' if f.group==g.id }}>{{ g.name }}</option>{% endfor %}</select>
 <select name="teacher" data-autosubmit><option value="">{{ _('All instructors') }}</option>{% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if f.teacher==t.id|string }}>{{ t.name }}</option>{% endfor %}</select>
@@ -19,7 +19,7 @@
 {% if f.group %}<form method="post" action="{{ url_for('admin_followups_bulk', status=f.status, kind=f.kind, who=f.who, group=f.group, q=f.q) }}" class="card stack">{{ m.csrf_in() }}
 <h3>{{ _('Group actions') }}</h3>
 <div class="row gap wrap fu-row">
-<select name="kind">{% for k in ['manual','absence','late','unpaid','renewal','placement'] %}<option value="{{ k }}">{{ _(k|capitalize) }}</option>{% endfor %}</select>
+<select name="kind"><option value="manual">{{ _(kind_label('manual')) }}</option>{% for k, v in kinds %}<option value="{{ k }}">{{ _(v) }}</option>{% endfor %}</select>
 <input name="note" placeholder="{{ _('Note') }}" class="grow">
 <select name="assigned_to"><option value="">{{ _('Nobody') }}</option>{% for s in staff %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select>
 <button class="btn small" name="act" value="open">{{ _('Open a follow-up for every student in the group') }}</button>
@@ -40,7 +40,7 @@
 {% macro fuitem(r, m, f, with_name=true) %}
 <div class="row"><div>
 {% if with_name %}<b><a class="tap" href="{{ url_for('admin_student', sid=r.student_id) }}">{{ r.name }}</a></b> {% endif %}
-<span class="badge b-{{ r.kind }}">{{ _(r.kind|capitalize) }}</span> <span class="badge b-{{ r.status }}">{{ _({'open':'Still open','contacted':'Contacted','resolved':'Resolved'}[r.status]) }}</span>{% if r.due %} <span class="badge b-due">{{ _('Due') }}</span>{% endif %}{% if with_name and r.phone %} <span class="muted small"><bdi>{{ r.phone }}</bdi></span>{% endif %}
+<span class="badge b-{{ r.kind }}">{{ _(kind_label(r.kind)) }}</span> <span class="badge b-{{ r.status }}">{{ _({'open':'Still open','contacted':'Contacted','resolved':'Resolved'}[r.status]) }}</span>{% if r.due %} <span class="badge b-due">{{ _('Due') }}</span>{% endif %}{% if with_name and r.phone %} <span class="muted small"><bdi>{{ r.phone }}</bdi></span>{% endif %}
 <div class="muted small">{{ r.note }}{% if r.last_contact_at %} · {{ _('Last contact') }}: {{ r.last_contact_at|dt }}{% endif %}{% if r.next_action_at %} · {{ _('Next') }}: {{ r.next_action_at|dt }}{% endif %} · {{ _('Assigned to') }}: {{ r.assignee or '—' }}
 <div class="muted small">{{ _('Opened by') }}: {{ r.cname or '—' }} · <span class="en">{{ r.created_at|d }}</span>{% if r.log %} · {{ _('Last worked on') }}: {{ r.log[0].uname or '—' }} · <span class="en">{{ r.log[0].at|d }}</span>{% endif %}</div></div></div>
 {% if r.wa and with_name %}<a class="btn small" href="{{ r.wa }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}</div>
@@ -55,7 +55,7 @@
 {% endmacro %}
 {% if grouped %}
 {% for c in cards %}<div class="card"><div class="row"><div><b><a class="tap" href="{{ url_for('admin_student', sid=c.student_id) }}">{{ c.name }}</a></b>
-{% for k in c.kinds %}<span class="badge b-{{ k }}">{{ _(k|capitalize) }}</span> {% endfor %}<span class="badge">{{ c['items']|length }}</span>{% if c.due %} <span class="badge b-due">{{ _('Due') }}</span>{% endif %}{% if c.phone %} <span class="muted small"><bdi>{{ c.phone }}</bdi></span>{% endif %}</div>
+{% for k in c.kinds %}<span class="badge b-{{ k }}">{{ _(kind_label(k)) }}</span> {% endfor %}<span class="badge">{{ c['items']|length }}</span>{% if c.due %} <span class="badge b-due">{{ _('Due') }}</span>{% endif %}{% if c.phone %} <span class="muted small"><bdi>{{ c.phone }}</bdi></span>{% endif %}</div>
 {% if c.wa %}<a class="btn small" href="{{ c.wa }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}</div>
 {% for r in c['items'] %}<div class="li">{{ fuitem(r, m, f, false) }}</div>{% endfor %}</div>
 {% else %}<div class="card muted">{{ _('Nothing to follow up. Nice.') }}</div>{% endfor %}

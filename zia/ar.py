@@ -2904,6 +2904,13 @@ The follow-up is his now. ||| المتابعة بقت عليه.
 Close it ||| اتقفلت
 The daily work is on the call sheet ||| الشغل اليومي في
 of %s ||| من %s
+Came late ||| تأخير
+Wants a trial lecture ||| عايز محاضرة تجريبية
+Opened by hand ||| متابعة يدوية
+Slice ||| الشريحة
+installments ||| قسط
+Late installments ||| أقساط متأخرة
+In this slice ||| في الشريحة دي
 """
 
 AR = {}

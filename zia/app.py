@@ -3462,6 +3462,7 @@ def register(app):
                                      ("group", str(grp) if grp else ""), ("from", fa), ("to", fb),
                                      ("teacher", str(tid_) if tid_ else "")) if v}
         return render_template("admin/followups.html", rows=pg["rows"], cards=cards, grouped=grouped, pg=pg, pg_keep=pg_keep, matches=matches, staff=staff,
+                               kinds=list(_today.FOLLOWUP_KINDS.items()), kind_label=_today.kind_label,
                                groups=q("SELECT id, name FROM groups WHERE status IN ('forming','active') ORDER BY name"),
                                teachers=q("""SELECT id, name FROM users WHERE role='teacher' AND active=1 ORDER BY name"""),
                                f=dict(status=st, kind=kind, who=who, group=grp, q=term, a=fa, b=fb,
