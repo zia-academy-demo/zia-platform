@@ -1,0 +1,24 @@
+{% extends 'base.html' %}{% block body %}
+<p class="small"><a href="{{ url_for('hr_me') if mine else url_for('hr_home', month=month) }}">← {{ _('My file') if mine else _('The team') }}</a></p>
+<div class="page-h"><div><h1>{{ _('Payslip') }} · {{ month|mo }}</h1>
+<div class="muted">{{ u.name }}{% if u.job %} · {{ _(u.job|capitalize) }}{% endif %}</div></div>
+{% if ack %}<span class="badge">{{ _('Received') }} · {{ ack.acked_at|dt }}</span>{% elif posted %}<span class="badge">{{ _('Posted') }}</span>{% endif %}</div>
+<div class="card"><div class="tablewrap"><table class="xls"><tbody>
+<tr><th>{{ _('Lectures') }}</th><td class="en">{{ st.sessions }}{% if st.private %} + {{ st.private }}{% endif %}</td></tr>
+<tr><th>{{ _('Hours') }}</th><td class="en">{{ st.hours }} <span class="muted small">({{ st.group_hours }} + {{ st.private_hours }})</span></td></tr>
+<tr><th>{{ _('The rate') }}</th><td class="en">{% if pay.kind=='monthly' %}{{ money(pay.amount) }} {{ _('Monthly') }}{% else %}{{ money(pay.rate) }} / {{ _('hour') }}{% endif %}</td></tr>
+<tr><th>{{ _('The work') }}</th><td class="en"><b>{{ money(pay.amount) }}</b></td></tr>
+<tr><th>{{ _('Bonus') }}</th><td class="en">+ {{ money(adj.bonus) }}</td></tr>
+<tr><th>{{ _('Penalty') }}</th><td class="en">− {{ money(adj.penalty) }}</td></tr>
+<tr><th>{{ _('Net') }}</th><td class="en"><b>{{ money(net) }}</b> {{ _('EGP') }}</td></tr>
+</tbody></table></div></div>
+{% if rows %}<div class="card"><h3>{{ _('What was written on the month') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Kind') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Why') }}</th><th>{{ _('Status') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ _('Penalty') if r.kind=='penalty' else _('Bonus') }}</td><td class="en">{{ money(r.amount) }}</td><td>{{ r.reason or '—' }}{% if r.decision_note %}<div class="muted small">{{ r.decision_note }}</div>{% endif %}</td><td>{{ _(r.status|capitalize) }}</td></tr>{% endfor %}
+</tbody></table></div></div>{% endif %}
+<div class="card">{% if ack %}<p><b>{{ _('Received') }}</b> · {{ ack.acked_at|dt }}{% if ack.note %} · {{ ack.note }}{% endif %}</p>
+{% else %}<form method="post" class="stack">{{ m.csrf_in() }}
+<p>{{ _('Press the button when the money is in your hand. It is a record that you took it, and it stays on the month.') }}</p>
+<label>{{ _('A note (optional)') }}<input name="note" maxlength="200"></label>
+<button class="btn primary">{{ _('I took my money') }}</button></form>{% endif %}
+{% if not approval %}<p class="muted small">{{ _('The month is not approved yet, so this is still a draft.') }}</p>{% endif %}</div>
+{% endblock %}

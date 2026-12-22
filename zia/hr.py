@@ -129,6 +129,33 @@ def adjustments_pending(db):
                 WHERE a.status='proposed' ORDER BY a.id""", db=db)
 
 
+def discount_cap(db):
+    """The share of a month's due that penalties may not pass. The owner sets it, and twenty percent is the default."""
+    row = q("SELECT value FROM settings WHERE key='discount_cap_pct'", one=True, db=db)
+    try:
+        return max(0, min(100, int(row["value"]))) if row else 20
+    except (TypeError, ValueError):
+        return 20
+
+
+def cap_room(db, uid, month, kind="penalty"):
+    """How much more may still be deducted this month, and the ceiling itself, so the office sees the number."""
+    u = q("SELECT * FROM users WHERE id=?", (uid,), one=True, db=db)
+    if not u:
+        return 0, 0
+    st = stats(db, uid, month)
+    due = pay(u, st, rate_at(db, uid, month + "-01"))["amount"]
+    ceiling = int(round(due * discount_cap(db) / 100.0))
+    used = q("""SELECT COALESCE(SUM(amount),0) s FROM hr_adjustments
+                WHERE user_id=? AND month=? AND kind='penalty' AND status IN ('approved','proposed')""",
+             (uid, month), one=True, db=db)["s"]
+    return max(0, ceiling - int(used or 0)), ceiling
+
+
+def ack_of(db, uid, month):
+    return q("SELECT * FROM payroll_acks WHERE user_id=? AND month=?", (uid, month), one=True, db=db)
+
+
 def rates_of(db, uid):
     """Every rate period on one file, oldest first. A rate written for a level sits above the one written for all."""
     return q("""SELECT * FROM pay_rates WHERE user_id=?
@@ -817,10 +844,16 @@ def register_hr(app, ns):
                     flash_(tr(g.lang, "Write the amount."), "err")
                 else:
                     kind = request.form.get("kind") if request.form.get("kind") in ADJUSTMENT_KINDS else "penalty"
+                    the_month = clean(request.form.get("month"), 7) or month
+                    if kind == "penalty":
+                        room, ceiling = cap_room(db, uid, the_month)
+                        if amount > room:
+                            flash_(tr(g.lang, "The penalties of this month cannot pass the ceiling: %s is the most still allowed.")
+                                   % room, "err")
+                            return redirect(url_for("hr_adjustments", month=month, kind="penalty"))
                     ex("""INSERT INTO hr_adjustments(user_id,kind,amount,month,reason,proposed_by)
                           VALUES(?,?,?,?,?,?)""",
-                       (uid, kind, amount, clean(request.form.get("month"), 7) or month,
-                        clean(request.form.get("reason"), 200), g.user["id"]), db=db)
+                       (uid, kind, amount, the_month, clean(request.form.get("reason"), 200), g.user["id"]), db=db)
                     audit(g.user["id"], "hr_" + kind + "_proposed", "%s %s %s" % (uid, amount, month), db=db)
                     flash_(tr(g.lang, "It is saved as a proposal and waits for the owner."))
             elif act in ("approve", "reject"):
@@ -1004,6 +1037,44 @@ def register_hr(app, ns):
                                today_sessions=today_sessions, new_students=new_students, missing=missing, since=since,
                                leads_due=C.due_today(db, today))
 
+    @app.route("/hr/payslip/<int:uid>/<month>", methods=["GET", "POST"])
+    @need()
+    def hr_payslip(uid, month):
+        """One month on one page: what the work came to, what was added, what was taken, and what he took home.
+
+        The man himself sees his own and presses «I took it». Nobody else's payslip opens from his account.
+        """
+        db = get_db()
+        if len(month) != 7:
+            month = this_month()
+        u = q("SELECT * FROM users WHERE id=?", (uid,), one=True, db=db)
+        if not u:
+            abort(404)
+        money_ok = g.user["role"] in MONEY_ROLES or int(g.user["hr_seat"] or 0) == 1
+        if g.user["id"] != uid and not money_ok:
+            abort(403)
+        st = stats(db, uid, month)
+        pay_ = pay(u, st, rate_at(db, uid, month + "-01"))
+        adj = adjustments_month(db, uid, month)
+        net = max(0, pay_["amount"] + adj["bonus"] - adj["penalty"])
+        posted = q("SELECT * FROM payroll_posts WHERE month=? AND user_id=?", (month, uid), one=True, db=db)
+        approval = q("SELECT * FROM payroll_approvals WHERE month=?", (month,), one=True, db=db)
+        ack = ack_of(db, uid, month)
+        if request.method == "POST":
+            if g.user["id"] != uid and not money_ok:
+                abort(403)
+            note = clean(request.form.get("note"), 200)
+            ex("""INSERT INTO payroll_acks(month,user_id,acked_by,note) VALUES(?,?,?,?)
+                  ON CONFLICT(month,user_id) DO UPDATE SET acked_at=datetime('now'), acked_by=excluded.acked_by,
+                  note=excluded.note""", (month, uid, g.user["id"], note), db=db)
+            audit(g.user["id"], "payroll_ack", "%s %s" % (uid, month), db=db)
+            commit()
+            flash_(tr(g.lang, "Recorded. Thank you."))
+            return redirect(url_for("hr_payslip", uid=uid, month=month))
+        rows = adjustments_of(db, uid, month)
+        return render_template("hr/payslip.html", u=u, month=month, st=st, pay=pay_, adj=adj, net=net,
+                               rows=rows, posted=posted, approval=approval, ack=ack, mine=(g.user["id"] == uid))
+
     @app.route("/hr/payroll", methods=["GET", "POST"])
     @need()
     @guard
@@ -1022,6 +1093,16 @@ def register_hr(app, ns):
         approval = q("SELECT * FROM payroll_approvals WHERE month=?", (month,), one=True, db=db)
         if request.method == "POST":
             act = request.form.get("action")
+            if act == "cap":
+                if g.user["role"] != "owner":
+                    abort(403)
+                pct = max(0, min(100, to_int(request.form.get("cap"), 20)))
+                ex("""INSERT INTO settings(key,value) VALUES('discount_cap_pct',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value""",
+                   (str(pct),), db=db)
+                audit(g.user["id"], "payroll_cap", str(pct), db=db)
+                commit()
+                flash_(tr(g.lang, "Saved."))
+                return redirect(url_for("hr_payroll", month=month))
             if act == "approve":
                 if g.user["role"] != "owner":
                     abort(403)
@@ -1063,7 +1144,7 @@ def register_hr(app, ns):
         posted = {r["user_id"]: r for r in q("SELECT * FROM payroll_posts WHERE month=?", (month,), db=db)}
         total = sum(r["net"] for r in rows)
         base_total = sum(r["pay"]["amount"] for r in rows)
-        return render_template("hr/payroll.html", rows=rows, month=month, posted=posted, total=total,
+        return render_template("hr/payroll.html", rows=rows, month=month, posted=posted, total=total, cap_pct=discount_cap(db),
                                base_total=base_total, approval=approval,
                                bonus_total=sum(r["adj"]["bonus"] for r in rows),
                                penalty_total=sum(r["adj"]["penalty"] for r in rows))

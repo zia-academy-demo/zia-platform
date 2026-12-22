@@ -1,6 +1,20 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
+Payslip ||| إيصال المرتب
+My payslip ||| إيصالي
+Open the payslip ||| افتح الإيصال
+Received ||| اتقبض
+I took my money ||| قبضت فلوسي
+Press the button when the money is in your hand. It is a record that you took it, and it stays on the month. ||| دوس الزرار لما الفلوس تبقى في إيدك. ده سجل إنك قبضتها، وبيفضل على الشهر.
+What was written on the month ||| اللي اتكتب على الشهر
+The penalty ceiling for a month ||| سقف الخصم في الشهر
+percent of the due ||| في المية من المستحق
+The penalties of this month cannot pass the ceiling: %s is the most still allowed. ||| خصومات الشهر مش هتعدي السقف: أقصى حاجة مسموحة كمان %s.
+Recorded. Thank you. ||| اتسجل. شكرًا.
+A note (optional) ||| ملاحظة (اختياري)
+The month is not approved yet, so this is still a draft. ||| الشهر لسه مااتعتمدش، فده لسه مسودة.
+Posted ||| اترحّل
 A substitute ||| بدل
 Covered nobody ||| مفيش حد اتغطى مكانه
 Covering for ||| بدلًا من

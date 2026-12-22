@@ -27,5 +27,8 @@
 <div class="row gap" style="margin-top:12px"><span class="grow"></span>
 {% if approval and me.role in ('owner','accountant') %}<form method="post" data-confirm="{{ _('Post this month payroll to the expenses?') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="post"><button class="btn primary">{{ _('Post to the expenses') }}</button></form>
 {% elif not approval %}<span class="muted small">{{ _('Posting needs the owner\'s approval first.') }}</span>{% endif %}</div>
+{% if me.role == 'owner' %}<form method="post" class="row gap wrap" style="margin-top:10px">{{ m.csrf_in() }}<input type="hidden" name="action" value="cap">
+<label>{{ _('The penalty ceiling for a month') }} <span class="muted small">({{ _('percent of the due') }})</span><input name="cap" type="number" min="0" max="100" value="{{ cap_pct }}" style="width:90px"></label>
+<button class="btn small">{{ _('Save') }}</button></form>{% endif %}
 <p class="muted small">{{ _('Posted lines land in المصروفات as مرتبات, and the finance screens read the same rows, so the payroll is not a second number. A posted month is never posted twice.') }}</p></div>
 {% endblock %}

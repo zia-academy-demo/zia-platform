@@ -1,6 +1,7 @@
 {% extends 'base.html' %}{% block body %}{% set docname = {'id':'ID card','degree':'Degree','training':'Training','permit':'Permit','other':'Other'} %}
 <div class="page-h"><div><h1>{{ _('My file') }}</h1>
 <div class="muted">{{ _(role_name(u.role)) }}{% if u.job %} · {{ _(u.job|capitalize) }}{% endif %}{% if u.start_date %} · {{ _('Started on') }} {{ u.start_date|d }}{% endif %}</div></div>
+<div class="card"><div class="row gap wrap" style="align-items:center"><b>{{ _('My payslip') }} · {{ month|mo }}</b><span class="grow"></span><a class="btn" href="{{ url_for('hr_payslip', uid=me.id, month=month) }}">{{ _('Open the payslip') }}</a></div></div>
 <a class="btn" href="{{ url_for('hr_me') }}?month={{ month }}">{{ month }}</a></div>
 <div class="card"><h3>{{ _('My contract') }}</h3>
 {% if contract %}<div class="li">{{ _('Kind') }}: {{ _(contract.kind|capitalize) }}{% if contract.job %} · {{ _('Job') }}: {{ _(contract.job|capitalize) }}{% endif %}</div>
