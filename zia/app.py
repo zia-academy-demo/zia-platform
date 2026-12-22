@@ -5367,7 +5367,9 @@ def register(app):
             _open = [i for i in S.installments_for(get_db(), e["id"]) if i["state"] in ("late", "due")]
             money_ = dict(_m, next_due=(_open[0]["due_date"] if _open else ""))
         consent_row = q("SELECT * FROM consents WHERE user_id=? ORDER BY id DESC LIMIT 1", (g.user["id"],), one=True)
+        from . import feedback as _fb
         return render_template("student/course.html", e=e, st=st, att=att, nxt=nxt, live=live, exam=exam, new_mat=new_mat, sess=sess, certs=certs, my_rating=my_rating,
+                               fb_pending=_fb.pending_for(get_db(), g.user["id"]),
                                makeups=S.student_makeups(get_db(), g.user["id"]) if e else [],
                                money=money_,
                                left=max(0, (e["lectures"] if e else 0) - ((att or {}).get("present") or 0)),
@@ -5474,5 +5476,8 @@ def register(app):
     _reset.register_reset(app, SimpleNamespace(need=need, get_db=get_db, flash_=flash_, tr=tr, clean=clean, to_int=to_int))
     _hr.register_hr(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr,
                                         save_upload=save_upload, new_password=new_password))
+    from . import feedback as _feedback
+    _feedback.register_feedback(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int,
+                                                     clean=clean, tr=tr))
     from . import team as _team
     _team.register_team(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))

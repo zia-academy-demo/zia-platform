@@ -1,6 +1,36 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
+Student feedback ||| فيدباك الطلبة
+Lecture %s feedback ||| فيدباك المحاضرة %s
+Two minutes. Every question from 1 to 10, and any score under 5 asks you why. ||| دقيقتين. كل سؤال من ١ لـ١٠، وأي درجة أقل من ٥ بنسألك ليه.
+Tell us why (you scored it under 5) ||| قولنا ليه؟ (الدرجة أقل من ٥)
+What happened? ||| إيه اللي حصل؟
+Write here ||| اكتب هنا
+This form stays until you send it. ||| الفورم بيفضل لحد ما تبعته.
+Send ||| ابعت
+Under customer satisfaction: what the students said about management, the teacher, the materials and the academic side, asked at lectures 1, 4 and 10. ||| تحت إرضاء العملاء: اللي الطلبة قالته عن الإدارة والمدرس والماتريال والأكاديمي، بيتسأل عند المحاضرة ١ و٤ و١٠.
+Overall ||| الرضا العام
+responses ||| رد
+By instructor ||| بالنسبة لكل مدرس
+By group ||| بالنسبة لكل مجموعة
+Instructor ||| المدرس
+No feedback yet. ||| مفيش فيدباك لسه.
+What they said when the score was low ||| اللي قالوه لما الدرجة كانت قليلة
+question ||| سؤال
+Nothing written yet. ||| مفيش حاجة مكتوبة لسه.
+The questions ||| الأسئلة
+Change the wording here and it changes for every student. Nothing else needs a deploy. ||| غيّر الكلام هنا وبيتغير لكل الطلبة. مفيش حاجة تانية محتاجة نزول.
+Save the questions ||| احفظ الأسئلة
+The questions are saved. ||| الأسئلة اتحفظت.
+You sent this one already. Thank you. ||| ابعت الفورم ده خلاص. شكرًا.
+Answer every question, from 1 to 10. ||| جاوب على كل سؤال من ١ لـ١٠.
+You gave a low score, so tell us why in the box under it. ||| اديت درجة قليلة، فقولنا ليه في الصندوق اللي تحتها.
+Thank you. What you wrote goes to the office. ||| شكرًا. اللي كتبته بيروح للمكتب.
+Your feedback is waiting ||| فيدباكك مستنيك
+It is part of the course: the form stays here until you send it. ||| ده جزء من الدورة: الفورم بيفضل هنا لحد ما تبعته.
+Open the form ||| افتح الفورم
+Satisfaction ||| الرضا
 Level payouts ||| مستحقات المستويات
 Waiting ||| مستني
 Waiting for the office ||| مستنية المكتب

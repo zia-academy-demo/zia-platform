@@ -5,7 +5,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 85
+SCHEMA_VERSION = 86
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -370,6 +370,8 @@ def init_schema(db):
         _migrate_79(db)
     if ver < 80:
         _migrate_80(db)
+    if ver < 86:
+        _migrate_86(db)
     if ver < 85:
         _migrate_85(db)
     if ver < 84:
@@ -1203,6 +1205,49 @@ def _migrate_51(db):
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
     db.commit()
+
+
+def _migrate_86(db):
+    """Schema 86: what the students say about us.
+
+    Twelve questions in four sections, asked at the first, the fourth and the tenth lecture. The wording lives in the
+    table, so the office changes a question without touching the code; the answers keep the question they answered.
+    """
+    db.executescript("""
+    CREATE TABLE IF NOT EXISTS fb_questions(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      section TEXT NOT NULL, number INTEGER NOT NULL, text TEXT NOT NULL,
+      active INTEGER NOT NULL DEFAULT 1);
+    CREATE TABLE IF NOT EXISTS fb_responses(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+      session_id INTEGER, lecture_no INTEGER, teacher_id INTEGER,
+      open_text TEXT DEFAULT '',
+      submitted_at TEXT NOT NULL DEFAULT (datetime('now')),
+      UNIQUE(student_id, group_id, lecture_no));
+    CREATE TABLE IF NOT EXISTS fb_answers(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      response_id INTEGER NOT NULL REFERENCES fb_responses(id) ON DELETE CASCADE,
+      question_id INTEGER NOT NULL, score INTEGER NOT NULL, why TEXT DEFAULT '');
+    """)
+    seed = [
+        ("admin", 1, "الاستقبال والرد عليك كان سريع وجاوبك على كل استفساراتك؟"),
+        ("admin", 2, "لو واجهتك مشكلة، اتحلت بسرعة؟"),
+        ("admin", 3, "الميعاد والمكان مناسبين ليك؟"),
+        ("teacher", 4, "المدرس بيشرح بطريقة واضحة وسهلة؟"),
+        ("teacher", 5, "بيتعامل معاك بحماس وبيشجعك؟"),
+        ("teacher", 6, "بيجاوب على أسئلتك وبيتابع مستواك، ولو عندك أي استفسار بيقولهولك؟"),
+        ("material", 7, "الماتريال واضحة ومفيدة؟"),
+        ("material", 8, "التمارين بتساعدك تتحسن؟"),
+        ("material", 9, "المحتوى مناسب لمستواك؟"),
+        ("academic", 10, "مستوى المجموعة مناسب لمستواك؟"),
+        ("academic", 11, "الامتحانات وتحديد المستوى واضحين وعادلين؟"),
+        ("academic", 12, "حاسس إن مستواك في الإنجليزي اتحسن معانا؟"),
+    ]
+    if not db.execute("SELECT COUNT(*) FROM fb_questions").fetchone()[0]:
+        for sec, n, txt in seed:
+            db.execute("INSERT INTO fb_questions(section,number,text) VALUES(?,?,?)", (sec, n, txt))
 
 
 def _migrate_85(db):

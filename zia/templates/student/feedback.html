@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% block body %}
+<p class="small"><a href="{{ url_for('student_course') }}">← {{ _('My Course') }}</a></p>
+<div class="page-h"><div><h1>{{ _('Lecture %s feedback')|format(n) }}</h1>
+<div class="muted">{{ _('Two minutes. Every question from 1 to 10, and any score under 5 asks you why.') }}</div></div>
+<span class="badge">{{ g_.gname }}</span></div>
+<form method="post" class="card">{{ m.csrf_in() }}
+{% for key, ar, en in sections %}
+<h3 style="margin:14px 0 2px">{{ label(key, g.lang) }}</h3>
+{% for qq in qs if qq.section == key %}
+<div class="li" style="border-bottom:1px dashed var(--line);padding:10px 0" data-q="{{ qq.id }}">
+<div class="row gap" style="align-items:center"><span class="muted small">{{ qq.number }}</span><span class="grow">{{ qq.text }}</span></div>
+<div class="row gap wrap" style="direction:ltr;justify-content:flex-end;margin-top:6px">
+{% for i in range(1, 11) %}<label class="chk" style="margin:0"><input type="radio" name="q{{ qq.id }}" value="{{ i }}" required onchange="fbWhy(this)"> <span>{{ i }}</span></label>{% endfor %}
+</div>
+<div class="why" style="display:none;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:8px">
+<div class="small" style="color:var(--bad);margin-bottom:4px">{{ _('Tell us why (you scored it under 5)') }}</div>
+<input name="why{{ qq.id }}" maxlength="600" placeholder="{{ _('What happened?') }}">
+</div></div>
+{% endfor %}
+{% endfor %}
+<div style="margin-top:16px"><b>{{ open_q }}</b>
+<input name="open_text" maxlength="1000" style="margin-top:6px" placeholder="{{ _('Write here') }}"></div>
+<div class="row gap" style="margin-top:14px"><span class="muted small">{{ _('This form stays until you send it.') }}</span><span class="grow"></span><button class="btn primary">{{ _('Send') }}</button></div>
+</form>
+<script>
+function fbWhy(el){var box=el.closest('[data-q]').querySelector('.why');if(box){box.style.display=(parseInt(el.value,10)<5)?'block':'none';}}
+</script>
+{% endblock %}
