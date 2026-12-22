@@ -1,19 +1,34 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><div><h1>{{ _('The contract and the house rules') }}</h1>
-<div class="muted">{{ _('Three papers: the venue rules, the private contract and the group contract. Every student gets the venue rules plus the contract of his own course. Changing the words makes a new version; the old agreements keep the version they were made on.') }}</div></div></div>
+<div class="muted">{{ _('One card per course. Opening a course shows its own papers: the venue rules, the private contract and the group contract. A course with no copy of its own reads the shared default, and editing it there gives that course its own.') }}</div></div></div>
+
+{% if not course %}
+<div class="stats">{% for c in courses %}<a class="stat" href="{{ url_for('admin_policies', course=c) }}" style="text-decoration:none"><span>{{ _('Course') }}</span><b>{{ labels.get(c, c) }}</b><small>{{ _('Open its papers') }}</small></a>{% endfor %}</div>
+{% else %}
+<p class="small"><a href="{{ url_for('admin_policies') }}">← {{ _('All the courses') }}</a> · <b>{{ labels.get(course, course) }}</b></p>
 {% for kind in kinds %}{% set r = t.get(kind) %}{% if r %}
 <div class="card">
-<div class="row gap" style="align-items:center"><h3 style="margin:0">{{ titles.get(kind, r.title) }}</h3><span class="grow"></span>
-<span class="muted small">{{ _('Version') }} <span class="en">{{ r.version }}</span> · {{ _('Last change') }} <span class="en">{{ r.updated_at|dt }}</span></span></div>
+<div class="row gap wrap" style="align-items:center"><h3 style="margin:0">{{ titles.get(kind, r.title) }}</h3><span class="grow"></span>
+{% if r.inherited %}<span class="badge b-pending">{{ _('The shared default') }}</span>{% endif %}
+<span class="muted small">{{ _('Version') }} <span class="en">{{ r.version }}</span>{% if r.updated_at %} · {{ _('Last change') }} <span class="en">{{ r.updated_at|dt }}</span>{% endif %}</span></div>
 {% if edit == kind %}
-<form method="post" class="stack" style="margin-top:12px">{{ m.csrf_in() }}<input type="hidden" name="kind" value="{{ kind }}">
+<form method="post" class="stack" style="margin-top:12px">{{ m.csrf_in() }}<input type="hidden" name="kind" value="{{ kind }}"><input type="hidden" name="course" value="{{ course }}">
 <label>{{ _('The title') }}<input name="title" value="{{ r.title }}" maxlength="120"></label>
 <label>{{ _('The text') }}<textarea name="body" rows="16" style="font-family:inherit">{{ r.body }}</textarea></label>
-<div class="row gap"><button class="btn primary">{{ _('Save') }}</button><a class="btn" href="{{ url_for('admin_policies') }}">{{ _('Cancel') }}</a></div></form>
+<div class="row gap"><button class="btn primary">{{ _('Save') }}</button><a class="btn" href="{{ url_for('admin_policies', course=course) }}">{{ _('Cancel') }}</a></div></form>
 {% else %}
 <div style="white-space:pre-wrap;line-height:1.9;margin:12px 0">{{ r.body or _('Nothing written yet.') }}</div>
-<a class="btn" href="{{ url_for('admin_policies', edit=kind) }}">{{ _('Edit') }}</a>
+<div class="row gap wrap" style="align-items:flex-end">
+<a class="btn" href="{{ url_for('admin_policies', course=course, edit=kind) }}">{{ _('Edit') }}</a>
+{% if r.id and not r.inherited and courses|length > 1 %}
+<form method="post" class="row gap" style="align-items:flex-end">{{ m.csrf_in() }}<input type="hidden" name="kind" value="{{ kind }}"><input type="hidden" name="course" value="{{ course }}"><input type="hidden" name="move" value="1">
+<label style="min-width:170px">{{ _('Move it to another course') }}
+<select name="to">{% for c in courses if c != course %}<option value="{{ c }}">{{ labels.get(c, c) }}</option>{% endfor %}</select></label>
+<button class="btn small">{{ _('Move') }}</button></form>
+{% endif %}
+</div>
 {% endif %}
 </div>
 {% endif %}{% endfor %}
+{% endif %}
 {% endblock %}

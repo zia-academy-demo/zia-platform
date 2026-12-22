@@ -3077,6 +3077,13 @@ Three papers: the venue rules, the private contract and the group contract. Ever
 Nothing written yet. ||| مفيش كلام مكتوب لسه.
 The private contract ||| عقد البرايفت
 The group contract ||| عقد الجروب
+One card per course. Opening a course shows its own papers: the venue rules, the private contract and the group contract. A course with no copy of its own reads the shared default, and editing it there gives that course its own. ||| كارت لكل كورس. لما تفتح الكورس تلاقي ورقه: قواعد المكان، وعقد البرايفت، وعقد الجروب. الكورس اللي مالوش نسخة بيقرأ الافتراضي المشترك، وأول ما تعدّله من هناك يبقى ليه نسخته.
+Course ||| الكورس
+Open its papers ||| افتح ورقه
+All the courses ||| كل الكورسات
+The shared default ||| الافتراضي المشترك
+Move it to another course ||| انقله لكورس تاني
+Move ||| انقل
 """
 
 AR = {}

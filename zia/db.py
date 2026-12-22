@@ -5,7 +5,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 92
+SCHEMA_VERSION = 93
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -370,6 +370,8 @@ def init_schema(db):
         _migrate_79(db)
     if ver < 80:
         _migrate_80(db)
+    if ver < 93:
+        _migrate_93(db)
     if ver < 92:
         _migrate_92(db)
     if ver < 91:
@@ -1255,6 +1257,41 @@ def _seed_policies(db):
             row = db.execute("SELECT body FROM policy_texts WHERE kind=?", (kind,)).fetchone()
             if row is not None and not (row[0] or "").strip():
                 db.execute("UPDATE policy_texts SET body=?, updated_at=datetime('now') WHERE kind=?", (body, kind))
+
+
+def _migrate_93(db):
+    """Schema 93: the papers belong to a course.
+
+    Each course has its own three papers. A course without its own copy reads the shared default ('*'), and editing it
+    gives that course its own. The words the owner already wrote move over with their version: the two contracts stay
+    the shared default, and the venue rules go to one course until he says which course they are for.
+    """
+    db.executescript("""
+    CREATE TABLE IF NOT EXISTS policy_docs(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      course TEXT NOT NULL DEFAULT '*',
+      kind TEXT NOT NULL,
+      title TEXT NOT NULL DEFAULT '',
+      body TEXT NOT NULL DEFAULT '',
+      version INTEGER NOT NULL DEFAULT 1,
+      updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+      UNIQUE(course, kind));
+    """)
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='student_docs'").fetchone():
+        if "course" not in {r[1] for r in db.execute("PRAGMA table_info(student_docs)")}:
+            db.execute("ALTER TABLE student_docs ADD COLUMN course TEXT DEFAULT '*'")
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='policy_texts'").fetchone():
+        return
+    have = {(r[0], r[1]) for r in db.execute("SELECT course, kind FROM policy_docs")}
+    row = db.execute("SELECT course_type FROM groups GROUP BY course_type ORDER BY COUNT(*) DESC LIMIT 1").fetchone()
+    placeholder = (row[0] if row else "") or "general"
+    for r in db.execute("SELECT kind,title,body,version,updated_at FROM policy_texts"):
+        kind = r[0]
+        course = placeholder if kind == "rules" else "*"
+        if (course, kind) in have:
+            continue
+        db.execute("""INSERT INTO policy_docs(course,kind,title,body,version,updated_at) VALUES(?,?,?,?,?,?)""",
+                   (course, kind, r[1], r[2], r[3], r[4]))
 
 
 def _migrate_92(db):
