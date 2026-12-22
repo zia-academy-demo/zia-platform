@@ -1,6 +1,20 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
+The employee's file ||| بيانات الموظف
+National ID ||| الرقم القومي
+Address ||| العنوان
+In an emergency, call ||| في الطوارئ كلّم
+Emergency phone ||| تليفون الطوارئ
+How the money reaches him ||| الفلوس بتوصله إزاي
+The number it goes to ||| الرقم اللي بيتحوّل عليه
+The rate ||| السعر
+Add a rate ||| زوّد سعر
+A raise from a date leaves the months before it as they were. ||| الزيادة من تاريخ بتحافظ على الشهور اللي قبله زي ما هي.
+The rate is saved. ||| السعر اتحفظ.
+Current rate ||| السعر الحالي
+Until ||| لحد
+In force ||| ساري
 , and that ZIA Academy may call me and send me messages on WhatsApp, and I can write "stop" at any time if I do not want the offers or WhatsApp messages. ||| ، وإن ZIA Academy تكلمني تليفون وتبعتلي رسائل على الواتساب، وتقدر تكتب «توقف» في أي وقت لو مش عايز العروض أو رسائل الواتساب.
 I agree to ||| موافق على
 the terms and conditions of ZIA Academy ||| شروط وأحكام ZIA Academy

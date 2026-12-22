@@ -5,7 +5,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 82
+SCHEMA_VERSION = 83
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -370,6 +370,8 @@ def init_schema(db):
         _migrate_79(db)
     if ver < 80:
         _migrate_80(db)
+    if ver < 83:
+        _migrate_83(db)
     if ver < 82:
         _migrate_82(db)
     if ver < 81:
@@ -1197,6 +1199,58 @@ def _migrate_51(db):
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
     db.commit()
+
+
+def _migrate_83(db):
+    """Schema 83: the employee file the office asked for.
+
+    A rate now has a period (from a date, and closed by the next one) and can be set for one level or for all of
+    them; the employee's own papers (national id, address, who to call in an emergency) and the way his money reaches
+    him sit on his account; a lecture can name the colleague it covered for; and the month's payslip carries his own
+    acknowledgement that he took the money.
+    """
+    db.executescript("""
+    CREATE TABLE IF NOT EXISTS pay_rates(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL DEFAULT 'hourly' CHECK(kind IN ('hourly','monthly')),
+      amount INTEGER NOT NULL DEFAULT 0,
+      level_number INTEGER,
+      starts_on TEXT NOT NULL DEFAULT '',
+      ends_on TEXT NOT NULL DEFAULT '',
+      note TEXT DEFAULT '', created_by INTEGER,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')));
+    CREATE INDEX IF NOT EXISTS ix_pay_rates_user ON pay_rates(user_id, starts_on);
+    CREATE TABLE IF NOT EXISTS payroll_acks(
+      month TEXT NOT NULL, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      acked_at TEXT NOT NULL DEFAULT (datetime('now')), acked_by INTEGER, note TEXT DEFAULT '',
+      PRIMARY KEY(month, user_id));
+    """)
+    cols = {r[1] for r in db.execute("PRAGMA table_info(users)")}
+    for col, ddl in (("hr_seat", "INTEGER NOT NULL DEFAULT 0"), ("pay_method", "TEXT DEFAULT ''"),
+                     ("pay_number", "TEXT DEFAULT ''"), ("national_id", "TEXT DEFAULT ''"),
+                     ("address", "TEXT DEFAULT ''"), ("emergency_name", "TEXT DEFAULT ''"),
+                     ("emergency_phone", "TEXT DEFAULT ''")):
+        if col not in cols:
+            db.execute("ALTER TABLE users ADD COLUMN %s %s" % (col, ddl))
+    if "covered_for" not in {r[1] for r in db.execute("PRAGMA table_info(sessions)")}:
+        db.execute("ALTER TABLE sessions ADD COLUMN covered_for INTEGER")
+    # the rate already written on a file becomes its first period: nothing he sees today changes hands
+    for row in db.execute("""SELECT id, pay_type, rate FROM users
+                             WHERE rate>0 AND NOT EXISTS (SELECT 1 FROM pay_rates r WHERE r.user_id=users.id)""").fetchall():
+        first = db.execute("""SELECT MIN(substr(s.date,1,7)) m FROM sessions s JOIN groups g ON g.id=s.group_id
+                              WHERE s.taught_by=? AND s.status='held'""", (row[0],)).fetchone()[0]
+        start = (first + "-01") if first else datetime_now_month()
+        db.execute("""INSERT INTO pay_rates(user_id,kind,amount,starts_on,note) VALUES(?,?,?,?,?)""",
+                   (row[0], row[1] if row[1] in ("hourly", "monthly") else "hourly", row[2], start,
+                    "السعر اللي كان على الملف"))
+    db.execute("INSERT INTO settings(key,value) VALUES('discount_cap_pct','20') ON CONFLICT(key) DO NOTHING")
+
+
+def datetime_now_month():
+    """The first day of this month, for a rate that has no lecture history to start from."""
+    import datetime as _dt
+    return _dt.date.today().strftime("%Y-%m-01")
 
 
 def _migrate_82(db):

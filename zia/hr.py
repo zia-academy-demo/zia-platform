@@ -14,6 +14,7 @@ from .db import audit, ex, get_db, q
 GROUP_HOURS = 2.0
 PRIVATE_HOURS = 1.5
 PAY_TYPES = ("hourly", "monthly")
+PAY_METHODS = ("cash", "vodafone", "instapay")
 JOBS = ("instructor", "admin", "sales", "callcenter")
 STAFF_ROLES = ("admin", "management", "owner", "supervisor", "ops")
 OPS_ROLES = ("ops", "owner", "admin", "management")
@@ -125,6 +126,43 @@ def adjustments_month(db, uid, month):
 def adjustments_pending(db):
     return q("""SELECT a.*, u.name FROM hr_adjustments a JOIN users u ON u.id=a.user_id
                 WHERE a.status='proposed' ORDER BY a.id""", db=db)
+
+
+def rates_of(db, uid):
+    """Every rate period on one file, oldest first. A rate written for a level sits above the one written for all."""
+    return q("""SELECT * FROM pay_rates WHERE user_id=?
+                ORDER BY COALESCE(starts_on,''), (level_number IS NULL), id""", (uid,), db=db)
+
+
+def rate_at(db, uid, day=None, level=None):
+    """The rate in force on a day. A period written for that level wins over the one written for all levels."""
+    day = (day or S.today().isoformat())[:10]
+    rows = q("""SELECT * FROM pay_rates WHERE user_id=? AND COALESCE(starts_on,'')<=?
+                AND (COALESCE(ends_on,'')='' OR ends_on>=?) ORDER BY (level_number IS NULL), id DESC""",
+             (uid, day, day), db=db)
+    if level is not None:
+        for r in rows:
+            if r["level_number"] is not None and int(r["level_number"]) == int(level):
+                return r
+    for r in rows:
+        if r["level_number"] is None:
+            return r
+    return rows[0] if rows else None
+
+
+def rate_now(db, uid):
+    return rate_at(db, uid)
+
+
+def close_rate(db, uid, start, level=None):
+    """Close the period the new one replaces, the day before it starts, so no two periods ever overlap."""
+    from datetime import date, timedelta
+    try:
+        before = (date.fromisoformat(start[:10]) - timedelta(days=1)).isoformat()
+    except ValueError:
+        before = start
+    ex("""UPDATE pay_rates SET ends_on=? WHERE user_id=? AND COALESCE(ends_on,'')=''
+          AND ((? IS NULL AND level_number IS NULL) OR level_number=?)""", (before, uid, level, level), db=db)
 
 
 def load_rows(db, month):
@@ -288,13 +326,17 @@ def stats_map(db, uids, month):
             for uid in uids}
 
 
-def pay(u, st):
-    """Hourly for part-time (the hours they actually taught), a monthly salary for full-time and admin."""
-    rate = int(u["rate"] or 0)
-    if (u["pay_type"] or "") == "monthly":
-        return {"kind": "monthly", "hours": 0.0, "sessions": 0, "amount": rate}
+def pay(u, st, rate=None):
+    """Hourly for part-time (the hours they actually taught), a monthly salary for full-time and admin.
+
+    The figure comes from the rate period in force, so a raise dated in March never rewrites February.
+    """
+    kind = (rate["kind"] if rate is not None else (u["pay_type"] or ""))
+    amount = int((rate["amount"] if rate is not None else u["rate"]) or 0)
+    if kind == "monthly":
+        return {"kind": "monthly", "hours": 0.0, "sessions": 0, "amount": amount, "rate": amount}
     return {"kind": "hourly", "hours": st["hours"], "sessions": st["sessions"] + st["private"],
-            "amount": int(round(st["hours"] * rate))}
+            "amount": int(round(st["hours"] * amount)), "rate": amount}
 
 
 def today_activity(db, uid, day):
@@ -333,7 +375,7 @@ def staff_rows(db, month=None):
     out = []
     for u in users:
         st = sm.get(u["id"]) or _stats_of([], [], 0, 0, 0, 0, 0, None)
-        out.append(dict(u, st=st, pay=pay(u, st)))
+        out.append(dict(u, st=st, pay=pay(u, st, rate_now(db, u["id"]))))
     return out
 
 
@@ -356,6 +398,10 @@ def register_hr(app, ns):
                 abort(403)
             return fn(*a, **kw)
         return wrap
+
+    def can_hr():
+        """The owner and the HR seat: the two who write a person's file and the rate on it."""
+        return bool(g.user) and (g.user["role"] in ("owner",) or int(g.user["hr_seat"] or 0) == 1)
 
     def month_arg():
         m = request.args.get("month", "")
@@ -429,16 +475,42 @@ def register_hr(app, ns):
                     audit(g.user["id"], "hr_contract_end", "%s %s" % (uid, f.get("cid")), db=db)
                     flash_(tr(g.lang, "The contract is ended."))
                 elif a == "pay":
-                    if g.user["role"] != "owner":
+                    if not can_hr():
                         abort(403)
-                    ex("""UPDATE users SET pay_type=?, rate=?, job=?, start_date=?, voda_cash=?, instapay=?, upto=?, dob=?
-                          WHERE id=?""",
-                       (f.get("pay_type") if f.get("pay_type") in PAY_TYPES else "",
-                        max(0, to_int(f.get("rate"), 0)), f.get("job") if f.get("job") in JOBS else "",
-                        clean(f.get("start_date"), 10), clean(f.get("voda_cash"), 20), clean(f.get("instapay"), 20),
+                    ex("""UPDATE users SET job=?, start_date=?, upto=?, dob=? WHERE id=?""",
+                       (f.get("job") if f.get("job") in JOBS else "", clean(f.get("start_date"), 10),
                         clean(f.get("upto"), 20), clean(f.get("dob"), 10), uid), db=db)
-                    audit(g.user["id"], "hr_pay_set", "%s %s/%s" % (uid, f.get("pay_type"), f.get("rate")), db=db)
+                    audit(g.user["id"], "hr_pay_set", str(uid), db=db)
                     flash_(tr(g.lang, "Saved."))
+                elif a == "profile":
+                    if not can_hr():
+                        abort(403)
+                    ex("""UPDATE users SET national_id=?, address=?, emergency_name=?, emergency_phone=?,
+                          pay_method=?, pay_number=?, voda_cash=?, instapay=? WHERE id=?""",
+                       (clean(f.get("national_id"), 20), clean(f.get("address"), 200),
+                        clean(f.get("emergency_name"), 80), clean(f.get("emergency_phone"), 20),
+                        f.get("pay_method") if f.get("pay_method") in PAY_METHODS else "",
+                        clean(f.get("pay_number"), 20), clean(f.get("voda_cash"), 20), clean(f.get("instapay"), 20),
+                        uid), db=db)
+                    audit(g.user["id"], "hr_profile_set", str(uid), db=db)
+                    flash_(tr(g.lang, "Saved."))
+                elif a == "rate":
+                    if not can_hr():
+                        abort(403)
+                    kind = f.get("kind") if f.get("kind") in PAY_TYPES else "hourly"
+                    amount = max(0, to_int(f.get("amount"), 0))
+                    lvl = to_int(f.get("level_number")) or None
+                    start = clean(f.get("starts_on"), 10) or S.today().isoformat()
+                    if amount <= 0:
+                        raise ValueError("Write the amount.")
+                    close_rate(db, uid, start, lvl)
+                    ex("""INSERT INTO pay_rates(user_id,kind,amount,level_number,starts_on,note,created_by)
+                          VALUES(?,?,?,?,?,?,?)""",
+                       (uid, kind, amount, lvl, start, clean(f.get("note"), 200), g.user["id"]), db=db)
+                    # the newest period is what the older screens read, so nothing shows a stale figure
+                    ex("UPDATE users SET pay_type=?, rate=? WHERE id=?", (kind, amount, uid), db=db)
+                    audit(g.user["id"], "hr_rate_set", "%s %s %s %s" % (uid, kind, amount, start), db=db)
+                    flash_(tr(g.lang, "The rate is saved."))
                 commit()
             except ValueError as e:
                 db.rollback()
@@ -449,7 +521,10 @@ def register_hr(app, ns):
                       WHERE g.teacher_id=? ORDER BY g.start_date DESC""", (uid,), db=db)
         posted = q("SELECT * FROM payroll_posts WHERE month=? AND user_id=?", (month, uid), one=True, db=db)
         contract = active_contract(db, uid)
-        return render_template("hr/person.html", u=u, st=st, pay=pay(u, st), month=month, groups=groups,
+        cur = rate_now(db, uid)
+        return render_template("hr/person.html", u=u, st=st, pay=pay(u, st, cur), month=month, groups=groups,
+                               rates=rates_of(db, uid), rate=cur, pay_methods=PAY_METHODS, can_hr=can_hr(),
+                               levels=q("SELECT number FROM levels ORDER BY number", db=db), today=today_str(),
                                posted=posted, pay_types=PAY_TYPES, jobs=JOBS,
                                contract=contract, contract_left=days_left(contract["ends_on"]) if contract else None,
                                contracts=contract_history(db, uid), kinds=CONTRACT_KINDS,
