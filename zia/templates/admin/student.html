@@ -9,6 +9,15 @@
 
 {# the terms he agreed to at registration: the record behind the box on the register page #}
 <div class="small" style="margin:-4px 0 10px">{% if consent %}<span class="badge b-active">{{ _('Agreed to the terms and conditions') }}</span> <span class="en">{{ consent.accepted_at|dt }}</span> <span class="muted">· {{ _('Version') }} <span class="en">{{ consent.version }}</span></span>{% else %}<span class="badge b-pending">{{ _('No agreement recorded') }}</span>{% endif %}</div>
+<div class="card"><h3>{{ _('The contract and the house rules') }}</h3>
+<div class="li small">{{ _('Send them now, or set the day they go out.') }}</div>
+<form method="post" action="{{ url_for('student_docs_send', sid=u.id) }}" class="row gap wrap" style="margin-top:6px">{{ m.csrf_in() }}
+<label>{{ _('The day they go out') }}<input type="date" name="docs_send_on" value="{{ u.docs_send_on or '' }}" data-dt-show="d"></label>
+<label class="chk"><input type="checkbox" name="now" value="1"> {{ _('Send now') }}</label>
+<button class="btn small primary">{{ _('Save') }}</button></form>
+{% if docs %}<div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>{{ _('Kind') }}</th><th>{{ _('Sent') }}</th><th>{{ _('Read') }}</th><th>{{ _('Agreed') }}</th></tr></thead><tbody>
+{% for k, d in docs.items() %}<tr><td>{{ d.title }}</td><td class="en">{{ d.sent_at|dt }}</td><td class="en">{{ d.read_at|dt if d.read_at else '—' }}</td><td>{% if d.acked_at %}<span class="badge">{{ _('Agreed') }}</span>{% else %}—{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}</div>
 {% if fb %}<div class="card"><h3>{{ _('Student feedback') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Lecture') }}</th><th>{{ _('Group') }}</th><th>{{ _('Satisfaction') }}</th><th>{{ _('When') }}</th></tr></thead><tbody>
 {% for f in fb %}<tr><td class="en">{{ f.lecture_no }}</td><td>{{ f.gname or '—' }}</td><td><b class="en">{{ (f.avg_score*10)|round|int }}%</b></td><td class="en">{{ f.submitted_at|dt }}</td></tr>{% endfor %}
 </tbody></table></div></div>{% endif %}

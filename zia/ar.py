@@ -1,6 +1,27 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
+The contract and the house rules ||| العقد وقواعد المكان
+The words here are what the student gets after he pays and registers. Changing them makes a new version; the old agreements keep the version they were made on. ||| الكلام اللي هنا هو اللي الطالب بياخده بعد ما يدفع ويسجل. لو غيّرته بيتعمل نسخة جديدة، والموافقات القديمة بتفضل على نسختها.
+The title ||| العنوان
+The text ||| النص
+Last change ||| آخر تعديل
+My papers ||| أوراقي
+The contract and the house rules. Open each one, and tick that you read and agree. ||| العقد وقواعد المكان. افتح كل واحد، وعلّم إنك قريته وموافق.
+Sent to you ||| اتبعتلك
+Agreed ||| موافق
+You agreed on ||| وافقت في
+I read this and I agree ||| قريت ده وموافق
+Record my agreement ||| سجّل موافقتي
+Nothing here yet. ||| مفيش حاجة هنا لسه.
+Send them now, or set the day they go out. ||| ابعته دلوقتي، أو حدد اليوم اللي يطلع فيه.
+The day they go out ||| اليوم اللي يطلع فيه
+Send now ||| ابعته دلوقتي
+Kind ||| النوع
+Sent ||| اتبعت
+Read ||| اتقرأ
+The texts are on their way. ||| النصوص في السكة ليه.
+The contract and the house rules are waiting for you ||| %s مستنيك في أوراقك
 Renewal by group ||| التجديد لكل مجموعة
 Renewed ||| جدّدوا
 Did not renew ||| ماجددوش

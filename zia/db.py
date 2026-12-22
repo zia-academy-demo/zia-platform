@@ -5,7 +5,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 86
+SCHEMA_VERSION = 87
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -370,6 +370,8 @@ def init_schema(db):
         _migrate_79(db)
     if ver < 80:
         _migrate_80(db)
+    if ver < 87:
+        _migrate_87(db)
     if ver < 86:
         _migrate_86(db)
     if ver < 85:
@@ -1205,6 +1207,29 @@ def _migrate_51(db):
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
     db.commit()
+
+
+def _migrate_87(db):
+    """Schema 87: the contract and the house rules the student signs for.
+
+    The two texts live in the database so the owner pastes his own wording without a deploy, and each student keeps
+    his own record: when it reached him, when he opened it, and when he ticked that he agreed.
+    """
+    db.executescript("""
+    CREATE TABLE IF NOT EXISTS policy_texts(
+      kind TEXT PRIMARY KEY, title TEXT NOT NULL DEFAULT '', body TEXT NOT NULL DEFAULT '',
+      version INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL DEFAULT (datetime('now')));
+    CREATE TABLE IF NOT EXISTS student_docs(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 1,
+      sent_at TEXT NOT NULL DEFAULT (datetime('now')), read_at TEXT, acked_at TEXT);
+    CREATE UNIQUE INDEX IF NOT EXISTS ix_student_docs ON student_docs(student_id, kind, version);
+    """)
+    for kind, title in (("contract", "العقد"), ("rules", "قواعد المكان")):
+        db.execute("INSERT INTO policy_texts(kind,title) VALUES(?,?) ON CONFLICT(kind) DO NOTHING", (kind, title))
+    if "docs_send_on" not in {r[1] for r in db.execute("PRAGMA table_info(users)")}:
+        db.execute("ALTER TABLE users ADD COLUMN docs_send_on TEXT DEFAULT ''")
 
 
 def _migrate_86(db):

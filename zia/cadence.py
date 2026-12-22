@@ -249,6 +249,11 @@ def daily(db, today=None):
                 else "فيه %d عميل مستنيين مكالمة النهاردة." % len(due))
         notify(db, ("admin", "ops"), body,
                "/admin/today", "lead_due:%s" % today.isoformat())
+    try:
+        from . import docs as _docs
+        _docs.due_today(db, today)
+    except Exception:
+        pass
     late = _q(db, """SELECT COUNT(DISTINCT l.id) c FROM lead_steps s JOIN leads l ON l.id=s.lead_id
                      WHERE s.status='due' AND s.due_on < date(?, '-2 day')
                        AND l.stage NOT IN ('registered','lost')""", (today.isoformat(),), one=True)["c"]

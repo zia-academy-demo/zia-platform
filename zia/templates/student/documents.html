@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('My papers') }}</h1>
+<div class="muted">{{ _('The contract and the house rules. Open each one, and tick that you read and agree.') }}</div></div></div>
+{% for d in rows %}<div class="card"><h3>{{ d.title }}</h3>
+<div class="muted small">{{ _('Sent to you') }} <span class="en">{{ d.sent_at|dt }}</span>{% if d.acked_at %} · <span class="badge">{{ _('Agreed') }}</span>{% endif %}</div>
+<div style="white-space:pre-wrap;margin:10px 0">{{ d.body }}</div>
+{% if d.acked_at %}<p class="small">{{ _('You agreed on') }} <span class="en">{{ d.acked_at|dt }}</span></p>
+{% else %}<form method="post" class="row gap wrap">{{ m.csrf_in() }}<input type="hidden" name="did" value="{{ d.id }}">
+<label class="chk"><input type="checkbox" required> {{ _('I read this and I agree') }}</label>
+<button class="btn primary">{{ _('Record my agreement') }}</button></form>{% endif %}</div>{% else %}
+<div class="card"><p class="muted">{{ _('Nothing here yet.') }}</p></div>{% endfor %}
+{% endblock %}

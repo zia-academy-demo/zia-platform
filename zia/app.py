@@ -2629,7 +2629,11 @@ def register(app):
                         WHERE student_id=? AND status='approved'""", (sid,), one=True)["s"]
         money_back = q("""SELECT COALESCE(SUM(amount),0) s FROM refunds
                           WHERE student_id=? AND kind='cash' AND status='confirmed'""", (sid,), one=True)["s"]
-        return render_template("admin/student.html", consent=consent_row, fb=fb_rows, u=u, enr=enr, accounts=enr, enr_levels=enr_levels,
+        from . import docs as _d
+        doc_rows = _d.docs_of(db, sid)
+        for k, v in doc_rows.items():
+            v["title"] = (_d.texts(db).get(k) or {}).get("title", k)
+        return render_template("admin/student.html", consent=consent_row, fb=fb_rows, docs=doc_rows, u=u, enr=enr, accounts=enr, enr_levels=enr_levels,
                                acct_tot=acct_tot, lvl_price=prefill_price, book_form=book_form,
                                refunds=refs_rows,
                                money_in=money_in, money_back=money_back, today=S.today().isoformat(), att=att, per=per, open_groups=open_groups, levels=active_levels(),
@@ -5483,6 +5487,8 @@ def register(app):
     _reset.register_reset(app, SimpleNamespace(need=need, get_db=get_db, flash_=flash_, tr=tr, clean=clean, to_int=to_int))
     _hr.register_hr(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr,
                                         save_upload=save_upload, new_password=new_password))
+    from . import docs as _docs
+    _docs.register_docs(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))
     from . import feedback as _feedback
     _feedback.register_feedback(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int,
                                                      clean=clean, tr=tr))
