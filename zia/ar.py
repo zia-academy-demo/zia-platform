@@ -1,6 +1,17 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
+Level payouts ||| مستحقات المستويات
+Waiting ||| مستني
+Waiting for the office ||| مستنية المكتب
+Settle ||| سدّد
+Settled ||| اتسدد
+Back to pending ||| رجّعها مستنية
+Finished on ||| خلص في
+Nothing waiting. A line appears here the moment a level finishes. ||| مفيش حاجة مستنية. السطر بيظهر أول ما مستوى يخلص.
+Nothing settled yet. ||| مفيش حاجة اتسددت لسه.
+A level is ten lectures: twenty hours on the group track, fifteen on the private one. The hours are the ones actually taught, priced at the rate in force the day the level finished. ||| المستوى ١٠ محاضرات: ٢٠ ساعة للمجموعة و١٥ للفردي. الساعات اللي اتعملت فعلًا، وبسعر اليوم اللي المستوى خلص فيه.
+A level is finished and its pay waits for you ||| مستوى خلص ومستحقه مستنيك: %s · مستوى %s · %s ساعة · %s جنيه
 Payslip ||| إيصال المرتب
 My payslip ||| إيصالي
 Open the payslip ||| افتح الإيصال

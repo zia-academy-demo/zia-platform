@@ -139,3 +139,25 @@ def test_a_substitute_takes_the_hours_of_one_lecture(env):
             (info["group"],), one=True, db=db)["c"]
     assert stats(db, info["teacher"], month)["sessions"] <= his
     db.close()
+
+
+def test_a_finished_level_raises_a_payout_at_the_track_hours(env):
+    app, info = env
+    db = connect(app.config["DATABASE"])
+    from zia.db import ex
+    from zia import services as S
+    tid = info["teacher"]
+    ex("UPDATE users SET pay_type='hourly', rate=100 WHERE id=?", (tid,), db=db)
+    # every lecture of the group is held, so the level has its ten lectures behind it
+    ex("UPDATE sessions SET status='held' WHERE group_id=?", (info["group"],), db=db)
+    db.commit()
+    made = S.level_payouts(db, info["group"], "2026-12-20")
+    db.commit()
+    assert made, "no payout was raised"
+    p = q("SELECT * FROM payouts WHERE group_id=? AND user_id=?", (info["group"], tid), one=True, db=db)
+    n = q("SELECT COUNT(*) c FROM sessions WHERE group_id=? AND status='held'", (info["group"],), one=True, db=db)["c"]
+    assert p["hours"] == n * 2.0 and p["rate"] == 100 and p["amount"] == int(n * 2.0 * 100)
+    assert p["status"] == "pending" and p["finished_on"] == "2026-12-20"
+    # and it is never raised twice for the same man and group
+    assert S.level_payouts(db, info["group"], "2026-12-21") == []
+    db.close()

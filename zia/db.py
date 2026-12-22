@@ -5,7 +5,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 84
+SCHEMA_VERSION = 85
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -370,6 +370,8 @@ def init_schema(db):
         _migrate_79(db)
     if ver < 80:
         _migrate_80(db)
+    if ver < 85:
+        _migrate_85(db)
     if ver < 84:
         _migrate_84(db)
     if ver < 83:
@@ -1201,6 +1203,29 @@ def _migrate_51(db):
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
     db.commit()
+
+
+def _migrate_85(db):
+    """Schema 85: the finished level is the unit of pay.
+
+    A level is ten lectures at the track's own length: twenty hours on the group track, fifteen on the private one.
+    The hours are the ones actually taught, priced at the rate in force on the day the level finished, and the line
+    waits for the office until they settle it.
+    """
+    db.executescript("""
+    CREATE TABLE IF NOT EXISTS payouts(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      group_id INTEGER, level_number INTEGER,
+      track TEXT NOT NULL DEFAULT 'group',
+      lectures INTEGER NOT NULL DEFAULT 0, hours REAL NOT NULL DEFAULT 0,
+      rate INTEGER NOT NULL DEFAULT 0, amount INTEGER NOT NULL DEFAULT 0,
+      finished_on TEXT NOT NULL DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'pending',
+      settled_by INTEGER, settled_at TEXT, note TEXT DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')));
+    CREATE INDEX IF NOT EXISTS ix_payouts_user ON payouts(user_id, status);
+    """)
 
 
 def _migrate_84(db):

@@ -1113,6 +1113,65 @@ def activate_due_groups(db):
     return n
 
 
+PAYOUT_LECTURES = 10
+PAYOUT_GROUP_HOURS = 2.0
+PAYOUT_PRIVATE_HOURS = 1.5
+
+
+def level_payouts(db, gid, finished_on=None):
+    """A finished level is the unit of pay: ten lectures, at the track's own length, at the rate in force that day.
+
+    The hours are the ones actually taught, so a lecture a substitute covered is his and not the group instructor's.
+    A line is written once per person per group, and it waits for the office until they settle it.
+    """
+    g = q("""SELECT g.*, l.number lnum FROM groups g JOIN levels l ON l.id=g.level_id WHERE g.id=?""",
+          (gid,), one=True, db=db)
+    if not g:
+        return []
+    finished_on = finished_on or today().isoformat()
+    track = "private" if (g["format"] or "group") == "private" else "group"
+    per = PAYOUT_PRIVATE_HOURS if track == "private" else PAYOUT_GROUP_HOURS
+    made = []
+    for r in q("""SELECT COALESCE(s.taught_by, g2.teacher_id) tid, COUNT(*) n FROM sessions s
+                  JOIN groups g2 ON g2.id=s.group_id
+                  WHERE s.group_id=? AND s.status='held' GROUP BY tid""", (gid,), db=db):
+        tid = r["tid"]
+        if not tid or not r["n"]:
+            continue
+        if q("SELECT 1 FROM payouts WHERE group_id=? AND user_id=?", (gid, tid), one=True, db=db):
+            continue
+        hours = round(int(r["n"]) * per, 2)
+        rate = 0
+        rows = q("""SELECT * FROM pay_rates WHERE user_id=? AND COALESCE(starts_on,'')<=?
+                    AND (COALESCE(ends_on,'')='' OR ends_on>=?) ORDER BY (level_number IS NULL), id DESC""",
+                 (tid, finished_on, finished_on), db=db)
+        for rr in rows:
+            if rr["level_number"] is not None and int(rr["level_number"]) == int(g["lnum"]):
+                rate = int(rr["amount"])
+                break
+        if not rate:
+            for rr in rows:
+                if rr["level_number"] is None:
+                    rate = int(rr["amount"])
+                    break
+        if not rate:
+            u = q("SELECT rate FROM users WHERE id=?", (tid,), one=True, db=db)
+            rate = int((u["rate"] if u else 0) or 0)
+        amount = int(round(hours * rate))
+        if amount <= 0:
+            continue
+        pid = ex("""INSERT INTO payouts(user_id,group_id,level_number,track,lectures,hours,rate,amount,finished_on)
+                    VALUES(?,?,?,?,?,?,?,?,?)""",
+                 (tid, gid, g["lnum"], track, int(r["n"]), hours, rate, amount, finished_on), db=db)
+        made.append(pid)
+        who = q("SELECT name FROM users WHERE id=?", (tid,), one=True, db=db)
+        for office in q("""SELECT id FROM users WHERE active=1 AND (role='owner' OR hr_seat=1)""", db=db):
+            send_message(db, office["id"], "payout", "A level is finished and its pay waits for you",
+                         args=((who["name"] if who else ""), g["lnum"], hours, amount), link="/hr/payouts",
+                         dedupe="payout-%s" % pid)
+    return made
+
+
 def complete_group(db, gid):
     """Finish a level: students move to the next level, an unpaid next-level enrollment and a renewal follow-up are created."""
     g = q("SELECT * FROM groups WHERE id=?", (gid,), one=True, db=db)
@@ -1126,6 +1185,7 @@ def complete_group(db, gid):
             open_followup(db, e["student_id"], "renewal", "Finished level %d. Next: level %d." % (lvl["number"], nxt["number"]))
     ex("UPDATE sessions SET status='held' WHERE group_id=? AND status='scheduled' AND date<=?", (gid, today().isoformat()), db=db)
     ex("UPDATE groups SET status='completed' WHERE id=?", (gid,), db=db)
+    level_payouts(db, gid)
 
 
 # ---------- attendance ----------

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Level payouts') }}</h1>
+<div class="muted">{{ _('A level is ten lectures: twenty hours on the group track, fifteen on the private one. The hours are the ones actually taught, priced at the rate in force the day the level finished.') }}</div></div>
+<span class="badge">{{ _('Waiting') }}: {{ money(total) }}</span></div>
+<div class="card"><h3>{{ _('Waiting for the office') }}</h3>
+{% if pending %}<div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Group') }}</th><th>{{ _('Level') }}</th><th>{{ _('Lectures') }}</th><th>{{ _('Hours') }}</th><th>{{ _('The rate') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Finished on') }}</th><th></th></tr></thead><tbody>
+{% for p in pending %}<tr><td><a href="{{ url_for('hr_person', uid=p.user_id) }}">{{ p.name }}</a></td><td>{{ p.gname or '—' }}</td><td class="en">{{ p.level_number }}</td><td class="en">{{ p.lectures }}</td><td class="en">{{ p.hours }}</td><td class="en">{{ money(p.rate) }}</td><td><b class="en">{{ money(p.amount) }}</b></td><td class="en">{{ p.finished_on|d }}</td>
+<td>{% if can_hr %}<form method="post" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="action" value="settle"><input type="hidden" name="pid" value="{{ p.id }}"><input name="note" placeholder="{{ _('A note') }}" style="width:110px"><button class="btn small primary">{{ _('Settle') }}</button></form>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="muted">{{ _('Nothing waiting. A line appears here the moment a level finishes.') }}</p>{% endif %}</div>
+<div class="card"><h3>{{ _('Settled') }}</h3>
+{% if settled %}<div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Group') }}</th><th>{{ _('Hours') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Finished on') }}</th><th>{{ _('Settled') }}</th><th></th></tr></thead><tbody>
+{% for p in settled %}<tr><td>{{ p.name }}</td><td>{{ p.gname or '—' }}</td><td class="en">{{ p.hours }}</td><td class="en">{{ money(p.amount) }}</td><td class="en">{{ p.finished_on|d }}</td><td class="en">{{ p.settled_at|dt }}</td>
+<td>{% if can_hr %}<form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="undo"><input type="hidden" name="pid" value="{{ p.id }}"><button class="btn small">{{ _('Back to pending') }}</button></form>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="muted">{{ _('Nothing settled yet.') }}</p>{% endif %}</div>
+{% endblock %}

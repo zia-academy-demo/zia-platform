@@ -58,6 +58,9 @@
 {% if me.role == 'owner' %}<form method="post" class="row gap" style="margin-top:10px">{{ m.csrf_in() }}<input type="hidden" name="action" value="seat">
 <label class="chk"><input type="checkbox" name="hr_seat" value="1" {{ 'checked' if u.hr_seat }}> {{ _('He is the HR seat: he writes the files, the rates and the accounts') }}</label>
 <button class="btn small">{{ _('Save') }}</button></form>{% endif %}</div>
+{% if payouts %}<div class="card"><h3>{{ _('Level payouts') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Group') }}</th><th>{{ _('Level') }}</th><th>{{ _('Hours') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Finished on') }}</th><th>{{ _('Status') }}</th></tr></thead><tbody>
+{% for p in payouts %}<tr><td>{{ p.gname or '—' }}</td><td class="en">{{ p.level_number }}</td><td class="en">{{ p.hours }}</td><td class="en">{{ money(p.amount) }}</td><td class="en">{{ p.finished_on|d }}</td><td>{{ _('Settled') if p.status=='settled' else _('Waiting') }}</td></tr>{% endfor %}
+</tbody></table></div></div>{% endif %}
 <div class="card"><h3>{{ _('The contract') }}</h3>
 {% if contract %}<div class="li">{{ _('Kind') }}: <b>{{ _(contract.kind|capitalize) }}</b>{% if contract.job %} · {{ _('Job') }}: {{ _(contract.job|capitalize) }}{% endif %}</div>
 <div class="li">{{ _('From') }} {{ contract.starts_on|d }}{% if contract.ends_on %} {{ _('to') }} {{ contract.ends_on|d }}{% if contract_left is not none and contract_left >= 0 %} <span class="badge">{{ _('%s days left')|format(contract_left) }}</span>{% elif contract_left is not none %} <span class="badge" style="background:#8a1c14">{{ _('ended') }}</span>{% endif %}{% else %} · {{ _('No end date') }}{% endif %}</div>

@@ -598,6 +598,9 @@ def register_hr(app, ns):
         return render_template("hr/person.html", u=u, st=st, pay=pay(u, st, cur), month=month, groups=groups,
                                rates=rates_of(db, uid), rate=cur, pay_methods=PAY_METHODS, can_hr=can_hr(),
                                levels=q("SELECT number FROM levels ORDER BY number", db=db), today=today_str(),
+                               payouts=q("""SELECT p.*, g.name gname FROM payouts p LEFT JOIN groups g ON g.id=p.group_id
+                                            WHERE p.user_id=? ORDER BY p.finished_on DESC, p.id DESC LIMIT 20""",
+                                         (uid,), db=db),
                                posted=posted, pay_types=PAY_TYPES, jobs=JOBS,
                                contract=contract, contract_left=days_left(contract["ends_on"]) if contract else None,
                                contracts=contract_history(db, uid), kinds=CONTRACT_KINDS,
@@ -1074,6 +1077,41 @@ def register_hr(app, ns):
         rows = adjustments_of(db, uid, month)
         return render_template("hr/payslip.html", u=u, month=month, st=st, pay=pay_, adj=adj, net=net,
                                rows=rows, posted=posted, approval=approval, ack=ack, mine=(g.user["id"] == uid))
+
+    @app.route("/hr/payouts", methods=["GET", "POST"])
+    @need()
+    @guard
+    def hr_payouts():
+        """The finished levels: what each one came to, who taught it, and whether the office has settled it."""
+        if not (can_hr() or g.user["role"] in ("management", "supervisor")):
+            abort(403)
+        db = get_db()
+        if request.method == "POST":
+            if not can_hr():
+                abort(403)
+            pid = to_int(request.form.get("pid"))
+            act = request.form.get("action")
+            if act == "settle":
+                ex("""UPDATE payouts SET status='settled', settled_by=?, settled_at=datetime('now'), note=?
+                      WHERE id=? AND status='pending'""",
+                   (g.user["id"], clean(request.form.get("note"), 200), pid), db=db)
+                audit(g.user["id"], "payout_settled", str(pid), db=db)
+                flash_(tr(g.lang, "Settled."))
+            elif act == "undo":
+                ex("""UPDATE payouts SET status='pending', settled_by=NULL, settled_at=NULL
+                      WHERE id=?""", (pid,), db=db)
+                audit(g.user["id"], "payout_reopened", str(pid), db=db)
+                flash_(tr(g.lang, "Back to pending."))
+            commit()
+            return redirect(url_for("hr_payouts"))
+        pending = q("""SELECT p.*, u.name, g.name gname FROM payouts p JOIN users u ON u.id=p.user_id
+                       LEFT JOIN groups g ON g.id=p.group_id WHERE p.status='pending'
+                       ORDER BY p.finished_on DESC, p.id DESC""", db=db)
+        settled = q("""SELECT p.*, u.name, g.name gname FROM payouts p JOIN users u ON u.id=p.user_id
+                       LEFT JOIN groups g ON g.id=p.group_id WHERE p.status='settled'
+                       ORDER BY p.settled_at DESC LIMIT 100""", db=db)
+        return render_template("hr/payouts.html", pending=pending, settled=settled,
+                               total=sum(p["amount"] for p in pending), can_hr=can_hr())
 
     @app.route("/hr/payroll", methods=["GET", "POST"])
     @need()
