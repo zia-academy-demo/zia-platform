@@ -659,6 +659,12 @@ def register_supervisor(app, ns):
     def supervisor_compare():
         db = get_db()
         rows = instructor_overview(db)
+        # what the students said about each of them, from the feedback they send at lectures 1, 4 and 10
+        sat = {r["tid"]: round((r["s"] or 0) * 10) for r in q("""SELECT r2.teacher_id tid, AVG(a.score) s
+                                                                 FROM fb_answers a JOIN fb_responses r2 ON r2.id=a.response_id
+                                                                 GROUP BY r2.teacher_id""", db=db)}
+        for r in rows:
+            r["sat"] = sat.get(r["id"])
         rows.sort(key=lambda r: (-(r["att_pct"] or 0), -(r["quiz_pct"] or 0), r["name"]))
         return render_template("supervisor/compare.html", rows=rows)
 

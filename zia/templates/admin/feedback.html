@@ -4,10 +4,10 @@
 <form method="get" class="row gap"><label>{{ _('Month') }}<input type="month" name="month" value="{{ month }}" onchange="this.form.submit()"></label></form></div>
 <div class="stats">{% for key, ar, en in sections %}<div class="stat"><span>{{ label(key, g.lang) }}</span><b class="en">{{ overall.sections.get(key, 0) }}%</b></div>{% endfor %}
 <div class="stat"><span>{{ _('Overall') }}</span><b class="en">{{ overall.overall }}%</b><small>{{ overall.responses }} {{ _('responses') }}</small></div></div>
-<div class="card"><h3>{{ _('By instructor') }}</h3><div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Instructor') }}</th><th>{{ _('Responses') }}</th><th>{{ _('Satisfaction') }}</th></tr></thead><tbody>
+<div class="card"><h3>{{ _('By instructor') }}</h3><div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Instructor') }}</th><th style="min-width:110px">{{ _('Responses') }}</th><th style="min-width:110px">{{ _('Satisfaction') }}</th></tr></thead><tbody>
 {% for r in by_teacher %}<tr><td>{{ r.name or '—' }}</td><td class="en">{{ r.n }}</td><td><b class="en">{{ (r.s*10)|round|int }}%</b></td></tr>{% else %}<tr><td colspan="3" class="muted">{{ _('No feedback yet.') }}</td></tr>{% endfor %}
 </tbody></table></div></div>
-<div class="card"><h3>{{ _('By group') }}</h3><div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Group') }}</th><th>{{ _('Responses') }}</th><th>{{ _('Satisfaction') }}</th></tr></thead><tbody>
+<div class="card"><h3>{{ _('By group') }}</h3><div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Group') }}</th><th style="min-width:110px">{{ _('Responses') }}</th><th style="min-width:110px">{{ _('Satisfaction') }}</th></tr></thead><tbody>
 {% for r in by_group %}<tr><td>{{ r.name or '—' }}</td><td class="en">{{ r.n }}</td><td><b class="en">{{ (r.s*10)|round|int }}%</b></td></tr>{% else %}<tr><td colspan="3" class="muted">{{ _('No feedback yet.') }}</td></tr>{% endfor %}
 </tbody></table></div></div>
 <div class="card"><h3>{{ _('Renewal by group') }}</h3>

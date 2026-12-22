@@ -2458,7 +2458,7 @@ def register(app):
                                levels=active_levels(), statuses=C.STATUSES, year=year, years=years)
 
     @app.route("/admin/students/new", methods=["POST"])
-    @need("admin")
+    @need("admin", "owner")
     def admin_student_new():
         f = request.form
         name, email, phone = clean(f.get("name"), 80), clean(f.get("email")).lower(), S.norm_phone(f.get("phone"))

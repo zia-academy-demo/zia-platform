@@ -1194,6 +1194,12 @@ def register_hr(app, ns):
         db = get_db()
         month = month_arg()
         rows = staff_rows(db, month)
+        # what the students said about each of them: the same feedback the aggregate screen reads
+        sat = {r["tid"]: round((r["s"] or 0) * 10) for r in q("""SELECT r2.teacher_id tid, AVG(a.score) s
+                                                                 FROM fb_answers a JOIN fb_responses r2 ON r2.id=a.response_id
+                                                                 GROUP BY r2.teacher_id""", db=db)}
+        for r in rows:
+            r["sat"] = sat.get(r["id"])
         teachers = sorted([r for r in rows if r["role"] == "teacher"], key=lambda r: -r["st"]["total"])
         admins = sorted([r for r in rows if r["role"] in ("admin", "management")], key=lambda r: -r["st"]["total"])
         return render_template("hr/leaderboard.html", month=month, teachers=teachers, admins=admins)

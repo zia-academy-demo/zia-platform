@@ -1,12 +1,13 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><h1>{{ _('Compare instructors') }}</h1><a class="btn" href="{{ url_for('supervisor_home') }}">{{ _('Back') }}</a></div>
-<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Instructor') }}</th><th>{{ _('Groups') }}</th><th>{{ _('Lectures') }}</th><th>{{ _('Entered') }}</th><th>{{ _('Late') }}</th><th>{{ _('Missed sessions') }}</th><th>{{ _('Attendance') }}</th><th>{{ _('Quiz average') }}</th><th>{{ _('Exam average') }}</th><th>{{ _('Material') }}</th><th>{{ _('Student rating') }}</th></tr></thead><tbody>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Instructor') }}</th><th>{{ _('Groups') }}</th><th>{{ _('Lectures') }}</th><th>{{ _('Entered') }}</th><th>{{ _('Late') }}</th><th>{{ _('Missed sessions') }}</th><th>{{ _('Attendance') }}</th><th>{{ _('Quiz average') }}</th><th>{{ _('Exam average') }}</th><th>{{ _('Material') }}</th><th>{{ _('Student rating') }}</th><th style="min-width:110px">{{ _('Satisfaction') }}</th></tr></thead><tbody>
 {% for r in rows %}<tr><td><a href="{{ url_for('supervisor_instructor', tid=r.id) }}">{{ r.name }}</a></td>
 <td>{{ r.groups }}</td><td>{{ r.sessions }}</td><td>{{ r.entered }}</td><td>{{ r.late }}</td><td>{{ r.missed }}</td>
 <td><div class="bar"><i style="width: {{ r.att_pct or 0 }}%"></i></div><small>{{ (r.att_pct|string ~ '%') if r.att_pct is not none else '—' }}</small></td>
 <td><div class="bar"><i style="width: {{ r.quiz_pct or 0 }}%"></i></div><small>{{ (r.quiz_pct|string ~ '%') if r.quiz_pct is not none else '—' }}</small></td>
 <td>{{ (r.exam_pct|string ~ '%') if r.exam_pct is not none else '—' }}</td>
 <td>{{ r.mat_up }}/{{ r.mat_due }}</td>
-<td>{{ r.rating if r.rating is not none else '—' }} <small class="muted">({{ r.rating_n }})</small></td></tr>
+<td>{{ r.rating if r.rating is not none else '—' }} <small class="muted">({{ r.rating_n }})</small></td>
+<td class="en">{% if r.sat is not none %}<b>{{ r.sat }}%</b>{% else %}—{% endif %}</td></tr>
 {% else %}<tr><td colspan="11" class="muted">{{ _('No instructors yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
 {% endblock %}
