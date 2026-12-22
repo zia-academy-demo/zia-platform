@@ -8,10 +8,12 @@ from flask import abort, g, redirect, render_template, request, url_for
 from .db import audit, ex, q
 
 LECTURES = (1, 4, 10)
-SECTIONS = (("admin", "الإدارة", "Management"), ("teacher", "المدرس", "The teacher"),
-            ("material", "الماتريال", "Materials"), ("academic", "الأكاديمي", "Academic"))
-OPEN_Q = "تحب تقولنا حاجة تانية؟"
-OPEN_Q_EN = "Anything else you want to tell us?"
+SECTIONS = (("admin", "الإدارة", "Management"), ("teacher", "المدربون", "Instructors"),
+            ("academic", "التجربة الأكاديمية", "Academic Experience"),
+            ("material", "المواد التعليمية", "Learning Materials"),
+            ("nps", "تقييمك العام وترشيح الأكاديمية", "Overall and recommendation"))
+OPEN_Q = "هل لديك أي اقتراحات أو ملاحظات تساعدنا على تحسين تجربتك في ZIA Academy؟"
+OPEN_Q_EN = "Do you have any suggestions or notes that would help us improve your experience at ZIA Academy?"
 
 
 def section_label(key, lang="ar"):
@@ -73,8 +75,9 @@ def section_percent(db, rows=None, where="", args=()):
 
 def summary(db, where="", args=()):
     got = section_percent(db, where=where, args=args)
-    total = q("""SELECT COUNT(*) c, AVG(a.score) a FROM fb_answers a %s""" % where, args, one=True, db=db)
-    return dict(sections=got, responses=total["c"] // 12 if total["c"] else 0,
+    total = q("""SELECT COUNT(*) c, AVG(a.score) a, COUNT(DISTINCT a.response_id) r FROM fb_answers a %s""" % where,
+              args, one=True, db=db)
+    return dict(sections=got, responses=total["r"] or 0,
                 overall=round((total["a"] or 0) * 10) if total["a"] else 0)
 
 

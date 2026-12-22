@@ -18,7 +18,7 @@
 </div></div>
 {% endfor %}
 {% endfor %}
-<div style="margin-top:16px"><b>{{ open_q }}</b>
+<div style="margin-top:16px"><b>{{ open_q }}</b> <span class="muted small">({{ _('optional') }})</span>
 <input name="open_text" maxlength="1000" style="margin-top:6px" placeholder="{{ _('Write here') }}"></div>
 <div class="row gap" style="margin-top:14px"><span class="muted small">{{ _('This form stays until you send it.') }}</span><span class="grow"></span><button class="btn primary">{{ _('Send') }}</button></div>
 </form>

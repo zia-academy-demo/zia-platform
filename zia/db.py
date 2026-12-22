@@ -5,7 +5,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 87
+SCHEMA_VERSION = 88
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -370,6 +370,8 @@ def init_schema(db):
         _migrate_79(db)
     if ver < 80:
         _migrate_80(db)
+    if ver < 88:
+        _migrate_88(db)
     if ver < 87:
         _migrate_87(db)
     if ver < 86:
@@ -1209,6 +1211,45 @@ def _migrate_51(db):
     db.commit()
 
 
+QUESTIONS_88 = [
+    ('admin', 1, 'ما مدى سهولة التواصل مع فريق الإدارة؟'),
+    ('admin', 2, 'ما مدى سرعة استجابة الإدارة لاستفساراتك وطلباتك؟'),
+    ('admin', 3, 'ما مدى احترافية واحترام فريق الإدارة في التعامل معك؟'),
+    ('admin', 4, 'ما مدى وضوح المعلومات المقدمة لك بخصوص الكورسات والمواعيد والتفاصيل؟'),
+    ('admin', 5, 'ما مدى اهتمام الإدارة بحل المشكلات والشكاوى التي تواجهك؟'),
+    ('teacher', 6, 'ما مدى تمكن المدرب من المادة العلمية وشرحها بشكل واضح؟'),
+    ('teacher', 7, 'ما مدى قدرة المدرب على توصيل المعلومة وتبسيطها؟'),
+    ('teacher', 8, 'ما مدى تفاعل المدرب مع الطلاب وتشجيعهم على المشاركة؟'),
+    ('teacher', 9, 'ما مدى التزام المدرب بمواعيد المحاضرات وإدارة وقت المحاضرة؟'),
+    ('teacher', 10, 'ما مدى اهتمام المدرب بمتابعة مستواك والإجابة عن أسئلتك؟'),
+    ('academic', 11, 'ما مدى مناسبة مستوى الكورس لمستواك الحالي؟'),
+    ('academic', 12, 'ما مدى تنظيم المحتوى الأكاديمي وتسلسل المستويات؟'),
+    ('academic', 13, 'ما مدى مناسبة عدد المحاضرات ومدة كل محاضرة لتحقيق الاستفادة؟'),
+    ('academic', 14, 'ما مدى استفادتك وتطور مستواك من بداية الكورس حتى الآن؟'),
+    ('academic', 15, 'ما مدى مناسبة نظام الاختبارات والتقييم لقياس مستواك وتقدمك؟'),
+    ('material', 16, 'ما مدى جودة المحتوى الموجود في المواد التعليمية؟'),
+    ('material', 17, 'ما مدى سهولة فهم وتنظيم المواد التعليمية؟'),
+    ('material', 18, 'ما مدى ارتباط المواد التعليمية بما يتم شرحه في المحاضرات؟'),
+    ('material', 19, 'ما مدى تنوع التدريبات والأنشطة الموجودة في المواد التعليمية؟'),
+    ('material', 20, 'ما مدى استفادتك من المواد التعليمية في المذاكرة والتطبيق وتحسين مستواك؟'),
+    ('nps', 21, 'ما مدى احتمالية أن ترشّح ZIA Academy لأصدقائك أو معارفك؟'),
+]
+
+
+def _migrate_88(db):
+    """Schema 88: the owner's own form, word for word.
+
+    Twenty questions in four sections plus the one that asks whether he would recommend us, all from his document.
+    The twelve we drafted are switched off rather than deleted, so an answer given to them keeps its question.
+    """
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fb_questions'").fetchone():
+        return
+    db.execute("UPDATE fb_questions SET active=0")
+    if db.execute("SELECT COUNT(*) FROM fb_questions WHERE active=1").fetchone()[0] == 0:
+        db.executemany("INSERT INTO fb_questions(section,number,text,active) VALUES(?,?,?,1)",
+                       [(sec, n, txt) for sec, n, txt in QUESTIONS_88])
+
+
 def _migrate_87(db):
     """Schema 87: the contract and the house rules the student signs for.
 
@@ -1256,20 +1297,7 @@ def _migrate_86(db):
       response_id INTEGER NOT NULL REFERENCES fb_responses(id) ON DELETE CASCADE,
       question_id INTEGER NOT NULL, score INTEGER NOT NULL, why TEXT DEFAULT '');
     """)
-    seed = [
-        ("admin", 1, "الاستقبال والرد عليك كان سريع وجاوبك على كل استفساراتك؟"),
-        ("admin", 2, "لو واجهتك مشكلة، اتحلت بسرعة؟"),
-        ("admin", 3, "الميعاد والمكان مناسبين ليك؟"),
-        ("teacher", 4, "المدرس بيشرح بطريقة واضحة وسهلة؟"),
-        ("teacher", 5, "بيتعامل معاك بحماس وبيشجعك؟"),
-        ("teacher", 6, "بيجاوب على أسئلتك وبيتابع مستواك، ولو عندك أي استفسار بيقولهولك؟"),
-        ("material", 7, "الماتريال واضحة ومفيدة؟"),
-        ("material", 8, "التمارين بتساعدك تتحسن؟"),
-        ("material", 9, "المحتوى مناسب لمستواك؟"),
-        ("academic", 10, "مستوى المجموعة مناسب لمستواك؟"),
-        ("academic", 11, "الامتحانات وتحديد المستوى واضحين وعادلين؟"),
-        ("academic", 12, "حاسس إن مستواك في الإنجليزي اتحسن معانا؟"),
-    ]
+    seed = QUESTIONS_88
     if not db.execute("SELECT COUNT(*) FROM fb_questions").fetchone()[0]:
         for sec, n, txt in seed:
             db.execute("INSERT INTO fb_questions(section,number,text) VALUES(?,?,?)", (sec, n, txt))
