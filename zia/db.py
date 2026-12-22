@@ -5,7 +5,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 94
+SCHEMA_VERSION = 95
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -370,6 +370,8 @@ def init_schema(db):
         _migrate_79(db)
     if ver < 80:
         _migrate_80(db)
+    if ver < 95:
+        _migrate_95(db)
     if ver < 94:
         _migrate_94(db)
     if ver < 93:
@@ -1259,6 +1261,20 @@ def _seed_policies(db):
             row = db.execute("SELECT body FROM policy_texts WHERE kind=?", (kind,)).fetchone()
             if row is not None and not (row[0] or "").strip():
                 db.execute("UPDATE policy_texts SET body=?, updated_at=datetime('now') WHERE kind=?", (body, kind))
+
+
+def _migrate_95(db):
+    """Schema 95: the white-heart emoji the owner sent prints as an empty box on Windows, so it comes out of the rules.
+
+    One character, at the end of the first line. The words around it are untouched.
+    """
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='policy_docs'").fetchone():
+        return
+    for r in db.execute("SELECT id, body FROM policy_docs").fetchall():
+        body = r[1] or ""
+        if "\U0001F90D" in body:
+            db.execute("""UPDATE policy_docs SET body=?, version=version+1, updated_at=datetime('now') WHERE id=?""",
+                       (body.replace(" \U0001F90D", "").replace("\U0001F90D", ""), r[0]))
 
 
 def _migrate_94(db):

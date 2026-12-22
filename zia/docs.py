@@ -25,6 +25,7 @@ def clean_paper(text):
     t = re.sub(r"<[^>]*>", "", t)          # a tag that was escaped once and is now bare
     t = html.unescape(t)
     t = re.sub(r"[ \t]+\n", "\n", t)
+    t = re.sub(r"[\u200b-\u200f\ufeff]", "", t)   # zero-width marks and a byte-order mark are not text either
     t = t.replace("\xa0", " ")
     t = re.sub(r"\n{3,}", "\n\n", t)
     return t.strip()
