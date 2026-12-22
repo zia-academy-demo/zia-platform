@@ -24,7 +24,11 @@
 <form method="post" action="{{ url_for('admin_student_new') }}" class="stack">{{ m.csrf_in() }}
 <label>{{ _('Full name') }}<input name="name" required maxlength="80"></label>
 <div class="grid2"><label>{{ _('Email') }}<input name="email" type="email"></label><label>{{ _('Phone') }}<input name="phone" inputmode="tel" maxlength="20"></label></div>
-<label>{{ _('Starting level') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}">{{ lvl(l) }}</option>{% endfor %}</select></label>
+<div class="grid2"><label>{{ _('Starting level') }}<select name="level_id">{% for l in levels %}<option value="{{ l.id }}">{{ lvl(l) }}</option>{% endfor %}</select></label>
+<label>{{ _('Course type') }}<select name="course_type">{% for k in C.CT_KEYS %}<option value="{{ k }}">{{ ct_name(k) }}</option>{% endfor %}</select></label></div>
+<div class="grid2"><label>{{ _('Online') }} / {{ _('Offline') }}<select name="mode"><option value="online">{{ _('Online') }}</option><option value="offline">{{ _('Offline') }}</option></select></label>
+<label>{{ _('Group') }} / {{ _('One to one') }}<select name="format"><option value="group">{{ _('Group') }}</option><option value="private">{{ _('One to one') }}</option></select></label></div>
+<label>{{ _('The day the contract and the rules go out') }}<input type="date" name="docs_send_on" data-dt-show="d"></label>
 <p class="muted small">{{ _('A temporary password is created and shown once. The student must change it at first sign-in.') }}</p>
 <button class="btn primary">{{ _('Create student') }}</button></form>{% endcall %}
 {% endblock %}

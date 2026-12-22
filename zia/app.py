@@ -2475,6 +2475,9 @@ def register(app):
                  (name, email or None, phone, "student", generate_password_hash(pw)))
         ex("INSERT INTO students(user_id,level_id,course_type,mode,format,stage) VALUES(?,?,?,?,?,'interviewed')",
            (uid, lvl_id, ct, mode, "private" if f.get("format") == "private" else "group"))
+        send_on = clean(f.get("docs_send_on"), 10)
+        if send_on:
+            ex("UPDATE users SET docs_send_on=? WHERE id=?", (send_on, uid))
         audit(g.user["id"], "student_created", str(uid))
         commit()
         flash("%s %s / %s" % (tr(g.lang, "Student created. Temporary password (shown once):"), email or phone, pw), "ok")

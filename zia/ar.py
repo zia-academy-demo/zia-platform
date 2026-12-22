@@ -1,6 +1,8 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
+The day the contract and the rules go out ||| اليوم اللي العقد والقواعد يطلعوا فيه
+One to one ||| فردي
 The contract and the house rules ||| العقد وقواعد المكان
 The words here are what the student gets after he pays and registers. Changing them makes a new version; the old agreements keep the version they were made on. ||| الكلام اللي هنا هو اللي الطالب بياخده بعد ما يدفع ويسجل. لو غيّرته بيتعمل نسخة جديدة، والموافقات القديمة بتفضل على نسختها.
 The title ||| العنوان
