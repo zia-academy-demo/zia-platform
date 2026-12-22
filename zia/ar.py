@@ -1,6 +1,7 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
+Responses ||| رد
 Student feedback ||| فيدباك الطلبة
 Lecture %s feedback ||| فيدباك المحاضرة %s
 Two minutes. Every question from 1 to 10, and any score under 5 asks you why. ||| دقيقتين. كل سؤال من ١ لـ١٠، وأي درجة أقل من ٥ بنسألك ليه.
