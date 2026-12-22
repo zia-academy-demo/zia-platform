@@ -19,6 +19,12 @@
 {% else %}<p class="muted">{{ _('No students in this group yet.') }}</p>{% endfor %}
 {% if members %}<button class="btn primary">{{ _('Save attendance') }}</button><p class="muted small">{{ _('If a student is marked absent, the admin and the student are notified right away.') }}</p>{% endif %}</form>{% endif %}
 {% if cur and cur.status=='scheduled' and g_.status in ('forming','active') and can_hold %}
+{% if can_hold %}<div class="li" style="margin-top:12px"><b>{{ _('Who taught it') }}</b>{% if cur.covered_for %} <span class="badge">{{ _('A substitute') }}</span>{% endif %}
+<form method="post" action="{{ url_for('session_teacher', sid=cur.id) }}" class="row gap wrap" style="margin-top:6px">{{ m.csrf_in() }}
+<select name="taught_by"><option value="">{{ _('Nobody yet') }}</option>{% for t in (teachers if teachers is defined else []) %}<option value="{{ t.id }}" {{ 'selected' if cur.taught_by==t.id }}>{{ t.name }}</option>{% endfor %}</select>
+<select name="covered_for"><option value="">{{ _('Covered nobody') }}</option>{% for t in (teachers if teachers is defined else []) %}<option value="{{ t.id }}" {{ 'selected' if cur.covered_for==t.id }}>{{ _('Covering for') }} {{ t.name }}</option>{% endfor %}</select>
+<button class="btn small">{{ _('Save') }}</button></form>
+<p class="muted small" style="margin:4px 0 0">{{ _('The hours of this lecture go to the man written here, and the group instructor is not paid for them. The next lecture goes back to him on its own.') }}</p></div>{% endif %}
 <h4 style="margin-top:18px">{{ _('Hold, defer or compensate this session') }}</h4>
 {% if cur.on_hold %}<div class="flash warn">{{ _('This session is on hold: it is out of the students and the instructor schedule until you defer it or compensate it.') }}</div>{% endif %}
 {% if cur.shift_note == 'compensated' and cur.moved_from %}

@@ -1,6 +1,10 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
+A substitute ||| بدل
+Covered nobody ||| مفيش حد اتغطى مكانه
+Covering for ||| بدلًا من
+The hours of this lecture go to the man written here, and the group instructor is not paid for them. The next lecture goes back to him on its own. ||| ساعات المحاضرة دي بتروح للشخص المكتوب هنا، ومدرس المجموعة مش بيتحسب له عنها حاجة. والمحاضرة اللي بعدها بترجع له لوحده.
 Penalties ||| الجزاءات
 Bonuses ||| المكافآت
 Add an employee ||| ضيف موظف

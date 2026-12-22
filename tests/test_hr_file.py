@@ -113,3 +113,29 @@ def test_accounts_are_written_by_the_owner_and_the_hr_seat_only(env):
     assert r.status_code == 302
     assert q("SELECT hr_seat FROM users WHERE id=?", (info["teacher"],), one=True, db=db)["hr_seat"] == 1
     db.close()
+
+
+def test_a_substitute_takes_the_hours_of_one_lecture(env):
+    app, info = env
+    db = connect(app.config["DATABASE"])
+    from werkzeug.security import generate_password_hash
+    from zia.db import ex
+    sub = ex("INSERT INTO users(name,email,phone,role,password_hash) VALUES('Sub','sub@test.local','01000000099','teacher',?)",
+             (generate_password_hash("Passw0rd123"),), db=db)
+    sid = q("SELECT id FROM sessions WHERE group_id=? ORDER BY number LIMIT 1", (info["group"],), one=True, db=db)["id"]
+    ex("UPDATE sessions SET status='held' WHERE id=?", (sid,), db=db)
+    db.commit()
+    c = owner(app)
+    r = c.post("/admin/sessions/%d/teacher" % sid, data={"_csrf": csrf(c), "taught_by": str(sub),
+                                                          "covered_for": str(info["teacher"])})
+    assert r.status_code == 302
+    row = q("SELECT taught_by, covered_for FROM sessions WHERE id=?", (sid,), one=True, db=db)
+    assert row["taught_by"] == sub and row["covered_for"] == info["teacher"]
+    from zia.hr import stats
+    month = q("SELECT substr(date,1,7) m FROM sessions WHERE id=?", (sid,), one=True, db=db)["m"]
+    assert stats(db, sub, month)["sessions"] >= 1
+    # the lecture is no longer counted for the group's own instructor
+    his = q("SELECT COUNT(*) c FROM sessions s JOIN groups g ON g.id=s.group_id WHERE g.id=? AND s.status='held'",
+            (info["group"],), one=True, db=db)["c"]
+    assert stats(db, info["teacher"], month)["sessions"] <= his
+    db.close()

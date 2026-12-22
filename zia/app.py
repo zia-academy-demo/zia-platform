@@ -2161,6 +2161,25 @@ def register(app):
         return render_template("admin/sessions.html", rows=rows, teachers=teachers, a=since, b=until,
                                everything=everything, n_pending=n_pending)
 
+    @app.route("/admin/sessions/<int:sid>/teacher", methods=["POST"])
+    @need("admin", "ops", "owner", "supervisor")
+    def session_teacher(sid):
+        """Who taught this lecture. A substitute named here takes the hours and the group's own instructor is not paid
+        for them; the next lecture returns to him on its own, so nothing has to be undone afterwards."""
+        db = get_db()
+        s_ = q("SELECT * FROM sessions WHERE id=?", (sid,), one=True, db=db)
+        if not s_:
+            abort(404)
+        who = to_int(request.form.get("taught_by")) or None
+        if who and not q("SELECT 1 FROM users WHERE id=? AND role='teacher'", (who,), one=True, db=db):
+            abort(400)
+        cover = to_int(request.form.get("covered_for")) or None
+        ex("UPDATE sessions SET taught_by=?, covered_for=? WHERE id=?", (who, cover if who else None, sid), db=db)
+        audit(g.user["id"], "session_teacher", "%s:%s" % (sid, who or 0))
+        commit()
+        flash_(tr(g.lang, "Saved."))
+        return redirect(url_for("admin_group", gid=s_["group_id"], session=sid))
+
     @app.route("/admin/instructors")
     @app.route("/admin/instructors/<int:tid>")
     @need("admin", "ops")

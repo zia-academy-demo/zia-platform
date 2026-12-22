@@ -274,7 +274,7 @@ def _stats_of(sess, priv, materials, tasks, postponements, cancellations, entere
 def stats(db, uid, month):
     # his work starts the day he took the group over: the lectures before that were not his
     sess = q("""SELECT s.* FROM sessions s JOIN groups g ON g.id=s.group_id
-                WHERE s.taught_by=? AND substr(s.date,1,7)=?""" + TAUGHT_SESSION + """ ORDER BY s.date""",
+                WHERE COALESCE(s.taught_by, g.teacher_id)=? AND substr(s.date,1,7)=?""" + TAUGHT_SESSION + """ ORDER BY s.date""",
              (uid, month), db=db)
     priv = q("SELECT * FROM private_sessions WHERE teacher_id=? AND substr(date,1,7)=?", (uid, month), db=db)
     materials = q("SELECT COUNT(*) c FROM materials WHERE uploaded_by=? AND substr(created_at,1,7)=?", (uid, month), one=True, db=db)["c"]
@@ -301,8 +301,8 @@ def stats_map(db, uids, month):
     marks = ",".join("?" * len(uids))
     a = tuple(uids) + (month,)
     sess_by, priv_by = {}, {}
-    for r in q("""SELECT s.*, s.taught_by tid FROM sessions s JOIN groups g ON g.id=s.group_id
-                  WHERE s.taught_by IN (%s) AND substr(s.date,1,7)=?""" % marks + TAUGHT_SESSION
+    for r in q("""SELECT s.*, COALESCE(s.taught_by, g.teacher_id) tid FROM sessions s JOIN groups g ON g.id=s.group_id
+                  WHERE COALESCE(s.taught_by, g.teacher_id) IN (%s) AND substr(s.date,1,7)=?""" % marks + TAUGHT_SESSION
                 + """ ORDER BY s.date""", a, db=db):
         sess_by.setdefault(r["tid"], []).append(r)
     for r in q("SELECT * FROM private_sessions WHERE teacher_id IN (%s) AND substr(date,1,7)=?" % marks, a, db=db):
@@ -310,14 +310,14 @@ def stats_map(db, uids, month):
     def counts(sql):
         return {r["u"]: r["c"] for r in q(sql % marks, a, db=db)}
     materials = counts("SELECT uploaded_by u, COUNT(*) c FROM materials WHERE uploaded_by IN (%s) AND substr(created_at,1,7)=? GROUP BY uploaded_by")
-    tasks = counts("""SELECT s.taught_by u, COUNT(*) c FROM session_material sm JOIN sessions s ON s.id=sm.session_id
-                      JOIN groups g ON g.id=s.group_id WHERE s.taught_by IN (%s) AND sm.task_released=1
+    tasks = counts("""SELECT COALESCE(s.taught_by, g.teacher_id) u, COUNT(*) c FROM session_material sm JOIN sessions s ON s.id=sm.session_id
+                      JOIN groups g ON g.id=s.group_id WHERE COALESCE(s.taught_by, g.teacher_id) IN (%s) AND sm.task_released=1
                       AND substr(s.date,1,7)=?""" + TAUGHT_SESSION + """ GROUP BY s.taught_by""")
     postponements = counts("""SELECT g.teacher_id u, COUNT(*) c FROM session_cancellations c JOIN groups g ON g.id=c.group_id
                               WHERE g.teacher_id IN (%s) AND c.scope='group' AND c.undone=0
                               AND substr(c.from_date,1,7)=?""" + TAUGHT_CANCEL + """ GROUP BY g.teacher_id""")
-    cancellations = counts("""SELECT s.taught_by u, COUNT(*) c FROM sessions s JOIN groups g ON g.id=s.group_id
-                              WHERE s.taught_by IN (%s) AND s.status='cancelled' AND substr(s.date,1,7)=?"""
+    cancellations = counts("""SELECT COALESCE(s.taught_by, g.teacher_id) u, COUNT(*) c FROM sessions s JOIN groups g ON g.id=s.group_id
+                              WHERE COALESCE(s.taught_by, g.teacher_id) IN (%s) AND s.status='cancelled' AND substr(s.date,1,7)=?"""
                            + TAUGHT_SESSION + """ GROUP BY s.taught_by""")
     entered = counts("""SELECT a.marked_by u, COUNT(*) c FROM attendance a JOIN sessions s ON s.id=a.session_id
                         WHERE a.marked_by IN (%s) AND substr(s.date,1,7)=? GROUP BY a.marked_by""")
