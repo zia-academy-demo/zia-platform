@@ -11,6 +11,17 @@
 <div class="two-col">{% if money_ok %}<div class="card"><h3>{{ _('Pay') }}</h3>
 <div class="li">{{ _('Current rate') }}: {% if rate %}{% if rate.kind=='monthly' %}{{ _('Monthly') }} {{ money(rate.amount) }}{% else %}{{ money(rate.amount) }} / {{ _('hour') }}{% endif %}{% if rate.level_number %} · {{ _('Level') }} <span class="en">{{ rate.level_number }}</span>{% else %} · {{ _('All levels') }}{% endif %}{% if rate.starts_on %} <span class="muted small">· {{ _('From') }} {{ rate.starts_on|d }}</span>{% endif %}{% else %}<span class="muted">{{ _('Not set') }}</span>{% endif %}</div>
 <div class="li">{{ _('This month') }}: {% if pay.kind=='monthly' %}{{ money(pay.amount) }}{% else %}{{ pay.sessions }} {{ _('sessions') }} · {{ pay.hours }} {{ _('hours') }} · <b>{{ money(pay.amount) }}</b>{% endif %}</div>
+{% if can_hr %}<details style="margin-top:8px"><summary>{{ _('The pay setup') }}</summary>
+<form method="post" class="stack" style="margin-top:8px">{{ m.csrf_in() }}<input type="hidden" name="action" value="pay">
+<div class="grid2"><label>{{ _('Job') }}<select name="job"><option value=""></option>{% for j in jobs %}<option value="{{ j }}" {{ 'selected' if u.job==j }}>{{ _(j|capitalize) }}</option>{% endfor %}</select></label>
+<label>{{ _('Started on') }}<input type="date" name="start_date" value="{{ u.start_date or '' }}" data-dt-show="d"></label></div>
+<div class="grid2"><label>{{ _('Days a week') }}<input name="days_per_week" type="number" min="0" max="7" value="{{ u.days_per_week or 0 }}"></label>
+<label>{{ _('Hours a day') }}<input name="hours_per_day" type="number" min="0" max="24" step="0.5" value="{{ u.hours_per_day or 0 }}"></label></div>
+<div class="grid2"><label>{{ _('Teaches up to') }}<input name="upto" value="{{ u.upto or '' }}"></label>
+<label>{{ _('Date of birth') }}<input type="date" name="dob" value="{{ u.dob or '' }}" data-dt-show="d"></label></div>
+<label>{{ _('A note on the pay') }}<input name="pay_note" maxlength="200" value="{{ u.pay_note or '' }}"></label>
+<p class="muted small">{{ _('Part-time is the hourly rate over the days and hours written here; full-time carries a monthly salary. The hours come from the lectures he actually gave.') }}</p>
+<button class="btn primary">{{ _('Save') }}</button></form></details>{% endif %}
 {% if can_hr %}<details style="margin-top:8px"><summary>{{ _('Add a rate') }}</summary>
 <form method="post" class="stack" style="margin-top:8px">{{ m.csrf_in() }}<input type="hidden" name="action" value="rate">
 <div class="grid2"><label>{{ _('How they are paid') }}<select name="kind">{% for p in pay_types %}<option value="{{ p }}">{{ _('Hourly') if p=='hourly' else _('Monthly') }}</option>{% endfor %}</select></label>
@@ -37,6 +48,16 @@
 <div class="li">{{ _('In an emergency, call') }}: {{ u.emergency_name or '—' }} <span class="en">{{ u.emergency_phone or '' }}</span></div>
 <div class="li">{{ _('How the money reaches him') }}: {% if u.pay_method %}{{ pmnames.get(u.pay_method, u.pay_method) }} <span class="en">{{ u.pay_number or '' }}</span>{% else %}—{% endif %}</div>{% endif %}
 </div>{% endif %}
+<div class="card"><h3>{{ _('The account') }}</h3>
+<div class="li">{{ _('Status') }}: <b>{{ _('Active') if u.active else _('Suspended') }}</b> <span class="muted small en">{{ u.email }}</span>{% if u.deleted_at %} <span class="badge">{{ _('Deleted') }}</span>{% endif %}</div>
+{% if can_hr %}<div class="row gap wrap" style="margin-top:8px">
+<form method="post">{{ m.csrf_in() }}<input type="hidden" name="action" value="{{ 'account_off' if u.active else 'account_on' }}"><button class="btn small">{{ _('Suspend the account') if u.active else _('Activate the account') }}</button></form>
+<form method="post" data-confirm="{{ _('New temporary password for him?') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="account_reset"><button class="btn small">{{ _('Reset password') }}</button></form>
+{% if u.role != 'owner' and not u.deleted_at %}<form method="post" data-confirm="{{ _('Delete the account? His records stay in the reports.') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="account_delete"><button class="btn small danger">{{ _('Delete the account') }}</button></form>{% endif %}
+</div>{% endif %}
+{% if me.role == 'owner' %}<form method="post" class="row gap" style="margin-top:10px">{{ m.csrf_in() }}<input type="hidden" name="action" value="seat">
+<label class="chk"><input type="checkbox" name="hr_seat" value="1" {{ 'checked' if u.hr_seat }}> {{ _('He is the HR seat: he writes the files, the rates and the accounts') }}</label>
+<button class="btn small">{{ _('Save') }}</button></form>{% endif %}</div>
 <div class="card"><h3>{{ _('The contract') }}</h3>
 {% if contract %}<div class="li">{{ _('Kind') }}: <b>{{ _(contract.kind|capitalize) }}</b>{% if contract.job %} · {{ _('Job') }}: {{ _(contract.job|capitalize) }}{% endif %}</div>
 <div class="li">{{ _('From') }} {{ contract.starts_on|d }}{% if contract.ends_on %} {{ _('to') }} {{ contract.ends_on|d }}{% if contract_left is not none and contract_left >= 0 %} <span class="badge">{{ _('%s days left')|format(contract_left) }}</span>{% elif contract_left is not none %} <span class="badge" style="background:#8a1c14">{{ _('ended') }}</span>{% endif %}{% else %} · {{ _('No end date') }}{% endif %}</div>

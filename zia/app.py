@@ -4480,8 +4480,14 @@ def register(app):
     app.jinja_env.globals["role_name"] = lambda r: ROLE_LABELS.get(r or "", (r or "").replace("_", " ").title())
 
     @app.route("/admin/users", methods=["GET", "POST"])
-    @need("owner")
+    @need()
     def admin_users():
+        # the owner and the HR seat write the accounts; the supervisor reads them and nothing else
+        hr_ok = g.user["role"] == "owner" or int(g.user["hr_seat"] or 0) == 1
+        if not (hr_ok or g.user["role"] == "supervisor"):
+            abort(403)
+        if request.method == "POST" and not hr_ok:
+            abort(403)
         if request.method == "POST":
             f = request.form
             a = f.get("action")
@@ -4575,7 +4581,7 @@ def register(app):
                     commit()
                     flash_(tr(g.lang, "The account is back. It stays deactivated until you activate it."))
             return redirect(url_for("admin_users"))
-        return render_template("admin/users.html",
+        return render_template("admin/users.html", can_edit=hr_ok,
                                rows=q("""SELECT u.*, m.name mname FROM users u LEFT JOIN users m ON m.id=u.manager_id
                                          WHERE u.role!='student' AND COALESCE(u.deleted_at,'')=''
                                          ORDER BY (u.role='owner') DESC, u.role, u.name"""),
@@ -5448,6 +5454,6 @@ def register(app):
     _today.register_today(app, SimpleNamespace(need=need, get_db=get_db, flash_=flash_, tr=tr, clean=clean, to_int=to_int))
     _reset.register_reset(app, SimpleNamespace(need=need, get_db=get_db, flash_=flash_, tr=tr, clean=clean, to_int=to_int))
     _hr.register_hr(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr,
-                                        save_upload=save_upload))
+                                        save_upload=save_upload, new_password=new_password))
     from . import team as _team
     _team.register_team(app, SimpleNamespace(need=need, commit=commit, flash_=flash_, to_int=to_int, clean=clean, tr=tr))

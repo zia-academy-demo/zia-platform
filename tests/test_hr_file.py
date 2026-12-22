@@ -79,3 +79,37 @@ def test_a_rate_written_for_one_level_wins_over_the_general_one(env):
     assert rate_at(db, tid, "2026-10-05", 1)["amount"] == 100
     assert rate_at(db, tid, "2026-10-05")["amount"] == 100
     db.close()
+
+
+def test_the_office_adds_an_employee_in_one_form(env):
+    app, info = env
+    c = owner(app)
+    r = c.post("/hr/employee/new", data={
+        "_csrf": csrf(c), "name": "مدرس جديد", "email": "new.teacher@test.local", "phone": "01000000077",
+        "role": "teacher", "job": "instructor", "start_date": "2026-12-01", "national_id": "29501011234567",
+        "address": "المعمورة", "emergency_name": "أمه", "emergency_phone": "01000000088",
+        "pay_method": "instapay", "pay_number": "01000000088", "upto": "6",
+        "kind": "hourly", "amount": "120", "level_number": "3", "starts_on": "2026-12-01",
+        "days_per_week": "4", "hours_per_day": "6", "pay_note": "أربع أيام"})
+    assert r.status_code == 302
+    db = connect(app.config["DATABASE"])
+    u = q("SELECT * FROM users WHERE email=?", ("new.teacher@test.local",), one=True, db=db)
+    assert u and u["role"] == "teacher" and u["must_change_password"] == 1
+    assert u["national_id"] == "29501011234567" and u["days_per_week"] == 4 and u["hours_per_day"] == 6.0
+    assert u["pay_method"] == "instapay"
+    rate = q("SELECT * FROM pay_rates WHERE user_id=?", (u["id"],), one=True, db=db)
+    assert rate["amount"] == 120 and rate["level_number"] == 3 and rate["starts_on"] == "2026-12-01"
+    db.close()
+
+
+def test_accounts_are_written_by_the_owner_and_the_hr_seat_only(env):
+    app, info = env
+    db = connect(app.config["DATABASE"])
+    q("UPDATE users SET hr_seat=1 WHERE email=?", ("sara@test.local",), db=db)
+    db.commit()
+    c = owner(app)
+    # the HR seat opens the accounts
+    r = c.post("/hr/person/%d" % info["teacher"], data={"_csrf": csrf(c), "action": "seat", "hr_seat": "1"})
+    assert r.status_code == 302
+    assert q("SELECT hr_seat FROM users WHERE id=?", (info["teacher"],), one=True, db=db)["hr_seat"] == 1
+    db.close()

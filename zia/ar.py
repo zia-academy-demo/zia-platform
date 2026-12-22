@@ -1,6 +1,27 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
+Penalties ||| الجزاءات
+Bonuses ||| المكافآت
+Add an employee ||| ضيف موظف
+Suspended ||| موقوف
+The pay ||| المرتب
+His papers ||| أوراقه
+Add him ||| ضيفه
+The pay setup ||| إعداد المرتب
+Days a week ||| أيام في الأسبوع
+Hours a day ||| ساعات في اليوم
+A note on the pay ||| ملاحظة على المرتب
+The rate he started on ||| السعر اللي بدأ بيه
+Suspend the account ||| أوقف الحساب
+Activate the account ||| شغّل الحساب
+New temporary password for him? ||| باسورد مؤقت جديد ليه؟
+Delete the account? His records stay in the reports. ||| تمسح الحساب؟ سجلاته هتفضل في التقارير.
+He is the HR seat: he writes the files, the rates and the accounts ||| هو مقعد الاتش ار: بيكتب الملفات والأسعار والحسابات
+Part-time is the hourly rate over the days and hours written here; full-time carries a monthly salary. The hours come from the lectures he actually gave. ||| البارت تايم سعر الساعة على الأيام والساعات المكتوبة هنا، والفول تايم مرتب شهري. الساعات بتيجي من المحاضرات اللي عملها فعلًا.
+A rate written for one level wins over the one written for all levels. A raise takes its own date and the months before it stay as they were. ||| السعر المكتوب لمستوى معين بيغلب سعر كل المستويات. والزيادة بتاخد تاريخها والشهور اللي قبلها بتفضل زي ما هي.
+The person is added. Temporary password (shown once): ||| الموظف اتضاف. باسورد مؤقت (بيظهر مرة واحدة):
+One form: the account he signs in with, his papers, and the way he is paid. He gets a temporary password once, and changes it on first sign-in. ||| فورم واحد: الحساب اللي بيدخل بيه، وبياناته، وإزاي بياخد فلوسه. بياخد باسورد مؤقت مرة واحدة وبيغيّره أول دخول.
 The employee's file ||| بيانات الموظف
 National ID ||| الرقم القومي
 Address ||| العنوان

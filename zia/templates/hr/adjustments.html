@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% block body %}
-<div class="page-h"><div><h1>{{ _('Penalties and bonuses') }}</h1>
+<div class="page-h"><div><h1>{% if kind_filter %}{{ _('Penalties') if kind_filter=='penalty' else _('Bonuses') }}{% else %}{{ _('Penalties and bonuses') }}{% endif %}</h1>
 <div class="muted small">{{ _('Proposed by the office or the supervisor, decided by the owner alone. An approved one is a record: it posts nothing to expenses, and the payroll is where it becomes money.') }}</div></div>
-<a class="btn" href="{{ url_for('hr_home', month=month) }}">{{ _('The team') }}</a></div>
+<a class="btn" href="{{ url_for('hr_adjustments', month=month) }}">{{ _('Penalties and bonuses') }}</a><a class="btn" href="{{ url_for('hr_home', month=month) }}">{{ _('The team') }}</a></div>
 {% if pending and me.role=='owner' %}<div class="card" style="border-color:#8a1c14"><h3 style="margin:0;color:#8a1c14">{{ _('Waiting for your decision') }}</h3>
 {% for a in pending %}<div class="li row"><span><a href="{{ url_for('hr_person', uid=a.user_id) }}">{{ a.name }}</a> · {{ _('Penalty') if a.kind=='penalty' else _('Bonus') }} · <b>{{ money(a.amount) }}</b> {{ _('EGP') }} · {{ a.month }}</span><span class="grow"></span>
 <form method="post">{{ m.csrf_in() }}<input type="hidden" name="aid" value="{{ a.id }}"><input type="hidden" name="month" value="{{ month }}"><input type="hidden" name="action" value="approve"><button class="btn small primary">{{ _('Approve') }}</button></form>

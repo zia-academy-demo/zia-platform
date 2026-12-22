@@ -15,6 +15,7 @@ GROUP_HOURS = 2.0
 PRIVATE_HOURS = 1.5
 PAY_TYPES = ("hourly", "monthly")
 PAY_METHODS = ("cash", "vodafone", "instapay")
+EMPLOYEE_ROLES = ("teacher", "admin", "accountant", "supervisor", "ops", "management")
 JOBS = ("instructor", "admin", "sales", "callcenter")
 STAFF_ROLES = ("admin", "management", "owner", "supervisor", "ops")
 OPS_ROLES = ("ops", "owner", "admin", "management")
@@ -418,7 +419,7 @@ def register_hr(app, ns):
         total = sum(r["pay"]["amount"] for r in rows)
         best = max(teachers, key=lambda r: r["st"]["total"], default=None)
         return render_template("hr/home.html", rows=rows, month=month, total=total, best=best,
-                               teachers=len(teachers), team=len(rows))
+                               teachers=len(teachers), team=len(rows), can_add=can_hr())
 
     @app.route("/hr/person/<int:uid>", methods=["GET", "POST"])
     @need()
@@ -477,11 +478,56 @@ def register_hr(app, ns):
                 elif a == "pay":
                     if not can_hr():
                         abort(403)
-                    ex("""UPDATE users SET job=?, start_date=?, upto=?, dob=? WHERE id=?""",
+                    ex("""UPDATE users SET job=?, start_date=?, upto=?, dob=?, days_per_week=?, hours_per_day=?,
+                          pay_note=? WHERE id=?""",
                        (f.get("job") if f.get("job") in JOBS else "", clean(f.get("start_date"), 10),
-                        clean(f.get("upto"), 20), clean(f.get("dob"), 10), uid), db=db)
+                        clean(f.get("upto"), 20), clean(f.get("dob"), 10),
+                        max(0, min(7, to_int(f.get("days_per_week"), 0))),
+                        max(0.0, min(24.0, float(f.get("hours_per_day") or 0))),
+                        clean(f.get("pay_note"), 200), uid), db=db)
                     audit(g.user["id"], "hr_pay_set", str(uid), db=db)
                     flash_(tr(g.lang, "Saved."))
+                elif a == "seat":
+                    if g.user["role"] != "owner":
+                        abort(403)
+                    ex("UPDATE users SET hr_seat=? WHERE id=?", (1 if f.get("hr_seat") else 0, uid), db=db)
+                    audit(g.user["id"], "hr_seat", "%s %s" % (uid, 1 if f.get("hr_seat") else 0), db=db)
+                    flash_(tr(g.lang, "Saved."))
+                elif a in ("account_off", "account_on"):
+                    if not can_hr():
+                        abort(403)
+                    if uid == g.user["id"]:
+                        raise ValueError("You cannot deactivate yourself.")
+                    ex("UPDATE users SET active=? WHERE id=?", (0 if a == "account_off" else 1, uid), db=db)
+                    audit(g.user["id"], "hr_account_" + a, str(uid), db=db)
+                    flash_(tr(g.lang, "Saved."))
+                elif a == "account_delete":
+                    if not can_hr():
+                        abort(403)
+                    if uid == g.user["id"]:
+                        raise ValueError("You cannot delete your own account.")
+                    if u["role"] == "owner":
+                        raise ValueError("The owner's account is not deleted.")
+                    runs = [r["name"] for r in q("""SELECT name FROM groups WHERE teacher_id=?
+                                                   AND status IN ('forming','active') ORDER BY name""", (uid,), db=db)]
+                    if runs:
+                        raise ValueError(tr(g.lang, "He still runs these groups. Hand them to another instructor first:")
+                                         + " " + "، ".join(runs))
+                    from werkzeug.security import generate_password_hash as _gh
+                    import secrets as _secrets
+                    ex("""UPDATE users SET deleted_at=datetime('now'), active=0, password_hash=?, totp_secret='',
+                          totp_enabled=0, totp_recovery='', session_epoch=COALESCE(session_epoch,0)+1 WHERE id=?""",
+                       (_gh(_secrets.token_urlsafe(24)), uid), db=db)
+                    audit(g.user["id"], "hr_account_delete", str(uid), db=db)
+                    flash_(tr(g.lang, "The account is deleted. His records stay in the reports."))
+                elif a == "account_reset":
+                    if not can_hr():
+                        abort(403)
+                    from werkzeug.security import generate_password_hash as _gh
+                    pw = ns.new_password()
+                    ex("UPDATE users SET password_hash=?, must_change_password=1 WHERE id=?", (_gh(pw), uid), db=db)
+                    audit(g.user["id"], "hr_account_reset", str(uid), db=db)
+                    flash_("%s %s" % (tr(g.lang, "New temporary password (shown once):"), pw), "ok")
                 elif a == "profile":
                     if not can_hr():
                         abort(403)
@@ -531,6 +577,57 @@ def register_hr(app, ns):
                                adjustments=adjustments_of(db, uid), adj_month=adjustments_month(db, uid, month),
                                adj_kinds=ADJUSTMENT_KINDS, documents=documents_of(db, uid), doc_kinds=DOC_KINDS,
                                evals=q("SELECT * FROM hr_evaluations WHERE user_id=? ORDER BY month DESC LIMIT 12", (uid,), db=db))
+
+    @app.route("/hr/employee/new", methods=["GET", "POST"])
+    @need()
+    @guard
+    def hr_employee_new():
+        """The office adds a person: the account, the papers and the way he is paid, in one form."""
+        if not can_hr():
+            abort(403)
+        db = get_db()
+        f = request.form
+        levels = q("SELECT number FROM levels ORDER BY number", db=db)
+        if request.method == "POST":
+            from werkzeug.security import generate_password_hash
+            name = clean(f.get("name"), 80)
+            email = clean(f.get("email")).lower()
+            phone = S.norm_phone(f.get("phone"))
+            role = f.get("role") if f.get("role") in EMPLOYEE_ROLES else "teacher"
+            if not name or "@" not in email:
+                flash_(tr(g.lang, "Name and a valid email are required."), "err")
+            elif q("SELECT 1 FROM users WHERE email=?", (email,), one=True, db=db) or (
+                    phone and q("SELECT 1 FROM users WHERE phone=?", (phone,), one=True, db=db)):
+                flash_(tr(g.lang, "This email or phone is already used."), "err")
+            else:
+                pw = ns.new_password()
+                kind = f.get("kind") if f.get("kind") in PAY_TYPES else "hourly"
+                amount = max(0, to_int(f.get("amount"), 0))
+                uid = ex("""INSERT INTO users(name,email,phone,role,password_hash,must_change_password,pay_type,rate,job,
+                            start_date,dob,national_id,address,emergency_name,emergency_phone,pay_method,pay_number,
+                            upto,days_per_week,hours_per_day,pay_note,active)
+                            VALUES(?,?,?,?,?,1,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1)""",
+                         (name, email, phone, role, generate_password_hash(pw), kind, amount,
+                          f.get("job") if f.get("job") in JOBS else "", clean(f.get("start_date"), 10),
+                          clean(f.get("dob"), 10), clean(f.get("national_id"), 20), clean(f.get("address"), 200),
+                          clean(f.get("emergency_name"), 80), clean(f.get("emergency_phone"), 20),
+                          f.get("pay_method") if f.get("pay_method") in PAY_METHODS else "",
+                          clean(f.get("pay_number"), 20), clean(f.get("upto"), 20),
+                          max(0, min(7, to_int(f.get("days_per_week"), 0))),
+                          max(0.0, min(24.0, float(f.get("hours_per_day") or 0))),
+                          clean(f.get("pay_note"), 200)), db=db)
+                if amount:
+                    lvl = to_int(f.get("level_number")) or None
+                    ex("""INSERT INTO pay_rates(user_id,kind,amount,level_number,starts_on,note,created_by)
+                          VALUES(?,?,?,?,?,?,?)""",
+                       (uid, kind, amount, lvl, clean(f.get("starts_on"), 10) or S.today().isoformat(),
+                        tr("ar", "The rate he started on"), g.user["id"]), db=db)
+                audit(g.user["id"], "hr_employee_new", "%s:%s" % (role, email), db=db)
+                commit()
+                flash_("%s %s / %s" % (tr(g.lang, "The person is added. Temporary password (shown once):"), email, pw), "ok")
+                return redirect(url_for("hr_person", uid=uid))
+        return render_template("hr/employee_new.html", roles=EMPLOYEE_ROLES, jobs=JOBS, pay_types=PAY_TYPES,
+                               pay_methods=PAY_METHODS, levels=levels, today=today_str())
 
     @app.route("/hr/contracts")
     @need()
@@ -737,12 +834,17 @@ def register_hr(app, ns):
                 flash_(tr(g.lang, "The decision is saved."))
             commit()
             return redirect(url_for("hr_adjustments", month=month))
-        rows = q("""SELECT a.*, u.name FROM hr_adjustments a JOIN users u ON u.id=a.user_id
-                    ORDER BY (a.status='proposed') DESC, a.id DESC LIMIT 200""", db=db)
+        kind_filter = request.args.get("kind") if request.args.get("kind") in ADJUSTMENT_KINDS else ""
+        if kind_filter:
+            rows = q("""SELECT a.*, u.name FROM hr_adjustments a JOIN users u ON u.id=a.user_id WHERE a.kind=?
+                        ORDER BY (a.status='proposed') DESC, a.id DESC LIMIT 200""", (kind_filter,), db=db)
+        else:
+            rows = q("""SELECT a.*, u.name FROM hr_adjustments a JOIN users u ON u.id=a.user_id
+                        ORDER BY (a.status='proposed') DESC, a.id DESC LIMIT 200""", db=db)
         people = q("""SELECT id, name, role FROM users WHERE active=1 AND role IN ('teacher','admin','management','supervisor','ops')
                       ORDER BY name""", db=db)
         return render_template("hr/adjustments.html", rows=rows, pending=adjustments_pending(db), month=month,
-                               kinds=ADJUSTMENT_KINDS, people=people)
+                               kinds=ADJUSTMENT_KINDS, people=people, kind_filter=kind_filter)
 
     @app.route("/hr/load")
     @need()

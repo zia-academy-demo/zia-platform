@@ -5,7 +5,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 83
+SCHEMA_VERSION = 84
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -370,6 +370,8 @@ def init_schema(db):
         _migrate_79(db)
     if ver < 80:
         _migrate_80(db)
+    if ver < 84:
+        _migrate_84(db)
     if ver < 83:
         _migrate_83(db)
     if ver < 82:
@@ -1199,6 +1201,16 @@ def _migrate_51(db):
             db.execute("ALTER TABLE %s ADD COLUMN year_id INTEGER REFERENCES years(id)" % table)
         db.execute("UPDATE %s SET year_id=? WHERE year_id IS NULL" % table, (yid,))
     db.commit()
+
+
+def _migrate_84(db):
+    """Schema 84: how a person's days are set. Two days a week at six hours, or six days as a full week: the office
+    writes the days and the hours on the file, and the hourly rate is what turns them into money."""
+    cols = {r[1] for r in db.execute("PRAGMA table_info(users)")}
+    for col, ddl in (("pay_note", "TEXT DEFAULT ''"), ("days_per_week", "INTEGER NOT NULL DEFAULT 0"),
+                     ("hours_per_day", "REAL NOT NULL DEFAULT 0")):
+        if col not in cols:
+            db.execute("ALTER TABLE users ADD COLUMN %s %s" % (col, ddl))
 
 
 def _migrate_83(db):

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}{% block body %}
+<p class="small"><a href="{{ url_for('hr_home') }}">← {{ _('HR') }}</a></p>
+<div class="page-h"><div><h1>{{ _('Add an employee') }}</h1>
+<div class="muted">{{ _('One form: the account he signs in with, his papers, and the way he is paid. He gets a temporary password once, and changes it on first sign-in.') }}</div></div></div>
+<form method="post" class="stack card">{{ m.csrf_in() }}
+<h3>{{ _('The account') }}</h3>
+<div class="grid2"><label>{{ _('Full name') }}<input name="name" required maxlength="80"></label>
+<label>{{ _('Job') }}<select name="job"><option value=""></option>{% for j in jobs %}<option value="{{ j }}">{{ _(j|capitalize) }}</option>{% endfor %}</select></label></div>
+<div class="grid2"><label>{{ _('Email') }}<input type="email" name="email" required dir="ltr"></label>
+<label>{{ _('Phone') }}<input name="phone" dir="ltr"></label></div>
+<div class="grid2"><label>{{ _('Role') }}<select name="role">{% for r in roles %}<option value="{{ r }}">{{ _(role_name(r)) }}</option>{% endfor %}</select></label>
+<label>{{ _('Started on') }}<input type="date" name="start_date" value="{{ today }}" data-dt-show="d"></label></div>
+<h3>{{ _('His papers') }}</h3>
+<div class="grid2"><label>{{ _('National ID') }}<input name="national_id" dir="ltr" maxlength="20"></label>
+<label>{{ _('Date of birth') }}<input type="date" name="dob" data-dt-show="d"></label></div>
+<label>{{ _('Address') }}<input name="address" maxlength="200"></label>
+<div class="grid2"><label>{{ _('In an emergency, call') }}<input name="emergency_name" maxlength="80"></label>
+<label>{{ _('Emergency phone') }}<input name="emergency_phone" dir="ltr" maxlength="20"></label></div>
+<div class="grid2"><label>{{ _('Teaches up to') }}<input name="upto" maxlength="20"></label>
+<label>{{ _('How the money reaches him') }}<select name="pay_method"><option value=""></option><option value="cash">{{ _('Cash') }}</option><option value="vodafone">{{ _('Vodafone Cash') }}</option><option value="instapay">{{ _('InstaPay') }}</option></select></label></div>
+<label>{{ _('The number it goes to') }}<input name="pay_number" dir="ltr" maxlength="20"></label>
+<h3>{{ _('The pay') }}</h3>
+<div class="grid2"><label>{{ _('How they are paid') }}<select name="kind">{% for p in pay_types %}<option value="{{ p }}">{{ _('Hourly') if p=='hourly' else _('Monthly') }}</option>{% endfor %}</select></label>
+<label>{{ _('The rate') }}<input name="amount" type="number" min="0" value="0"></label></div>
+<div class="grid2"><label>{{ _('Level') }}<select name="level_number"><option value="">{{ _('All levels') }}</option>{% for l in levels %}<option value="{{ l.number }}">{{ l.number }}</option>{% endfor %}</select></label>
+<label>{{ _('From') }}<input type="date" name="starts_on" value="{{ today }}" data-dt-show="d"></label></div>
+<div class="grid2"><label>{{ _('Days a week') }}<input name="days_per_week" type="number" min="0" max="7" value="0"></label>
+<label>{{ _('Hours a day') }}<input name="hours_per_day" type="number" min="0" max="24" step="0.5" value="0"></label></div>
+<label>{{ _('A note on the pay') }}<input name="pay_note" maxlength="200"></label>
+<p class="muted small">{{ _('A rate written for one level wins over the one written for all levels. A raise takes its own date and the months before it stay as they were.') }}</p>
+<button class="btn primary">{{ _('Add him') }}</button></form>
+{% endblock %}
