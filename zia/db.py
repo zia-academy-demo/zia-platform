@@ -5,7 +5,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 88
+SCHEMA_VERSION = 89
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -370,6 +370,8 @@ def init_schema(db):
         _migrate_79(db)
     if ver < 80:
         _migrate_80(db)
+    if ver < 89:
+        _migrate_89(db)
     if ver < 88:
         _migrate_88(db)
     if ver < 87:
@@ -1236,6 +1238,18 @@ QUESTIONS_88 = [
 ]
 
 
+def _migrate_89(db):
+    """Schema 89: the first lecture asks one short question, not twenty-one.
+
+    Was the session good, or is there something to say. The answer sits in the same table as the form, marked as a
+    check-in, so it never counts among the scored questions and the percentages stay about the form alone.
+    """
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fb_responses'").fetchone():
+        return
+    if "checkin" not in {r[1] for r in db.execute("PRAGMA table_info(fb_responses)")}:
+        db.execute("ALTER TABLE fb_responses ADD COLUMN checkin TEXT DEFAULT ''")
+
+
 def _migrate_88(db):
     """Schema 88: the owner's own form, word for word.
 
@@ -1290,6 +1304,7 @@ def _migrate_86(db):
       group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
       session_id INTEGER, lecture_no INTEGER, teacher_id INTEGER,
       open_text TEXT DEFAULT '',
+      checkin TEXT DEFAULT '',
       submitted_at TEXT NOT NULL DEFAULT (datetime('now')),
       UNIQUE(student_id, group_id, lecture_no));
     CREATE TABLE IF NOT EXISTS fb_answers(

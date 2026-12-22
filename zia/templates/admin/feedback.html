@@ -1,9 +1,39 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><div><h1>{{ _('Student feedback') }}</h1>
-<div class="muted">{{ _('Under customer satisfaction: what the students said about management, the teacher, the materials and the academic side, asked at lectures 1, 4 and 10.') }}</div></div>
-<form method="get" class="row gap"><label>{{ _('Month') }}<input type="month" name="month" value="{{ month }}" onchange="this.form.submit()"></label></form></div>
+<div class="muted">{{ _('Under customer satisfaction: what the students said about management, the instructors, the materials and the academic side, asked at lectures 4 and 10, with a one-line check-in at lecture 1.') }}</div></div></div>
+
+<form method="get" class="card" style="padding:14px 16px">
+<div class="row gap wrap" style="align-items:flex-end">
+  <label style="min-width:170px">{{ _('Instructor') }}
+    <select name="f_teacher" onchange="this.form.submit()"><option value="">{{ _('All') }}</option>
+    {% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if f.teacher == t.id }}>{{ t.name }}</option>{% endfor %}</select></label>
+  <label style="min-width:170px">{{ _('Group') }}
+    <select name="f_group" onchange="this.form.submit()"><option value="">{{ _('All') }}</option>
+    {% for x in groups_ %}<option value="{{ x.id }}" {{ 'selected' if f.group == x.id }}>{{ x.name }}</option>{% endfor %}</select></label>
+  <label style="min-width:170px">{{ _('Student') }}
+    <select name="f_student" onchange="this.form.submit()"><option value="">{{ _('All') }}</option>
+    {% for x in students %}<option value="{{ x.id }}" {{ 'selected' if f.student == x.id }}>{{ x.name }}</option>{% endfor %}</select></label>
+  <label>{{ _('From') }}<input type="date" name="f_from" value="{{ f.dfrom }}"></label>
+  <label>{{ _('To') }}<input type="date" name="f_to" value="{{ f.dto }}"></label>
+  <button class="btn primary">{{ _('Show') }}</button>
+  {% if filtered %}<a class="btn" href="{{ url_for('admin_feedback') }}">{{ _('Clear the filters') }}</a>{% endif %}
+</div>
+<div class="row gap wrap" style="margin-top:10px;align-items:center">
+  <span class="muted small">{{ _('Quick') }}</span>
+  <a class="btn small" href="{{ url_for('admin_feedback', period='today', f_teacher=f.teacher or '', f_group=f.group or '', f_student=f.student or '') }}">{{ _('Today') }}</a>
+  <a class="btn small" href="{{ url_for('admin_feedback', period='month', f_teacher=f.teacher or '', f_group=f.group or '', f_student=f.student or '') }}">{{ _('This month') }}</a>
+  <a class="btn small" href="{{ url_for('admin_feedback', period='year', f_teacher=f.teacher or '', f_group=f.group or '', f_student=f.student or '') }}">{{ _('This year') }}</a>
+  {% if f.dfrom or f.dto %}<span class="small muted">· {{ _('From') }} <span class="en">{{ f.dfrom or '—' }}</span> {{ _('To') }} <span class="en">{{ f.dto or '—' }}</span></span>{% endif %}
+</div>
+</form>
+
 <div class="stats">{% for key, ar, en in sections %}<div class="stat"><span>{{ label(key, g.lang) }}</span><b class="en">{{ overall.sections.get(key, 0) }}%</b></div>{% endfor %}
 <div class="stat"><span>{{ _('Overall') }}</span><b class="en">{{ overall.overall }}%</b><small>{{ overall.responses }} {{ _('responses') }}</small></div></div>
+
+<div class="card"><h3>{{ _('What they said at the first lecture') }}</h3>
+<p class="muted small">{{ _('The first lecture is a one-line check-in. It does not enter any score. A student who says it was good leaves no trace here; only the comments reach us.') }}</p>
+{% for r in ck_rows %}<div class="li"><b>{{ r.sname }}</b> <span class="muted small">{{ r.gname }}</span> <span class="muted small en">{{ r.submitted_at|dt }}</span><div>{{ r.open_text }}</div></div>{% else %}<p class="muted small">{{ _('No comment from the first lecture yet.') }}</p>{% endfor %}</div>
+
 <div class="card"><h3>{{ _('By instructor') }}</h3><div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Instructor') }}</th><th style="min-width:110px">{{ _('Responses') }}</th><th style="min-width:110px">{{ _('Satisfaction') }}</th></tr></thead><tbody>
 {% for r in by_teacher %}<tr><td>{{ r.name or '—' }}</td><td class="en">{{ r.n }}</td><td><b class="en">{{ (r.s*10)|round|int }}%</b></td></tr>{% else %}<tr><td colspan="3" class="muted">{{ _('No feedback yet.') }}</td></tr>{% endfor %}
 </tbody></table></div></div>
@@ -18,10 +48,19 @@
 </tbody></table></div>
 <p class="small"><a class="btn small" href="{{ url_for('admin_nonrenewed') }}">{{ _('The students who did not renew') }}</a></p></div>
 <div class="card"><h3>{{ _('What they said when the score was low') }}</h3>
-{% for n in notes %}<div class="li"><b>{{ n.sname }}</b> · {{ _('question') }} <span class="en">{{ n.number }}</span> · <span class="en">{{ n.score }}/10</span> <span class="muted small en">{{ n.submitted_at|dt }}</span><div>{{ n.why }}</div></div>{% else %}<p class="muted">{{ _('Nothing written yet.') }}</p>{% endfor %}</div>
+{% for n in notes %}<div class="li"><b>{{ n.sname }}</b> · {{ _('Question') }} <span class="en">{{ n.number }}</span> · <span class="en">{{ n.score }}/10</span> <span class="muted small en">{{ n.submitted_at|dt }}</span><div>{{ n.why }}</div></div>{% else %}<p class="muted">{{ _('Nothing written yet.') }}</p>{% endfor %}</div>
+
 {% if me.role in ('owner','admin') %}<div class="card"><h3>{{ _('The questions') }}</h3>
+{% if not edit %}
+<p class="muted small">{{ _('These are the questions every student sees at lectures 4 and 10, in this order.') }}</p>
+<div class="tablewrap"><table class="xls"><thead><tr><th style="width:70px">{{ _('Number') }}</th><th style="min-width:140px">{{ _('Section') }}</th><th>{{ _('Question') }}</th></tr></thead><tbody>
+{% for qq in qs %}<tr><td class="en">{{ qq.number }}</td><td>{{ label(qq.section, g.lang) }}</td><td>{{ qq.text }}</td></tr>{% endfor %}
+</tbody></table></div>
+<p style="margin:12px 0 0"><a class="btn" href="{{ url_for('admin_feedback', edit=1) }}">{{ _('Edit the questions') }}</a></p>
+{% else %}
 <p class="muted small">{{ _('Change the wording here and it changes for every student. Nothing else needs a deploy.') }}</p>
 <form method="post" class="stack">{{ m.csrf_in() }}
 {% for qq in qs %}<label>{{ qq.number }} · {{ label(qq.section, g.lang) }}<input name="t{{ qq.id }}" value="{{ qq.text }}" maxlength="300"></label>{% endfor %}
-<button class="btn primary">{{ _('Save the questions') }}</button></form></div>{% endif %}
+<div class="row gap"><button class="btn primary">{{ _('Save the questions') }}</button><a class="btn" href="{{ url_for('admin_feedback') }}">{{ _('Cancel') }}</a></div></form>
+{% endif %}</div>{% endif %}
 {% endblock %}

@@ -1,28 +1,82 @@
 {% extends 'base.html' %}{% block body %}
+<style>
+.fb-wrap{max-width:860px;margin:0 auto}
+.fb-hero{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border-radius:18px;padding:24px;box-shadow:0 10px 26px -18px rgba(92,14,41,.9)}
+.fb-hero h1{margin:0 0 6px;font-size:24px;line-height:1.5;color:#fff}
+.fb-hero .meta{color:#f7e3ea;font-size:14px}
+.fb-scale{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:14px}
+.fb-scale .t{font-weight:700;margin-bottom:2px}
+.fb-scale .s{color:var(--mu);font-size:14px;line-height:1.6}
+.fb-bar{display:flex;align-items:center;gap:10px;margin-top:10px;direction:ltr}
+.fb-bar .line{flex:1;height:10px;border-radius:99px;background:linear-gradient(90deg,#f2bdd0,#f2cb05,#7e1337)}
+.fb-bar .e{font-size:13px;color:var(--mu);white-space:nowrap}
+.fb-sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 18px 16px;margin-top:14px}
+.fb-sec-h{display:flex;align-items:center;gap:10px;padding:14px 0 6px;border-bottom:2px solid var(--soft)}
+.fb-sec-h .n{width:28px;height:28px;border-radius:9px;background:var(--gold);color:#3a2a00;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.fb-sec-h h3{margin:0;font-size:18px}
+.fb-q{padding:16px 0;border-bottom:1px dashed var(--line)}
+.fb-q:last-child{border-bottom:0;padding-bottom:4px}
+.fb-qt{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.65}
+.fb-qt .num{flex:none;min-width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--p);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.fb-scores{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px;direction:ltr}
+.fb-s{position:relative;cursor:pointer}
+.fb-s input{position:absolute;opacity:0;width:1px;height:1px}
+.fb-s span{display:flex;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;align-items:center;justify-content:center;font-size:14px;color:var(--tx);transition:.12s}
+.fb-s:hover span{border-color:var(--p);background:var(--soft)}
+.fb-s input:checked + span{background:var(--p);border-color:var(--p);color:#fff;font-weight:700;transform:scale(1.06)}
+.fb-s input:focus-visible + span{outline:2px solid var(--gold);outline-offset:2px}
+.fb-why{display:none;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.fb-why.on{display:block}
+.fb-why .h{color:var(--bad);font-size:13px;margin-bottom:6px}
+.fb-open{background:#fffdf3;border:1.5px solid var(--gold);border-radius:16px;padding:18px;margin-top:14px}
+.fb-open .q{font-weight:700;font-size:16px;line-height:1.6}
+.fb-open textarea{min-height:96px;resize:vertical;margin-top:10px;line-height:1.6}
+.fb-send{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 8px}
+.fb-send .btn{padding:11px 30px;font-size:16px}
+@media(max-width:520px){.fb-hero h1{font-size:20px}.fb-s span{width:31px;height:31px;font-size:13px}.fb-scores{gap:5px}}
+</style>
+<div class="fb-wrap">
 <p class="small"><a href="{{ url_for('student_course') }}">← {{ _('My Course') }}</a></p>
-<div class="page-h"><div><h1>{{ _('Lecture %s feedback')|format(n) }}</h1>
-<div class="muted">{{ _('Two minutes. Every question from 1 to 10, and any score under 5 asks you why.') }}</div></div>
-<span class="badge">{{ g_.gname }}</span></div>
-<form method="post" class="card">{{ m.csrf_in() }}
-{% for key, ar, en in sections %}
-<h3 style="margin:14px 0 2px">{{ label(key, g.lang) }}</h3>
-{% for qq in qs if qq.section == key %}
-<div class="li" style="border-bottom:1px dashed var(--line);padding:10px 0" data-q="{{ qq.id }}">
-<div class="row gap" style="align-items:center"><span class="muted small">{{ qq.number }}</span><span class="grow">{{ qq.text }}</span></div>
-<div class="row gap wrap" style="direction:ltr;justify-content:flex-end;margin-top:6px">
-{% for i in range(1, 11) %}<label class="chk" style="margin:0"><input type="radio" name="q{{ qq.id }}" value="{{ i }}" required onchange="fbWhy(this)"> <span>{{ i }}</span></label>{% endfor %}
+<div class="fb-hero">
+  <h1>{{ _('Lecture %s feedback')|format(n) }}</h1>
+  <div class="meta">{{ g_.gname }}{% if s.date %} · <span class="en">{{ s.date|d }}</span>{% endif %} · {{ _('Two minutes. Every question from 1 to 10, and any score under 5 asks you why.') }}</div>
 </div>
-<div class="why" style="display:none;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:8px">
-<div class="small" style="color:var(--bad);margin-bottom:4px">{{ _('Tell us why (you scored it under 5)') }}</div>
-<input name="why{{ qq.id }}" maxlength="600" placeholder="{{ _('What happened?') }}">
-</div></div>
+<div class="fb-scale">
+  <div class="t">{{ _('How the scale works') }}</div>
+  <div class="s">{{ _('1 is the lowest score, 10 is the highest. Any score under 5 asks you why.') }}</div>
+  <div class="fb-bar"><span class="e">{{ _('Lowest score') }}</span><span class="line"></span><span class="e">{{ _('Highest score') }}</span></div>
+</div>
+<form method="post">{{ m.csrf_in() }}
+{% for key, ar, en in sections %}
+<div class="fb-sec">
+  <div class="fb-sec-h"><span class="n en">{{ loop.index }}</span><h3>{{ label(key, g.lang) }}</h3></div>
+  {% for qq in qs if qq.section == key %}
+  <div class="fb-q" data-q="{{ qq.id }}">
+    <div class="fb-qt"><span class="num en">{{ qq.number }}</span><span>{{ qq.text }}</span></div>
+    <div class="fb-scores">
+      {% for i in range(1, 11) %}<label class="fb-s"><input type="radio" name="q{{ qq.id }}" value="{{ i }}" required onchange="fbWhy(this)"><span class="en">{{ i }}</span></label>{% endfor %}
+    </div>
+    <div class="fb-why">
+      <div class="h">{{ _('Tell us why (you scored it under 5)') }}</div>
+      <input name="why{{ qq.id }}" maxlength="600" placeholder="{{ _('What happened?') }}">
+    </div>
+  </div>
+  {% endfor %}
+</div>
 {% endfor %}
-{% endfor %}
-<div style="margin-top:16px"><b>{{ open_q }}</b> <span class="muted small">({{ _('optional') }})</span>
-<input name="open_text" maxlength="1000" style="margin-top:6px" placeholder="{{ _('Write here') }}"></div>
-<div class="row gap" style="margin-top:14px"><span class="muted small">{{ _('This form stays until you send it.') }}</span><span class="grow"></span><button class="btn primary">{{ _('Send') }}</button></div>
+<div class="fb-open">
+  <div class="q">{{ open_q }} <span class="muted small" style="font-weight:400">({{ _('optional') }})</span></div>
+  <textarea name="open_text" maxlength="1000" placeholder="{{ _('Write here') }}"></textarea>
+</div>
+<div class="fb-send"><button class="btn primary">{{ _('Send') }}</button><span class="muted small">{{ _('This form stays until you send it.') }}</span></div>
 </form>
+</div>
 <script>
-function fbWhy(el){var box=el.closest('[data-q]').querySelector('.why');if(box){box.style.display=(parseInt(el.value,10)<5)?'block':'none';}}
+function fbWhy(el){
+  var row = el.closest('[data-q]');
+  if(!row) return;
+  var box = row.querySelector('.fb-why');
+  if(box) box.classList.toggle('on', parseInt(el.value,10) < 5);
+}
 </script>
 {% endblock %}

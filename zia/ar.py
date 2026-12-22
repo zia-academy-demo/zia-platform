@@ -26,10 +26,10 @@ The texts are on their way. ||| النصوص في السكة ليه.
 The contract and the house rules are waiting for you ||| %s مستنيك في أوراقك
 Renewal by group ||| التجديد لكل مجموعة
 Renewed ||| جدّدوا
-Did not renew ||| ماجددوش
+Did not renew ||| لم يجددوا
 Students ||| الطلبة
 No finished group yet. ||| مفيش مجموعة خلصت لسه.
-The students who did not renew ||| طلبة ماجددوش
+The students who did not renew ||| طلاب لم يجددوا
 Who finished a level and did not carry on, with his level and his instructor, so somebody calls him. ||| اللي خلصوا مستوى وماجددوش، بالمستوى والمدرس، عشان حد يكلمهم.
 Nobody called him yet ||| لسه محدش كلّمه
 Followed up ||| اتكلم معاهم
@@ -39,7 +39,7 @@ Follow-up ||| المتابعة
 Open his file ||| افتح ملفه
 Nothing here. Every student of a finished level carried on. ||| مفيش حاجة هنا. كل طلبة المستويات اللي خلصت كملوا.
 Responses ||| رد
-Student feedback ||| فيدباك الطلبة
+Student feedback ||| فيدباك الطلاب
 Lecture %s feedback ||| فيدباك المحاضرة %s
 Two minutes. Every question from 1 to 10, and any score under 5 asks you why. ||| دقيقتين. كل سؤال من ١ لـ١٠، وأي درجة أقل من ٥ بنسألك ليه.
 Tell us why (you scored it under 5) ||| قولنا ليه؟ (الدرجة أقل من ٥)
@@ -3043,6 +3043,36 @@ Slice ||| الشريحة
 installments ||| قسط
 Late installments ||| أقساط متأخرة
 In this slice ||| في الشريحة دي
+Was the session good? Or do you have a comment? ||| أخبار السيشن كانت كويسة؟ ولا عندك أي تعليق؟
+It was good ||| كانت كويسة
+Nothing to add. Just send it. ||| مفيش حاجة تزودها، ابعت وخلاص.
+I have a comment ||| عندي تعليق
+Tell us what happened, in your own words. ||| قولنا حصل إيه، بكلامك.
+Write your comment here ||| اكتب تعليقك هنا
+You have to pick one of the two. ||| لازم تختار واحدة من الاتنين.
+Pick one of the two: the session was good, or you have a comment. ||| اختار واحدة: السيشن كانت كويسة، ولا عندك تعليق.
+Write your comment in the box, or choose that it was good. ||| اكتب تعليقك في الخانة، ولا اختار إنها كانت كويسة.
+Thank you. The office reads every word. ||| شكرًا. المكتب بيقرأ كل كلمة.
+Lecture 1 check-in ||| اطمئنان المحاضرة الأولى
+Answer it ||| رد عليه
+How the scale works ||| التقييم إزاي
+1 is the lowest score, 10 is the highest. Any score under 5 asks you why. ||| من 1 لأقل تقييم لـ 10 أعلى تقييم، وأي درجة أقل من 5 بنسألك ليه.
+Lowest score ||| أقل تقييم
+Highest score ||| أعلى تقييم
+Under customer satisfaction: what the students said about management, the instructors, the materials and the academic side, asked at lectures 4 and 10, with a one-line check-in at lecture 1. ||| تحت إرضاء العملاء: اللي الطلبة قالته عن الإدارة والمدرسين والماتريال والأكاديمي، بيتسأل عند المحاضرة ٤ و١٠، وفي المحاضرة الأولى سؤال واحد سريع.
+The first-lecture check-in ||| اطمئنان المحاضرة الأولى
+With a comment ||| بتعليق
+Nothing written at the first lecture yet. ||| مفيش حاجة اتكتبت في المحاضرة الأولى لسه.
+What they said at the first lecture ||| قالوا إيه في المحاضرة الأولى
+The first lecture is a one-line check-in. It does not enter any score. A student who says it was good leaves no trace here; only the comments reach us. ||| المحاضرة الأولى سؤال واحد سريع، ومش بيدخل في أي رقم. الطالب اللي يقول كانت كويسة مفيش حاجة بتظهر منه هنا، اللي بيوصلنا بس التعليقات.
+No comment from the first lecture yet. ||| مفيش تعليق من المحاضرة الأولى لسه.
+These are the questions every student sees at lectures 4 and 10, in this order. ||| دي الأسئلة اللي كل طالب بيشوفها في المحاضرة ٤ و١٠، بالترتيب ده.
+Edit the questions ||| عدّل الأسئلة
+Quick ||| سريع
+Clear the filters ||| امسح الفلاتر
+Student name ||| اسم الطالب
+Part of the name ||| جزء من الاسم
+The date is the last lecture of the group ||| التاريخ هو آخر محاضرة في المجموعة
 """
 
 AR = {}

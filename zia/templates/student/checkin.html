@@ -1,0 +1,64 @@
+{% extends 'base.html' %}{% block body %}
+<style>
+.ck-wrap{max-width:760px;margin:0 auto}
+.ck-hero{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border-radius:18px;padding:24px 24px 22px;border-bottom:4px solid var(--gold);box-shadow:0 10px 26px -18px rgba(92,14,41,.9)}
+.ck-hero h1{margin:0 0 8px;font-size:25px;line-height:1.5;color:#fff}
+.ck-hero .meta{color:#f7e3ea;font-size:14px}
+.ck-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.ck-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ck-opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:18px 16px 16px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;margin:0}
+.ck-opt:hover{border-color:var(--pk);background:#fffbfc}
+.ck-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.ck-ico{width:44px;height:44px;border-radius:13px;background:var(--soft);color:var(--p);display:flex;align-items:center;justify-content:center;font-size:20px}
+.ck-opt b{display:block;font-size:17px;line-height:1.4}
+.ck-opt .hint{display:block;color:var(--mu);font-size:13.5px;line-height:1.5}
+.ck-opt.on{border-color:var(--p);background:var(--soft);box-shadow:0 0 0 3px #f1d7e1}
+.ck-opt.on .ck-ico{background:var(--p);color:#fff}
+.ck-tick{position:absolute;top:14px;inset-inline-end:14px;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px}
+.ck-opt.on .ck-tick{background:var(--p);border-color:var(--p)}
+.ck-comment{display:none;margin-top:12px}
+.ck-comment.on{display:block}
+.ck-comment textarea{min-height:110px;resize:vertical;line-height:1.6}
+.ck-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.ck-foot .btn{padding:11px 30px;font-size:16px}
+@media(max-width:560px){.ck-hero h1{font-size:20px}.ck-pick{grid-template-columns:1fr}.ck-opt{padding:14px}}
+</style>
+<div class="ck-wrap">
+<p class="small"><a href="{{ url_for('student_course') }}">← {{ _('My Course') }}</a></p>
+<div class="ck-hero">
+  <h1>{{ _('Was the session good? Or do you have a comment?') }}</h1>
+  <div class="meta">{{ g_.gname }} · {{ _('Lecture') }} <span class="en">1</span>{% if s.date %} · <span class="en">{{ s.date|d }}</span>{% endif %}</div>
+</div>
+<form method="post" class="ck-card">{{ m.csrf_in() }}
+  <div class="ck-pick">
+    <label class="ck-opt {{ 'on' if verdict == 'good' }}">
+      <input type="radio" name="verdict" value="good" {{ 'checked' if verdict == 'good' }} onchange="ckPick()">
+      <span class="ck-tick">✓</span>
+      <span class="ck-ico">✓</span>
+      <span><b>{{ _('It was good') }}</b><span class="hint">{{ _('Nothing to add. Just send it.') }}</span></span>
+    </label>
+    <label class="ck-opt {{ 'on' if verdict == 'comment' }}">
+      <input type="radio" name="verdict" value="comment" {{ 'checked' if verdict == 'comment' }} onchange="ckPick()">
+      <span class="ck-tick">✓</span>
+      <span class="ck-ico">✎</span>
+      <span><b>{{ _('I have a comment') }}</b><span class="hint">{{ _('Tell us what happened, in your own words.') }}</span></span>
+    </label>
+  </div>
+  <div class="ck-comment {{ 'on' if verdict == 'comment' }}" id="ckComment">
+    <textarea name="comment" maxlength="600" placeholder="{{ _('Write your comment here') }}">{{ request.form.get('comment', '') }}</textarea>
+  </div>
+  <div class="ck-foot"><button class="btn primary">{{ _('Send') }}</button><span class="muted small">{{ _('You have to pick one of the two.') }}</span></div>
+</form>
+</div>
+<script>
+function ckPick(){
+  var on = document.querySelector('input[name=verdict]:checked');
+  var v = on ? on.value : '';
+  document.querySelectorAll('.ck-opt').forEach(function(o){
+    o.classList.toggle('on', !!o.querySelector('input').checked);
+  });
+  var box = document.getElementById('ckComment');
+  if (box) box.classList.toggle('on', v === 'comment');
+}
+</script>
+{% endblock %}

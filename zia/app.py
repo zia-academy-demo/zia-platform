@@ -2497,7 +2497,7 @@ def register(app):
         consent_row = q("SELECT * FROM consents WHERE user_id=? ORDER BY id DESC LIMIT 1", (sid,), one=True)
         fb_rows = q("""SELECT r.*, g.name gname, (SELECT AVG(a.score) FROM fb_answers a WHERE a.response_id=r.id) avg_score
                        FROM fb_responses r LEFT JOIN groups g ON g.id=r.group_id
-                       WHERE r.student_id=? ORDER BY r.submitted_at DESC LIMIT 6""", (sid,), db=db)
+                       WHERE r.student_id=? AND COALESCE(r.checkin,'')='' ORDER BY r.submitted_at DESC LIMIT 6""", (sid,), db=db)
         enr = []
         enr_rows = q("""SELECT e.*, l.number lnum, l.price, l.name_en lname, g.name gname, g.start_date gstart
                         FROM enrollments e JOIN levels l ON l.id=e.level_id LEFT JOIN groups g ON g.id=e.group_id
@@ -5063,7 +5063,7 @@ def register(app):
         fb_rows = q("""SELECT r.lecture_no, r.submitted_at, u.name sname,
                               (SELECT AVG(a.score) FROM fb_answers a WHERE a.response_id=r.id) avg_score
                        FROM fb_responses r LEFT JOIN users u ON u.id=r.student_id
-                       WHERE r.group_id=? ORDER BY r.lecture_no, r.submitted_at""", (gr["id"],), db=db)
+                       WHERE r.group_id=? AND COALESCE(r.checkin,'')='' ORDER BY r.lecture_no, r.submitted_at""", (gr["id"],), db=db)
         can_note = g.user["role"] in GROUP_NOTE_WRITERS
         note_counts = {}
         if can_note and rows_:

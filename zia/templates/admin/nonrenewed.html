@@ -1,6 +1,30 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><div><h1>{{ _('The students who did not renew') }}</h1>
 <div class="muted">{{ _('Who finished a level and did not carry on, with his level and his instructor, so somebody calls him.') }}</div></div></div>
+
+<form method="get" class="card" style="padding:14px 16px">
+<div class="row gap wrap" style="align-items:flex-end">
+  <label style="min-width:170px">{{ _('Group') }}
+    <select name="f_group" onchange="this.form.submit()"><option value="">{{ _('All') }}</option>
+    {% for x in groups_ %}<option value="{{ x.id }}" {{ 'selected' if f.group == x.id }}>{{ x.name }}</option>{% endfor %}</select></label>
+  <label style="min-width:170px">{{ _('Instructor') }}
+    <select name="f_teacher" onchange="this.form.submit()"><option value="">{{ _('All') }}</option>
+    {% for x in teachers %}<option value="{{ x.id }}" {{ 'selected' if f.teacher == x.id }}>{{ x.name }}</option>{% endfor %}</select></label>
+  <label style="min-width:180px">{{ _('Student name') }}<input name="f_name" value="{{ f.name }}" placeholder="{{ _('Part of the name') }}"></label>
+  <label>{{ _('From') }}<input type="date" name="f_from" value="{{ f.dfrom }}"></label>
+  <label>{{ _('To') }}<input type="date" name="f_to" value="{{ f.dto }}"></label>
+  <button class="btn primary">{{ _('Show') }}</button>
+  {% if filtered %}<a class="btn" href="{{ url_for('admin_nonrenewed') }}">{{ _('Clear the filters') }}</a>{% endif %}
+</div>
+<div class="row gap wrap" style="margin-top:10px;align-items:center">
+  <span class="muted small">{{ _('Quick') }}</span>
+  <a class="btn small" href="{{ url_for('admin_nonrenewed', period='today', f_group=f.group or '', f_teacher=f.teacher or '', f_name=f.name) }}">{{ _('Today') }}</a>
+  <a class="btn small" href="{{ url_for('admin_nonrenewed', period='month', f_group=f.group or '', f_teacher=f.teacher or '', f_name=f.name) }}">{{ _('This month') }}</a>
+  <a class="btn small" href="{{ url_for('admin_nonrenewed', period='year', f_group=f.group or '', f_teacher=f.teacher or '', f_name=f.name) }}">{{ _('This year') }}</a>
+  <span class="muted small">· {{ _('The date is the last lecture of the group') }}</span>
+</div>
+</form>
+
 <div class="stats"><div class="stat"><span>{{ _('Did not renew') }}</span><b class="en">{{ rows|length }}</b></div>
 <div class="stat"><span>{{ _('Nobody called him yet') }}</span><b class="en">{{ waiting }}</b></div>
 <div class="stat"><span>{{ _('Followed up') }}</span><b class="en">{{ touched }}</b></div></div>
