@@ -5,7 +5,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 93
+SCHEMA_VERSION = 94
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -370,6 +370,8 @@ def init_schema(db):
         _migrate_79(db)
     if ver < 80:
         _migrate_80(db)
+    if ver < 94:
+        _migrate_94(db)
     if ver < 93:
         _migrate_93(db)
     if ver < 92:
@@ -1257,6 +1259,31 @@ def _seed_policies(db):
             row = db.execute("SELECT body FROM policy_texts WHERE kind=?", (kind,)).fetchone()
             if row is not None and not (row[0] or "").strip():
                 db.execute("UPDATE policy_texts SET body=?, updated_at=datetime('now') WHERE kind=?", (body, kind))
+
+
+def _migrate_94(db):
+    """Schema 94: the two contracts lose the markup that came in with the Word files.
+
+    The .docx carried a stretch of its own XML inside the refund paragraph, and the page printed it as text. Every
+    paper that still holds a tag is replaced by the same words with the tags taken out; the words themselves are
+    untouched. The version goes up by one so the change is on the record.
+    """
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='policy_docs'").fetchone():
+        return
+    try:
+        from .policy_seed import SEED
+    except Exception:
+        SEED = {}
+    for r in db.execute("SELECT id, kind, body FROM policy_docs").fetchall():
+        body = r[2] or ""
+        if "<" not in body and "&" not in body:
+            continue
+        clean = (SEED or {}).get(r[1], "")
+        if not (clean or "").strip():
+            clean = re.sub(r"<[^>]*>", "", body)
+            clean = re.sub(r"\n{3,}", "\n\n", clean).strip()
+        db.execute("""UPDATE policy_docs SET body=?, version=version+1, updated_at=datetime('now') WHERE id=?""",
+                   (clean, r[0]))
 
 
 def _migrate_93(db):

@@ -3,6 +3,9 @@
 A course that has not been given its own copy reads the shared default, and editing it for that course gives it its
 own. Every paper is versioned on its own, and an agreement already made keeps the version it was made on.
 """
+import html
+import re
+
 from flask import abort, g, redirect, render_template, request, url_for
 
 from . import services as S
@@ -12,6 +15,19 @@ from .db import audit, ex, get_db, q
 KINDS = ("rules", "private", "group")
 TITLES = {"rules": "قواعد المكان", "private": "عقد البرايفت", "group": "عقد الجروب"}
 DEFAULT = "*"
+
+
+def clean_paper(text):
+    """Only the words. Pasting from Word or a web page carries tags, class strings and entities; none of it is text."""
+    t = (text or "")
+    t = re.sub(r"<[^>]*>", "", t)          # tags, and any half tag the paste left behind
+    t = html.unescape(t)
+    t = re.sub(r"<[^>]*>", "", t)          # a tag that was escaped once and is now bare
+    t = html.unescape(t)
+    t = re.sub(r"[ \t]+\n", "\n", t)
+    t = t.replace("\xa0", " ")
+    t = re.sub(r"\n{3,}", "\n\n", t)
+    return t.strip()
 
 
 def courses(db):
@@ -44,7 +60,13 @@ def paper(db, course, kind):
 
 
 def papers(db, course):
-    return {k: paper(db, course, k) for k in KINDS}
+    """The three papers as they are shown: tags and entities never reach the page, whatever was pasted in."""
+    out = {}
+    for k in KINDS:
+        p = paper(db, course, k)
+        p["body"] = clean_paper(p["body"])
+        out[k] = p
+    return out
 
 
 def student_kinds(db, uid):
@@ -121,7 +143,7 @@ def register_docs(app, ns):
                         flash_(tr(g.lang, "Saved."))
                         return redirect(url_for("admin_policies", course=to))
                 else:
-                    body = (request.form.get("body") or "").strip()
+                    body = clean_paper(request.form.get("body"))
                     title = clean(request.form.get("title"), 120)
                     row = q("SELECT * FROM policy_docs WHERE course=? AND kind=?", (course, kind), one=True, db=db)
                     if row:
