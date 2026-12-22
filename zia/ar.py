@@ -1,6 +1,20 @@
 """Arabic UI text in Egyptian colloquial (not formal MSA). Key = the English text used in the app.
 Format below: English ||| Arabic, one per line."""
 _RAW = r"""
+Renewal by group ||| التجديد لكل مجموعة
+Renewed ||| جدّدوا
+Did not renew ||| ماجددوش
+Students ||| الطلبة
+No finished group yet. ||| مفيش مجموعة خلصت لسه.
+The students who did not renew ||| طلبة ماجددوش
+Who finished a level and did not carry on, with his level and his instructor, so somebody calls him. ||| اللي خلصوا مستوى وماجددوش، بالمستوى والمدرس، عشان حد يكلمهم.
+Nobody called him yet ||| لسه محدش كلّمه
+Followed up ||| اتكلم معاهم
+Group ||| المجموعة
+Last lecture ||| آخر محاضرة
+Follow-up ||| المتابعة
+Open his file ||| افتح ملفه
+Nothing here. Every student of a finished level carried on. ||| مفيش حاجة هنا. كل طلبة المستويات اللي خلصت كملوا.
 Responses ||| رد
 Student feedback ||| فيدباك الطلبة
 Lecture %s feedback ||| فيدباك المحاضرة %s

@@ -10,6 +10,13 @@
 <div class="card"><h3>{{ _('By group') }}</h3><div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Group') }}</th><th>{{ _('Responses') }}</th><th>{{ _('Satisfaction') }}</th></tr></thead><tbody>
 {% for r in by_group %}<tr><td>{{ r.name or '—' }}</td><td class="en">{{ r.n }}</td><td><b class="en">{{ (r.s*10)|round|int }}%</b></td></tr>{% else %}<tr><td colspan="3" class="muted">{{ _('No feedback yet.') }}</td></tr>{% endfor %}
 </tbody></table></div></div>
+<div class="card"><h3>{{ _('Renewal by group') }}</h3>
+<div class="stats mini"><div class="stat"><span>{{ _('Renewed') }}</span><b class="en">{{ renewed }}</b></div>
+<div class="stat"><span>{{ _('Did not renew') }}</span><b class="en">{{ stopped }}</b></div></div>
+<div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Group') }}</th><th>{{ _('Instructor') }}</th><th>{{ _('Students') }}</th><th>{{ _('Renewed') }}</th><th>{{ _('Did not renew') }}</th></tr></thead><tbody>
+{% for r in renew_rows %}<tr><td>{{ r.name }}</td><td>{{ r.tname or '—' }}</td><td class="en">{{ r.total }}</td><td class="en">{{ r.renewed }}</td><td class="en">{{ r.stopped }}</td></tr>{% else %}<tr><td colspan="5" class="muted">{{ _('No finished group yet.') }}</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="small"><a class="btn small" href="{{ url_for('admin_nonrenewed') }}">{{ _('The students who did not renew') }}</a></p></div>
 <div class="card"><h3>{{ _('What they said when the score was low') }}</h3>
 {% for n in notes %}<div class="li"><b>{{ n.sname }}</b> · {{ _('question') }} <span class="en">{{ n.number }}</span> · <span class="en">{{ n.score }}/10</span> <span class="muted small en">{{ n.submitted_at|dt }}</span><div>{{ n.why }}</div></div>{% else %}<p class="muted">{{ _('Nothing written yet.') }}</p>{% endfor %}</div>
 {% if me.role in ('owner','admin') %}<div class="card"><h3>{{ _('The questions') }}</h3>

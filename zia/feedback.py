@@ -78,6 +78,41 @@ def summary(db, where="", args=()):
                 overall=round((total["a"] or 0) * 10) if total["a"] else 0)
 
 
+def group_renewal(db, gid):
+    """Who carried on and who stopped: a student counts as renewed when he has a live subscription after this group."""
+    g = q("SELECT * FROM groups WHERE id=?", (gid,), one=True, db=db)
+    if not g:
+        return dict(total=0, renewed=0, stopped=0, rows=[])
+    last = q("SELECT MAX(date) d FROM sessions WHERE group_id=?", (gid,), one=True, db=db)["d"] or g["start_date"] or ""
+    rows, renewed = [], 0
+    for e in q("""SELECT e.student_id, u.name, u.phone, l.number lnum FROM enrollments e
+                  JOIN users u ON u.id=e.student_id LEFT JOIN levels l ON l.id=e.level_id
+                  WHERE e.group_id=? ORDER BY u.name""", (gid,), db=db):
+        after = q("""SELECT 1 FROM enrollments e2 JOIN groups g2 ON g2.id=e2.group_id
+                     WHERE e2.student_id=? AND e2.status='active' AND g2.id!=? AND g2.status IN ('forming','active')""",
+                  (e["student_id"], gid), one=True, db=db)
+        if after:
+            renewed += 1
+        rows.append(dict(e, renewed=bool(after), last=last))
+    return dict(total=len(rows), renewed=renewed, stopped=len(rows) - renewed, rows=rows)
+
+
+def nonrenewed(db, limit=200):
+    """The students of finished groups who did not carry on: the list the owner works through."""
+    out = []
+    for g in q("""SELECT g.id, g.name, g.start_date, l.number lnum, t.name tname FROM groups g
+                  JOIN levels l ON l.id=g.level_id LEFT JOIN users t ON t.id=g.teacher_id
+                  WHERE g.status='completed' ORDER BY g.start_date DESC LIMIT 40""", db=db):
+        r = group_renewal(db, g["id"])
+        for row in r["rows"]:
+            if not row["renewed"]:
+                fu = q("""SELECT f.status, f.note, f.last_contact_at FROM followups f
+                          WHERE f.student_id=? ORDER BY f.id DESC LIMIT 1""", (row["student_id"],), one=True, db=db)
+                out.append(dict(row, gname=g["name"], gid=g["id"], lnum=g["lnum"], tname=g["tname"],
+                                fu_status=(fu["status"] if fu else ""), fu_note=(fu["note"] if fu else "")))
+    return out[:limit]
+
+
 def register_feedback(app, ns):
     need, clean, to_int, flash_, commit, tr = ns.need, ns.clean, ns.to_int, ns.flash_, ns.commit, ns.tr
 
@@ -154,10 +189,25 @@ def register_feedback(app, ns):
                         FROM fb_answers a JOIN fb_responses r ON r.id=a.response_id
                         LEFT JOIN groups gg ON gg.id=r.group_id
                         %s GROUP BY r.group_id ORDER BY s DESC""" % (where or ""), args, db=db)
+        renew = q("""SELECT g.id, g.name, t.name tname FROM groups g LEFT JOIN users t ON t.id=g.teacher_id
+                     WHERE g.status='completed' ORDER BY g.start_date DESC LIMIT 20""", db=db)
+        renew_rows = [dict(g, **{k: v for k, v in group_renewal(db, g["id"]).items() if k != "rows"}) for g in renew]
         notes = q("""SELECT a.why, a.score, r.submitted_at, u.name sname, qq.number
                      FROM fb_answers a JOIN fb_responses r ON r.id=a.response_id
                      JOIN fb_questions qq ON qq.id=a.question_id LEFT JOIN users u ON u.id=r.student_id
                      WHERE a.score<5 AND COALESCE(a.why,'')!='' ORDER BY a.id DESC LIMIT 30""", db=db)
         return render_template("admin/feedback.html", overall=overall, by_teacher=by_teacher, by_group=by_group,
                                notes=notes, month=month, qs=questions(db, active_only=False),
-                               sections=SECTIONS, label=section_label)
+                               sections=SECTIONS, label=section_label, renew_rows=renew_rows,
+                               stopped=sum(r["stopped"] for r in renew_rows),
+                               renewed=sum(r["renewed"] for r in renew_rows))
+
+    @app.route("/admin/nonrenewed")
+    @need("owner", "admin", "ops", "supervisor")
+    def admin_nonrenewed():
+        """طلبة ماجددوش: name, level, the instructor, and whether anybody has called him yet."""
+        db = __import__("zia.db", fromlist=["get_db"]).get_db()
+        rows = nonrenewed(db)
+        return render_template("admin/nonrenewed.html", rows=rows,
+                               waiting=len([r for r in rows if not r["fu_status"]]),
+                               touched=len([r for r in rows if r["fu_status"]]))

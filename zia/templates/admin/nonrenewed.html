@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('The students who did not renew') }}</h1>
+<div class="muted">{{ _('Who finished a level and did not carry on, with his level and his instructor, so somebody calls him.') }}</div></div></div>
+<div class="stats"><div class="stat"><span>{{ _('Did not renew') }}</span><b class="en">{{ rows|length }}</b></div>
+<div class="stat"><span>{{ _('Nobody called him yet') }}</span><b class="en">{{ waiting }}</b></div>
+<div class="stat"><span>{{ _('Followed up') }}</span><b class="en">{{ touched }}</b></div></div>
+<div class="card"><div class="tablewrap"><table class="xls"><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Level') }}</th><th>{{ _('Instructor') }}</th><th>{{ _('Group') }}</th><th>{{ _('Last lecture') }}</th><th>{{ _('Follow-up') }}</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{ url_for('admin_student', sid=r.student_id) }}">{{ r.name }}</a></td><td class="en">{{ r.lnum }}</td><td>{{ r.tname or '—' }}</td><td>{{ r.gname }}</td><td class="en">{{ r.last|d }}</td><td>{{ _(r.fu_status|capitalize) if r.fu_status else _('Nobody called him yet') }}</td><td><a class="btn small" href="{{ url_for('admin_student', sid=r.student_id) }}">{{ _('Open his file') }}</a></td></tr>{% else %}<tr><td colspan="7" class="muted">{{ _('Nothing here. Every student of a finished level carried on.') }}</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}
