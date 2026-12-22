@@ -2492,6 +2492,9 @@ def register(app):
         if not u:
             abort(404)
         consent_row = q("SELECT * FROM consents WHERE user_id=? ORDER BY id DESC LIMIT 1", (sid,), one=True)
+        fb_rows = q("""SELECT r.*, g.name gname, (SELECT AVG(a.score) FROM fb_answers a WHERE a.response_id=r.id) avg_score
+                       FROM fb_responses r LEFT JOIN groups g ON g.id=r.group_id
+                       WHERE r.student_id=? ORDER BY r.submitted_at DESC LIMIT 6""", (sid,), db=db)
         enr = []
         enr_rows = q("""SELECT e.*, l.number lnum, l.price, l.name_en lname, g.name gname, g.start_date gstart
                         FROM enrollments e JOIN levels l ON l.id=e.level_id LEFT JOIN groups g ON g.id=e.group_id
@@ -2626,7 +2629,7 @@ def register(app):
                         WHERE student_id=? AND status='approved'""", (sid,), one=True)["s"]
         money_back = q("""SELECT COALESCE(SUM(amount),0) s FROM refunds
                           WHERE student_id=? AND kind='cash' AND status='confirmed'""", (sid,), one=True)["s"]
-        return render_template("admin/student.html", consent=consent_row, u=u, enr=enr, accounts=enr, enr_levels=enr_levels,
+        return render_template("admin/student.html", consent=consent_row, fb=fb_rows, u=u, enr=enr, accounts=enr, enr_levels=enr_levels,
                                acct_tot=acct_tot, lvl_price=prefill_price, book_form=book_form,
                                refunds=refs_rows,
                                money_in=money_in, money_back=money_back, today=S.today().isoformat(), att=att, per=per, open_groups=open_groups, levels=active_levels(),
@@ -5050,6 +5053,10 @@ def register(app):
             for b_ in q("""SELECT student_id, level_sequence, levels, level_id FROM bookings
                            WHERE student_id IN (%s) ORDER BY id""" % marks, tuple(m["id"] for m in rows_), db=db):
                 latest_bk[b_["student_id"]] = b_
+        fb_rows = q("""SELECT r.lecture_no, r.submitted_at, u.name sname,
+                              (SELECT AVG(a.score) FROM fb_answers a WHERE a.response_id=r.id) avg_score
+                       FROM fb_responses r LEFT JOIN users u ON u.id=r.student_id
+                       WHERE r.group_id=? ORDER BY r.lecture_no, r.submitted_at""", (gr["id"],), db=db)
         can_note = g.user["role"] in GROUP_NOTE_WRITERS
         note_counts = {}
         if can_note and rows_:
@@ -5087,7 +5094,7 @@ def register(app):
         qsess = q("SELECT * FROM sessions WHERE group_id=? ORDER BY number", (gr["id"],))
         qcount = q("SELECT COUNT(*) c FROM quiz_questions WHERE level_id=? AND session_number=?", (gr["level_id"], cur["number"]), one=True)["c"] if cur else 0
         end_date = sessions[-1]["date"] if sessions else None
-        return render_template(template, g_=gr, sessions=sessions, cur=cur, members=mem, can_note=can_note, fmt_=_r3.fmt, zoom_ok=zoom.configured(db), smat=smat, qcount=qcount, qsess=qsess, end_date=end_date,
+        return render_template(template, g_=gr, sessions=sessions, cur=cur, members=mem, can_note=can_note, fb=fb_rows, fmt_=_r3.fmt, zoom_ok=zoom.configured(db), smat=smat, qcount=qcount, qsess=qsess, end_date=end_date,
                                exam_ready=bool(exam and q("SELECT 1 FROM exam_questions WHERE exam_id=?", (exam["id"],), one=True)),
                                materials=q("SELECT * FROM materials WHERE group_id=? ORDER BY created_at DESC", (gr["id"],)),
                                cancels=S.group_cancellations(db, gr["id"]), makeups=S.group_makeups(db, gr["id"]), **extra)

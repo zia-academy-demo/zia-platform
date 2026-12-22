@@ -25,6 +25,10 @@
 <select name="covered_for"><option value="">{{ _('Covered nobody') }}</option>{% for t in (teachers if teachers is defined else []) %}<option value="{{ t.id }}" {{ 'selected' if cur.covered_for==t.id }}>{{ _('Covering for') }} {{ t.name }}</option>{% endfor %}</select>
 <button class="btn small">{{ _('Save') }}</button></form>
 <p class="muted small" style="margin:4px 0 0">{{ _('The hours of this lecture go to the man written here, and the group instructor is not paid for them. The next lecture goes back to him on its own.') }}</p></div>{% endif %}
+{% if fb %}<div class="li" style="margin-top:12px"><b>{{ _('Student feedback') }}</b>
+<div class="tablewrap" style="margin-top:6px"><table><thead><tr><th>{{ _('Lecture') }}</th><th>{{ _('Student') }}</th><th>{{ _('Satisfaction') }}</th><th>{{ _('When') }}</th></tr></thead><tbody>
+{% for f in fb %}<tr><td class="en">{{ f.lecture_no }}</td><td>{{ f.sname }}</td><td class="en">{{ (f.avg_score*10)|round|int }}%</td><td class="en">{{ f.submitted_at|dt }}</td></tr>{% endfor %}
+</tbody></table></div></div>{% endif %}
 <h4 style="margin-top:18px">{{ _('Hold, defer or compensate this session') }}</h4>
 {% if cur.on_hold %}<div class="flash warn">{{ _('This session is on hold: it is out of the students and the instructor schedule until you defer it or compensate it.') }}</div>{% endif %}
 {% if cur.shift_note == 'compensated' and cur.moved_from %}
