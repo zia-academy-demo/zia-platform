@@ -5,7 +5,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 91
+SCHEMA_VERSION = 92
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -370,6 +370,8 @@ def init_schema(db):
         _migrate_79(db)
     if ver < 80:
         _migrate_80(db)
+    if ver < 92:
+        _migrate_92(db)
     if ver < 91:
         _migrate_91(db)
     if ver < 90:
@@ -1240,6 +1242,26 @@ QUESTIONS_88 = [
     ('material', 20, 'ما مدى استفادتك من المواد التعليمية في المذاكرة والتطبيق وتحسين مستواك؟'),
     ('nps', 21, 'ما مدى احتمالية أن ترشّح ZIA Academy لأصدقائك أو معارفك؟'),
 ]
+
+
+def _seed_policies(db):
+    """Fill any paper that is still empty from the module the deploy carries. Never overwrites words already there."""
+    try:
+        from .policy_seed import SEED
+    except Exception:
+        SEED = {}
+    for kind, body in (SEED or {}).items():
+        if kind in ("rules", "private", "group") and (body or "").strip():
+            row = db.execute("SELECT body FROM policy_texts WHERE kind=?", (kind,)).fetchone()
+            if row is not None and not (row[0] or "").strip():
+                db.execute("UPDATE policy_texts SET body=?, updated_at=datetime('now') WHERE kind=?", (body, kind))
+
+
+def _migrate_92(db):
+    """Schema 92: the venue rules arrive, so all three papers are complete."""
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='policy_texts'").fetchone():
+        return
+    _seed_policies(db)
 
 
 def _migrate_91(db):
