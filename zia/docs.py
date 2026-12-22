@@ -1,14 +1,27 @@
-"""The contract and the house rules: two texts the office owns, and a student's own record of reading and agreeing."""
+"""The papers the office owns: the venue rules and the two contracts, and each student's record of reading and agreeing.
+
+Three separate documents. Every student gets the venue rules plus the contract of his own course: the private one on a
+private course, the group one on a group course. Each document is versioned on its own.
+"""
 from flask import abort, g, redirect, render_template, request, url_for
 
 from . import services as S
 from .db import audit, ex, get_db, q
 
-KINDS = ("contract", "rules")
+KINDS = ("rules", "private", "group")
+TITLES = {"rules": "قواعد المكان", "private": "عقد البرايفت", "group": "عقد الجروب"}
 
 
 def texts(db):
     return {r["kind"]: dict(r) for r in q("SELECT * FROM policy_texts", db=db)}
+
+
+def student_kinds(db, uid):
+    """The papers this student gets: the venue rules, and the contract of his own course type."""
+    r = q("""SELECT g.format f FROM enrollments e JOIN groups g ON g.id=e.group_id
+             WHERE e.student_id=? AND e.status='active' ORDER BY e.id DESC LIMIT 1""", (uid,), one=True, db=db)
+    fmt = ((r["f"] if r else "") or "").lower()
+    return ("rules", "private" if fmt == "private" else "group")
 
 
 def docs_of(db, uid):
@@ -16,10 +29,10 @@ def docs_of(db, uid):
 
 
 def send(db, uid, by=None):
-    """Give the student the two texts: one notification, and a record that waits for his tick."""
+    """Give the student his papers: one notification each, and a record that waits for his tick."""
     t = texts(db)
     made = 0
-    for kind in KINDS:
+    for kind in student_kinds(db, uid):
         row = t.get(kind)
         if not row or not (row["body"] or "").strip():
             continue
@@ -52,24 +65,25 @@ def register_docs(app, ns):
     @app.route("/admin/policies", methods=["GET", "POST"])
     @need("owner", "admin")
     def admin_policies():
-        """The two texts themselves. Pasting new words makes a new version, and old agreements keep theirs."""
+        """The three papers themselves. Pasting new words makes a new version, and old agreements keep theirs."""
         db = get_db()
         if request.method == "POST":
-            for kind in KINDS:
-                body = (request.form.get("body_" + kind) or "").strip()
-                title = clean(request.form.get("title_" + kind), 120)
+            kind = (request.form.get("kind") or "").strip()
+            if kind in KINDS:
+                body = (request.form.get("body") or "").strip()
+                title = clean(request.form.get("title"), 120)
                 row = q("SELECT * FROM policy_texts WHERE kind=?", (kind,), one=True, db=db)
-                if not row:
-                    continue
-                changed = body != (row["body"] or "") or title != (row["title"] or "")
-                ex("""UPDATE policy_texts SET title=?, body=?, updated_at=datetime('now'),
-                      version=version+? WHERE kind=?""",
-                   (title or row["title"], body, 1 if changed else 0, kind), db=db)
-            audit(g.user["id"], "policies_saved", "", db=db)
+                if row:
+                    changed = body != (row["body"] or "") or title != (row["title"] or "")
+                    ex("""UPDATE policy_texts SET title=?, body=?, updated_at=datetime('now'),
+                          version=version+? WHERE kind=?""",
+                       (title or row["title"], body, 1 if changed else 0, kind), db=db)
+                    audit(g.user["id"], "policies_saved", kind, db=db)
             commit()
             flash_(tr(g.lang, "Saved."))
             return redirect(url_for("admin_policies"))
-        return render_template("admin/policies.html", t=texts(db), kinds=KINDS)
+        return render_template("admin/policies.html", t=texts(db), kinds=KINDS,
+                               edit=(request.args.get("edit") or "").strip(), titles=TITLES)
 
     @app.route("/admin/students/<int:sid>/docs", methods=["POST"])
     @need("owner", "admin", "ops")

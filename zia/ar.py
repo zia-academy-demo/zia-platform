@@ -3073,6 +3073,10 @@ Clear the filters ||| امسح الفلاتر
 Student name ||| اسم الطالب
 Part of the name ||| جزء من الاسم
 The date is the last lecture of the group ||| التاريخ هو آخر محاضرة في المجموعة
+Three papers: the venue rules, the private contract and the group contract. Every student gets the venue rules plus the contract of his own course. Changing the words makes a new version; the old agreements keep the version they were made on. ||| تلات ورقات: قواعد المكان، وعقد البرايفت، وعقد الجروب. كل طالب بياخد قواعد المكان + عقد نوع كورسه. لو غيّرت الكلام بيتعمل نسخة جديدة، والموافقات القديمة بتفضل على نسختها.
+Nothing written yet. ||| مفيش كلام مكتوب لسه.
+The private contract ||| عقد البرايفت
+The group contract ||| عقد الجروب
 """
 
 AR = {}

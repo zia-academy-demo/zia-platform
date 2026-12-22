@@ -1,12 +1,19 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><div><h1>{{ _('The contract and the house rules') }}</h1>
-<div class="muted">{{ _('The words here are what the student gets after he pays and registers. Changing them makes a new version; the old agreements keep the version they were made on.') }}</div></div></div>
-<form method="post" class="stack card">{{ m.csrf_in() }}
+<div class="muted">{{ _('Three papers: the venue rules, the private contract and the group contract. Every student gets the venue rules plus the contract of his own course. Changing the words makes a new version; the old agreements keep the version they were made on.') }}</div></div></div>
 {% for kind in kinds %}{% set r = t.get(kind) %}{% if r %}
-<h3>{{ r.title }}</h3>
-<label>{{ _('The title') }}<input name="title_{{ kind }}" value="{{ r.title }}" maxlength="120"></label>
-<label>{{ _('The text') }}<textarea name="body_{{ kind }}" rows="10" style="font-family:inherit">{{ r.body }}</textarea></label>
-<p class="muted small">{{ _('Version') }} <span class="en">{{ r.version }}</span> · {{ _('Last change') }} <span class="en">{{ r.updated_at|dt }}</span></p>
+<div class="card">
+<div class="row gap" style="align-items:center"><h3 style="margin:0">{{ titles.get(kind, r.title) }}</h3><span class="grow"></span>
+<span class="muted small">{{ _('Version') }} <span class="en">{{ r.version }}</span> · {{ _('Last change') }} <span class="en">{{ r.updated_at|dt }}</span></span></div>
+{% if edit == kind %}
+<form method="post" class="stack" style="margin-top:12px">{{ m.csrf_in() }}<input type="hidden" name="kind" value="{{ kind }}">
+<label>{{ _('The title') }}<input name="title" value="{{ r.title }}" maxlength="120"></label>
+<label>{{ _('The text') }}<textarea name="body" rows="16" style="font-family:inherit">{{ r.body }}</textarea></label>
+<div class="row gap"><button class="btn primary">{{ _('Save') }}</button><a class="btn" href="{{ url_for('admin_policies') }}">{{ _('Cancel') }}</a></div></form>
+{% else %}
+<div style="white-space:pre-wrap;line-height:1.9;margin:12px 0">{{ r.body or _('Nothing written yet.') }}</div>
+<a class="btn" href="{{ url_for('admin_policies', edit=kind) }}">{{ _('Edit') }}</a>
+{% endif %}
+</div>
 {% endif %}{% endfor %}
-<button class="btn primary">{{ _('Save') }}</button></form>
 {% endblock %}

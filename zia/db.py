@@ -5,7 +5,7 @@ import re
 import sqlite3
 from flask import g, current_app
 
-SCHEMA_VERSION = 89
+SCHEMA_VERSION = 91
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
@@ -370,6 +370,10 @@ def init_schema(db):
         _migrate_79(db)
     if ver < 80:
         _migrate_80(db)
+    if ver < 91:
+        _migrate_91(db)
+    if ver < 90:
+        _migrate_90(db)
     if ver < 89:
         _migrate_89(db)
     if ver < 88:
@@ -1236,6 +1240,43 @@ QUESTIONS_88 = [
     ('material', 20, 'ما مدى استفادتك من المواد التعليمية في المذاكرة والتطبيق وتحسين مستواك؟'),
     ('nps', 21, 'ما مدى احتمالية أن ترشّح ZIA Academy لأصدقائك أو معارفك؟'),
 ]
+
+
+def _migrate_91(db):
+    """Schema 91: the paper that was only "the contract" is named for what it is, the group contract."""
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='policy_texts'").fetchone():
+        return
+    db.execute("UPDATE policy_texts SET title='عقد الجروب' WHERE kind='group' AND (title='' OR title='العقد')")
+    db.execute("UPDATE policy_texts SET title='عقد البرايفت' WHERE kind='private' AND title=''")
+    db.execute("UPDATE policy_texts SET title='قواعد المكان' WHERE kind='rules' AND title=''")
+
+
+def _migrate_90(db):
+    """Schema 90: three papers, not two.
+
+    The venue rules and two contracts, one for a private course and one for a group course. The row that used to be
+    called "contract" becomes the group contract, and every agreement already made follows it. Each keeps its own
+    version, so changing one never touches the others.
+    """
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='policy_texts'").fetchone():
+        return
+    kinds = {r[0] for r in db.execute("SELECT kind FROM policy_texts")}
+    if "contract" in kinds:
+        db.execute("UPDATE policy_texts SET kind='group' WHERE kind='contract'")
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='student_docs'").fetchone():
+            db.execute("UPDATE student_docs SET kind='group' WHERE kind='contract'")
+    for kind, title in (("rules", "قواعد المكان"), ("private", "عقد البرايفت"), ("group", "عقد الجروب")):
+        db.execute("INSERT INTO policy_texts(kind,title) VALUES(?,?) ON CONFLICT(kind) DO NOTHING", (kind, title))
+    # the owner's own words, dropped in once: the module is not in the repository, it travels with the deploy
+    try:
+        from .policy_seed import SEED
+    except Exception:
+        SEED = {}
+    for kind, body in (SEED or {}).items():
+        if kind in ("rules", "private", "group") and (body or "").strip():
+            row = db.execute("SELECT body FROM policy_texts WHERE kind=?", (kind,)).fetchone()
+            if row is not None and not (row[0] or "").strip():
+                db.execute("UPDATE policy_texts SET body=?, updated_at=datetime('now') WHERE kind=?", (body, kind))
 
 
 def _migrate_89(db):
