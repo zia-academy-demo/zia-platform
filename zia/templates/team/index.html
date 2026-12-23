@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><div><h1>{{ _('Team') }}</h1><div class="muted">{{ _('Instructors') if kind == 'teacher' else _('Admins') }} · <span>{{ month|mo }}</span></div></div>
-<div class="row gap">{% if me.role in ('owner', 'admin', 'management') %}<a class="btn" href="{{ url_for('team_home', team='admin' if kind == 'teacher' else 'teacher') }}">{{ _('The other team') }}</a>{% endif %}<a class="btn" href="{{ url_for('team_permissions', team=kind) }}">{{ _('Permissions') }}</a></div></div>
+<div class="row gap">{% if me.role in ('owner', 'admin', 'management') %}<a class="btn" href="{{ url_for('team_home', team='admin' if kind == 'teacher' else 'teacher') }}">{{ _('The other team') }}</a>{% endif %}{% if me.role == 'owner' %}<a class="btn" href="{{ url_for('team_permissions', team=kind) }}">{{ _('Permissions') }}</a>{% endif %}</div></div>
 <div class="card"><div class="row gap wrap" style="align-items:center">
 <h3 style="margin:0">{{ _('The period') }}</h3><span class="grow"></span>
 {{ m.rangebar('team_home', rng, a, b) }}

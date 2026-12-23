@@ -206,7 +206,7 @@ def register_team(app, ns):
         return redirect(request.form.get("next") or url_for("team_person", uid=tid or g.user["id"]))
 
     @app.route("/team/permissions")
-    @need("supervisor", "ops", "management", "admin")
+    @need("owner")
     def team_permissions():
         db = get_db()
         kind = kind_of(g.user, request.args.get("team"))
