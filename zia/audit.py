@@ -491,7 +491,7 @@ def register_audit(app, ns):
     from flask import render_template, request, g
 
     @app.route("/audit")
-    @need("management", "supervisor", "accountant")
+    @need("owner")
     def audit_log():
         from zia.db import get_db
         db = get_db()

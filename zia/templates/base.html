@@ -86,6 +86,8 @@
   {% endif %}
   {# the permissions matrix is the owner's page alone: no other seat carries the link, and the route refuses them #}
   {% if me.role == 'owner' %}{% set nav = nav + [('team_permissions','Permissions')] %}{% endif %}
+  {# his order, 23 Dec: the permissions matrix and the movement log are the owner's alone, in every menu and every department #}
+  {% set own = namespace(l=[]) %}{% for ep, lab in nav %}{% if me.role == 'owner' or ep not in ('team_permissions','audit_log') %}{% set own.l = own.l + [(ep, lab)] %}{% endif %}{% endfor %}{% set nav = own.l %}
   {% set shown = namespace(e=[]) %}{% for ep, label in nav %}{% if ep not in shown.e %}{% set shown.e = shown.e + [ep] %}{% set p = ep[:-1] if ep.endswith('s') else ep %}<a href="{{ url_for(ep) }}" class="{{ 'on' if (request.endpoint or '') == ep or (ep != 'admin_home' and (request.endpoint or '').startswith(p)) else '' }}">{{ _(label) }}{% if ep == 'admin_followups' and fup_count() %}<span class="navcount">{{ fup_count() }}</span>{% endif %}</a>{% endif %}{% endfor %}
   </nav>
   <div class="side-foot"><span class="slogan" dir="ltr">Get ready for the world</span></div>
