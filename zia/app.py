@@ -3238,7 +3238,7 @@ def register(app):
                                teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"), tab=request.args.get("tab", "list"))
 
     @app.route("/admin/private/new", methods=["POST"])
-    @need("admin")
+    @need("admin", "supervisor", "ops")
     def admin_private_new():
         f = request.form
         try:
@@ -3303,7 +3303,7 @@ def register(app):
         return redirect(url_for("admin_private"))
 
     @app.route("/admin/private/<int:pid>/<act>", methods=["POST"])
-    @need("admin")
+    @need("admin", "supervisor", "ops")
     def admin_private_act(pid, act):
         if act == "paid":
             ex("UPDATE private_sessions SET paid=1 WHERE id=?", (pid,))

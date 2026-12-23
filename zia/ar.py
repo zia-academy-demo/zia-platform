@@ -1740,6 +1740,9 @@ Open make-ups ||| تعويضات مفتوحة
 Nothing scheduled today. ||| مفيش محاضرات النهاردة.
 No group is below that attendance. ||| مفيش مجموعة تحت النسبة دي.
 No open make-ups. ||| مفيش تعويضات مفتوحة.
+Make-up lectures: scheduling one for a student ||| المحاضرات التعويضية: جدولة محاضرة لطالب
+Free trial lectures: the sessions and placing a student ||| المحاضرات المجانية: إنشاء المواعيد وتوزيع الطالب
+Oral placement test: the slot, the instructor and the free flag ||| تحديد المستوى الشفوي: الموعد والمدرس وتحديد المجاني
 Low attendance < 70% ||| حضور أقل من 70%
 first at ||| أول محاضرة
 out of ||| من أصل
