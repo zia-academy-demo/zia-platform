@@ -1740,6 +1740,8 @@ Open make-ups ||| تعويضات مفتوحة
 Nothing scheduled today. ||| مفيش محاضرات النهاردة.
 No group is below that attendance. ||| مفيش مجموعة تحت النسبة دي.
 No open make-ups. ||| مفيش تعويضات مفتوحة.
+No one in this team yet. ||| مفيش حد في الفريق ده لسه.
+Every figure in the table follows this period: the groups, the lectures, the attendance, the late starts, the materials, the commitment and the admin team counts. What does not follow it: the student rating, which is every rating ever given, the last action, which is the last thing he did whenever it was, and the monthly evaluation, which stays the month above. ||| كل رقم في الجدول بيتبع الفترة دي: المجموعات، المحاضرات، الحضور، التأخير، المواد، الالتزام، وأرقام فريق الأدمن. اللي مابيتبعهاش: تقييم الطلاب (كل التقييمات من الأول)، وآخر حركة (آخر حاجة عملها مهما كان وقتها)، والتقييم الشهري (بيفضل على الشهر اللي فوق).
 Came in during the period ||| دخل في الفترة
 Called in the period ||| اتكلمت في الفترة
 Original lecture ||| المحاضرة الأصلية

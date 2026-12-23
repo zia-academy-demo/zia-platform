@@ -79,9 +79,12 @@ def register_team(app, ns):
         return a.isoformat(), b.isoformat(), (b + timedelta(days=1)).isoformat(), preset
 
     def kind_of(user, want=None):
-        """The team this seat heads. The owners may open either team."""
+        """The team this seat heads. The supervisor heads the instructors, the operations manager heads the admin
+        team, and the owner sees both on one page; the admin and management seats keep their own switch."""
         mine = HEAD_OF.get(user["role"])
-        if user["role"] in ("owner", "admin", "management"):
+        if user["role"] == "owner":
+            return want if want in ("teacher", "admin", "both") else "both"
+        if user["role"] in ("admin", "management"):
             return want if want in ("teacher", "admin") else (mine or "teacher")
         if not mine:
             abort(403)
@@ -104,17 +107,21 @@ def register_team(app, ns):
         return HEAD_OF.get(user["role"]) == kind
 
     def figures(db, person, kind, month, rng):
-        out = dict(hr.stats(db, person["id"], month))
+        # every figure follows the period on screen; the monthly evaluation stays the month it names
+        a_r, b_r = rng[0], rng[1]
+        out = dict(hr.stats_range(db, person["id"], a_r, b_r))
         out["act"] = hr.today_activity(db, person["id"], S.today().isoformat())
         out["ev"] = q("SELECT * FROM hr_evaluations WHERE user_id=? AND month=?", (person["id"], month), one=True, db=db)
         if kind == "teacher":
-            out["groups"] = q("SELECT COUNT(*) c FROM groups WHERE teacher_id=? AND status IN ('forming','active')",
-                              (person["id"],), one=True, db=db)["c"]
+            out["groups"] = q("""SELECT COUNT(DISTINCT s.group_id) c FROM sessions s JOIN groups g ON g.id=s.group_id
+                                 WHERE COALESCE(s.taught_by, g.teacher_id)=? AND s.date>=? AND s.date<=?""",
+                              (person["id"], a_r, b_r), one=True, db=db)["c"]
             r = q("SELECT COUNT(*) n, AVG(stars) a FROM instructor_ratings WHERE teacher_id=?", (person["id"],), one=True, db=db)
             out["ratings"], out["stars"] = (r["n"] or 0), (round(r["a"], 1) if r["a"] else None)
             a = q("""SELECT SUM(a.status IN ('present','late')) p, COUNT(*) n FROM attendance a
-                     JOIN sessions s ON s.id=a.session_id JOIN groups g ON g.id=s.group_id WHERE g.teacher_id=?""",
-                  (person["id"],), one=True, db=db)
+                     JOIN sessions s ON s.id=a.session_id JOIN groups g ON g.id=s.group_id
+                     WHERE g.teacher_id=? AND s.date>=? AND s.date<=?""",
+                  (person["id"], a_r, b_r), one=True, db=db)
             out["att"] = round(100 * (a["p"] or 0) / a["n"]) if a["n"] else None
         else:
             out["enrollments"] = q("SELECT COUNT(*) c FROM enrollments WHERE created_by=? AND substr(created_at,1,7)=?",
@@ -156,8 +163,9 @@ def register_team(app, ns):
             return redirect(url_for("team_home", team=kind, month=month))
         a, b, bn, rng_name = range_arg()
         rng = (a, b, bn)
-        rows = [dict(p, f=figures(db, p, kind, month, rng)) for p in team(db, kind)]
-        return render_template("team/index.html", rows=rows, kind=kind, month=month, a=a, b=b, rng=rng_name,
+        rows_t = [dict(p, f=figures(db, p, "teacher", month, rng)) for p in team(db, "teacher")] if kind in ("teacher", "both") else []
+        rows_a = [dict(p, f=figures(db, p, "admin", month, rng)) for p in team(db, "admin")] if kind in ("admin", "both") else []
+        return render_template("team/index.html", rows_t=rows_t, rows_a=rows_a, kind=kind, month=month, a=a, b=b, rng=rng_name,
                                instructors=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name", db=db))
 
     @app.route("/team/<int:uid>")
@@ -213,5 +221,7 @@ def register_team(app, ns):
     def team_permissions():
         db = get_db()
         kind = kind_of(g.user, request.args.get("team"))
+        if kind == "both":
+            kind = "teacher"
         rows = team(db, kind)
         return render_template("team/permissions.html", rows=rows, kind=kind, matrix=ROWS, cols=COLS)

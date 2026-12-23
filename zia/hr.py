@@ -320,6 +320,29 @@ def stats(db, uid, month):
     return _stats_of(sess, priv, materials, tasks, postponements, cancellations, entered, ev)
 
 
+def stats_range(db, uid, a, b):
+    """The same figures as stats(), read over any two dates instead of one calendar month: the team page's period
+    control has to move every column, not only the admin ones. The evaluation is not here: it stays monthly."""
+    sess = q("""SELECT s.* FROM sessions s JOIN groups g ON g.id=s.group_id
+                WHERE COALESCE(s.taught_by, g.teacher_id)=? AND s.date>=? AND s.date<=?""" + TAUGHT_SESSION + """ ORDER BY s.date""",
+             (uid, a, b), db=db)
+    priv = q("SELECT * FROM private_sessions WHERE teacher_id=? AND date>=? AND date<=?", (uid, a, b), db=db)
+    materials = q("SELECT COUNT(*) c FROM materials WHERE uploaded_by=? AND substr(created_at,1,10)>=? AND substr(created_at,1,10)<=?",
+                  (uid, a, b), one=True, db=db)["c"]
+    tasks = q("""SELECT COUNT(*) c FROM session_material sm JOIN sessions s ON s.id=sm.session_id
+                 JOIN groups g ON g.id=s.group_id WHERE s.taught_by=? AND sm.task_released=1
+                 AND s.date>=? AND s.date<=?""" + TAUGHT_SESSION, (uid, a, b), one=True, db=db)["c"]
+    postponements = q("""SELECT COUNT(*) c FROM session_cancellations c JOIN groups g ON g.id=c.group_id
+                         WHERE g.teacher_id=? AND c.scope='group' AND c.undone=0
+                         AND c.from_date>=? AND c.from_date<=?""" + TAUGHT_CANCEL, (uid, a, b), one=True, db=db)["c"]
+    cancellations = q("""SELECT COUNT(*) c FROM sessions s JOIN groups g ON g.id=s.group_id
+                         WHERE s.taught_by=? AND s.status='cancelled' AND s.date>=? AND s.date<=?""" + TAUGHT_SESSION,
+                      (uid, a, b), one=True, db=db)["c"]
+    entered = q("""SELECT COUNT(*) c FROM attendance a JOIN sessions s ON s.id=a.session_id
+                   WHERE a.marked_by=? AND s.date>=? AND s.date<=?""", (uid, a, b), one=True, db=db)["c"]
+    return _stats_of(sess, priv, materials, tasks, postponements, cancellations, entered, None)
+
+
 def stats_map(db, uids, month):
     """stats() for a whole team in eight queries instead of seven per person: the payroll screen was 87 queries."""
     uids = sorted({int(u) for u in uids if u})
