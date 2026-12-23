@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block body %}
+<div class="page-h"><div><h1>{{ _('Today') }}</h1><div class="muted">{{ day }} · {{ _('what you teach today, in order') }}</div></div>
+<a class="btn" href="{{ url_for('teacher_schedule') }}">{{ _('Schedule') }}</a></div>
+<div class="card"><h3>{{ _('Your lectures today') }}</h3>
+{% for i in items %}<div class="li" style="display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0">
+<div class="en" style="min-width:96px;font-weight:700">{{ i.start }}–{{ i.end }}</div>
+<div class="grow"><b>{{ i.title }}</b>
+{% if i.kind == 'group' %}<div class="muted small">{{ _('Lecture') }} {{ i.number }} · {% if i.mode == 'online' %}{{ _('Online') }}{% else %}{{ _('In person') }}{% endif %}</div>
+{% elif i.kind == 'trial' %}<div class="muted small">{{ _('Trial lecture') }}</div>
+{% else %}<div class="muted small">{{ _('Private lecture') }}{% if i.mode == 'online' %} · {{ _('Online') }}{% endif %}</div>{% endif %}</div>
+{% if i.kind == 'group' %}<a class="btn small primary" href="{{ url_for('teacher_group', gid=i.gid, session=i.sid) }}">{{ _('Attendance') }}</a>
+{% if i.link %}<a class="btn small" href="{{ i.link }}" target="_blank" rel="noopener">{{ _('The link') }}</a>{% endif %}
+{% else %}<a class="btn small" href="{{ url_for('teacher_schedule') }}">{{ _('Schedule') }}</a>{% endif %}
+</div>{% else %}<p class="muted">{{ _('No lectures today.') }}</p>{% endfor %}</div>
+<div class="card"><h3>{{ _('Materials still to upload') }}</h3>
+{% for d in due %}<div class="li" style="display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0">
+<div class="en" style="min-width:96px">{{ d.date }}</div><div class="grow"><b>{{ d.gname }}</b><div class="muted small">{{ _('Lecture') }} {{ d.number }}</div></div>
+<a class="btn small" href="{{ url_for('teacher_group', gid=d.gid) }}">{{ _('Open the group') }}</a></div>
+{% else %}<p class="muted">{{ _('Nothing waiting.') }}</p>{% endfor %}</div>
+{% endblock %}

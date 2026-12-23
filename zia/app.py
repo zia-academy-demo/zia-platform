@@ -5304,6 +5304,40 @@ def register(app):
         flash_(tr(g.lang, "Saved."))
         return redirect(url_for("teacher_group" if g.user["role"] == "teacher" else "admin_group", gid=gr["id"], session=sid))
 
+    @app.route("/teacher/today")
+    @need("teacher")
+    def teacher_today():
+        """The instructor's day: what he teaches, in order, and what is still on him."""
+        db = get_db()
+        day = S.today().isoformat()
+        items = []
+        for r in q("""SELECT s.id, s.start_time, s.end_time, s.number, g.id gid, g.name gname, g.mode, g.online_link
+                      FROM sessions s JOIN groups g ON g.id=s.group_id
+                      WHERE g.teacher_id=? AND s.date=? AND s.status!='cancelled' AND s.on_hold=0""",
+                   (g.user["id"], day), db=db):
+            items.append({"kind": "group", "start": r["start_time"], "end": r["end_time"], "title": r["gname"],
+                          "mode": r["mode"], "gid": r["gid"], "sid": r["id"], "link": r["online_link"] or "",
+                          "who": "", "number": r["number"]})
+        for r in q("""SELECT * FROM trial_sessions WHERE teacher_id=? AND date=? AND status='scheduled'""",
+                   (g.user["id"], day), db=db):
+            items.append({"kind": "trial", "start": r["start_time"], "end": r["end_time"],
+                          "title": r["note"] or "", "mode": r["mode"], "gid": None, "sid": r["id"],
+                          "link": r["online_link"] or "", "who": "", "number": 0})
+        for r in q("""SELECT p.*, u.name sname FROM private_sessions p JOIN users u ON u.id=p.student_id
+                      WHERE p.teacher_id=? AND p.date=? AND p.status='scheduled'""",
+                   (g.user["id"], day), db=db):
+            items.append({"kind": "private", "start": r["start_time"], "end": r["end_time"], "title": r["sname"],
+                          "mode": r["mode"], "gid": None, "sid": r["id"], "link": r["location"] or "",
+                          "who": r["sname"], "number": 0})
+        items.sort(key=lambda x: x["start"] or "")
+        # what he taught in the last week and has not put a material on the group for yet
+        due = q("""SELECT s.id, s.date, s.number, g.id gid, g.name gname FROM sessions s JOIN groups g ON g.id=s.group_id
+                   WHERE g.teacher_id=? AND s.date<=? AND s.date>=? AND s.status='held'
+                     AND NOT EXISTS (SELECT 1 FROM materials m WHERE m.group_id=g.id AND substr(m.created_at,1,10)>=s.date)
+                   ORDER BY s.date DESC LIMIT 12""",
+                (g.user["id"], day, (S.today() - timedelta(days=7)).isoformat()), db=db)
+        return render_template("teacher/today.html", day=day, items=items, due=due)
+
     @app.route("/teacher/schedule")
     @need("teacher")
     def teacher_schedule():
