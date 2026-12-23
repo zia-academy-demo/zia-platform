@@ -4,10 +4,15 @@
 {% if can_add %}<a class="btn primary" href="{{ url_for('hr_employee_new') }}">＋ {{ _('Add an employee') }}</a>{% endif %}
 <a class="btn" href="{{ url_for('admin_users') }}">{{ _('Accounts') }}</a>{% if me.role in ('owner','admin','ops','management','supervisor') %}<a class="btn" href="{{ url_for('hr_applicants') }}">{{ _('Hiring') }}</a>{% endif %}{% if me.role in ('owner','admin','ops','management') %}<a class="btn" href="{{ url_for('hr_documents') }}">{{ _('Documents') }}</a>{% endif %}<a class="btn" href="{{ url_for('hr_leaderboard', month=month) }}">{{ _('Leaderboard') }}</a>{% if money_ok %}<a class="btn" href="{{ url_for('hr_payroll', month=month) }}">{{ _('Payroll') }}</a>{% endif %}</div></div>
 <form method="get" class="row gap"><label>{{ _('Month') }}<input type="month" name="month" data-dt-show="mo" value="{{ month }}" onchange="this.form.submit()"></label></form>
-<div class="stats"><div class="stat"><span>{{ _('On the team') }}</span><b>{{ team }}</b></div>
-<div class="stat"><span>{{ _('Instructors') }}</span><b>{{ teachers }}</b></div>
-{% if money_ok %}<div class="stat"><span>{{ _('Payroll this month') }}</span><b>{{ money(total) }}</b></div>{% endif %}
-<div class="stat"><span>{{ _('Best instructor') }}</span><b>{{ best.name if best else '—' }}</b><small>{{ best.st.total if best else '' }}</small></div></div>
+<div class="stats">
+<a class="stat{{ ' on' if card == 'team' }}" href="{{ url_for('hr_home') }}?card=team&month={{ month }}"><b>{{ team }}</b><span>{{ _('On the team') }}</span></a>
+<a class="stat{{ ' on' if card == 'teachers' }}" href="{{ url_for('hr_home') }}?card=teachers&month={{ month }}"><b>{{ teachers }}</b><span>{{ _('Instructors') }}</span></a>
+{% if money_ok %}<a class="stat{{ ' on' if card == 'payroll' }}" href="{{ url_for('hr_home') }}?card=payroll&month={{ month }}"><b>{{ money(total) }}</b><span>{{ _('Payroll this month') }}</span></a>{% endif %}
+<a class="stat{{ ' on' if card == 'best' }}" href="{{ url_for('hr_home') }}?card=best&month={{ month }}"><b>{{ best.name if best else '—' }}</b><span>{{ _('Best instructor') }}</span></a></div>
+{% if card %}<div class="card"><div class="row gap wrap" style="align-items:center">
+<h3 style="margin:0">{{ {'team': _('On the team'), 'teachers': _('Instructors'), 'payroll': _('Payroll this month'), 'best': _('Best instructor')}[card] }}</h3><span class="grow"></span>
+<a class="btn small" href="{{ url_for('hr_home') }}?month={{ month }}">{{ _('Clear the filter') }}</a></div>
+<p class="muted small" style="margin:6px 0 0">{{ rows|length }} {{ _('entries') }} · {{ month|mo }}</p></div>{% endif %}
 <div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Role') }}</th>{% if money_ok %}<th>{{ _('Pay') }}</th>{% endif %}<th>{{ _('Lectures') }}</th><th>{{ _('Hours') }}</th><th>{{ _('Late') }}</th><th>{{ _('Material') }}</th><th>{{ _('Tasks') }}</th><th>{{ _('Commitment') }}</th><th>{{ _('Evaluation') }}</th><th>{{ _('Score') }}</th></tr></thead><tbody>
 {% for r in rows %}<tr><td><a href="{{ url_for('hr_person', uid=r.id, month=month) }}">{{ r.name }}</a></td>
 <td>{{ _(role_name(r.role)) }}{% if r.job %} · {{ _(r.job|capitalize) }}{% endif %}</td>

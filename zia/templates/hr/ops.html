@@ -6,11 +6,15 @@
 {{ m.rangebar('ops_home', rng, a, b) }}</div>
 <p class="muted small" style="margin:6px 0 0">{{ _('From') }} {{ a }} {{ _('to') }} {{ b }} · {{ _('every number in the table follows this range') }}</p></div>
 <div class="stats mini">
-<div class="stat"><span>{{ _('People') }}</span><b>{{ rows|length }}</b></div>
-<div class="stat"><span>{{ _('Actions') }}</span><b>{{ totals.actions }}</b></div>
-<div class="stat"><span>{{ _('Collected') }}</span><b>{{ money(totals.collected) }}</b></div>
-<div class="stat"><span>{{ _('Follow-ups') }}</span><b>{{ totals.followups }}</b></div>
+<a class="stat{{ ' on' if card == 'people' }}" href="{{ url_for('ops_home') }}?card=people&from={{ a }}&to={{ b }}"><b>{{ rows|length }}</b><span>{{ _('People') }}</span></a>
+<a class="stat{{ ' on' if card == 'actions' }}" href="{{ url_for('ops_home') }}?card=actions&from={{ a }}&to={{ b }}"><b>{{ totals.actions }}</b><span>{{ _('Actions') }}</span></a>
+<a class="stat{{ ' on' if card == 'collected' }}" href="{{ url_for('ops_home') }}?card=collected&from={{ a }}&to={{ b }}"><b>{{ money(totals.collected) }}</b><span>{{ _('Collected') }}</span></a>
+<a class="stat{{ ' on' if card == 'followups' }}" href="{{ url_for('ops_home') }}?card=followups&from={{ a }}&to={{ b }}"><b>{{ totals.followups }}</b><span>{{ _('Follow-ups') }}</span></a>
 </div>
+{% if card %}<div class="card"><div class="row gap wrap" style="align-items:center">
+<h3 style="margin:0">{{ {'people': _('People'), 'actions': _('Actions'), 'collected': _('Collected'), 'followups': _('Follow-ups')}[card] }}</h3><span class="grow"></span>
+<a class="btn small" href="{{ url_for('ops_home') }}?from={{ a }}&to={{ b }}">{{ _('Clear the filter') }}</a></div>
+<p class="muted small" style="margin:6px 0 0">{{ rows|length }} {{ _('entries') }} · {{ _('from') }} {{ a }} {{ _('to') }} {{ b }}</p></div>{% endif %}
 <div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Job') }}</th><th>{{ _('Actions') }}</th><th>{{ _('Collected') }}</th><th>{{ _('Follow-ups') }}</th><th>{{ _('Last action') }}</th><th>{{ _('What he did') }}</th><th>{{ _('Score') }}</th><th>{{ _('Evaluation') }}</th></tr></thead><tbody>
 {% for r in rows %}<tr><td><a href="{{ url_for('hr_person', uid=r.id, month=month) }}">{{ r.name }}</a>{% if not r.active %} <span class="badge">{{ _('Inactive') }}</span>{% endif %}</td>
 <td>{{ _(r.job|capitalize) if r.job else _(role_name(r.role)) }}</td>

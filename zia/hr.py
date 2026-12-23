@@ -515,8 +515,18 @@ def register_hr(app, ns):
         teachers = [r for r in rows if r["role"] == "teacher"]
         total = sum(r["pay"]["amount"] for r in rows)
         best = max(teachers, key=lambda r: r["st"]["total"], default=None)
-        return render_template("hr/home.html", rows=rows, month=month, total=total, best=best,
-                               teachers=len(teachers), team=len(rows), can_add=can_hr())
+        card = (request.args.get("card") or "").strip()
+        if card not in ("team", "teachers", "payroll", "best"):
+            card = ""
+        shown = rows
+        if card == "teachers":
+            shown = teachers
+        elif card == "payroll":
+            shown = sorted(rows, key=lambda r: -r["pay"]["amount"])
+        elif card == "best":
+            shown = [best] if best else []
+        return render_template("hr/home.html", rows=shown, month=month, total=total, best=best,
+                               teachers=len(teachers), team=len(rows), can_add=can_hr(), card=card)
 
     @app.route("/hr/person/<int:uid>", methods=["GET", "POST"])
     @need()
@@ -1101,11 +1111,25 @@ def register_hr(app, ns):
             return redirect(url_for("ops_home", **{"from": a, "to": b}))
         scope = "all" if g.user["role"] == "owner" else ("instructors" if g.user["role"] == "supervisor" else "ops")
         rows = board_people(db, scope, a, b, month)
+        card = (request.args.get("card") or "").strip()
+        if card not in ("people", "actions", "collected", "followups"):
+            card = ""
+        if card == "actions":
+            rows = [r for r in rows if r["act"]["actions"]]
+        elif card == "collected":
+            rows = [r for r in rows if r["act"]["collected"]]
+        elif card == "followups":
+            rows = [r for r in rows if r["act"]["followups"]]
+        if card:
+            key = {"people": "name", "actions": lambda r: -r["act"]["actions"],
+                   "collected": lambda r: -r["act"]["collected"],
+                   "followups": lambda r: -r["act"]["followups"]}[card]
+            rows = sorted(rows, key=key) if card != "people" else rows
         totals = {"actions": sum(r["act"]["actions"] for r in rows),
                   "collected": sum(r["act"]["collected"] for r in rows),
                   "followups": sum(r["act"]["followups"] for r in rows)}
         return render_template("hr/ops.html", rows=rows, month=month, today=S.today().isoformat(),
-                               a=a, b=b, rng=preset, scope=scope, totals=totals)
+                               a=a, b=b, rng=preset, scope=scope, totals=totals, card=card)
 
     @app.route("/ops/dashboard")
     @need("ops", "admin", "management")
