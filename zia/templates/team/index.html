@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% block body %}
 <div class="page-h"><div><h1>{{ _('Team') }}</h1><div class="muted">
 {% if kind == 'both' %}{{ _('Instructors') }} · {{ _('Admins') }}{% else %}{{ _('Instructors') if kind == 'teacher' else _('Admins') }}{% endif %} · <span>{{ month|mo }}</span></div></div>
-<div class="row gap">{% if me.role in ('owner', 'admin', 'management') %}{% if kind == 'both' %}<a class="btn" href="{{ url_for('team_home', team='teacher', month=month) }}">{{ _('Instructors') }}</a><a class="btn" href="{{ url_for('team_home', team='admin', month=month) }}">{{ _('Admins') }}</a>{% else %}<a class="btn" href="{{ url_for('team_home', team='admin' if kind == 'teacher' else 'teacher', month=month) }}">{{ _('The other team') }}</a>{% endif %}{% endif %}{% if me.role == 'owner' %}<a class="btn" href="{{ url_for('team_permissions', team=kind if kind != 'both' else 'teacher') }}">{{ _('Permissions') }}</a>{% endif %}</div></div>
+<div class="row gap">{% if me.role in ('owner', 'admin') %}{% if kind == 'both' %}<a class="btn" href="{{ url_for('team_home', team='teacher', month=month) }}">{{ _('Instructors') }}</a><a class="btn" href="{{ url_for('team_home', team='admin', month=month) }}">{{ _('Admins') }}</a>{% else %}<a class="btn" href="{{ url_for('team_home', team='admin' if kind == 'teacher' else 'teacher', month=month) }}">{{ _('The other team') }}</a>{% endif %}{% endif %}{% if me.role == 'owner' %}<a class="btn" href="{{ url_for('team_permissions', team=kind if kind != 'both' else 'teacher') }}">{{ _('Permissions') }}</a>{% endif %}</div></div>
 <div class="card"><div class="row gap wrap" style="align-items:center">
 <h3 style="margin:0">{{ _('The period') }}</h3><span class="grow"></span>
 {{ m.rangebar('team_home', rng, a, b) }}

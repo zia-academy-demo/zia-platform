@@ -10,7 +10,7 @@ from . import services as S
 from .db import audit, ex, get_db, get_setting, q, set_setting
 
 STAGES = ("lead", "placement", "visitor", "waiting", "registered", "lost")
-STAGE_AR = {"lead": "ليد", "placement": "تحديد المستوى", "visitor": "Visitor", "waiting": "waiting",
+STAGE_AR = {"lead": "ليد", "placement": "تحديد المستوى", "visitor": "الزوار", "waiting": "الانتظار",
             "registered": "مسجل", "lost": "مرفوض"}
 SOURCES = ("From Others", "Facebook", "Instagram", "TikTok", "WhatsApp", "Google", "Friend", "Walk-in", "Call")
 REASONS = ("غالي", "بعيد", "مش فاضي", "ماعجبوش", "غيّر رأيه", "مردش", "رقم غلط", "أخرى")

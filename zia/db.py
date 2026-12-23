@@ -9,7 +9,7 @@ SCHEMA_VERSION = 95
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
-  role TEXT NOT NULL CHECK(role IN ('owner','admin','teacher','student','management','supervisor','accountant','ops')),
+  role TEXT NOT NULL CHECK(role IN ('owner','admin','teacher','student','supervisor','accountant','ops')),
   password_hash TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, lang TEXT NOT NULL DEFAULT 'ar',
   must_change_password INTEGER DEFAULT 0, supervisor INTEGER NOT NULL DEFAULT 0,
   color TEXT NOT NULL DEFAULT '',
@@ -896,7 +896,7 @@ def _migrate_12(db):
 BEGIN;
 CREATE TABLE users_new(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
-  role TEXT NOT NULL CHECK(role IN ('owner','admin','teacher','student','management','supervisor','accountant','ops')),
+  role TEXT NOT NULL CHECK(role IN ('owner','admin','teacher','student','supervisor','accountant','ops')),
   password_hash TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, lang TEXT NOT NULL DEFAULT 'ar',
   must_change_password INTEGER DEFAULT 0, supervisor INTEGER NOT NULL DEFAULT 0,
   pay_type TEXT DEFAULT '', rate INTEGER NOT NULL DEFAULT 0, job TEXT DEFAULT '',
@@ -1002,7 +1002,7 @@ def _migrate_8(db):
 BEGIN;
 CREATE TABLE users_new(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
-  role TEXT NOT NULL CHECK(role IN ('owner','admin','teacher','student','management','supervisor','accountant')),
+  role TEXT NOT NULL CHECK(role IN ('owner','admin','teacher','student','supervisor','accountant')),
   password_hash TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, lang TEXT NOT NULL DEFAULT 'ar',
   must_change_password INTEGER DEFAULT 0, supervisor INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL DEFAULT (datetime('now')));
@@ -1046,7 +1046,7 @@ def _migrate_6(db):
 BEGIN;
 CREATE TABLE users_new(
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE, phone TEXT DEFAULT '',
-  role TEXT NOT NULL CHECK(role IN ('owner','admin','teacher','student','management','supervisor')),
+  role TEXT NOT NULL CHECK(role IN ('owner','admin','teacher','student','supervisor')),
   password_hash TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, lang TEXT NOT NULL DEFAULT 'ar',
   must_change_password INTEGER DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now')));
 INSERT INTO users_new(id,name,email,phone,role,password_hash,active,lang,must_change_password,created_at)

@@ -47,7 +47,7 @@ PROOF_EXT = {"png", "jpg", "jpeg", "pdf"}
 _LATIN_RUN = re.compile(r"([A-Za-z][A-Za-z0-9'’\-]*(?:[ ,.;:!?][A-Za-z0-9'’\-]+)*)")
 # Every role in the users table needs a home page here. tests/test_roles.py fails the build if one is missing.
 HOME = {"owner": "admin_home", "admin": "admin_home", "teacher": "teacher_groups", "student": "student_course",
-        "management": "management_dashboard", "supervisor": "supervisor_dash", "accountant": "finance_home",
+        "supervisor": "supervisor_dash", "accountant": "finance_home",
         "ops": "ops_dash"}
 
 
@@ -925,7 +925,7 @@ def register(app):
         from . import consent as CNS
         db = get_db()
         roles = {"student": tr(g.lang, "Student"), "teacher": tr(g.lang, "Teacher"), "owner": tr(g.lang, "Owner"),
-                 "admin": tr(g.lang, "Admin"), "management": tr(g.lang, "Management"),
+                 "admin": tr(g.lang, "Admin"),
                  "supervisor": tr(g.lang, "Supervisor"), "accountant": tr(g.lang, "Accountant")}
         return render_template("admin/consents.html", rows=CNS.rows(db), version=CNS.TERMS_VERSION,
                                total=CNS.count(db), roles=roles)
@@ -4525,7 +4525,7 @@ def register(app):
     # one name per role, in one place, so a role reads the same on every screen. The operations seat heads the admins:
     # team.py's HEAD_OF sends it to the admin team, so its name says manager rather than "operations".
     ROLE_LABELS = {"owner": "Owner", "admin": "Admin", "teacher": "Teacher", "student": "Student",
-                   "management": "Management", "supervisor": "Supervisor", "accountant": "Accountant",
+                   "supervisor": "Supervisor", "accountant": "Accountant",
                    "ops": "Operations Manager"}
     app.jinja_env.globals["role_name"] = lambda r: ROLE_LABELS.get(r or "", (r or "").replace("_", " ").title())
 

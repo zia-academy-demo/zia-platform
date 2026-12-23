@@ -124,7 +124,7 @@ def register_reset(app, ns):
         return render_template("reset/code.html", who=who)
 
     @app.route("/admin/resets", methods=["GET", "POST"])
-    @need("owner", "admin", "ops")
+    @need("owner", "admin")
     def admin_resets():
         """The desk's side: who is waiting for a code, the code itself, and one press that opens WhatsApp with the
         message already written. Nothing is sent from here by itself."""

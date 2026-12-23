@@ -59,11 +59,10 @@
    'owner': staff, 'admin': admin_nav, 'supervisor': [('supervisor_home','Supervisor'),('supervisor_dash','Dashboard'),('supervisor_compare','Compare'),('team_home','Team'),('admin_private','Compensatory lectures')] + supervision + [('admin_meetings','Oral Placement Test')], 'ops': [('admin_today','Who do I call today'),('ops_dash','Operations dashboard')] + first_twelve[2:] + daily_work + admin_money + [('admin_integrations','Zoom & WhatsApp'),('admin_automation','Automation'),('team_home','Team')],
    'accountant': [('finance_home','Finance'),('admin_payments','Payments to review'),('admin_refunds','Refunds'),('finance_accounts','Cash, bank and wallet'),('finance_payments','Payments'),('finance_expenses','Expenses'),('finance_receivables','Receivables'),('finance_reports','Statements'),('audit_log','The movement log')],
    'teacher': [('teacher_groups','My Groups'),('teacher_schedule','Schedule'),('teacher_materials','Materials'),('teacher_meetings','Oral Placement Test')],
-   'student': [('student_course','My Course'),('my_documents','My papers'),('student_results','My results'),('stories','Free development plan'),('student_trial','Free trial lecture'),('student_evaluations','My evaluations'),('student_meeting','One-to-one meeting'),('student_schedule','Schedule'),('student_materials','Materials'),('student_payments','Payments')],
-   'management': [('management_dashboard','Dashboard'),('management_students','Students'),('management_payments','Payments'),('admin_refunds','Refunds'),('finance_home','Finance'),('finance_receivables','Receivables'),('admin_export','Backup'),('audit_log','The movement log')] + supervision }[me.role] %}
-  {% if me.supervisor and me.role not in ('owner','admin','management','supervisor') %}{% set nav = nav + supervision %}{% endif %}
+   'student': [('student_course','My Course'),('my_documents','My papers'),('student_results','My results'),('stories','Free development plan'),('student_trial','Free trial lecture'),('student_evaluations','My evaluations'),('student_meeting','One-to-one meeting'),('student_schedule','Schedule'),('student_materials','Materials'),('student_payments','Payments')]}[me.role] %}
+  {% if me.supervisor and me.role not in ('owner','admin','supervisor') %}{% set nav = nav + supervision %}{% endif %}
   {% set dept = session.get('dept','') %}
-  {% if me.role in ('owner','management') %}
+  {% if me.role == 'owner' %}
   <style>.deptbar{margin:0 0 10px}.deptbar .row{flex-wrap:wrap;gap:4px}.deptbar .btn.small{padding:4px 7px;font-size:11px}</style>
   <div class="deptbar"><div class="muted small">{{ _('Switch department') }}</div>
   <div class="row gap small">
@@ -79,15 +78,15 @@
     'supervisor': [('supervisor_home','Supervisor'),('supervisor_dash','Dashboard'),('supervisor_compare','Compare'),('team_home','Team'),('admin_private','Compensatory lectures')] + supervision + [('admin_instructors','Teachers'),('admin_meetings','Oral Placement Test')],
     'accountant': [('finance_home','Finance'),('finance_accounts','Cash, bank and wallet'),('finance_payments','Payments'),('finance_expenses','Expenses'),('finance_receivables','Receivables'),('finance_reports','Statements'),('audit_log','The movement log')],
     'admin': staff,
-    'ops': [('ops_home','Operations dashboard'),('admin_today','Who do I call today'),('admin_students','Students'),('admin_groups','Groups'),('admin_instructors','Teachers'),('admin_meetings','Oral Placement Test'),('admin_trial','Trial lectures'),('admin_followups','Follow-ups'),('admin_resets','Password reset requests'),('admin_payments','Payments')],
-    'sales': [('sales_home','Sales'),('admin_today','Who do I call today'),('admin_students','Students'),('admin_meetings','Oral Placement Test'),('admin_trial','Trial lectures'),('admin_followups','Follow-ups'),('admin_resets','Password reset requests')],
+    'ops': [('ops_home','Operations dashboard'),('admin_today','Who do I call today'),('admin_students','Students'),('admin_groups','Groups'),('admin_instructors','Teachers'),('admin_meetings','Oral Placement Test'),('admin_trial','Trial lectures'),('admin_followups','Follow-ups'),('admin_payments','Payments')],
+    'sales': [('sales_home','Sales'),('admin_today','Who do I call today'),('admin_students','Students'),('admin_meetings','Oral Placement Test'),('admin_trial','Trial lectures'),('admin_followups','Follow-ups')],
     'hr': [('hr_home','HR'),('hr_employee_new','Add an employee'),('admin_users','Accounts'),('hr_payouts','Level payouts'),('hr_contracts','Contracts'),('hr_attendance','Team attendance'),('hr_vacations','Vacations'),('hr_adjustments','Penalties and bonuses'),('hr_load','The teaching load'),('hr_applicants','Hiring'),('hr_documents','Documents'),('hr_payroll','Payroll'),('hr_leaderboard','Leaderboard')]
-  } %}{% set nav = deptnav.get(dept, nav) %}{% endif %}
+  } %}{% set nav = deptnav.get(dept, nav) %}{% if dept and dept != 'admin' %}{% set d2 = namespace(l=[]) %}{% for ep, lab in nav %}{% if ep not in ('team_permissions','audit_log','admin_resets') %}{% set d2.l = d2.l + [(ep, lab)] %}{% endif %}{% endfor %}{% set nav = d2.l %}{% endif %}{% endif %}
   {% endif %}
   {# the permissions matrix is the owner's page alone: no other seat carries the link, and the route refuses them #}
-  {% if me.role == 'owner' %}{% set nav = nav + [('team_permissions','Permissions')] %}{% endif %}
+  {% if me.role == 'owner' and (not dept or dept == 'admin') %}{% set nav = nav + [('team_permissions','Permissions')] %}{% endif %}
   {# his order, 23 Dec: the permissions matrix and the movement log are the owner's alone, in every menu and every department #}
-  {% set owneronly = namespace(l=[]) %}{% for ep, lab in nav %}{% if me.role == 'owner' or ep not in ('team_permissions','audit_log') %}{% set owneronly.l = owneronly.l + [(ep, lab)] %}{% endif %}{% endfor %}{% set nav = owneronly.l %}
+  {% set owneronly = namespace(l=[]) %}{% for ep, lab in nav %}{% if me.role == 'owner' or (ep not in ('team_permissions','audit_log') and (ep != 'admin_resets' or me.role == 'admin')) %}{% set owneronly.l = owneronly.l + [(ep, lab)] %}{% endif %}{% endfor %}{% set nav = owneronly.l %}
   {% set shown = namespace(e=[]) %}{% for ep, label in nav %}{% if ep not in shown.e %}{% set shown.e = shown.e + [ep] %}{% set p = ep[:-1] if ep.endswith('s') else ep %}<a href="{{ url_for(ep) }}" class="{{ 'on' if (request.endpoint or '') == ep or (ep != 'admin_home' and (request.endpoint or '').startswith(p)) else '' }}">{{ _(label) }}{% if ep == 'admin_followups' and fup_count() %}<span class="navcount">{{ fup_count() }}</span>{% endif %}</a>{% endif %}{% endfor %}
   </nav>
   <div class="side-foot"><span class="slogan" dir="ltr">Get ready for the world</span></div>

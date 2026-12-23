@@ -39,7 +39,7 @@ ROWS = [
     ("The movement log", ("owner", "admin", "management", "supervisor", "ops", "accountant"), ()),
     ("Sales, leads and follow-ups", ("owner", "admin", "ops"), ()),
 ]
-COLS = ("owner", "admin", "management", "supervisor", "ops", "teacher", "accountant")
+COLS = ("owner", "admin", "supervisor", "ops", "teacher", "accountant")
 
 
 def register_team(app, ns):

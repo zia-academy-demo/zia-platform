@@ -27,7 +27,7 @@ def note_roles_text(n):
     if got >= set(NOTE_ROLES):
         return "الكل"
     return "، ".join(NOTE_ROLE_AR[r] for r in NOTE_ROLES if r in got)
-ROLE_AR = {"owner": "مالك", "admin": "أدمن", "management": "إدارة", "supervisor": "مشرف",
+ROLE_AR = {"owner": "مالك", "admin": "أدمن", "supervisor": "مشرف",
            "teacher": "إنستراكتور", "student": "طالب"}
 ATT_AR = {"present": "حاضر", "absent": "غايب", "late": "متأخر", "excused": "بعذر"}
 ENR_AR = {"pending_payment": "مستني الدفع", "waitlist": "قائمة انتظار", "active": "شغال",

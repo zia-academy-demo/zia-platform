@@ -16,10 +16,10 @@ GROUP_HOURS = 2.0
 PRIVATE_HOURS = 1.5
 PAY_TYPES = ("hourly", "monthly")
 PAY_METHODS = ("cash", "vodafone", "instapay")
-EMPLOYEE_ROLES = ("teacher", "admin", "accountant", "supervisor", "ops", "management")
+EMPLOYEE_ROLES = ("teacher", "admin", "accountant", "supervisor", "ops")
 JOBS = ("instructor", "admin", "sales", "callcenter")
-STAFF_ROLES = ("admin", "management", "owner", "supervisor", "ops")
-OPS_ROLES = ("ops", "owner", "admin", "management")
+STAFF_ROLES = ("admin", "owner", "supervisor", "ops")
+OPS_ROLES = ("ops", "owner", "admin")
 MONTHLY_CATEGORY = "مرتبات"
 CONTRACT_EXT = {"pdf", "png", "jpg", "jpeg"}
 CONTRACT_KINDS = ("hourly", "monthly")
@@ -29,9 +29,9 @@ ADJUSTMENT_KINDS = ("penalty", "bonus")
 APPLICANT_STAGES = ("new", "interview", "trial", "hired", "rejected")
 DOC_KINDS = ("id", "degree", "training", "permit", "other")
 DOC_EXT = {"pdf", "png", "jpg", "jpeg"}
-HR_TEAM_ROLES = ("teacher", "admin", "management", "supervisor", "ops")
+HR_TEAM_ROLES = ("teacher", "admin", "supervisor", "ops")
 # what a person earns is the owner's, management's and the supervisor's business, and nobody else's
-MONEY_ROLES = ("owner", "management", "supervisor")
+MONEY_ROLES = ("owner", "supervisor")
 # a lecture before the day he took the group over is not his work: every payroll figure reads through these two
 TAUGHT_SESSION = " AND (COALESCE(g.teacher_from,'')='' OR s.date>=g.teacher_from)"
 TAUGHT_CANCEL = " AND (COALESCE(g.teacher_from,'')='' OR c.from_date>=g.teacher_from)"
@@ -437,7 +437,7 @@ def board_people(db, scope, a, b, month):
         users = q("""SELECT * FROM users WHERE role NOT IN ('student','parent') AND (active=1 OR role='owner')
                      ORDER BY role, name""", db=db)
     else:
-        users = q("""SELECT * FROM users WHERE active=1 AND (role IN ('admin','management','ops')
+        users = q("""SELECT * FROM users WHERE active=1 AND (role IN ('admin','ops')
                      OR job IN ('admin','sales','callcenter')) ORDER BY name""", db=db)
     out, seen = [], set()
     for u in users:
@@ -453,7 +453,7 @@ def board_people(db, scope, a, b, month):
 def ops_team(db, month):
     """The people who report to the operation manager: the admins, sales and the call center."""
     rows = []
-    for u in q("""SELECT * FROM users WHERE active=1 AND role IN ('admin','management','ops') OR (active=1 AND job IN ('admin','sales','callcenter'))
+    for u in q("""SELECT * FROM users WHERE active=1 AND role IN ('admin','ops') OR (active=1 AND job IN ('admin','sales','callcenter'))
                   ORDER BY name""", db=db):
         st = stats(db, u["id"], month)
         rows.append(dict(u, st=st, act=today_activity(db, u["id"], S.today().isoformat())))
