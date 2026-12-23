@@ -3115,6 +3115,14 @@ Days waiting ||| أيام انتظار
 approved and still missing the number ||| معتمدة ولسه من غير رقم
 the running balance starts from what the academy held when the period opened ||| الرصيد ماشي من اللي كان في الخزنة أول الفترة
 total ||| الإجمالي
+People ||| الأشخاص
+What he did ||| عمل إيه
+every number in the table follows this range ||| كل رقم في الجدول بيتبع الفترة دي
+No one on this board yet. ||| مفيش حد على اللوحة دي لسه.
+The instructors: what each one did in the period and how they are doing. ||| المدرسين: كل واحد عمل إيه في الفترة وواقف فين.
+Everyone on the platform: what each one did in the period and how they are doing. ||| كل الناس على المنصة: كل واحد عمل إيه في الفترة وواقف فين.
+The admins, sales and the call center: what each one did in the period and how they are doing. ||| الأدمن والمبيعات والكول سنتر: كل واحد عمل إيه في الفترة وواقف فين.
+Every record now carries the account that made it, so the numbers above are the record itself, not a summary. ||| كل سجل بقى عليه اسم الحساب اللي عمله، فالأرقام اللي فوق دي هي السجل نفسه مش ملخص.
 """
 
 AR = {}

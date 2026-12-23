@@ -4,7 +4,7 @@ The pay rule is the owner's (2026-12-07): part-time is hourly and the hours are 
 (a group session is 2 hours, a private one 1.5); full-time and admin carry a monthly salary. The payroll here is the
 one number the finance screens post, so the same instructor is never paid two different figures.
 """
-from datetime import datetime
+from datetime import date, datetime
 
 from flask import abort, g, redirect, render_template, request, url_for
 
@@ -402,6 +402,52 @@ def today_activity(db, uid, day):
     last = q("SELECT action, at FROM audit WHERE user_id=? ORDER BY id DESC LIMIT 1", (uid,), one=True, db=db)
     return {"payments": pays["c"], "collected": pays["s"], "followups": fups, "registrations": regs, "actions": acts,
             "last_action": (action_label(last["action"]) if last else ""), "last_at": (last["at"] if last else "")}
+
+
+def activity_in(db, uid, a, b):
+    """What one account did inside a period: the actions it took, the money it recorded, the follow-ups it touched."""
+    pays = q("""SELECT COUNT(*) c, COALESCE(SUM(amount),0) s FROM payments
+                WHERE recorded_by=? AND substr(paid_at,1,10) BETWEEN ? AND ?""", (uid, a, b), one=True, db=db)
+    fups = q("SELECT COUNT(*) c FROM followup_log WHERE user_id=? AND substr(at,1,10) BETWEEN ? AND ?",
+             (uid, a, b), one=True, db=db)["c"]
+    regs = q("SELECT COUNT(*) c FROM enrollments WHERE created_by=? AND substr(created_at,1,10) BETWEEN ? AND ?",
+             (uid, a, b), one=True, db=db)["c"]
+    acts = q("SELECT COUNT(*) c FROM audit WHERE user_id=? AND substr(at,1,10) BETWEEN ? AND ?",
+             (uid, a, b), one=True, db=db)["c"]
+    last = q("SELECT action, at FROM audit WHERE user_id=? ORDER BY id DESC LIMIT 1", (uid,), one=True, db=db)
+    return {"actions": acts, "payments": pays["c"], "collected": pays["s"], "followups": fups,
+            "registrations": regs,
+            "last_action": (action_label(last["action"]) if last else ""),
+            "last_at": (last["at"] if last else "")}
+
+
+def actions_in(db, uid, a, b):
+    """The breakdown of what one account did in the period, biggest first."""
+    return [(action_label(r["action"]), r["n"]) for r in db.execute(
+        """SELECT action, COUNT(*) n FROM audit WHERE user_id=? AND substr(at,1,10) BETWEEN ? AND ?
+           GROUP BY action ORDER BY n DESC LIMIT 6""", (uid, a, b)).fetchall()]
+
+
+def board_people(db, scope, a, b, month):
+    """The people on the operations board. scope = all (the owner sees everyone), instructors (the supervisor's own
+    team), or ops (the admins, sales and the call center the operations manager heads)."""
+    if scope == "instructors":
+        users = q("SELECT * FROM users WHERE role='teacher' AND active=1 ORDER BY name", db=db)
+    elif scope == "all":
+        users = q("""SELECT * FROM users WHERE role NOT IN ('student','parent') AND (active=1 OR role='owner')
+                     ORDER BY role, name""", db=db)
+    else:
+        users = q("""SELECT * FROM users WHERE active=1 AND (role IN ('admin','management','ops')
+                     OR job IN ('admin','sales','callcenter')) ORDER BY name""", db=db)
+    out, seen = [], set()
+    for u in users:
+        if u["id"] in seen:
+            continue
+        seen.add(u["id"])
+        ev = q("SELECT score, note FROM hr_evaluations WHERE user_id=? AND month=?", (u["id"], month), one=True, db=db)
+        out.append(dict(u, act=activity_in(db, u["id"], a, b), did=actions_in(db, u["id"], a, b),
+                        ev={"manual": (ev["score"] if ev else 0), "note": (ev["note"] if ev else "")}))
+    return out
 
 
 def ops_team(db, month):
@@ -1008,13 +1054,41 @@ def register_hr(app, ns):
         return send_from_directory(current_app.config["UPLOAD_DIR"], d["file"],
                                    download_name=d["file_name"] or d["file"])
 
+    def ops_period():
+        """The period the board reads over: this month by default, today, the year, or two dates picked by hand."""
+        today = S.today()
+        preset = request.args.get("range", "")
+        if preset == "today":
+            a = b = today
+        elif preset == "year":
+            a, b = today.replace(month=1, day=1), today
+        elif preset == "month":
+            a, b = today.replace(day=1), today
+        else:
+            a_s = clean(request.args.get("from"), 10)
+            b_s = clean(request.args.get("to"), 10)
+            if a_s or b_s:
+                try:
+                    a = date.fromisoformat(a_s or b_s)
+                    b = date.fromisoformat(b_s or a_s)
+                except ValueError:
+                    a, b = today.replace(day=1), today
+                preset = "custom"
+            else:
+                preset = "month"
+                a, b = today.replace(day=1), today
+        if b < a:
+            a, b = b, a
+        return a.isoformat(), b.isoformat(), preset
+
     @app.route("/ops", methods=["GET", "POST"])
     @need()
     def ops_home():
-        if not g.user or g.user["role"] not in OPS_ROLES:
+        if not g.user or g.user["role"] not in ("ops", "owner", "admin", "management", "supervisor"):
             abort(403)
         db = get_db()
-        month = month_arg()
+        a, b, preset = ops_period()
+        month = (b or "")[:7] or this_month()
         if request.method == "POST":
             uid = to_int(request.form.get("uid"))
             score = max(0, min(20, to_int(request.form.get("score"), 0)))
@@ -1024,11 +1098,14 @@ def register_hr(app, ns):
             audit(g.user["id"], "ops_evaluation", "%s %s %s" % (uid, month, score), db=db)
             commit()
             flash_(tr(g.lang, "The evaluation is saved."))
-            return redirect(url_for("ops_home", month=month))
-        rows = ops_team(db, month)
-        from . import audit as A
+            return redirect(url_for("ops_home", **{"from": a, "to": b}))
+        scope = "all" if g.user["role"] == "owner" else ("instructors" if g.user["role"] == "supervisor" else "ops")
+        rows = board_people(db, scope, a, b, month)
+        totals = {"actions": sum(r["act"]["actions"] for r in rows),
+                  "collected": sum(r["act"]["collected"] for r in rows),
+                  "followups": sum(r["act"]["followups"] for r in rows)}
         return render_template("hr/ops.html", rows=rows, month=month, today=S.today().isoformat(),
-                               did=A.today_actions(db))
+                               a=a, b=b, rng=preset, scope=scope, totals=totals)
 
     @app.route("/ops/dashboard")
     @need("ops", "admin", "management")

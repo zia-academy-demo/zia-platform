@@ -1,17 +1,27 @@
 {% extends 'base.html' %}{% block body %}
-<div class="page-h"><div><h1>{{ _('Operations') }}</h1><div class="muted">{{ _('The admins, sales and the call center: what each one did today and how they are doing.') }}</div></div>
-<a class="btn" href="{{ url_for('hr_leaderboard', month=month) }}">{{ _('Leaderboard') }}</a></div>
-<form method="get" class="row gap"><label>{{ _('Month') }}<input type="month" name="month" data-dt-show="mo" value="{{ month }}" onchange="this.form.submit()"></label></form>
-<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Job') }}</th><th>{{ _('Today') }}</th><th>{{ _('Collected today') }}</th><th>{{ _('Follow-ups today') }}</th><th>{{ _('Last action') }}</th><th>{{ _('What he did today') }}</th><th>{{ _('Score') }}</th><th>{{ _('Evaluation') }}</th></tr></thead><tbody>
-{% for r in rows %}<tr><td><a href="{{ url_for('hr_person', uid=r.id, month=month) }}">{{ r.name }}</a></td>
+<div class="page-h"><div><h1>{{ _('Operations') }}</h1><div class="muted">{% if scope == 'instructors' %}{{ _('The instructors: what each one did in the period and how they are doing.') }}{% elif scope == 'all' %}{{ _('Everyone on the platform: what each one did in the period and how they are doing.') }}{% else %}{{ _('The admins, sales and the call center: what each one did in the period and how they are doing.') }}{% endif %}</div></div>
+{% if me.role in ('owner','ops','admin','management') %}<a class="btn" href="{{ url_for('hr_leaderboard', month=month) }}">{{ _('Leaderboard') }}</a>{% endif %}</div>
+<div class="card"><div class="row gap wrap" style="align-items:center">
+<h3 style="margin:0">{{ _('The period') }}</h3><span class="grow"></span>
+{{ m.rangebar('ops_home', rng, a, b) }}</div>
+<p class="muted small" style="margin:6px 0 0">{{ _('From') }} {{ a }} {{ _('to') }} {{ b }} · {{ _('every number in the table follows this range') }}</p></div>
+<div class="stats mini">
+<div class="stat"><span>{{ _('People') }}</span><b>{{ rows|length }}</b></div>
+<div class="stat"><span>{{ _('Actions') }}</span><b>{{ totals.actions }}</b></div>
+<div class="stat"><span>{{ _('Collected') }}</span><b>{{ money(totals.collected) }}</b></div>
+<div class="stat"><span>{{ _('Follow-ups') }}</span><b>{{ totals.followups }}</b></div>
+</div>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>{{ _('Name') }}</th><th>{{ _('Job') }}</th><th>{{ _('Actions') }}</th><th>{{ _('Collected') }}</th><th>{{ _('Follow-ups') }}</th><th>{{ _('Last action') }}</th><th>{{ _('What he did') }}</th><th>{{ _('Score') }}</th><th>{{ _('Evaluation') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{ url_for('hr_person', uid=r.id, month=month) }}">{{ r.name }}</a>{% if not r.active %} <span class="badge">{{ _('Inactive') }}</span>{% endif %}</td>
 <td>{{ _(r.job|capitalize) if r.job else _(role_name(r.role)) }}</td>
-<td>{{ r.act.actions }} {{ _('actions') }}</td><td>{{ money(r.act.collected) }}</td><td>{{ r.act.followups }}</td>
-<td class="small muted">{{ r.act.last_action }}{% if r.act.last_at %} · {{ r.act.last_at[11:16] }}{% endif %}</td>
-<td class="small">{% set acts = did.get(r.id) %}{% if acts %}{% for label, n in acts[:4] %}<div>{{ label }}{% if n>1 %} · {{ n }}{% endif %}</div>{% endfor %}<a class="small" href="{{ url_for('audit_log', uid=r.id, start=today) }}">{{ _('The whole log') }}</a>{% else %}<span class="muted">—</span>{% endif %}</td>
-<td><b>{{ r.st.total }}</b> <small class="muted">{{ r.st.manual }}/20</small></td>
-<td><form method="post" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="uid" value="{{ r.id }}">
-<input name="score" type="number" min="0" max="20" value="{{ r.st.manual }}" style="max-width:64px">
-<input name="note" value="{{ r.st.eval_note }}" placeholder="{{ _('Note') }}" maxlength="200">
-<button class="btn small">{{ _('Save') }}</button></form></td></tr>{% endfor %}</tbody></table></div>
-<p class="muted small">{{ _('Every record now carries the account that made it, so the log below is the record itself, not a summary.') }}{% if me.role == 'owner' %} <a href="{{ url_for('audit_log') }}">{{ _('The movement log') }}</a>{% endif %}</p></div>
+<td>{{ r.act.actions }}</td><td>{{ money(r.act.collected) }}</td><td>{{ r.act.followups }}</td>
+<td class="small muted">{{ r.act.last_action or '—' }}{% if r.act.last_at %} · {{ r.act.last_at[11:16] }}{% endif %}</td>
+<td class="small">{% if r.did %}{% for label, n in r.did %}<div>{{ label }}{% if n>1 %} · {{ n }}{% endif %}</div>{% endfor %}{% else %}<span class="muted">—</span>{% endif %}</td>
+<td><b>{{ r.ev.manual }}</b> <small class="muted">/20</small></td>
+<td><form method="post" class="row gap">{{ m.csrf_in() }}<input type="hidden" name="uid" value="{{ r.id }}"><input type="hidden" name="month" value="{{ month }}">
+<input name="score" type="number" min="0" max="20" value="{{ r.ev.manual }}" style="max-width:64px">
+<input name="note" value="{{ r.ev.note }}" placeholder="{{ _('Note') }}" maxlength="200">
+<button class="btn small">{{ _('Save') }}</button></form></td></tr>
+{% else %}<tr><td colspan="9" class="muted">{{ _('No one on this board yet.') }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="muted small">{{ _('Every record now carries the account that made it, so the numbers above are the record itself, not a summary.') }}{% if me.role == 'owner' %} <a href="{{ url_for('audit_log') }}">{{ _('The movement log') }}</a>{% endif %}</p></div>
 {% endblock %}
