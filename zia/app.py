@@ -3284,7 +3284,10 @@ def register(app):
                 raise ValueError("Choose a student.")
             mode = "online" if f.get("mode") == "online" else "offline"
             loc = clean(f.get("location"), 120) if mode == "offline" else ""
+            # the supervisor schedules the lecture; the money on it stays with the seats that carry money
             price, paid = max(0, to_int(f.get("price"))), 1 if f.get("paid") else 0
+            if g.user["role"] == "supervisor":
+                price, paid = 0, 0
             note = clean(f.get("note"), 300)
             for st in picked:
                 ex("INSERT INTO private_sessions(student_id,teacher_id,mode,location,date,start_time,end_time,price,paid,note) VALUES(?,?,?,?,?,?,?,?,?,?)",
