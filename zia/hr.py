@@ -9,6 +9,7 @@ from datetime import datetime
 from flask import abort, g, redirect, render_template, request, url_for
 
 from . import services as S
+from .audit import label as action_label
 from .db import audit, ex, get_db, q
 
 GROUP_HOURS = 2.0
@@ -400,7 +401,7 @@ def today_activity(db, uid, day):
     acts = q("SELECT COUNT(*) c FROM audit WHERE user_id=? AND substr(at,1,10)=?", (uid, day), one=True, db=db)["c"]
     last = q("SELECT action, at FROM audit WHERE user_id=? ORDER BY id DESC LIMIT 1", (uid,), one=True, db=db)
     return {"payments": pays["c"], "collected": pays["s"], "followups": fups, "registrations": regs, "actions": acts,
-            "last_action": (last["action"] if last else ""), "last_at": (last["at"] if last else "")}
+            "last_action": (action_label(last["action"]) if last else ""), "last_at": (last["at"] if last else "")}
 
 
 def ops_team(db, month):

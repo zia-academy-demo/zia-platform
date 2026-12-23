@@ -10,6 +10,7 @@ from flask import abort, g, redirect, render_template, request, url_for
 
 from . import hr
 from . import services as S
+from .audit import label as action_label
 from .db import audit, ex, get_db, q
 from .i18n import tr
 
@@ -138,8 +139,9 @@ def register_team(app, ns):
                       WHERE (assigned_to=? OR created_by=?) AND substr(created_at,1,10)>=? AND substr(created_at,1,10)<=?""",
                    (person["id"], person["id"], a0, rng[1]), one=True, db=db)
             out["followups"], out["followups_open"] = fu["n"] or 0, fu["o"] or 0
-            out["recent"] = q("""SELECT action, detail, at FROM audit WHERE user_id=? AND at>=? AND at<?
-                                 ORDER BY at DESC, id DESC LIMIT 8""", (person["id"], a0, b1), db=db)
+            out["recent"] = [dict(r, label=action_label(r["action"])) for r in q("""SELECT action, detail, at FROM audit
+                                 WHERE user_id=? AND at>=? AND at<? ORDER BY at DESC, id DESC LIMIT 8""",
+                                 (person["id"], a0, b1), db=db)]
         return out
 
     @app.route("/team", methods=["GET", "POST"])
@@ -187,7 +189,8 @@ def register_team(app, ns):
                    (uid,), db=db) if kind == "teacher" else []
         ratings = q("""SELECT r.*, u.name sname FROM instructor_ratings r JOIN users u ON u.id=r.student_id
                        WHERE r.teacher_id=? ORDER BY r.created_at DESC LIMIT 12""", (uid,), db=db) if kind == "teacher" else []
-        log = q("SELECT action, at FROM audit WHERE user_id=? ORDER BY id DESC LIMIT 15", (uid,), db=db)
+        log = [dict(r, label=action_label(r["action"])) for r in
+               q("SELECT action, at FROM audit WHERE user_id=? ORDER BY id DESC LIMIT 15", (uid,), db=db)]
         return render_template("team/person.html", p=person, kind=kind, f=f, month=month, evals=evals, groups=groups,
                                ratings=ratings, log=log,
                                instructors=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name", db=db))

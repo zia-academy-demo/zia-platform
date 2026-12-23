@@ -2019,7 +2019,7 @@ def register(app):
         return render_template("admin/security.html")
 
     @app.route("/admin/errors", methods=["GET", "POST"])
-    @need("admin", "owner")
+    @need("owner")
     def admin_errors():
         """The pages that broke, one row per fault with a count: what the audit asked for as alerting, on a host
         that cannot send mail. The red card on the overview stays until someone opens this page."""

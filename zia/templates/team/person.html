@@ -33,6 +33,6 @@
 </tbody></table></div></div>{% endif %}
 {% endif %}
 {% if log %}<div class="card"><h2>{{ _('The movement log') }}</h2><div class="tablewrap"><table><thead><tr><th>{{ _('Action') }}</th><th></th></tr></thead><tbody>
-{% for a in log %}<tr><td class="small">{{ a.action }}</td><td class="small muted en">{{ (a.at or '')|dt }}</td></tr>{% endfor %}
+{% for a in log %}<tr><td class="small">{{ a.label }}</td><td class="small muted en">{{ (a.at or '')|dt }}</td></tr>{% endfor %}
 </tbody></table></div></div>{% endif %}
 {% endblock %}
