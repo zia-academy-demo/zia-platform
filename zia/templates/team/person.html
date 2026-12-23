@@ -32,7 +32,7 @@
 {% for r in ratings %}<tr><td>{{ r.sname }}</td><td>{{ r.stars }} ★</td><td>{{ r.comment or '—' }}</td><td class="small muted en">{{ (r.created_at or '')|d }}</td></tr>{% endfor %}
 </tbody></table></div></div>{% endif %}
 {% endif %}
-{% if log %}<div class="card"><h2>{{ _('The movement log') }}</h2><div class="tablewrap"><table><thead><tr><th>{{ _('Action') }}</th><th></th></tr></thead><tbody>
+{% if log and me.role == 'owner' %}<div class="card"><h2>{{ _('The movement log') }}</h2><div class="tablewrap"><table><thead><tr><th>{{ _('Action') }}</th><th></th></tr></thead><tbody>
 {% for a in log %}<tr><td class="small">{{ a.label }}</td><td class="small muted en">{{ (a.at or '')|dt }}</td></tr>{% endfor %}
 </tbody></table></div></div>{% endif %}
 {% endblock %}
