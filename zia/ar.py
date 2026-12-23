@@ -3106,6 +3106,15 @@ All the courses ||| كل الكورسات
 The shared default ||| الافتراضي المشترك
 Move it to another course ||| انقله لكورس تاني
 Move ||| انقل
+Private lecture ||| محاضرة خاصة
+Expense ||| مصروف
+Cash refund ||| استرداد كاش
+Running balance ||| الرصيد بعد الحركة
+entries ||| حركة
+Days waiting ||| أيام انتظار
+approved and still missing the number ||| معتمدة ولسه من غير رقم
+the running balance starts from what the academy held when the period opened ||| الرصيد ماشي من اللي كان في الخزنة أول الفترة
+total ||| الإجمالي
 """
 
 AR = {}

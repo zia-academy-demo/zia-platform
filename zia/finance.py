@@ -11,7 +11,7 @@ METHODS = ("cash", "bank", "wallet")
 EXPENSE_METHODS = ("cash", "bank", "wallet", "transfer", "card")
 METHOD_AR = {"cash": "كاش", "bank": "حساب بنكى", "wallet": "محفظة", "transfer": "تحويل", "card": "فيزا/كارت", "visa": "فيزا"}
 METHOD_EN = {"cash": "Cash", "bank": "Bank account", "wallet": "Wallet", "transfer": "Transfer",
-             "card": "Card", "visa": "Visa"}
+             "card": "Card", "visa": "Visa", "offline": "Offline", "online": "Online"}
 CATEGORIES = ["إيجار", "مرتبات", "كهربا ومياه", "إنترنت", "صيانة", "دعاية وإعلانات", "مستلزمات", "مواصلات", "مصاريف بنكية", "أخرى"]
 
 
@@ -140,6 +140,83 @@ def balance_until(db, b_next):
     return to_int_setting(db, "opening_balance", 0) + inn + priv - out - back
 
 
+def card_detail(db, card, a, bn, due_rows):
+    """The rows behind one counter on /finance, all in one shape so a single table can draw any of them."""
+    from datetime import date as _d
+
+    def days_since(x):
+        try:
+            return max(0, (_d.fromisoformat(S.today().isoformat()) - _d.fromisoformat((x or "")[:10])).days)
+        except Exception:
+            return None
+
+    rows = []
+    if card in ("in", "out", "net", "cash"):
+        if card in ("in", "net", "cash"):
+            for r in q("""SELECT p.paid_at d, u.name who, COALESCE(l.number,0) lnum, g.name gname, p.amount amt,
+                                 p.method, p.receipt_no, p.channel
+                          FROM payments p JOIN users u ON u.id=p.student_id
+                          LEFT JOIN enrollments e ON e.id=p.enrollment_id
+                          LEFT JOIN levels l ON l.id=e.level_id LEFT JOIN groups g ON g.id=e.group_id
+                          WHERE p.status='approved' AND p.paid_at>=? AND p.paid_at<?
+                            AND (?!='cash' OR p.method='cash')""", (a, bn, card), db=db):
+                rows.append({"d": r["d"], "who": r["who"], "kind": "payment", "lnum": r["lnum"],
+                             "gname": r["gname"], "amt": r["amt"], "sign": 1, "method": r["method"],
+                             "receipt": r["receipt_no"], "channel": r["channel"], "days": None})
+            for r in q("""SELECT p.date d, u.name who, p.price amt, p.mode, p.receipt_no
+                          FROM private_sessions p JOIN users u ON u.id=p.student_id
+                          WHERE p.paid=1 AND p.date>=? AND p.date<?
+                            AND (?!='cash' OR p.mode='offline')""", (a, bn, card), db=db):
+                rows.append({"d": r["d"], "who": r["who"], "kind": "private", "lnum": 0, "gname": "",
+                             "amt": r["amt"], "sign": 1, "method": r["mode"], "receipt": r["receipt_no"],
+                             "channel": "", "days": None})
+        if card in ("out", "net", "cash"):
+            for r in q("""SELECT e.date d, e.category, e.description, e.vendor, e.amount amt, e.method, e.receipt_no
+                          FROM expenses e WHERE e.date>=? AND e.date<?
+                            AND (?!='cash' OR e.method='cash')""", (a, bn, card), db=db):
+                rows.append({"d": r["d"], "who": r["vendor"] or r["description"] or r["category"], "kind": "expense",
+                             "lnum": 0, "gname": r["category"], "amt": r["amt"], "sign": -1,
+                             "method": r["method"], "receipt": r["receipt_no"], "channel": "", "days": None})
+            for r in q("""SELECT r.date d, u.name who, r.amount amt, r.method
+                          FROM refunds r JOIN users u ON u.id=r.student_id
+                          WHERE r.kind='cash' AND r.status='confirmed' AND r.date>=? AND r.date<?
+                            AND (?!='cash' OR COALESCE(r.method,'cash')='cash')""", (a, bn, card), db=db):
+                rows.append({"d": r["d"], "who": r["who"], "kind": "refund", "lnum": 0, "gname": "",
+                             "amt": r["amt"], "sign": -1, "method": r["method"] or "cash", "receipt": "",
+                             "channel": "", "days": None})
+        rows.sort(key=lambda x: (x["d"] or "", x["amt"]), reverse=True)
+        if card == "cash":
+            # the running balance is read forward from what the academy held when the period opened
+            start = balance_until(db, a)
+            run = start
+            for r in sorted(rows, key=lambda x: x["d"] or ""):
+                run += r["sign"] * r["amt"]
+                r["balance"] = run
+    elif card in ("pending", "noreceipt"):
+        where = ("p.status='pending'" if card == "pending"
+                 else "p.status='approved' AND COALESCE(p.receipt_no,'')=''")
+        for r in q("""SELECT p.paid_at d, u.name who, COALESCE(l.number,0) lnum, g.name gname, p.amount amt,
+                             p.method, p.receipt_no, p.status
+                      FROM payments p JOIN users u ON u.id=p.student_id
+                      LEFT JOIN enrollments e ON e.id=p.enrollment_id
+                      LEFT JOIN levels l ON l.id=e.level_id LEFT JOIN groups g ON g.id=e.group_id
+                      WHERE """ + where + """ AND p.paid_at>=? AND p.paid_at<? ORDER BY p.paid_at""",
+                   (a, bn), db=db):
+            rows.append({"d": r["d"], "who": r["who"], "kind": "payment", "lnum": r["lnum"], "gname": r["gname"],
+                         "amt": r["amt"], "sign": 1, "method": r["method"], "receipt": r["receipt_no"],
+                         "channel": "", "days": days_since(r["d"])})
+        if card == "pending":
+            rows.sort(key=lambda x: (x["days"] or 0), reverse=True)
+    elif card == "due":
+        for r in due_rows:
+            rows.append({"d": "", "who": r["name"], "kind": "due", "lnum": r["lnum"], "gname": r["gname"],
+                         "amt": r["balance"], "sign": 1, "method": "", "receipt": "",
+                         "channel": r["phone"] or "", "days": None})
+        rows.sort(key=lambda x: x["amt"], reverse=True)
+    total = sum(r["sign"] * r["amt"] for r in rows)
+    return rows, total
+
+
 def expenses_by_category_between(db, a, b_next):
     return q("""SELECT e.category, COALESCE(SUM(e.amount),0) total, COUNT(*) n FROM expenses e
                 WHERE e.date>=? AND e.date<? GROUP BY e.category ORDER BY total DESC""", (a, b_next), db=db)
@@ -260,6 +337,18 @@ def register_finance(app, ns):
         # the same figure the receivables page shows, read from the same function so the two can never disagree
         due_rows = S.receivables(db, "all")
         due_total, due_n = sum(r["balance"] for r in due_rows), len(due_rows)
+        card = (request.args.get("card") or "").strip()
+        if card not in ("in", "out", "net", "cash", "pending", "noreceipt", "due"):
+            card = ""
+        detail, detail_total = ([], 0)
+        if card:
+            detail, detail_total = card_detail(db, card, a, bn, due_rows)
+        titles = {"in": tr(g.lang, "Money in"), "out": tr(g.lang, "Money out"), "net": tr(g.lang, "Net"),
+                  "cash": tr(g.lang, "Cash available"), "pending": tr(g.lang, "Waiting for review"),
+                  "noreceipt": tr(g.lang, "Payments without a receipt number"), "due": tr(g.lang, "Still owed")}
+        kinds = {"payment": tr(g.lang, "Payment"), "private": tr(g.lang, "Private lecture"),
+                 "expense": tr(g.lang, "Expense"), "refund": tr(g.lang, "Cash refund"), "due": tr(g.lang, "Still owed")}
+        cards = {"title": titles.get(card, ""), "kind": kinds}
         movements = q("""SELECT 'in' dir, p.paid_at d, p.amount a, p.method, p.receipt_no, p.channel,
                                 u.name who, COALESCE(l.number,0) lnum, p.id pid, NULL eid
                          FROM payments p JOIN users u ON u.id=p.student_id LEFT JOIN enrollments e ON e.id=p.enrollment_id
@@ -276,7 +365,8 @@ def register_finance(app, ns):
                                private_n=sn, total_in=total_in, total_out=total_out, net=total_in - total_out, cash=cash,
                                pending=pending["s"], pending_n=pending["c"], no_receipt=no_receipt, cats=cats,
                                series=series[-12:], movements=movements, opening=opening,
-                               due_total=due_total, due_n=due_n)
+                               due_total=due_total, due_n=due_n, card=card, detail=detail, cards=cards,
+                               detail_total=detail_total)
 
     @app.route("/finance/accounts", methods=["GET", "POST"])
     @need()

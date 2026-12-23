@@ -1,0 +1,27 @@
+<div class="stats mini">
+<a class="stat{{ ' on' if card=='in' }}" href="{{ url_for('finance_home') }}?card=in&from={{ a }}&to={{ b }}"><span>{{ _('Money in') }}</span><b>{{ money(total_in) }}</b><small>{{ payments_n }} {{ _('payments') }} · {{ private_n }} {{ _('private sessions') }}</small></a>
+<a class="stat{{ ' on' if card=='out' }}" href="{{ url_for('finance_home') }}?card=out&from={{ a }}&to={{ b }}"><span>{{ _('Money out') }}</span><b>{{ money(total_out) }}</b></a>
+<a class="stat{{ ' on' if card=='net' }}" href="{{ url_for('finance_home') }}?card=net&from={{ a }}&to={{ b }}"><span>{{ _('Net') }}</span><b>{{ money(net) }}</b><small>{{ money(total_in) }} − {{ money(total_out) }}</small></a>
+<a class="stat{{ ' on' if card=='cash' }}" href="{{ url_for('finance_home') }}?card=cash&from={{ a }}&to={{ b }}"><span>{{ _('Cash available') }}</span><b>{{ money(cash) }}</b><small>{{ _('opening balance') }}: {{ money(opening) }}</small></a>
+<a class="stat{{ ' on' if card=='pending' }}" href="{{ url_for('finance_home') }}?card=pending&from={{ a }}&to={{ b }}"><span>{{ _('Waiting for review') }}</span><b>{{ money(pending) }}</b><small>{{ pending_n }} {{ _('payments') }}</small></a>
+<a class="stat{{ ' on' if card=='noreceipt' }}" href="{{ url_for('finance_home') }}?card=noreceipt&from={{ a }}&to={{ b }}"><span>{{ _('Payments without a receipt number') }}</span><b>{{ no_receipt }}</b><small>{{ _('approved and still missing the number') }}</small></a>
+<a class="stat{{ ' on' if card=='due' }}" href="{{ url_for('finance_home') }}?card=due&from={{ a }}&to={{ b }}"><span>{{ _('Still owed') }}</span><b>{{ money(due_total) }}</b><small>{{ due_n }} {{ _('students') }}</small></a>
+</div>
+{% if card %}
+<div class="card"><div class="row gap wrap" style="align-items:center">
+<h3 style="margin:0">{{ cards.title }}</h3><span class="grow"></span>
+<a class="btn small" href="{{ url_for('finance_home') }}?from={{ a }}&to={{ b }}">{{ _('Clear the filter') }}</a></div>
+<p class="muted small" style="margin:6px 0 0">{{ detail|length }} {{ _('entries') }} · {{ _('total') }} {{ money(detail_total) }} · {{ _('from') }} {{ a }} {{ _('to') }} {{ b }}{% if card == 'cash' %} · {{ _('the running balance starts from what the academy held when the period opened') }}{% elif card == 'net' %} · {{ money(total_in) }} − {{ money(total_out) }} = {{ money(net) }}{% endif %}</p>
+<div class="tablewrap"><table><thead><tr>
+{% if card in ('pending','noreceipt') %}<th>{{ _('Date') }}</th><th>{{ _('Student') }}</th><th>{{ _('For') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Method') }}</th><th>{{ _('Days waiting') }}</th>
+{% elif card == 'due' %}<th>{{ _('Student') }}</th><th>{{ _('Level') }}</th><th>{{ _('Group') }}</th><th>{{ _('Phone') }}</th><th>{{ _('Amount') }}</th>
+{% elif card == 'cash' %}<th>{{ _('Date') }}</th><th>{{ _('Type') }}</th><th>{{ _('Who') }}</th><th>{{ _('In') }}</th><th>{{ _('Out') }}</th><th>{{ _('Running balance') }}</th>
+{% else %}<th>{{ _('Date') }}</th><th>{{ _('Type') }}</th><th>{{ _('Who') }}</th><th>{{ _('For') }}</th><th>{{ _('Method') }}</th><th>{{ _('Receipt') }}</th><th>{{ _('Amount') }}</th>{% endif %}
+</tr></thead><tbody>
+{% for r in detail %}<tr>
+{% if card in ('pending','noreceipt') %}<td>{{ r.d|d }}</td><td>{{ r.who }}</td><td>{% if r.lnum %}{{ lvl(r.lnum) }}{% endif %}{% if r.gname %}{{ ' · ' ~ r.gname if r.lnum else r.gname }}{% endif %}{% if not r.lnum and not r.gname %}—{% endif %}</td><td>{{ money(r.amt) }}</td><td>{{ method_ar(r.method) }}</td><td>{{ r.days if r.days is not none else '—' }}</td>
+{% elif card == 'due' %}<td>{{ r.who }}</td><td>{{ lvl(r.lnum) if r.lnum else '—' }}</td><td>{{ r.gname or '—' }}</td><td class="en">{{ r.channel or '—' }}</td><td>{{ money(r.amt) }}</td>
+{% elif card == 'cash' %}<td>{{ r.d|d }}</td><td>{{ cards.kind[r.kind] }}</td><td>{{ r.who }}</td><td>{% if r.sign>0 %}{{ money(r.amt) }}{% else %}—{% endif %}</td><td>{% if r.sign<0 %}{{ money(r.amt) }}{% else %}—{% endif %}</td><td>{{ money(r.balance) }}</td>
+{% else %}<td>{{ r.d|d }}</td><td>{{ cards.kind[r.kind] }}</td><td>{{ r.who }}</td><td>{% if r.lnum %}{{ lvl(r.lnum) }}{% endif %}{% if r.gname %}{{ ' · ' ~ r.gname if r.lnum else r.gname }}{% endif %}{% if not r.lnum and not r.gname %}—{% endif %}</td><td>{{ method_ar(r.method) if r.method else '—' }}</td><td class="en">{{ r.receipt or '—' }}</td><td>{% if r.sign<0 %}−{% endif %}{{ money(r.amt) }}</td>{% endif %}
+</tr>{% else %}<tr><td colspan="7" class="muted">{{ _('Nothing recorded for this filter.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endif %}
