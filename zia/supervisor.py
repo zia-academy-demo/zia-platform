@@ -582,10 +582,13 @@ def register_supervisor(app, ns):
     @guarded
     def supervisor_dash():
         """The supervisor's landing page: the running groups, today's lectures, the average attendance,
-        the groups whose attendance is low and the groups carrying an open make-up. No money on this page."""
+        the groups whose attendance is low and the groups carrying an open make-up. No money on this page.
+        Every counter is a link that opens the list behind it, the way the money pages work. The counters always
+        describe the whole page, never the open list, so no number moves under him when he clicks from one to the next."""
         db = get_db()
         today = S.today()
-        groups = q("""SELECT g.id, g.name, g.status, g.capacity, l.number lnum, t.name tname,
+        groups = q("""SELECT g.id, g.name, g.status, g.capacity, g.format, g.min_students, g.start_date,
+                             l.number lnum, t.name tname,
                              (SELECT COUNT(*) FROM enrollments e WHERE e.group_id=g.id AND e.status='active') n
                       FROM groups g LEFT JOIN users t ON t.id=g.teacher_id LEFT JOIN levels l ON l.id=g.level_id
                       WHERE g.status IN ('forming','active') ORDER BY g.status='forming', g.name""", db=db)
@@ -600,14 +603,27 @@ def register_supervisor(app, ns):
         att_avg = pct(tot["p"] or 0, tot["n"] or 0)
         per = []
         for x in groups:
-            p_ = S.group_attendance_pct(db, x["id"])
+            m = q("""SELECT SUM(a.status IN ('present','late')) p, COUNT(*) n, SUM(a.status='excused') e
+                     FROM attendance a JOIN sessions s ON s.id=a.session_id WHERE s.group_id=?""", (x["id"],), one=True, db=db)
             mk = q("SELECT COUNT(*) c FROM makeups WHERE group_id=? AND status!='done'", (x["id"],), one=True, db=db)["c"]
-            per.append(dict(x, att=p_, makeups=mk))
+            per.append(dict(x, att=S.group_attendance_pct(db, x["id"]), makeups=mk,
+                            pres=m["p"] or 0, marked=m["n"] or 0, excused=m["e"] or 0))
+        act = [r for r in per if r["status"] == "active"]
+        form = [r for r in per if r["status"] == "forming"]
         low = [r for r in per if r["att"] is not None and r["att"] < LOW_ATT]
         need_mk = [r for r in per if r["makeups"]]
-        return render_template("supervisor/dashboard.html", running=running, forming=len(groups) - running,
+        # worst first; a group with no marked lecture yet has no rate at all, so it stays out of this table
+        att_rows = sorted([r for r in per if r["marked"]], key=lambda r: (r["att"] if r["att"] is not None else 999, r["name"]))
+        cards = ("running", "forming", "today", "att", "low", "makeups")
+        card = request.args.get("card", "")
+        if card not in cards:
+            card = ""
+        return render_template("supervisor/dashboard.html", running=running, forming=len(form),
                                today=today, today_sessions=today_sessions, att_avg=att_avg, low=low,
-                               need_mk=need_mk, low_line=LOW_ATT)
+                               need_mk=need_mk, low_line=LOW_ATT, card=card, act=act, form=form,
+                               att_rows=att_rows, att_tot=tot, prv=len([r for r in act if r["format"] == "private"]),
+                               act_students=sum(r["n"] for r in act), form_students=sum(r["n"] for r in form),
+                               first_time=(today_sessions[0]["start_time"] if today_sessions else None))
 
     @app.route("/supervisor/alerts", methods=["GET", "POST"])
     @need()

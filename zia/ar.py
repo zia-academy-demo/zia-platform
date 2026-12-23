@@ -1740,6 +1740,17 @@ Open make-ups ||| تعويضات مفتوحة
 Nothing scheduled today. ||| مفيش محاضرات النهاردة.
 No group is below that attendance. ||| مفيش مجموعة تحت النسبة دي.
 No open make-ups. ||| مفيش تعويضات مفتوحة.
+Low attendance < 70% ||| حضور أقل من 70%
+first at ||| أول محاضرة
+out of ||| من أصل
+marked ||| تسجيل حضور
+Marked ||| مسجل
+Minimum ||| أقل عدد
+Nothing open ||| مفيش حاجة مفتوحة
+groups with a make-up ||| مجموعة عليها تعويض
+No group is forming. ||| مفيش مجموعة بتتكوّن.
+No attendance is marked yet. ||| مفيش حضور متسجل لسه.
+The rate counts every marked attendance in the running groups, and an excused absence counts as absent. ||| المعدل بيتحسب على كل تسجيل حضور في المجموعات الشغالة، والاعتذار بيتحسب غياب.
 Operations dashboard ||| لوحة التشغيل
 New students this week ||| طلاب جداد الأسبوع ده
 Attendance not recorded ||| محاضرات من غير حضور

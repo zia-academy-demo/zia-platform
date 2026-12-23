@@ -1082,3 +1082,7 @@ a.stat:hover{border-color:var(--p2)}
    hours were cut on a narrow screen. It shrinks and wraps now, and it keeps clear of the WhatsApp button. */
 .pub-foot .in>div{min-width:0}
 .pub-foot .foot-contact{flex:1 1 300px;max-width:460px;overflow-wrap:anywhere}
+
+/* six counters on the supervisor dashboard: three to a row, so the last one does not sit alone in a wide empty row */
+.stats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){.stats.three{grid-template-columns:repeat(2,minmax(0,1fr))}}

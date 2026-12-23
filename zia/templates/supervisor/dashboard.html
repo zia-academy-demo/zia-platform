@@ -1,21 +1,59 @@
 {% extends 'base.html' %}{% block body %}
+{% set card_title = {'running': 'Groups running', 'forming': 'Groups forming', 'today': "Today's sessions", 'att': 'Average attendance', 'low': 'Low attendance < 70%', 'makeups': 'Open make-ups'}.get(card) %}
 <div class="page-h"><div><h1>{{ _('Dashboard') }}</h1><div class="muted">{{ today|d }}</div></div>
 <a class="btn" href="{{ url_for('supervisor_home') }}">{{ _('Supervisor') }}</a></div>
-<div class="stats">
-<a class="stat" href="{{ url_for('admin_groups') }}"><b>{{ running }}</b><span>{{ _('Groups running') }}</span></a>
-<div class="stat"><b>{{ today_sessions|length }}</b><span>{{ _("Today's sessions") }}</span></div>
-<div class="stat"><b>{{ (att_avg|string ~ '%') if att_avg is not none else '—' }}</b><span>{{ _('Average attendance') }}</span></div>
-<div class="stat"><b>{{ forming }}</b><span>{{ _('Groups forming') }}</span></div>
-<div class="stat"><b>{{ low|length }}</b><span>{{ _('Low attendance') }}</span></div>
-<div class="stat"><b>{{ need_mk|length }}</b><span>{{ _('Open make-ups') }}</span></div>
+<div class="stats three">
+<a class="stat{{ ' on' if card == 'running' }}" href="{{ url_for('supervisor_dash') }}?card=running"><b>{{ running }}</b><span>{{ _('Groups running') }}</span><small>{{ act_students }} {{ _('students') }}</small></a>
+<a class="stat{{ ' on' if card == 'today' }}" href="{{ url_for('supervisor_dash') }}?card=today"><b>{{ today_sessions|length }}</b><span>{{ _("Today's sessions") }}</span><small>{% if first_time %}{{ _('first at') }} {{ first_time }}{% else %}{{ _('Nothing scheduled today.') }}{% endif %}</small></a>
+<a class="stat{{ ' on' if card == 'att' }}" href="{{ url_for('supervisor_dash') }}?card=att"><b>{{ (att_avg|string ~ '%') if att_avg is not none else '—' }}</b><span>{{ _('Average attendance') }}</span><small>{{ att_tot.p or 0 }} {{ _('out of') }} {{ att_tot.n or 0 }}</small></a>
 </div>
+<div class="stats three">
+<a class="stat{{ ' on' if card == 'forming' }}" href="{{ url_for('supervisor_dash') }}?card=forming"><b>{{ forming }}</b><span>{{ _('Groups forming') }}</span><small>{{ form_students }} {{ _('students') }}</small></a>
+<a class="stat{{ ' on' if card == 'low' }}" href="{{ url_for('supervisor_dash') }}?card=low"><b>{{ low|length }}</b><span>{{ _('Low attendance < 70%') }}</span><small>{{ _('out of') }} {{ running }}</small></a>
+<a class="stat{{ ' on' if card == 'makeups' }}" href="{{ url_for('supervisor_dash') }}?card=makeups"><b>{{ need_mk|length }}</b><span>{{ _('Open make-ups') }}</span><small>{% if need_mk %}{{ need_mk|length }} {{ _('groups with a make-up') }}{% else %}{{ _('Nothing open') }}{% endif %}</small></a>
+</div>
+{% if card %}
+<div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+<span><b>{{ _('Showing') }}:</b> {{ _(card_title) }} —
+{% if card == 'running' %}{{ act|length }} {{ _('groups') }} · {{ act_students }} {{ _('students') }} · {{ prv }} {{ _('Private') }}
+{% elif card == 'forming' %}{{ form|length }} {{ _('groups') }} · {{ form_students }} {{ _('students') }}
+{% elif card == 'today' %}{{ today_sessions|length }} {{ _('sessions') }}
+{% elif card == 'att' %}{{ att_tot.p or 0 }} {{ _('out of') }} {{ att_tot.n or 0 }} {{ _('marked') }}
+{% elif card == 'low' %}{{ low|length }} {{ _('out of') }} {{ running }}
+{% else %}{{ need_mk|length }} {{ _('groups with a make-up') }}
+{% endif %}</span>
+<span class="grow"></span>
+<a class="btn small" href="{{ url_for('supervisor_dash') }}">× {{ _('Clear the filter') }}</a></div>
+{% endif %}
+{% if card == 'att' %}<p class="small muted">{{ _('The rate counts every marked attendance in the running groups, and an excused absence counts as absent.') }}</p>{% endif %}
+{% if not card or card == 'today' %}
 <div class="card"><h3>{{ _("Today's sessions") }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Time') }}</th><th>{{ _('Group') }}</th><th>{{ _('Instructor') }}</th><th>{{ _('Session') }}</th></tr></thead><tbody>
 {% for s in today_sessions %}<tr><td class="en">{{ s.start_time }}–{{ s.end_time }}</td><td><a href="{{ url_for('admin_group', gid=s.gid) }}">{{ s.gname }}</a></td><td>{{ s.tname or '—' }}</td><td>#{{ s.number }}{% if s.kind=='exam' %} · {{ _('Final Exam') }}{% endif %}</td></tr>
 {% else %}<tr><td colspan="4" class="muted">{{ _('Nothing scheduled today.') }}</td></tr>{% endfor %}</tbody></table></div></div>
-<div class="card"><h3>{{ _('Low attendance') }} &lt; {{ low_line }}%</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Group') }}</th><th>{{ _('Instructor') }}</th><th>{{ _('Attendance') }}</th><th>{{ _('Students') }}</th></tr></thead><tbody>
-{% for r in low %}<tr><td><a href="{{ url_for('admin_group', gid=r.id) }}">{{ r.name }}</a></td><td>{{ r.tname or '—' }}</td><td>{{ r.att }}%</td><td>{{ r.n }}/{{ r.capacity }}</td></tr>
-{% else %}<tr><td colspan="4" class="muted">{{ _('No group is below that attendance.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endif %}
+{% if not card or card == 'low' %}
+<div class="card"><h3>{{ _('Low attendance < 70%') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Group') }}</th><th>{{ _('Instructor') }}</th><th>{{ _('Attendance') }}</th><th>{{ _('Marked') }}</th><th>{{ _('Students') }}</th></tr></thead><tbody>
+{% for r in low %}<tr><td><a href="{{ url_for('admin_group', gid=r.id) }}">{{ r.name }}</a></td><td>{{ r.tname or '—' }}</td><td><b>{{ r.att }}%</b></td><td class="en">{{ r.pres }}/{{ r.marked }}</td><td>{{ r.n }}/{{ r.capacity }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">{{ _('No group is below that attendance.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endif %}
+{% if not card or card == 'makeups' %}
 <div class="card"><h3>{{ _('Open make-ups') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Group') }}</th><th>{{ _('Instructor') }}</th><th>{{ _('Open make-ups') }}</th></tr></thead><tbody>
 {% for r in need_mk %}<tr><td><a href="{{ url_for('admin_group', gid=r.id) }}">{{ r.name }}</a></td><td>{{ r.tname or '—' }}</td><td>{{ r.makeups }}</td></tr>
 {% else %}<tr><td colspan="3" class="muted">{{ _('No open make-ups.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endif %}
+{% if card == 'running' %}
+<div class="card"><h3>{{ _('Groups running') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Group') }}</th><th>{{ _('Instructor') }}</th><th>{{ _('Type') }}</th><th>{{ _('Students') }}</th><th>{{ _('Attendance') }}</th></tr></thead><tbody>
+{% for r in act %}<tr><td><a href="{{ url_for('admin_group', gid=r.id) }}">{{ r.name }}</a></td><td>{{ r.tname or '—' }}</td><td>{{ _('Private') if r.format == 'private' else _('Group') }}</td><td>{{ r.n }}/{{ r.capacity }}</td><td>{% if r.att is not none %}{{ r.att }}%{% else %}<span class="muted">—</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">{{ _('No group is running.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endif %}
+{% if card == 'forming' %}
+<div class="card"><h3>{{ _('Groups forming') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Group') }}</th><th>{{ _('Instructor') }}</th><th>{{ _('Students') }}</th><th>{{ _('Minimum') }}</th><th>{{ _('Start') }}</th></tr></thead><tbody>
+{% for r in form %}<tr><td><a href="{{ url_for('admin_group', gid=r.id) }}">{{ r.name }}</a></td><td>{{ r.tname or '—' }}</td><td>{{ r.n }}/{{ r.capacity }}</td><td>{{ r.min_students }}</td><td class="en">{{ r.start_date|d }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">{{ _('No group is forming.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endif %}
+{% if card == 'att' %}
+<div class="card"><h3>{{ _('Average attendance') }}</h3><div class="tablewrap"><table><thead><tr><th>{{ _('Group') }}</th><th>{{ _('Instructor') }}</th><th>{{ _('Present') }}</th><th>{{ _('Marked') }}</th><th>{{ _('Attendance') }}</th></tr></thead><tbody>
+{% for r in att_rows %}<tr><td><a href="{{ url_for('admin_group', gid=r.id) }}">{{ r.name }}</a></td><td>{{ r.tname or '—' }}</td><td class="en">{{ r.pres }}</td><td class="en">{{ r.marked }}</td><td><b>{{ r.att }}%</b></td></tr>
+{% else %}<tr><td colspan="5" class="muted">{{ _('No attendance is marked yet.') }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endif %}
 {% endblock %}
