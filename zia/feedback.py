@@ -46,11 +46,15 @@ def answered(db, uid, gid, n):
 
 def pending_for(db, uid):
     """The forms still owed: one per lecture that happened and was not answered yet."""
-    out = []
+    out, seen = [], set()
     for e in q("""SELECT e.group_id, g.name gname, l.number lnum FROM enrollments e
                   JOIN groups g ON g.id=e.group_id JOIN levels l ON l.id=g.level_id
                   WHERE e.student_id=? AND e.status='active' AND g.status IN ('forming','active')""",
                (uid,), db=db):
+        # a student can carry more than one enrollment in the same group: the lecture is still owed once
+        if e["group_id"] in seen:
+            continue
+        seen.add(e["group_id"])
         for s in asked_lectures(db, e["group_id"]):
             if s["date"] and s["date"] <= __import__("zia.services", fromlist=["x"]).today().isoformat():
                 if not answered(db, uid, e["group_id"], s["number"]):
