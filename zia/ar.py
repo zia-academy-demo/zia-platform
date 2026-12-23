@@ -1740,6 +1740,12 @@ Open make-ups ||| تعويضات مفتوحة
 Nothing scheduled today. ||| مفيش محاضرات النهاردة.
 No group is below that attendance. ||| مفيش مجموعة تحت النسبة دي.
 No open make-ups. ||| مفيش تعويضات مفتوحة.
+Came in during the period ||| دخل في الفترة
+Called in the period ||| اتكلمت في الفترة
+Original lecture ||| المحاضرة الأصلية
+Not recorded ||| مش متسجل
+Group make-up ||| تعويض مجموعة
+Paid lecture ||| محاضرة مدفوعة
 Make-up lectures: scheduling one for a student ||| المحاضرات التعويضية: جدولة محاضرة لطالب
 Free trial lectures: the sessions and placing a student ||| المحاضرات المجانية: إنشاء المواعيد وتوزيع الطالب
 Oral placement test: the slot, the instructor and the free flag ||| تحديد المستوى الشفوي: الموعد والمدرس وتحديد المجاني
@@ -2070,7 +2076,7 @@ opens when WhatsApp is connected ||| هيتفتح لما الواتساب يتو
 Arrivals ||| الواردة
 This year ||| السنة دي
 Pick a range ||| اختار مدى
-to ||| لحد
+to ||| إلى
 every count below opens the people behind it ||| كل رقم تحت بيفتحلك الناس اللي عملوا الحاجة دي
 Total payments received (EGP) ||| إجمالي المدفوعات المقبوضة (ج.م)
 Back to the overview ||| رجوع لنظرة عامة

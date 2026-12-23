@@ -3231,8 +3231,26 @@ def register(app):
     @app.route("/admin/private")
     @need("admin", "ops", "supervisor")
     def admin_private():
-        rows = q("""SELECT p.*, s.name sname, s.phone sphone, t.name tname FROM private_sessions p JOIN users s ON s.id=p.student_id
-                    JOIN users t ON t.id=p.teacher_id ORDER BY p.date DESC, p.start_time""")
+        """One list of every make-up lecture, from the two records the platform keeps. A paid compensatory lecture is
+        what the academy sells on its own; a group make-up is a student re-taking a lecture he missed, and that record
+        is the only one that carries the group and the lecture it came from. Neither record has the other's fields, so
+        a row says "not recorded" where its own source has nothing to show rather than inventing a value."""
+        rows = []
+        for p_ in q("""SELECT p.*, s.name sname, s.phone sphone, t.name tname FROM private_sessions p
+                       JOIN users s ON s.id=p.student_id JOIN users t ON t.id=p.teacher_id"""):
+            d = dict(p_)
+            d.update(src="paid", gname=None, gid=None, orig=None,
+                     place=(p_["location"] or "") if p_["mode"] == "offline" else tr(g.lang, "Online"))
+            rows.append(d)
+        for m in q("""SELECT m.*, u.name sname, g.name gname, g.id gid, t.name tname, s.date sdate, s.number snum
+                      FROM makeups m JOIN users u ON u.id=m.student_id JOIN groups g ON g.id=m.group_id
+                      LEFT JOIN users t ON t.id=g.teacher_id LEFT JOIN sessions s ON s.id=m.session_id"""):
+            rows.append(dict(id=m["id"], sname=m["sname"], sphone="", tname=m["tname"], mode="", location="",
+                             date=m["date"], start_time=m["start_time"] or "", end_time=m["end_time"] or "",
+                             price=0, paid=0, note=m["note"] or "", status=m["status"], src="group",
+                             gname=m["gname"], gid=m["gid"], place="",
+                             orig=(("#%s · %s" % (m["snum"], m["sdate"])) if m["snum"] else None)))
+        rows.sort(key=lambda r: ((r["date"] or ""), (r["start_time"] or "")), reverse=True)
         return render_template("admin/private.html", rows=rows,
                                students=q("SELECT u.id,u.name FROM users u JOIN students s ON s.user_id=u.id WHERE u.active=1 ORDER BY u.name"),
                                teachers=q("SELECT id,name FROM users WHERE role='teacher' AND active=1 ORDER BY name"), tab=request.args.get("tab", "list"))

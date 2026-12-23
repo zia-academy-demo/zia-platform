@@ -247,13 +247,18 @@ def called_today(db, lo, hi):
     return len(keys)
 
 
-def calls_for(db, day):
-    """The call list of the day, built only from what the platform already records: the follow-up plan's own steps,
-    the people who came in today, whoever is waiting for a placement test, and every open follow-up record. One row
+def calls_for(db, day, start=None, end=None, strict=False):
+    """The call list, built only from what the platform already records: the follow-up plan's own steps, the people
+    who came in during the period, whoever is waiting for a placement test, and every open follow-up record. One row
     per person, with how many times he was spoken to, when the last time was, and the last words written on him.
-    Whoever was spoken to today leaves the list until his next step comes round."""
+    Whoever was spoken to inside the period leaves the list until his next step comes round. With no period it is the
+    one day the page opened on, which is what the "today" presets pass."""
     d = day.isoformat()
-    lo, hi = utc_bounds(d)
+    start = (start or d)[:10]
+    end = (end or d)[:10]
+    lo, _lo2 = utc_bounds(start)
+    _hi2, hi = utc_bounds(end)
+    as_of = end
     out = {}
     for l in q("""SELECT l.id, l.name, l.phone, l.stage, l.note, l.created_at, l.student_id,
                    (SELECT MIN(s.due_on) FROM lead_steps s WHERE s.lead_id=l.id AND s.status='due') due_on,
@@ -267,7 +272,7 @@ def calls_for(db, day):
         if l["enrolled"] or l["today"]:
             continue
         why = []
-        if l["due_on"] and l["due_on"] <= d:
+        if l["due_on"] and start <= l["due_on"] <= as_of:
             why.append("The follow-up plan")
         if lo <= (l["created_at"] or "") < hi:
             why.append("Came in today")
@@ -288,7 +293,7 @@ def calls_for(db, day):
                 FROM followups f JOIN users u ON u.id=f.student_id WHERE f.status!='resolved'""", (lo, hi), db=db):
         if f["today"]:
             continue
-        if f["next_action_at"] and (f["next_action_at"] or "")[:10] > d:
+        if f["next_action_at"] and not (start <= (f["next_action_at"] or "")[:10] <= as_of):
             continue
         key = ("u", f["uid"])
         row = dict(kind="followup", lead_id=None, followup_id=f["id"], uid=f["uid"], name=f["name"],
@@ -308,7 +313,7 @@ def calls_for(db, day):
     # anyone who came in today, and anyone nobody has spoken to yet: the list keeps him until somebody calls, so a
     # man who arrived after the shift is still at the top of the page in the morning. A student already in a group is
     # not chased here — his reasons arrive as their own follow-ups.
-    since = (day - timedelta(days=30)).isoformat()
+    since = start if strict else (datetime.strptime(start, "%Y-%m-%d").date() - timedelta(days=30)).isoformat()
     for a in q("""SELECT u.id, u.name, u.phone, u.created_at,
                     (SELECT COUNT(*) FROM enrollments e WHERE e.student_id=u.id AND e.status!='dropped') enrolled,
                     (SELECT COUNT(*) FROM leads l JOIN lead_events e ON e.lead_id=l.id
@@ -316,13 +321,13 @@ def calls_for(db, day):
                     (SELECT COUNT(*) FROM followup_log fl JOIN followups f ON f.id=fl.followup_id
                        WHERE f.student_id=u.id) fcalls,
                     (SELECT COUNT(*) FROM site_views v WHERE v.user_id=u.id AND v.day=?) seen_today
-                  FROM users u WHERE u.role='student' AND u.created_at>=?""", (d, since), db=db):
+                  FROM users u WHERE u.role='student' AND u.created_at>=? AND u.created_at<?""", (d, since, hi), db=db):
         key = ("u", a["id"])
         if key in out or a["enrolled"]:
             continue
         why = []
         if lo <= (a["created_at"] or "") < hi:
-            why.append("Came in today")
+            why.append("Came in today" if start == end == d else "Came in during the period")
         if a["seen_today"]:
             why.append("Opened the platform today")
         if not (a["calls"] or a["fcalls"]):
@@ -555,7 +560,8 @@ def register_today(app, ns):
         else:
             rows = []
         today_day = S.today()
-        calls = calls_for(db, today_day) if not seg else []
+        picked = bool(request.args.get("from") or request.args.get("to"))
+        calls = calls_for(db, today_day, a, b, strict=picked) if not seg else []
         kind = request.args.get("kind", "")
         if kind not in FOLLOWUP_KINDS:
             kind = ""
@@ -572,7 +578,8 @@ def register_today(app, ns):
             r["wa"] = wa_for(r, g.lang)
         staff = q("""SELECT id, name FROM users WHERE role IN ('owner','admin','ops','supervisor','teacher')
                      AND active=1 AND COALESCE(deleted_at,'')='' ORDER BY name""", db=db)
-        lo, hi = utc_bounds(today_day.isoformat())
+        lo, _hi = utc_bounds(a)
+        _, hi = utc_bounds(b)
         today = S.today()
         return render_template("admin/today.html", rows=rows, visitors=visitors if seg == "visitors" else [],
                                seg=seg, a=a, b=b, counts=counts, calls=calls,
