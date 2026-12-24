@@ -11,8 +11,8 @@
 <td>{% if r.orig %}<span class="en">{{ r.orig }}</span>{% else %}<span class="muted small">{{ _('Not recorded') }}</span>{% endif %}</td>
 <td>{{ r.tname or '—' }}</td>
 <td><span class="en">{{ r.date|d }}</span><br><small><span class="en">{{ r.start_time }}–{{ r.end_time }}</span>{% if r.place %} · {{ r.place }}{% endif %}</small></td>
-<td>{% if r.src == 'paid' %}{{ _('Paid lecture') }}{% else %}{{ _('Group make-up') }}{% endif %}</td>
-<td>{% if r.src == 'paid' %}{{ m.badge('paid' if r.paid else 'unpaid') }}{% if r.status == 'cancelled' %} {{ m.badge('cancelled') }}{% endif %}{% else %}{{ m.badge(r.status) }}{% endif %}</td>
+<td>{% if r.src == 'paid' %}{% if show_money %}{{ _('Paid lecture') }}{% else %}{{ _('Private lecture') }}{% endif %}{% else %}{{ _('Group make-up') }}{% endif %}</td>
+<td>{% if not show_money %}{{ m.badge('cancelled' if r.status == 'cancelled' else 'scheduled') }}{% elif r.src == 'paid' %}{{ m.badge('paid' if r.paid else 'unpaid') }}{% if r.status == 'cancelled' %} {{ m.badge('cancelled') }}{% endif %}{% else %}{{ m.badge(r.status) }}{% endif %}</td>
 {% if show_money %}<td><span class="en">{% if r.src == 'paid' %}{{ money(r.price) }} EGP{% else %}—{% endif %}</span></td>
 <td>{% if r.src == 'paid' %}{{ m.badge('paid' if r.paid else 'unpaid') }}{% else %}<span class="muted">—</span>{% endif %}</td>{% endif %}
 {% if can_add %}<td class="row gap">{% if r.src == 'paid' %}{% if not r.paid and r.status != 'cancelled' %}<form method="post" action="{{ url_for('admin_private_act', pid=r.id, act='paid') }}">{{ m.csrf_in() }}<button class="btn small">{{ _('Mark as paid') }}</button></form>{% endif %}{% if r.status == 'scheduled' %}<form method="post" action="{{ url_for('admin_private_act', pid=r.id, act='cancel') }}" data-confirm="{{ _('Cancel this session?') }}">{{ m.csrf_in() }}<button class="btn small danger">{{ _('Cancel') }}</button></form>{% endif %}{% endif %}</td>{% endif %}
