@@ -1086,3 +1086,14 @@ a.stat:hover{border-color:var(--p2)}
 /* six counters on the supervisor dashboard: three to a row, so the last one does not sit alone in a wide empty row */
 .stats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:560px){.stats.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* tap-targets: a finger needs a bigger area than a mouse. Mobile only, so the desktop layout is untouched. */
+@media (max-width: 640px), (pointer: coarse) {
+  input[type=checkbox], input[type=radio]{width:20px;height:20px;min-width:20px;min-height:20px;flex:none}
+  label.chk, .chk{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:6px 2px}
+  .btn.small, .btn, button, .seg-i{min-height:44px}
+  td a, .li a, .att-row a, .tablewrap a:not(.btn), .side a, .crumb a, p a, a.small, .muted a{display:inline-flex;align-items:center;min-height:44px;padding:2px 0}
+  td .row.gap, .li.row.gap{gap:6px}
+  th{white-space:normal}
+  .dp-d{min-width:44px;min-height:44px}
+  td a{padding:2px 4px}
+}
