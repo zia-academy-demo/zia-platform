@@ -313,22 +313,25 @@ def register_r3(app, H):
                                levels=q("SELECT * FROM levels ORDER BY number"))
 
     @app.route("/admin/trial")
-    @need("admin", "supervisor", "ops")
+    @need("admin", "supervisor", "ops", "teacher")
     def admin_trial():
         rows = []
+        mine = g.user["role"] == "teacher"
+        mw = " WHERE ts.teacher_id=?" if mine else ""
+        ma = (g.user["id"],) if mine else ()
         for r in q("""SELECT r.*, u.name sname, u.phone sphone, ts.date sdate, ts.start_time sstart, ts.end_time send_,
                              t.name tname, ts.mode smode, ts.location slocation
                       FROM trial_requests r JOIN users u ON u.id=r.student_id
-                      LEFT JOIN trial_sessions ts ON ts.id=r.session_id LEFT JOIN users t ON t.id=ts.teacher_id
-                      ORDER BY r.status!='requested', r.id DESC LIMIT 200"""):
+                      LEFT JOIN trial_sessions ts ON ts.id=r.session_id LEFT JOIN users t ON t.id=ts.teacher_id"""
+                    + mw + """ ORDER BY r.status!='requested', r.id DESC LIMIT 200""", ma):
             dd = dict(r)
             dd["slot_list"] = json.loads(r["slots"] or "[]")
             rows.append(dd)
         sessions = []
         for s_ in q("""SELECT ts.*, t.name tname,
                               (SELECT COUNT(*) FROM trial_requests r WHERE r.session_id=ts.id AND r.status='scheduled') n
-                       FROM trial_sessions ts LEFT JOIN users t ON t.id=ts.teacher_id
-                       ORDER BY ts.status!='scheduled', ts.date DESC, ts.start_time"""):
+                       FROM trial_sessions ts LEFT JOIN users t ON t.id=ts.teacher_id"""
+                    + mw + """ ORDER BY ts.status!='scheduled', ts.date DESC, ts.start_time""", ma):
             dd = dict(s_)
             dd["students"] = q("""SELECT u.name FROM trial_requests r JOIN users u ON u.id=r.student_id
                                   WHERE r.session_id=? AND r.status='scheduled' ORDER BY u.name""", (s_["id"],))
@@ -487,11 +490,14 @@ def register_r3(app, H):
 
     # ---------------- admin: meeting requests, free lectures, quiz questions ----------------
     @app.route("/admin/meetings")
-    @need("admin", "supervisor", "ops")
+    @need("admin", "supervisor", "ops", "teacher")
     def admin_meetings():
         rows = []
+        mine = g.user["role"] == "teacher"
         for r in q("""SELECT r.*, u.name sname, u.phone, t.name tname FROM intro_requests r JOIN users u ON u.id=r.student_id
-                      LEFT JOIN users t ON t.id=r.instructor_id ORDER BY r.status='done', r.id DESC LIMIT 100"""):
+                      LEFT JOIN users t ON t.id=r.instructor_id"""
+                   + (" WHERE r.instructor_id=?" if mine else "")
+                   + """ ORDER BY r.status='done', r.id DESC LIMIT 100""", ((g.user["id"],) if mine else ())):
             dd = dict(r)
             dd["slot_list"] = json.loads(r["slots"])
             rows.append(dd)

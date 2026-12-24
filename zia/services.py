@@ -349,6 +349,13 @@ def cancel_student_session(db, session_id, student_id, reason="", user_id=None):
            (session_id, s["group_id"], student_id, (reason or "")[:200], s["date"], md, user_id), db=db)
         send_message(db, student_id, "schedule",
                      tr("ar", "You are excused from session %s on %s. A make-up session is booked for you on %s.") % (s["number"], s["date"], md), wa=False)
+        # the instructor who teaches that group carries the make-up, so he hears about it too and the notice opens the list
+        if grp["teacher_id"]:
+            sname = q("SELECT name FROM users WHERE id=?", (student_id,), one=True, db=db)
+            send_message(db, grp["teacher_id"], "compensatory",
+                         tr("ar", "A make-up lecture was booked for %s in %s on %s.") % (
+                             (sname["name"] if sname else ""), grp["name"], md),
+                         link="/admin/private", wa=False)
     open_followup(db, student_id, "cancelled",
                   "Missed a lecture: %s, lecture %s on %s. A make-up is booked." % (grp["name"], s["number"], s["date"]),
                   dedupe="missed-s%d-u%d" % (session_id, student_id))

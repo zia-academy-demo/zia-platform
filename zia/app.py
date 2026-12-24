@@ -3229,22 +3229,26 @@ def register(app):
 
     # private sessions
     @app.route("/admin/private")
-    @need("admin", "ops", "supervisor")
+    @need("admin", "ops", "supervisor", "teacher")
     def admin_private():
         """One list of every make-up lecture, from the two records the platform keeps. A paid compensatory lecture is
         what the academy sells on its own; a group make-up is a student re-taking a lecture he missed, and that record
         is the only one that carries the group and the lecture it came from. Neither record has the other's fields, so
         a row says "not recorded" where its own source has nothing to show rather than inventing a value."""
         rows = []
+        # an instructor reads his own items; the office seats read the whole list
+        mine = g.user["role"] == "teacher"
         for p_ in q("""SELECT p.*, s.name sname, s.phone sphone, t.name tname FROM private_sessions p
-                       JOIN users s ON s.id=p.student_id JOIN users t ON t.id=p.teacher_id"""):
+                       JOIN users s ON s.id=p.student_id JOIN users t ON t.id=p.teacher_id"""
+                    + (" WHERE p.teacher_id=?" if mine else ""), ((g.user["id"],) if mine else ())):
             d = dict(p_)
             d.update(src="paid", gname=None, gid=None, orig=None,
                      place=(p_["location"] or "") if p_["mode"] == "offline" else tr(g.lang, "Online"))
             rows.append(d)
         for m in q("""SELECT m.*, u.name sname, g.name gname, g.id gid, t.name tname, s.date sdate, s.number snum
                       FROM makeups m JOIN users u ON u.id=m.student_id JOIN groups g ON g.id=m.group_id
-                      LEFT JOIN users t ON t.id=g.teacher_id LEFT JOIN sessions s ON s.id=m.session_id"""):
+                      LEFT JOIN users t ON t.id=g.teacher_id LEFT JOIN sessions s ON s.id=m.session_id"""
+                    + (" WHERE g.teacher_id=?" if mine else ""), ((g.user["id"],) if mine else ())):
             rows.append(dict(id=m["id"], sname=m["sname"], sphone="", tname=m["tname"], mode="", location="",
                              date=m["date"], start_time=m["start_time"] or "", end_time=m["end_time"] or "",
                              price=0, paid=0, note=m["note"] or "", status=m["status"], src="group",

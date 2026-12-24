@@ -3130,6 +3130,7 @@ No lectures today. ||| مفيش محاضرات النهاردة.
 Materials still to upload ||| مواد لسه محتاجة ترفع
 Open the group ||| افتح المجموعة
 Nothing waiting. ||| مفيش حاجة مستنية.
+A make-up lecture was booked for %s in %s on %s. ||| اتحجزت محاضرة تعويضية لـ %s في %s يوم %s.
 """
 
 AR = {}
