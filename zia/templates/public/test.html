@@ -46,7 +46,7 @@
   <li>{{ _('The result gives you an approximate level, and the oral test is the one that confirms it.') }}</li>
 </ul>
 <div class="cta cta2">
-  <a class="btn primary lg" href="{{ url_for('register_student', next=url_for('quick_test')) }}">{{ _('Register free and start the test') }}</a>
+  <a class="btn primary lg" href="{{ url_for('register_student', intent='test', next=url_for('quick_test')) }}">{{ _('Register free and start the test') }}</a>
   <a class="btn gold" href="{{ url_for('login', next=url_for('quick_test')) }}">{{ _('Already have an account? Sign in and start') }}</a>
 </div>
 </div></section>

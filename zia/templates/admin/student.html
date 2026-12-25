@@ -3,7 +3,7 @@
 <p class="small"><a href="{{ url_for('admin_students') }}">← {{ _('Students') }}</a></p>
 
 {# 1 — who is this, and what the office needs at a glance #}
-<div class="page-h"><div><h1>{{ u.name }} <span class="badge b-active" style="vertical-align:middle">{{ st_name(u.sstatus) }}</span></h1><div class="muted">{{ lvl(u.lnum) if u.lnum else '' }}{% if level_state %} <span class="badge b-pending" style="vertical-align:middle">{{ _('Last level of the package') if level_state=='last' else _('Package finished') }}</span>{% endif %} · {{ ct_name(u.course_type) }} · {{ _('Online') if u.mode=='online' else _('Offline') }} · <span class="en">{{ u.phone }} {{ u.email or '' }}</span></div></div>
+<div class="page-h"><div><h1>{{ u.name }} <span class="badge b-active" style="vertical-align:middle">{{ st_name(u.sstatus) }}</span></h1><div class="muted">{% if u.lnum %}{{ lvl(u.lnum) }} · {% endif %}{% if level_state %}<span class="badge b-pending" style="vertical-align:middle">{{ _('Last level of the package') if level_state=='last' else _('Package finished') }}</span> · {% endif %}{{ ct_name(u.course_type) or _('Not chosen yet') }}{% if u.mode %} · {{ _('Online') if u.mode=='online' else _('Offline') }}{% endif %} · <span class="en">{{ u.phone }} {{ u.email or '' }}</span>{% if not u.course_type %} <span class="badge b-pending" style="vertical-align:middle">{{ _('Came in through a free door') }}</span>{% endif %}</div></div>
 <div class="row gap">{% if u.phone %}<a class="btn" target="_blank" rel="noopener" href="{{ wa_link(u.phone, '') }}">WhatsApp</a>{% endif %}
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" data-confirm="{{ _('Reset password?') }}">{{ m.csrf_in() }}<input type="hidden" name="action" value="reset"><button class="btn">{{ _('Reset password') }}</button></form></div></div>
 
@@ -216,7 +216,7 @@
 
 <details style="flex:1 1 320px"><summary class="btn primary" style="display:block;text-align:center;font-weight:800">{{ _('Open a new group for this level and add him to it') }}</summary>
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack" style="margin-top:8px">{{ m.csrf_in() }}<input type="hidden" name="action" value="new_group_for_level">
-<label>{{ _('Group name') }}<input name="name" maxlength="80" value="{{ lvl(u.lnum) }} · {{ ct_name(u.course_type) }} · {{ _('Offline') if u.mode=='offline' else _('Online') }}"></label>
+<label>{{ _('Group name') }}<input name="name" maxlength="80" value="{% if u.lnum %}{{ lvl(u.lnum) }} · {% endif %}{% if u.course_type %}{{ ct_name(u.course_type) }} · {% endif %} · {{ _('Offline') if u.mode=='offline' else _('Online') }}"></label>
 <label>{{ _('Days') }}</label>{{ m.dayset('6,2') }}
 <div class="grid2"><label>{{ _('First session date') }}{{ startpicker() }}</label>
 <label>{{ _('Teacher') }}<select name="teacher_id"><option value="">—</option>{% for t in teachers %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select></label></div>
@@ -250,8 +250,8 @@
 <form method="post" action="{{ url_for('admin_student_edit', sid=u.id) }}" class="stack">{{ m.csrf_in() }}<input type="hidden" name="action" value="save">
 <label>{{ _('Full name') }}<input name="name" value="{{ u.name }}" required></label>
 <div class="grid2"><label>{{ _('Email') }}<input name="email" type="email" value="{{ u.email or '' }}"></label><label>{{ _('Phone') }}<input name="phone" value="{{ u.phone }}"></label></div>
-<div class="grid2"><label>{{ _('Course type') }}<select name="course_type">{% for k,en,ar in course_types %}<option value="{{ k }}" {{ 'selected' if u.course_type==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select></label>
-<label>{{ _('Mode') }}<select name="mode"><option value="online" {{ 'selected' if u.mode=='online' }}>{{ _('Online') }}</option><option value="offline" {{ 'selected' if u.mode=='offline' }}>{{ _('Offline') }}</option></select></label></div>
+<div class="grid2"><label>{{ _('Course type') }}<select name="course_type"><option value="" {{ 'selected' if not u.course_type }}>{{ _('Not chosen yet') }}</option>{% for k,en,ar in course_types %}<option value="{{ k }}" {{ 'selected' if u.course_type==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select></label>
+<label>{{ _('Mode') }}<select name="mode"><option value="" {{ 'selected' if not u.mode }}>{{ _('Not chosen yet') }}</option><option value="online" {{ 'selected' if u.mode=='online' }}>{{ _('Online') }}</option><option value="offline" {{ 'selected' if u.mode=='offline' }}>{{ _('Offline') }}</option></select></label></div>
 <label>{{ _('Status') }}<select name="status">{% for k,en,ar in statuses %}<option value="{{ k }}" {{ 'selected' if u.sstatus==k }}>{{ ar if lang=='ar' else en }}</option>{% endfor %}</select></label>{% if u.status_prev and u.status_prev != 'booking' %}<p class="small muted">{{ _('The status in the old system') }}: {% for k,en,ar in old_statuses %}{% if k==u.status_prev %}{{ ar if lang=='ar' else en }}{% endif %}{% endfor %}</p>{% endif %}
 <button class="btn primary">{{ _('Save') }}</button></form></div>
 

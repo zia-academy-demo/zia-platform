@@ -200,3 +200,90 @@ def test_register_needs_the_terms_box(env):
     row = q("SELECT version FROM consents WHERE user_id=?", (u["id"],), one=True, db=db)
     db.close()
     assert row and row["version"]
+
+
+# ---- the three doors on the registration page (25 December) ----
+# A man who walks in and is not ready to pay yet wants something free, and a long form wears him out. The free
+# doors ask for a name, a number and how he heard of us; the course keeps the whole form. Both write the same
+# record, and the office completes the empty fields from his page.
+
+def test_the_register_page_opens_on_the_free_door(env):
+    app, info = env
+    c = app.test_client()
+    c.set_cookie("lang", "ar")
+    free = c.get("/register").get_data(as_text=True)
+    assert 'name="hear_about"' in free and 'name="password"' not in free
+    assert 'name="email"' not in free
+    plan = c.get("/register?intent=plan").get_data(as_text=True)
+    assert 'name="password"' not in plan and 'value="plan"' in plan
+    course = c.get("/register?intent=course").get_data(as_text=True)
+    assert 'name="password"' in course and 'name="email"' in course and 'name="course_type"' in course
+
+
+def test_the_free_doors_ask_for_three_things(env):
+    app, info = env
+    c, tok = _reg_client(app)
+    base = {"name": "Free Person", "phone": "01099992222", "hear_about": "TikTok", "terms": "1"}
+    assert c.post("/register", data=dict(base, _csrf=tok, intent="test")).status_code == 302
+    db = connect(app.config["DATABASE"])
+    u = q("SELECT * FROM users WHERE phone=?", ("01099992222",), one=True, db=db)
+    st = q("SELECT * FROM students WHERE user_id=?", (u["id"],), one=True, db=db)
+    con = q("SELECT version FROM consents WHERE user_id=?", (u["id"],), one=True, db=db)
+    db.close()
+    assert u["role"] == "student" and not u["email"]           # no email asked, so none stored
+    assert st["hear_about"] == "TikTok"                        # the one answer he gave is kept
+    assert st["course_type"] == "" and st["mode"] == ""        # what he was not asked stays empty
+    assert con and con["version"]                              # the legal box is still there and recorded
+    # and the same number cannot open a second record
+    c2, tok2 = _reg_client(app)
+    assert c2.post("/register", data=dict(base, _csrf=tok2, intent="plan")).status_code == 400
+
+
+def test_a_free_door_still_needs_the_number_and_the_box(env):
+    app, info = env
+    c, tok = _reg_client(app)
+    good = {"name": "Free Person", "phone": "01099992223", "hear_about": "Google", "terms": "1", "intent": "plan"}
+    assert c.post("/register", data=dict(good, _csrf=tok, phone="123")).status_code == 400
+    assert c.post("/register", data=dict(good, _csrf=tok, hear_about="")).status_code == 400
+    assert c.post("/register", data=dict(good, _csrf=tok, terms="")).status_code == 400
+    assert c.post("/register", data=dict(good, _csrf=tok)).status_code == 302
+
+
+def test_the_course_door_keeps_the_long_form(env):
+    app, info = env
+    c, tok = _reg_client(app)
+    base = {"name": "Course Person", "phone": "01099993333", "hear_about": "Facebook", "course_type": "ielts",
+            "mode": "offline", "format": "private", "password": "LongEnough-1", "password2": "LongEnough-1",
+            "terms": "1", "intent": "course"}
+    assert c.post("/register", data=dict(base, _csrf=tok)).status_code == 400          # the email is still required
+    c, tok = _reg_client(app)
+    assert c.post("/register", data=dict(base, _csrf=tok, email="course@test.local")).status_code == 302
+    db = connect(app.config["DATABASE"])
+    u = q("SELECT id, email FROM users WHERE phone=?", ("01099993333",), one=True, db=db)
+    st = q("SELECT * FROM students WHERE user_id=?", (u["id"],), one=True, db=db)
+    db.close()
+    assert u["email"] == "course@test.local"
+    assert (st["course_type"], st["mode"], st["format"]) == ("ielts", "offline", "private")
+
+
+def test_the_office_completes_a_lead_from_his_page(env):
+    app, info = env
+    c, tok = _reg_client(app)
+    c.post("/register", data={"_csrf": tok, "intent": "test", "name": "Lead Person", "phone": "01099994444",
+                              "hear_about": "A friend", "terms": "1"})
+    db = connect(app.config["DATABASE"])
+    uid = q("SELECT id FROM users WHERE phone=?", ("01099994444",), one=True, db=db)["id"]
+    db.close()
+    o = client(app, "owner@test.local", "en")
+    page = o.get("/admin/students/%d" % uid).get_data(as_text=True)
+    assert "Not chosen yet" in page and "Came in through a free door" in page
+    tok2 = re.search(r'name="_csrf" value="([^"]+)"', page).group(1)
+    r = o.post("/admin/students/%d/edit" % uid, data={"_csrf": tok2, "action": "save", "name": "Lead Person",
+                                                 "phone": "01099994444", "email": "lead@test.local",
+                                                 "course_type": "general", "mode": "online", "status": "booking"})
+    assert r.status_code == 302
+    db = connect(app.config["DATABASE"])
+    st = q("SELECT course_type, mode FROM students WHERE user_id=?", (uid,), one=True, db=db)
+    u = q("SELECT email FROM users WHERE id=?", (uid,), one=True, db=db)
+    db.close()
+    assert (st["course_type"], st["mode"]) == ("general", "online") and u["email"] == "lead@test.local"

@@ -3131,6 +3131,16 @@ Materials still to upload ||| مواد لسه محتاجة ترفع
 Open the group ||| افتح المجموعة
 Nothing waiting. ||| مفيش حاجة مستنية.
 A make-up lecture was booked for %s in %s on %s. ||| اتحجزت محاضرة تعويضية لـ %s في %s يوم %s.
+
+What do you want to start with? ||| تبدأ بإيه؟
+I want to subscribe to a course ||| عايز أشترك في دورة
+No email and no password. ||| من غير إيميل ومن غير باسورد.
+Your name, your mobile number, and how you found us. That is all. ||| اسمك ورقم تليفونك وعرفتنا منين. وكده تبدأ.
+Not chosen yet ||| لسه ما اتحددش
+Came in through a free door ||| جاي من باب مجاني
+
+New client registered: %s (%s), free placement test. ||| عميل جديد سجّل: %s (%s)، داخل على اختبار تحديد المستوى المجاني.
+New client registered: %s (%s), free development plan. ||| عميل جديد سجّل: %s (%s)، داخل على خطة التطوير المجانية.
 """
 
 AR = {}

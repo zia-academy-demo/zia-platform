@@ -72,7 +72,7 @@
 {% else %}
 <div class="st-gate">
   <p>{{ txt.gate }}</p>
-  <div class="st-gatebtns"><a class="btn primary lg" href="{{ url_for('register_student') }}">{{ txt.gate_reg }}</a><a class="btn lg" href="{{ url_for('login', next=url_for('stories')) }}">{{ txt.gate_login }}</a></div>
+  <div class="st-gatebtns"><a class="btn primary lg" href="{{ url_for('register_student', intent='plan') }}">{{ txt.gate_reg }}</a><a class="btn lg" href="{{ url_for('login', next=url_for('stories')) }}">{{ txt.gate_login }}</a></div>
 </div>
 {% endif %}
 

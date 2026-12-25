@@ -1344,12 +1344,23 @@ def register(app):
 
     @app.route("/register", methods=["GET", "POST"])
     def register_student():
+        """One page, three doors: a course, the free placement test, or the free development plan.
+
+        His words, 25 December: the man who walks in and is not ready to pay yet wants something free, and a long
+        form wears him out. So the page opens on the choice and only the course asks for the whole form. The two
+        free doors ask for a name, a mobile number and how he heard of us. Everything else stays empty on the same
+        record (one users row and one students row in both cases) and the office completes it from his page when he
+        is ready to book.
+        """
         if g.user:
             return redirect(url_for("index"))
         if not S.owners_exist(get_db()):
             return redirect(url_for("setup"))
+        doors = ("course", "test", "plan")
         if request.method == "POST":
             f = request.form
+            # a post that names no door is the long form, so an old link or an old page keeps working unchanged
+            door = f.get("intent") if f.get("intent") in doors else "course"
             # the account is the mobile number, and the email is now asked for as well: he signs in with either one.
             # Staff accounts created by an owner keep their own email and sign in the same way.
             name, phone = clean(f.get("name"), 80), S.norm_phone(f.get("phone"))
@@ -1357,41 +1368,75 @@ def register(app):
             pw = f.get("password", "")
             ct, mode = f.get("course_type", ""), f.get("mode", "online")
             err = None
-            if not name:
-                err = "Enter your name."
-            elif not re.fullmatch(r"01[0125][0-9]{8}", phone):
-                err = "Enter an Egyptian mobile number, like 01012345678."
-            elif not EMAIL_RE.fullmatch(email or ""):
-                err = "Enter a valid email address, like name@example.com."
-            elif q("SELECT 1 FROM users WHERE lower(email)=?", (email,), one=True):
-                err = "This email is already used. Sign in instead."
-            elif not clean(f.get("hear_about"), 120):
-                err = "Tell us how you heard about us."
-            elif len(pw) < 8:
-                err = "Password must be at least 8 characters."
-            elif pw != f.get("password2", ""):
-                err = "Passwords do not match."
-            elif f.get("terms") != "1":
-                err = "Tick the box to agree to the terms and conditions first."
-            elif ct not in C.CT_KEYS or mode not in C.MODES:
-                err = "Choose a course type."
-            elif phone and q("SELECT 1 FROM users WHERE phone=?", (phone,), one=True):
-                err = "This phone number is already registered. Sign in instead."
-            elif q("SELECT COUNT(*) c FROM login_attempts WHERE email='register' AND ip=? AND at>datetime('now','-1 hour')", (request.remote_addr or "",), one=True)["c"] >= 10:
-                err = "Too many attempts. Try again in 15 minutes."
+            if door == "course":
+                if not name:
+                    err = "Enter your name."
+                elif not re.fullmatch(r"01[0125][0-9]{8}", phone):
+                    err = "Enter an Egyptian mobile number, like 01012345678."
+                elif not EMAIL_RE.fullmatch(email or ""):
+                    err = "Enter a valid email address, like name@example.com."
+                elif q("SELECT 1 FROM users WHERE lower(email)=?", (email,), one=True):
+                    err = "This email is already used. Sign in instead."
+                elif not clean(f.get("hear_about"), 120):
+                    err = "Tell us how you heard about us."
+                elif len(pw) < 8:
+                    err = "Password must be at least 8 characters."
+                elif pw != f.get("password2", ""):
+                    err = "Passwords do not match."
+                elif f.get("terms") != "1":
+                    err = "Tick the box to agree to the terms and conditions first."
+                elif ct not in C.CT_KEYS or mode not in C.MODES:
+                    err = "Choose a course type."
+                elif phone and q("SELECT 1 FROM users WHERE phone=?", (phone,), one=True):
+                    err = "This phone number is already registered. Sign in instead."
+                elif q("SELECT COUNT(*) c FROM login_attempts WHERE email='register' AND ip=? AND at>datetime('now','-1 hour')", (request.remote_addr or "",), one=True)["c"] >= 10:
+                    err = "Too many attempts. Try again in 15 minutes."
+            else:
+                # three answers and he is in: no email, no password, and no course to choose before he knows us
+                if not name:
+                    err = "Enter your name."
+                elif not re.fullmatch(r"01[0125][0-9]{8}", phone):
+                    err = "Enter an Egyptian mobile number, like 01012345678."
+                elif not clean(f.get("hear_about"), 120):
+                    err = "Tell us how you heard about us."
+                elif phone and q("SELECT 1 FROM users WHERE phone=?", (phone,), one=True):
+                    err = "This phone number is already registered. Sign in instead."
+                elif f.get("terms") != "1":
+                    err = "Tick the box to agree to the terms and conditions first."
+                elif q("SELECT COUNT(*) c FROM login_attempts WHERE email='register' AND ip=? AND at>datetime('now','-1 hour')", (request.remote_addr or "",), one=True)["c"] >= 10:
+                    err = "Too many attempts. Try again in 15 minutes."
             if err:
                 flash_(tr(g.lang, err), "err")
-                return render_template("register.html", form=f), 400
+                return render_template("register.html", form=f, intent=door), 400
             ex("INSERT INTO login_attempts(email,ip) VALUES('register',?)", (request.remote_addr or "",))
-            uid = ex("INSERT INTO users(name,email,phone,role,password_hash,lang) VALUES(?,?,?,?,?,?)",
-                     (name, email, phone, "student", generate_password_hash(pw), g.lang))
-            ex("INSERT INTO students(user_id,course_type,mode,format,hear_about) VALUES(?,?,?,?,?)",
-               (uid, ct, mode, "private" if f.get("format") == "private" else "group", clean(f.get("hear_about"), 120)))
+            hear = clean(f.get("hear_about"), 120)
+            if door == "course":
+                uid = ex("INSERT INTO users(name,email,phone,role,password_hash,lang) VALUES(?,?,?,?,?,?)",
+                         (name, email, phone, "student", generate_password_hash(pw), g.lang))
+                ex("INSERT INTO students(user_id,course_type,mode,format,hear_about) VALUES(?,?,?,?,?)",
+                   (uid, ct, mode, "private" if f.get("format") == "private" else "group", hear))
+                where = safe_next(url_for("placement"))
+            else:
+                # the number is the account and he is inside it the moment he sends the form. The course, the mode
+                # and the group type stay empty until the office knows them, and the free door he came through is
+                # the one the record opens on.
+                uid = ex("INSERT INTO users(name,email,phone,role,password_hash,lang) VALUES(?,?,?,?,?,?)",
+                         (name, None, phone, "student", generate_password_hash(secrets.token_urlsafe(24)), g.lang))
+                ex("INSERT INTO students(user_id,course_type,mode,format,hear_about) VALUES(?,?,?,?,?)",
+                   (uid, "", "", "", hear))
+                where = url_for("stories") if door == "plan" else safe_next(url_for("placement"))
             from . import consent as CNS
             CNS.record(get_db(), uid, request.remote_addr or "", request.headers.get("User-Agent", ""),
                        text=CNS.label(g.lang))
-            S.notify_staff(get_db(), "registered", "New client registered: %s (%s, %s).", args=(name, phone, email),
-                           link="/admin/students/%d" % uid, dedupe="reg-u%d" % uid, admins_first=True)
+            if door == "course":
+                S.notify_staff(get_db(), "registered", "New client registered: %s (%s, %s).", args=(name, phone, email),
+                               link="/admin/students/%d" % uid, dedupe="reg-u%d" % uid, admins_first=True)
+            else:
+                S.notify_staff(get_db(), "registered",
+                               "New client registered: %s (%s), free placement test." if door == "test" else
+                               "New client registered: %s (%s), free development plan.",
+                               args=(name, phone),
+                               link="/admin/students/%d" % uid, dedupe="reg-u%d" % uid, admins_first=True)
             audit(uid, "registered")
             # the visitor who was here a minute ago is this account now: his own session's visits are marked with it,
             # so "came in and left without an account" does not count him twice
@@ -1403,8 +1448,9 @@ def register(app):
                    (S.now().strftime("%Y-%m-%d %H:%M:%S"), S.today().isoformat(), vid, "/register", "signup", uid, 0))
             commit()
             start_session(q("SELECT * FROM users WHERE id=?", (uid,), one=True))
-            return redirect(safe_next(url_for("placement")))
-        return render_template("register.html", form={})
+            return redirect(where)
+        door = request.args.get("intent")
+        return render_template("register.html", form={}, intent=door if door in doors else "test")
 
     @app.route("/setup", methods=["GET", "POST"])
     def setup():
@@ -2994,8 +3040,10 @@ def register(app):
                 ex("UPDATE users SET name=?, phone=?, email=? WHERE id=?", (name, phone, email or None, sid))
                 st = f.get("status") if f.get("status") in C.STATUS_KEYS else "booking"
                 # the note is an append-only log now (note_add); this save leaves the old single field alone
+                # an empty course type or mode stays empty: a lead who came in through a free door has not chosen
+                # either yet, and the office picks them here when he is ready
                 ex("UPDATE students SET status=?, course_type=?, mode=? WHERE user_id=?",
-                   (st, ct if ct in C.CT_KEYS else "general", mode if mode in C.MODES else "online", sid))
+                   (st, ct if ct in C.CT_KEYS else "", mode if mode in C.MODES else "", sid))
                 commit()
                 flash_(tr(g.lang, "Saved."))
         return redirect(url_for("admin_student", sid=sid))

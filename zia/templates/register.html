@@ -1,10 +1,19 @@
 {% extends 'base.html' %}
 {% block guest %}
 {% set from_test = request.values.get('next','') == url_for('quick_test') %}
-<div class="card auth"><h1 class="c">{{ _('Create your account') }}</h1>
+{% set door = intent if intent in ('course','test','plan') else 'test' %}
+{% set nx = request.values.get('next','') %}
+<div class="card auth"><h1 class="c">{{ _('Create your account') if door=='course' else _('Start free') }}</h1>
+{# three doors: the course keeps the whole form; the two free ones ask for three answers and nothing else #}
+<nav class="doors" aria-label="{{ _('What do you want to start with?') }}">
+<a href="{{ url_for('register_student', intent='course') }}{% if nx %}&next={{ nx|urlencode }}{% endif %}"{% if door=='course' %} class="on" aria-current="page"{% endif %}>{{ _('I want to subscribe to a course') }}</a>
+<a href="{{ url_for('register_student', intent='test') }}{% if nx %}&next={{ nx|urlencode }}{% endif %}"{% if door=='test' %} class="on" aria-current="page"{% endif %}>{{ _('Free placement test') }}</a>
+<a href="{{ url_for('register_student', intent='plan') }}{% if nx %}&next={{ nx|urlencode }}{% endif %}"{% if door=='plan' %} class="on" aria-current="page"{% endif %}>{{ _('Free development plan') }}</a>
+</nav>
+{% if door == 'course' %}
 <div class="freebar"><b>{{ _('Registration is free') }}</b><span>{{ _('Then the placement test opens for you straight away.') }}</span></div>
 <p class="muted c">{{ _('You sign in with your mobile number or your email.') if from_test else _('After you register you take a short placement test to find your level.') }}</p>
-<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="next" value="{{ request.values.get('next','') }}">
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="next" value="{{ request.values.get('next','') }}"><input type="hidden" name="intent" value="course">
 <label>{{ _('Full name') }}<input name="name" required value="{{ form.get('name','') }}" autocomplete="name"></label>
 <label>{{ _('Phone number') }}<input name="phone" type="tel" inputmode="tel" required pattern="(\+?20|0)?1[0125][0-9]{8}" value="{{ form.get('phone','') }}" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" aria-describedby="ph-h"></label><p class="hint" id="ph-h">{{ _('An Egyptian mobile number, like 01012345678. We use it to contact you.') }}</p>
 <label>{{ _('Email') }}<input name="email" type="email" required maxlength="120" value="{{ form.get('email','') }}" autocomplete="email" dir="ltr" placeholder="name@example.com" aria-describedby="em-h"></label><p class="hint" id="em-h">{{ _('We use it to reach you. You can sign in with it or with your mobile number.') }}</p>
@@ -25,6 +34,19 @@
 <button class="btn primary lg" id="reg-submit">{{ _('Register free and start') }}</button></form>
 
 <ul class="reassure"><li>{{ _('Registering and the placement test are free.') }}</li><li>{{ _('After the test you see your suggested level. The academy then contacts you for a short chat with an instructor, and you join a group.') }}</li></ul>
+{% else %}
+<div class="freebar"><b>{{ _('Registration is free') }}</b><span>{{ _('No email and no password.') }}</span></div>
+<p class="muted c">{{ _('Your name, your mobile number, and how you found us. That is all.') }}</p>
+<form method="post" class="stack">{{ m.csrf_in() }}<input type="hidden" name="next" value="{{ request.values.get('next','') }}"><input type="hidden" name="intent" value="{{ door }}">
+<label>{{ _('Full name') }}<input name="name" required value="{{ form.get('name','') }}" autocomplete="name"></label>
+<label>{{ _('Phone number') }}<input name="phone" type="tel" inputmode="tel" required pattern="(\+?20|0)?1[0125][0-9]{8}" value="{{ form.get('phone','') }}" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" aria-describedby="ph-h"></label><p class="hint" id="ph-h">{{ _('An Egyptian mobile number, like 01012345678. We use it to contact you.') }}</p>
+<label>{{ _('How did you hear about us?') }}<input name="hear_about" required maxlength="80" value="{{ form.get('hear_about','') }}" placeholder="{{ _('A friend, Facebook, Google...') }}"></label>
+<label class="consent"><input type="checkbox" name="terms" value="1" required {{ 'checked' if form.get('terms')=='1' }}>
+<span>{{ _('I agree to') }} <a href="{{ url_for('terms_page') }}" target="_blank" rel="noopener">{{ _('the terms and conditions of ZIA Academy') }}</a>
+<span class="consent-line">{{ _("ZIA Academy's team may contact me by phone and send me messages on WhatsApp.") }}</span>
+<span class="consent-line">{{ _('You can send the word "stop" at any time when you do not want to receive any WhatsApp messages.') }}</span></span></label>
+<button class="btn primary lg" id="reg-submit">{{ _('Start free') }}</button></form>
+{% endif %}
 <p class="c small"><a class="wa-inline" href="https://wa.me/201558082392?text={{ _('Hello ZIA Academy, I have a question about registering.')|urlencode }}" target="_blank" rel="noopener noreferrer">{{ _('Prefer to ask first? Message us on WhatsApp.') }}</a></p>
 <p class="c reg-alt"><a href="{{ url_for('login', next=request.values.get('next','')) }}">{{ _('Already have an account? Sign in and start') }}</a></p></div>
 {% endblock %}
