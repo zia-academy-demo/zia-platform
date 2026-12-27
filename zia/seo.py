@@ -72,7 +72,7 @@ def social_links():
 
 
 def logo():
-    return site() + "/static/logo.png"
+    return base() + "/static/logo.png"
 
 
 def og_image():
@@ -365,7 +365,7 @@ def article_jsonld(a, lang):
     lang = lang if lang in a else _lang(lang)
     t = a[lang]
     url = article_url(a, lang)
-    org = {"@id": site() + "/#organization"}
+    org = {"@id": base() + "/#organization"}
     graph = [
         {"@type": "Article", "@id": url + "#article", "headline": t["title"],
          "description": _clean(t["excerpt"], 200), "inLanguage": lang,
@@ -373,11 +373,11 @@ def article_jsonld(a, lang):
          "author": {"@type": "Person", "name": "عبير سعيد" if lang == "ar" else "Abeer Saeed"}, "publisher": org,
          "datePublished": _dates(a["slug"])[0], "dateModified": _dates(a["slug"])[1],
          "articleSection": {"en": "Learning English", "fr": "Apprendre l'anglais"}.get(lang, "تعلم الإنجليزية"),
-         "isPartOf": {"@id": site() + "/#website"}},
+         "isPartOf": {"@id": base() + "/#website"}},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": BRAND, "item": site() + "/"},
+            {"@type": "ListItem", "position": 1, "name": BRAND, "item": base() + "/"},
             {"@type": "ListItem", "position": 2, "name": "مقالات" if lang == "ar" else "Articles",
-             "item": site() + "/articles"},
+             "item": base() + "/articles"},
             {"@type": "ListItem", "position": 3, "name": t["title"], "item": url}]},
     ]
     if t.get("faq"):
@@ -394,9 +394,9 @@ def article_list_jsonld(lang, articles):
     items = [{"@type": "ListItem", "position": i + 1, "name": a[lang]["title"],
               "url": article_url(a, lang)} for i, a in enumerate(articles)]
     return _script({"@context": "https://schema.org", "@graph": [
-        {"@type": "CollectionPage", "@id": site() + "/articles",
+        {"@type": "CollectionPage", "@id": base() + "/articles",
          "name": meta("articles", lang)["title"], "inLanguage": lang,
-         "isPartOf": {"@id": site() + "/#website"}},
+         "isPartOf": {"@id": base() + "/#website"}},
         {"@type": "ItemList", "itemListElement": items},
     ]})
 
@@ -417,14 +417,14 @@ def home_jsonld(lang, landing, phone=None, asset_base=None, include_faq=True, in
     """
     lang = _lang(lang)
     ar = lang == "ar"
-    asset_base = (asset_base or site()).rstrip("/")
+    asset_base = (asset_base or base()).rstrip("/")
     org = {
         # LocalBusiness as a second type is what makes the address eligible for local results;
         # EducationalOrganization alone is not one of the types Google lists for those.
         "@type": ["EducationalOrganization", "LocalBusiness"],
-        "@id": site() + "/#organization",
+        "@id": base() + "/#organization",
         "name": BRAND,
-        "url": site(),
+        "url": base(),
         "logo": asset_base + "/static/logo.png",
         "image": asset_base + "/static/og-image.png",
         "telephone": to_e164(phone),
@@ -444,11 +444,11 @@ def home_jsonld(lang, landing, phone=None, asset_base=None, include_faq=True, in
         org["sameAs"] = same
     website = {
         "@type": "WebSite",
-        "@id": site() + "/#website",
-        "url": site(),
+        "@id": base() + "/#website",
+        "url": base(),
         "name": BRAND,
         "inLanguage": lang,
-        "publisher": {"@id": site() + "/#organization"},
+        "publisher": {"@id": base() + "/#organization"},
     }
     graph = [org, website]
     for c in (((landing.get("courses", {}) or {}).get("items", []) or []) if include_courses else []):
@@ -463,7 +463,7 @@ def home_jsonld(lang, landing, phone=None, asset_base=None, include_faq=True, in
             "name": c["title"],
             "description": desc,
             "inLanguage": lang,
-            "provider": {"@id": site() + "/#organization"},
+            "provider": {"@id": base() + "/#organization"},
             "url": canonical("/", lang),
         })
     faq = (landing.get("faq", {}) or {}).get("items", []) or []
@@ -471,7 +471,7 @@ def home_jsonld(lang, landing, phone=None, asset_base=None, include_faq=True, in
            "acceptedAnswer": {"@type": "Answer", "text": _clean(f.get("a"), 1200)}}
           for f in faq if f.get("q") and f.get("a")]
     if include_faq and qa:
-        graph.append({"@type": "FAQPage", "@id": site() + "/#faq", "inLanguage": lang, "mainEntity": qa})
+        graph.append({"@type": "FAQPage", "@id": base() + "/#faq", "inLanguage": lang, "mainEntity": qa})
     return _script({"@context": "https://schema.org", "@graph": graph})
 
 

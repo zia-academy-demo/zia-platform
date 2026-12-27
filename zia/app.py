@@ -987,14 +987,14 @@ def register(app):
         # the rating, the count and the day they were read from Google all come from one place, so they cannot drift apart
         return render_template("public/reviews.html", reviews=REVIEWS, g_rating=GOOGLE["rating"],
                                g_count=GOOGLE["count"], g_checked=checked_note(lang), g_cid=GOOGLE["cid"],
-                               jsonld=seo.reviews_jsonld(lang, REVIEWS, float(GOOGLE["rating"]), GOOGLE["count"], seo.site()))
+                               jsonld=seo.reviews_jsonld(lang, REVIEWS, float(GOOGLE["rating"]), GOOGLE["count"], seo.base()))
 
     @app.route("/faq")
     def faq_page():
         """The questions and answers, on their own page, with their own structured data."""
         lang = g.get("lang", "ar")
         g.page_meta = seo.meta("faq_page", lang)
-        return render_template("public/faq.html", jsonld=seo.faq_jsonld(lang, LANDING.get(lang, LANDING["en"]), seo.site()))
+        return render_template("public/faq.html", jsonld=seo.faq_jsonld(lang, LANDING.get(lang, LANDING["en"]), seo.base()))
 
     @app.route("/courses")
     def course_index():
@@ -1009,7 +1009,7 @@ def register(app):
                                        if lang == "ar" else
                                        "Every course on its own page: what it is, who it is for, and how to start.")}
         return render_template("public/courses.html", items=items, lang=lang,
-                               jsonld=CS.index_jsonld(items, lang, seo.site()))
+                               jsonld=CS.index_jsonld(items, lang, seo.base()))
 
     @app.route("/courses/<slug>")
     def course_page(slug):
@@ -1068,7 +1068,7 @@ def register(app):
         from . import course_theme as CT
         return render_template("public/course.html", c=page, slug=slug, levels=levels, nums=nums, stg=stg, lang=lang,
                                theme=CT.get(slug),
-                               jsonld=CS.jsonld(slug, page, lang, seo.site()))
+                               jsonld=CS.jsonld(slug, page, lang, seo.base()))
 
     @app.route("/articles")
     def articles():
