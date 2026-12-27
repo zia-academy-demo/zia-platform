@@ -518,7 +518,7 @@ def register(app):
                         for slug, entry in _CS.listed() if entry.get("type")]
         return dict(_=_, csrf=csrf, lang=lang, L=LANDING.get(lang, LANDING["en"]), nav_courses=nav_courses, pick_courses=pick_courses,
                     meta_title=info["title"], meta_description=info["description"],
-                    robots_meta=seo.robots_meta(), asset_base=seo.site(),
+                    robots_meta=seo.robots_meta(), asset_base=seo.base(),
                     canonical=canon, alternates=getattr(g, "page_alternates", None) or (seo.alternates(request.path) if canon else []), ct_name=ct_name, course_types=C.COURSE_TYPES, unread=unread, fup_count=fup_count, prices=prices, msg_text=S.msg_text, C=C, dir="rtl" if lang == "ar" else "ltr", day=day, lvl=lvl, days_text=days_text,
                     me=g.get("user"), who=who, once=once, wa_link=S.wa_link, money=lambda v: "{:,}".format(int(v or 0)), today=S.today().isoformat())
 
@@ -634,7 +634,7 @@ def register(app):
         # the home page shows the organisation, the introduction and the vision, so its structured data says exactly
         # that: the courses and the questions live on the pages that show them
         return seo.home_jsonld(lang, LANDING.get(lang, LANDING["en"]), prices()["contact_phone"],
-                               asset_base=seo.site(), include_faq=False, include_courses=False)
+                               asset_base=seo.base(), include_faq=False, include_courses=False)
 
     @app.errorhandler(403)
     def e403(e):

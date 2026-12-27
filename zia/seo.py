@@ -31,6 +31,23 @@ def _setting(key, default=""):
         return default
 
 
+def here():
+    """The host this request is actually being served from. A page must never link to a domain it is not on."""
+    try:
+        from flask import request
+        if request and request.host_url:
+            return request.host_url.rstrip("/")
+    except Exception:
+        pass
+    return ""
+
+
+def base():
+    """What a rendered page builds its own addresses from: its own host when it is served from one, and the public
+    address only when the page is generated outside a request (the sitemap, the robots line)."""
+    return here() or site()
+
+
 def site():
     """The one host everything search engines read is built from: canonical, hreflang, JSON-LD @id, the logo and the
     share image, the sitemap and the robots line. One value, so nothing can disagree with anything else."""
@@ -59,7 +76,7 @@ def logo():
 
 
 def og_image():
-    return site() + "/static/og-image.png"
+    return base() + "/static/og-image.png"
 PHONE_E164 = "+201558082392"          # fallback: the number published in the site footer, in international form
 
 # The academy's address, as the owner gave it, then corrected on 2026-12-09 to add الزعفران. Kept in Arabic for both languages: it is the
@@ -216,15 +233,15 @@ def canonical(path, lang):
     """The address of one page in one language. French exists only on articles, so it gets its own suffix."""
     path = path or "/"
     if lang == "fr":
-        return site() + path + "?lang=fr"
-    return site() + path + ("?lang=en" if _lang(lang) == "en" else "")
+        return base() + path + "?lang=fr"
+    return base() + path + ("?lang=en" if _lang(lang) == "en" else "")
 
 
 def alternates(path, langs=("ar", "en")):
     """The page in each language it exists in, plus the default, as hreflang wants them."""
     path = path or "/"
     out = [{"hreflang": l, "href": canonical(path, l)} for l in langs]
-    out.append({"hreflang": "x-default", "href": site() + path})
+    out.append({"hreflang": "x-default", "href": base() + path})
     return out
 
 
