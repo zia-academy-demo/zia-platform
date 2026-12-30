@@ -48,7 +48,7 @@ _LATIN_RUN = re.compile(r"([A-Za-z][A-Za-z0-9'’\-]*(?:[ ,.;:!?][A-Za-z0-9'’\
 # Every role in the users table needs a home page here. tests/test_roles.py fails the build if one is missing.
 HOME = {"owner": "admin_home", "admin": "admin_home", "teacher": "teacher_groups", "student": "student_course",
         "supervisor": "supervisor_dash", "accountant": "finance_home",
-        "ops": "ops_dash"}
+        "ops": "admin_today"}
 
 
 def level_stages(db=None):

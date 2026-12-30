@@ -72,3 +72,23 @@ def test_the_owner_keeps_all_eight(tmp_path, monkeypatch):
     for url in sorted(EIGHT):
         r = c.get(url)
         assert r.status_code in (200, 302), "the owner lost %s (%s)" % (url, r.status_code)
+
+
+def test_the_operations_dashboard_is_the_owners_alone(tmp_path, monkeypatch):
+    """His order, 30 Dec: the operations dashboard leaves every seat but the owner's."""
+    for role in ("ops", "admin", "supervisor", "accountant", "teacher", "student"):
+        c = sign_in(role, tmp_path, monkeypatch)
+        r = c.get("/ops/dashboard")
+        assert r.status_code == 403, "%s reached the operations dashboard (%s)" % (role, r.status_code)
+        hrefs = menu(c)
+        assert "/ops/dashboard" not in hrefs, "the %s menu still carries the operations dashboard" % role
+    owner = sign_in("owner", tmp_path, monkeypatch)
+    assert owner.get("/ops/dashboard").status_code == 200
+
+
+def test_the_operations_seat_lands_on_a_page_it_may_open(tmp_path, monkeypatch):
+    """Taking the dashboard away must not leave the operations seat landing on a refusal."""
+    c = sign_in("ops", tmp_path, monkeypatch)
+    r = c.get("/", follow_redirects=True)
+    assert r.status_code == 200
+    assert "/ops/dashboard" not in r.request.path

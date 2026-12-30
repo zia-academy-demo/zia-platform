@@ -53,7 +53,7 @@
   {% set the_money = [('admin_payments','Payments to review'),('admin_refunds','Refunds'),('finance_home','Finance'),('finance_receivables','Receivables')] %}
   {# his order, 23 Dec: the admin seat carries no finance home, no error log, no backup, no levels, no offers, no exam questions and no permissions #}
   {% set admin_money = [('admin_payments','Payments'),('admin_refunds','Refunds'),('finance_receivables','Receivables')] %}
-  {% set staff = first_seven + the_work + the_feedback + the_money + daily_work + [('admin_integrations','Zoom & WhatsApp'),('admin_automation','Automation'),('admin_years','The years')] + staff_tools + [('admin_export','Backup'),('audit_log','The movement log'),('admin_errors','The error log')] %}
+  {% set staff = first_seven + the_work + the_feedback + the_money + daily_work + [('admin_integrations','Zoom & WhatsApp'),('admin_automation','Automation'),('admin_years','The years')] + staff_tools + [('ops_dash','Operations dashboard'),('admin_export','Backup'),('audit_log','The movement log'),('admin_errors','The error log')] %}
   {% set admin_nav = first_seven + the_work + the_feedback + admin_money + daily_work + [('admin_integrations','Zoom & WhatsApp'),('admin_automation','Automation'),('admin_redirects','Old links'),('admin_twofa','Two-factor sign-in')] %}
   {% set nav = {
    'owner': staff, 'admin': admin_nav, 'supervisor': [('supervisor_home','Supervisor'),('supervisor_dash','Dashboard'),('supervisor_compare','Compare'),('team_home','Team'),('admin_private','Compensatory lectures')] + supervision + [('admin_meetings','Oral Placement Test')], 'ops': [('ops_dash','Operations dashboard'),('admin_today','Who do I call today')] + first_twelve[2:] + daily_work + admin_money + [('admin_integrations','Zoom & WhatsApp'),('admin_automation','Automation'),('team_home','Team')],
@@ -89,7 +89,10 @@
   {% set owneronly = namespace(l=[]) %}{% for ep, lab in nav %}{% if me.role == 'owner' or (ep not in ('team_permissions','audit_log') and (ep != 'admin_resets' or me.role == 'admin')) %}{% set owneronly.l = owneronly.l + [(ep, lab)] %}{% endif %}{% endfor %}{% set nav = owneronly.l %}
   {# his order, 30 Dec: these eight never reach the supervisor seat or the admin seat, in any department and any menu #}
   {% set staff_hidden = ('admin_levels','admin_offers','admin_quiz','admin_exams','admin_placement_questions','admin_export','admin_errors','team_permissions') %}
-  {% if me.role in ('supervisor','admin') %}{% set kept = namespace(l=[]) %}{% for ep, lab in nav %}{% if ep not in staff_hidden %}{% set kept.l = kept.l + [(ep, lab)] %}{% endif %}{% endfor %}{% set nav = kept.l %}{% endif %}
+  {# his order, 30 Dec: the operations dashboard is the owner's alone, in every seat #}
+  {% set owner_hidden = ('ops_dash',) %}
+  {% set blocked = (staff_hidden if me.role in ('supervisor','admin') else ()) + (() if me.role == 'owner' else owner_hidden) %}
+  {% if blocked %}{% set kept = namespace(l=[]) %}{% for ep, lab in nav %}{% if ep not in blocked %}{% set kept.l = kept.l + [(ep, lab)] %}{% endif %}{% endfor %}{% set nav = kept.l %}{% endif %}
   {% set shown = namespace(e=[]) %}{% for ep, label in nav %}{% if ep not in shown.e %}{% set shown.e = shown.e + [ep] %}{% set p = ep[:-1] if ep.endswith('s') else ep %}<a href="{{ url_for(ep) }}" class="{{ 'on' if (request.endpoint or '') == ep or (ep != 'admin_home' and (request.endpoint or '').startswith(p)) else '' }}">{{ _(label) }}{% if ep == 'admin_followups' and fup_count() %}<span class="navcount">{{ fup_count() }}</span>{% endif %}</a>{% endif %}{% endfor %}
   </nav>
   <div class="side-foot"><span class="slogan" dir="ltr">Get ready for the world</span></div>

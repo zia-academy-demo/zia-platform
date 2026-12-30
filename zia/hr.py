@@ -1132,7 +1132,7 @@ def register_hr(app, ns):
                                a=a, b=b, rng=preset, scope=scope, totals=totals, card=card)
 
     @app.route("/ops/dashboard")
-    @need("ops", "admin", "management")
+    @need("owner")
     def ops_dash():
         """The operations landing page: the running groups, today's lectures, the students who joined this week,
         and the lectures whose attendance has not been recorded yet. No money on this page."""
