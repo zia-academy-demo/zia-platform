@@ -92,3 +92,29 @@ def test_the_operations_seat_lands_on_a_page_it_may_open(tmp_path, monkeypatch):
     r = c.get("/", follow_redirects=True)
     assert r.status_code == 200
     assert "/ops/dashboard" not in r.request.path
+
+
+DEPARTMENTS = ["admin", "supervisor", "ops", "accountant"]
+
+
+@pytest.mark.parametrize("dept", DEPARTMENTS)
+def test_a_department_preview_shows_that_departments_own_menu(tmp_path, monkeypatch, dept):
+    """His order, 30 Dec: choosing a department shows that department's menu, not the owner's."""
+    owner = sign_in("owner", tmp_path, monkeypatch)
+    owner.get("/switch/" + dept)
+    preview = menu(owner)
+    assert preview, "the preview of %s is empty" % dept
+    assert not (preview & EIGHT), "the %s preview still carries %s" % (dept, sorted(preview & EIGHT))
+    assert "/ops/dashboard" not in preview, "the %s preview still carries the operations dashboard" % dept
+    seat = menu(sign_in(dept, tmp_path, monkeypatch))
+    assert preview == seat, "%s preview differs from the %s seat: %s" % (dept, dept, sorted(preview ^ seat))
+
+
+def test_everything_still_shows_the_owner_everything(tmp_path, monkeypatch):
+    """His order, 30 Dec: the owner's own view keeps all eight and the dashboard."""
+    owner = sign_in("owner", tmp_path, monkeypatch)
+    owner.get("/switch/all")
+    hrefs = menu(owner)
+    missing = EIGHT - hrefs
+    assert not missing, "the owner lost %s in Everything" % sorted(missing)
+    assert "/ops/dashboard" in hrefs
